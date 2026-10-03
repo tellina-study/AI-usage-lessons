@@ -299,6 +299,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:LGM-30G_Minuteman_III_test_launch.jpg",
             shows: "лётное испытание баллистической ракеты (Wikimedia Commons, US Air Force) — иллюстрирует класс объекта «лётное испытание ракеты с телеметрией», не ту же ракету/испытание из статьи KAIST (конкретный тип ракеты в статье не раскрывается)",
             px: "[VFY] точные px не проверены напрямую", quality: unknown, status: acquired, kind: texture}
+    image_evidence: {path: "assets/screenshots/f5-aero-missile-sensor-imputation-kaist-evidence.png", kind: evidence,
+                     tier: 1, source: "https://pub.mdpi-res.com/sensors/sensors-22-09410/article_deploy/html/images/sensors-22-09410-g011.png",
+                     page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9738126/ (Figure 11 — скачано напрямую через MDPI image-CDN pub.mdpi-res.com, MDPI/PMC HTML-страницы блокировали прямой curl/captcha)",
+                     shows: "Figure 11 статьи — предсказание временного ряда сенсора A: (a) полный обзор предложенной сети vs базовый ALSTM vs истинный сигнал (GT) со «spiky noise» (искусственно внесённые выбросы); (b) увеличенный врез того же участка. Видно, что кривая 'The Proposed' плотно следует GT там, где ALSTM уходит в периодический шум ('periodic noise') — визуальное подтверждение заявления 'predicts missile sensor data most accurately in all cases'. ЧЕСТНО: это НЕ числовая TPR/FPR-матрица — в статье (Table 4/5) раздельные MAE/MSE/RMSE/MAPE по методам и долям пропуска даны как таблица текстом, не как график; этот график — визуальный эквивалент того же сравнения во временной области.",
+                     px: "2851x1233", quality: high, status: acquired}
     verification:
       status: verified
       checked: "авторство/институт (Jeong, Shim, KAIST); 'actual sensor data from missile flights'; варьируемые доли пропуска (пять разных missing rates, Table 5); искусственный/замаскированный ground truth"
@@ -344,6 +349,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/Category:Cylinder_heads",
             shows: "алюминиевая головка блока цилиндров автомобильного двигателя (Wikimedia Commons) — иллюстрирует КЛАСС объекта (алюминиевая автомобильная отливка), НЕ кадр самого КТ-контроля и не тот же экземпляр из статьи",
             px: "3264x2448", quality: medium, status: acquired, kind: texture}
+    image_evidence: {path: "assets/screenshots/f5-auto-ct-casting-net-aluminium-evidence.png", kind: evidence,
+                     tier: 1, source: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf",
+                     page: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf (Dakak, Bouvet, Gueye, Nguyen, Autret, Fayard, Kaftandjian, «Automation of Non-Destructive Evaluation of Casting Parts based on Computed Tomography and Machine Learning», 12th iCT Conference, Fürth 2023, CC BY 4.0 — скачан напрямую curl)",
+                     shows: "ЧЕСТНАЯ ОГОВОРКА: это НЕ сама статья Insight/BINDT 2022 (та осталась за paywall — ingentaconnect отдаёт 403 на прямой доступ), а СОСЕДНЯЯ открытая конференционная работа ТЕХ ЖЕ ведущих авторов (Dakak, Kaftandjian, Bouvet) про ТОТ ЖЕ пайплайн CT-Casting-Net, другой тестовый прогон. На снимке — Table 2: настоящая матрица ошибок CT-Casting-Net на 700 новых изображениях (TN=340, FP=10, FN=12, TP=338, Recall=96.57%, Precision=97.12%) и Table 3: POD%/IoU%/FA по 6 томам, не использованным при обучении (средние POD=99.03%, IoU=63.66%, FA=4.33) — структурно то же измерение (recall/precision/IoU на 6 объёмах), что в сверенном кейсе (99%/87%/62% на 301 дефекте), но числа НЕ идентичны, т.к. другая выборка/версия пайплайна. Используется как иллюстрация методологии «раздельно верные и ложные» этого же пайплайна, не как прямое доказательство точных чисел кейса.",
+                     px: "1696x1005", quality: high, status: acquired}
     verification:
       status: verified
       checked: "object-level recall 99%, precision 87%, voxel-level IoU 62%, денаминатор 301 дефект / 6 объёмов — раздельно обнаружения vs ложные тревоги"

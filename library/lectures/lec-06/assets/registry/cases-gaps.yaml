@@ -60,7 +60,8 @@ cases:
       собранного f1-heavy-arcelormittal-patent-search (там цифры не подтвердились). Отрасль —
       нефтегаз, одна из целевых по плану, не насыщенная (в отличие от авиации/автомобиля).
     source: "https://www.ey.com/en_my/insights/energy-resources/how-ai-drove-data-optimization-for-oil-and-gas-capital-projects"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: null, tier: null, status: not_acquired,
+            note: "свидетельства не найдено: страница EY (и en_us/en_my зеркала) прочитана целиком через curl — единственные изображения на ней это маркетинговые стоковые фото (нефтяной танкер, нефтеперерабатывающий завод ночью, инженер за монитором, сёрфер на заглавной картинке раздела); числа (4-5→750 документов, 90%, +20%, $5М) поданы текстовым JS-виджетом 'inline-figure-strip' (большие цифры 5/750 без графика), не статическим графиком/таблицей результатов. WebSearch по 'EY oil gas 750 documents chart infographic' не нашёл отдельного PDF-отчёта или инфографики с теми же числами. Headless-браузер для рендера виджета в этой песочнице недоступен (playwright/chromium не установлены)."}
     verification:
       status: verified
       checked: "4-5 документов/месяц вручную; 750 документов за 3 недели с ИИ; 90% экономии затрат; +20% throughput; до $5М продуктивности; 30 стр./документ, 100+ требований"
@@ -96,6 +97,11 @@ cases:
       f1-кейсах этой фазы (там либо нет чисел, либо нет базы для сравнения).
     source: "https://doi.org/10.3390/en14154632 — Choi S.J. et al., \"AI and Text-Mining Applications for Analyzing Contractor's Risk in Invitation to Bid (ITB) and Contracts for Engineering Procurement and Construction (EPC) Projects\", Energies 14(15):4632, MDPI, 2021"
     image: {path: null, tier: null, status: not_acquired}
+    image_evidence: {path: "assets/screenshots/f1-epc-nlp-risk-clause-extraction-evidence.png", kind: evidence,
+                     tier: 1, source: "https://pub.mdpi-res.com/energies/energies-14-04632/article_deploy/html/images/energies-14-04632-g008.png",
+                     page: "https://doi.org/10.3390/en14154632 (Figure 8 статьи — добыто напрямую через MDPI image-CDN pub.mdpi-res.com; www.mdpi.com сама отдаёт 403 на прямой curl/WebFetch)",
+                     shows: "Figure 8 статьи — реальный вывод модуля Term Frequency Analysis (TFA) на тестовом контракте: (a) bar chart частоты найденных NER-меток риска (Law=62, Damage=35, Change Order=34, Dispute=34 и т.д.), (b) word cloud тех же терминов, (c) рендер HTML с подсвеченными в тексте извлечёнными терминами (пример FFP — 'fit for purpose'). ЧЕСТНО: это НЕ график с цифрами точности 92%/88% (ИИ) vs 70%/86% (вручную) из result_baseline кейса — та пара чисел в статье дана только в тексте/таблице, которую через заблокированный MDPI/403 не удалось получить как картинку (проверены все 10 figures статьи g001-g010 — ни один не содержит accuracy-сравнение в виде графика). Это иллюстрация РЕАЛЬНОГО результата работы TFA-модуля (что система находит и в каком объёме), а не прямое визуальное доказательство заявленной точности.",
+                     px: "3341x2551", quality: high, status: acquired}
     verification:
       status: verified
       checked: "CRC модуль ≈92% (ИИ) vs ≈70% (ручной); TFA модуль ≈88% (ИИ) vs ≈86% (ручной)"
@@ -156,6 +162,11 @@ cases:
       параметров процесса, а не из изображения постфактум.
     source: "https://doi.org/10.3390/ma18194499 — \"Leveraging Machine Learning for Porosity Prediction in AM Using FDM for Pretrained Models and Process Development\", Materials 18(19):4499, MDPI, 2025"
     image: {path: null, tier: null, status: not_acquired}
+    image_evidence: {path: "assets/screenshots/f4-fail-fdm-porosity-mlp-scale-gap-evidence.png", kind: evidence,
+                     tier: 1, source: "https://pub.mdpi-res.com/materials/materials-18-04499/article_deploy/html/images/materials-18-04499-g018.png + ...-g019.png",
+                     page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12525203/ (Figures 18 и 19 статьи, склеены рядом — добыты через MDPI image-CDN pub.mdpi-res.com после подтверждения через Europe PMC fullTextXML, что это верные figure-id)",
+                     shows: "Figure 18 (слева) и Figure 19 (справа) статьи — разброс 'MLP: Predicted vs Actual Porosity' против линии идеального предсказания, раздельно для малых кубов (R²=0.544) и крупных кубов (R²=0.776). На малых кубах облако точек явно отрывается от диагонали и ПЛОСКО насыщается около Predicted≈0.02-0.035 независимо от реальной пористости выше ~0.03 — визуально ровно то, что превращает модель в угадывание на высоких значениях пористости; на крупных кубах разброс теснее прижат к диагонали. Это прямое визуальное доказательство заявленного в кейсе разрыва 54.4%/77.6% (в тексте статьи названного то 'accuracy', то R² в Conclusions). ОГОВОРКА: это evidence для MLP-части кейса (предсказание из параметров ДО печати); для image-классификатора (>97%/>90%) в той же статье отдельно есть Figure A1 (confusion-матрицы по 5 фолдам CV, small-cube) — не включена сюда, т.к. кейс явно про провал MLP, не про классификатор.",
+                     px: "5787x2364 (композит 2 рисунков)", quality: high, status: acquired}
     verification:
       status: verified
       checked: "image-классификатор >97% (малый масштаб) / >90% (большой); MLP 54.4% (малый) / 77.6% (большой); group k-fold кросс-валидация"
@@ -212,6 +223,11 @@ cases:
       провал вместо того, чтобы его прятать.
     source: "Coeck S., Bisht M., Plas J., Verbist F. (2019). Prediction of lack of fusion porosity in selective laser melting based on melt pool monitoring data. Additive Manufacturing, 25, 347–356. doi:10.1016/j.addma.2018.11.015 ; переоценка headline-числа — Lough C.S. et al. (2022), \"Local prediction of Laser Powder Bed Fusion porosity by short-wave infrared imaging thermal feature porosity probability maps\", Journal of Materials Processing Technology, doi:10.1016/j.jmatprotec.2021.117473 (НЕ 'Accurate detection of local porosity...infrared camera signatures', Bostan et al. 2025, doi:10.1016/j.addma.2025.104701 — та статья проверена напрямую через её 56-позиционный список литературы и Coeck вообще не цитирует; прежняя ссылка на неё была ошибочной)"
     image: {path: null, tier: null, status: not_acquired}
+    image_evidence: {path: "assets/screenshots/f4-fail-coeck-meltpool-porosity-tpr-tnr-evidence.png", kind: evidence,
+                     tier: 1, source: "https://www.osti.gov/servlets/purl/1862321 (Lough et al. 2022, JMPT, Figure 9)",
+                     page: "https://www.osti.gov/servlets/purl/1862321 (скачан напрямую curl, 24 стр., извлечён pymupdf — тот же PDF, который дал цитату '54 out of 93 pores with 61 false positives' про Coeck et al., использованную при сверке этого кейса)",
+                     shows: "ЧЕСТНАЯ ОГОВОРКА: в самом PDF фраза про Coeck ('54 out of 93 pores with 61 false positives') дана ТОЛЬКО текстом в обзоре литературы — отдельного графика или таблицы именно с ЭТОЙ матрицей ошибок Coeck в источнике нет. То, что на картинке — Figure 9 ЭТОГО ЖЕ источника (не другой работы): (a) True Positive Rate и False Positive Rate ОТДЕЛЬНЫМИ кривыми по рабочей точке (не слитые в одно число), (b) соответствующая ROC-кривая с отмеченной точкой перегиба (TPR=0.89, FPR=0.32). Это собственный метод авторов Lough et al. (не метод Coeck), но взят из ТОГО ЖЕ источника, которым сверено число кейса, и прямо иллюстрирует методический урок кейса — раздельная отчётность по верным и ложным срабатываниям вместо headline-числа, ровно та практика, которой не хватило у Coeck (90% чувствительности без явного FPR).",
+                     px: "2375x1150", quality: high, status: acquired}
     verification:
       status: corrected
       checked: "существование критики TPR/TNR ~60% у указанной 2025-статьи; существование и число реальной переоценки headline-цифры Coeck"

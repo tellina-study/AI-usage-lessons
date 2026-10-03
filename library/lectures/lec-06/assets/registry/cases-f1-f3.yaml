@@ -35,7 +35,8 @@ cases:
   # ============================== ФАЗА ① Требования и концепт ==============================
 
   - id: f1-energy-nuclear-licensing-llm
-    industry: энергетика (атомная)
+    industry: "энергетика"
+    industry_detail: "атомная"
     phase: f1
     ai_class: примеры
     what: "DOE Office of Nuclear Energy, Idaho National Laboratory, Argonne National Laboratory и Microsoft в pilot-проекте использовали LLM-инструмент Everstar «Gordian AI», чтобы по исходным инженерным документам (Preliminary Documented Safety Analysis для generic high-temperature gas reactor NRIC) сгенерировать черновик главы 5 заявки на лицензию NRC."
@@ -43,7 +44,7 @@ cases:
     outcome: "успех (с оговоркой: pilot-stage, качество не верифицировано независимо)"
     why_in_lecture: "ИИ-слой фазы ①: генерация регуляторного документа из исходников. Контраст: экономия времени показана с базой, но независимой проверки качества документа (предиктор исхода) не было."
     source: "https://www.ans.org/news/article-7902/the-does-plan-for-ai-in-nrc-licensing/ ; https://www.prnewswire.com/news-releases/everstar-announces-collaboration-with-doe-national-laboratories-and-microsoft--marking-its-first-major-milestone-in-the-genesis-mission-302726497.html"
-    image: {path: "assets/screenshots/f1-energy-nuclear-licensing-llm.png", tier: 1, source: "https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf",
+    image: {path: "assets/screenshots/f1-energy-nuclear-licensing-llm.png", kind: evidence, tier: 1, source: "https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf",
             page: "https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf",
             shows: "реальный скриншот интерфейса инструмента «Generative AI for Industry Permitting» (Azure OpenAI copilot) из официального отчёта INL/NRIC об этом кейсе — не стоковое фото",
             px: "1267x778", quality: low, status: acquired}
@@ -61,7 +62,7 @@ cases:
     outcome: смешанный
     why_in_lecture: "Честный академический пример БЕЗ замеров — иллюстрирует, что генерация требований из нормативов технически работает, но независимой метрики качества (предиктора исхода) пока нет — ровно то ограничение, о котором фаза ① должна предупреждать."
     source: "https://arxiv.org/html/2507.07689 (arXiv:2507.07689v1, июль 2025, препринт)"
-    image: {path: "assets/screenshots/f1-space-ecss-requirements-rag.png", tier: 2, source: "https://arxiv.org/html/2507.07689v1/Space_New.png",
+    image: {path: "assets/screenshots/f1-space-ecss-requirements-rag.png", kind: evidence, tier: 2, source: "https://arxiv.org/html/2507.07689v1/Space_New.png",
             page: "https://arxiv.org/html/2507.07689",
             shows: "диаграмма пайплайна из самой статьи: RAG-подход от Space Standards + Mission Document до сгенерированных Requirements",
             px: "1280x1004", status: acquired}
@@ -82,7 +83,8 @@ cases:
     status: candidate
 
   - id: f1-heavy-arcelormittal-patent-search
-    industry: тяжёлое машиностроение (металлургия)
+    industry: "тяжёлое машиностроение"
+    industry_detail: "металлургия"
     phase: f1
     ai_class: примеры
     what: "ArcelorMittal использует NLP-инструмент Iris.ai («Axion») для извлечения и анализа экспериментальных данных из патентов конкурентов вместо ручного патентного поиска."
@@ -97,7 +99,8 @@ cases:
     status: candidate
 
   - id: f1-fail-deloitte-ai-hallucinated-compliance-report
-    industry: "регуляторика/госсектор (вне целевых 5 отраслей — включён из-за силы документирования провала именно в фазе «требования/нормативы»; замены не нашлось)"
+    industry: "прочее"
+    industry_detail: "регуляторика и госсектор; взят за силу документирования провала в требованиях"
     phase: f1
     ai_class: примеры
     what: "Deloitte Australia при подготовке отчёта для Department of Employment and Workplace Relations (правовая база автоматизированных штрафов за нарушение условий получения welfare) использовала Azure OpenAI GPT-4o; ИИ выдумал несуществующие академические цитаты и исковеркал/придумал цитату из решения Федерального суда."
@@ -105,14 +108,21 @@ cases:
     outcome: провал
     why_in_lecture: "Прямое попадание в «Провал фазы ①»: документированный случай с ИИ именно в формулировании требований/нормативной базы, с суммой и последствием (частичный возврат оплаты) — редкая находка такого качества сорсинга. Отрасль не входит в целевой список — держать с явной оговоркой."
     source: "https://incidentdatabase.ai/cite/1193/ ; https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/ ; https://abovethelaw.com/2025/10/law-professor-catches-deloitte-using-made-up-ai-hallucinations-in-government-report/"
-    image: {path: "assets/screenshots/f1-fail-deloitte-ai-hallucinated-compliance-report.jpg", tier: 1, source: "https://fortune.com/img-assets/wp-content/uploads/2025/10/GettyImages-2212632943-e1759870637181.jpg",
-            page: "https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/",
-            shows: "фото офиса Deloitte с вывеской (Getty Images, hero-изображение статьи Fortune об инциденте; не конкретно австралийский офис — иллюстративное, отмечено честно)",
-            px: "1440x960", status: acquired}
+    image: {path: "assets/screenshots/f1-fail-deloitte-ai-hallucinated-compliance-report.png", kind: evidence, tier: 1,
+            source: "https://www.dewr.gov.au/download/17099/targeted-compliance-framework-assurance-review-final-report/41163/targeted-compliance-framework-independent-review-final-report/pdf",
+            page: "https://web.archive.org/web/20251125121405/https://www.dewr.gov.au/download/17099/targeted-compliance-framework-assurance-review-final-report/41163/targeted-compliance-framework-independent-review-final-report/pdf",
+            shows: "страница 205 (Appendix H. Reference List) самого отчёта Deloitte/DEWR «Targeted Compliance Framework — Final Report» (26 September 2025) — реальный список литературы отчёта, включая авторов (Boughey/Burton Crawford), чьё имя фигурировало в деле о выдуманных цитатах; не иллюстративное фото офиса",
+            px: "1620x2340", status: acquired}
+    # ЗАМЕНА (issue #223 rework): прежняя картинка — фото вывески Deloitte на здании (Getty/Fortune
+    # hero-изображение), не по теме кейса (кейс про галлюцинированные ссылки в отчёте, а не про
+    # офис компании). dewr.gov.au недоступен напрямую из этой среды (Akamai блокирует и curl, и
+    # WebFetch — зависание/разрыв соединения на TLS-уровне); PDF отчёта получен через Wayback
+    # Machine snapshot (20251125) того же download-URL, страница 205 отрендерена pymupdf matrix(3,3).
     status: candidate
 
   - id: f1-fail-engibench-llm-engineering-reasoning
-    industry: "кросс-отраслевое (академический бенчмарк инженерных задач, без привязки к одной компании/отрасли)"
+    industry: "прочее"
+    industry_detail: "кросс-отраслевой академический бенчмарк инженерных задач"
     phase: f1
     ai_class: примеры
     what: "EngiBench (принят на ACL 2026 Findings, arXiv:2509.17677): бенчмарк из 43 открытых инженерных задач реального моделирования с официальными рубриками оценки, три уровня сложности — проверяет LLM на инженерном рассуждении, близком к работе с ТЗ/нагрузками/допусками."
@@ -120,14 +130,20 @@ cases:
     outcome: провал (документированное структурное ограничение)
     why_in_lecture: "Иллюстрирует, почему LLM ненадёжны именно на фазе ①, где нужна устойчивость к формулировкам ТЗ: малое изменение условия задачи — большая потеря точности."
     source: "https://arxiv.org/abs/2509.17677 ; https://github.com/AI4Engi/EngiBench"
-    image: {path: "assets/screenshots/f1-fail-engibench-llm-engineering-reasoning.png", tier: 2, source: "https://arxiv.org/html/2509.17677v2/EngiBench_Fig_teaser.png",
+    image: {path: "assets/screenshots/f1-fail-engibench-llm-engineering-reasoning.png", kind: evidence, tier: 2,
+            source: "https://arxiv.org/html/2509.17677v2/heatmap_accuracy_final_redblue_percent_heatmap_level1.png",
             page: "https://arxiv.org/abs/2509.17677",
-            shows: "таксономия задач EngiBench из самой статьи (Capability × Difficulty Level × Subfield)",
-            px: "926x227", quality: low, status: acquired}
+            shows: "тепловая карта точности из самой статьи: Original vs Perturbed vs Knowledge-enhanced vs Math Abstraction по 15 моделям × 3 категориям задач — прямо показывает падение точности именно при Perturbed-формулировке (напр. GPT-4.1: 55.1%→42.9%, Claude 3.7: 51.0%→41.7% в Systems & Control) — точнее иллюстрирует заявленный в карточке провал, чем прежняя таксономия",
+            px: "1589x948", status: acquired}
+    # ЗАМЕНА (issue #223 rework): прежний файл — таксономия задач (Capability×Difficulty×Subfield),
+    # 926x227, ниже планки и не показывает сам провал количественно. На той же arXiv HTML-странице —
+    # готовая теплокарта точности Original/Perturbed того же бенчмарка, 1589x948, прямая иллюстрация
+    # claim из result_baseline (падение точности при малом изменении формулировки).
     status: candidate
 
   - id: f1-fail-llm-statics-load-calculations
-    industry: "тяжёлое машиностроение (общий инженерный расчёт нагрузок, без привязки к одной компании)"
+    industry: "тяжёлое машиностроение"
+    industry_detail: "общий расчёт нагрузок, без привязки к компании"
     phase: f1
     ai_class: примеры
     what: "Два независимых исследования проверили ChatGPT/GPT на расчётах статики (нагрузки, фермы): Tiro (2023, Springer, DOI 10.1007/978-3-031-31066-9_34) — тест прерван после неверных формул/результатов, вывод «использование нежелательно, даже опасно»; Hope, Bracey, Choukir, Warner (2025/2026, Wiley CAE + arXiv:2502.00562) — специально дообученный Custom GPT вышел на 82% точности против 75% у студентов-бейзлайна, но сохранил конкретные типы ошибок: путает растяжение/сжатие в элементах ферм, вносит арифметические ошибки в промежуточных шагах рассуждения, деградирует при росте сложности задачи."
@@ -135,10 +151,17 @@ cases:
     outcome: "провал (смешанный исход двух работ: прерванный тест Tiro + частичный, но не чистый успех у Hope et al.)"
     why_in_lecture: "Прямая иллюстрация линзы «уравнение vs примеры»: детерминированный расчёт статики никогда не перепутает растяжение со сжатием, а LLM — путает. Сильный кандидат на слайд с контрастом класса ИИ внутри фазы ①."
     source: "https://arxiv.org/abs/2502.00562 (подтверждено прямым чтением) ; https://onlinelibrary.wiley.com/doi/10.1002/cae.70210 ; https://link.springer.com/chapter/10.1007/978-3-031-31066-9_34 (платный доступ, только аннотация)"
-    image: {path: "assets/screenshots/f1-fail-llm-statics-load-calculations.png", tier: 2, source: "https://arxiv.org/html/2502.00562v1/results2fff.png",
+    image: {path: "assets/screenshots/f1-fail-llm-statics-load-calculations.png", kind: evidence, tier: 2,
+            source: "https://arxiv.org/html/2502.00562v1/results1fff.png",
             page: "https://arxiv.org/abs/2502.00562",
-            shows: "Figure 7 из статьи: сравнение точности Custom GPT против результатов студентов на экзамене по статике (Style 1/Style 3)",
-            px: "318x141", quality: low, status: acquired}
+            shows: "Figure 6 из статьи (не Figure 7 — заменено на бОльшую фигуру той же статьи): точность ОБЫЧНЫХ GPT-4o и GPT o1-preview (без доп. тюнинга) по 7 стилям промпта против чёрной линии — среднего балла студентов (~75%); в стилях 1/2/3/6/7 обе модели ЗАМЕТНО ниже студентов, только в 4/5 — на уровне",
+            px: "1302x775", status: acquired}
+    # ЗАМЕНА (issue #223 rework): прежний файл — Figure 7 (сравнение Custom GPT), родной embedded-растр
+    # в PDF и на arXiv HTML — только 318x141, апскейл запрещён. На ТОЙ ЖЕ arXiv HTML-странице статьи
+    # (arxiv.org/html/2502.00562v1/) лежит Figure 6 (results1fff.png) того же paper в 1302x775 —
+    # сравнение обычных (не кастомных) моделей, прямо иллюстрирует фразу result_baseline «обычный
+    # ChatGPT без доптюнинга — неприменим вовсе» даже нагляднее, чем Figure 7. Wiley CAE (журнальная
+    # версия, потенциально векторная) — 403 Cloudflare challenge, недоступна.
     status: candidate
 
   # ============================== ФАЗА ③ Расчёт и симуляция ==============================
@@ -152,14 +175,15 @@ cases:
     outcome: "успех (vendor claim)"
     why_in_lecture: "Основной кандидат на суррогатную модель фазы ③ в судостроении — конкретный baseline (время, ядра) и численная ошибка против прямого CFD."
     source: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf ; https://www.ansys.com/resource-center/white-paper/how-to-improve-hull-designs-with-ansys-simai"
-    image: {path: "assets/screenshots/f3-shipbuilding-ansys-simai-hull.png", tier: 1, source: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf",
+    image: {path: "assets/screenshots/f3-shipbuilding-ansys-simai-hull.png", kind: evidence, tier: 1, source: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf",
             page: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf",
             shows: "рисунок из whitepaper: прямое сравнение a) SimAI prediction vs b) CFD target (IsoStaticPressure на корпусе) — извлечено из PDF",
             px: "1929x359", status: acquired}
     status: candidate
 
   - id: f3-oilgas-shell-physicsnemo-ccs
-    industry: "нефтегаз (улавливание и хранение CO2)"
+    industry: "нефтегаз"
+    industry_detail: "улавливание и хранение CO2"
     phase: f3
     ai_class: примеры
     what: "Shell + NVIDIA PhysicsNeMo: ML-суррогат, обученный на выходах традиционного резервуарного симулятора, предсказывает миграцию шлейфа CO2 и рост давления для скрининга десятков тысяч конфигураций закачки."
@@ -167,14 +191,20 @@ cases:
     outcome: смешанный
     why_in_lecture: "Редкий случай, когда ограничение суррогата раскрыто самим вендором, а не внешним критиком — прямая иллюстрация «предиктора исхода»: нужна независимая проверка (детекция выбросов, сохранение массы), иначе модель не готова к реальной площадке."
     source: "https://developer.nvidia.com/blog/spotlight-shell-accelerates-co2-storage-modeling-100000x-using-nvidia-physicsnemo/"
-    image: {path: "assets/screenshots/f3-oilgas-shell-physicsnemo-ccs.png", tier: 3, source: "https://developer-blogs.nvidia.com/wp-content/uploads/2024/09/co2-storage-facility-3d-rendering-1024x576.png",
+    image: {path: "assets/screenshots/f3-oilgas-shell-physicsnemo-ccs.png", kind: evidence, tier: 1,
+            source: "https://developer-blogs.nvidia.com/wp-content/uploads/2024/09/quantitative-error-metrics-gas-saturation-pressure-buildup-plume-gas-migration-2048x1424.png",
             page: "https://developer.nvidia.com/blog/spotlight-shell-accelerates-co2-storage-modeling-100000x-using-nvidia-physicsnemo/",
-            shows: "ВЕНДОРСКАЯ 3D-визуализация объекта CO2-хранения (NVIDIA og:image) — не фото, отмечено честно; не схема собственного изготовления",
-            px: "1024x576", status: acquired}
+            shows: "рисунок из самого блога (не og:image): панель a-d — MAE по массе CO2/насыщенности газом, scatter ML-модель vs численная симуляция по миграции шлейфа (R²=0.974..0.956 по времени 20-1020 лет) и по давлению (R²=0.971..0.993) — прямое количественное сравнение суррогата и расчёта",
+            px: "2048x1424", status: acquired}
+    # ЗАМЕНА (issue #223 rework): прежняя картинка — вендорская 3D-визуализация объекта (не результат).
+    # Тот же блог-пост (developer.nvidia.com/blog/...) содержит собственный рисунок с количественными
+    # метриками ошибки — извлечён напрямую со страницы (developer-blogs.nvidia.com доступен, в
+    # отличие от blogs.nvidia.com/hpcwire, заблокированных ранее).
     status: candidate
 
   - id: f3-energy-nuclear-pinn-microreactor-safety
-    industry: "энергетика (атомная, микрореакторы)"
+    industry: "энергетика"
+    industry_detail: "атомная, микрореакторы"
     phase: f3
     ai_class: примеры
     what: "PINN-суррогат с физическими ограничениями (allocation points) оценивает ключевые параметры безопасности при переходном процессе Loss of Heat Sink в системе микрореактора."
@@ -189,7 +219,8 @@ cases:
     status: candidate
 
   - id: f3-oilgas-offshore-jacket-surrogate
-    industry: "нефтегаз (офшорные платформы)"
+    industry: "нефтегаз"
+    industry_detail: "офшорные платформы"
     phase: f3
     ai_class: примеры
     what: "RBF-суррогат заменяет повторные прогоны МКЭ при оптимизации диаметра и толщины стенки трубчатых элементов офшорной jacket-платформы по критерию минимальной массы под ограничениями предельного состояния."
@@ -197,14 +228,21 @@ cases:
     outcome: успех
     why_in_lecture: "Нефтегаз-кейс именно на суррогат вместо МКЭ с явным процентом массы — подходит на слот «суррогатная модель + контрфактуал», но нуждается в отдельной сверке первоисточника до использования числа в главе/деке."
     source: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422 ; https://www.researchgate.net/publication/367376406"
-    image: {path: "assets/screenshots/f3-oilgas-offshore-jacket-surrogate.png", tier: 1, source: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422",
+    image: {path: "assets/screenshots/f3-oilgas-offshore-jacket-surrogate.png", kind: evidence, tier: 1, source: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422",
             page: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422",
-            shows: "рисунок из статьи: Outer diameter (in) — Initial design vs Optimum design по трубчатым элементам x1/x3/x5/x7 — извлечено из PDF",
-            px: "895x521", quality: low, status: acquired}
+            shows: "Fig.5 (Outer diameter, слева) + Fig.6 (Wall thickness, справа) из той же страницы статьи, сведены в одно изображение рядом — initial design vs optimum design по всем трубчатым элементам x1-x9",
+            px: "1757x510", status: acquired}
+    # УВЕЛИЧЕНИЕ (issue #223 rework): прежний файл — только Fig.5, родной растр в PDF 895x521 (чуть
+    # ниже 1000px), апскейл запрещён. На той же странице 9 лежит Fig.6 (869x504, wall thickness,
+    # раньше не использовался) — обе фигуры отрендерены из PDF через pymupdf clip+matrix(3,3) (не
+    # апскейл, чистый рендер векторной/растровой области по её родным координатам) и сведены
+    # горизонтально в одно изображение 1757x510 — выше планки, показывает ОБА результата оптимизации
+    # (диаметр И толщина стенки), не только один. ResearchGate (367376406) — 403, недоступен.
     status: candidate
 
   - id: f3-energy-wind-blade-composite-surrogate
-    industry: "энергетика (ветрогенерация)"
+    industry: "энергетика"
+    industry_detail: "ветрогенерация"
     phase: f3
     ai_class: примеры
     what: "Суррогатные ML-модели, обученные на параметрических МКЭ-прогонах в Abaqus композитной лопасти ветротурбины 61.5 м / 5 МВт, предсказывают прогиб, индекс разрушения Цая-Ву и массу для разных укладок слоёв композита — используются для оптимизации конструкции."
@@ -219,22 +257,34 @@ cases:
     status: candidate
 
   - id: f3-energy-siemens-gamesa-wake-superres
-    industry: "энергетика (ветрогенерация, офшорный ветропарк)"
+    industry: "энергетика"
+    industry_detail: "ветрогенерация, офшорный ветропарк"
     phase: f3
     ai_class: примеры
     what: "Siemens Gamesa + NVIDIA Modulus/Omniverse: нейросетевая модель super-resolution ускоряет CFD-расчёт следа ветра (wake) для размещения турбин и wake-steering оптимизации."
     result_baseline: "Заявленное ускорение с 40 дней до 15 минут (≈4000×) против RANS/LES-расчёта на кластере из 100 CPU. ПЕРВОИСТОЧНИК (блог NVIDIA) недоступен — редиректит на лендинг-страницу; цифры получены ТОЛЬКО через пересказ в прессе (HPCwire). Vendor claim второго порядка — пересказанный, не первичный."
     outcome: "успех (vendor claim, слабый сорсинг)"
     why_in_lecture: "Яркое число для слайда, но ОБЯЗАТЕЛЬНО с пометкой «vendor claim через прессу, первоисточник не открыт» — иначе нарушает правило №2 задания (обзор/пересказ не первоисточник)."
-    source: "https://www.hpcwire.com/2022/03/22/nvidia-combines-modulus-omniverse-for-earth-2-and-other-digital-twins/ ; https://blogs.nvidia.com/blog/siemens-gamesa-nvidia-digital-twin-platform-for-scientific-computing/ (недоступен для fetch)"
-    image: {path: "assets/screenshots/f3-energy-siemens-gamesa-wake-superres.jpg", tier: 3, source: "https://www.digitalengineering247.com/images/article/Siemens_Gamesa_Turbines_and_Wind_Farm_-_Image_copy.jpg",
+    source: "https://www.hpcwire.com/2022/03/22/nvidia-combines-modulus-omniverse-for-earth-2-and-other-digital-twins/ (403) ; https://blogs.nvidia.com/blog/siemens-gamesa-wind-farms-digital-twins/ (рабочий URL — старый в этом поле был 404; открыт прямым fetch)"
+    image: {path: "assets/screenshots/f3-energy-siemens-gamesa-wake-superres.jpg", kind: texture, tier: 3,
+            source: "https://www.digitalengineering247.com/images/article/Siemens_Gamesa_Turbines_and_Wind_Farm_-_Image_copy.jpg",
             page: "https://www.digitalengineering247.com/article/nvidia-announces-digital-twin-platform-for-scientific-computing/",
-            shows: "ИЛЛЮСТРАТИВНОЕ фото офшорного ветропарка Siemens Gamesa (не визуализация wake-эффекта/результата расчёта — честно отмечено; nvidia.com/hpcwire/forbes заблокированы 403)",
+            shows: "ИЛЛЮСТРАТИВНОЕ фото реального офшорного ветропарка Siemens Gamesa (настоящая фотография турбин, не визуализация wake-поля и не результат расчёта) — честно переклассифицировано как texture, НЕ evidence: на слайде с числом (40 дней→15 минут) это изображение само по себе ничего не доказывает",
             px: "600x319", quality: low, status: acquired}
+    # ПОПЫТКА ЗАМЕНЫ (issue #223 rework) — evidence-картинка (поле скоростей/wake) НЕ НАЙДЕНА, несмотря
+    # на предметный поиск: открыт рабочий блог blogs.nvidia.com/blog/siemens-gamesa-wind-farms-digital-twins/
+    # (старый URL в source был 404) — в самом посте ровно ОДНА картинка, то же иллюстративное фото
+    # турбин, никакой wake-визуализации. Второй NVIDIA-блог про тот же анонс (hpc-software-renewable-energy)
+    # содержит графики ДРУГОГО кейса (Zenotech/SSE), не этого. docs.nvidia.com/.../turbulence_super_resolution
+    # — тот же метод (super-resolution), но другая задача (изотропная турбулентность JHTDB, не wake
+    # турбины) — не использован, не про тот же объект. HPCwire 403, Pinterest отдаёт тот же файл 600x319,
+    # Wikimedia Commons — 0 релевантных файлов, Siemens Gamesa press release — изображений нет в HTML.
+    # Честно оставлено как texture вместо подмены фактуры за evidence.
     status: candidate
 
   - id: f3-fail-pinn-cfd-barba-chuang
-    industry: "судостроение/энергетика (гидродинамика и турбулентность — фундаментальный провал, применимый к любой CFD-задаче отраслей фазы ③: корпус судна, обтекание, следы ветра)"
+    industry: "судостроение"
+    industry_detail: "гидродинамика и турбулентность; применимо и к энергетике"
     phase: f3
     ai_class: примеры
     what: "Независимый экспериментальный отчёт (SciPy 2022 / arXiv:2205.14249, Chuang & Barba) тестирует data-free PINN на двух стандартных CFD-бенчмарках: вихрь Тейлора-Грина (Re=100) и обтекание цилиндра (Re=200, классический срыв вихрей)."
@@ -242,14 +292,18 @@ cases:
     outcome: провал
     why_in_lecture: "Самый сильный и точно сорсированный провал PINN в наборе: названы авторы, baseline-решатель (PetIBM), железо (A100 vs K40), количественная ошибка (31% по Cx). Прямая иллюстрация раздела плана «хайп вокруг PINN» — вывод авторов буквально «work in progress, не готов заменить традиционные CFD-решатели»."
     source: "https://arxiv.org/abs/2205.14249 (HTML-версия с рисунками: https://arxiv.org/html/2205.14249v3) ; https://github.com/barbagroup/scipy-2022-repro-pack"
-    image: {path: "assets/screenshots/f3-fail-pinn-cfd-barba-chuang.png", tier: 2, source: "https://arxiv.org/html/2205.14249v3/cylinder-pinn-contour-t200.png",
+    image: {path: "assets/screenshots/f3-fail-pinn-cfd-barba-chuang.png", kind: evidence, tier: 2, source: "https://arxiv.org/html/2205.14249v3/cylinder-cd-cl.png",
             page: "https://arxiv.org/html/2205.14249v3",
-            shows: "рисунок из статьи: PINN-предсказание обтекания цилиндра при t=200 — стационарное поле без срыва вихрей (сам провал, визуально)",
-            px: "877x683", quality: low, status: acquired}
+            shows: "рисунок из статьи (другой, бОльшего размера, чем раньше): график Cd/Cl во времени — PetIBM (чёрный) честно развивает нарастающий периодический срыв вихрей после T≈85, PINN (красный) остаётся плоской линией навсегда — количественная версия того же провала, читается нагляднее contour-плота",
+            px: "1015x683", status: acquired}
+    # ЗАМЕНА (issue #223 rework): прежний файл (cylinder-pinn-contour-t200.png) — 877x683, чуть ниже
+    # планки 1000px. На той же странице статьи лежит cylinder-cd-cl.png (1015x683) — график Cd/Cl(T),
+    # количественная иллюстрация ТОГО ЖЕ провала (PINN не видит срыва вихрей) и выше планки.
     status: candidate
 
   - id: f3-fail-pinn-convection-reaction-diffusion
-    industry: "энергетика/нефтегаз (теплопередача и перенос — фундаментальная база расчётов этих отраслей, без привязки к компании)"
+    industry: "энергетика"
+    industry_detail: "теплопередача и перенос; применимо и к нефтегазу"
     phase: f3
     ai_class: примеры
     what: "NeurIPS 2021: систематическая характеристика режимов отказа PINN на эталонных PDE — уравнение конвекции и уравнение реакции-диффузии."
@@ -257,7 +311,7 @@ cases:
     outcome: провал
     why_in_lecture: "Второй фундаментальный провал PINN — показывает, что отказ не единичный случай (см. Barba выше), а систематически воспроизводимый результат на простых эталонных задачах. Использовать С ЯВНОЙ оговоркой о непроверенном первоисточнике до отдельной сверки."
     source: "https://proceedings.neurips.cc/paper/2021/file/df438e5206f31600e6ae4af72f2725f1-Paper.pdf"
-    image: {path: "assets/screenshots/f3-fail-pinn-convection-reaction-diffusion.png", tier: 2, source: "https://arxiv.org/html/2109.01050v2/upredicted_basic_advection_Gconstant_nu0.0_beta30.0_Nf1000_50,50,50,50,1_L1.0_seed0_source0.0_lr1.0.png",
+    image: {path: "assets/screenshots/f3-fail-pinn-convection-reaction-diffusion.png", kind: evidence, tier: 2, source: "https://arxiv.org/html/2109.01050v2/upredicted_basic_advection_Gconstant_nu0.0_beta30.0_Nf1000_50,50,50,50,1_L1.0_seed0_source0.0_lr1.0.png",
             page: "https://arxiv.org/abs/2109.01050",
             shows: "Figure 1(c) из статьи (Krishnapriyan et al., тот же NeurIPS 2021 paper, взято с arXiv HTML-версии —
                     PDF proceedings.neurips.cc не распарсился): PINN-предсказание уравнения конвекции при β=30
@@ -269,7 +323,8 @@ cases:
     status: candidate
 
   - id: f3-energy-nuclear-pinn-criticality-degradation
-    industry: "энергетика (атомная, расчёт критичности)"
+    industry: "энергетика"
+    industry_detail: "атомная, расчёт критичности"
     phase: f3
     ai_class: примеры
     what: "PINN применён к расчётам диффузии нейтронов в реакторе — задачи с фиксированным источником и k-eigenvalue (критичность)."

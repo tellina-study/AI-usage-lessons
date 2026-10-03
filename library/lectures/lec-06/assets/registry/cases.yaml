@@ -22,10 +22,16 @@ cases:
     outcome: успех
     why_in_lecture: "Кандидат на СКВОЗНУЮ ЖЕЛЕЗКУ лекции: публично документированная цепочка постановка → оптимизация → печать → испытание"
     source: "https://www.3dsystems.com/learning-center/case-studies/topology-optimization-and-dmp-combine-meet-ge-aircraft-engine-bracket"
-    image: {path: "assets/screenshots/f2-aero-ge-bracket.jpg", tier: 3, source: "https://www.3dsystems.com/sites/default/files/2017-06/frustum-finished-bracket-optimized-metal-printed.jpg",
-            page: "https://www.3dsystems.com/learning-center/case-studies/topology-optimization-and-dmp-combine-meet-ge-aircraft-engine-bracket",
-            shows: "готовый облегчённый кронштейн, напечатанный металлом (фото изделия, не рендер)",
-            px: "900x500", quality: low, status: acquired}
+    image: {path: "assets/screenshots/f2-aero-ge-bracket.png", kind: evidence, tier: 1,
+            source: "http://nimbusvault.net/publications/koala/inimpact/papers/sdm14-048.pdf",
+            page: "http://nimbusvault.net/publications/koala/inimpact/papers/sdm14-048.pdf",
+            shows: "Figure 4 из независимого академического разбора этого же конкурса (Morgan et al., Swansea University): a) результат топологической оптимизации (element density ≥0.3) и b) FEA-анализ с указанием зон высоких напряжений — показывает сам процесс оптимизации, не только готовое изделие",
+            px: "1274x541", status: acquired}
+    # ЗАМЕНА (issue #223 rework): прежний файл — фото готового изделия, 900x500 (родной размер на
+    # 3dsystems.com, крупнее не нашлось — GrabCAD-фото того же объекта тоже меньше, 624x417, Wayback).
+    # Независимая академическая статья о том же конкурсе (Swansea University case study) содержит
+    # Figure 4 — результат самой топооптимизации + FEA, 1274x541, выше планки И содержательно ближе к
+    # теме слайда (показывает вычисление, а не только печать).
     status: candidate
 
   - id: f2-aero-a320-hinge
@@ -36,10 +42,15 @@ cases:
     result_baseline: "[VFY] −64% массы против исходной конструкции — сверить с первоисточником EADS/Airbus"
     outcome: успех
     source: "[VFY] найти первоисточник EADS Innovation Works / Airbus, обзорная статья недостаточна"
-    image: {path: "assets/screenshots/f2-aero-a320-hinge.png", tier: 3, source: "http://www.topology-opt.com/wp-content/uploads/2011/05/eads.png",
+    image: {path: "assets/screenshots/f2-aero-a320-hinge.png", kind: evidence, tier: 3, source: "http://www.topology-opt.com/wp-content/uploads/2011/05/eads.png",
             page: "https://www.topology-opt.com/2011/05/additive-layer-manufactured-alm-aerospace-part/",
             shows: "реальный скриншот FEA-постпроцессора (contour plot напряжений OptiStruct) результата оптимизации петли A320, не иллюстрация своего изготовления",
             px: "654x382", quality: low, status: acquired}
+    # ПРОВЕРКА РАЗМЕРА (issue #223 rework): это РОДНОЙ полный размер файла на первоисточнике (проверено
+    # прямым скачиванием с live-сайта, не кэш/превью) — крупнее не существует. Проверены без успеха:
+    # pfonline.com PDF (тот же кейс, AWS WAF CAPTCHA-блок), altair.com resource-страница (форма лидов,
+    # прямой ссылки на PDF нет), ResearchGate figure-страница с перепечаткой того же рисунка (403),
+    # Wayback Machine (HTML заархивирован, сама картинка — нет снапшота). Апскейл не делался.
     status: candidate
 
   - id: f2-auto-gm-seat-bracket
@@ -50,7 +61,7 @@ cases:
     result_baseline: "уже разобран в нынешней главе Л6 §2.4 — числа и база там есть, перепроверить"
     outcome: успех
     source: "см. library/lectures/lec-06/chapter.md §2.4 + источники главы"
-    image: {path: "assets/screenshots/f2-auto-gm-seat-bracket.jpg", tier: 1, source: "https://d2n4wb9orp1vta.cloudfront.net/cms/brand/AM/2018-AM/0518-am-autodesk-gm.jpg",
+    image: {path: "assets/screenshots/f2-auto-gm-seat-bracket.jpg", kind: evidence, tier: 1, source: "https://d2n4wb9orp1vta.cloudfront.net/cms/brand/AM/2018-AM/0518-am-autodesk-gm.jpg",
             page: "https://www.compositesworld.com/news/gm-seat-bracket-made-with-autodesk-generative-design-software",
             shows: "фото реального сгенерированного стального кронштейна сиденья (органическая геометрия, 8 деталей в одной)",
             px: "1200x1001", status: acquired}
@@ -67,7 +78,7 @@ cases:
     outcome: смешанный
     why_in_lecture: "Фаза ④ в нынешней лекции отсутствует вообще; это основной кандидат на её ИИ-слой"
     source: "https://accscience.com/journal/MSAM/4/3/10.36922/MSAM025150022"
-    image: {path: "assets/screenshots/f4-am-cnn-powder-bed.jpg", tier: 1, source: "https://article.accscience.com/journal/MSAM/4/3/msam025150022/msam025150022_ga_6500.jpg",
+    image: {path: "assets/screenshots/f4-am-cnn-powder-bed.jpg", kind: evidence, tier: 1, source: "https://article.accscience.com/journal/MSAM/4/3/msam025150022/msam025150022_ga_6500.jpg",
             page: "https://accscience.com/journal/MSAM/4/3/10.36922/MSAM025150022",
             shows: "графический абстракт статьи: реальные снимки слоя порошка (Normal/Defects), пайплайн CNN, таблицы метрик и тестовый пример с bounding boxes дефектов",
             px: "5223x3608", status: acquired}

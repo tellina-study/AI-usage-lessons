@@ -21,6 +21,7 @@ TARGET_CASES = 40
 TARGET_VIDEOS = 14
 VIDEO_PER_SECTION_MIN = 2
 MIN_INDUSTRIES = 5
+MIN_CASES_PER_PHASE = 3   # план: 3-4 кейса на фазу; «хотя бы один успех и провал» это не гарантирует
 MAX_PER_CLASS_TOPOPT = 3
 
 
@@ -118,6 +119,15 @@ def main(lec_dir):
             problems.append(f"фаза {ph}: нет ни одного кейса с исходом «успех»")
         if not bad:
             problems.append(f"фаза {ph}: нет ни одного кейса с исходом «провал»")
+        if len(inph) < MIN_CASES_PER_PHASE:
+            problems.append(f"фаза {ph}: всего {len(inph)} кейсов, план требует не менее "
+                            f"{MIN_CASES_PER_PHASE} — «хотя бы один успех и провал» перекоса не ловит")
+
+    counts = {ph: len([c for c in cases if c.get("phase") == ph]) for ph in PHASES}
+    if counts and max(counts.values()) > 4 * max(1, min(counts.values())):
+        notes.append(f"перекос по фазам: {min(counts, key=counts.get)}={min(counts.values())} против "
+                     f"{max(counts, key=counts.get)}={max(counts.values())} — вёрстка получит "
+                     f"неравномерный материал")
 
     # --- видео по разделам ---
     print("\nВидео по разделам:")

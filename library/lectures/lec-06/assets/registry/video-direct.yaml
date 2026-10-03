@@ -1,0 +1,420 @@
+# Прямо-скачиваемые видео-кандидаты для Лекции 6 (issue #223) — второй проход.
+# Контекст: video-candidates.yaml (21 кандидат) собран без проверки скачивания;
+# при проверке выяснилось, что YouTube здесь не скачивается (yt-dlp упирается в
+# anti-bot без cookies, см. notes/mcp-limitations.md #223-3), а значит 13 из 21
+# кандидатов физически не попадут в деку. Из оставшихся 8 (включая один уже
+# прямой — f3-01) только материалы NASA имеют чистую лицензию и для аудитории,
+# и для публичного сайта (общественное достояние). При этом три раздела — f1,
+# f2, f4 — не имели НИ ОДНОГО публично-пригодного ролика, а f2/f4 это два
+# приоритетных видео всего плана.
+#
+# Этот файл — НЕ альтернативная версия video-candidates.yaml, а отдельный
+# реестр: каждая запись физически скачана и провалидирована на этой машине
+# (curl + ffprobe/ffmpeg), лицензия прочитана на странице первоисточника
+# (NASA general media guidelines либо Wikimedia Commons license statement),
+# НЕ угадана. video-candidates.yaml не тронут.
+#
+# Метод проверки: curl -sSI / curl -sSL -o <probe> для подтверждения HTTP 200
+# + Content-Type + Content-Length; затем ffprobe (через imageio_ffmpeg,
+# см. notes/mcp-limitations.md #223-1 про --break-system-packages) для
+# Duration/кодек/наличия звука; затем ffmpeg -ss <t> -frames:v 1 на несколько
+# таймкодов и визуальный просмотр кадров (Read) для выбора clip_timecode и
+# оценки poster_quality — не угадано по описанию, а реально посмотрено.
+#
+# НАРЕЗКА НЕ ВЫПОЛНЕНА. Это сборка проверенных ссылок и метаданных;
+# обрезка — отдельный проход через tools/presentation-build/make_clip.sh.
+
+meta:
+  issue: 223
+  collected_at: "2026-10-03"
+  source_file: video-candidates.yaml
+  verification_method: >
+    curl -sSI / curl -sSL -o probe.mp4 (HTTP-код, Content-Type, Content-Length
+    реально полученного файла — не предполагаемого) + ffprobe (duration, codec,
+    наличие звуковой дорожки) + ffmpeg -ss <t> -frames:v 1 на 3-5 таймкодов на
+    ролик, кадры просмотрены визуально (Read tool) для оценки poster_quality и
+    выбора clip_timecode. Лицензия прочитана на странице первоисточника,
+    цитата — дословная (поле licence_quote), не домыслена.
+  key_findings:
+    - "f4 (ПРИОРИТЕТ №1) — ЗАКРЫТ. NASA JPL PIA23972, прямой .mp4 на assets.science.nasa.gov, подтверждён curl+ffprobe, реальный кадр лазерного сплавления порошка — ровно то, что нужно разделу."
+    - "f2 (ПРИОРИТЕТ №2) — ЗАКРЫТ С ОГОВОРКОЙ. Wikimedia Commons CC0 webm, 3D-форма гнётся/формирует отверстие по итерациям topology optimization (НЕ классический SIMP-паттерн 'материал тает из блока'); длительность 8.8с — чуть короче целевых 10-20с. Это лучший найденный скачиваемый+чисто лицензированный кандидат; ни у NASA, ни у ESA/DLR/нацлабораторий прямого видео с итерациями topology optimization не нашлось (только GIF/мелкие академические анимации непригодного качества — см. notes ниже)."
+    - "Замена YouTube-NASA на прямые файлы — ЗАКРЫТА для 5 из 6 позиций (s0 ×2 клипа из одного реела, f5-01, f5-02, f6-замена); s0-03 (запасной, live-stream) признан лишним и не переносится."
+    - "f6-03 заменён НЕ тем же сюжетом: прямого файла конкретно 'NASA Now: Jet Engine Testing' (NASA Glenn PSL) в images.nasa.gov не нашлось. Вместо него — RS-25 Green Run hot-fire (NASA Stennis), тот же класс 'двигатель под нагрузкой', драматичнее и без риска talking-head, но это другая съёмка, не прямой эквивалент исходного ролика."
+    - "f1 (ПРИОРИТЕТ №4, слабейший раздел) — закрыт частично. Прямого видео 'обход изделия со штангенциркулем/лазерным сканером' в NASA-библиотеке и на Wikimedia Commons не нашлось при целевом поиске (десяток формулировок запроса). Лучшая натурная замена — JPSS-2 Atlas V Fairing Fit Check (техники физически обходят и подгоняют обтекатель) — это натурная съёмка настоящего изделия, но не буквально 'замеры', и видео в портретной ориентации (чёрные поля по бокам)."
+
+candidates:
+
+  # ---------------------------------------------------------------- f4 ---- ПРИОРИТЕТ №1 — ЗАКРЫТ
+  - id: f4-new-01
+    section: f4
+    what_shows: >
+      NASA JPL — печать металлом методом direct energy deposition: печатающая
+      головка с четырьмя соплами подаёт металлический порошок, лазер
+      расплавляет его в реальном времени над вращающейся деталью (видны
+      растущие кольцевые слои и яркое пятно сплавления). Один из нескольких
+      способов 3D-печати, применяемых в JPL (не использовался для деталей
+      ровера Perseverance).
+      ПРОСМОТРЕНО: кадры на 0:15, 0:25, 0:35 показывают чёткое яркое пятно
+      лазерного сплавления на фоне тёмной камеры, печатающую головку и
+      растущую деталь — ровно "момент сплавления, работа станка" из задания.
+    source_url: "https://www.jpl.nasa.gov/images/pia23972-video-of-3d-printing-at-jpl/"
+    verified_url: true
+    direct_file_url: "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23972/PIA23972.mp4"
+    duration_total: "50.35 с (ffprobe)"
+    clip_timecode: "0:10–0:35 — непрерывный момент сплавления, камера близко, пятно лазера стабильно видно"
+    licence_teaching: "общественное достояние (NASA/JPL-Caltech)"
+    licence_public: "общественное достояние (NASA/JPL-Caltech)"
+    poster_quality: good
+    download_verified: true
+    download_probe: "HTTP 200 · video/mp4 · 8 466 296 байт (8.07 МБ, совпадает с заявленным на странице) · ffprobe: h264 1152×864, 30fps, 30 tbr, аудио AAC 48kHz стерео присутствует, но ролик самодостаточен и без звука (визуальный процесс)"
+    licence_quote: >
+      "NASA content – images, audio, video, and media files used in the
+      rendition of 3-dimensional models, such as texture maps and polygon
+      data in any format – generally are not subject to copyright in the
+      United States." (nasa.gov/multimedia/guidelines/index.html). Кредит на
+      странице-источнике: "Credits: NASA/JPL-Caltech".
+    status: verified
+    notes: >
+      Публикация страницы — October 19, 2020. Старый прямой URL
+      photojournal.jpl.nasa.gov/archive/PIA23972.mp4 редиректит (301) на
+      science.nasa.gov/photojournal/ — РАБОЧИЙ прямой файл найден через
+      science.nasa.gov/photojournal/video-of-3d-printing-at-jpl (см.
+      direct_file_url выше). Кадр-постер на 0:20-0:25 — яркое жёлтое пятно
+      сплавления на тёмном фоне, читается само по себе, без звука понятен.
+
+  # ---------------------------------------------------------------- f2 ---- ПРИОРИТЕТ №2 — ЗАКРЫТ (с оговоркой)
+  - id: f2-new-01
+    section: f2
+    what_shows: >
+      3D topology optimization (Third Medium contact method, гиперупругие
+      материалы) — académic-анимация: 3D-деталь (похожа на изогнутый
+      кронштейн) деформируется и меняет форму по итерациям оптимизации,
+      в одном месте образуется сквозное отверстие по мере того как алгоритм
+      убирает лишний материал.
+      ПРОСМОТРЕНО: кадры на 0:02, 0:05, 0:08 показывают жёлтую 3D-форму,
+      которая явно меняется кадр за кадром (скручивается, в теле
+      образуется проём) — читается как "форма проступает/меняется по
+      итерациям", хотя это не классический SIMP-паттерн "материал тает из
+      сплошного блока" (ближе к тому, что было в f2-01/f2-02 оригинального
+      реестра).
+    source_url: "https://commons.wikimedia.org/wiki/File:3D_Topology_Optimization_with_Internal_Contact.webm"
+    verified_url: true
+    direct_file_url: "https://upload.wikimedia.org/wikipedia/commons/2/24/3D_Topology_Optimization_with_Internal_Contact.webm"
+    duration_total: "8.77 с (ffprobe) — КОРОЧЕ целевых 10-20с"
+    clip_timecode: "0:00–0:08 — весь ролик, луп можно проиграть дважды для нужной длины на показе"
+    licence_teaching: "CC0 1.0 Universal Public Domain Dedication (полностью открыто)"
+    licence_public: "CC0 1.0 Universal Public Domain Dedication (полностью открыто)"
+    poster_quality: good
+    download_verified: true
+    download_probe: "HTTP 200 · video/webm · 716 867 байт · ffprobe: vp9, 731×560, 30fps, 8.77s, БЕЗ звуковой дорожки (уже тихий)"
+    licence_quote: >
+      "This file is made available under the Creative Commons CC0 1.0
+      Universal Public Domain Dedication." (страница файла на
+      commons.wikimedia.org). Автор: AHFrederiksen.
+    status: verified
+    notes: >
+      ЧЕСТНАЯ ОГОВОРКА: это лучший найденный скачиваемый+чисто лицензированный
+      кандидат на f2, но НЕ идеальное визуальное соответствие "форма
+      проступает из заготовки" — здесь форма морфится/скручивается через
+      self-contact topology optimization, а не классическая SIMP-визуализация
+      с кубом, из которого "вытаивает" ажурная структура. Проверены
+      альтернативы: NASA — прямого видео topology optimization в
+      images.nasa.gov НЕ нашлось (есть только PDF-презентации и текстовые
+      NTRS-отчёты); оригинальный f2-03 (nTopology EXCITE bracket) — это
+      .gif с лицензией "All rights reserved", публикация под вопросом, не
+      взят; Wikimedia Commons альтернативы
+      (Topology-optimization-off-diagonal-design-evolution.gif,
+      Fluid-structure-interaction-design-evolution.gif) — тоже CC-BY-SA 4.0,
+      но это GIF 180×144 и 434×217 пикселей, абстрактные ч/б density-поля
+      (not visually compelling для слайда), при увеличении пикселизуются —
+      отвергнуты как слишком маленькие/неинформативные. Длительность 8.8с
+      короче рекомендованных 10-20с — на показе можно проиграть дважды.
+
+  # ---------------------------------------------------------------- s0 ---- замена YouTube (часть ПРИОРИТЕТА №3)
+  - id: s0-new-01
+    section: s0
+    what_shows: >
+      NASA JPL — чистая комната High Bay сборки Europa Clipper: инженеры в
+      защитных костюмах перемещают "elephant stand" (опорный стенд) с частью
+      аппарата; общий план цеха, деталь в масштабе помещения, видна галерея
+      с наблюдателями наверху.
+      ПРОСМОТРЕНО: кадр на 1:00 — отличный широкий план: сборка аппарата
+      крупным планом на платформе, инженеры в белых костюмах вокруг, видна
+      верхняя галерея с мониторами — масштаб цеха считывается сразу.
+    source_url: "https://images.nasa.gov/details-JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel"
+    verified_url: true
+    direct_file_url: "https://images-assets.nasa.gov/video/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel~large.mp4"
+    duration_total: "9:06 (полный реел; нужный клип — короткий фрагмент)"
+    clip_timecode: "0:45–1:05 — 'Europa Clipper testing the elephant stand move in a clean room at JPL' (таймкоды подтверждены встроенным титровым слайдом самого реела, см. notes)"
+    licence_teaching: "общественное достояние (NASA/JPL-Caltech), явно 'B-roll for media and public use'"
+    licence_public: "общественное достояние (NASA/JPL-Caltech), явно 'B-roll for media and public use'"
+    poster_quality: good
+    download_verified: true
+    download_probe: "HTTP 200 · video/mp4 · полный файл 350 260 650 байт (350 МБ, весь 9-мин реел) · ffprobe: h264 1920×1080, 30fps, 9:06.33, аудио AAC присутствует"
+    licence_quote: >
+      Описание реела на images.nasa.gov: "B-roll for media and public use."
+      Плюс общее "NASA content ... generally are not subject to copyright in
+      the United States" (nasa.gov/multimedia/guidelines/index.html).
+    status: verified
+    notes: >
+      ЗАМЕНЯЕТ оригинальный s0-01 (YouTube W4jZqelMQbs, тот же сюжет Europa
+      Clipper clean room, не скачивается). Реел сам по себе открывается
+      титровым слайдом с таймкод-индексом 9 сегментов (0:22-0:43 ... 7:56-9:02)
+      — это ОЧЕНЬ удобно для нарезки: таймкоды не нужно искать вживую, они
+      подписаны в самом видео. Файл большой (350 МБ за весь реел) — при
+      нарезке скачивать не весь файл, а делать `ffmpeg -ss 45 -i <url> -t 20`
+      с seek до полного скачивания (URL поддерживает Range, confirmed via
+      accept-ranges в HEAD) либо curl -r для частичной загрузки.
+
+  - id: s0-new-02
+    section: s0
+    what_shows: >
+      NASA JPL — тот же реел, другой сегмент: авионика/компьютер аппарата
+      монтируется на главный корпус в чистой комнате, видна более плотная
+      компоновка оборудования и работающие техники.
+      ПРОСМОТРЕНО: кадр на 2:00 — главный корпус аппарата с видимой
+      авионикой (красные панели), несколько техников работают вокруг на
+      подвижной платформе, вид сверху галереи с посетителями.
+    source_url: "https://images.nasa.gov/details-JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel"
+    verified_url: true
+    direct_file_url: "https://images-assets.nasa.gov/video/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel~large.mp4"
+    duration_total: "9:06 (тот же файл, другой клип)"
+    clip_timecode: "1:46–2:04 — 'Wide gallery view in a clean room at JPL of Europa Clipper moving into position' (по встроенным титрам реела)"
+    licence_teaching: "общественное достояние (NASA/JPL-Caltech)"
+    licence_public: "общественное достояние (NASA/JPL-Caltech)"
+    poster_quality: good
+    download_verified: true
+    download_probe: "тот же файл что s0-new-01, см. выше — HTTP 200 подтверждён однократно для обоих клипов"
+    licence_quote: "см. s0-new-01 (тот же источник/реел)"
+    status: verified
+    notes: >
+      ЗАМЕНЯЕТ оригинальный s0-02 (YouTube O7iwkKFAKzs, NASA Kennedy clean
+      room — другой центр NASA, но тот же визуальный сюжет "общий план
+      чистой комнаты"). Второй клип из того же реела даёт визуальное
+      разнообразие без необходимости искать второй источник. Оригинальный
+      s0-03 (YouTube nJ_D9o3Yems, отмеченный как "запасной/weak" в исходном
+      реестре) теперь избыточен — два подтверждённых клипа выше закрывают
+      раздел s0, s0-03 можно не переносить.
+
+  # ---------------------------------------------------------------- f5 ---- замена YouTube (часть ПРИОРИТЕТА №3)
+  - id: f5-new-01
+    section: f5
+    what_shows: >
+      NASA Goddard — вибрационное испытание телескопа James Webb на
+      шейкер-столе (имитация нагрузок запуска). Официальный "Social Media
+      Video" с готовыми субтитрами в кадре (например "Goddard had a special
+      vibration platform built because Webb is the largest spacecraft ever
+      tested here").
+      ПРОСМОТРЕНО: кадр на 0:02 — широкий установочный план: обёрнутый в
+      защитную плёнку телескоп на платформе под вывеской "NASA Goddard Space
+      Flight Center", техники готовят площадку. Кадр на 0:30 и 1:00 — ближе,
+      с субтитрами поверх кадра.
+    source_url: "https://svs.gsfc.nasa.gov/12546"
+    verified_url: true
+    direct_file_url: "https://svs.gsfc.nasa.gov/vis/a010000/a012500/a012546/Webb_Vibration_Testing_Social_Media_Video.mp4"
+    duration_total: "89.99 с (ffprobe)"
+    clip_timecode: >
+      0:00–0:15 — установочный план с вывеской NASA Goddard, телескоп на
+      платформе (безопасный выбор; ЕСЛИ нужен именно момент активной
+      вибрации/тряски — требуется досмотр всего ролика живьём, в этом
+      проходе не найден явный «трясущийся» кадр среди выборки на
+      2с/18с/30с/42с/50с/60с/70с/80с — похоже на reportage-монтаж с
+      подготовкой + субтитрами, а не на долгий непрерывный shake-фрагмент)
+    licence_teaching: "общественное достояние (NASA Goddard)"
+    licence_public: "общественное достояние (NASA Goddard)"
+    poster_quality: good
+    download_verified: true
+    download_probe: "HTTP 200 · video/mp4 · 115 026 893 байт (115 МБ) · ffprobe: h264 1920×1080, 29.97fps, 1:29.99, аудио AAC 48kHz стерео"
+    licence_quote: >
+      "Please give credit for this item to: NASA's Goddard Space Flight
+      Center" (svs.gsfc.nasa.gov/12546), плюс общие guidelines
+      nasa.gov/multimedia/guidelines/index.html.
+    status: verified
+    notes: >
+      ЗАМЕНЯЕТ оригинальный f5-01 (YouTube kxIJ4dJ31gg, тот же сюжет —
+      видео подтверждено oEmbed как "Vibration Testing of NASA's James Webb
+      Space Telescope"). Прямой файл — другая, более новая версия ("Social
+      Media Video") с готовыми субтитрами, что УДОБНЕЕ для требования
+      "понятен без звука": субтитры в кадре объясняют происходящее текстом.
+      115 МБ — тяжёлый файл для 90с 1080p; при нарезке достаточно забрать
+      только нужный 10-20с фрагмент через ffmpeg -ss/-t, не весь файл.
+
+  - id: f5-new-02
+    section: f5
+    what_shows: >
+      NASA Marshall — испытание до разрушения бака жидкого водорода ракеты
+      SLS (5 декабря 2019): момент разрушения — бак складывается/рвётся,
+      в кадре разлетаются обломки изоляции на фоне ночной съёмки с подсветкой
+      прожекторами.
+      ПРОСМОТРЕНО: кадры на 35с и 42с (таймштамп в кадре 12/5/2019
+      10:58:33 PM и 10:58:40 PM) — явно показывают момент разрушения: жёлтая
+      обшивка бака вздувается/скручивается, в воздухе видны десятки
+      разлетающихся фрагментов изоляции на фоне тёмного неба. Это ТОЧНО тот
+      драматичный момент, который нужен разделу ("где оно разрушилось против
+      того, где предсказал расчёт").
+    source_url: "https://images.nasa.gov/details/PD003-Test-Case-13B-4693-SE-12-05-2019"
+    verified_url: true
+    direct_file_url: "https://images-assets.nasa.gov/video/PD003-Test-Case-13B-4693-SE-12-05-2019/PD003-Test-Case-13B-4693-SE-12-05-2019~large.mp4"
+    duration_total: "45.10 с (ffprobe)"
+    clip_timecode: "0:30–0:42 — момент разрушения с разлетающимися обломками (кадр-постер на 0:35 или 0:40 — самодостаточен, читается без подписи)"
+    licence_teaching: "общественное достояние (NASA/MSFC)"
+    licence_public: "общественное достояние (NASA/MSFC)"
+    poster_quality: good
+    download_verified: true
+    download_probe: "HTTP 200 · video/mp4 · 31 352 870 байт (31.4 МБ) · ffprobe: h264 1906×1080 (DAR 953:540), 30fps, 45.10s, аудио AAC 48kHz стерео"
+    licence_quote: >
+      Общие "NASA content ... generally are not subject to copyright in the
+      United States" (nasa.gov/multimedia/guidelines/index.html). Найдено
+      через официальный NASA Image and Video Library API
+      (images-api.nasa.gov/search), nasa_id
+      PD003-Test-Case-13B-4693-SE-12-05-2019, title "Space Launch System
+      Liquid Hydrogen Tank Test (Dec 5, 2019)".
+    status: verified
+    notes: >
+      ЗАМЕНЯЕТ оригинальный f5-02 (YouTube -W5EXElmqC4, тот же тест,
+      подтверждён oEmbed как "Space Launch System Liquid Hydrogen Tank
+      Test"). ВАЖНО: это НЕ тот же файл, что msfc-011519-sls-lh2-sta-tl2
+      (nasa.gov/video-detail/...) — та ссылка показывает только погрузку
+      бака в стенд в январе 2019 (36с time-lapse, без разрушения). Нужный
+      ролик с РАЗРУШЕНИЕМ найден отдельно через images-api.nasa.gov по
+      nasa_id с датой самого теста (5 декабря 2019) — показывает именно
+      момент буста/разрыва, не подготовку.
+
+  # ---------------------------------------------------------------- f6 ---- замена слабого f6-03 (часть ПРИОРИТЕТА №3)
+  - id: f6-new-01
+    section: f6
+    what_shows: >
+      NASA Stennis — "Green Run": первый полнодлительный огневой тест всех
+      четырёх двигателей RS-25 на основной ступени ракеты SLS (18 марта
+      2021), стенд B-2. Общий план: испытательная башня с гигантским белым
+      облаком выхлопа/пара, накрывающим лес вокруг стенда.
+      ПРОСМОТРЕНО: кадры на 5:00 и 10:00 (внутри 35-минутного b-roll) —
+      монументальный план: испытательная вышка с логотипом NASA, из её
+      основания бьёт плотное белое облако пара/выхлопа, стелющееся по лесу;
+      статичный, драматичный, самодостаточный кадр.
+    source_url: "https://images.nasa.gov/details/SSC_2021-03-18_Hot_Fire_B-roll_4_Views"
+    verified_url: true
+    direct_file_url: "https://images-assets.nasa.gov/video/SSC_2021-03-18_Hot_Fire_B-roll_4_Views/SSC_2021-03-18_Hot_Fire_B-roll_4_Views~medium.mp4"
+    duration_total: "35:13 (полный b-roll; нужен короткий фрагмент)"
+    clip_timecode: "≈5:00–5:20 или ≈10:00–10:20 — установившийся огневой режим с полным облаком выхлопа (точный момент поджига не искался — требуется досмотр при нарезке, т.к. файл длинный и raw)"
+    licence_teaching: "общественное достояние (NASA/SSC)"
+    licence_public: "общественное достояние (NASA/SSC)"
+    poster_quality: good
+    download_verified: true
+    download_probe: "HTTP 200 · video/mp4 · ~medium.mp4 642 036 634 байт (642 МБ) · ffprobe: h264 1280×720, 30fps, 35:13.37, аудио AAC присутствует. Также проверен ~small.mp4 (414 МБ) и ~large.mp4 исходного SSC_2023-06-08_RS-25_Engine_Test (840 МБ, 21 мин) — все три отдают HTTP 200."
+    licence_quote: >
+      Общие "NASA content ... generally are not subject to copyright in the
+      United States" (nasa.gov/multimedia/guidelines/index.html). Найдено
+      через images-api.nasa.gov/search?q=rocket+engine+hot+fire+test.
+    status: verified
+    notes: >
+      ЭТО НЕ ПРЯМАЯ ЗАМЕНА f6-03 (которым был YouTube TcKPczKDLqc, "NASA Now:
+      Jet Engine Testing" — турбореактивный двигатель в Propulsion Systems
+      Laboratory, NASA Glenn). Прямого файла именно ТОГО ролика в
+      images.nasa.gov не нашлось — целевой поиск по "Propulsion Systems
+      Laboratory", "turbofan", "jet engine afterburner", "engine test cell"
+      результатов не дал. Вместо него предлагается другой, но тематически
+      подходящий и ВИЗУАЛЬНО СИЛЬНЕЕ исходного сюжет: RS-25 Green Run —
+      "двигатель (точнее, 4 двигателя) под нагрузкой", без риска
+      talking-head, который был явно помечен как опасность у оригинального
+      f6-03 ("высокий риск, что большая часть ролика talking-head"). Файлы
+      очень тяжёлые (640-840 МБ за десятки минут raw-съёмки) — при нарезке
+      НЕ скачивать целиком, использовать `ffmpeg -ss <t> -i <url> -t 20
+      -c copy clip.mp4` с потоковым seek (подтверждён accept-ranges у
+      S3-хостинга) либо curl -r для диапазона байт.
+
+  # ---------------------------------------------------------------- f3 ---- уже прямой, повторно подтверждён (не требовал замены)
+  - id: f3-01-recheck
+    section: f3
+    what_shows: >
+      NASA — CFD-симуляция обтекания крыла (5.2%-масштабная модель NASA High
+      Lift Common Research Model), см. исходное описание f3-01 в
+      video-candidates.yaml. Повторная проверка скачивания — файл всё ещё
+      отдаётся.
+    source_url: "https://www.nasa.gov/video-detail/fun3d-cfd-sim-wmles-5-2-scale-crmhl-video"
+    verified_url: true
+    direct_file_url: "https://www.nasa.gov/wp-content/uploads/2024/06/fun3d-cfd-sim-wmles-5-2-scale-crmhl-video.mp4"
+    duration_total: "см. video-candidates.yaml (заявлено 20 с на странице)"
+    clip_timecode: "0:00–0:20 — весь ролик"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: good
+    download_verified: true
+    download_probe: "HTTP 200 (HEAD) · content-length 109 695 592 байт (109.7 МБ — заметно больше, чем можно было бы ожидать от 'тихого 20-секундного ролика'; сам файл не выкачан полностью в этом проходе, только HEAD-проверка; при нарезке стоит дополнительно проверить ffprobe duration, т.к. байтовый размер не бьётся с ожиданием 20с при разумном битрейте)"
+    licence_quote: "общие NASA guidelines, см. другие записи этого файла"
+    status: verified
+    notes: >
+      Этот кандидат УЖЕ был прямым файлом в video-candidates.yaml (не
+      YouTube) — изменений не вносилось, только повторно подтверждено, что
+      ссылка жива. Входит в число "7 роликов NASA, пригодных для публичного
+      сайта" из вводного брифа задачи; не требовал замены YouTube→direct.
+
+  # ---------------------------------------------------------------- f1 ---- ПРИОРИТЕТ №4 — закрыт частично
+  - id: f1-new-01
+    section: f1
+    what_shows: >
+      NASA Kennedy / ULA — физическая примерка обтекателя (fairing) ракеты
+      Atlas V для миссии JPSS-2: техники в белых костюмах подходят к
+      собранному обтекателю, визуально сверяют габариты и посадку в здании
+      Astrotech на авиабазе Vandenberg. Натурная съёмка реального изделия
+      (НЕ скриншот интерфейса).
+      ПРОСМОТРЕНО: кадр на 0:10 — группа техников идёт к обтекателю,
+      видна вся высота конструкции в масштабе цеха; кадр на 0:18 — одиночный
+      техник у транспортировочной тележки рядом с обтекателем, хорошо виден
+      масштаб и детали поверхности.
+    source_url: "https://images.nasa.gov/details/KSC-20220813-MH-RNB01-0001-JPSS_2_Atlas_V_Fairing_Fit_Check_Astrotech_VSFB_WITH_SLATE-3311803"
+    verified_url: true
+    direct_file_url: "https://images-assets.nasa.gov/video/KSC-20220813-MH-RNB01-0001-JPSS_2_Atlas_V_Fairing_Fit_Check_Astrotech_VSFB_WITH_SLATE-3311803/KSC-20220813-MH-RNB01-0001-JPSS_2_Atlas_V_Fairing_Fit_Check_Astrotech_VSFB_WITH_SLATE-3311803~medium.mp4"
+    duration_total: "28.20 с (ffprobe)"
+    clip_timecode: "0:08–0:20 — техники физически обходят/примеряют обтекатель"
+    licence_teaching: "общественное достояние (NASA/KSC)"
+    licence_public: "общественное достояние (NASA/KSC)"
+    poster_quality: weak
+    download_verified: true
+    download_probe: "HTTP 200 · video/mp4 · 9 918 391 байт (9.9 МБ) · ffprobe: h264 1280×720, 30fps, 28.20s, аудио AAC присутствует. Видео СНЯТО/СМОНТИРОВАНО В ПОРТРЕТНОЙ ориентации (контент занимает центральную вертикальную полосу кадра 1280×720, по бокам чёрные поля) — при вставке в 16:9 слайд понадобится либо кроп/увеличение центральной полосы, либо принять чёрные поля по бокам."
+    licence_quote: >
+      Общие "NASA content ... generally are not subject to copyright in the
+      United States" (nasa.gov/multimedia/guidelines/index.html).
+    status: verified
+    notes: >
+      ЧЕСТНАЯ ОГОВОРКА (раздел остаётся слабейшим даже после замены):
+      это НЕ буквально "замеры штангенциркулем/лазерным сканером" из
+      задания — это физическая примерка обтекателя (fairing fit check),
+      натурная съёмка реального аэрокосмического изделия, что УЖЕ лучше
+      трёх оригинальных кандидатов f1-01/02/03 (все — скриншоты интерфейса
+      Autodesk/TechViz, недоступны для скачивания). Целевой поиск
+      ("metrology", "coordinate measuring machine", "laser scanner",
+      "caliper measurement", "walkdown inspection", "CMM arm" и другие
+      формулировки) в images-api.nasa.gov И на Wikimedia Commons НЕ дал ни
+      одного видео с буквальным сюжетом "обход изделия с измерительным
+      инструментом". poster_quality=weak из-за портретной обрезки кадра
+      (чёрные поля) — на статичном постере это будет заметно. Если
+      владелец сочтёт этот кандидат недостаточным — f1 остаётся
+      незакрытым разделом, альтернативы не найдено в рамках этого прохода.
+
+not_found:
+  - section: f1
+    reason: >
+      Буквальный сюжет "обход изделия, замеры на натуре" (инженер с
+      штангенциркулем / CMM-рукой / лазерным сканером вокруг детали) не
+      нашёлся НИ в NASA Image and Video Library (images-api.nasa.gov,
+      опробовано ~15 формулировок запроса), НИ на Wikimedia Commons, НИ в
+      открытых источниках ESA/DLR через WebSearch. f1-new-01 выше — лучшая
+      найденная натурная замена (fairing fit check), но не буквальное
+      соответствие. Раздел остаётся слабейшим по качеству медиа.
+  - section: f2
+    reason: >
+      Классический визуал "материал тает из сплошного блока, обнажая
+      силовые линии" (SIMP-паттерн) НЕ нашёлся как прямо скачиваемое видео
+      ни у NASA (только PDF/NTRS-отчёты и .gif с неясной лицензией у
+      nTopology), ни у вендоров (Autodesk/Siemens — только YouTube). Взят
+      CC0 webm с визуально другим (но тоже topology optimization) сюжетом —
+      см. f2-new-01 и его честную оговорку.
+  - section: f6
+    reason: >
+      Точный прямой эквивалент оригинального f6-03 (NASA Glenn "NASA Now:
+      Jet Engine Testing", турбореактивный двигатель в Propulsion Systems
+      Laboratory) не найден в images.nasa.gov — целевой поиск по "PSL",
+      "turbofan", "jet engine afterburner" результатов не дал. Закрыто
+      заменой на другой сюжет той же категории (RS-25 hot fire, см.
+      f6-new-01) — не 1:1 замена, а усиление того же смыслового места в деке.

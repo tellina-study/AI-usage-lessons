@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Проверка реестра медиа-библиотеки лекции против ограничений плана.
+
+Зачем: самоотчёт субагента «собрано 12 кейсов, 4 провала» не принимается за
+верификацию (CLAUDE.md § 3.7). Этот скрипт пересчитывает всё сам по файлам.
+
+Запуск:  python3 tools/lecture-production/validate_media_registry.py library/lectures/lec-06
+Выход:   0 — все проверки пройдены; 1 — есть нарушения (перечислены).
+"""
+import sys, glob, os
+import yaml
+
+REQUIRED_CASE = ["id", "industry", "phase", "ai_class", "what",
+                 "result_baseline", "outcome", "source", "image", "status"]
+REQUIRED_VIDEO = ["id", "section", "what_shows", "source_url",
+                  "licence_teaching", "licence_public", "status"]
+SECTIONS = ["s0", "f1", "f2", "f3", "f4", "f5", "f6"]
+PHASES = ["f1", "f2", "f3", "f4", "f5", "f6"]
+
+TARGET_CASES = 40
+TARGET_VIDEOS = 14
+VIDEO_PER_SECTION_MIN = 2
+MIN_INDUSTRIES = 5
+MAX_PER_CLASS_TOPOPT = 3
+
+
+def load_all(pattern, key):
+    items, files = [], sorted(glob.glob(pattern))
+    for f in files:
+        try:
+            doc = yaml.safe_load(open(f)) or {}
+        except yaml.YAMLError as e:
+            print(f"  ПАРСИНГ СЛОМАН: {f}: {e}")
+            continue
+        got = doc.get(key) or []
+        for it in got:
+            it["_file"] = os.path.basename(f)
+        items += got
+    return items, files
+
+
+def main(lec_dir):
+    reg = os.path.join(lec_dir, "assets", "registry")
+    problems, notes = [], []
+
+    cases, cfiles = load_all(os.path.join(reg, "cases*.yaml"), "cases")
+    videos, vfiles = load_all(os.path.join(reg, "video*.yaml"), "videos")
+
+    print(f"Файлы кейсов: {[os.path.basename(f) for f in cfiles]}")
+    print(f"Файлы видео:  {[os.path.basename(f) for f in vfiles]}")
+    print(f"\nКейсов: {len(cases)} (цель {TARGET_CASES})")
+    print(f"Видео:  {len(videos)} (цель {TARGET_VIDEOS})")
+
+    # --- поля ---
+    for c in cases:
+        miss = [f for f in REQUIRED_CASE if f not in c or c[f] in (None, "")]
+        if miss:
+            problems.append(f"кейс {c.get('id','<без id>')} ({c.get('_file')}): нет полей {miss}")
+    for v in videos:
+        miss = [f for f in REQUIRED_VIDEO if f not in v or v[f] in (None, "")]
+        if miss:
+            problems.append(f"ролик {v.get('id','<без id>')} ({v.get('_file')}): нет полей {miss}")
+
+    # --- дубли id ---
+    for label, items in (("кейсов", cases), ("роликов", videos)):
+        seen = {}
+        for it in items:
+            i = it.get("id")
+            if i in seen:
+                problems.append(f"дубль id среди {label}: {i} ({seen[i]} и {it.get('_file')})")
+            seen[i] = it.get("_file")
+
+    # --- количество ---
+    if len(cases) < TARGET_CASES:
+        notes.append(f"кейсов {len(cases)} из {TARGET_CASES} — добор нужен")
+    if len(videos) < TARGET_VIDEOS:
+        notes.append(f"роликов {len(videos)} из {TARGET_VIDEOS} — добор нужен")
+
+    # --- отрасли ---
+    inds = sorted({c.get("industry") for c in cases if c.get("industry")})
+    print(f"\nОтрасли ({len(inds)}): {', '.join(inds) if inds else '—'}")
+    if len(inds) < MIN_INDUSTRIES:
+        problems.append(f"отраслей {len(inds)}, нужно не менее {MIN_INDUSTRIES}")
+
+    # --- класс: лимит на топологическую оптимизацию ---
+    topopt = [c for c in cases
+              if "топологическ" in str(c.get("what", "")).lower()
+              or "topology" in str(c.get("what", "")).lower()]
+    print(f"Кейсов про топологическую оптимизацию: {len(topopt)} (лимит {MAX_PER_CLASS_TOPOPT})")
+    if len(topopt) > MAX_PER_CLASS_TOPOPT:
+        problems.append(f"топологическая оптимизация {len(topopt)} кейсов — лимит {MAX_PER_CLASS_TOPOPT}, "
+                        f"лишние: {[c['id'] for c in topopt[MAX_PER_CLASS_TOPOPT:]]}")
+
+    # --- по фазам: успех И провал ---
+    print("\nПо фазам (успех / провал / всего):")
+    for ph in PHASES:
+        inph = [c for c in cases if c.get("phase") == ph]
+        ok = [c for c in inph if c.get("outcome") == "успех"]
+        bad = [c for c in inph if c.get("outcome") == "провал"]
+        print(f"  {ph}: {len(ok)} / {len(bad)} / {len(inph)}")
+        if not ok:
+            problems.append(f"фаза {ph}: нет ни одного кейса с исходом «успех»")
+        if not bad:
+            problems.append(f"фаза {ph}: нет ни одного кейса с исходом «провал»")
+
+    # --- видео по разделам ---
+    print("\nВидео по разделам:")
+    for s in SECTIONS:
+        ins = [v for v in videos if v.get("section") == s]
+        pub = [v for v in ins if v.get("licence_public") not in (None, "", "неясно")]
+        print(f"  {s}: {len(ins)} (с разобранной публичной лицензией: {len(pub)})")
+        if len(ins) < VIDEO_PER_SECTION_MIN:
+            problems.append(f"раздел {s}: роликов {len(ins)}, нужно не менее {VIDEO_PER_SECTION_MIN}")
+
+    # --- статусы ---
+    cand = [c for c in cases if c.get("status") == "candidate"]
+    print(f"\nКейсов со статусом candidate (числа НЕ сверены, в деку не идут): {len(cand)} из {len(cases)}")
+    noimg = [c for c in cases
+             if not isinstance(c.get("image"), dict) or not c["image"].get("path")]
+    print(f"Кейсов без добытого изображения: {len(noimg)}")
+
+    print("\n" + "=" * 60)
+    if problems:
+        print(f"НАРУШЕНИЙ: {len(problems)}")
+        for p in problems:
+            print(f"  ✗ {p}")
+    else:
+        print("Нарушений нет.")
+    if notes:
+        print(f"\nНедоборы (не нарушения, а план работ): {len(notes)}")
+        for n in notes:
+            print(f"  · {n}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print(__doc__)
+        sys.exit(2)
+    sys.exit(main(sys.argv[1]))

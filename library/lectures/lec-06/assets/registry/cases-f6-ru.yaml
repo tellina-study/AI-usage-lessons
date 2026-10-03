@@ -50,10 +50,11 @@ cases:
       пример вендорского анонса без количественного результата — методический урок про vendor claim без базы.
     marketing_substitution: false
     source: "https://www.rolls-royce.com/media/press-releases/2018/06-02-2018-rr-intelligentengine-driven-by-data.aspx"
-    image:
-      url: "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_1000_(7976551649).jpg"
-      tier: 2   # Wikipedia/Commons
-      status: not_acquired
+    image: {path: "assets/screenshots/f6-aero-rr-intelligentengine.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Rolls-Royce_Trent_1000_(7976551649).jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_1000_(7976551649).jpg",
+            shows: "двигатель Rolls-Royce Trent 1000 на крыле самолёта крупным планом (не кадр из телеметрии/мониторинга — иллюстрация изделия)",
+            px: "3484x2430", status: acquired}
     status: candidate
 
   - id: f6-elevator-otis-one
@@ -77,10 +78,11 @@ cases:
       числом, эффективность — не подтверждена числом. Полезная пара для критического чтения вендорских пресс-релизов.
     marketing_substitution: false
     source: "https://www.prnewswire.com/news-releases/otis-launches-otis-one-iot-service-solution-for-the-worlds-largest-elevator-service-network-300643104.html"
-    image:
-      url: "https://commons.wikimedia.org/wiki/File:Otis_Elevator.jpg"
-      tier: 2
-      status: not_acquired
+    image: {path: "assets/screenshots/f6-elevator-otis-one.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Otis_Elevator.jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Otis_Elevator.jpg",
+            shows: "дверцы лифта Otis крупным планом (генерическая иллюстрация изделия, не конкретно платформа ONE)",
+            px: "1024x768", quality: low, status: acquired}
     status: candidate
 
   - id: f6-heavy-cat-helios
@@ -105,10 +107,11 @@ cases:
       методическим паттерном: инфраструктура телеметрии количественно подтверждена, эффективность — нет.
     marketing_substitution: false
     source: "https://www.prnewswire.com/news-releases/caterpillar-teams-with-nvidia-to-revolutionize-heavy-industry-with-physical-ai-and-robotics-302655427.html"
-    image:
-      url: "https://commons.wikimedia.org/wiki/File:Caterpillar_330_Excavator.jpg"
-      tier: 2
-      status: not_acquired
+    image: {path: "assets/screenshots/f6-heavy-cat-helios.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_330_Excavator.jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Caterpillar_330_Excavator.jpg",
+            shows: "экскаватор Caterpillar 330 на стройплощадке (генерическая иллюстрация техники, не кадр интерфейса Helios)",
+            px: "5479x3653", status: acquired}
     status: candidate
 
   - id: f6-ru-kamaz-fleetly-telematics
@@ -136,10 +139,11 @@ cases:
       «аналитика» ≠ подтверждённый обученный ИИ. Граница с Л12 соблюдена явно — это телематика ИЗДЕЛИЯ
       (грузовика) у клиента-перевозчика, а не станка на территории КАМАЗ.
     source: "https://www.comnews.ru/content/246636/2026-07-29/2026-w31/1010/t2-pomozhet-kamazu-avtomatizirovat-kontrol-avtoparka"
-    image:
-      url: "https://commons.wikimedia.org/wiki/Category:KamAZ-5410"
-      tier: 2
-      status: not_acquired
+    image: {path: "assets/screenshots/f6-ru-kamaz-fleetly-telematics.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Auto_KamAZ-65117_Moscow_Rudnevoy_Street_%D0%9C712%D0%A3%D0%9D197_2024-10_036.JPG",
+            page: "https://commons.wikimedia.org/wiki/Category:KamAZ-65117",
+            shows: "современный грузовик КАМАЗ-65117 на дороге в Москве (2024) — регистр указывал на категорию устаревшей модели KamAZ-5410 (1970-80е), заменено на актуальную модель того же класса",
+            px: "3872x2592", status: acquired}
     status: candidate
 
   - id: f6-ru-esp-pump-overfit-habr
@@ -166,10 +170,11 @@ cases:
       и единственный в этом реестре кейс с честно описанным ПУТЁМ от провала к частичному исправлению,
       а не только с финальной цифрой.
     source: "https://habr.com/ru/articles/650829/"
-    image:
-      url: "https://habrastorage.org/r/w1560/getpro/habr/upload_files/0d4/48c/08f/0d448c08f538ed7a6ab03a1f5f6992d0.png"
-      tier: 1   # og:image / первая иллюстрация статьи
-      status: not_acquired
+    image: {path: "assets/screenshots/f6-ru-esp-pump-overfit-habr.png", tier: 1,
+            source: "https://habrastorage.org/r/w1560/getpro/habr/upload_files/0d4/48c/08f/0d448c08f538ed7a6ab03a1f5f6992d0.png",
+            page: "https://habr.com/ru/articles/650829/",
+            shows: "гистограмма распределения значений признаков по годам (2019/2020/2021) из статьи автора — иллюстрирует дрейф данных между периодами",
+            px: "646x508", quality: low, status: acquired}
     status: candidate
 
   - id: f6-aero-acms-rare-failure-imbalance
@@ -200,10 +205,11 @@ cases:
       Правильная альтернатива/дополнение — классический reliability engineering (RUL-оценка по физике
       деградации) как независимая проверка редких случаев, не замена модели большей моделью.
     source: "https://link.springer.com/article/10.1007/s00521-022-07167-8 (абстракт; полный текст — paywall, см. также https://www.researchgate.net/publication/359536415)"
-    image:
-      url: "https://commons.wikimedia.org/wiki/Category:Aircraft_maintenance"
-      tier: 6   # поиск изображений — конкретный файл не выбран, см. [VFY] ниже
-      status: not_acquired
+    image: {path: "assets/screenshots/f6-aero-acms-rare-failure-imbalance.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Aircraft_Maintenance,_AMN,_Teuge_Airport.jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Aircraft_Maintenance,_AMN,_Teuge_Airport.jpg",
+            shows: "техники выполняют обслуживание двигателя/винта самолёта (Cessna Caravan) в ангаре — генерическая иллюстрация темы обслуживания, не кадр из ACMS-журнала",
+            px: "3264x2448", status: acquired}
     status: candidate
 
   # ============================= РФ-КОНТУР (ФАЗЫ ①, ②, ④) =============================
@@ -233,10 +239,11 @@ cases:
       обзорного) документированного провала именно на отечественном инструменте, не на подмене понятий —
       здесь ИИ (LLM-агент) реально участвовал и реально ошибся.
     source: "https://habr.com/ru/articles/1041530/"
-    image:
-      url: "https://habrastorage.org/r/w1560/getpro/habr/upload_files/f34/b18/135/f34b181356c568a02be10265d7ef2824.png"
-      tier: 1
-      status: not_acquired
+    image: {path: "assets/screenshots/f2-ru-tflex-llm-agent-hallucination.png", tier: 1,
+            source: "https://habrastorage.org/r/w1560/getpro/habr/upload_files/642/7d3/60d/6427d360dfa12915b0a8cd160d90951b.png",
+            page: "https://habr.com/ru/articles/1041530/",
+            shows: "скриншот интерфейса T-FLEX CAD: 2D чертёж детали слева и 3D модель справа — реальный кадр из статьи (не og:image-мем, который стоял по исходной ссылке реестра)",
+            px: "1560x585", status: acquired}
     status: candidate
 
   - id: f1-ru-oak-tflex-rm-labse
@@ -263,10 +270,11 @@ cases:
       о которой предупреждает § Baseline/Counterfactual Mandate плана Л6: цифра «150%» без знаменателя
       бесполезна.
     source: "https://www.tflex.ru/about/publications/detail/index.php?ID=5268"
-    image:
-      url: "https://www.tflex.ru/upload/iblock/f90/vqxahuxcs92dgq9rx98ta9bzfff0bpoz/"
-      tier: 3   # пресс/вендорская публикация — баннер статьи (кириллическое имя файла, см. [VFY])
-      status: not_acquired
+    image: {path: "assets/screenshots/f1-ru-oak-tflex-rm-labse.png", tier: 3,
+            source: "https://www.tflex.ru/img/news/sig0823ai/3.png",
+            page: "https://www.tflex.ru/about/publications/detail/index.php?ID=5268",
+            shows: "реальный скриншот T-FLEX RM: таблица сравнения требований с коэффициентом подобия LaBSE (0-0.98) подсвеченными различиями формулировок",
+            px: "1287x736", status: acquired}
     status: candidate
 
   - id: f1-ru-nanosoft-nsr-specification
@@ -292,10 +300,8 @@ cases:
       кейсов в реестре системно показывает, что это не единичная небрежность одного вендора, а общий
       формат РФ-пресс-релизов 2025–2026 про ИИ в проектировании.
     source: "https://habr.com/ru/companies/nanosoft/articles/954112/"
-    image:
-      url: "https://habrastorage.org/r/w1560/getpro/habr/upload_files/6aa/448/89e/6aa44889eff787684614e2bc850c22ff.png"
-      tier: 1
-      status: not_acquired
+    image: {path: null, tier: null, status: not_acquired,
+            reason: "og:image статьи — командное фото сотрудников Нанософт на конференции (не показывает продукт). Внутри статьи других иллюстраций нет. Официальная страница продукта nanocad.ru/products/nsr-specification/nsr-modul-semanticheskogo-poiska/ содержит только обобщённую стилизованную 3D-иконку с подписью AI — отклонена правилом 1 (запрет обобщённых ИИ-визуалов). Реального скриншота интерфейса не найдено."}
     status: candidate
 
   - id: f4-ru-odk-pd8-blade-vision
@@ -324,10 +330,11 @@ cases:
       что и в проектировании: признак 2 предиктора («кто проверяет») здесь неоднозначен и стоит разбора
       на слайде.
     source: "https://metallicheckiy-portal.ru/news/2026/6/13/odk_vnedrila_ii_dla_kontrola_lopatok_dvigatela_pd-8 (со ссылкой на пресс-службу ОДК)"
-    image:
-      url: "https://metallicheckiy-portal.ru/imguser/2026/6/6_13203_263999_b.jpg"
-      tier: 3
-      status: not_acquired
+    image: {path: "assets/screenshots/f4-ru-odk-pd8-blade-vision.jpg", tier: 3,
+            source: "https://metallicheckiy-portal.ru/imguser/2026/6/6_13203_263999_b.jpg",
+            page: "https://metallicheckiy-portal.ru/news/2026/6/13/odk_vnedrila_ii_dla_kontrola_lopatok_dvigatela_pd-8",
+            shows: "роботизированный манипулятор выполняет прецизионную операцию над лотком мелких деталей (иллюстрация статьи)",
+            px: "800x538", quality: low, status: acquired}
     status: candidate
 
   - id: f4-ru-odk-powder-am-quality
@@ -350,10 +357,12 @@ cases:
       РФ, аддитивные технологии, тема прямо перекликается с планом Л6 (контроль печати металлом). Требует
       повторного сбора прежде чем использоваться.
     source: "https://www.uecrus.com/press/odk-nachala-otsenivat-kachestvo-poroshkov-dlya-3d-pechati-s-pomoshchyu-ii/"
-    image:
-      url: null
-      tier: null
-      status: not_acquired
+    image: {path: "assets/screenshots/f4-ru-odk-powder-am-quality.jpg", tier: 3,
+            source: "https://www.uecrus.com/upload/medialibrary/367/50ksh6rpnnl0w19tb7y1blc0uvofor8k/Neyrosetevaya-model-avtomaticheski-formiruet-dannye-dlya-dopuska-metallicheskikh-poroshkov-k-proizvodstvu-izdeliy-v-TSAT.jpg",
+            page: "https://www.uecrus.com/press/odk-nachala-otsenivat-kachestvo-poroshkov-dlya-3d-pechati-s-pomoshchyu-ii/",
+            shows: "инженер у монитора с СЭМ-снимком (растровый электронный микроскоп) частиц металлического порошка — реальная иллюстрация статьи",
+            px: "1024x611", status: acquired,
+            note: "SSL-ошибка из реестра обойдена через curl -k (просроченный/неверный сертификат сайта, не блокировка контента)"}
     status: candidate
 
   - id: f2-ru-nornickel-generative-design-buildings
@@ -384,10 +393,11 @@ cases:
       АСКОН/АПМ FEM в §2.5 главы), но образцовый кейс на тему «внутренний самоотчёт ≠ независимая
       верификация»: пять эффектных цифр без указания денежной базы и без второго независимого подтверждения.
     source: "https://www.comnews.ru/digital-economy/content/245309/2026-05-15/2026-w20/1012/nornikel-vnedryaet-generativnyy-ii-promyshlennoe-proektirovanie"
-    image:
-      url: "https://commons.wikimedia.org/wiki/File:Norilsk_Nickel_plant_in_Monchegorsk.jpg"
-      tier: 2
-      status: not_acquired
+    image: {path: "assets/screenshots/f2-ru-nornickel-generative-design-buildings.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Norilsk_Nickel_plant_in_Monchegorsk.jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Norilsk_Nickel_plant_in_Monchegorsk.jpg",
+            shows: "промышленная площадка Норникеля в Мончегорске — реальный завод компании, не кадр интерфейса генеративного проектирования",
+            px: "2200x1125", status: acquired}
     status: candidate
 
   - id: f2-ru-severstal-proekt-ai-revizor
@@ -418,10 +428,11 @@ cases:
       опровергнуть — сама эта неопределённость (вендор не говорит, что внутри) является частью учебного
       кейса о том, как читать подобные пресс-релизы.
     source: "https://cio.osp.ru/news/160926-Severstal-Proekt-vnedril-II-na-vseh-etapah-proektirovaniya"
-    image:
-      url: null
-      tier: 6
-      status: not_acquired
+    image: {path: "assets/screenshots/f2-ru-severstal-proekt-ai-revizor.jpg", tier: 3,
+            source: "https://www.osp.ru//FileStorage/DOCUMENTS_ILLUSTRATIONS/(13270)/13270270/i_800.jpg",
+            page: "https://cio.osp.ru/news/160926-Severstal-Proekt-vnedril-II-na-vseh-etapah-proektirovaniya",
+            shows: "металлоконструкции промышленной стройплощадки (og:image статьи) — генерическая иллюстрация промышленного строительства, не скриншот AI-Ревизора",
+            px: "600x400", quality: low, status: acquired}
     status: candidate
 
   - id: f1-ru-rosatom-npp-requirements-llm
@@ -448,10 +459,8 @@ cases:
       паттерн нехватки базы, что и у остальных РФ generative-AI кейсов этого реестра — системная, не
       случайная черта публикаций 2025–2026 годов.
     source: "https://rosatom.ru/press_center/news/v-rosatome-nauchili-iskusstvennyy-intellekt-pomogat-v-sbore-trebovaniy-dlya-stroitelstva-novykh-aes/"
-    image:
-      url: null
-      tier: 6
-      status: not_acquired
+    image: {path: null, tier: null, status: not_acquired,
+            reason: "страница-первоисточник не содержит ни og:image, ни content-изображения (проверено по сырому HTML — тег <img> на странице пустой). Тема (NLP-анализ нормативных документов) не даёт честной фотографической иллюстрации без обобщённого ИИ-визуала — решено не подменять."}
     status: candidate
 
   # ============================= ОТКЛОНЁННЫЕ КЕЙСЫ =============================
@@ -486,6 +495,10 @@ cases:
 # - Количественная база (точный % / денежный эффект) подтверждена вторым независимым источником НИ ДЛЯ ОДНОГО
 #   кейса этого файла — все 14 позиций требуют отдельного прохода сверки (status: candidate) перед главой/декой,
 #   как и предписывает README реестра.
-# - Изображения: ни одно не скачано (по правилу "Ссылка на изображение, не скачивай"); несколько полей image.url
-#   указывают на страницу/категорию Wikimedia Commons, а не на один конкретный файл (f6-aero-acms-rare-failure-imbalance,
-#   f6-ru-kamaz-fleetly-telematics) — конкретный файл предстоит выбрать на этапе вёрстки.
+# - Изображения (обновлено issue #223, проход добычи): 12 из 14 кейсов закрыты реальными изображениями
+#   (assets/screenshots/<id>.*, + <id>.url с адресом первоисточника картинки). Не закрыто: f1-ru-nanosoft-nsr-specification
+#   (на странице только командное фото/обобщённая ИИ-иконка, реального скриншота продукта не найдено),
+#   f1-ru-rosatom-npp-requirements-llm (у первоисточника нет ни одной иллюстрации). Подробности и причины —
+#   в поле image.reason у каждого из этих двух кейсов. Несколько изображений ниже 1000px по широкой стороне
+#   помечены quality: low (f6-elevator-otis-one, f6-ru-esp-pump-overfit-habr, f4-ru-odk-pd8-blade-vision,
+#   f2-ru-severstal-proekt-ai-revizor) — это лучшее найденное при реальной проверке содержимого, не непроверенная заглушка.

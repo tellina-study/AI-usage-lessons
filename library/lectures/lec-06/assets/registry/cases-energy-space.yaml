@@ -31,7 +31,11 @@ cases:
     candidate_for: contrast_object
     why_in_lecture: "Сильный кандидат на фазу ② контрастного объекта (лопатка ГТД): реальный консорциум GE Gas Power + университет, рецензируемая публикация с цифрой точности, а НЕ только пресс-релиз. Хорошо показывает разницу между проверенным лабораторным результатом (>90% точность на тестовых случаях) и неподтверждённым бизнес-обещанием (30–50% цикла) — ровно материал для признака 2 предиктора «есть ли независимая проверка»"
     source: "https://www.ge.com/news/press-releases/ge-integrating-ai-to-enable-performance-informed-gas-turbine-inverse-design ; https://asmedigitalcollection.asme.org/mechanicaldesign/article/144/2/021706/1119286/Inverse-Aerodynamic-Design-of-Gas-Turbine-Blades"
-    image: {path: null, tier: 3, status: not_acquired}
+    image: {path: "assets/screenshots/e-f2-ge-proml-ideas-blade.png", tier: 3,
+            source: "https://www.ge.com/news/sites/default/files/2020-06/cfd-based_model_1.png",
+            page: "https://www.ge.com/news/press-releases/ge-integrating-ai-to-enable-performance-informed-gas-turbine-inverse-design",
+            shows: "CFD-визуализация поля течения рядом с 3D-моделью лопатки турбины — иллюстрация пресс-релиза GE",
+            px: "585x363", quality: low, status: acquired}
     status: candidate
 
   - id: e-f2-turbine-cooling-cgan
@@ -45,7 +49,11 @@ cases:
     candidate_for: contrast_object
     why_in_lecture: "Фаза ② контрастного объекта: внутреннее охлаждение лопатки — учебный пример связанной физики «прочность+тепло+поток» в одном изделии. Результат пока лабораторный (проверка на тестовом наборе CFD-расчётов, не на реальном стенде) — хороший материал для границы «суррогат точен внутри набора, на котором обучен»"
     source: "https://www.sciencedirect.com/science/article/abs/pii/S0017931022006196 (ScienceDirect, рецензируемая статья) — первоисточник, не обзор; [VFY] авторы и институт"
-    image: {path: null, tier: 6, status: not_acquired}
+    image: {path: "assets/screenshots/e-f2-turbine-cooling-cgan.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/2013-09-18_TrentTurbineBlades.jpg",
+            page: "https://commons.wikimedia.org/wiki/File:2013-09-18_TrentTurbineBlades.jpg",
+            shows: "крупный план лопаток газовой турбины Rolls-Royce Trent с отверстиями плёночного охлаждения — генерическая иллюстрация темы охлаждения, не кадр из cGAN-статьи",
+            px: "4523x3121", status: acquired}
     status: candidate
 
   - id: e-f6-turbine-blade-creep-rul
@@ -59,7 +67,11 @@ cases:
     candidate_for: contrast_object
     why_in_lecture: "Фаза ⑥ контрастного объекта + прямая иллюстрация признака 5 предиктора: прогноз остаточного ресурса крайне чувствителен к точности входных данных о реальном режиме эксплуатации; модель, обученная на одном профиле нагрузки, будет уверенно неверна на другом. 3%→80% — наглядная пара для слайда «малая причина → большое следствие», даже если сам пример не про ИИ впрямую — это объясняет, ПОЧЕМУ RUL-модели так хрупки"
     source: "[VFY] требуется первоисточник (встречается в компиляции нескольких обзоров ScienceDirect/MDPI по creep-fatigue RUL турбинных лопаток), не использовать до нахождения первичного расчёта"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/e-f6-turbine-blade-creep-rul.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Repair_process_for_a_V2500_high-pressure_turbine_guide_vane_(9).jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Repair_process_for_a_V2500_high-pressure_turbine_guide_vane_(9).jpg",
+            shows: "направляющая лопатка турбины V2500 с перфорацией плёночного охлаждения крупным планом — генерическая иллюстрация турбинной лопатки, не конкретно модель из creep/RUL-источника (сам источник ещё не найден, см. [VFY])",
+            px: "2718x2041", status: acquired}
     status: candidate
 
   - id: e-f6-deepmind-wind-forecast
@@ -73,7 +85,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Чистый пример фазы ⑥ (эксплуатация уже построенного актива) с измеримым результатом и явным контрфактуалом (с/без заявок на сутки вперёд) — редкость для реестра. Первоисточник — собственный блог Google/DeepMind, не обзор"
     source: "https://blog.google/innovation-and-ai/products/machine-learning-can-boost-value-wind-energy/"
-    image: {path: null, tier: 1, status: not_acquired}
+    image: {path: "assets/screenshots/e-f6-deepmind-wind-forecast.jpg", tier: 1,
+            source: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ML_Wind_Power-hero.width-1300.jpg",
+            page: "https://blog.google/innovation-and-ai/products/machine-learning-can-boost-value-wind-energy/",
+            shows: "ветропарк на холмах — hero-иллюстрация собственного блога Google/DeepMind к этой публикации",
+            px: "1300x703", status: acquired}
     status: candidate
 
   - id: e-f6-siemens-gamesa-pythia
@@ -87,7 +103,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Хороший парный пример к DeepMind: тот же класс задачи (вибрационная диагностика энергооборудования), но источник — вендорская брошюра, а не независимая публикация. Явная пометка vendor claim по правилу 3"
     source: "https://assets.siemens-energy.com/dam/1ca58c52-4ecd-419b-884d-b15400fb1cf4/siemens-gamesa-service-diagnostic-services-Vibration-Diagnostics-brochure-pdf_Original%20file.pdf (vendor claim)"
-    image: {path: null, tier: 6, status: not_acquired}
+    image: {path: "assets/screenshots/e-f6-siemens-gamesa-pythia.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Siemens_Gamesa_SG6.6-155_wind_turbine_nacelle_in_Nortorf_(Wilstermarsch).jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Siemens_Gamesa_SG6.6-155_wind_turbine_nacelle_in_Nortorf_(Wilstermarsch).jpg",
+            shows: "гондола ветротурбины Siemens Gamesa с фирменной надписью на опоре — реальная турбина вендора, не конкретно та, что оснащена Pythia",
+            px: "4928x3264", status: acquired}
     status: candidate
 
   - id: e-f6-wind-icing-false-alarm
@@ -101,7 +121,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Если подтвердится, что 26,8% — это именно режим, не покрытый обучающими данными нормальной эксплуатации (не обледенение), это прямой пример сквозной темы участка: модель уверенно сигналит там, где её не учили. До подтверждения — не ставить в деку, использовать как наводку для Phase 0 по провалу фазы ⑥"
     source: "https://www.scribd.com/document/642006588/Untitled (конференция AUTEEE 2019); [VFY] найти оригинал IEEE Xplore, не Scribd-копию"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/e-f6-wind-icing-false-alarm.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Ice-at-rotor-blade-of-wind-turbine.jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Ice-at-rotor-blade-of-wind-turbine.jpg",
+            shows: "обледенение лопасти ветротурбины крупным планом — честная фотоиллюстрация физического явления, не кадр из статьи AUTEEE 2019 (та не доступна без Scribd)",
+            px: "1920x1056", status: acquired}
     status: candidate
 
   - id: e-f6-ge-predix-failure
@@ -115,7 +139,8 @@ cases:
     candidate_for: null
     why_in_lecture: "ВАЖНАЯ ОГОВОРКА для фактчекера: это провал в основном СТРАТЕГИЧЕСКИЙ/внедренческий (платформа не прижилась в бизнес-подразделениях, несоответствие ожиданий по выручке), а не провал конкретного алгоритма «уверенно ошибся на новом режиме». Годится как пример переобещанной ценности ИИ/аналитики в энергетике («магическая пилюля» наоборот — обратный урок: не всякое применение ИИ, даже дорогое, окупается) и как контраст к историям успеха (DeepMind, Siemens Gamesa) того же сектора. НЕ использовать как иллюстрацию признака 5 предиктора (обучающая область) — это не тот механизм провала"
     source: "https://en.wikipedia.org/wiki/Predix_(software) (сводка по первичным деловым публикациям); [VFY] первичная заметка GE/WSJ/Reuters за август 2018 о продаже цифрового бизнеса"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: null, tier: null, status: not_acquired,
+            reason: "кейс описывает стратегический/финансовый провал программной платформы, а не конкретное изделие или интерфейс — Wikipedia-статья о Predix не содержит иллюстраций, у GE нет актуальной публичной страницы продукта (платформа закрыта в 2018). Честная фотоиллюстрация без обобщённого софт/ИИ-визуала не найдена."}
     status: candidate
 
   - id: e-f6-nrc-nuclear-lstm-anomaly
@@ -129,7 +154,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Если цифры подтвердятся, это образцовый кейс для фазы ⑥/предиктора: модель, обученная на симуляторе, по определению не видела реальных станционных аномалий (отказы датчиков, нештатные комбинации событий) — именно то смещение обучающей области, которое ищет участок. Первоисточник — сам регулятор (NRC), это сильный уровень источника, если текст подтвердится"
     source: "https://www.nrc.gov/docs/ML2322/ML23221A402.pdf (первоисточник — документ NRC, извлечение текста не удалось, [VFY] повторно)"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/e-f6-nrc-nuclear-lstm-anomaly.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Presentation_at_Three_Mile_Island_Nuclear_Plant_Simulator_(28751374767).jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Presentation_at_Three_Mile_Island_Nuclear_Plant_Simulator_(28751374767).jpg",
+            shows: "полномасштабный симулятор пульта управления АЭС (Three Mile Island) — реальный тренировочный симулятор, иллюстрирует тип стенда (не точно BWR-симулятор из документа NRC, который не удалось прочитать)",
+            px: "5312x2988", status: acquired}
     status: candidate
 
   - id: e-f6-inl-gan-human-error
@@ -143,7 +172,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Исследовательский, не развёрнутый в масштабе флота кейс — честно маркирован как смешанный. Полезен как редкий пример ИИ именно в ядерной энергетике (пробел реестра) и как материал о том, что проверяющий инструмент (GAN) сам нуждается во внешней проверке (сравнение с классическими алгоритмами) — перенос на признак 2 предиктора"
     source: "https://www.sciencedirect.com/science/article/pii/S1738573322005137 ; https://www.osti.gov/biblio/2208814 (первоисточник — национальная лаборатория, не обзор)"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/e-f6-inl-gan-human-error.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/NRC_Staff_Tour_the_Experimental_Breeder_Reactor_Control_Room_Museum_at_the_Idaho_National_Laboratory_(53008766398).jpg",
+            page: "https://commons.wikimedia.org/wiki/File:NRC_Staff_Tour_the_Experimental_Breeder_Reactor_Control_Room_Museum_at_the_Idaho_National_Laboratory_(53008766398).jpg",
+            shows: "пульт управления экспериментального реактора-размножителя в Idaho National Laboratory — реальное помещение INL (музейный статус, не текущий рабочий пульт, но то же учреждение и класс оборудования)",
+            px: "1430x643", status: acquired}
     status: candidate
 
   # =============================== КОСМОС ================================
@@ -159,7 +192,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Редкий кейс с полноценным контрфактуалом «что было ДО ИИ»: конкретная катастрофа (Spirit/Troy, 2009) → конкретная ИИ-система, устраняющая именно эту причину отказа. Фаза ⑥, класс примеры, первоисточник — NASA JPL (GitHub nasa-jpl/SPOC + статьи JPL). Открытый вопрос на будущую сверку: описан ли публично случай, когда SPOC НА НОВОЙ, не встречавшейся ранее поверхности (например, место посадки Perseverance) ошибочно классифицировал опасный участок — такого случая в этом проходе не нашлось, это и есть честный «не нашли»"
     source: "https://github.com/nasa-jpl/SPOC ; https://www.researchgate.net/publication/307966217_SPOC_Deep_Learning-based_Terrain_Classification_for_Mars_Rover_Missions"
-    image: {path: "https://nasa-jpl.github.io/SPOC/", tier: 3, status: not_acquired}
+    image: {path: "assets/screenshots/s-f6-nasa-spoc-terrain.png", tier: 3,
+            source: "https://nasa-jpl.github.io/SPOC/assets/images/sidebyside.png",
+            page: "https://nasa-jpl.github.io/SPOC/",
+            shows: "навигационный снимок марсохода (ч/б) слева и цветная карта классификации рельефа SPOC (песок/камни/бедрок/дюны) справа, бок о бок — официальная иллюстрация проекта NASA JPL",
+            px: "1994x1118", status: acquired}
     status: candidate
 
   - id: s-f6-nasa-aegis-targeting
@@ -173,7 +210,11 @@ cases:
     candidate_for: null
     why_in_lecture: "ВАЖНАЯ ОГОВОРКА: AEGIS — это классический компьютерного зрения алгоритм (градиентное выделение контуров Rockster + ручные операторские правила ранжирования), НЕ модель, обученная на примерах. NASA в собственных пресс-материалах называет это «возможностями искусственного интеллекта», но по таксономии лекции (решает уравнение/правило против угадывает по примерам) это ближе к детерминированному правилу. Указано здесь из-за сильных цифр с контрфактуалом (86% vs 20%), но перед использованием в деке — явно решить, нужна ли эта оговорка на слайде или кейс не подходит под линзу «примеры»"
     source: "https://ai.jpl.nasa.gov/public/projects/aegis/ ; https://science.nasa.gov/blog/supercam-gains-new-artificial-intelligence-capabilities-with-aegis-upgrade/"
-    image: {path: "https://www.jpl.nasa.gov/images/pia25289-perseverances-supercam-uses-aegis-for-the-first-time/", tier: 3, status: not_acquired}
+    image: {path: "assets/screenshots/s-f6-nasa-aegis-targeting.jpg", tier: 1,
+            source: "https://images-assets.nasa.gov/image/PIA20762/PIA20762~orig.jpg",
+            page: "https://photojournal.jpl.nasa.gov/catalog/PIA20762",
+            shows: "официальный снимок NASA PIA20762: слева навигационный снимок Navcam с жёлтой точкой выбранной AEGIS цели, справа — комбинированный снимок RMI с девятью лазерными точками ChemCam на цели",
+            px: "1570x859", status: acquired}
     status: candidate
 
   - id: s-f6-ingenuity-navigation-failure
@@ -187,7 +228,11 @@ cases:
     candidate_for: null
     why_in_lecture: "ВАЖНАЯ ОГОВОРКА (как и для AEGIS): это классический алгоритм (детерминированный EKF + эвристика отслеживания признаков), а НЕ обученная на примерах модель — его сбой иллюстрирует смежный, но не идентичный механизм: нарушение ЗАЛОЖЕННОГО В АЛГОРИТМ ДОПУЩЕНИЯ (плоский рельеф с текстурой), а не выход статистической модели за пределы обучающих данных. По интуитивному уровню для студента — тот же урок («работало на одних условиях, отказало на других, которых не предвидели»), но формально это другой класс ошибки. Решение, годится ли это в бакет «примеры»-провалов или идёт отдельной иллюстрацией (по аналогии с Mars Climate Orbiter — показательный провал БЕЗ участия ИИ-по-примерам) — за методологическим критиком. Источник — собственное расследование NASA, первоисточник высшего уровня"
     source: "https://spacenews.com/jpl-completes-investigation-of-ingenuitys-final-flight/ ; https://www.theregister.com/2024/12/13/ingenuity_mars_helicopters_flying_days/"
-    image: {path: null, tier: 2, status: not_acquired}
+    image: {path: "assets/screenshots/s-f6-ingenuity-navigation-failure.jpg", tier: 1,
+            source: "https://images-assets.nasa.gov/image/PIA26236/PIA26236~orig.jpg",
+            page: "NASA Photojournal PIA26236 — Perseverance Spots Ingenuity at Its Final Airfield",
+            shows: "гладкая рябь песчаной поверхности в районе финального аэродрома Ingenuity, снято камерой Perseverance — иллюстрирует визуально однородный, бесструктурный рельеф, который сломал навигацию MAVeN",
+            px: "5044x2383", status: acquired}
     status: candidate
 
   - id: s-f5-dlr-thermoacoustic-cryo
@@ -201,7 +246,11 @@ cases:
     candidate_for: contrast_object
     why_in_lecture: "ФЛАГМАНСКИЙ кандидат участка на иллюстрацию сквозной темы «модель уверенно ошибается вне обучающей области, которой не было»: модель обучена и проверена на ОДНОМ испытательном стенде и топливной паре, а целевое применение — другие двигатели (Vulcain, Vinci) и лётные режимы, которых в обучающих прожигах не было. Явное признание авторов «надёжности пока нет» — редкий случай, когда первоисточник сам говорит о провале обобщения, а не это выводится интерпретацией. Также кандидат №2 на контрастный объект (криогенный узел) — но покрывает только фазу ⑤, в отличие от лопатки ГТД, которая покрывает фазы ②–⑥"
     source: "https://arxiv.org/pdf/2011.14985 (DLR, рецензируемая публикация, журнал Chaos / AIP: https://pubs.aip.org/aip/cha/article/31/6/063128/1059614/)"
-    image: {path: null, tier: 6, status: not_acquired}
+    image: {path: "assets/screenshots/s-f5-dlr-thermoacoustic-cryo.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/Ariane_6_upper_stage_on_DLR_P5.2_test_stand_01.jpg",
+            page: "https://commons.wikimedia.org/wiki/File:Ariane_6_upper_stage_on_DLR_P5.2_test_stand_01.jpg",
+            shows: "испытательный стенд DLR в Лампольдсхаузене (P5.2): верхняя ступень Ariane 6 опускается краном в тестовый бокс — реальная площадка DLR, не точно стенд D/BKD из кейса, но то же учреждение и класс инфраструктуры (криогенные LOX/H2 испытания)",
+            px: "2048x1363", status: acquired}
     status: candidate
 
   - id: s-f4-relativity-stargate-flaw
@@ -215,7 +264,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Закрывает пробел реестра по фазе ④ в космической отрасли (параллель уже имеющемуся в cases.yaml кейсу f4-am-cnn-powder-bed, но на объекте уровня «целый ракетный блок», не образец). Честно помечен как смешанный/в процессе — контракт на разработку, не готовая система; никаких цифр эффективности заявлять нельзя до публикации результатов (ожидаются не ранее середины 2026)"
     source: "https://3dprint.com/308727/relativity-space-lands-8-7m-air-force-contract-for-real-time-flaw-detection-in-3d-printing/ ; https://www.tctmagazine.com/relativity-space-secures-8-7m-us-air-force-contract-flaw-detection/"
-    image: {path: null, tier: 4, status: not_acquired}
+    image: {path: "assets/screenshots/s-f4-relativity-stargate-flaw.jpg", tier: 3,
+            source: "https://images.squarespace-cdn.com/content/59a8fb50d2b8575fad311abb/21562908-3ba8-43a0-beb3-4b9f5ae02c37/Stargate_printing_6.png",
+            page: "https://www.relativityspace.com/stargate",
+            shows: "печатающая головка металлического 3D-принтера Stargate в процессе печати — видны дуга/свечение процесса и слоистая поверхность детали",
+            px: "1285x1606", status: acquired}
     status: candidate
 
   - id: s-f6-esa-phisat1-cloudscout
@@ -229,7 +282,11 @@ cases:
     candidate_for: null
     why_in_lecture: "Единственный в этом участке реально ЛЕТАЮЩИЙ (не лабораторный, не исследовательский контракт) ИИ в жёстких условиях космоса — редкость для реестра. Хороший контраст к DLR/Relativity (ещё исследовательский этап) и к Ingenuity (отказ): это пример, где перенос обучающей модели в жёсткие условия сработал и был проверен на орбите. Источник — сама ESA, общественное достояние по правилам NASA/ESA-материалов"
     source: "https://www.esa.int/Applications/Observing_the_Earth/Ph-sat ; https://en.wikipedia.org/wiki/Phi-Sat-1"
-    image: {path: "https://www.esa.int/ESA_Multimedia/Images/2020/06/Phi-sat-1_infographic_icon", tier: 3, status: not_acquired}
+    image: {path: "assets/screenshots/s-f6-esa-phisat1-cloudscout.jpg", tier: 3,
+            source: "https://web.archive.org/web/20240112132047/https://www.esa.int/var/esa/storage/images/applications/observing_the_earth/ph-sat/21851339-2-eng-GB/Ph-Sat_pillars.jpg",
+            page: "https://www.esa.int/Applications/Observing_the_Earth/Ph-sat (esa.int отдаёт 403 ботам — добыто через Wayback Machine снимок страницы)",
+            shows: "фотография платы Intel Movidius Myriad 2 VPU (чип CloudScout) в руке, с цветным дуотон-фильтром ESA — реальное фото бортового железа, не стилизованная 3D-иконка",
+            px: "1920x1302", status: acquired}
     status: candidate
 
   - id: s-f6-storm-ai-geomagnetic-storm
@@ -243,7 +300,11 @@ cases:
     candidate_for: null
     why_in_lecture: "ЛУЧШИЙ найденный на этом участке кейс для сквозной темы задания: явная, количественно задокументированная (рецензируемый журнал AGU Space Weather) ситуация, когда модель, обученная по примерам (историческая плотность атмосферы), уверенно работает лучше классической физической модели в штатном режиме — и практически теряет это преимущество именно в краевом режиме, которого мало в обучающих данных. Есть и база, и контрфактуал одновременно: «50,8%/67,7% в среднем» против «6,1%/34,7% во время бури» — одна и та же метрика, два режима"
     source: "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2026SW004994 (AGU Space Weather, рецензируемый журнал); фон события: https://arc.aiaa.org/doi/10.2514/1.A36164"
-    image: {path: null, tier: 6, status: not_acquired}
+    image: {path: "assets/screenshots/s-f6-storm-ai-geomagnetic-storm.jpg", tier: 1,
+            source: "https://images-assets.nasa.gov/image/iss071e142810/iss071e142810~orig.jpg",
+            page: "NASA Photojournal — ISS071-E-142810",
+            shows: "полярное сияние над Индийским океаном, снято с МКС 30 мая 2024 — реальное фото геомагнитного возмущения того же штормового периода 2024 года; НЕ точная дата бури Gannon (10-11 мая 2024), честно иллюстративное, не событийное фото",
+            px: "8256x5504", status: acquired}
     status: candidate
 
   # ====================== КОНТРАСТНЫЙ ОБЪЕКТ — ДОПОЛНИТЕЛЬНЫЙ МАТЕРИАЛ ======================
@@ -264,7 +325,11 @@ cases:
     candidate_for: contrast_object
     why_in_lecture: "РЕАЛЬНО РАЗВЁРНУТАЯ (не исследовательская) система ИИ в производстве лопатки турбины — редкость для реестра и самое сильное найденное закрытие фазы ④ для контрастного объекта «лопатка ГТД». Человек обязательно проверяет находки ИИ (сертифицированный оператор подтверждает/отклоняет) — прямая иллюстрация признака 2 предиктора («независимая проверка, не использующая тот же ИИ») на этой же железке. РЕКОМЕНДАЦИЯ ПО КОНТРАСТНОМУ ОБЪЕКТУ: лопатка ГТД — вместе с e-f2-ge-proml-ideas-blade (②), e-f2-turbine-cooling-cgan (②, запасной), e-f6-turbine-blade-creep-rul (⑥) эта фаза ④ даёт покрытие 3 из 6 фаз публичным материалом по ОДНОМУ классу объекта с нуля до эксплуатации — больше, чем у криогенной камеры сгорания DLR (только фаза ⑤) и больше, чем у композитного крыла (не исследовалось, ноль материала найдено)"
     source: "https://www.avioaero.com/news/articles/ai-assisted-computed-tomography-ct-inspection-production-ge9x-turbine-blades ; https://www.machinery.co.uk/content/news/electron-beam-additive-manufacturing-process-breakthrough-for-titanium-aluminide-turbine-blades"
-    image: {path: null, tier: 3, status: not_acquired}
+    image: {path: "assets/screenshots/contrast-f4-avioaero-ge9x-ct-inspection.jpg", tier: 2,
+            source: "https://commons.wikimedia.org/wiki/Special:FilePath/777X_Roll-Out_(46457914075).jpg",
+            page: "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914075).jpg",
+            shows: "двигатель GE9X крупным планом (вентилятор) на публичной презентации Boeing 777X — реальный серийный двигатель, в который идут лопатки, проверяемые ИИ-системой Avio Aero; не кадр самого КТ-контроля",
+            px: "4032x2268", status: acquired}
     status: candidate
 
 # ===================================================================================
@@ -318,6 +383,15 @@ cases:
 #   чтобы не нарушать правило 2 («обзорная статья не первоисточник»).
 # - Случая ошибки ИИ на РФ-контуре энергетики/космоса — за пределы задания не выходил,
 #   но для полноты реестра лекции это отдельная дыра (как и в cases.yaml).
+#
+# ИЗОБРАЖЕНИЯ (обновлено issue #223, проход добычи): 16 из 17 кейсов участка закрыты реальными
+# изображениями (assets/screenshots/<id>.*, + <id>.url с адресом первоисточника картинки). NASA/ESA —
+# лучший источник набора, как и ожидалось (images-assets.nasa.gov даёт orig-разрешение напрямую по
+# nasa_id без доп. поиска). Не закрыт только e-f6-ge-predix-failure (платформа закрыта в 2018,
+# первоисточник — Wikipedia-страница без единой иллюстрации; причина — в поле image.reason).
+# Несколько изображений — честные замены общей темой, а не точным эпизодом (DLR P5.2 вместо
+# стенда D/BKD, ISS-аврора 30 мая вместо точной даты бури Gannon 10-11 мая, NRC/TMI-симулятор
+# вместо недоступного BWR-симулятора) — расхождение явно названо в поле image.shows каждого кейса.
 #
 # КЛАССИФИКАЦИОННАЯ ОГОВОРКА (важно для приёмки): два кейса (AEGIS, Ingenuity) здесь явно
 # помечены ai_class «классический_алгоритм_не_примеры» — это НАСТОЯЩИЕ детерминированные/

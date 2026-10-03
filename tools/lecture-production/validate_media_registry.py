@@ -139,6 +139,21 @@ def main(lec_dir):
             problems.append(f"раздел {s}: роликов {len(ins)}, нужно не менее {VIDEO_PER_SECTION_MIN}")
 
     # --- статусы ---
+    # --- род изображения: свидетельство против фактуры ---
+    acq = [c for c in cases if isinstance(c.get("image"), dict)
+           and c["image"].get("status") == "acquired"]
+    ev = [c for c in acq if c["image"].get("kind") == "evidence"]
+    tx = [c for c in acq if c["image"].get("kind") == "texture"]
+    unset = [c for c in acq if not c["image"].get("kind")]
+    print(f"\nИзображения: добыто {len(acq)} — свидетельств {len(ev)}, фактуры {len(tx)}, "
+          f"род не проставлен у {len(unset)}")
+    if unset:
+        problems.append(f"у {len(unset)} добытых изображений не проставлен род "
+                        f"(image.kind: evidence|texture) — без него нельзя проверить, "
+                        f"что под числом стоит свидетельство, а не фактура")
+    elif acq and len(ev) * 3 < len(acq):
+        problems.append(f"свидетельств {len(ev)} из {len(acq)} — план требует не менее трети")
+
     cand = [c for c in cases if c.get("status") == "candidate"]
     print(f"\nКейсов со статусом candidate (числа НЕ сверены, в деку не идут): {len(cand)} из {len(cases)}")
     noimg = [c for c in cases

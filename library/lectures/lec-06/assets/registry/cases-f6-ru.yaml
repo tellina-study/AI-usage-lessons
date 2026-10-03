@@ -58,7 +58,8 @@ cases:
     status: candidate
 
   - id: f6-elevator-otis-one
-    industry: подъёмно-транспортное оборудование (лифты)
+    industry: "тяжёлое машиностроение"
+    industry_detail: "подъёмно-транспортное оборудование, лифты"
     phase: f6
     ru: false
     ai_class: примеры
@@ -86,7 +87,8 @@ cases:
     status: candidate
 
   - id: f6-heavy-cat-helios
-    industry: тяжёлая строительная техника
+    industry: "тяжёлое машиностроение"
+    industry_detail: "строительная техника"
     phase: f6
     ru: false
     ai_class: примеры
@@ -115,7 +117,8 @@ cases:
     status: candidate
 
   - id: f6-ru-kamaz-fleetly-telematics
-    industry: автомобиль (тяжёлые грузовики)
+    industry: "автомобиль"
+    industry_detail: "тяжёлые грузовики"
     phase: f6
     ru: true
     ai_class: "примеры (заявлено вендором; не подтверждено технически)"
@@ -147,7 +150,8 @@ cases:
     status: candidate
 
   - id: f6-ru-esp-pump-overfit-habr
-    industry: нефтегазовое оборудование (погружные насосы)
+    industry: "нефтегаз"
+    industry_detail: "погружные насосы"
     phase: f6
     ru: true
     ai_class: примеры
@@ -215,7 +219,8 @@ cases:
   # ============================= РФ-КОНТУР (ФАЗЫ ①, ②, ④) =============================
 
   - id: f2-ru-tflex-llm-agent-hallucination
-    industry: машиностроение (CAD/PLM-инструментарий)
+    industry: "тяжёлое машиностроение"
+    industry_detail: "инструментарий CAD/PLM"
     phase: f2
     ru: true
     ai_class: "примеры (LLM-агент)"
@@ -247,7 +252,7 @@ cases:
     status: candidate
 
   - id: f1-ru-oak-tflex-rm-labse
-    industry: авиастроение
+    industry: "авиация"
     phase: f1
     ru: true
     ai_class: "примеры (LaBSE — обученная модель эмбеддингов предложений, НЕ детерминированное сравнение строк)"
@@ -278,7 +283,8 @@ cases:
     status: candidate
 
   - id: f1-ru-nanosoft-nsr-specification
-    industry: строительное проектирование (BIM/нормативная документация)
+    industry: "прочее"
+    industry_detail: "строительное проектирование, BIM и нормативная документация"
     phase: f1
     ru: true
     ai_class: "примеры (NLP + RAG поверх LLM)"
@@ -305,7 +311,8 @@ cases:
     status: candidate
 
   - id: f4-ru-odk-pd8-blade-vision
-    industry: авиадвигателестроение
+    industry: "авиация"
+    industry_detail: "двигателестроение"
     phase: f4
     ru: true
     ai_class: "примеры (машинное зрение)"
@@ -338,7 +345,8 @@ cases:
     status: candidate
 
   - id: f4-ru-odk-powder-am-quality
-    industry: авиадвигателестроение (аддитивные технологии)
+    industry: "авиация"
+    industry_detail: "двигателестроение, аддитивные технологии"
     phase: f4
     ru: true
     ai_class: "примеры [VFY — класс алгоритма не подтверждён, не удалось получить полный текст]"
@@ -366,7 +374,8 @@ cases:
     status: candidate
 
   - id: f2-ru-nornickel-generative-design-buildings
-    industry: горно-металлургическая промышленность (промышленное строительство)
+    industry: "тяжёлое машиностроение"
+    industry_detail: "горно-металлургическая промышленность, промышленное строительство"
     phase: f2
     ru: true
     ai_class: "примеры (заявлена фундаментальная модель, обученная на базе знаний СНиП/ГОСТ, + цифровые агенты)"
@@ -401,7 +410,8 @@ cases:
     status: candidate
 
   - id: f2-ru-severstal-proekt-ai-revizor
-    industry: металлургия (промышленное строительство/проектный институт)
+    industry: "тяжёлое машиностроение"
+    industry_detail: "металлургия, проектный институт"
     phase: f2
     ru: true
     ai_class: "[VFY] не определён — вероятно детерминированная проверка правил (нормоконтроль), а не обученная модель"
@@ -436,7 +446,8 @@ cases:
     status: candidate
 
   - id: f1-ru-rosatom-npp-requirements-llm
-    industry: атомная энергетика
+    industry: "энергетика"
+    industry_detail: "атомная"
     phase: f1
     ru: true
     ai_class: "примеры (NLP/LLM — конкретный тип модели в источнике не раскрыт)"
@@ -466,7 +477,8 @@ cases:
   # ============================= ОТКЛОНЁННЫЕ КЕЙСЫ =============================
 
   - id: rejected-rg-industrial-pump-factory-predictive-maintenance
-    industry: разное (нефтегаз, металлургия — промышленное оборудование на производстве)
+    industry: "прочее"
+    industry_detail: "нефтегаз и металлургия, оборудование на производстве"
     phase: отклонено
     ru: true
     ai_class: null

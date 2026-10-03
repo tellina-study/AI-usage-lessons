@@ -62,7 +62,8 @@ cases:
     status: candidate
 
   - id: f1-epc-nlp-risk-clause-extraction
-    industry: "нефтегаз / тяжёлое строительство (EPC-проекты)"
+    industry: "нефтегаз"
+    industry_detail: "EPC-проекты, тяжёлое строительство"
     phase: f1
     ai_class: примеры
     what: >

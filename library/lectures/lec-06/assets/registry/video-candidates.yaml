@@ -1,0 +1,389 @@
+# Кандидаты видео для Лекции 6 (issue #223) — сбор без скачивания.
+# Цель: ≥14 роликов, минимум 2 на каждый из семи разделов (см. video.yaml).
+# Это ПРЕ-отбор: URL проверены (существование/заголовок через YouTube oEmbed или
+# прямой WebFetch страницы-источника), лицензия — НЕ угадана, помечена "неясно"
+# там, где не подтверждена документом/страницей правообладателя.
+# Скачивание и обрезка — отдельный проход (см. notes/mcp-limitations.md #223-3:
+# yt-dlp почти всегда упирается в anti-bot без cookies — заложить время заранее).
+#
+# Поля на ролик:
+#   id · section · what_shows · source_url · verified_url · duration_total
+#   · clip_timecode (ориентировочно, кадр не смотрели вживую — уточняется при обрезке)
+#   · licence_teaching (показ в аудитории вуза) · licence_public (публикация на сайте курса)
+#   · poster_quality (good/weak) · status: candidate
+
+meta:
+  issue: 223
+  collected_at: "2026-10-03"
+  target_videos: 14
+  per_section_minimum: 2
+  collected: 21
+  sections: [s0, f1, f2, f3, f4, f5, f6]
+  verification_method: >
+    YouTube: curl "https://www.youtube.com/oembed?url=<watch_url>&format=json"
+    (без авторизации, отдаёт title/author_name/thumbnail_url — подтверждает, что
+    ролик существует и ведёт на реальное видео нужного автора/темы). yt-dlp для
+    duration/license почти всегда блокируется anti-bot (см. notes/mcp-limitations.md
+    #223-3) — сработал только однократно (JWST-ролик, duration=90s). Для
+    non-YouTube источника (NASA CRM Hi Lift) — прямой WebFetch страницы nasa.gov
+    с явным описанием, длительностью и прямой ссылкой на .mp4.
+  licence_legend:
+    - "общественное достояние — материалы NASA (nasa.gov/multimedia/guidelines), разрешено без ограничений, атрибуция желательна"
+    - "пресс-материал вендора — официальный канал/страница производителя (Autodesk, Siemens, EOS, GE Aerospace, nTopology); показ в аудитории обычно принято считать допустимым образовательным использованием, НЕ подтверждено письменным разрешением; публикация на сайте — отдельный вопрос"
+    - "стандартная лицензия YouTube — канал не является правообладателем исходного контента (реселлер/тьютор/частный канал)"
+    - "неясно — не нашли явного заявления о лицензии; не угадываем"
+
+candidates:
+
+  # ---------------------------------------------------------------- s0 ----
+  - id: s0-01
+    section: s0
+    what_shows: >
+      NASA JPL, общий план сборочного цеха (чистая комната) — инженеры в
+      защитных костюмах работают над корпусом аппарата Europa Clipper на
+      платформе; деталь видна целиком в масштабе помещения.
+    source_url: "https://www.youtube.com/watch?v=W4jZqelMQbs"
+    verified_url: true
+    duration_total: "не подтверждено (oEmbed подтвердил существование/автора; обычный NASA-объяснитель, ориентировочно 2-4 мин)"
+    clip_timecode: "ориентировочно 0:30–0:50 — общий план цеха с аппаратом (уточнить при просмотре)"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: good
+    status: candidate
+    notes: "Канал: NASA Jet Propulsion Laboratory. Заголовок: Spacecraft Makers: How We Keep Europa Clipper Super Clean."
+
+  - id: s0-02
+    section: s0
+    what_shows: >
+      NASA Kennedy Space Center — вход/общий план чистой комнаты сборки,
+      деталь оборудования на стенде в масштабе цеха.
+    source_url: "https://www.youtube.com/watch?v=O7iwkKFAKzs"
+    verified_url: true
+    duration_total: "не подтверждено (oEmbed подтвердил; образовательный ролик NASA Digital Learning Network, ориентировочно 3-6 мин)"
+    clip_timecode: "ориентировочно 0:10–0:25 — первые кадры входа в чистую комнату (уточнить при просмотре)"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: good
+    status: candidate
+    notes: "Канал: NASA's Kennedy Space Center. Заголовок: Into The Clean Room."
+
+  - id: s0-03
+    section: s0
+    what_shows: >
+      NASA JPL — живой вид сборки Europa Clipper в High Bay 1, деталь
+      крупным планом на фоне цеха.
+    source_url: "https://www.youtube.com/watch?v=nJ_D9o3Yems"
+    verified_url: true
+    duration_total: "не подтверждено; формат похож на запись длинного livestream"
+    clip_timecode: "не определён — нужно пролистать запись и найти чистый 10-20с фрагмент"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: weak
+    status: candidate
+    notes: >
+      ОСТОРОЖНО: сосед по формату (mxoCCvjW4Uo, тоже NASA JPL "Live From the
+      Clean Room") при проверке через yt-dlp вернул "This live stream
+      recording is not available" — запись многочасового стрима может быть
+      недоступна целиком или частично. Проверить доступность ПЕРЕД тем, как
+      на него рассчитывать; держать как запасной, не основной.
+
+  # ---------------------------------------------------------------- f1 ----
+  - id: f1-01
+    section: f1
+    what_shows: >
+      Скринкаст Autodesk Design Review — поворот/обход 3D-модели детали на
+      экране, разметка.
+    source_url: "https://www.youtube.com/watch?v=C5-19NvBrnc"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "ориентировочно 0:20–0:35 — момент вращения модели (уточнить при просмотре)"
+    licence_teaching: "стандартная лицензия YouTube (канал реселлера Acad Systems Sdn Bhd, не правообладатель ПО)"
+    licence_public: "неясно"
+    poster_quality: weak
+    status: candidate
+    notes: "Ожидаемо: кадр содержит панели инструментов/курсор — слабый самостоятельный постер, нужно искать момент с минимумом UI-шума."
+
+  - id: f1-02
+    section: f1
+    what_shows: >
+      Официальное видео Autodesk — обзор и презентация концепт-дизайна с
+      Autodesk Product Design Suite, обход 3D-модели продукта.
+    source_url: "https://www.youtube.com/watch?v=6DHGdhK0-4Q"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён — нужно найти сегмент без диктора/слайдов, чистый 3D-обход"
+    licence_teaching: "пресс-материал вендора (официальный канал Autodesk)"
+    licence_public: "неясно"
+    poster_quality: weak
+    status: candidate
+    notes: "Заголовок подтверждён oEmbed (канал: Autodesk). Вероятен формат презентации со слайдами — риск, что чистого обхода модели мало."
+
+  - id: f1-03
+    section: f1
+    what_shows: >
+      TechViz — демонстрация VR-обзора цифрового макета (Digital Mock-Up) в
+      проекте, инженер в VR-гарнитуре смотрит на модель.
+    source_url: "https://www.youtube.com/watch?v=UvaBGkBRm_A"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён"
+    licence_teaching: "пресс-материал вендора (официальный канал TechViz)"
+    licence_public: "неясно"
+    poster_quality: weak
+    status: candidate
+    notes: "Риск: может быть talking-head/демо с голосом докладчика, а не чистый обход модели — проверить при просмотре."
+
+  # ---------------------------------------------------------------- f2 ---- ПРИОРИТЕТ №1
+  - id: f2-01
+    section: f2
+    what_shows: >
+      Автодеск Fusion 360 — топологическая оптимизация: форма детали
+      проступает из сплошной заготовки итерация за итерацией.
+    source_url: "https://www.youtube.com/watch?v=lyTULzvHhXw"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "ориентировочно середина ролика — момент активных итераций (уточнить при просмотре)"
+    licence_teaching: "пресс-материал вендора (официальный канал Autodesk Sustainability Workshop)"
+    licence_public: "неясно"
+    poster_quality: good
+    status: candidate
+    notes: "ПРИОРИТЕТ №1 по плану. Канал подтверждён oEmbed: Autodesk Sustainability Workshop, заголовок: Topology Optimization in Autodesk Fusion 360."
+
+  - id: f2-02
+    section: f2
+    what_shows: >
+      Siemens — генеративный дизайн в действии: топологическая оптимизация
+      CAD-детали, итеративное формирование геометрии.
+    source_url: "https://www.youtube.com/shorts/1sHx4wrvRq0"
+    verified_url: true
+    duration_total: "короткий формат YouTube Shorts — ориентировочно ≤60 с (стандарт формата)"
+    clip_timecode: "весь ролик, вероятно укладывается в 10-20с после обрезки титров"
+    licence_teaching: "пресс-материал вендора (официальный канал Siemens Software)"
+    licence_public: "неясно"
+    poster_quality: good
+    status: candidate
+    notes: "ПРИОРИТЕТ №1. Канал подтверждён oEmbed: Siemens Software."
+
+  - id: f2-03
+    section: f2
+    what_shows: >
+      nTopology — анимация итераций Field Optimization для кронштейна
+      миссии NASA EXCITE: от сплошной оболочки с заполнением до
+      оптимизированной структуры переменной толщины (реальный
+      аэрокосмический кейс NASA).
+    source_url: "https://cdn.sanity.io/images/g5181r9i/production/b93918fb68f1d0cf43a46dc3fea317979bf395be-1338x720.gif"
+    verified_url: true
+    duration_total: "GIF-луп, точная продолжительность не определена — НЕ видеофайл"
+    clip_timecode: "весь луп (один цикл анимации итераций)"
+    licence_teaching: "пресс-материал вендора (© nTopology Inc., со страницы resources.ntop.com; кейс NASA публично описан в блоге nTop)"
+    licence_public: "неясно — страница явно заявляет «All rights reserved», явного разрешения на републикацию не найдено"
+    poster_quality: good
+    status: candidate
+    notes: >
+      ВАЖНО: это .gif, а не .mp4 — для add_movie потребуется конвертация
+      (ffmpeg gif→mp4) на этапе обрезки, это не входит в текущий проход.
+      Источник страницы: https://resources.ntop.com/resources/blog/optimizing-the-mass-and-natural-frequency-of-the-nasa-excite-bracket-with-field-optimization/
+      (редирект с ntop.com, подтверждён WebFetch). Реальный аэрокосмический
+      кейс — хорошо ложится в правило "не более 3 кейсов одного класса",
+      т.к. topology/field-optimization кейс здесь третий по счёту в разделе f2.
+
+  # ---------------------------------------------------------------- f3 ----
+  - id: f3-01
+    section: f3
+    what_shows: >
+      NASA — CFD-симуляция обтекания крыла (5.2%-масштабная модель NASA High
+      Lift Common Research Model): цветовая карта скорости воздуха
+      развивается по потоку.
+    source_url: "https://www.nasa.gov/video-detail/fun3d-cfd-sim-wmles-5-2-scale-crmhl-video"
+    verified_url: true
+    duration_total: "20 с (подтверждено страницей NASA), без звука изначально"
+    clip_timecode: "0:00–0:20 — весь ролик укладывается в требуемые 10-20с"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: good
+    status: candidate
+    notes: >
+      Лучший кандидат раздела: прямой .mp4 на nasa.gov (без YouTube,
+      без anti-bot риска), уже тихий и уже нужной длины.
+      Прямой файл: https://www.nasa.gov/wp-content/uploads/2024/06/fun3d-cfd-sim-wmles-5-2-scale-crmhl-video.mp4
+
+  - id: f3-02
+    section: f3
+    what_shows: >
+      ANSYS Fluent — анимация обтекания цилиндра (вихревая дорожка Кармана),
+      визуализация потока в развитии.
+    source_url: "https://www.youtube.com/watch?v=DXWO-X16UIo"
+    verified_url: true
+    duration_total: "не подтверждено (учебный/тьюториал-канал)"
+    clip_timecode: "не определён — искать сегмент самой анимации без интерфейса ANSYS на экране"
+    licence_teaching: "стандартная лицензия YouTube (канал преподавателя DrDalyO, не правообладатель ANSYS)"
+    licence_public: "неясно"
+    poster_quality: weak
+    status: candidate
+
+  - id: f3-03
+    section: f3
+    what_shows: >
+      ANSYS Fluent — анимация линий тока (streamline) в CFD-постпроцессоре.
+    source_url: "https://www.youtube.com/watch?v=ymx3G_TYB6A"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён"
+    licence_teaching: "стандартная лицензия YouTube (тьюториал-канал CADD Engineer)"
+    licence_public: "неясно"
+    poster_quality: weak
+    status: candidate
+    notes: "Запасной вариант, если f3-02 не даст чистого кадра без UI ANSYS."
+
+  # ---------------------------------------------------------------- f4 ---- ПРИОРИТЕТ №2
+  - id: f4-01
+    section: f4
+    what_shows: >
+      EOS M 400-4 — печать металлом на четырёхлазерной промышленной
+      установке: момент сплавления порошка лазером.
+    source_url: "https://www.youtube.com/watch?v=gIIdzKZEWKE"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "ориентировочно середина ролика — момент работы лазера над слоем порошка (уточнить при просмотре)"
+    licence_teaching: "пресс-материал вендора (официальный канал EOS 3D Printing)"
+    licence_public: "неясно"
+    poster_quality: good
+    status: candidate
+    notes: "ПРИОРИТЕТ №2. Канал подтверждён oEmbed: EOS 3D Printing. Заголовок: The ultra-fast quad-laser 3D printing system for metal parts: EOS M 400-4."
+
+  - id: f4-02
+    section: f4
+    what_shows: >
+      EOS × Autodesk Fusion — печать металлом методом laser powder bed
+      fusion, кадры работы принтера.
+    source_url: "https://www.youtube.com/watch?v=lARXIvxkbGk"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён"
+    licence_teaching: "пресс-материал вендора (официальный канал Autodesk Fusion, совместно с EOS)"
+    licence_public: "неясно"
+    poster_quality: good
+    status: candidate
+    notes: "ПРИОРИТЕТ №2, второй вариант."
+
+  - id: f4-03
+    section: f4
+    what_shows: >
+      EOS — лазерное спекание материалов, сравнение металлических и
+      полимерных образцов (возможно больше про материалы, чем про процесс
+      печати — уточнить при просмотре).
+    source_url: "https://www.youtube.com/watch?v=aPt9rdnMCww"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён"
+    licence_teaching: "пресс-материал вендора (официальный канал EOS 3D Printing)"
+    licence_public: "неясно"
+    poster_quality: weak
+    status: candidate
+    notes: "Запасной вариант — риск, что в кадре больше образцов материала, чем процесса печати."
+
+  # ---------------------------------------------------------------- f5 ---- ПРИОРИТЕТ №3
+  - id: f5-01
+    section: f5
+    what_shows: >
+      NASA Goddard — вибрационное испытание телескопа James Webb на
+      шейкер-столе (имитация нагрузок запуска).
+    source_url: "https://www.youtube.com/watch?v=kxIJ4dJ31gg"
+    verified_url: true
+    duration_total: "90 с (подтверждено yt-dlp)"
+    clip_timecode: "ориентировочно 0:20–0:35 или 0:50–1:05 — активная фаза вибрации (уточнить при просмотре; весь ролик короче 2 мин, выбор фрагмента простой)"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: good
+    status: candidate
+    notes: "ПРИОРИТЕТ №3. Канал подтверждён: NASA Goddard. Duration подтверждена yt-dlp (один из немногих случаев, когда anti-bot не сработал)."
+
+  - id: f5-02
+    section: f5
+    what_shows: >
+      NASA Marshall — испытание до разрушения бака жидкого водорода ракеты
+      SLS: нагружение сверх расчётных пределов до момента разрушения.
+    source_url: "https://www.youtube.com/watch?v=-W5EXElmqC4"
+    verified_url: true
+    duration_total: "не подтверждено (оригинальное испытание длилось ~5 часов, видео — смонтированная выдержка)"
+    clip_timecode: "ориентировочно последние 10-20с ролика — момент разрушения/выброса воды (уточнить при просмотре)"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: good
+    status: candidate
+    notes: "ПРИОРИТЕТ №3. Канал подтверждён oEmbed: NASA's Marshall Space Flight Center. Заголовок: Space Launch System Liquid Hydrogen Tank Test."
+
+  - id: f5-03
+    section: f5
+    what_shows: >
+      Климатическая камера (камера быстрых температурных изменений) —
+      промо-ролик производителя, испытание продукта в экстремальных
+      температурных режимах.
+    source_url: "https://www.youtube.com/watch?v=39PfsPKlnTU"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён"
+    licence_teaching: "пресс-материал вендора (канал производителя камер, русскоязычный)"
+    licence_public: "неясно"
+    poster_quality: weak
+    status: candidate
+    notes: >
+      Запасной/опциональный вариант (плюс пункт 4 из plan.md §Видео —
+      «вибростенд или климатическая камера»). Заголовок на английском
+      ("Tested for Extremes, Trusted for Reliability"), сам канал назван
+      кириллицей — похоже на промо производителя камер; скорее всего
+      кадры корпуса камеры, а не драматичный момент испытания — риск
+      слабого постера.
+
+  # ---------------------------------------------------------------- f6 ----
+  - id: f6-01
+    section: f6
+    what_shows: >
+      GE Aerospace — летающий стенд (Flying Test Bed, Boeing 747-400) с
+      подвешенным под крылом тестовым двигателем в работе.
+    source_url: "https://www.youtube.com/watch?v=chEUVdrP-Sg"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён — искать кадр с двигателем под крылом в полёте/на земле под тягой"
+    licence_teaching: "пресс-материал вендора (официальный канал GE Aerospace)"
+    licence_public: "неясно"
+    poster_quality: good
+    status: candidate
+    notes: "Канал подтверждён oEmbed: GE Aerospace."
+
+  - id: f6-02
+    section: f6
+    what_shows: >
+      GE Aerospace — двигатель на наземном испытательном стенде под
+      нагрузкой (ресурсные испытания), характерный выброс пламени/потока на
+      полной тяге.
+    source_url: "https://www.youtube.com/watch?v=7EeGHmXCuaM"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён — искать момент полной тяги на стенде"
+    licence_teaching: "пресс-материал вендора (официальный канал GE Aerospace)"
+    licence_public: "неясно"
+    poster_quality: good
+    status: candidate
+    notes: "Канал подтверждён oEmbed: GE Aerospace. Заголовок: Test early, test often: How GE Aerospace innovates to improve engine durability."
+
+  - id: f6-03
+    section: f6
+    what_shows: >
+      NASA Glenn Research Center — испытания турбовентиляторного двигателя
+      в Propulsion Systems Laboratory (возможны кадры работающего двигателя
+      на стенде).
+    source_url: "https://www.youtube.com/watch?v=TcKPczKDLqc"
+    verified_url: true
+    duration_total: "не подтверждено"
+    clip_timecode: "не определён — ОСТОРОЖНО: формат 'NASA Now' обычно интервью с ведущим; нужен чистый b-roll сегмент работающего двигателя без говорящей головы"
+    licence_teaching: "общественное достояние (NASA)"
+    licence_public: "общественное достояние (NASA)"
+    poster_quality: weak
+    status: candidate
+    notes: >
+      Канал подтверждён oEmbed: NASA Video (@NASAgovVideo). Заголовок:
+      NASA Now: Jet Engine Testing. Запасной вариант для диверсификации
+      источника (не только GE) — но высокий риск, что большая часть
+      ролика talking-head, что прямо запрещено требованием "без звука,
+      видео должно быть понятно без звука".

@@ -24,7 +24,14 @@ MIN_INDUSTRIES = 5
 MAX_PER_CLASS_TOPOPT = 3
 
 
-def load_all(pattern, key):
+def load_all(pattern, *keys):
+    """Собирает элементы по ЛЮБОМУ из перечисленных ключей верхнего уровня.
+
+    Агенты-сборщики называют список по-разному (`cases`/`candidates`/`videos`),
+    и молча вернуть ноль из-за несовпадения ключа — худший исход для проверки:
+    отчёт выглядит зелёным при пустом реестре. Поэтому принимаем все варианты
+    и падаем, если ни один ключ не нашёлся.
+    """
     items, files = [], sorted(glob.glob(pattern))
     for f in files:
         try:
@@ -32,7 +39,11 @@ def load_all(pattern, key):
         except yaml.YAMLError as e:
             print(f"  ПАРСИНГ СЛОМАН: {f}: {e}")
             continue
-        got = doc.get(key) or []
+        got = next((doc[k] for k in keys if isinstance(doc.get(k), list)), None)
+        if got is None:
+            print(f"  ВНИМАНИЕ: в {os.path.basename(f)} нет ни одного из ключей {keys}; "
+                  f"есть {sorted(doc.keys())} — файл НЕ посчитан")
+            got = []
         for it in got:
             it["_file"] = os.path.basename(f)
         items += got
@@ -43,10 +54,15 @@ def main(lec_dir):
     reg = os.path.join(lec_dir, "assets", "registry")
     problems, notes = [], []
 
-    cases, cfiles = load_all(os.path.join(reg, "cases*.yaml"), "cases")
-    videos, vfiles = load_all(os.path.join(reg, "video*.yaml"), "videos")
+    cases, cfiles = load_all(os.path.join(reg, "cases*.yaml"), "cases", "candidates")
+    videos, vfiles = load_all(os.path.join(reg, "video*.yaml"), "candidates", "videos")
 
+    rejected = [c for c in cases if c.get("status") == "rejected"]
+    cases = [c for c in cases if c.get("status") != "rejected"]
     print(f"Файлы кейсов: {[os.path.basename(f) for f in cfiles]}")
+    if rejected:
+        print(f"Отклонённых кейсов (не считаются): {len(rejected)} — "
+              f"{[c.get('id') for c in rejected]}")
     print(f"Файлы видео:  {[os.path.basename(f) for f in vfiles]}")
     print(f"\nКейсов: {len(cases)} (цель {TARGET_CASES})")
     print(f"Видео:  {len(videos)} (цель {TARGET_VIDEOS})")

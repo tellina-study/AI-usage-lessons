@@ -105,6 +105,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Otis_Elevator.jpg",
             shows: "дверцы лифта Otis крупным планом (генерическая иллюстрация изделия, не конкретно платформа ONE)",
             px: "1024x768", quality: low, kind: texture, status: acquired}
+    image_evidence: {path: "assets/screenshots/f6-elevator-otis-one-evidence.jpg", kind: evidence,
+                     tier: 2, source: "https://www.otis.com/documents/256045/35474965/IoT_Brochure_WHQ_EN_0118_Letter_R6_V4-lores.pdf/c00a87ea-405f-b782-3559-9dd8ae37cb27?t=1596807632540",
+                     page: "https://www.otis.com/documents/256045/35474965/IoT_Brochure_WHQ_EN_0118_Letter_R6_V4-lores.pdf (официальный буклет Otis ONE, стр. 3)",
+                     shows: "реальный скриншот интерфейса портала Otis ONE на планшете (панель 'Recent activity' со счётчиками сервисных событий) внутри фирменной фотографии продукта, рядом подписи '99% HEALTHY' и 'ZERO SERVICE REQUESTS' — интерфейс инструмента с результатом мониторинга парка лифтов, хотя саму цифру '300 000 устройств' не показывает",
+                     px: "2448x1584", status: acquired}
     status: corrected
     verification:
       status: corrected
@@ -148,7 +153,8 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_330_Excavator.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Caterpillar_330_Excavator.jpg",
             shows: "экскаватор Caterpillar 330 на стройплощадке (генерическая иллюстрация техники, не кадр интерфейса Helios)",
-            px: "5479x3653", kind: texture, status: acquired}
+            px: "5479x3653", kind: texture, status: acquired,
+            note: "свидетельства не найдено: искал скриншот дашборда Helios/Cat AI Assistant (prioritized service events, 16 ПБ, 30 источников) в официальных пресс-релизах caterpillar.com (JS-страницы, access denied на прямой curl), в блоге NVIDIA blogs.nvidia.com/blog/caterpillar-ces-2026 (только фото экскаватора Cat 306 и видео демо, без статичного кадра интерфейса), в CES-2026 обзорах (equipmentworld.com, advancedmanufacturing.org, marketbeat.com, recyclingtoday.com — везде только фото техники/keynote, ни одного UI-скриншота Helios)"}
     status: corrected
     verification:
       status: corrected
@@ -295,7 +301,8 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Aircraft_Maintenance,_AMN,_Teuge_Airport.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Aircraft_Maintenance,_AMN,_Teuge_Airport.jpg",
             shows: "техники выполняют обслуживание двигателя/винта самолёта (Cessna Caravan) в ангаре — генерическая иллюстрация темы обслуживания, не кадр из ACMS-журнала",
-            px: "3264x2448", kind: texture, status: acquired}
+            px: "3264x2448", kind: texture, status: acquired,
+            note: "свидетельства не найдено: искал график/таблицу с +18% precision или confusion matrix из статьи Dangut et al. 2022 — полный текст остаётся за боевой анти-бот защитой на всех проверенных путях: Springer link.springer.com/content/pdf (возвращает Fastly 'Client Challenge' JS-страницу, не PDF, несмотря на статус openAccessPdf=HYBRID/CC-BY у Semantic Scholar), Cranfield dspace.lib.cranfield.ac.uk (и страница item, и прямой bitstream-URL из Unpaywall — 403), core.ac.uk/download (403), ResearchGate/academia.edu (403); Unpaywall не даёт дополнительных OA-копий кроме тех же Springer/Cranfield URL — в отличие от кейса f5-am-ct-selfhealing, где альтернативная копия на aaltodoc.aalto.fi сработала, здесь такой запасной копии не существует"}
     status: corrected
     verification:
       status: corrected
@@ -467,7 +474,8 @@ cases:
             source: "https://metallicheckiy-portal.ru/imguser/2026/6/6_13203_263999_b.jpg",
             page: "https://metallicheckiy-portal.ru/news/2026/6/13/odk_vnedrila_ii_dla_kontrola_lopatok_dvigatela_pd-8",
             shows: "роботизированный манипулятор выполняет прецизионную операцию над лотком мелких деталей (иллюстрация статьи)",
-            px: "800x538", quality: low, kind: texture, status: acquired}
+            px: "800x538", quality: low, kind: texture, status: acquired,
+            note: "свидетельства не найдено: искал экран с результатом контроля (найденный дефект/отклонение в микронах) комплекса «Точка контроля» ОДК-Сатурн — проверены оригинальная статья metallicheckiy-portal.ru (только логотипы портала), блог overclockers.ru/blog/This_is_the_way/show/257264 (два фото: стилизованная AI-графика лопатки и тот же манипулятор над лотком, не результат), фотогалерея tehnoomsk.ru/archives/25908 (4 кадра видео с камерой/манипулятором над лотком деталей, ни один не показывает экран вывода); во всех источниках — только фактура комплекса, интерфейс/отчёт контроля нигде не опубликован"}
     status: verified
     verification:
       status: verified
@@ -568,7 +576,8 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Norilsk_Nickel_plant_in_Monchegorsk.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Norilsk_Nickel_plant_in_Monchegorsk.jpg",
             shows: "промышленная площадка Норникеля в Мончегорске — реальный завод компании, не кадр интерфейса генеративного проектирования",
-            px: "2200x1125", kind: texture, status: acquired}
+            px: "2200x1125", kind: texture, status: acquired,
+            note: "свидетельства не найдено: искал скриншот 3D-модели/интерфейса генеративного проектирования или демонстрационного стенда с результатом (83%/80%/2x/сокращение команды) — проверены comnews.ru (только портреты спикеров Чистякова/Яковлева), tv21.ru и news.sgnorilsk.ru (репортажи с форума ЦИПР-2026: только портрет Потанина и общий кадр стенда 'Добыча' с генерическим индустриальным визуалом, не про проектирование зданий конкретно), metalinfo.ru/vedomosti.ru (без изображений в теле статьи); отдельно проверен более поздний продукт MetalGPT-1/MetalGPT-C (ixbt.com, vc.ru, tass.ru) — это другой инструмент (чат-ассистент), не генеративное проектирование зданий, скриншотов тоже нет"}
     status: verified
     verification:
       status: verified
@@ -618,7 +627,8 @@ cases:
             source: "https://www.osp.ru//FileStorage/DOCUMENTS_ILLUSTRATIONS/(13270)/13270270/i_800.jpg",
             page: "https://cio.osp.ru/news/160926-Severstal-Proekt-vnedril-II-na-vseh-etapah-proektirovaniya",
             shows: "металлоконструкции промышленной стройплощадки (og:image статьи) — генерическая иллюстрация промышленного строительства, не скриншот AI-Ревизора",
-            px: "600x400", quality: low, kind: texture, status: acquired}
+            px: "600x400", quality: low, kind: texture, status: acquired,
+            note: "свидетельства не найдено: искал скриншот интерфейса AI-Ревизора с найденным несоответствием нормам — проверены первоисточник proekt.severstal.com (не индексируется отдельной статьёй), перепечатки cio.osp.ru/metallicheckiy-portal.ru/smart-lab.ru/cnews.ru (ни одна не содержит изображений инструмента, только og:image стройплощадки), поиск по Habr (habr.com/ru/companies/severstal) — нет отдельной статьи про AI-Ревизор; сама claim в кейсе — про ОТСУТСТВИЕ раскрытия модели, числового результата для иллюстрации тоже нет, так что и предметного свидетельства по существу неоткуда взять"}
     status: verified
     verification:
       status: verified

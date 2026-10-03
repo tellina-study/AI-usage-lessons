@@ -120,11 +120,19 @@ cases:
     why_in_lecture: "Прямая иллюстрация признака 2 предиктора: проверяющий прибор (томография) не есть тот же ИИ. Контраст к кейсам, где проверки нет"
     source: "https://www.tandfonline.com/doi/full/10.1080/17452759.2025.2500671"
     image: {path: null, tier: null, status: not_acquired}
-    # Добыча не удалась: tandfonline.com (Cloudflare 403 на WebFetch и curl с browser UA, в т.ч. прямой
+    # Добыча не удалась (первый проход): tandfonline.com (Cloudflare 403 на WebFetch и curl с browser UA, в т.ч. прямой
     # Semantic Scholar openAccessPdf URL несмотря на статус CC BY) · academia.edu 403 · doaj.org 403 ·
     # research.aalto.fi (страница публикации) — изображений не содержит, только текст/метаданные.
-    # Честно оставлено not_acquired, замены не искал (не нашлось второго источника с темой именно
-    # этого пилота).
+    # ДОБЫТО при повторном проходе (issue #223 evidence pass): Unpaywall (api.unpaywall.org) указал
+    # дополнительную OA-копию — репозиторий Aalto University (aaltodoc.aalto.fi, acceptedVersion, не
+    # та страница research.aalto.fi/.../publications/..., что проверялась раньше) — прямая ссылка на
+    # бинарник bitstreams/326c8406-1b99-4d2e-9ede-13f07d07ba95/download открылась напрямую (200, не
+    # Cloudflare), полный PDF статьи (10 стр.) получен. См. image_evidence ниже.
+    image_evidence: {path: "assets/screenshots/f5-am-ct-selfhealing-evidence.png", kind: evidence,
+                     tier: 1, source: "https://aaltodoc.aalto.fi/bitstreams/326c8406-1b99-4d2e-9ede-13f07d07ba95/download",
+                     page: "https://aaltodoc.aalto.fi/handle/123456789/135676",
+                     shows: "Figure 14 статьи — confusion matrix CNN-классификатора на тестовом наборе из 32 инфракрасных снимков: диагональ почти полностью заполнена (16+3+2+3+2+2+3=31 из 32 верных предсказаний по семи классам — стандартная область + шесть классов дефектных областей), одна ошибка (R-VED-10% предсказан как R-VED-20%) — прямое графическое доказательство утверждения «94% (1 misclassification)» из текста статьи",
+                     px: "1367x1417", status: acquired}
     verification:
       status: verified
       checked: "число (94%, шесть классов), размер обучающей выборки, метод проверки (XCT), атрибуция (тип сети)"

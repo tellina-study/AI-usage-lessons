@@ -101,7 +101,8 @@ cases:
     outcome: "исход не опубликован — не считать успехом по умолчанию"
     why_in_lecture: "Реальный отраслевой проект именно на извлечение требований из нормативов (ядро фазы ①), но без публичного результата — пример «пилот запущен ≠ эффект подтверждён». Слабейшая позиция в файле по сорсингу — первый кандидат на замену при дальнейшем сборе."
     source: "https://www.nsrp.org/project/using-ai-to-simplify-provisioning-of-navy-standard-requirements-2019-474-002/"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: null, tier: null, status: not_acquired,
+            note: "свидетельства не найдено: искал скриншот инструмента парсинга требований (даже без числового результата, просто вывод распарсенных правил/чек-листа) — страница проекта nsrp.org содержит только лого NSRP и generic category-иконку; подрядчик проекта Auros Knowledge Systems (ищется по SBIR-записи) — их продукт Auros IQ позиционируется как общая 'knowledge operating system', страница SourceForge со скриншотами отдаёт 403, прямых скриншотов продукта в открытом поиске не нашлось; утверждение кейса само по себе про ОТСУТСТВИЕ опубликованного результата, поэтому и иллюстрировать по существу нечего"}
     # Добыча не удалась: страница проекта содержит только лого NSRP и generic category-иконку
     # (ship-warfare.png) — не по теме кейса. Реального изображения инструмента/процесса не найдено.
     verification:
@@ -344,7 +345,8 @@ cases:
             source: "https://www.digitalengineering247.com/images/article/Siemens_Gamesa_Turbines_and_Wind_Farm_-_Image_copy.jpg",
             page: "https://www.digitalengineering247.com/article/nvidia-announces-digital-twin-platform-for-scientific-computing/",
             shows: "ИЛЛЮСТРАТИВНОЕ фото реального офшорного ветропарка Siemens Gamesa (настоящая фотография турбин, не визуализация wake-поля и не результат расчёта) — честно переклассифицировано как texture, НЕ evidence: на слайде с числом (40 дней→15 минут) это изображение само по себе ничего не доказывает",
-            px: "600x319", quality: low, status: acquired}
+            px: "600x319", quality: low, status: acquired,
+            note: "свидетельства не найдено (повторный проход, issue #223 evidence pass): искал картинку wake-поля/CFD-сравнения — рабочий блог blogs.nvidia.com/blog/siemens-gamesa-wind-farms-digital-twins/ подтверждён ещё раз, в посте ровно одна картинка (то же фото турбин); страницы resources.nvidia.com/en-us-omniverse-industrial-digital-twins/maximize-wind-energy и .../en-us-modulus-pathfactory/siemens-gamesa-wind — gated-контент, редиректят на общую домашнюю страницу NVIDIA без формы доступа; docs.nvidia.com turbulence_super_resolution — тот же метод, но другая задача (изотропная турбулентность JHTDB), не используется как подмена; HPCwire по-прежнему 403. Вывод предыдущего прохода подтверждён: предметного wake-визуала в открытом доступе нет"}
     # ПОПЫТКА ЗАМЕНЫ (issue #223 rework) — evidence-картинка (поле скоростей/wake) НЕ НАЙДЕНА, несмотря
     # на предметный поиск: открыт рабочий блог blogs.nvidia.com/blog/siemens-gamesa-wind-farms-digital-twins/
     # (старый URL в source был 404) — в самом посте ровно ОДНА картинка, то же иллюстративное фото

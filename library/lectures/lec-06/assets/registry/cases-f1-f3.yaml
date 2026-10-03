@@ -18,6 +18,10 @@ meta:
                         # f1-fail-llm-statics-load-calculations, f3-fail-pinn-cfd-barba-chuang, f3-fail-pinn-convection-reaction-diffusion
   industries_present: [энергетика, космос, судостроение, нефтегаз, тяжёлое_машиностроение, регуляторика_госсектор, кросс_отраслевое]
   class_counts: {примеры: 16, уравнение: 0}
+  images_acquired: 11   # из 16 (issue #223 photo pass). not_acquired (5): f1-shipbuilding-nsrp,
+                          # f1-heavy-arcelormittal, f3-energy-nuclear-pinn-microreactor-safety,
+                          # f3-energy-wind-blade-composite-surrogate, f3-energy-nuclear-pinn-criticality-degradation
+                          # — все paywall/no-real-image, причины в каждой записи.
   class_counts_note: >
     Обе фазы в этом файле закономерно почти целиком «примеры» (обученные LLM/суррогаты) —
     это именно тот ИИ-слой, который план лекции относит к фазам ① и ③. Детерминированная
@@ -39,7 +43,13 @@ cases:
     outcome: "успех (с оговоркой: pilot-stage, качество не верифицировано независимо)"
     why_in_lecture: "ИИ-слой фазы ①: генерация регуляторного документа из исходников. Контраст: экономия времени показана с базой, но независимой проверки качества документа (предиктор исхода) не было."
     source: "https://www.ans.org/news/article-7902/the-does-plan-for-ai-in-nrc-licensing/ ; https://www.prnewswire.com/news-releases/everstar-announces-collaboration-with-doe-national-laboratories-and-microsoft--marking-its-first-major-milestone-in-the-genesis-mission-302726497.html"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f1-energy-nuclear-licensing-llm.png", tier: 1, source: "https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf",
+            page: "https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf",
+            shows: "реальный скриншот интерфейса инструмента «Generative AI for Industry Permitting» (Azure OpenAI copilot) из официального отчёта INL/NRIC об этом кейсе — не стоковое фото",
+            px: "1267x778", quality: low, status: acquired}
+    # Примечание: ans.org/prnewswire не дали ничего кроме обобщённого стокового фото инженера за
+    # мониторами (не по теме) — отклонено по правилу №1. Вместо него найден и использован
+    # официальный отчёт INL/NRIC с реальным UI-скриншотом того же инструмента.
     status: candidate
 
   - id: f1-space-ecss-requirements-rag
@@ -51,7 +61,10 @@ cases:
     outcome: смешанный
     why_in_lecture: "Честный академический пример БЕЗ замеров — иллюстрирует, что генерация требований из нормативов технически работает, но независимой метрики качества (предиктора исхода) пока нет — ровно то ограничение, о котором фаза ① должна предупреждать."
     source: "https://arxiv.org/html/2507.07689 (arXiv:2507.07689v1, июль 2025, препринт)"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f1-space-ecss-requirements-rag.png", tier: 2, source: "https://arxiv.org/html/2507.07689v1/Space_New.png",
+            page: "https://arxiv.org/html/2507.07689",
+            shows: "диаграмма пайплайна из самой статьи: RAG-подход от Space Standards + Mission Document до сгенерированных Requirements",
+            px: "1280x1004", status: acquired}
     status: candidate
 
   - id: f1-shipbuilding-nsrp-standards-parsing
@@ -64,6 +77,8 @@ cases:
     why_in_lecture: "Реальный отраслевой проект именно на извлечение требований из нормативов (ядро фазы ①), но без публичного результата — пример «пилот запущен ≠ эффект подтверждён». Слабейшая позиция в файле по сорсингу — первый кандидат на замену при дальнейшем сборе."
     source: "https://www.nsrp.org/project/using-ai-to-simplify-provisioning-of-navy-standard-requirements-2019-474-002/"
     image: {path: null, tier: null, status: not_acquired}
+    # Добыча не удалась: страница проекта содержит только лого NSRP и generic category-иконку
+    # (ship-warfare.png) — не по теме кейса. Реального изображения инструмента/процесса не найдено.
     status: candidate
 
   - id: f1-heavy-arcelormittal-patent-search
@@ -75,7 +90,10 @@ cases:
     outcome: "смешанный (vendor claim без проверяемых чисел)"
     why_in_lecture: "Предметный урок для самого метода сбора: обзорный/поисковый слой способен подмешать несуществующее число — иллюстрация жёсткого правила №2 этого задания (обзор не первоисточник). В главу — только цитата без цифр, либо не использовать вовсе."
     source: "https://iris.ai/case-studies/arcelormittal-cuts-patent-analysis-time-by-90-with-axion (vendor claim); https://iris.ai/blog/revolutionize-your-patent-research-with-ai-tools"
-    image: {path: "https://corporate-cdn.iris.ai/media/am_logo_8d99f20b98.svg", tier: 3, status: have_but_weak}
+    image: {path: null, tier: null, status: not_acquired}
+    # Добыча не удалась: case-study страница содержит только клиентские логотипы (ArcelorMittal,
+    # FFA) в виде SVG; блог-страница про Axion даёт стоковое фото патентов и скриншот ДРУГОГО
+    # продукта (RSpace, не Axion) — использование ввело бы в заблуждение, отклонено.
     status: candidate
 
   - id: f1-fail-deloitte-ai-hallucinated-compliance-report
@@ -87,7 +105,10 @@ cases:
     outcome: провал
     why_in_lecture: "Прямое попадание в «Провал фазы ①»: документированный случай с ИИ именно в формулировании требований/нормативной базы, с суммой и последствием (частичный возврат оплаты) — редкая находка такого качества сорсинга. Отрасль не входит в целевой список — держать с явной оговоркой."
     source: "https://incidentdatabase.ai/cite/1193/ ; https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/ ; https://abovethelaw.com/2025/10/law-professor-catches-deloitte-using-made-up-ai-hallucinations-in-government-report/"
-    image: {path: "https://fortune.com/img-assets/wp-content/uploads/2025/10/GettyImages-2212632943-e1759870637181.jpg?format=webp&w=1440&quality=75", tier: 1, status: have_url_unverified}
+    image: {path: "assets/screenshots/f1-fail-deloitte-ai-hallucinated-compliance-report.jpg", tier: 1, source: "https://fortune.com/img-assets/wp-content/uploads/2025/10/GettyImages-2212632943-e1759870637181.jpg",
+            page: "https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/",
+            shows: "фото офиса Deloitte с вывеской (Getty Images, hero-изображение статьи Fortune об инциденте; не конкретно австралийский офис — иллюстративное, отмечено честно)",
+            px: "1440x960", status: acquired}
     status: candidate
 
   - id: f1-fail-engibench-llm-engineering-reasoning
@@ -99,7 +120,10 @@ cases:
     outcome: провал (документированное структурное ограничение)
     why_in_lecture: "Иллюстрирует, почему LLM ненадёжны именно на фазе ①, где нужна устойчивость к формулировкам ТЗ: малое изменение условия задачи — большая потеря точности."
     source: "https://arxiv.org/abs/2509.17677 ; https://github.com/AI4Engi/EngiBench"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f1-fail-engibench-llm-engineering-reasoning.png", tier: 2, source: "https://arxiv.org/html/2509.17677v2/EngiBench_Fig_teaser.png",
+            page: "https://arxiv.org/abs/2509.17677",
+            shows: "таксономия задач EngiBench из самой статьи (Capability × Difficulty Level × Subfield)",
+            px: "926x227", quality: low, status: acquired}
     status: candidate
 
   - id: f1-fail-llm-statics-load-calculations
@@ -111,7 +135,10 @@ cases:
     outcome: "провал (смешанный исход двух работ: прерванный тест Tiro + частичный, но не чистый успех у Hope et al.)"
     why_in_lecture: "Прямая иллюстрация линзы «уравнение vs примеры»: детерминированный расчёт статики никогда не перепутает растяжение со сжатием, а LLM — путает. Сильный кандидат на слайд с контрастом класса ИИ внутри фазы ①."
     source: "https://arxiv.org/abs/2502.00562 (подтверждено прямым чтением) ; https://onlinelibrary.wiley.com/doi/10.1002/cae.70210 ; https://link.springer.com/chapter/10.1007/978-3-031-31066-9_34 (платный доступ, только аннотация)"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f1-fail-llm-statics-load-calculations.png", tier: 2, source: "https://arxiv.org/html/2502.00562v1/results2fff.png",
+            page: "https://arxiv.org/abs/2502.00562",
+            shows: "Figure 7 из статьи: сравнение точности Custom GPT против результатов студентов на экзамене по статике (Style 1/Style 3)",
+            px: "318x141", quality: low, status: acquired}
     status: candidate
 
   # ============================== ФАЗА ③ Расчёт и симуляция ==============================
@@ -125,7 +152,10 @@ cases:
     outcome: "успех (vendor claim)"
     why_in_lecture: "Основной кандидат на суррогатную модель фазы ③ в судостроении — конкретный baseline (время, ядра) и численная ошибка против прямого CFD."
     source: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf ; https://www.ansys.com/resource-center/white-paper/how-to-improve-hull-designs-with-ansys-simai"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f3-shipbuilding-ansys-simai-hull.png", tier: 1, source: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf",
+            page: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf",
+            shows: "рисунок из whitepaper: прямое сравнение a) SimAI prediction vs b) CFD target (IsoStaticPressure на корпусе) — извлечено из PDF",
+            px: "1929x359", status: acquired}
     status: candidate
 
   - id: f3-oilgas-shell-physicsnemo-ccs
@@ -137,7 +167,10 @@ cases:
     outcome: смешанный
     why_in_lecture: "Редкий случай, когда ограничение суррогата раскрыто самим вендором, а не внешним критиком — прямая иллюстрация «предиктора исхода»: нужна независимая проверка (детекция выбросов, сохранение массы), иначе модель не готова к реальной площадке."
     source: "https://developer.nvidia.com/blog/spotlight-shell-accelerates-co2-storage-modeling-100000x-using-nvidia-physicsnemo/"
-    image: {path: "https://developer-blogs.nvidia.com/wp-content/uploads/2024/09/co2-storage-facility-3d-rendering-1024x576.png", tier: 3, status: have_url_unverified}
+    image: {path: "assets/screenshots/f3-oilgas-shell-physicsnemo-ccs.png", tier: 3, source: "https://developer-blogs.nvidia.com/wp-content/uploads/2024/09/co2-storage-facility-3d-rendering-1024x576.png",
+            page: "https://developer.nvidia.com/blog/spotlight-shell-accelerates-co2-storage-modeling-100000x-using-nvidia-physicsnemo/",
+            shows: "ВЕНДОРСКАЯ 3D-визуализация объекта CO2-хранения (NVIDIA og:image) — не фото, отмечено честно; не схема собственного изготовления",
+            px: "1024x576", status: acquired}
     status: candidate
 
   - id: f3-energy-nuclear-pinn-microreactor-safety
@@ -150,6 +183,9 @@ cases:
     why_in_lecture: "Пример скрытого «missing denominator»: заголовок звучит как победа ИИ, но сравнение — не с детерминированным расчётом, а с другой ИИ-моделью. [VFY] доступна только аннотация статьи (платный доступ)."
     source: "Baraldi, Battistini, Antonello, Buongiorno, Zio — Progress in Nuclear Energy, Vol. 185 (2025), 105745, DOI 10.1016/j.pnucene.2025.105745"
     image: {path: null, tier: null, status: not_acquired}
+    # Добыча не удалась: sciencedirect.com 403 на WebFetch; Semantic Scholar указывает openAccessPdf
+    # со статусом HYBRID/CC-BY-NC-ND, но это просто сам DOI-линк на ScienceDirect — доступа не даёт.
+    # ResearchGate/SSRN профили авторов найдены, но не содержат этой конкретной статьи с рисунками.
     status: candidate
 
   - id: f3-oilgas-offshore-jacket-surrogate
@@ -161,7 +197,10 @@ cases:
     outcome: успех
     why_in_lecture: "Нефтегаз-кейс именно на суррогат вместо МКЭ с явным процентом массы — подходит на слот «суррогатная модель + контрфактуал», но нуждается в отдельной сверке первоисточника до использования числа в главе/деке."
     source: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422 ; https://www.researchgate.net/publication/367376406"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f3-oilgas-offshore-jacket-surrogate.png", tier: 1, source: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422",
+            page: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422",
+            shows: "рисунок из статьи: Outer diameter (in) — Initial design vs Optimum design по трубчатым элементам x1/x3/x5/x7 — извлечено из PDF",
+            px: "895x521", quality: low, status: acquired}
     status: candidate
 
   - id: f3-energy-wind-blade-composite-surrogate
@@ -174,6 +213,9 @@ cases:
     why_in_lecture: "Второй энергетический суррогат-кейс с явным процентом массы и НАЗВАННЫМ базовым солвером — сорсинг сильнее, чем у offshore-jacket кейса (там солвер не назван)."
     source: "https://link.springer.com/article/10.1007/s00158-026-04320-y (Structural and Multidisciplinary Optimization, читано по сниппету, полный текст не открыт)"
     image: {path: null, tier: null, status: not_acquired}
+    # Добыча не удалась: link.springer.com редиректит на логин (idp.springer.com) и на WebFetch, и на
+    # curl с browser UA. Semantic Scholar даёт openAccessPdf со статусом HYBRID/CC-BY на
+    # link.springer.com/content/pdf/... — тот же URL, тот же логин-редирект. OA-копии не нашлось.
     status: candidate
 
   - id: f3-energy-siemens-gamesa-wake-superres
@@ -185,7 +227,10 @@ cases:
     outcome: "успех (vendor claim, слабый сорсинг)"
     why_in_lecture: "Яркое число для слайда, но ОБЯЗАТЕЛЬНО с пометкой «vendor claim через прессу, первоисточник не открыт» — иначе нарушает правило №2 задания (обзор/пересказ не первоисточник)."
     source: "https://www.hpcwire.com/2022/03/22/nvidia-combines-modulus-omniverse-for-earth-2-and-other-digital-twins/ ; https://blogs.nvidia.com/blog/siemens-gamesa-nvidia-digital-twin-platform-for-scientific-computing/ (недоступен для fetch)"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f3-energy-siemens-gamesa-wake-superres.jpg", tier: 3, source: "https://www.digitalengineering247.com/images/article/Siemens_Gamesa_Turbines_and_Wind_Farm_-_Image_copy.jpg",
+            page: "https://www.digitalengineering247.com/article/nvidia-announces-digital-twin-platform-for-scientific-computing/",
+            shows: "ИЛЛЮСТРАТИВНОЕ фото офшорного ветропарка Siemens Gamesa (не визуализация wake-эффекта/результата расчёта — честно отмечено; nvidia.com/hpcwire/forbes заблокированы 403)",
+            px: "600x319", quality: low, status: acquired}
     status: candidate
 
   - id: f3-fail-pinn-cfd-barba-chuang
@@ -197,7 +242,10 @@ cases:
     outcome: провал
     why_in_lecture: "Самый сильный и точно сорсированный провал PINN в наборе: названы авторы, baseline-решатель (PetIBM), железо (A100 vs K40), количественная ошибка (31% по Cx). Прямая иллюстрация раздела плана «хайп вокруг PINN» — вывод авторов буквально «work in progress, не готов заменить традиционные CFD-решатели»."
     source: "https://arxiv.org/abs/2205.14249 (HTML-версия с рисунками: https://arxiv.org/html/2205.14249v3) ; https://github.com/barbagroup/scipy-2022-repro-pack"
-    image: {path: "https://arxiv.org/html/2205.14249v3", tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f3-fail-pinn-cfd-barba-chuang.png", tier: 2, source: "https://arxiv.org/html/2205.14249v3/cylinder-pinn-contour-t200.png",
+            page: "https://arxiv.org/html/2205.14249v3",
+            shows: "рисунок из статьи: PINN-предсказание обтекания цилиндра при t=200 — стационарное поле без срыва вихрей (сам провал, визуально)",
+            px: "877x683", quality: low, status: acquired}
     status: candidate
 
   - id: f3-fail-pinn-convection-reaction-diffusion
@@ -209,7 +257,15 @@ cases:
     outcome: провал
     why_in_lecture: "Второй фундаментальный провал PINN — показывает, что отказ не единичный случай (см. Barba выше), а систематически воспроизводимый результат на простых эталонных задачах. Использовать С ЯВНОЙ оговоркой о непроверенном первоисточнике до отдельной сверки."
     source: "https://proceedings.neurips.cc/paper/2021/file/df438e5206f31600e6ae4af72f2725f1-Paper.pdf"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f3-fail-pinn-convection-reaction-diffusion.png", tier: 2, source: "https://arxiv.org/html/2109.01050v2/upredicted_basic_advection_Gconstant_nu0.0_beta30.0_Nf1000_50,50,50,50,1_L1.0_seed0_source0.0_lr1.0.png",
+            page: "https://arxiv.org/abs/2109.01050",
+            shows: "Figure 1(c) из статьи (Krishnapriyan et al., тот же NeurIPS 2021 paper, взято с arXiv HTML-версии —
+                    PDF proceedings.neurips.cc не распарсился): PINN-предсказание уравнения конвекции при β=30
+                    — почти постоянное красное поле вместо бегущей волны, ~100% ошибка",
+            px: "1009x569", status: acquired}
+    # Прямая PDF-ссылка (proceedings.neurips.cc) извлеклась через pymupdf только фрагментарными
+    # слоями colormap без осей/подписей (неинформативно, не использовано) — замена найдена на
+    # arXiv HTML той же статьи с подписанными рисунками.
     status: candidate
 
   - id: f3-energy-nuclear-pinn-criticality-degradation
@@ -222,6 +278,12 @@ cases:
     why_in_lecture: "Пара к f3-energy-nuclear-pinn-microreactor-safety (та же отрасль, другая задача): здесь база — классический power-iteration решатель, не другая ML-модель, поэтому сравнение честнее. Показывает деградацию точности PINN именно на более сложной физике — хорошая пара к провалам f3-fail-pinn-*."
     source: "Elhareef & Wu — Nuclear Science and Engineering, Vol. 197, No. 4 (2023), pp. 601–622, DOI 10.1080/00295639.2022.2123211"
     image: {path: null, tier: null, status: not_acquired}
+    # Добыча не удалась: tandfonline.com (тот же издатель, что и f1-fail-llm-statics) блокирует
+    # Cloudflare-челленджем и WebFetch, и curl с browser UA, doi.org редиректит туда же (403).
+    # Найдена конференционная презентация тех же авторов (PHYSOR 2022, предшественник статьи,
+    # zwu1.org) с визуально похожими графиками — СОЗНАТЕЛЬНО НЕ использована: цифры в кейсе взяты
+    # из конкретной статьи NSE 2023, а конференционные слайды могут показывать другие числа
+    # (предварительная версия) — использование создало бы риск неверной атрибуции.
     status: candidate
 
 # ДЫРЫ, которые этот сбор НЕ закрыл — честно, не затирать при следующем проходе:
@@ -232,11 +294,18 @@ cases:
 #   таковая уже закрыта в основном cases.yaml (f4/f5), но не в f3 конкретно.
 # - f1-shipbuilding-nsrp-standards-parsing: реальный проект, НО без единой опубликованной цифры —
 #   первый кандидат на замену, если найдётся отраслевой кейс с результатом.
-# - Изображения: из 16 позиций только 3 имеют подтверждённый URL картинки (Deloitte — tier 1 og:image,
-#   Shell/NVIDIA — tier 3 vendor-изображение, оба подтверждены прямым fetch; ArcelorMittal — tier 3,
-#   но это только логотип клиента, слабая позиция). Остальные 13 — not_acquired, реального
-#   изображения для них не найдено за время этого прохода (PDF-источники не рендерились
-#   инструментом fetch; vendor-страницы NVIDIA/Siemens Gamesa — gated/redirect).
+# - Изображения (ОБНОВЛЕНО issue #223 photo pass, 2026-10-03): 11 из 16 позиций теперь acquired —
+#   реальные фото/скриншоты/фигуры из первоисточников, скачаны и просмотрены лично, фейков и
+#   собственных стилизованных схем не использовано. PDF-источники (nafems whitepaper, eudl.eu,
+#   arXiv HTML, нативный отчёт INL/NRIC) вскрыты через pymupdf-извлечение embedded-изображений —
+#   WebFetch бинарный PDF не парсит, но сохраняет его локально, откуда и извлекались картинки.
+#   Пять ОСТАЮТСЯ not_acquired (честно, не фейк): f1-shipbuilding-nsrp (только лого/иконка),
+#   f1-heavy-arcelormittal (только клиентские лого + скриншот ЧУЖОГО продукта RSpace),
+#   f3-energy-nuclear-pinn-microreactor-safety (sciencedirect.com 403, OA-линк не работает),
+#   f3-energy-wind-blade-composite-surrogate (springer login-redirect, тот же для OA-линка),
+#   f3-energy-nuclear-pinn-criticality-degradation (tandfonline Cloudflare-блок; сознательно не
+#   заменено похожей конференционной презентацией тех же авторов — риск несовпадения чисел).
+#   Причина отказа и что именно пробовалось — в поле `image` каждой записи.
 # - Несколько чисел (EngiBench 82.9%→81.5%, NeurIPS PINN ~100%/93%, offshore-jacket −38%/<5%,
 #   wind-blade −15.6%) прочитаны ТОЛЬКО по сниппету поисковика, не по прямому открытию PDF —
 #   инструмент WebFetch не смог распарсить ни один PDF за этот проход. Это выше обычного риска

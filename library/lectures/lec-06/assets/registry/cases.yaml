@@ -10,6 +10,7 @@ meta:
   verified: 0
   industries_present: [авиация]
   class_counts: {топологическая_оптимизация: 3, ии_по_примерам: 2}
+  images_acquired: 4   # из 5 (issue #223 photo pass); f5-am-ct-selfhealing — not_acquired (paywall, см. запись)
 
 cases:
   - id: f2-aero-ge-bracket
@@ -21,7 +22,10 @@ cases:
     outcome: успех
     why_in_lecture: "Кандидат на СКВОЗНУЮ ЖЕЛЕЗКУ лекции: публично документированная цепочка постановка → оптимизация → печать → испытание"
     source: "https://www.3dsystems.com/learning-center/case-studies/topology-optimization-and-dmp-combine-meet-ge-aircraft-engine-bracket"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f2-aero-ge-bracket.jpg", tier: 3, source: "https://www.3dsystems.com/sites/default/files/2017-06/frustum-finished-bracket-optimized-metal-printed.jpg",
+            page: "https://www.3dsystems.com/learning-center/case-studies/topology-optimization-and-dmp-combine-meet-ge-aircraft-engine-bracket",
+            shows: "готовый облегчённый кронштейн, напечатанный металлом (фото изделия, не рендер)",
+            px: "900x500", quality: low, status: acquired}
     status: candidate
 
   - id: f2-aero-a320-hinge
@@ -32,7 +36,10 @@ cases:
     result_baseline: "[VFY] −64% массы против исходной конструкции — сверить с первоисточником EADS/Airbus"
     outcome: успех
     source: "[VFY] найти первоисточник EADS Innovation Works / Airbus, обзорная статья недостаточна"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f2-aero-a320-hinge.png", tier: 3, source: "http://www.topology-opt.com/wp-content/uploads/2011/05/eads.png",
+            page: "https://www.topology-opt.com/2011/05/additive-layer-manufactured-alm-aerospace-part/",
+            shows: "реальный скриншот FEA-постпроцессора (contour plot напряжений OptiStruct) результата оптимизации петли A320, не иллюстрация своего изготовления",
+            px: "654x382", quality: low, status: acquired}
     status: candidate
 
   - id: f2-auto-gm-seat-bracket
@@ -43,7 +50,12 @@ cases:
     result_baseline: "уже разобран в нынешней главе Л6 §2.4 — числа и база там есть, перепроверить"
     outcome: успех
     source: "см. library/lectures/lec-06/chapter.md §2.4 + источники главы"
-    image: {path: "rendered/assets/illustrations/bracket.png", tier: "наследие v2", status: have_but_weak}
+    image: {path: "assets/screenshots/f2-auto-gm-seat-bracket.jpg", tier: 1, source: "https://d2n4wb9orp1vta.cloudfront.net/cms/brand/AM/2018-AM/0518-am-autodesk-gm.jpg",
+            page: "https://www.compositesworld.com/news/gm-seat-bracket-made-with-autodesk-generative-design-software",
+            shows: "фото реального сгенерированного стального кронштейна сиденья (органическая геометрия, 8 деталей в одной)",
+            px: "1200x1001", status: acquired}
+    # ЗАМЕНА: прежний path rendered/assets/illustrations/bracket.png — собственного изготовления стилизованная
+    # иконка (Ocean palette), отклонена по жёсткому правилу №1 (никаких own-made схем вместо фото).
     status: candidate
 
   - id: f4-am-cnn-powder-bed
@@ -55,7 +67,10 @@ cases:
     outcome: смешанный
     why_in_lecture: "Фаза ④ в нынешней лекции отсутствует вообще; это основной кандидат на её ИИ-слой"
     source: "https://accscience.com/journal/MSAM/4/3/10.36922/MSAM025150022"
-    image: {path: null, tier: null, status: not_acquired}
+    image: {path: "assets/screenshots/f4-am-cnn-powder-bed.jpg", tier: 1, source: "https://article.accscience.com/journal/MSAM/4/3/msam025150022/msam025150022_ga_6500.jpg",
+            page: "https://accscience.com/journal/MSAM/4/3/10.36922/MSAM025150022",
+            shows: "графический абстракт статьи: реальные снимки слоя порошка (Normal/Defects), пайплайн CNN, таблицы метрик и тестовый пример с bounding boxes дефектов",
+            px: "5223x3608", status: acquired}
     status: candidate
 
   - id: f5-am-ct-selfhealing
@@ -68,6 +83,11 @@ cases:
     why_in_lecture: "Прямая иллюстрация признака 2 предиктора: проверяющий прибор (томография) не есть тот же ИИ. Контраст к кейсам, где проверки нет"
     source: "https://www.tandfonline.com/doi/full/10.1080/17452759.2025.2500671"
     image: {path: null, tier: null, status: not_acquired}
+    # Добыча не удалась: tandfonline.com (Cloudflare 403 на WebFetch и curl с browser UA, в т.ч. прямой
+    # Semantic Scholar openAccessPdf URL несмотря на статус CC BY) · academia.edu 403 · doaj.org 403 ·
+    # research.aalto.fi (страница публикации) — изображений не содержит, только текст/метаданные.
+    # Честно оставлено not_acquired, замены не искал (не нашлось второго источника с темой именно
+    # этого пилота).
     status: candidate
 
 # ДЫРЫ, которые сбор обязан закрыть (ни одной позиции пока):

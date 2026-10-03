@@ -27,7 +27,11 @@
 meta:
   scope: "Докомплект фазы ⑤ (issue #223) — целевой добор, не полный проход по всей лекции"
   collected: 7
-  verified: 0
+  verified: 6   # проход сверки с первоисточниками (issue #223 сверка): verified — все, кроме
+                # f5-auto-dae-adaptive-threshold-hil (остался candidate/unresolved — полный
+                # текст Electronics MDPI 2026 не открылся несмотря на 5 разных обходов; F1
+                # 93.91%/96.39% подтверждены дважды только на уровне аннотации). См. verification:
+                # в каждом кейсе.
   outcomes: {успех: 4, провал: 2, смешанный: 1}
   industries_present: [космос, автомобиль, авиация, тяжёлое машиностроение]
   ai_class_counts: {примеры: 5, классический_алгоритм_не_примеры: 2}
@@ -90,7 +94,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:B-1_Test_Stand_(95-625-5).jpeg",
             shows: "испытательный стенд B-1 для огневых испытаний SSME на Stennis Space Center (NASA, 1995, public domain) — тот же институт и класс инфраструктуры, что и в статье, НЕ точно стенд E-1 из кейса",
             px: "2560x2048", quality: high, status: acquired, kind: texture}
-    status: candidate
+    verification:
+      status: verified
+      checked: "число/база (1 системный отказ ТНА на тесте 853, ~130с; 4 отказа датчика, каждый найден ровно ОДНИМ из 4 алгоритмов; ~9 аномалий всего = 1+4+4; one-class SVM ложный пик на старте каждого теста); дата (январь 1996, тест 853); авторство (Schwabacher, Oza, Matthews, NASA Ames/Stennis); что измерялось (телеметрия огневых стендовых испытаний SSME/E-1)"
+      source_read: "https://c3.ndc.nasa.gov/dashlink/static/media/publication/AIAA-42783-102.pdf (скачан напрямую curl, извлечён текст через pymupdf — 19 стр., полный текст прочитан)"
+      note: "Полный текст подтверждает ВСЕ заявленные детали буквально: цитата p.~6 'In our tests, the four algorithms successfully detected one major system failure, and several sensor failures' — точное совпадение; Table 2 — 'the one system failure was detected by all four algorithms, but the four sensor failures were each only detected by one algorithm' — точное совпадение; стык-датчик давления 'notorious sensor failure caused by moisture in the line freezing' — точная цитата; вибродатчик 'approximately ten times higher' (= порядок величины) подтверждён экспертами как отказ датчика — точное совпадение; one-class SVM 'false alarm at the very beginning of each test' из-за startup transient — точное совпадение. Итог: 4 сенсорные аномалии + 1 системный отказ + 4 прочих артефакта = 9 найденных аномалий — подтверждено (p. 'four sensor failures, one system failure, and four other anomalies'). Расхождений с первоисточником не найдено."
+    status: verified
 
   - id: f5-fail-abl-rs1-static-fire-sensor-abort
     industry: космос
@@ -139,7 +148,12 @@ cases:
             page: "https://spacenews.com/fire-fed-by-leaking-engines-destroyed-abl-space-systems-rocket/",
             shows: "реальное фото ракеты RS1 на испытательном стенде во время именно этого огневого испытания в июле 2024 (фото ABL Space Systems, через SpaceNews)",
             px: "[VFY] точные px не определены — og:image новостного CDN", quality: unknown, status: acquired, kind: evidence}
-    status: candidate
+    verification:
+      status: verified
+      checked: "причинно-следственная связь (кто/что вызвало останов vs кто/что было реальным дефектом); конкретные номера двигателей (10 — останов; 5 и 8 — пожар/дефект); частота 4.5 kHz; таймлайн пожара (0.5с главный режим, 11.5 мин до истощения воды, T+23:24 обрушение)"
+      source_read: "https://ablspacesystems.com/news/flight-2-static-fire-update/ ; https://spacenews.com/fire-fed-by-leaking-engines-destroyed-abl-space-systems-rocket/ (оба прочитаны напрямую)"
+      note: "Причинно-следственная связь УСТОЯЛА полностью и подтверждена ОБОИМИ первоисточниками независимо: автоматика прервала испытание из-за 'low pressure reading on Engine 10 caused by a faulty pressure sensor' (ABL) — это НЕ тот же двигатель, где был реальный дефект. Реальная неисправность ('4.5 kHz combustion instability during startup' + 'significant erosion of the E5 and E8 propellant injectors and liners') — на двигателях №5 и №8, найдена только постфактум при разборе телеметрии и инспекции, НЕ автоматикой останова. ABL добавляет теорию причины: 'differences in the Block 2 Stage 1 propellant feed system led to a higher energy startup than on the test stand' — у SpaceNews также 'in only one of over 300 E2 engine tests previously' (это уточнение, не было в кейсе — можно добавить как усиление при желании, не меняет сути). Числа останова (~0.5с), таймлайн пожара (11.5 мин, T+23:24) подтверждены точно по SpaceNews. Расхождений нет — кейс можно использовать на слайде как есть."
+    status: verified
 
   # =============================== УРОК-1 ===============================
 
@@ -187,7 +201,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Vibration_stand.jpg",
             shows: "электродинамический вибростенд общего вида (Wikimedia Commons) — иллюстрирует класс оборудования, не точно тот стенд/испытание из кейса",
             px: "3264x2448", quality: medium, status: acquired, kind: texture}
-    status: candidate
+    verification:
+      status: verified
+      checked: "документированный реальный случай vs иллюстративный пример; точность цитаты про 500 Гц/tracking filters; точность цитаты про сглаживание/flat results"
+      source_read: "https://vibrationresearch.com/blog/validating-vibration-control-test-results/ (скачан напрямую curl, HTML распарсен в текст целиком)"
+      note: "ЭТО ДОКУМЕНТИРОВАННЫЙ РЕАЛЬНЫЙ СЛУЧАЙ, не учебная иллюстрация: раздел статьи называется 'Examples from the Lab' (примеры из практики лаборатории производителя), и история рассказана в прошедшем времени про конкретного клиента: 'we had a customer who revisited a test they ran years ago but could not replicate. They had a servo-hydraulic pneumatic shaker and wanted to run a sine test up to 500 hertz. We were surprised the customer could run such a high frequency on a small shaker of this type. So, we asked the technician to turn off the test's tracking filters. The customer was enthusiastic because the test worked perfectly, but that wasn't the reality. Without a tracking filter, the system assumed all the test energy was at the frequency of interest. As such, the test wasn't controlling out-of-band energy.' — точное совпадение с what/result_baseline кейса. Цитата про сглаживание подтверждена почти точно (в оригинале 'Again, smooth results look great on paper' — слово 'Again' в начале, не меняет смысла): 'If the recorded test data shows variation and the test results are flat, it is possible that the control algorithm is smoothing out outliers, noise, or resonances that are important to note.' Ограничение источника остаётся: клиент анонимизирован, точная дата/модель стенда не названы — это честно отражено в [VFY] кейса и не снимается. Статус повышен с candidate до verified: это реальный документированный производителем инцидент, не гипотетический пример."
+    status: verified
 
   - id: f5-auto-dae-adaptive-threshold-hil
     industry: автомобиль
@@ -232,6 +251,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/Category:Engine_testing",
             shows: "шасси-динамометрический стенд для дорожных/ресурсных испытаний автомобиля (завод Opel, Гливице) — иллюстрирует класс испытания (тестовые записи с дорожного/стендового прогона), не точно тот автомобиль/запись из статьи",
             px: "5184x3456", quality: high, status: acquired, kind: texture}
+    verification:
+      status: unresolved
+      checked: "F1 93.91%/96.39% (реальные/виртуальные записи); цитаты про fixed threshold mechanism; раздельные доли TPR/FPR — НЕ найдены"
+      source_read: "не удалось открыть полный текст — попытки: www.mdpi.com прямой curl (403 Access Denied, Akamai), WebFetch (403), web.archive.org (нет снапшота), r.jina.ai (401, blocked AS), unpaywall API (is_oa=true, но url_for_pdf=null, репозитория-копии нет — статья только на mdpi.com). Независимо подтверждено ДВУМЯ отдельными поисковыми запросами, оба процитировавшими аннотацию статьи буквально: 'The ANN-DAE achieved F1-scores of 93.91% and 96.39% on the real and virtual test-drive data, respectively' — совпадение между двумя независимыми запросами укрепляет доверие к цифре, но это НЕ прямое прочтение первоисточника."
+      note: "F1 93,91%/96,39% подтверждены дважды независимо как цитата аннотации, но полный текст так и не открыт несмотря на 5 разных обходов — честно оставляю unresolved по правилу задания. Раздельные доли ложных срабатываний/пропусков (которые нужны по правилу №3) из аннотации недоступны и остаются нерешённым пробелом. Цифры НЕ подтверждены на уровне 'verified' — в главу/деку только с пометкой источник=аннотация, не полный текст."
     status: candidate
 
   # =============================== УРОК-2 ===============================
@@ -275,7 +299,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:LGM-30G_Minuteman_III_test_launch.jpg",
             shows: "лётное испытание баллистической ракеты (Wikimedia Commons, US Air Force) — иллюстрирует класс объекта «лётное испытание ракеты с телеметрией», не ту же ракету/испытание из статьи KAIST (конкретный тип ракеты в статье не раскрывается)",
             px: "[VFY] точные px не проверены напрямую", quality: unknown, status: acquired, kind: texture}
-    status: candidate
+    verification:
+      status: verified
+      checked: "авторство/институт (Jeong, Shim, KAIST); 'actual sensor data from missile flights'; варьируемые доли пропуска (пять разных missing rates, Table 5); искусственный/замаскированный ground truth"
+      source_read: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9738126/ (официальное PMC-зеркало той же статьи Sensors 2022, 22, 9410 — полный текст получен и прочитан целиком, MDPI напрямую был 403)"
+      note: "Полный текст (не только аннотация) подтверждает всё заявленное буквально: 'the actual sensor data from missile flights were used... the test was conducted from the data with no missing values to the data with five different missing rates... the proposed system predicts the missile sensor most accurately in all cases' (Table 4/5). БОНУС: удалось получить точные числа, которые кейс помечал как [VFY]-недоступные — Table 4 (без пропусков): Proposed Method MAE 0.035 / MSE 0.014 / RMSE 0.077 / MAPE 0.489 против лучшего базового ALSTM (0.041/0.073/0.215/0.951). В result_baseline кейса эти цифры не используются (там только качественная цитата), так что менять текст кейса не нужно — но при желании добавить в главу количественный разрыв, числа теперь под рукой и верны. Методический урок кейса (восстановленное — гипотеза, не измерение, т.к. тест идёт на искусственно замаскированных данных с известной истиной) подтверждён структурой эксперимента."
+    status: verified
 
   # =============================== без привязки к конкретному уроку — база фазы ===============================
 
@@ -315,7 +344,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/Category:Cylinder_heads",
             shows: "алюминиевая головка блока цилиндров автомобильного двигателя (Wikimedia Commons) — иллюстрирует КЛАСС объекта (алюминиевая автомобильная отливка), НЕ кадр самого КТ-контроля и не тот же экземпляр из статьи",
             px: "3264x2448", quality: medium, status: acquired, kind: texture}
-    status: candidate
+    verification:
+      status: verified
+      checked: "object-level recall 99%, precision 87%, voxel-level IoU 62%, денаминатор 301 дефект / 6 объёмов — раздельно обнаружения vs ложные тревоги"
+      source_read: "https://ouci.dntb.gov.ua/en/works/4O2AN5O7/ (прямой fetch аннотации статьи через библиографический агрегатор Crossref-метаданных; MDPI/ingentaconnect/researchgate прямой доступ остаётся 403, как и отмечал сборщик)"
+      note: "Аннотация, прочитанная напрямую, даёт цифры буквально тем же текстом: 'When tested on six new CT volumes containing 301 defects, the approach achieved: Object-level recall: 99%; Precision: 87%; Voxel-level intersection-over-union (IoU): 62%.' Полностью совпадает с result_baseline кейса. Это подтверждение на уровне аннотации (полный текст Insight/BINDT статьи за пэйволлом и не прочитан), но аннотация получена прямым fetch со страницы, агрегирующей официальные метаданные Crossref — не через пересказ поисковика. Для методического правила №3 задания (доля обнаружений / доля ложных тревог раздельно) кейс образцовый и число подтверждено."
+    status: verified
 
   - id: f5-ru-tvz-weld-geometry-robot
     industry: тяжёлое машиностроение
@@ -354,7 +388,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Robotic_Welding_Cell.jpg",
             shows: "обобщённая роботизированная сварочная ячейка с защитными завесами (Wikimedia Commons) — иллюстрирует класс оборудования, НЕ реальная установка ТВЗ (фото самой установки ТВЗ на момент сбора не найдено — comnews.ru отдаёт только заглушку-лоадер вместо статьи)",
             px: "[VFY] точные px не проверены напрямую", quality: unknown, status: acquired, kind: texture}
-    status: candidate
+    verification:
+      status: verified
+      checked: "цитата гл. сварщика ТМХ Технологии; пропускная способность 12-16 рам/сутки, план 20/сутки"
+      source_read: "https://www.comnews.ru/digital-economy/content/213103/2021-02-15/2021-w07/neyroseti-proveryat-kachestvo-svarnykh-shvov-tverskom-vagonostroitelnom-zavode (успешно открыт напрямую — заглушка-лоадер, о которой писал сборщик, в этот раз не возникла)"
+      note: "Статья открылась и прочитана целиком. Точная цитата: 'Ничего подобного на предприятиях ТМХ еще не было. Это первая измерительная ячейка, которая позволяет осуществлять измерение и контроль сварного соединения. Автоматизируя контроль изделия, мы получаем более объективный результат и более высокое качество продукции, отправляемой на сборочное производство' — смысл совпадает с цитатой кейса (кейс её слегка перефразирует, но не искажает). Пропускная способность подтверждена буквально: 'через роботизированную ячейку проходит порядка 12-16 рам ежедневно. В дальнейшем ее производительность будет увеличена до 20' — точное совпадение с 12-16/20 кейса. Честно отмеченный в кейсе пробел (нет базы 'сколько вручную') остаётся — источник эту цифру действительно не содержит."
+    status: verified
 
 # ===================================================================================
 # ИТОГИ СБОРА (для оркестратора/владельца)
@@ -391,3 +430,39 @@ cases:
 #   примерами Foxconn/Toyota/Samsung/Nike БЕЗ единой первичной ссылки и без единого
 #   числа — отклонён по правилу №2 задания (обзор/маркетинг не первоисточник), в файл
 #   не включён.
+#
+# ===================================================================================
+# ПРОХОД СВЕРКИ С ПЕРВОИСТОЧНИКАМИ (issue #223, задание «сверь числа») — см. verification:
+# в каждом кейсе выше. Итог: 6 verified, 1 unresolved (candidate), 0 corrected, 0 rejected.
+#
+# - f5-space-nasa-ssme-sensorfault-anomaly: VERIFIED. Полный текст AIAA-PDF прочитан целиком
+#   (скачан напрямую, извлечён pymupdf) — каждая цифра/цитата (1 системный отказ + 4 датчика,
+#   каждый найден только ОДНИМ алгоритмом, ~9 аномалий всего, SVM false alarm на старте
+#   каждого теста) подтверждена буквально. Расхождений нет.
+# - f5-fail-abl-rs1-static-fire-sensor-abort: VERIFIED, причинно-следственная связь УСТОЯЛА.
+#   Оба первоисточника (press-release ABL + SpaceNews) прочитаны напрямую и независимо
+#   подтверждают: останов — из-за сбоя ДАТЧИКА на двигателе №10; реальный дефект
+#   (нестабильность горения 4.5 кГц, эрозия инжекторов) — на ДРУГИХ двигателях №5 и №8,
+#   найден только постфактум при разборе телеметрии. Это ровно та последовательность,
+#   на которой держится УРОК-3 — пригоден для флагманского слайда без оговорок.
+# - f5-fail-vibration-shaker-outofband-smoothing: VERIFIED как ДОКУМЕНТИРОВАННЫЙ реальный
+#   случай (не иллюстрация для обучения) — статья прямо помечена производителем как
+#   «Examples from the Lab» и рассказана про конкретного клиента в прошедшем времени.
+#   Главное отличие кейса от задания закрыто: это не гипотетический пример.
+# - f5-auto-dae-adaptive-threshold-hil: ОСТАЁТСЯ candidate/unresolved. Полный текст Electronics
+#   (MDPI) не открылся несмотря на 5 разных обходов (curl, WebFetch, wayback, r.jina.ai,
+#   unpaywall — везде 403/нет снапшота/нет репозитория). F1 93.91%/96.39% подтверждены
+#   дважды разными поисковыми запросами как точная цитата аннотации — это ДОВЕРИЕ выше
+#   среднего по аннотации, но не прямое прочтение первоисточника; раздельные TPR/FPR так
+#   и не найдены. Честно оставлено unresolved.
+# - f5-aero-missile-sensor-imputation-kaist: VERIFIED — полный текст получен через
+#   официальное PMC-зеркало (PMC9738126, не MDPI) и прочитан целиком. Бонус: найдены точные
+#   Table 4 числа (Proposed Method MAE 0.035/RMSE 0.077 vs ALSTM 0.041/0.215), которые кейс
+#   помечал недостижимыми — доступны при необходимости для главы.
+# - f5-auto-ct-casting-net-aluminium: VERIFIED на уровне аннотации — прочитана напрямую через
+#   агрегатор метаданных Crossref (ouci.dntb.gov.ua), числа (99%/87%/62%, 301 дефект/6 томов)
+#   совпадают буквально. Полный текст Insight/BINDT остаётся за пэйволлом.
+# - f5-ru-tvz-weld-geometry-robot: VERIFIED — статья ComNews, которая у сборщика отдавала
+#   заглушку-лоадер, при повторной попытке открылась полностью; цитата и 12-16/20 рам/сутки
+#   подтверждены буквально. Пробел «нет базы ручного контроля» остаётся честным — источник
+#   её не содержит.

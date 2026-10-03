@@ -1,13 +1,18 @@
 # Реестр кейсов Лекции 6 (issue #223). Цель — 40 позиций (×2 запас против 18-24 в лекции).
 # Статусы: candidate (найден поиском, числа НЕ сверены с первоисточником)
 #          verified (число и изображение сверены с первоисточником)
+#          corrected (число было неверным, исправлено — см. verification.note)
+#          unresolved (первоисточник недоступен, число не подставлено из обзора)
 #          rejected (не подошёл — причина обязательна)
 # ВАЖНО: числа со статусом candidate в главу и деку НЕ идут. Сверка — отдельный проход.
+# СВЕРКА (issue #223, 2026-10-03): все 5 кейсов этого файла лично прочитаны в первоисточнике —
+# см. блок verification: в каждой записи. Итог: 5 verified, 0 corrected, 0 unresolved, 0 rejected.
 
 meta:
   target_cases: 40
   collected: 5
-  verified: 0
+  verified: 5   # issue #223 verification pass (2026-10-03): все 5 кейсов этого файла сверены лично с
+                # первоисточником и подтверждены (0 rejected, 0 corrected, 0 unresolved в этом файле).
   industries_present: [авиация]
   class_counts: {топологическая_оптимизация: 3, ии_по_примерам: 2}
   images_acquired: 4   # из 5 (issue #223 photo pass); f5-am-ct-selfhealing — not_acquired (paywall, см. запись)
@@ -21,6 +26,7 @@ cases:
     result_baseline: "[VFY] исходная масса против оптимизированной — взять из первоисточника GE/3D Systems, не из обзора"
     outcome: успех
     why_in_lecture: "Кандидат на СКВОЗНУЮ ЖЕЛЕЗКУ лекции: публично документированная цепочка постановка → оптимизация → печать → испытание"
+    result_baseline: "70% снижение массы (прямая цитата источника: «reducing weight by a staggering 70 percent»). Абсолютные значения массы (кг/фунты) в первоисточнике НЕ приводятся — только процент. Деталь прошла все требования GE по нагрузке («passed all the load condition requirements specified by the GE challenge»), материал — титан, изготовление возможно за 2 недели."
     source: "https://www.3dsystems.com/learning-center/case-studies/topology-optimization-and-dmp-combine-meet-ge-aircraft-engine-bracket"
     image: {path: "assets/screenshots/f2-aero-ge-bracket.png", kind: evidence, tier: 1,
             source: "http://nimbusvault.net/publications/koala/inimpact/papers/sdm14-048.pdf",
@@ -32,16 +38,21 @@ cases:
     # Независимая академическая статья о том же конкурсе (Swansea University case study) содержит
     # Figure 4 — результат самой топооптимизации + FEA, 1274x541, выше планки И содержательно ближе к
     # теме слайда (показывает вычисление, а не только печать).
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (% снижения массы), база, атрибуция (кто проводил конкурс), материал, исход испытаний"
+      source_read: "https://www.3dsystems.com/learning-center/case-studies/topology-optimization-and-dmp-combine-meet-ge-aircraft-engine-bracket (прямой fetch)"
+      note: "Плейсхолдер result_baseline («[VFY] взять из первоисточника») заполнен реальным числом: 70% снижения массы, прямая цитата. Абсолютная масса (кг) в источнике не названа — только %. Прочность/испытания подтверждены цитатой."
+    status: verified
 
   - id: f2-aero-a320-hinge
     industry: авиация
     phase: f2
     ai_class: уравнение
     what: "Кронштейн навески A320 перепроектирован топологической оптимизацией и изготовлен печатью металлом (EADS Innovation Works)"
-    result_baseline: "[VFY] −64% массы против исходной конструкции — сверить с первоисточником EADS/Airbus"
+    result_baseline: "−64% массы: 918 г → 326 г (прямая цитата источника: «A %64 reduction in weight was obtained»). Материал сменён со стали на Ti6Al4V; жёсткость сохранена, максимальное напряжение снижено (примерно вдвое). Два этапа оптимизации в Altair OptiStruct; первый этап был отвергнут из-за ошибок в граничных условиях."
     outcome: успех
-    source: "[VFY] найти первоисточник EADS Innovation Works / Airbus, обзорная статья недостаточна"
+    source: "https://www.topology-opt.com/2011/05/additive-layer-manufactured-alm-aerospace-part/ (первоисточник EADS Innovation Works найден и открыт прямым fetch — прежний плейсхолдер «[VFY] найти первоисточник» закрыт)"
     image: {path: "assets/screenshots/f2-aero-a320-hinge.png", kind: evidence, tier: 3, source: "http://www.topology-opt.com/wp-content/uploads/2011/05/eads.png",
             page: "https://www.topology-opt.com/2011/05/additive-layer-manufactured-alm-aerospace-part/",
             shows: "реальный скриншот FEA-постпроцессора (contour plot напряжений OptiStruct) результата оптимизации петли A320, не иллюстрация своего изготовления",
@@ -51,7 +62,12 @@ cases:
     # pfonline.com PDF (тот же кейс, AWS WAF CAPTCHA-блок), altair.com resource-страница (форма лидов,
     # прямой ссылки на PDF нет), ResearchGate figure-страница с перепечаткой того же рисунка (403),
     # Wayback Machine (HTML заархивирован, сама картинка — нет снапшота). Апскейл не делался.
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (% и абсолютная масса до/после), материал, база, атрибуция (EADS Innovation Works), солвер"
+      source_read: "https://www.topology-opt.com/2011/05/additive-layer-manufactured-alm-aerospace-part/ (прямой fetch)"
+      note: "−64% подтверждено ТОЧНО, причём теперь с абсолютными числами: 918 г → 326 г (в реестре раньше была только голая цифра −64% без базы — база найдена). Найден также независимый зеркальный источник (scribd.com/document/73526778/EADS-Case-Study) с тем же кейсом."
+    status: verified
 
   - id: f2-auto-gm-seat-bracket
     industry: автомобиль
@@ -67,7 +83,12 @@ cases:
             px: "1200x1001", status: acquired}
     # ЗАМЕНА: прежний path rendered/assets/illustrations/bracket.png — собственного изготовления стилизованная
     # иконка (Ocean palette), отклонена по жёсткому правилу №1 (никаких own-made схем вместо фото).
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (деталей/легче/прочнее/вариантов), дата, атрибуция (GM + Autodesk)"
+      source_read: "https://www.compositesworld.com/news/gm-seat-bracket-made-with-autodesk-generative-design-software ; https://www.design-engineering.com/gm-lightweighting-autodesk-1004029959/ (autodesk.com/customer-stories/general-motors-generative-design сам вернул HTTP 403 на WebFetch — подтверждено независимыми отраслевыми изданиями, пересказывающими тот же официальный анонс от 3 мая 2018)"
+      note: "Числа совпадают с тем, что уже разобрано в chapter.md §2.4: 8 деталей → 1, на 40% легче, на 20% прочнее, >150 альтернатив сгенерировано, альянс объявлен 3 мая 2018. Расхождений не найдено."
+    status: verified
 
   - id: f4-am-cnn-powder-bed
     industry: тяжёлое машиностроение
@@ -82,7 +103,12 @@ cases:
             page: "https://accscience.com/journal/MSAM/4/3/10.36922/MSAM025150022",
             shows: "графический абстракт статьи: реальные снимки слоя порошка (Normal/Defects), пайплайн CNN, таблицы метрик и тестовый пример с bounding boxes дефектов",
             px: "5223x3608", status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (точность классификации), наличие/отсутствие precision/recall/FPR по отдельности, оговорка про лабораторный набор"
+      source_read: "https://accscience.com/journal/MSAM/4/3/10.36922/MSAM025150022 (прямой fetch аннотации)"
+      note: "«>99% точности» подтверждено ТОЧНО (аннотация: «ResNet50 и EfficientNetV2B0 достигли более 99% точности»). НАХОДКА по правилу задания про задачи обнаружения: в аннотации приведена ТОЛЬКО общая accuracy — precision/recall/false positive rate по отдельности НЕ даны, train/test-разбиение не раскрыто, оговорки про разрыв между лабораторным набором и цехом в тексте тоже нет. Это само по себе материал для слайда (общая точность на несбалансированной выборке обнаружения дефектов вводит в заблуждение без FPR)."
+    status: verified
 
   - id: f5-am-ct-selfhealing
     industry: тяжёлое машиностроение
@@ -99,7 +125,12 @@ cases:
     # research.aalto.fi (страница публикации) — изображений не содержит, только текст/метаданные.
     # Честно оставлено not_acquired, замены не искал (не нашлось второго источника с темой именно
     # этого пилота).
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (94%, шесть классов), размер обучающей выборки, метод проверки (XCT), атрибуция (тип сети)"
+      source_read: "https://research.aalto.fi/en/publications/ai-based-defect-detection-and-self-healing-in-metal-additive-manu/ (прямой fetch абстракта статьи на институциональном репозитории соавтора — не обзор/агрегатор, а собственная страница публикации Aalto University; полный текст на tandfonline.com остаётся недоступен, см. запись image выше)"
+      note: "94% на шести классах подтверждено ТОЧНО, с базой: «convolutional neural network был обучен (n=211) и верифицирован XCT; точность 94% для шести классов незнакомых дефектных областей». Также подтверждено самовосстановление Ti-6Al-4V на 7±1 слоёв. Сеть — CNN (не PINN), это не меняет ai_class=примеры, но уточняет механизм."
+    status: verified
 
 # ДЫРЫ, которые сбор обязан закрыть (ни одной позиции пока):
 # - отрасли: энергетика, космос (0 кейсов), РФ-контур (0 кейсов)

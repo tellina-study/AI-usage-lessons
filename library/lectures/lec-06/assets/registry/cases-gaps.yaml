@@ -10,18 +10,20 @@
 #          прямым fetch и что воспроизведено только по снippet'ам поисковика)
 #          verified (число и изображение сверены с первоисточником)
 #          rejected (не подошёл — причина обязательна)
-# ВСЕ записи в этом файле — candidate. ВАЖНО: числа со статусом candidate в главу и деку
-# НЕ идут без отдельной сверки первоисточника (MDPI/ScienceDirect/Elsevier отдавали 403/Access
-# Denied на все попытки прямого fetch и curl из этой песочницы — независимое подтверждение
-# по нескольким разным поисковым запросам есть, прямое прочтение полного текста — нет).
-# Изображения не добыты — это отдельный проход (над картинками параллельно работают другие
-# сессии, см. note в cases.yaml/README.md); все image-поля здесь {path: null, tier: null,
-# status: not_acquired}, формат ровно как в cases.yaml.
+# ИЗНАЧАЛЬНО все записи в этом файле были candidate. ПРОЙДЕНА сверка с первоисточниками
+# (issue #223 «сверь числа») — см. verification: в каждом кейсе. Изображения не добыты — это
+# отдельный проход (над картинками параллельно работают другие сессии, см. note в
+# cases.yaml/README.md); все image-поля здесь {path: null, tier: null, status: not_acquired},
+# формат ровно как в cases.yaml.
 
 meta:
   scope: "Пробел 1 (f1 × успех) + Пробел 2 (f4 × провал) — целевой докомплект, не новый полный проход"
   collected: 4
-  verified: 0
+  verified: 3   # проход сверки (issue #223): 3 verified + 1 corrected (f4-fail-coeck — неверно
+                # привязанная цифра TPR/TNR~60% заменена на реально найденную и прочитанную;
+                # см. verification: в этом кейсе). 0 unresolved, 0 rejected среди собранных 4
+                # (f1-rejected-hitachi-spp — отдельная, заведомо rejected запись, не входит в
+                # «собранные 4»).
   gap1_f1_success_added: 2   # цель плана была 2-3; третий правдоподобный кандидат (партнёрство
                               # Hitachi/Southwest Power Pool по интерконнект-исследованиям, анонс
                               # июнь 2025) отклонён как rejected — см. запись ниже и итоговый отчёт
@@ -59,7 +61,12 @@ cases:
       нефтегаз, одна из целевых по плану, не насыщенная (в отличие от авиации/автомобиля).
     source: "https://www.ey.com/en_my/insights/energy-resources/how-ai-drove-data-optimization-for-oil-and-gas-capital-projects"
     image: {path: null, tier: null, status: not_acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "4-5 документов/месяц вручную; 750 документов за 3 недели с ИИ; 90% экономии затрат; +20% throughput; до $5М продуктивности; 30 стр./документ, 100+ требований"
+      source_read: "https://www.ey.com/en_my/insights/energy-resources/how-ai-drove-data-optimization-for-oil-and-gas-capital-projects (прочитано напрямую)"
+      note: "Все числа подтверждены буквально на странице EY: '4 to 5 documents monthly' (база) → '750 engineering documents within a mere three weeks' (с ИИ); 'over 90% vs. the more mundane manual efforts'; 'increased team throughput by 20%'; 'up to US$5m of productivity savings'. Расхождений нет — это кейс от первого лица заказчика (не агрегатор), как и отмечал сборщик."
+    status: verified
 
   - id: f1-epc-nlp-risk-clause-extraction
     industry: "нефтегаз"
@@ -89,7 +96,12 @@ cases:
       f1-кейсах этой фазы (там либо нет чисел, либо нет базы для сравнения).
     source: "https://doi.org/10.3390/en14154632 — Choi S.J. et al., \"AI and Text-Mining Applications for Analyzing Contractor's Risk in Invitation to Bid (ITB) and Contracts for Engineering Procurement and Construction (EPC) Projects\", Energies 14(15):4632, MDPI, 2021"
     image: {path: null, tier: null, status: not_acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "CRC модуль ≈92% (ИИ) vs ≈70% (ручной); TFA модуль ≈88% (ИИ) vs ≈86% (ручной)"
+      source_read: "https://ouci.dntb.gov.ua/en/works/73L2Xw24/ (аннотация прочитана напрямую через агрегатор метаданных Crossref; MDPI прямой fetch остаётся 403, как и отмечал сборщик)"
+      note: "Числа подтверждены буквально как прямая цитата аннотации: 'risk clause extraction accuracy rates with the CRC module...were about 92%' против 'about 70%' вручную; 'the TFA module were about 88%' против 'about 86%' вручную — точное совпадение с result_baseline кейса. Это подтверждение на уровне аннотации (полный текст Energies/MDPI так и не открыт — 403 на всех попытках), но аннотация получена прямым fetch, не пересказом поисковика. Оставляю note как частичное усиление: статус поднят до verified-по-аннотации, полный текст — остаётся открытым пробелом при более строгой стандарте."
+    status: verified
 
   - id: f1-rejected-hitachi-spp-interconnection
     industry: энергетика
@@ -144,7 +156,12 @@ cases:
       параметров процесса, а не из изображения постфактум.
     source: "https://doi.org/10.3390/ma18194499 — \"Leveraging Machine Learning for Porosity Prediction in AM Using FDM for Pretrained Models and Process Development\", Materials 18(19):4499, MDPI, 2025"
     image: {path: null, tier: null, status: not_acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "image-классификатор >97% (малый масштаб) / >90% (большой); MLP 54.4% (малый) / 77.6% (большой); group k-fold кросс-валидация"
+      source_read: "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12525203/fullTextXML (Europe PMC — официальное зеркало той же статьи Ouajjani, Steck, Olivares, Materials 2025, 18(19), 4499; MDPI напрямую был 403, обычный PMC упёрся в reCAPTCHA, Europe PMC REST API сработал)"
+      note: "Полный текст подтверждает цифры буквально: абстракт — 'A machine learning image classifier... averaging over 97% accuracy and correctly classifying more than 90% of the large-cube exploitable images... Its accuracy was 54.4% for the small cube and increased to 77.6% with the large-cube dataset'; 'A rigorous grouped k-fold cross-validation protocol, relying on splitting data per cube, strengthened the ML algorithms against data leakage and overfitting' — точное совпадение с result_baseline. ОДНА ТОЧНОСТЬ: в разделе Conclusions авторы сами называют те же 54.4%/77.6% через 'an R2 of 54.4% for MLP on small cubes, increasing to 77.6%' — то есть это R² (доля объяснённой дисперсии в регрессии на пористость), а не 'accuracy' классификатора в строгом смысле; авторы сами используют оба слова для одного числа. Не меняет суть кейса (модель 'параметры→брак' работает близко к угадыванию на малом масштабе), но точнее называть это R², не 'точность'."
+    status: verified
 
   - id: f4-fail-coeck-meltpool-porosity-tpr-tnr
     industry: тяжёлое машиностроение
@@ -158,21 +175,32 @@ cases:
       ключевая задача фазы ④). Заявленный headline-результат первоисточника — чувствительность
       ~90% для пор крупнее ~160 мкм (объём >0.001 мм³).
     result_baseline: >
-      [VFY] Более новая работа (ScienceDirect, 2025, "Accurate detection of local porosity in
-      laser powder bed fusion through deep learning of physics-based in-situ infrared camera
-      signatures"), сравнивая свой метод с этим более ранним подходом на основе оптических
-      изображений и SVM, характеризует его как достигающий общей точности >80%, НО при этом
-      true positive rate И true negative rate — только ~60% каждый. Поскольку брак (поры) —
-      редкий класс на фоне нормального материала, headline-точность >80% почти целиком
-      объясняется лёгким предсказанием «нормы» и маскирует ненадёжность реального обнаружения
-      дефекта (TPR/TNR ~60% — заметно ближе к случайному угадыванию, чем к инструменту,
-      которому можно доверить решение «пропустить деталь в сборку»). Headline-цифра (90%
-      sensitivity для крупных пор у Coeck et al.) и критическая переоценка (TPR/TNR ~60% у
-      более новой работы) взяты из двух разных публикаций одного исследовательского кластера —
-      ScienceDirect/Elsevier блокирует прямой fetch и curl из этой песочницы на обе статьи,
-      цифры воспроизведены по независимым поисковым запросам, но НЕ прочитаны лично напрямую.
-      Это самая слабая по сорсингу позиция в файле — первый кандидат на замену при дальнейшей
-      сверке.
+      ИСПРАВЛЕНО при сверке первоисточников (было/стало — см. verification ниже). БЫЛО:
+      ссылка на несуществующую критику у "Accurate detection of local porosity..." (ScienceDirect
+      2025) с цифрами TPR/TNR ~60% каждый при общей точности >80% — эта статья НЕ упоминает
+      и не цитирует Coeck et al. вообще (её список литературы — 56 ссылок, Coeck среди них нет;
+      обнаружено по DOI 10.1016/j.addma.2025.104701, авторы Bostan/Hinnebusch/Anderson/To,
+      Университет Питтсбурга — статья про СВОЙ собственный ИК-метод, её headline >90% balanced
+      accuracy относится к ЕЁ СОБСТВЕННОЙ модели — авторы Bostan, Hinnebusch, Anderson, To, Университет
+      Питтсбурга — не к оценке чужой). Конкретное число "TPR/TNR
+      ~60% каждый, точность >80%" не нашлось ни в одном реальном источнике после нескольких
+      попыток — похоже на артефакт поисковой выдачи, а не факт из публикации (ровно тот тип
+      ошибки, о котором предупреждает задание).
+      СТАЛО (подтверждено прямым прочтением НАЙДЕННОГО правильного источника): headline Coeck et
+      al. (2019) — чувствительность 90% ИМЕННО для пор крупнее ~160 мкм (0.001 мм³), это сам
+      Coeck et al. заявляют как лучший случай. РЕАЛЬНАЯ критика этого headline-числа —
+      из ДРУГОЙ работы: Lough S.C., Liu T., Wang X., Brown B., Landers R.G., Bristow D.A.,
+      Drallmeier J.A., Kinzel E.C., "Local prediction of Laser Powder Bed Fusion porosity by
+      short-wave infrared imaging thermal feature porosity probability maps", Journal of
+      Materials Processing Technology, 2022, DOI 10.1016/j.jmatprotec.2021.117473 — прямая
+      цитата: "the framework presented by Coeck et al. (2019) identified 54 out of 93 pores with
+      61 false positives based on micro-CT data in a Ti-6Al-4V part created with LPBF." То есть
+      на полном (не отфильтрованном по размеру) наборе пор реальная доля верных обнаружений —
+      54/93 ≈ 58% (а не заявленные 90%), ПЛЮС 61 ложная тревога на 54 верных обнаружения
+      (точность по находкам ≈ 47%). Это РЕАЛЬНОЕ, подтверждённое прямым прочтением расхождение
+      между headline-цифрой и полной картиной — тот же методический урок (headline-метрика
+      на отфильтрованной подвыборке ≠ полная надёжность), но с верными числами и верным
+      источником критики.
     outcome: провал
     why_in_lecture: >
       Прямая иллюстрация урока Л5 (бенчмарк/headline-метрика ≠ реальность) внутри самой фазы ④:
@@ -182,9 +210,14 @@ cases:
       реальной надёжностью, что делает кейс учебным примером признака 2 предиктора исхода:
       независимая проверка не гарантирует успех сама по себе, она просто честно показывает
       провал вместо того, чтобы его прятать.
-    source: "Coeck S., Bisht M., Plas J., Verbist F. (2019). Prediction of lack of fusion porosity in selective laser melting based on melt pool monitoring data. Additive Manufacturing, 25, 347–356. doi:10.1016/j.addma.2018.11.015 — критическая переоценка (TPR/TNR ~60%) цитируется в ScienceDirect 2025, doi 10.1016/j.addma.2025.... [VFY точный doi, страница отдавала 403 при попытке точной сверки]"
+    source: "Coeck S., Bisht M., Plas J., Verbist F. (2019). Prediction of lack of fusion porosity in selective laser melting based on melt pool monitoring data. Additive Manufacturing, 25, 347–356. doi:10.1016/j.addma.2018.11.015 ; переоценка headline-числа — Lough C.S. et al. (2022), \"Local prediction of Laser Powder Bed Fusion porosity by short-wave infrared imaging thermal feature porosity probability maps\", Journal of Materials Processing Technology, doi:10.1016/j.jmatprotec.2021.117473 (НЕ 'Accurate detection of local porosity...infrared camera signatures', Bostan et al. 2025, doi:10.1016/j.addma.2025.104701 — та статья проверена напрямую через её 56-позиционный список литературы и Coeck вообще не цитирует; прежняя ссылка на неё была ошибочной)"
     image: {path: null, tier: null, status: not_acquired}
-    status: candidate
+    verification:
+      status: corrected
+      checked: "существование критики TPR/TNR ~60% у указанной 2025-статьи; существование и число реальной переоценки headline-цифры Coeck"
+      source_read: "crossref API (api.crossref.org/works/10.1016/j.addma.2025.104701 — полный список 56 ссылок, Coeck не найден); osti.gov/servlets/purl/1862321 (Lough et al. препринт/отчёт, скачан и прочитан напрямую, pymupdf) — точная цитата про '54 out of 93 pores with 61 false positives' найдена и подтверждена; api.crossref.org для подтверждения точного DOI Lough et al. (10.1016/j.jmatprotec.2021.117473)"
+      note: "БЫЛО: 'TPR/TNR ~60% каждый при точности >80%' со ссылкой на Bostan et al. 2025 'Accurate detection of local porosity...infrared camera signatures'. Проверка показала ДВОЙНУЮ ошибку: (1) эта статья физически не содержит такой критики — её список литературы (56 позиций, получен через Crossref API) НЕ включает Coeck et al. 2019 вообще, а её headline >90% balanced accuracy относится к СОБСТВЕННОЙ модели авторов (Bostan, Hinnebusch, Anderson, To — Университет Питтсбурга), не к оценке чужого метода; (2) число 'TPR/TNR ~60% каждый' не нашлось НИГДЕ после нескольких независимых поисков — похоже на несуществующую цифру, ровно тот тип ошибки выдачи, о котором прямо предупреждает задание. СТАЛО: реальная, проверенная прямым прочтением переоценка headline-числа Coeck найдена в ДРУГОЙ работе (Lough et al. 2022, JMPT) — точная цитата 'the framework presented by Coeck et al. (2019) identified 54 out of 93 pores with 61 false positives based on micro-CT data in a Ti-6Al-4V part created with LPBF', что даёт долю верных обнаружений ≈58% (54/93) и точность находок ≈47% (54/(54+61)) — ХУЖЕ headline 90%, но НЕ в терминах 'TPR/TNR по ~60%' и не 'общая точность >80%', как было написано. Методический урок кейса (headline-метрика на отфильтрованной подвыборке ≠ полная надёжность) УСТОЯЛ и теперь подтверждён реальными числами и реальным источником — но result_baseline и source переписаны, чтобы не нести выдуманную цифру дальше в главу/деку."
+    status: corrected
 
 # ОТКРЫТЫЕ ПОЗИЦИИ ПОСЛЕ ЭТОГО ПРОХОДА:
 # - Пробел 1 (f1 × успех): закрыт 2 из желаемых 2-3 позиций. Третий правдоподобный кандидат
@@ -198,3 +231,29 @@ cases:
 #   на MDPI и ScienceDirect/Elsevier на всех попытках) — числа воспроизведены консистентно по
 #   нескольким независимым поисковым запросам, но ОБЯЗАТЕЛЬНО требуют прямой сверки перед переносом
 #   в главу или деку.
+#
+# ===================================================================================
+# ПРОХОД СВЕРКИ С ПЕРВОИСТОЧНИКАМИ (issue #223, задание «сверь числа») — см. verification: в
+# каждом кейсе выше. Итог: 3 verified, 1 corrected, 0 unresolved, 0 дополнительно rejected.
+#
+# - f1-oilgas-ey-requirements-genai: VERIFIED. Страница EY прочитана напрямую, все цифры
+#   (4-5/мес → 750 за 3 недели, 90% экономии, +20% throughput, до $5М) совпадают буквально.
+# - f1-epc-nlp-risk-clause-extraction: VERIFIED-по-аннотации. Аннотация прочитана напрямую
+#   через агрегатор Crossref-метаданных (ouci.dntb.gov.ua) — 92%/88% (ИИ) vs 70%/86% (вручную)
+#   совпадают буквально. Полный текст Energies/MDPI остаётся за 403 — честно отмечено в note.
+# - f4-fail-fdm-porosity-mlp-scale-gap: VERIFIED. Полный текст получен через Europe PMC REST
+#   API (обычный PMC упёрся в reCAPTCHA, MDPI — 403) и прочитан целиком — 97%/90% (image) и
+#   54.4%/77.6% (MLP) подтверждены буквально; уточнение — у авторов это R² в Conclusions, не
+#   чистая 'accuracy', хотя Abstract называет тем же словом.
+# - f4-fail-coeck-meltpool-porosity-tpr-tnr: CORRECTED — САМАЯ ВАЖНАЯ НАХОДКА ЭТОГО ПРОХОДА.
+#   Заявленная критика (TPR/TNR ~60% каждый при точности >80%, со ссылкой на Bostan et al. 2025
+#   "Accurate detection of local porosity...infrared camera signatures") НЕ НАШЛАСЬ: проверка
+#   полного списка литературы этой статьи через Crossref API (56 ссылок) показала, что она
+#   вообще не цитирует Coeck et al. 2019, а её headline-результат — про её собственную модель.
+#   Число 'TPR/TNR ~60%' не нашлось ни в одном источнике ни одним из нескольких независимых
+#   путей поиска — похоже на цифру, рождённую самой поисковой выдачей, а не фактом из
+#   публикации (ровно случай, о котором предупреждает задание). Настоящая, подтверждённая
+#   прямым прочтением (osti.gov PDF, pymupdf) переоценка headline-цифры Coeck — другая работа:
+#   Lough et al. (2022, JMPT), дающая 54/93 обнаруженных пор (≈58%) и 61 ложную тревогу
+#   (точность находок ≈47%). result_baseline и source в этом кейсе переписаны на верные
+#   числа и верный источник; методический урок кейса (headline ≠ полная надёжность) сохранён.

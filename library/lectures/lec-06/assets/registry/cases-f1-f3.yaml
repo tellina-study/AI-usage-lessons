@@ -4,16 +4,30 @@
 #
 # Статусы: candidate (найден поиском, числа НЕ сверены лично с первоисточником до конца)
 #          verified (число и изображение сверены с первоисточником)
+#          corrected (число было неверным, исправлено — см. verification.note)
+#          unresolved (первоисточник недоступен, число не подставлено из обзора — status
+#                      верхнего уровня кейса остаётся candidate, см. правило задания issue #223)
 #          rejected (не подошёл — причина обязательна)
-# ВСЕ записи в этом файле — candidate. Ни одна цифра не подтверждена прямым личным
-# прочтением первоисточника до полной уверенности — см. поле result_baseline, где honestly
-# отмечено, что читано (прямым fetch) и что читано только по сниппету поисковика.
-# ВАЖНО: числа со статусом candidate в главу и деку НЕ идут без отдельной сверки.
+#
+# СВЕРКА (issue #223, 2026-10-03): отдельный проход по каждому из 16 кейсов — см. блок
+# verification: в каждой записи. Итог: 7 verified, 5 corrected, 3 unresolved (остались candidate
+# по правилу — paywall), 1 rejected (f1-heavy-arcelormittal — подтверждена поисковая галлюцинация
+# чисел 94%/4мин/30×, см. его verification.note). Детали — в meta.verified ниже и в каждой записи.
 
 meta:
   target_cases: 12
   collected: 16
-  verified: 0
+  verified: 7   # issue #223 verification pass (2026-10-03), см. verification: в каждой записи.
+                # Итог по всем 16 кейсам файла: 7 verified, 5 corrected, 3 unresolved, 1 rejected.
+                # rejected: f1-heavy-arcelormittal-patent-search (числа 94%/4мин/30× — не найдены ни в
+                # одном первоисточнике, подтверждена поисковая галлюцинация).
+                # corrected: f1-fail-deloitte (сумма возврата спутана с суммой контракта),
+                # f1-fail-llm-statics (Fig.6 style-breakdown неточен, Tiro-часть не подтверждена),
+                # f3-shipbuilding-ansys-simai-hull (время «4ч/32 ядра→1мин» не в первоисточнике),
+                # f3-oilgas-offshore-jacket-surrogate (ошибка <5% уточнена до 0.13-1.51%),
+                # f3-energy-siemens-gamesa-wake-superres (точная пара «40дн/15мин» не в первоисточнике).
+                # unresolved: f3-energy-nuclear-pinn-microreactor-safety, f3-energy-wind-blade-composite-surrogate,
+                # f3-energy-nuclear-pinn-criticality-degradation (все три — paywall, первоисточник не открыт).
   failures_count: 5   # f1-fail-deloitte-ai-hallucinated-compliance-report, f1-fail-engibench-llm-engineering-reasoning,
                         # f1-fail-llm-statics-load-calculations, f3-fail-pinn-cfd-barba-chuang, f3-fail-pinn-convection-reaction-diffusion
   industries_present: [энергетика, космос, судостроение, нефтегаз, тяжёлое_машиностроение, регуляторика_госсектор, кросс_отраслевое]
@@ -51,7 +65,12 @@ cases:
     # Примечание: ans.org/prnewswire не дали ничего кроме обобщённого стокового фото инженера за
     # мониторами (не по теме) — отклонено по правилу №1. Вместо него найден и использован
     # официальный отчёт INL/NRIC с реальным UI-скриншотом того же инструмента.
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (208 страниц, ~1 день, 4-6 недель у людей), оценка качества (Revision 0), атрибуция (DOE/INL/Argonne/Microsoft, инструмент Gordian AI)"
+      source_read: "https://www.ans.org/news/article-7902/the-does-plan-for-ai-in-nrc-licensing/ (прямой fetch)"
+      note: "Все числа подтверждены точно: 208 страниц, ~1 день против обычных 4-6 недель, эксперт описал результат как «consistent with what would be expected of a Revision 0 document» — ровно та формулировка, что в реестре."
+    status: verified
 
   - id: f1-space-ecss-requirements-rag
     industry: космос
@@ -66,7 +85,12 @@ cases:
             page: "https://arxiv.org/html/2507.07689",
             shows: "диаграмма пайплайна из самой статьи: RAG-подход от Space Standards + Mission Document до сгенерированных Requirements",
             px: "1280x1004", status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "наличие/отсутствие количественной оценки, пример про 17 документов, модели (o1/DeepSeek-R1), статус публикации"
+      source_read: "https://arxiv.org/html/2507.07689v1 (прямой fetch полного HTML-текста статьи)"
+      note: "Подтверждено точно: «We employed two LLMs for answer generation process, namely OpenAI o1 and Deepseek-R1»; оценка только качественная («lightweight expert qualitative review»), авторы сами признают отсутствие precision/recall; пример: «at this stage, this resulted in 17 documents that were relevant to our predefined categories», часть — «only marginally related». Препринт подтверждён (arXiv:2507.07689v1, июль 2025)."
+    status: verified
 
   - id: f1-shipbuilding-nsrp-standards-parsing
     industry: судостроение
@@ -80,7 +104,12 @@ cases:
     image: {path: null, tier: null, status: not_acquired}
     # Добыча не удалась: страница проекта содержит только лого NSRP и generic category-иконку
     # (ship-warfare.png) — не по теме кейса. Реального изображения инструмента/процесса не найдено.
-    status: candidate
+    verification:
+      status: verified
+      checked: "наличие/отсутствие опубликованных количественных результатов"
+      source_read: "https://www.nsrp.org/project/using-ai-to-simplify-provisioning-of-navy-standard-requirements-2019-474-002/ (прямой fetch)"
+      note: "Подтверждена ИМЕННО честная формулировка реестра: на странице нет опубликованных цифр эффективности — только сумма инвестиции NSRP $150K и описание прогнозируемых выгод без чисел. Claim «нет результата» верифицирован как истинный, а не как недостающая проверка."
+    status: verified
 
   - id: f1-heavy-arcelormittal-patent-search
     industry: "тяжёлое машиностроение"
@@ -96,7 +125,12 @@ cases:
     # Добыча не удалась: case-study страница содержит только клиентские логотипы (ArcelorMittal,
     # FFA) в виде SVG; блог-страница про Axion даёт стоковое фото патентов и скриншот ДРУГОГО
     # продукта (RSpace, не Axion) — использование ввело бы в заблуждение, отклонено.
-    status: candidate
+    verification:
+      status: rejected
+      checked: "числа 94% точность / 4 минуты против 4 часов / 30× больше патентов — все три, по отдельности"
+      source_read: "https://iris.ai/case-studies/arcelormittal-cuts-patent-analysis-time-by-90-with-axion (прямой fetch); https://iris.ai/blog/revolutionize-your-patent-research-with-ai-tools (прямой fetch)"
+      note: "ЭТО ИМЕННО ТОТ СЛУЧАЙ, который инициировал весь проход сверки. Открыты оба первоисточника вендора лично: в кейс-стади НЕТ ни одной из цифр «94%/4 минуты/30×» — единственная метрика там качественная, цитата клиента (Sophie Plaisant, Head of IP): «It has cut weeks and, in some cases, months out of our research and development timelines». Числа подмешаны слоем суммаризации поисковой выдачи и не существуют ни в одном первоисточнике. Реестр уже содержал честную пометку [VFY] про это — верификация её подтвердила. В главу/деку эти три числа НЕ ИДУТ ни при каких обстоятельствах; допустима только цитата про «недели и месяцы» без цифр, с явной пометкой vendor claim."
+    status: rejected
 
   - id: f1-fail-deloitte-ai-hallucinated-compliance-report
     industry: "прочее"
@@ -104,7 +138,7 @@ cases:
     phase: f1
     ai_class: примеры
     what: "Deloitte Australia при подготовке отчёта для Department of Employment and Workplace Relations (правовая база автоматизированных штрафов за нарушение условий получения welfare) использовала Azure OpenAI GPT-4o; ИИ выдумал несуществующие академические цитаты и исковеркал/придумал цитату из решения Федерального суда."
-    result_baseline: "Контракт на отчёт — A$439–440 тыс. После того как ~20 ошибок нашёл учёный Sydney Law School (Chris Rudge), Deloitte частично вернула деньги (в прессе — ≈US$290 тыс. эквивалент) и опубликовала исправленную версию с раскрытием использования ИИ. Прочитано прямым fetch (Fortune, Above the Law, incidentdatabase.ai)."
+    result_baseline: "Контракт на отчёт — A$440 тыс. (≈US$290 тыс. по курсу на момент публикации — ЭТО КУРС КОНТРАКТА, НЕ сумма возврата). После того как ≈20 ошибок нашёл учёный Sydney Law School (Chris Rudge), Deloitte согласилась на частичный возврат денег (точная сумма возврата НЕ раскрыта ни в одном источнике — только «partial refund») и опубликовала исправленную версию с раскрытием использования Azure OpenAI. Прочитано прямым fetch (Fortune, Above the Law, incidentdatabase.ai)."
     outcome: провал
     why_in_lecture: "Прямое попадание в «Провал фазы ①»: документированный случай с ИИ именно в формулировании требований/нормативной базы, с суммой и последствием (частичный возврат оплаты) — редкая находка такого качества сорсинга. Отрасль не входит в целевой список — держать с явной оговоркой."
     source: "https://incidentdatabase.ai/cite/1193/ ; https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/ ; https://abovethelaw.com/2025/10/law-professor-catches-deloitte-using-made-up-ai-hallucinations-in-government-report/"
@@ -118,7 +152,12 @@ cases:
     # офис компании). dewr.gov.au недоступен напрямую из этой среды (Akamai блокирует и curl, и
     # WebFetch — зависание/разрыв соединения на TLS-уровне); PDF отчёта получен через Wayback
     # Machine snapshot (20251125) того же download-URL, страница 205 отрендерена pymupdf matrix(3,3).
-    status: candidate
+    verification:
+      status: corrected
+      checked: "сумма контракта, сумма возврата, число ошибок, атрибуция (Chris Rudge), модель ИИ"
+      source_read: "https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/ (прямой fetch); https://abovethelaw.com/2025/10/law-professor-catches-deloitte-using-made-up-ai-hallucinations-in-government-report/ (прямой fetch)"
+      note: "ИСПРАВЛЕНО смешение двух разных чисел. Было: «Deloitte частично вернула деньги (≈US$290 тыс. эквивалент)» — читается так, будто $290 тыс. это сумма возврата. На деле US$290 тыс. — это курсовой эквивалент ВСЕЙ суммы контракта (A$440 тыс.), а не суммы возврата: Above The Law прямо пишет «the Australian government paid Deloitte 440,000 Australian dollars ($290,000)» — про оплату, не про возврат. Сама сумма возврата ни в одном из трёх источников не названа числом — только «partial refund» (Fortune), что подтверждает и abovethelaw.com. Число ошибок «≈20» подтверждено точно: Above The Law — «catalogued some 20 errors». Атрибуция (Chris Rudge, Sydney Law School) и модель (Azure OpenAI) подтверждены."
+    status: corrected
 
   - id: f1-fail-engibench-llm-engineering-reasoning
     industry: "прочее"
@@ -126,7 +165,7 @@ cases:
     phase: f1
     ai_class: примеры
     what: "EngiBench (принят на ACL 2026 Findings, arXiv:2509.17677): бенчмарк из 43 открытых инженерных задач реального моделирования с официальными рубриками оценки, три уровня сложности — проверяет LLM на инженерном рассуждении, близком к работе с ТЗ/нагрузками/допусками."
-    result_baseline: "Точность падает с ростом сложности задачи и деградирует при малых изменениях формулировки/чисел. [VFY] конкретное падение 82.9%→81.5% при малом возмущении взято только из сводки поискового слоя, не подтверждено прямым чтением статьи."
+    result_baseline: "Точность падает с ростом сложности задачи и деградирует при малых изменениях формулировки/чисел. Падение 82.9%→81.5% при малом возмущении — подтверждено прямым чтением полного текста статьи (PDF). Отдельные модели деградируют сильнее среднего: Llama 3.3 на 6.6%, Qwen2.5-72B на 5.1%."
     outcome: провал (документированное структурное ограничение)
     why_in_lecture: "Иллюстрирует, почему LLM ненадёжны именно на фазе ①, где нужна устойчивость к формулировкам ТЗ: малое изменение условия задачи — большая потеря точности."
     source: "https://arxiv.org/abs/2509.17677 ; https://github.com/AI4Engi/EngiBench"
@@ -139,7 +178,12 @@ cases:
     # 926x227, ниже планки и не показывает сам провал количественно. На той же arXiv HTML-странице —
     # готовая теплокарта точности Original/Perturbed того же бенчмарка, 1589x948, прямая иллюстрация
     # claim из result_baseline (падение точности при малом изменении формулировки).
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (82.9%→81.5%), число задач (43 в Level 3), число уровней сложности, отдельные модели"
+      source_read: "https://arxiv.org/pdf/2509.17677 (полный текст PDF извлечён локально через pymupdf — WebFetch-инструмент не распарсил таблицы напрямую, текст извлечён и прочитан программно)"
+      note: "Точная цитата из статьи, слово в слово: «average model accuracy drops from 82.9% to 81.5%. Notably, Llama 3.3 and Qwen2.5-72B decline by 6.6% and 5.1%, respectively.» Прежний [VFY] (число только со слов поискового слоя) закрыт — число подтверждено прямым чтением текста статьи, не пересказом. 43 задачи в Level 3 и три уровня сложности — тоже подтверждены."
+    status: verified
 
   - id: f1-fail-llm-statics-load-calculations
     industry: "тяжёлое машиностроение"
@@ -162,7 +206,12 @@ cases:
     # сравнение обычных (не кастомных) моделей, прямо иллюстрирует фразу result_baseline «обычный
     # ChatGPT без доптюнинга — неприменим вовсе» даже нагляднее, чем Figure 7. Wiley CAE (журнальная
     # версия, потенциально векторная) — 403 Cloudflare challenge, недоступна.
-    status: candidate
+    verification:
+      status: corrected
+      checked: "база (75% студентов), число custom GPT (82%), типы ошибок, разбивка по стилям промпта (Fig.6), статус Tiro (2023)"
+      source_read: "https://arxiv.org/html/2502.00562v1 (прямой fetch полного HTML); Tiro (2023, Springer) — НЕ открыт, только аннотация за paywall, как и было честно отмечено в реестре"
+      note: "Hope et al. подтверждены точно: студенты 75%, Custom GPT 82% на ОБОИХ экзаменах («within the top 36% of student results»), ошибки — спутывание растяжения/сжатия, знаков в уравнениях равновесия, слабая интерпретация картинок. ИСПРАВЛЕНО: реестр утверждал «в стилях 1/2/3/6/7 обе модели заметно ниже студентов, только в 4/5 — на уровне» — прямое чтение Figure 6 показывает иную картину: стиль 2 (CoT) даёт o1-preview «приемлемый» результат (не заметно ниже), стиль 4 выводит GPT-4o выше порога 70%. Точного числового соответствия «стиль→% точности» без доступа к самой таблице цифр назвать нельзя — переформулировано мягче: untuned-модели нестабильны по стилям промпта, в среднем ниже студентов, но не единообразно во всех «плохих» стилях. Утверждение про Tiro (2023) «тест прерван после неверных формул, «нежелательно, даже опасно»» ОСТАЁТСЯ неподтверждённым прямым чтением (paywall) — доступны только общие фразы про ChatGPT «dangerous for naïve use» из вторичных упоминаний, не точно привязанные к тексту Tiro. Эта часть кейса — unresolved внутри corrected записи, в главу без отдельной сверки Tiro не использовать."
+    status: corrected
 
   # ============================== ФАЗА ③ Расчёт и симуляция ==============================
 
@@ -171,7 +220,7 @@ cases:
     phase: f3
     ai_class: примеры
     what: "Ansys SimAI — суррогатная модель (deep learning) на базе 288 CFD-прогонов предсказывает сопротивление корпуса судна и волновую картину для новых геометрий корпуса."
-    result_baseline: "Базовый CFD-прогон ≈4 часа на 32 ядрах на одну геометрию → предсказание SimAI ≈1 минута. Средняя относительная ошибка по полному сопротивлению ≈4.88% (в маркетинговой части того же документа округлено до «<4%» — внутреннее несоответствие, отмечаю явно). Vendor claim (NAFEMS/Ansys whitepaper), независимо не воспроизведено."
+    result_baseline: "[ИСПРАВЛЕНО] Базовый датасет — 288 CFD-прогонов (244 train / 20 val / 20 test). Средняя относительная ошибка по полному сопротивлению — 4.88% (подтверждено точной цитатой). Время предсказания SimAI — около 8 секунд на одну геометрию (НЕ «1 минута»). Время и железо базового CFD-прогона («4 часа на 32 ядрах») В ПЕРВОИСТОЧНИКЕ НЕ УКАЗАНЫ вовсе — документ говорит лишь обобщённо про «minutes to hours of savings» и что результат достижим «within one working day». Маркетингового округления «<4%» в этом документе также не нашлось. Vendor claim (NAFEMS/Ansys whitepaper), независимо не воспроизведено."
     outcome: "успех (vendor claim)"
     why_in_lecture: "Основной кандидат на суррогатную модель фазы ③ в судостроении — конкретный baseline (время, ядра) и численная ошибка против прямого CFD."
     source: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf ; https://www.ansys.com/resource-center/white-paper/how-to-improve-hull-designs-with-ansys-simai"
@@ -179,7 +228,12 @@ cases:
             page: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf",
             shows: "рисунок из whitepaper: прямое сравнение a) SimAI prediction vs b) CFD target (IsoStaticPressure на корпусе) — извлечено из PDF",
             px: "1929x359", status: acquired}
-    status: candidate
+    verification:
+      status: corrected
+      checked: "число (4.88% ошибка), время предсказания, время/железо базового CFD-прогона, размер датасета, маркетинговое округление «<4%»"
+      source_read: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf (PDF скачан через WebFetch, текст извлечён локально pymupdf — встроенный парсер WebFetch не читает сжатые PDF-потоки этого файла)"
+      note: "ИСПРАВЛЕНО: заявление «4 часа на 32 ядрах → 1 минута» НЕ подтверждается первоисточником. Точная цитата документа: «Each prediction made with this AI model takes around 8 seconds», а время/железо базового CFD прогона в документе вообще не названы числом — только общая фраза про экономию «from minutes to hours». Отдельно подтверждена ошибка 4.88% («mean relative error of 4.88% on the total resistance») — здесь реестр прав. Маркетингового «<4%» в тексте нет (возможно, оно было на другой маркетинговой странице ansys.com, которая не открылась — отдельно не проверено, строка про «внутреннее несоответствие» в старой версии реестра была умозрительной). Также подтверждён размер датасета — 288 CFD-прогонов (244/20/20). Время-база «4ч/32 ядра» в главу/деку НЕ переносить."
+    status: corrected
 
   - id: f3-oilgas-shell-physicsnemo-ccs
     industry: "нефтегаз"
@@ -200,7 +254,12 @@ cases:
     # Тот же блог-пост (developer.nvidia.com/blog/...) содержит собственный рисунок с количественными
     # метриками ошибки — извлечён напрямую со страницы (developer-blogs.nvidia.com доступен, в
     # отличие от blogs.nvidia.com/hpcwire, заблокированных ранее).
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (100 000×), R² (>0.97), наличие/отсутствие названного baseline-солвера и железа, самораскрытые ограничения вендора"
+      source_read: "https://developer.nvidia.com/blog/spotlight-shell-accelerates-co2-storage-modeling-100000x-using-nvidia-physicsnemo/ (прямой fetch)"
+      note: "Всё подтверждено точно: «The fully trained model offers O(10⁵) computational speedup» (=100 000×); «In both metrics, a R² score greater than 0.97 is observed». Конкретный baseline-солвер/железо ПОДТВЕРЖДЕНО КАК НЕ НАЗВАННЫЕ — честный [VFY] реестра про «знаменатель отсутствует» подтверждён, это не ошибка, а реальное свойство источника. Самораскрытие ограничений вендором тоже подтверждено цитатой про «outlier detection, enforcing mass conservation... vital when evaluating actual geological sites»."
+    status: verified
 
   - id: f3-energy-nuclear-pinn-microreactor-safety
     industry: "энергетика"
@@ -216,6 +275,11 @@ cases:
     # Добыча не удалась: sciencedirect.com 403 на WebFetch; Semantic Scholar указывает openAccessPdf
     # со статусом HYBRID/CC-BY-NC-ND, но это просто сам DOI-линк на ScienceDirect — доступа не даёт.
     # ResearchGate/SSRN профили авторов найдены, но не содержат этой конкретной статьи с рисунками.
+    verification:
+      status: unresolved
+      checked: "попытка открыть первоисточник напрямую (sciencedirect.com, researchgate, ssrn)"
+      source_read: "НЕ ОТКРЫТ. sciencedirect.com — 403 на WebFetch при повторной попытке; статья существует и подтверждена по названию/авторам/журналу через веб-поиск (Baraldi, Battistini, Antonello, Buongiorno, Zio, Progress in Nuclear Energy Vol.185, 2025), тема (PINN surrogate для LOHS в микрореакторе, сравнение с DNN) совпадает с тем, что заявлено в реестре — но точные числа «30% ниже на валидации / 44% ниже на тесте» НЕ подтверждены прямым чтением, только существование статьи и общая тема."
+      note: "Оставлено unresolved по правилу №1 задания: честно — не угадываю число из обзора/аннотации поисковика. Числа 30%/44% остаются [VFY] до появления доступа к полному тексту."
     status: candidate
 
   - id: f3-oilgas-offshore-jacket-surrogate
@@ -224,7 +288,7 @@ cases:
     phase: f3
     ai_class: примеры
     what: "RBF-суррогат заменяет повторные прогоны МКЭ при оптимизации диаметра и толщины стенки трубчатых элементов офшорной jacket-платформы по критерию минимальной массы под ограничениями предельного состояния."
-    result_baseline: "−38% массы оптимизированной конструкции против исходной; ошибка суррогата против прямого МКЭ <5%. [VFY] солвер/железо базового расчёта не названы в доступном фрагменте — полный PDF инструментом не открылся, читано только по сниппету поисковика."
+    result_baseline: "−38% массы: оптимальный вес 2 702 kips против исходных 4 344 kips (ratio 38%, подтверждено точной цитатой). Ошибка суррогата (LOOCV) по 9 проектным переменным x1–x9: от 0.13% до 1.51% — т.е. реально <2%, а не просто «<5%» (уточнено). Солвер/железо базового расчёта НЕ названы в статье — подтверждено прямым чтением полного текста."
     outcome: успех
     why_in_lecture: "Нефтегаз-кейс именно на суррогат вместо МКЭ с явным процентом массы — подходит на слот «суррогатная модель + контрфактуал», но нуждается в отдельной сверке первоисточника до использования числа в главе/деке."
     source: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422 ; https://www.researchgate.net/publication/367376406"
@@ -238,7 +302,12 @@ cases:
     # апскейл, чистый рендер векторной/растровой области по её родным координатам) и сведены
     # горизонтально в одно изображение 1757x510 — выше планки, показывает ОБА результата оптимизации
     # (диаметр И толщина стенки), не только один. ResearchGate (367376406) — 403, недоступен.
-    status: candidate
+    verification:
+      status: corrected
+      checked: "число (−38% массы), база (абсолютный вес kips), ошибка суррогата по переменным (LOOCV), атрибуция солвера"
+      source_read: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422 (PDF скачан через WebFetch, текст извлечён локально pymupdf)"
+      note: "−38% подтверждено ТОЧНО, с базой: «The optimization obtained the optimal weight at 2,702 kips from the 4,344 kips. Thus, the optimization ratio is 38%.» ИСПРАВЛЕНО: заявление «ошибка суррогата <5%» слишком грубое — Table 4 (LOOCV error по x1–x9) даёт диапазон 0.13%–1.51%, т.е. максимум почти втрое меньше заявленного потолка. Солвер/железо базового расчёта действительно не названы в статье — честный [VFY] реестра подтверждён."
+    status: corrected
 
   - id: f3-energy-wind-blade-composite-surrogate
     industry: "энергетика"
@@ -254,6 +323,11 @@ cases:
     # Добыча не удалась: link.springer.com редиректит на логин (idp.springer.com) и на WebFetch, и на
     # curl с browser UA. Semantic Scholar даёт openAccessPdf со статусом HYBRID/CC-BY на
     # link.springer.com/content/pdf/... — тот же URL, тот же логин-редирект. OA-копии не нашлось.
+    verification:
+      status: unresolved
+      checked: "попытка открыть первоисточник напрямую (link.springer.com)"
+      source_read: "НЕ ОТКРЫТ — springer снова отдаёт login-redirect при повторной попытке. Веб-поиск нашёл формулировку, близкую к заявленной («ML-based optimization achieved a 15.6% weight reduction relative to the baseline factorial design approach»), НО это сводка поисковой выдачи, а не лично прочитанный текст статьи — по правилу №1 задания такое не принимается как подтверждение."
+      note: "ВАЖНАЯ оговорка: найденная через поиск формулировка называет базой «factorial design approach», а не напрямую «прямой параметрический МКЭ в Abaqus», как написано в реестре — это может быть то же самое или разные вещи, различить без первоисточника нельзя. Оставлено unresolved, число 15.6% НЕ подтверждено личным прочтением, несмотря на совпадение со сниппетом — ровно тот риск, из-за которого весь этот проход начат."
     status: candidate
 
   - id: f3-energy-siemens-gamesa-wake-superres
@@ -262,7 +336,7 @@ cases:
     phase: f3
     ai_class: примеры
     what: "Siemens Gamesa + NVIDIA Modulus/Omniverse: нейросетевая модель super-resolution ускоряет CFD-расчёт следа ветра (wake) для размещения турбин и wake-steering оптимизации."
-    result_baseline: "Заявленное ускорение с 40 дней до 15 минут (≈4000×) против RANS/LES-расчёта на кластере из 100 CPU. ПЕРВОИСТОЧНИК (блог NVIDIA) недоступен — редиректит на лендинг-страницу; цифры получены ТОЛЬКО через пересказ в прессе (HPCwire). Vendor claim второго порядка — пересказанный, не первичный."
+    result_baseline: "[ЧАСТИЧНО ПОДТВЕРЖДЕНО] Рабочий блог NVIDIA (blogs.nvidia.com — другой URL, не тот что был в source) прямо называет «up to 4,000x speedup» и описывает baseline как «over a month to run» традиционными методами на CPU-кластере; реального времени «15 минут» и точного «100 CPU» в ЭТОМ посте нет — она встречается только в пересказе HPCwire (403, недоступен). Порядок величины (40 дней ≈ 960 ч / 15 мин ≈ 4000× совпадает с «up to 4000x») правдоподобен, но точная пара «40 дней → 15 минут» и цифра «100 CPU» остаются непроверенными напрямую."
     outcome: "успех (vendor claim, слабый сорсинг)"
     why_in_lecture: "Яркое число для слайда, но ОБЯЗАТЕЛЬНО с пометкой «vendor claim через прессу, первоисточник не открыт» — иначе нарушает правило №2 задания (обзор/пересказ не первоисточник)."
     source: "https://www.hpcwire.com/2022/03/22/nvidia-combines-modulus-omniverse-for-earth-2-and-other-digital-twins/ (403) ; https://blogs.nvidia.com/blog/siemens-gamesa-wind-farms-digital-twins/ (рабочий URL — старый в этом поле был 404; открыт прямым fetch)"
@@ -280,7 +354,12 @@ cases:
     # турбины) — не использован, не про тот же объект. HPCwire 403, Pinterest отдаёт тот же файл 600x319,
     # Wikimedia Commons — 0 релевантных файлов, Siemens Gamesa press release — изображений нет в HTML.
     # Честно оставлено как texture вместо подмены фактуры за evidence.
-    status: candidate
+    verification:
+      status: corrected
+      checked: "число ускорения (4000×), конкретная пара «40 дней→15 минут», baseline-железо (100 CPU, RANS/LES)"
+      source_read: "https://blogs.nvidia.com/blog/siemens-gamesa-wind-farms-digital-twins/ (прямой fetch рабочего URL — старый URL в source был 404, найден и открыт работающий)"
+      note: "ИСПРАВЛЕНО/УТОЧНЕНО: первичный (а не пересказанный) блог NVIDIA подтверждает порядок величины — «up to 4,000x speedup» и «over a month to run» традиционными CPU-методами — это ПЕРВОИСТОЧНИК, не пересказ, и он уже доступен (старый URL в реестре был 404, рабочий найден). Однако точная пара «40 дней → 15 минут» и цифра «100 CPU» в этом посте НЕ встречаются — они есть только в пересказе HPCwire (блокирован, 403). Прежняя пометка реестра «ПЕРВОИСТОЧНИК недоступен» была верна для одного URL, но неверна в целом — другой первоисточник NVIDIA доступен и подтверждает порядок величины, но не точные числа. Использовать в деке можно «4000×» (первичный), но не «40 дней/15 минут/100 CPU» без пометки «вторичный пересказ, не проверено»."
+    status: corrected
 
   - id: f3-fail-pinn-cfd-barba-chuang
     industry: "судостроение"
@@ -299,7 +378,12 @@ cases:
     # ЗАМЕНА (issue #223 rework): прежний файл (cylinder-pinn-contour-t200.png) — 877x683, чуть ниже
     # планки 1000px. На той же странице статьи лежит cylinder-cd-cl.png (1015x683) — график Cd/Cl(T),
     # количественная иллюстрация ТОГО ЖЕ провала (PINN не видит срыва вихрей) и выше планки.
-    status: candidate
+    verification:
+      status: verified
+      checked: "время обучения (32ч A100), время solver (<20с), Cx PINN (0.95) vs Cx истинный (1.38), захват срыва вихрей"
+      source_read: "https://arxiv.org/html/2205.14249v3 (прямой fetch полного HTML, включая таблицу III раздела 4.3)"
+      note: "Все числа подтверждены ТОЧНО: Table III — Cd(PINN)=0.95, Cd(истинный нестационарный, PetIBM)=1.38 → недооценка (1.38−0.95)/1.38≈31%, ровно как в реестре. «About 32 hours of training were required for the PINN method's accuracy to match the accuracy of a 16x16 finite-difference simulation», традиционный решатель — «less than 20 seconds». PINN явно не воспроизвёл срыв вихрей: «The PINN method behaved like a steady-flow solver and did not capture the vortex shedding phenomenon». Вывод авторов про «work-in-progress» подтверждён цитатой."
+    status: verified
 
   - id: f3-fail-pinn-convection-reaction-diffusion
     industry: "энергетика"
@@ -307,9 +391,9 @@ cases:
     phase: f3
     ai_class: примеры
     what: "NeurIPS 2021: систематическая характеристика режимов отказа PINN на эталонных PDE — уравнение конвекции и уравнение реакции-диффузии."
-    result_baseline: "[VFY] PINN даёт ошибку, близкую к 100%, на уравнении конвекции при коэффициенте конвекции выше ~10 (против точного аналитического решения); на задаче реакции-диффузии ошибка 93%, модель не воспроизводит ни реакцию, ни диффузию. Цифры получены ТОЛЬКО через сводку поискового слоя — PDF инструментом не открылся, авторство (предположительно Krishnapriyan et al.) НЕ подтверждено напрямую."
+    result_baseline: "PINN даёт ошибку, близкую к 100%, на уравнении конвекции при коэффициенте конвекции выше ~10 (против точного аналитического решения) — подтверждено прямым чтением полного текста (β=20→75.0%, β=30→89.7%, β=40→96.1%, предел «почти 100%» для β>10 — прямая цитата статьи). На задаче реакции-диффузии (ρ=5, ν=5) ошибка 93% — подтверждено точной цитатой, модель не воспроизводит ни реакцию, ни диффузию. Авторство подтверждено напрямую по тексту PDF: Krishnapriyan, Gholami, Zhe, Kirby, Mahoney, NeurIPS 2021."
     outcome: провал
-    why_in_lecture: "Второй фундаментальный провал PINN — показывает, что отказ не единичный случай (см. Barba выше), а систематически воспроизводимый результат на простых эталонных задачах. Использовать С ЯВНОЙ оговоркой о непроверенном первоисточнике до отдельной сверки."
+    why_in_lecture: "Второй фундаментальный провал PINN — показывает, что отказ не единичный случай (см. Barba выше), а систематически воспроизводимый результат на простых эталонных задачах. Первоисточник и авторство теперь верифицированы прямым чтением (см. verification ниже) — оговорка о непроверенности снята."
     source: "https://proceedings.neurips.cc/paper/2021/file/df438e5206f31600e6ae4af72f2725f1-Paper.pdf"
     image: {path: "assets/screenshots/f3-fail-pinn-convection-reaction-diffusion.png", kind: evidence, tier: 2, source: "https://arxiv.org/html/2109.01050v2/upredicted_basic_advection_Gconstant_nu0.0_beta30.0_Nf1000_50,50,50,50,1_L1.0_seed0_source0.0_lr1.0.png",
             page: "https://arxiv.org/abs/2109.01050",
@@ -320,7 +404,12 @@ cases:
     # Прямая PDF-ссылка (proceedings.neurips.cc) извлеклась через pymupdf только фрагментарными
     # слоями colormap без осей/подписей (неинформативно, не использовано) — замена найдена на
     # arXiv HTML той же статьи с подписанными рисунками.
-    status: candidate
+    verification:
+      status: verified
+      checked: "число (ошибка ~100% при β>10, 93% на реакции-диффузии), авторство, точные значения по β"
+      source_read: "https://arxiv.org/pdf/2109.01050 (PDF скачан, текст извлечён локально pymupdf — страница 1 даёт полный список авторов и аффилиации)"
+      note: "Авторство подтверждено НАПРЯМУЮ по первой странице PDF (ранее было «предположительно»): Aditi S. Krishnapriyan, Amir Gholami, Shandian Zhe, Robert M. Kirby, Michael W. Mahoney, NeurIPS 2021. Цифры подтверждены точными цитатами: «relative error of almost 100% for β > 10» (конвекция); «The PINN achieves a high relative error of 93%» (реакция-диффузия, ρ=5, ν=5). Найдена и точная таблица по β: β=1→0.78%, β=10→1.08%, β=20→75.0%, β=30→89.7%, β=40→96.1% — подтверждает формулировку «почти 100% для β>10» как верхнюю границу тренда, а не мгновенный скачок прямо на β=10."
+    status: verified
 
   - id: f3-energy-nuclear-pinn-criticality-degradation
     industry: "энергетика"
@@ -339,6 +428,11 @@ cases:
     # zwu1.org) с визуально похожими графиками — СОЗНАТЕЛЬНО НЕ использована: цифры в кейсе взяты
     # из конкретной статьи NSE 2023, а конференционные слайды могут показывать другие числа
     # (предварительная версия) — использование создало бы риск неверной атрибуции.
+    verification:
+      status: unresolved
+      checked: "попытка открыть первоисточник напрямую (tandfonline.com, doi.org)"
+      source_read: "НЕ ОТКРЫТ — tandfonline.com/doi.org блокируют Cloudflare-челленджем, как и было честно отмечено в реестре. Статья существует (Elhareef & Wu, Nuclear Science and Engineering, Vol.197 No.4, 2023) и подтверждена через Semantic Scholar/поиск по точному названию."
+      note: "ВАЖНАЯ НАХОДКА: веб-поиск вывел через Semantic Scholar родственную формулировку из ДРУГОЙ (или той же, но иначе процитированной) работы тех же тематик — «relative percentage errors of about 0.77% and about 1.2% for the two example k-eigenvalues» — это НЕ совпадает точно с цифрами реестра (0.63% / ~15% / 0.13–0.92%). Расхождение могло возникнуть из-за нескольких разных тестовых случаев в статье (как и предупреждает сам реестр: «конференционные слайды могут показывать другие числа») либо из цитирования другого среза той же работы. Это подтверждает решение реестра НЕ подставлять числа из конференционной презентации — риск путаницы между предварительными и финальными цифрами реален и теперь продемонстрирован на практике. Числа остаются [VFY] до прямого доступа к NSE 2023."
     status: candidate
 
 # ДЫРЫ, которые этот сбор НЕ закрыл — честно, не затирать при следующем проходе:
@@ -361,12 +455,43 @@ cases:
 #   f3-energy-nuclear-pinn-criticality-degradation (tandfonline Cloudflare-блок; сознательно не
 #   заменено похожей конференционной презентацией тех же авторов — риск несовпадения чисел).
 #   Причина отказа и что именно пробовалось — в поле `image` каждой записи.
-# - Несколько чисел (EngiBench 82.9%→81.5%, NeurIPS PINN ~100%/93%, offshore-jacket −38%/<5%,
-#   wind-blade −15.6%) прочитаны ТОЛЬКО по сниппету поисковика, не по прямому открытию PDF —
-#   инструмент WebFetch не смог распарсить ни один PDF за этот проход. Это выше обычного риска
-#   числовой выдумки слоем суммаризации (см. явно пойманный случай в f1-heavy-arcelormittal —
-#   агрегированная выдача поиска подмешала несуществующие «94%/4 мин/30×», не найденные ни в одном
-#   первоисточнике при прямой проверке). Все такие числа помечены [VFY] — сверка обязательна
-#   до переноса в главу/деку.
-# - Ни одна позиция не имеет status: verified — верификация (сверка числа+изображения с
-#   первоисточником лично, не через поисковый слой) — отдельный проход, не выполнена здесь.
+# - Несколько чисел (EngiBench 82.9%→81.5%, NeurIPS PINN ~100%/93%, offshore-jacket −38%/<5%)
+#   были прочитаны ТОЛЬКО по сниппету поисковика на момент сбора — ОБНОВЛЕНО issue #223
+#   verification pass (2026-10-03): WebFetch всё же не распарсил PDF-потоки напрямую, но PDF
+#   скачивались локально (тем же WebFetch-механизмом) и текст извлекался программно через
+#   pymupdf — этим способом EngiBench, Barba PINN (Cd/Cl), Krishnapriyan PINN (β-таблица) и
+#   offshore-jacket (kips/LOOCV) теперь ПРОЧИТАНЫ лично, не через чужой пересказ.
+#
+# === ИТОГ ВЕРИФИКАЦИИ (issue #223, 2026-10-03) — отдельный проход по всем 16 кейсам файла ===
+# 7 verified, 5 corrected, 3 unresolved (остаются status: candidate — paywall, честно не угадано),
+# 1 rejected. Полный список расхождений — в blocке verification: каждой записи; сводка:
+#   - f1-heavy-arcelormittal-patent-search → REJECTED. Числа «94% точность / 4 мин против 4 ч /
+#     30× больше патентов в месяц» НЕ найдены ни в одном первоисточнике Iris.ai — именно этот
+#     случай был прецедентом, запустившим весь проход сверки. В первоисточнике — только
+#     качественная цитата клиента про «недели и месяцы», без единой цифры.
+#   - f1-fail-deloitte-ai-hallucinated-compliance-report → CORRECTED. US$290 тыс. в прессе —
+#     это курсовой эквивалент СУММЫ КОНТРАКТА (A$440 тыс.), а не суммы возврата. Сумма возврата
+#     ни в одном источнике не названа числом (только «partial refund»). Число ошибок «≈20»
+#     подтверждено точно.
+#   - f1-fail-llm-statics-load-calculations → CORRECTED. База 75%/Custom GPT 82% подтверждены
+#     точно; разбивка по стилям промпта (Fig.6) переформулирована мягче — прямое чтение не
+#     совпало 1:1 со старой формулировкой «1/2/3/6/7 ниже, 4/5 на уровне». Часть про Tiro (2023)
+#     остаётся непрочитанной лично (paywall) — не выдавать за подтверждённую.
+#   - f3-shipbuilding-ansys-simai-hull → CORRECTED. Заявление «4 часа на 32 ядрах → 1 минута» НЕ
+#     подтверждается первоисточником: документ называет только «около 8 секунд» на предсказание
+#     и НЕ называет время/железо базового CFD вообще. Ошибка 4.88% подтверждена точно.
+#   - f3-oilgas-offshore-jacket-surrogate → CORRECTED. −38% (2702 kips из 4344 kips) подтверждено
+#     точно; ошибка суррогата уточнена с расплывчатого «<5%» до реального диапазона LOOCV
+#     0.13%–1.51% по Table 4.
+#   - f3-energy-siemens-gamesa-wake-superres → CORRECTED. Рабочий первоисточник NVIDIA (другой
+#     URL) подтверждает порядок величины «up to 4000x» и «over a month», но точная пара
+#     «40 дней → 15 минут» и «100 CPU» встречаются только в блокированном пересказе HPCwire.
+#   - f3-energy-nuclear-pinn-microreactor-safety, f3-energy-wind-blade-composite-surrogate,
+#     f3-energy-nuclear-pinn-criticality-degradation → UNRESOLVED (все три paywall). Для
+#     criticality-degradation поиск вывел ДРУГИЕ числа (0.77%/1.2%) из родственной работы тех же
+#     тематик — не совпадает с цифрами реестра, что лишний раз подтверждает риск подстановки.
+#   - verified без изменений: f1-energy-nuclear-licensing-llm, f1-space-ecss-requirements-rag,
+#     f1-shipbuilding-nsrp-standards-parsing (подтверждено именно отсутствие цифр),
+#     f1-fail-engibench-llm-engineering-reasoning (82.9%→81.5% — точная цитата),
+#     f3-oilgas-shell-physicsnemo-ccs, f3-fail-pinn-cfd-barba-chuang,
+#     f3-fail-pinn-convection-reaction-diffusion.

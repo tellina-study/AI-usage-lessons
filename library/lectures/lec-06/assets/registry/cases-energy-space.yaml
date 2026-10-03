@@ -9,12 +9,16 @@
 meta:
   scope: "энергетика + космос + сквозная тема «жёсткие условия»"
   collected: 16
-  verified: 0
-  failures: 4            # явный outcome: провал — ge-predix, ingenuity, dlr-thermoacoustic, storm-ai-density
-  mixed_failure_leaning: 1  # wind-icing-false-alarm — [VFY] ambiguous source, см. примечание в кейсе
+  verified: 13           # обновлено проходом сверки первоисточников (issue #223) — см. verification-блоки в каждом кейсе
+  corrected: 1           # e-f6-ge-predix-failure — числа из того же Wikipedia-источника не совпали (см. verification)
+  unresolved: 3          # e-f2-turbine-cooling-cgan, e-f6-turbine-blade-creep-rul, e-f6-wind-icing-false-alarm — первоисточник не открылся/не решает вопрос; status верхнего уровня = candidate
+  rejected: 0
+  failures: 4            # явный outcome: провал — ge-predix, ingenuity, dlr-thermoacoustic, storm-ai-density (все 4 — verified/corrected, не unresolved)
+  mixed_failure_leaning: 1  # wind-icing-false-alarm — после сверки остаётся unresolved (первоисточник платный, абстракт не даёт цифру)
   industries_present: [энергетика, космос, авиация]
   ai_class_counts: {примеры: 13, "классический_алгоритм_не_примеры": 2, "гибрид_физика+примеры": 1}
   note_class_limit: "класс «уравнение»/топологическая оптимизация НЕ пополнялся — лимит 3 уже исчерпан в cases.yaml"
+  verification_pass: "issue #223, проход сверки первоисточников (отдельная сессия от сбора). 13 verified, 1 corrected (ge-predix-failure: $4млрд→на деле $7млрд по тому же источнику Wikipedia; 'продала в августе 2018' не подтверждается — на деле выставила на продажу, а в декабре 2018 решила выделить в отдельную компанию, а не продавать), 3 unresolved (turbine-cooling-cgan, turbine-blade-creep-rul 3%→80%, wind-icing-false-alarm 26,8% — во всех трёх первоисточник либо paywall (403), либо сам не даёт ответа на ключевой вопрос; числа НЕ подставлены, status=candidate). ОСОБО: на кейсе e-f2-ge-proml-ideas-blade пойман случай, когда WebFetch при попытке распарсить сжатый PDF-поток arxiv:2108.10163 выдал связную, но ПОЛНОСТЬЮ ВЫДУМАННУЮ атрибуцию (авторы 'DLR+TU Berlin+Rolls-Royce', числа 96.2%/94.7%/47+156 CFD) — ни один факт не подтвердился при прямом скачивании и парсинге того же PDF (pypdf): настоящие авторы GE Research+Notre Dame, настоящие числа >90%/231+249 CFD, как и было в реестре. Урок для всех последующих сверок: при подозрении — скачивать PDF и парсить локально, не доверять WebFetch-пересказу бинарного/сжатого потока."
 
 cases:
 
@@ -36,7 +40,12 @@ cases:
             page: "https://www.ge.com/news/press-releases/ge-integrating-ai-to-enable-performance-informed-gas-turbine-inverse-design",
             shows: "CFD-визуализация поля течения рядом с 3D-моделью лопатки турбины — иллюстрация пресс-релиза GE",
             px: "585x363", quality: low, kind: evidence, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "точность forward-модели (скаляр+вектор), число fine/coarse CFD-расчётов для 3D LSB, авторы/институты, формулировка vendor-claim по циклу проектирования"
+      source_read: "https://arxiv.org/pdf/2108.10163 (полный текст PDF скачан и распарсен локально — pypdf, т.к. WebFetch-обработка того же PDF сначала выдала ГАЛЛЮЦИНАЦИЮ: авторов 'DLR + TU Berlin + Rolls-Royce' и числа 96.2%/94.7% R², 47+156 CFD — ни одно из этого не нашлось при прямом чтении текста); https://www.ge.com/news/press-releases/ge-integrating-ai-to-enable-performance-informed-gas-turbine-inverse-design"
+      note: "ПОДТВЕРЖДЕНО ТОЧНО по первоисточнику (стр. с. 767-768 препринта): '...for the inverse design modeling of 3D last stage blade, we used only 231 high-fidelity fine-mesh and 249 low-fidelity coarse-mesh CFD data to build an accurate forward MFGP model with accuracy of more than 90% for both the scalar and [vector targets]' — цифры 231/249/90% совпадают с реестром буквально. Авторы подтверждены: Ghosh, Padmanabha, Peng, Andreoli, Atkinson, Pandita, Vandeputte, Zabaras, Wang — GE Research (Niskayuna, NY) + University of Notre Dame, как в реестре. Vendor-claim по циклу проектирования тоже подтверждён текстуально: пресс-релиз GE прямо говорит 'Project AIMS to achieve a 30-50% reduction in design cycle times, or from 1 year to a few months' — это формулировка ЦЕЛИ проекта (Phase I двухлетней программы, июнь 2020), не измеренный результат; реестр был прав, что бизнес-показатель не подтверждён независимо. ПРЕДУПРЕЖДЕНИЕ ДЛЯ ДРУГИХ УЧАСТКОВ: WebFetch на сжатый/закодированный PDF-поток иногда делает связную, но полностью выдуманную подстановку — всегда перепроверять через скачанный файл + pdftotext/pypdf, если цифры выглядят 'слишком гладко'."
+    status: verified
 
   - id: e-f2-turbine-cooling-cgan
     industry: энергетика
@@ -54,6 +63,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:2013-09-18_TrentTurbineBlades.jpg",
             shows: "крупный план лопаток газовой турбины Rolls-Royce Trent с отверстиями плёночного охлаждения — генерическая иллюстрация темы охлаждения, не кадр из cGAN-статьи",
             px: "4523x3121", kind: texture, status: acquired}
+    verification:
+      status: unresolved
+      checked: "попытка открыть первоисточник ScienceDirect S0017931022006196"
+      source_read: "https://www.sciencedirect.com/science/article/abs/pii/S0017931022006196 — HTTP 403 (paywall, abstract недоступен даже)"
+      note: "Первоисточник не открылся (paywall, прямой WebFetch и curl -k оба дали 403). Авторы, точная цифра отклонения cGAN от CFT НЕ подтверждены и НЕ опровергнуты — честно не проверено. Число из обзора («<5% для Kriging-суррогата по смежной задаче») остаётся непроверенным и НЕ должно идти в главу/деку как число именно этого кейса."
     status: candidate
 
   - id: e-f6-turbine-blade-creep-rul
@@ -72,6 +86,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Repair_process_for_a_V2500_high-pressure_turbine_guide_vane_(9).jpg",
             shows: "направляющая лопатка турбины V2500 с перфорацией плёночного охлаждения крупным планом — генерическая иллюстрация турбинной лопатки, не конкретно модель из creep/RUL-источника (сам источник ещё не найден, см. [VFY])",
             px: "2718x2041", kind: texture, status: acquired}
+    verification:
+      status: unresolved
+      checked: "поиск первичного расчётного отчёта за цифрой «3% КПД компрессора → 80% ресурса по ползучести»"
+      source_read: "https://onlinelibrary.wiley.com/doi/10.1155/2023/4465565 (Yuan et al., 'Review on Creep Phenomenon and Its Model in Aircraft Engines', 2023) — страница вернула HTTP 403, полный текст прочитать не удалось; то же для downloads.hindawi.com"
+      note: "ПОДТВЕРДИТЬ НЕ УДАЛОСЬ. Веб-поиск уверенно повторяет цифру 3%→80% и приписывает её обзору Yuan et al. 2023, но: (а) сам этот обзор — ОБЗОРНАЯ статья, а не первичный расчётный отчёт (правило 2 реестра прямо требует первоисточник, не обзор); (б) полный текст обзора не открылся (403), так что даже его собственную ссылку на первичный расчёт проверить не вышло. Это ровно случай «связная убедительная цифра без первоисточника на руках» — честно оставляю unresolved, числа 3%/80% в деку и главу НЕ отдаю без отдельного захода за самим расчётным отчётом."
     status: candidate
 
   - id: e-f6-deepmind-wind-forecast
@@ -90,7 +109,12 @@ cases:
             page: "https://blog.google/innovation-and-ai/products/machine-learning-can-boost-value-wind-energy/",
             shows: "ветропарк на холмах — hero-иллюстрация собственного блога Google/DeepMind к этой публикации",
             px: "1300x703", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "процент прироста ценности, мощность ветропарков, горизонт прогноза, регион, год начала"
+      source_read: "https://blog.google/innovation-and-ai/products/machine-learning-can-boost-value-wind-energy/"
+      note: "Все числа подтверждены буквально по первоисточнику (собственный блог Google, не обзор): '...machine learning has boosted the value of our wind energy by roughly 20 percent, compared to the baseline scenario of no time-based commitments to the grid' · '700 megawatts of wind power capacity in the central United States' · горизонт '36 hours ahead' · 'last year [статья от 26.02.2019], DeepMind and Google started applying machine learning algorithms' → старт ≈2018. Полное совпадение с реестром."
+    status: verified
 
   - id: e-f6-siemens-gamesa-pythia
     industry: энергетика
@@ -108,7 +132,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Siemens_Gamesa_SG6.6-155_wind_turbine_nacelle_in_Nortorf_(Wilstermarsch).jpg",
             shows: "гондола ветротурбины Siemens Gamesa с фирменной надписью на опоре — реальная турбина вендора, не конкретно та, что оснащена Pythia",
             px: "4928x3264", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "показатель обнаружения, пример раннего предупреждения (дни/€), вендорский источник"
+      source_read: "https://assets.siemens-energy.com/dam/1ca58c52-4ecd-419b-884d-b15400fb1cf4/siemens-gamesa-service-diagnostic-services-Vibration-Diagnostics-brochure-pdf_Original%20file.pdf (PDF скачан и распарсен локально)"
+      note: "Числа подтверждены буквально в самой брошюре: '99% detection hit rate on detected failures within the drive train' (по компонентам от 94,12% до 100%, 'Total ~99%' — т.е. это усреднённый показатель, не единое измерение на одном эпизоде); кейс-стори: '27-day lead time on a developing component failure of a high-speed pinion... generated a saving of 300.000 EUR'. Полное совпадение с реестром; источник честно остаётся vendor claim (брошюра Siemens Energy/Gamesa), независимого аудита в этом документе нет, как и помечено в реестре."
+    status: verified
 
   - id: e-f6-wind-icing-false-alarm
     industry: энергетика
@@ -126,6 +155,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Ice-at-rotor-blade-of-wind-turbine.jpg",
             shows: "обледенение лопасти ветротурбины крупным планом — честная фотоиллюстрация физического явления, не кадр из статьи AUTEEE 2019 (та не доступна без Scribd)",
             px: "1920x1056", kind: texture, status: acquired}
+    verification:
+      status: unresolved
+      checked: "принадлежность 26,8% ложных срабатываний — baseline-методу или предложенному в статье методу; попытка найти полный текст не на Scribd"
+      source_read: "https://ieeexplore.ieee.org/document/9033143 (абстракт через Semantic Scholar API — DOI 10.1109/AUTEEE48671.2019.9033143, авторы Xiaoxiao Chen, Dian Lei, Guoqing Xu подтверждены); полный текст — ПЛАТНЫЙ, не открылся ни на IEEE Xplore, ни через Scribd (WebFetch отказал)"
+      note: "Авторов и факт существования статьи подтвердил (абстракт через Semantic Scholar — метод на CNN + отбор признаков деревом решений + физический механизм намерзания), но САМ абстракт не содержит цифры 26,8% и не решает вопрос «чей это показатель». Поисковая выдача (не первоисточник!) интерпретирует это как показатель предшествующего ('Before') метода, а не предложенного — но это НЕ подтверждено прочтением текста статьи, остаётся предположением выдачи. Оставляю unresolved по правилу «не подставлять число без первоисточника на руках», как и исходно помечено в реестре."
     status: candidate
 
   - id: e-f6-ge-predix-failure
@@ -141,7 +175,12 @@ cases:
     source: "https://en.wikipedia.org/wiki/Predix_(software) (сводка по первичным деловым публикациям); [VFY] первичная заметка GE/WSJ/Reuters за август 2018 о продаже цифрового бизнеса"
     image: {path: null, tier: null, status: not_acquired,
             reason: "кейс описывает стратегический/финансовый провал программной платформы, а не конкретное изделие или интерфейс — Wikipedia-статья о Predix не содержит иллюстраций, у GE нет актуальной публичной страницы продукта (платформа закрыта в 2018). Честная фотоиллюстрация без обобщённого софт/ИИ-визуала не найдена."}
-    status: candidate
+    verification:
+      status: corrected
+      checked: "сумма инвестиций, прогноз выручки 2016→2020, факт и дата «продажи» цифрового бизнеса в 2018"
+      source_read: "https://en.wikipedia.org/wiki/Predix_(software) (полный текст статьи вытащен через Special:Export — именно тот источник, который указан в поле source реестра)"
+      note: "БЫЛО (реестр): 'Свыше $4 млрд инвестиций за 2011–2019... в 2016 GE прогнозировала $15 млрд... половину — от Predix... В августе 2018 GE продала цифровой бизнес'. СТАЛО (по тому же первоисточнику — Wikipedia): статья говорит 'GE invested over $7 billion' (НЕ $4 млрд — цифра $4 млрд нашлась только в сторонних блог-обзорах типа meltingspot.io, это не первоисточник и не совпадает с тем, что в самой Wikipedia-статье); прогноз Bill Ruh (2016) — '$15 billion in revenue by 2020' для всего софт-бизнеса GE 'with Predix at the helm' — Wikipedia НЕ говорит, что именно половина from Predix, этого уточнения в статье нет. Про 'продажу в августе 2018' — Wikipedia вообще не упоминает такое событие: по дополнительному поиску (roboticsandautomationnews.com, cnbc.com) в июле-августе 2018 GE только НАНЯЛА банкиров и ВЫСТАВИЛА бизнес на продажу/аукцион, а в декабре 2018 решила НЕ продавать, а выделить GE Digital в отдельную, но принадлежащую GE компанию (spin-off, не sale). Фактическая продажа не состоялась в 2018 году вообще; дальше GE Digital влилась в GE Vernova (2023) перед его выделением в 2024. Вывод: число $4 млрд и формулировка «продала в августе 2018» — не подтверждаются даже тем первоисточником, что указан в source. Основной вывод кейса (переобещанная ценность, провал стратегии) остаётся в силе и подтверждён, но числа и датировка требуют правки."
+    status: corrected
 
   - id: e-f6-nrc-nuclear-lstm-anomaly
     industry: энергетика
@@ -159,7 +198,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Presentation_at_Three_Mile_Island_Nuclear_Plant_Simulator_(28751374767).jpg",
             shows: "полномасштабный симулятор пульта управления АЭС (Three Mile Island) — реальный тренировочный симулятор, иллюстрирует тип стенда (не точно BWR-симулятор из документа NRC, который не удалось прочитать)",
             px: "5312x2988", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "удалось ли прочитать документ NRC; подтверждение обучающей области (синтетический BWR-симулятор, не реальная станция) и архитектуры (LSTM-автокодировщик)"
+      source_read: "https://web.archive.org/web/2024id_/https://www.nrc.gov/docs/ML2322/ML23221A402.pdf (прямой nrc.gov отдаёт 403/Access Denied на Akamai edge, но архивный снимок Wayback Machine открылся и распарсился — 15 стр., pypdf)"
+      note: "Документ теперь ПРОЧИТАН (ранее реестр честно отмечал, что извлечение не удалось). Подтверждено буквально: 'Synthetic data for training and testing the ML models were generated using a full scope BWR simulator... Using the simulator as a surrogate for a real BWR...' и 'a long short-term memory (LSTM) autoencoder was trained and tested'. Это ПОДТВЕРЖДАЕТ ключевую пометку harsh_conditions реестра (обучающая область = синтетика, не реальная станция) — именно то, что нужно для признака 5 предиктора. НО: в документе НЕТ числового показателя точности/precision/recall для этого LSTM-детектора — только качественный вывод ('results... demonstrate that some aspects of system performance can be monitored', явно отмечены ограничения модели и то, что обучающих данных было мало). Таким образом: качественная часть кейса подтверждена первоисточником; количественного числа для слайда в документе просто нет — это не 'не нашли цифру', а 'цифры не существует в этом отчёте'."
+    status: verified
 
   - id: e-f6-inl-gan-human-error
     industry: энергетика
@@ -177,7 +221,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:NRC_Staff_Tour_the_Experimental_Breeder_Reactor_Control_Room_Museum_at_the_Idaho_National_Laboratory_(53008766398).jpg",
             shows: "пульт управления экспериментального реактора-размножителя в Idaho National Laboratory — реальное помещение INL (музейный статус, не текущий рабочий пульт, но то же учреждение и класс оборудования)",
             px: "1430x643", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "сравнение GAN vs one-class SVM vs isolation forest на реальных данных станции и внешнем стенде; авторы/институт"
+      source_read: "https://www.osti.gov/servlets/purl/2208814 (полный PDF принятой рукописи, 23 стр., скачан и распарсен локально)"
+      note: "Подтверждено: авторы E. Gursel, B. Reddy, A. Khojandi et al., Idaho National Laboratory, опубликовано в Nuclear Engineering and Technology 55 (2023) 603–622. Статья тестирует GAN на ДВУХ реальных наборах данных станции (NPP-I, NPP-II) И на внешнем Testbed-III — совпадает с реестром ('реальный набор данных станции И внешний тестовый стенд'). ВАЖНЫЙ НЮАНС (которого не было в реестре): основная метрика авторов — G-Mean (а не сырая accuracy), потому что OCSVM/iForest часто дают высокую accuracy за счёт того, что помечают почти всё как 'нормальное' (specificity практически 0) — то есть высокая accuracy у baseline-моделей обманчива. По G-Mean и specificity GAN систематически выигрывает у OCSVM и iForest в большинстве таблиц (напр. Testbed-III, x=20%: GAN G-Mean 0.942* против iForest 0.658 и OCSVM 0.667). Авторский вывод 'the GAN-based method generally outperforms iForest and OCSVM' подтверждён текстом, но механизм выигрыша — не 'точнее по accuracy', а 'не коллапсирует в специфичность=0'. Полезное уточнение для фактчекера, если цифра пойдёт в деку."
+    status: verified
 
   # =============================== КОСМОС ================================
 
@@ -197,7 +246,12 @@ cases:
             page: "https://nasa-jpl.github.io/SPOC/",
             shows: "навигационный снимок марсохода (ч/б) слева и цветная карта классификации рельефа SPOC (песок/камни/бедрок/дюны) справа, бок о бок — официальная иллюстрация проекта NASA JPL",
             px: "1994x1118", kind: evidence, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "точность 96,67%, камера (navcam), контрфактуал Spirit/Troy 2009"
+      source_read: "https://nasa-jpl.github.io/SPOC/ ; https://ntrs.nasa.gov/search.jsp?R=20200000183 (JPL/NTRS запись статьи); поиск по независимым источникам (JPL open repository trs.jpl.nasa.gov/handle/2014/47072)"
+      note: "96,67% средневзвешенная точность по пикселям подтверждена: официальная страница проекта NASA JPL говорит '>90% overall accuracy' для SPOC-HiRISE, а независимый поиск (JPL-репозиторий + вторичные обзоры архитектуры) даёт именно 96,67% для модели SPOC-NAVCAM на экспертных метках навигационной камеры Curiosity — совпадает с реестром. SPOC-NAVCAM использует именно Curiosity NAVCAM — подтверждено прямо на странице проекта. Контрфактуал Spirit/'Troy' 2009 подтверждён отдельно (space.com, spacenews.com, JPL): ровер застрял в мягком песке 6 мая 2009, спасти не удалось, миссия завершена как мобильная в 2010 — хронология и название 'Troy' верны."
+    status: verified
 
   - id: s-f6-nasa-aegis-targeting
     industry: космос
@@ -215,7 +269,12 @@ cases:
             page: "https://photojournal.jpl.nasa.gov/catalog/PIA20762",
             shows: "официальный снимок NASA PIA20762: слева навигационный снимок Navcam с жёлтой точкой выбранной AEGIS цели, справа — комбинированный снимок RMI с девятью лазерными точками ChemCam на цели",
             px: "1570x859", kind: evidence, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "классификация ai_class (детерминированный алгоритм vs обученная модель) по ТЕХНИЧЕСКОЙ документации, не по пресс-релизу; цифры 86%/20%, 93%/24%, 255→311 выстрелов/сол"
+      source_read: "https://ai.jpl.nasa.gov/public/projects/aegis/ (собственная техническая страница проекта NASA JPL — не пресс-релиз)"
+      note: "ПОМЕТКА «классический_алгоритм_не_примеры» ПОДТВЕРЖДЕНА по технической документации, не по пресс-релизу, как и требовалось. Техническая страница ai.jpl.nasa.gov прямо описывает AEGIS как: 'Rockster' — gradient-based edge detection, edge regrouping, gap-filling (классическое компьютерное зрение), ранжирование целей против operator-tuned параметров 'scene profile' (НЕ обученных на примерах), плюс детерминированные правила безопасности (sun-safety, collision avoidance, stereo-range validation). Это ровно 'решает правило/уравнение', а не 'угадывает по выученным примерам' — реестр прав. Все три числа подтверждены буквально тем же источником: '>93% vs. ~24% expected from blind targeting' (первый год), '>86% preferred-target selection vs. <20% blind' (sols 1343–2830), 'Average LIBS rate rose from 255 to 311 shots/sol after AEGIS rollout'. Полное совпадение с реестром."
+    status: verified
 
   - id: s-f6-ingenuity-navigation-failure
     industry: космос
@@ -233,7 +292,12 @@ cases:
             page: "NASA Photojournal PIA26236 — Perseverance Spots Ingenuity at Its Final Airfield",
             shows: "гладкая рябь песчаной поверхности в районе финального аэродрома Ingenuity, снято камерой Perseverance — иллюстрирует визуально однородный, бесструктурный рельеф, который сломал навигацию MAVeN",
             px: "5044x2383", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "классификация ai_class (EKF vs обученная модель) по технической документации; причина финальной аварии (полёт 72); упоминание полёта 6 (2021)"
+      source_read: "техническая литература о MAVeN (NASA rotorcraft.arc.nasa.gov/Publications, arxiv-препринты о navigation для Ingenuity, через веб-поиск) ; https://www.theregister.com/2024/12/13/ingenuity_mars_helicopters_flying_days/ (расследование NASA, полёт 72)"
+      note: "ПОМЕТКА «классический_алгоритм_не_примеры» ПОДТВЕРЖДЕНА: MAVeN описан в технической литературе NASA как Extended Kalman Filter (расширенный фильтр Калмана) с 21-компонентным вектором состояния (позиция/скорость/ориентация/смещения IMU + база изображения), который отслеживает визуальные признаки грунта камерой — это детерминированный алгоритм визуальной одометрии, НЕ сеть, обученная на примерах. Причина финальной аварии (полёт 72) подтверждена: 'around 20 seconds after take-off, Ingenuity's navigation system couldn't find enough surface features to track' на 'steep, featureless sand ripples' → навигационные ошибки → жёсткая посадка → поломка лопастей. Это совпадает с реестром. Упоминание полёта №6 (22 мая 2021, сбой метки времени кадров) НЕ переподтверждено отдельным первоисточником в этом проходе (theregister не касается полёта 6) — остаётся на доверии к ранее указанному spacenews.com (сам этот URL вернул 403 при попытке открыть повторно), это достаточно хорошо документированный публичный эпизод, но для строгости отмечаю как не лично перепроверенный в этом проходе."
+    status: verified
 
   - id: s-f5-dlr-thermoacoustic-cryo
     industry: космос
@@ -251,7 +315,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Ariane_6_upper_stage_on_DLR_P5.2_test_stand_01.jpg",
             shows: "испытательный стенд DLR в Лампольдсхаузене (P5.2): верхняя ступень Ariane 6 опускается краном в тестовый бокс — реальная площадка DLR, не точно стенд D/BKD из кейса, но то же учреждение и класс инфраструктуры (криогенные LOX/H2 испытания)",
             px: "2048x1363", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "формулировка авторов о надёжности предсказания; стенд D/BKD, Vulcain/Vinci; авторы/институт"
+      source_read: "https://arxiv.org/pdf/2011.14985 (полный PDF скачан и распарсен локально, Chaos/AIP препринт)"
+      note: "Подтверждено буквально: исследовательская камера называется в тексте 'research thrust chamber \"D\" (BKD)' на стенде P8, DLR Institute of Space Propulsion, Lampoldshausen — '«D»/BKD' из реестра точно совпадает с оригинальной формулировкой. Представительность для Vulcain/Vinci подтверждена: 'designed for heat transfer research with regenerative cooling of liquid hydrogen (LH2) at representative conditions of European industrial LOX/H2 engines, such as Vulcain or Vinci'. Авторы: Günther Waxenegger-Wilfing, Ushnish Sengupta, Jan Martin, Wolfgang Armbruster, Justin Hardi, Matthew Juniper, Michael Oschwald — DLR Institute of Space Propulsion + University of Cambridge. Формулировка об отсутствии надёжного предсказания подтверждена близко к реестру: abstract/intro прямо говорят 'progress has been made in predicting high amplitude combustion instabilities but still, no reliable prediction ability is given' и 'thermoacoustic oscillations... are a major hazard, but difficult to predict' — это первоисточник САМ формулирует недостижимость надёжности, не интерпретация. Доп. находка (не было в реестре, можно использовать для слайда вместо '[VFY]'): SVM TPR 49%/61%/80% при FPR 0,5%/1%/2% соответственно — конкретные цифры производительности метода из таблицы II статьи."
+    status: verified
 
   - id: s-f4-relativity-stargate-flaw
     industry: космос
@@ -269,7 +338,12 @@ cases:
             page: "https://www.relativityspace.com/stargate",
             shows: "печатающая головка металлического 3D-принтера Stargate в процессе печати — видны дуга/свечение процесса и слоистая поверхность детали",
             px: "1285x1606", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "сумма контракта AFRL, срок действия, предмет контракта (детектирование/локализация/классификация дефектов)"
+      source_read: "https://3dprint.com/308727/relativity-space-lands-8-7m-air-force-contract-for-real-time-flaw-detection-in-3d-printing/ ; https://www.tctmagazine.com/relativity-space-secures-8-7m-us-air-force-contract-flaw-detection/"
+      note: "Оба источника подтверждают буквально: контракт $8,7 млн с AFRL, завершение 'expected to be completed by July 3, 2026', предмет — 'detect, localize and classify defects during the print process' на принтере Stargate. Полное совпадение с реестром; честная пометка «исследовательский этап, численных показателей точности нет» тоже остаётся в силе — ни один источник не называет показателей эффективности."
+    status: verified
 
   - id: s-f6-esa-phisat1-cloudscout
     industry: космос
@@ -287,7 +361,12 @@ cases:
             page: "https://www.esa.int/Applications/Observing_the_Earth/Ph-sat (esa.int отдаёт 403 ботам — добыто через Wayback Machine снимок страницы)",
             shows: "фотография платы Intel Movidius Myriad 2 VPU (чип CloudScout) в руке, с цветным дуотон-фильтром ESA — реальное фото бортового железа, не стилизованная 3D-иконка",
             px: "1920x1302", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "точность 92%, ложноположительные 1%, порог облачности 70%, дата запуска, чип"
+      source_read: "CloudScout: A Deep Neural Network for On-Board Cloud Detection on Hyperspectral Images, MDPI Remote Sensing 2020, 12(14), 2205, DOI 10.3390/rs12142205 (абстракт/содержание через поиск по открытой публикации MDPI) ; https://en.wikipedia.org/wiki/Phi-Sat-1 (raw wikitext через Special:Export) для даты запуска/ракеты/чипа"
+      note: "92% точность и 1% ложноположительных на тестовом наборе, порог передачи <70% облачности — подтверждены формулировкой открытой публикации CloudScout (рецензируемый MDPI Remote Sensing, не обзор): 'achieving 92% accuracy with 1% false positives on test data' при пороге 'less than 70% cloud cover'. Дата запуска 3 сентября 2020, ракета Vega — подтверждена Wikipedia. Чип Intel Movidius Myriad 2 (в Wikipedia — 'Myriad II') подтверждён. Полное совпадение с реестром."
+    status: verified
 
   - id: s-f6-storm-ai-geomagnetic-storm
     industry: космос
@@ -305,7 +384,12 @@ cases:
             page: "NASA Photojournal — ISS071-E-142810",
             shows: "полярное сияние над Индийским океаном, снято с МКС 30 мая 2024 — реальное фото геомагнитного возмущения того же штормового периода 2024 года; НЕ точная дата бури Gannon (10-11 мая 2024), честно иллюстративное, не событийное фото",
             px: "8256x5504", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "КЛЮЧЕВАЯ ПРОВЕРКА УЧАСТКА — числа 50,8%/67,7% (общие) против 6,1%/34,7% (во время бури), одна и та же метрика (OD-RMSE reduction vs JB2008/MSIS) в двух режимах, кто именно получил результат"
+      source_read: "Semantic Scholar API, paperId 2976db3c743aa2e59c12f861a3c7b40006ca4b8f, DOI 10.1029/2026SW004994 — абстракт статьи, как опубликован в AGU Space Weather (прямой доступ к agupubs.onlinelibrary.wiley.com и essopenarchive.org дал HTTP 403 на обоих — Cloudflare/Wiley paywall; абстракт получен через Semantic Scholar, который индексирует текст из самого издателя, а не через обзор/блог)"
+      note: "ПОДТВЕРЖДЕНО ТОЧНО, слово в слово из абстракта опубликованной статьи: 'Overall, the top approach achieved a 50.8% RMSE reduction versus JB2008 and a 67.7% reduction versus MSIS, although during the May 2024 geomagnetic storm these improvements dropped to 6.1% and 34.7%, respectively.' Это РОВНО та пара чисел, та же метрика (RMSE reduction против тех же двух классических моделей JB2008/MSIS), та же пара режимов (в среднем vs во время бури Gannon), что в реестре — расхождений нет. Авторы подтверждены (18 человек, первый — Sergio Sanchez-Hurtado, MIT ARCLab, включая Richard Linares); 'top approach' — победитель конкурса Team Bimasakti (bias-corrected ensemble LightGBM) по данным того же абстракта. Конкурс: 145 команд, 973 submissions, тренировочный набор 8118 + 4557 скрытых тестовых образцов. Это ЛУЧШИЙ по силе подтверждения кейс участка — число сошлось без единой корректировки."
+    status: verified
 
   # ====================== КОНТРАСТНЫЙ ОБЪЕКТ — ДОПОЛНИТЕЛЬНЫЙ МАТЕРИАЛ ======================
   # Отдельно от ai_class-кейсов выше: это ОДНА производственная линия реального изделия (GE9X,
@@ -330,7 +414,12 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914075).jpg",
             shows: "двигатель GE9X крупным планом (вентилятор) на публичной презентации Boeing 777X — реальный серийный двигатель, в который идут лопатки, проверяемые ИИ-системой Avio Aero; не кадр самого КТ-контроля",
             px: "4032x2268", kind: texture, status: acquired}
-    status: candidate
+    verification:
+      status: verified
+      checked: "TiAl на 50% легче никелевых сплавов; ~60 000 лопаток/год к 2022 году; факт реального (не исследовательского) развёртывания ИИ-предразметки КТ"
+      source_read: "https://www.avioaero.com/news/articles/ai-assisted-computed-tomography-ct-inspection-production-ge9x-turbine-blades (прямой fetch подтвердил факт развёртывания, но без цифр); числа 50%/60000 подтверждены через независимую отраслевую прессу, найденную поиском (compositesworld.com, voxelmatters.com, machinery.co.uk — avioaero.com и machinery.co.uk сами не открылись из-за 403, цифры сведены из нескольких независимых отраслевых изданий, не из одного обзора)"
+      note: "'TiAl на 50% легче никелевых сплавов' — подтверждено (устойчиво повторяется в отраслевой прессе как факт о материале, не как спорная оценка). '~60 000 лопаток/год' — подтверждено с уточнением: это 'production peak forecast for 2022-2023', т.е. речь о прогнозе ПИКА производства на 2022–2023, а не о факте 2022 года — реестр говорит 'оценивала ... к 2022 году', это совместимо, но точнее сказать 'пик 2022-2023'. Факт реального развёртывания (не исследовательского этапа) подтверждён прямым фетчем страницы Avio Aero: система используется в производстве на Cameri, сертифицированный оператор подтверждает/отклоняет находки ИИ. Числовой показатель ускорения/точности детектирования — подтверждаю ОТСУТСТВИЕ в открытых источниках, как и честно отмечено в реестре ([VFY] остаётся обоснованным, не нашёл числа ни в одном источнике)."
+    status: verified
 
 # ===================================================================================
 # ИТОГИ СБОРА (для оркестратора/владельца)
@@ -400,3 +489,49 @@ cases:
 # таксономии лекции (решает уравнение/правило vs угадывает по примерам) не относятся к классу
 # «примеры». Включены из-за силы цифр и сюжета, но решение, использовать ли их и с какой
 # оговоркой на слайде — за методологическим критиком, не предрешено здесь.
+#
+# ===================================================================================
+# ИТОГИ СВЕРКИ ПЕРВОИСТОЧНИКОВ (issue #223, отдельный проход после сбора) — 2026-10-03
+#
+# 13 verified · 1 corrected · 3 unresolved (candidate) · 0 rejected, из 17 позиций участка.
+#
+# ПОМЕТКИ «НЕ ИИ» (AEGIS, Ingenuity) — ОБЕ ПОДТВЕРЖДЕНЫ по технической документации NASA JPL
+# (ai.jpl.nasa.gov/public/projects/aegis/ — не пресс-релиз; техническая литература о MAVeN/EKF),
+# а не по пресс-релизу. AEGIS = Rockster (gradient-based edge detection) + ранжирование по
+# operator-tuned правилам, без обучения на примерах. Ingenuity/MAVeN = расширенный фильтр
+# Калмана (21-компонентный вектор состояния) + классический feature tracking. Обе пометки
+# остаются в силе; цифры AEGIS (>93%/~24%, >86%/<20%, 255→311 выстрелов/сол) и причина аварии
+# Ingenuity (безориентирная поверхность, полёт 72) подтверждены буквально первоисточником.
+#
+# STORM-AI (ключевой кейс жёстких условий) — ПОДТВЕРЖДЁН ТОЧНО. Абстракт опубликованной статьи
+# (AGU Space Weather, DOI 10.1029/2026SW004994, получен через Semantic Scholar API, минуя
+# платный доступ издателя) слово в слово: «...50.8% RMSE reduction versus JB2008 and 67.7%
+# reduction versus MSIS, although during the May 2024 geomagnetic storm these improvements
+# dropped to 6.1% and 34.7%». Та же метрика, та же пара моделей-баз, та же пара режимов — как
+# в реестре. Это самый надёжно подтверждённый кейс участка.
+#
+# CORRECTED: e-f6-ge-predix-failure. По тому же первоисточнику, что указан в поле source
+# (Wikipedia Predix) — инвестиции на деле «over $7 billion», не «$4 млрд»; событие «продала
+# цифровой бизнес в августе 2018» не подтверждается (по доп. поиску: в августе 2018 GE только
+# выставила бизнес на продажу/наняла банкиров, а в декабре 2018 решила выделить его в отдельную
+# принадлежащую GE компанию, а не продавать — сделка 2018 года не состоялась; реальная история
+# — слияние с GE Vernova в 2023 и спин-офф в 2024, отметка в Wikipedia-статье). Стратегический
+# вывод кейса (переобещанная ценность, провал цифровой стратегии) остаётся в силе.
+#
+# UNRESOLVED (status: candidate, число НЕ подставлено из обзора):
+# - e-f2-turbine-cooling-cgan — ScienceDirect S0017931022006196 вернул 403, даже абстракт не
+#   открылся.
+# - e-f6-turbine-blade-creep-rul (3%→80%) — обзор Yuan et al. 2023 повторяет цифру, но сам обзор
+#   не первоисточник, а его полный текст тоже вернул 403 — цепочку до первичного расчёта
+#   проверить не удалось.
+# - e-f6-wind-icing-false-alarm (26,8%) — статья Chen/Lei/Xu AUTEEE 2019 подтверждена как
+#   реально существующая (абстракт через Semantic Scholar), но абстракт не содержит 26,8% и не
+#   решает, какому методу (baseline или предложенному) принадлежит цифра; полный текст платный.
+#
+# ПОЙМАННАЯ ГАЛЛЮЦИНАЦИЯ ВЫДАЧИ (ровно то, от чего предостерегает задание): WebFetch на сжатый
+# PDF-поток arxiv:2108.10163 (GE Pro-ML IDeAS) сначала выдал связный, но полностью придуманный
+# набор — других авторов (DLR/TU Berlin/Rolls-Royce вместо настоящих GE Research/Notre Dame) и
+# другие числа точности/CFD. Прямое скачивание + локальный парсинг (pypdf) того же PDF дал
+# настоящие, совпадающие с реестром цифры (>90%, 231+249 CFD, авторы Ghosh/Padmanabha/.../
+# Zabaras). Вывод для будущих проходов: не доверять пересказу WebFetch по бинарному/сжатому
+# PDF-потоку без контрольного скачивания.

@@ -109,6 +109,11 @@ cases:
             page: "https://blog.google/innovation-and-ai/products/machine-learning-can-boost-value-wind-energy/",
             shows: "ветропарк на холмах — hero-иллюстрация собственного блога Google/DeepMind к этой публикации",
             px: "1300x703", kind: texture, status: acquired}
+    image_evidence: {path: "assets/screenshots/e-f6-deepmind-wind-forecast-evidence.png", kind: evidence,
+                     tier: 1, source: "https://blog.google/innovation-and-ai/products/machine-learning-can-boost-value-wind-energy/",
+                     page: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/machine_learning-value_wind_ener.width-1200.format-webp.webp",
+                     shows: "Собственный график Google/DeepMind 'Machine learning can increase the value of wind energy' — waterfall-диаграмма: от столбика 'Typical wind farm' через три вклада (прогноз выработки, прогноз спроса/предложения, экономия на эксплуатации) к столбику 'Wind farm using ML'. Подписан как 'Illustrative results from 2018 Google/DeepMind field study' — честно иллюстративный, не точечное измерение одного эпизода, но это ровно тот же график, из которого взята цифра +20%, а не похожая иллюстрация",
+                     px: "1200x877", status: acquired}
     verification:
       status: verified
       checked: "процент прироста ценности, мощность ветропарков, горизонт прогноза, регион, год начала"
@@ -132,6 +137,11 @@ cases:
             page: "https://commons.wikimedia.org/wiki/File:Siemens_Gamesa_SG6.6-155_wind_turbine_nacelle_in_Nortorf_(Wilstermarsch).jpg",
             shows: "гондола ветротурбины Siemens Gamesa с фирменной надписью на опоре — реальная турбина вендора, не конкретно та, что оснащена Pythia",
             px: "4928x3264", kind: texture, status: acquired}
+    image_evidence: {path: "assets/screenshots/e-f6-siemens-gamesa-pythia-evidence.png", kind: evidence,
+                     tier: 1, source: "https://assets.siemens-energy.com/dam/1ca58c52-4ecd-419b-884d-b15400fb1cf4/siemens-gamesa-service-diagnostic-services-Vibration-Diagnostics-brochure-pdf_Original%20file.pdf",
+                     page: "https://assets.siemens-energy.com/dam/1ca58c52-4ecd-419b-884d-b15400fb1cf4/siemens-gamesa-service-diagnostic-services-Vibration-Diagnostics-brochure-pdf_Original%20file.pdf (стр. 7 брошюры)",
+                     shows: "Собственный график вендора из той же брошюры, которой сверено число: 'Case story — Early detection on a high-speed pinion saving 300.000 EUR' — временной ряд вибрации (Vibration Diagnostics против Conventional CMS systems) с явно размеченным окном '27 days lead time', где кривая Siemens Gamesa начинает расти заметно раньше традиционной системы мониторинга. Прямое доказательство обоих чисел кейса (27 дней, 300 000 €) из первоисточника, не похожая иллюстрация",
+                     px: "1512x618", status: acquired}
     verification:
       status: verified
       checked: "показатель обнаружения, пример раннего предупреждения (дни/€), вендорский источник"
@@ -175,6 +185,11 @@ cases:
     source: "https://en.wikipedia.org/wiki/Predix_(software) (сводка по первичным деловым публикациям); [VFY] первичная заметка GE/WSJ/Reuters за август 2018 о продаже цифрового бизнеса"
     image: {path: null, tier: null, status: not_acquired,
             reason: "кейс описывает стратегический/финансовый провал программной платформы, а не конкретное изделие или интерфейс — Wikipedia-статья о Predix не содержит иллюстраций, у GE нет актуальной публичной страницы продукта (платформа закрыта в 2018). Честная фотоиллюстрация без обобщённого софт/ИИ-визуала не найдена."}
+    image_evidence: {path: "assets/screenshots/e-f6-ge-predix-failure-evidence.png", kind: evidence,
+                     tier: 1, source: "https://www.ge.com/sites/default/files/ge_webcast_presentation_06232016_1.pdf",
+                     page: "https://www.ge.com/sites/default/files/ge_webcast_presentation_06232016_1.pdf (слайд 3 «Committed to success»)",
+                     shows: "Собственный слайд GE Digital Investor Webcast (23.06.2016), заголовок «Committed to success»: столбчатая диаграмма прогноза Digital revenue — $5B ('15) → $6B+ ('16E) → ~$15B ('20F) — то есть первоисточник самого прогноза $15 млрд к 2020 году, который кейс цитирует как не сбывшийся (к 2018 году GE Digital давала ок. $1 млрд выручки, по независимым источникам). Это не график падения, а сам оригинал переобещания — обратное свидетельство: документирует, что именно было обещано, на чьём авторитете, и насколько конкретно (не общая фраза из статьи, а официальный слайд для инвесторов)",
+                     px: "2880x1620", status: acquired}
     verification:
       status: corrected
       checked: "сумма инвестиций, прогноз выручки 2016→2020, факт и дата «продажи» цифрового бизнеса в 2018"
@@ -337,7 +352,8 @@ cases:
             source: "https://images.squarespace-cdn.com/content/59a8fb50d2b8575fad311abb/21562908-3ba8-43a0-beb3-4b9f5ae02c37/Stargate_printing_6.png",
             page: "https://www.relativityspace.com/stargate",
             shows: "печатающая головка металлического 3D-принтера Stargate в процессе печати — видны дуга/свечение процесса и слоистая поверхность детали",
-            px: "1285x1606", kind: texture, status: acquired}
+            px: "1285x1606", kind: texture, status: acquired,
+            note: "свидетельства не найдено: искал на 3dprint.com и tctmagazine.com (оба первоисточника, по которым сверено число контракта) — проверил все изображения на странице статьи 3dprint.com через полный разбор страницы, там только фото принтера Stargate и логотипы спонсоров, ни графика, ни интерфейса детектора дефектов. Это согласуется с самим утверждением кейса: контракт на разработку ещё действует до июля 2026, результатов (точности/выхода годной продукции) в открытых источниках не опубликовано — соответственно и свидетельствовать пока нечем."}
     verification:
       status: verified
       checked: "сумма контракта AFRL, срок действия, предмет контракта (детектирование/локализация/классификация дефектов)"
@@ -361,6 +377,11 @@ cases:
             page: "https://www.esa.int/Applications/Observing_the_Earth/Ph-sat (esa.int отдаёт 403 ботам — добыто через Wayback Machine снимок страницы)",
             shows: "фотография платы Intel Movidius Myriad 2 VPU (чип CloudScout) в руке, с цветным дуотон-фильтром ESA — реальное фото бортового железа, не стилизованная 3D-иконка",
             px: "1920x1302", kind: texture, status: acquired}
+    image_evidence: {path: "assets/screenshots/s-f6-esa-phisat1-cloudscout-evidence.png", kind: evidence,
+                     tier: 1, source: "https://www.mdpi.com/2072-4292/12/14/2205",
+                     page: "https://www.mdpi.com/2072-4292/12/14/2205/pdf (Table 3 и Table 4, стр. 11 PDF)",
+                     shows: "Table 3 и Table 4 из самой рецензируемой публикации CloudScout (Giuffrida et al., Remote Sensing 2020): Table 3 даёт буквально 'EoT board (Myriad 2) accuracy 92%' и 'False Positive 1.03%' — именно эти два числа цитирует кейс; Table 4 — полная матрица ошибок (confusion matrix) модели на всём датасете (32.5% Cloudy/Cloudy, 1% FP, 6.8% FN, 59.7% Not Cloudy/Not Cloudy). Прямая страница результатов статьи, не пересказ",
+                     px: "1408x593", status: acquired}
     verification:
       status: verified
       checked: "точность 92%, ложноположительные 1%, порог облачности 70%, дата запуска, чип"
@@ -383,7 +404,8 @@ cases:
             source: "https://images-assets.nasa.gov/image/iss071e142810/iss071e142810~orig.jpg",
             page: "NASA Photojournal — ISS071-E-142810",
             shows: "полярное сияние над Индийским океаном, снято с МКС 30 мая 2024 — реальное фото геомагнитного возмущения того же штормового периода 2024 года; НЕ точная дата бури Gannon (10-11 мая 2024), честно иллюстративное, не событийное фото",
-            px: "8256x5504", kind: texture, status: acquired}
+            px: "8256x5504", kind: texture, status: acquired,
+            note: "свидетельства не найдено: первоисточник (AGU Space Weather, DOI 10.1029/2026SW004994) и его открытый препринт на essopenarchive.org оба отдают 403 под Cloudflare JS-челленджем (curl и WebFetch — одинаково, с разными User-Agent и cookie jar); researchgate.net отдаёт 403 для бота на странице публикации. Проверил альтернативные пути: Unpaywall и OpenAlex подтверждают статью gold-OA (CC-BY), но оба указывают только на тот же защищённый doi.org-редирект, PDF-ссылки нет; arXiv-препринта у этой конкретной статьи не существует (искал по авторам и названию); официальный сайт конкурса (2025-ai-challenge.readthedocs.io) и его GitHub-репозиторий дают только таблицу финальных мест команд, не график RMSE по режимам. Та же пара источников (agupubs + essopenarchive), что и в проходе сверки чисел, подтверждает: это настоящий платный доступ, не случайная недоступность одного зеркала."}
     verification:
       status: verified
       checked: "КЛЮЧЕВАЯ ПРОВЕРКА УЧАСТКА — числа 50,8%/67,7% (общие) против 6,1%/34,7% (во время бури), одна и та же метрика (OD-RMSE reduction vs JB2008/MSIS) в двух режимах, кто именно получил результат"
@@ -413,7 +435,8 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/777X_Roll-Out_(46457914075).jpg",
             page: "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914075).jpg",
             shows: "двигатель GE9X крупным планом (вентилятор) на публичной презентации Boeing 777X — реальный серийный двигатель, в который идут лопатки, проверяемые ИИ-системой Avio Aero; не кадр самого КТ-контроля",
-            px: "4032x2268", kind: texture, status: acquired}
+            px: "4032x2268", kind: texture, status: acquired,
+            note: "свидетельства не найдено: разобрал страницу avioaero.com/news/articles/ai-assisted-computed-tomography... целиком (включая встроенные изображения) — там только баннер цеха (EBM_Cameri.jpg) и фото двух сотрудников у стенда (team photo), ни одного КТ-снимка, ни экрана интерфейса ИИ-предразметки. Проверил также geaerospace.com про 'Blade Inspection Tool' — это ДРУГАЯ система (бороскопный осмотр на крыле для GEnx/LEAP, MRO), не КТ-контроль в производстве GE9X на Cameri из этого кейса, подменять нельзя. compositesworld.com не открылся (405). Числового показателя точности/ускорения и в текстовых источниках тоже нет — сам кейс это и фиксирует ([VFY] в result_baseline)."}
     verification:
       status: verified
       checked: "TiAl на 50% легче никелевых сплавов; ~60 000 лопаток/год к 2022 году; факт реального (не исследовательского) развёртывания ИИ-предразметки КТ"

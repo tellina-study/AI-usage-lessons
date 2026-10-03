@@ -35,7 +35,7 @@ cases:
             source: "https://www.ge.com/news/sites/default/files/2020-06/cfd-based_model_1.png",
             page: "https://www.ge.com/news/press-releases/ge-integrating-ai-to-enable-performance-informed-gas-turbine-inverse-design",
             shows: "CFD-визуализация поля течения рядом с 3D-моделью лопатки турбины — иллюстрация пресс-релиза GE",
-            px: "585x363", quality: low, status: acquired}
+            px: "585x363", quality: low, kind: evidence, status: acquired}
     status: candidate
 
   - id: e-f2-turbine-cooling-cgan
@@ -53,7 +53,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/2013-09-18_TrentTurbineBlades.jpg",
             page: "https://commons.wikimedia.org/wiki/File:2013-09-18_TrentTurbineBlades.jpg",
             shows: "крупный план лопаток газовой турбины Rolls-Royce Trent с отверстиями плёночного охлаждения — генерическая иллюстрация темы охлаждения, не кадр из cGAN-статьи",
-            px: "4523x3121", status: acquired}
+            px: "4523x3121", kind: texture, status: acquired}
     status: candidate
 
   - id: e-f6-turbine-blade-creep-rul
@@ -71,7 +71,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Repair_process_for_a_V2500_high-pressure_turbine_guide_vane_(9).jpg",
             page: "https://commons.wikimedia.org/wiki/File:Repair_process_for_a_V2500_high-pressure_turbine_guide_vane_(9).jpg",
             shows: "направляющая лопатка турбины V2500 с перфорацией плёночного охлаждения крупным планом — генерическая иллюстрация турбинной лопатки, не конкретно модель из creep/RUL-источника (сам источник ещё не найден, см. [VFY])",
-            px: "2718x2041", status: acquired}
+            px: "2718x2041", kind: texture, status: acquired}
     status: candidate
 
   - id: e-f6-deepmind-wind-forecast
@@ -89,7 +89,7 @@ cases:
             source: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/ML_Wind_Power-hero.width-1300.jpg",
             page: "https://blog.google/innovation-and-ai/products/machine-learning-can-boost-value-wind-energy/",
             shows: "ветропарк на холмах — hero-иллюстрация собственного блога Google/DeepMind к этой публикации",
-            px: "1300x703", status: acquired}
+            px: "1300x703", kind: texture, status: acquired}
     status: candidate
 
   - id: e-f6-siemens-gamesa-pythia
@@ -107,7 +107,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Siemens_Gamesa_SG6.6-155_wind_turbine_nacelle_in_Nortorf_(Wilstermarsch).jpg",
             page: "https://commons.wikimedia.org/wiki/File:Siemens_Gamesa_SG6.6-155_wind_turbine_nacelle_in_Nortorf_(Wilstermarsch).jpg",
             shows: "гондола ветротурбины Siemens Gamesa с фирменной надписью на опоре — реальная турбина вендора, не конкретно та, что оснащена Pythia",
-            px: "4928x3264", status: acquired}
+            px: "4928x3264", kind: texture, status: acquired}
     status: candidate
 
   - id: e-f6-wind-icing-false-alarm
@@ -125,7 +125,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Ice-at-rotor-blade-of-wind-turbine.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Ice-at-rotor-blade-of-wind-turbine.jpg",
             shows: "обледенение лопасти ветротурбины крупным планом — честная фотоиллюстрация физического явления, не кадр из статьи AUTEEE 2019 (та не доступна без Scribd)",
-            px: "1920x1056", status: acquired}
+            px: "1920x1056", kind: texture, status: acquired}
     status: candidate
 
   - id: e-f6-ge-predix-failure
@@ -158,7 +158,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Presentation_at_Three_Mile_Island_Nuclear_Plant_Simulator_(28751374767).jpg",
             page: "https://commons.wikimedia.org/wiki/File:Presentation_at_Three_Mile_Island_Nuclear_Plant_Simulator_(28751374767).jpg",
             shows: "полномасштабный симулятор пульта управления АЭС (Three Mile Island) — реальный тренировочный симулятор, иллюстрирует тип стенда (не точно BWR-симулятор из документа NRC, который не удалось прочитать)",
-            px: "5312x2988", status: acquired}
+            px: "5312x2988", kind: texture, status: acquired}
     status: candidate
 
   - id: e-f6-inl-gan-human-error
@@ -176,7 +176,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/NRC_Staff_Tour_the_Experimental_Breeder_Reactor_Control_Room_Museum_at_the_Idaho_National_Laboratory_(53008766398).jpg",
             page: "https://commons.wikimedia.org/wiki/File:NRC_Staff_Tour_the_Experimental_Breeder_Reactor_Control_Room_Museum_at_the_Idaho_National_Laboratory_(53008766398).jpg",
             shows: "пульт управления экспериментального реактора-размножителя в Idaho National Laboratory — реальное помещение INL (музейный статус, не текущий рабочий пульт, но то же учреждение и класс оборудования)",
-            px: "1430x643", status: acquired}
+            px: "1430x643", kind: texture, status: acquired}
     status: candidate
 
   # =============================== КОСМОС ================================
@@ -196,7 +196,7 @@ cases:
             source: "https://nasa-jpl.github.io/SPOC/assets/images/sidebyside.png",
             page: "https://nasa-jpl.github.io/SPOC/",
             shows: "навигационный снимок марсохода (ч/б) слева и цветная карта классификации рельефа SPOC (песок/камни/бедрок/дюны) справа, бок о бок — официальная иллюстрация проекта NASA JPL",
-            px: "1994x1118", status: acquired}
+            px: "1994x1118", kind: evidence, status: acquired}
     status: candidate
 
   - id: s-f6-nasa-aegis-targeting
@@ -214,7 +214,7 @@ cases:
             source: "https://images-assets.nasa.gov/image/PIA20762/PIA20762~orig.jpg",
             page: "https://photojournal.jpl.nasa.gov/catalog/PIA20762",
             shows: "официальный снимок NASA PIA20762: слева навигационный снимок Navcam с жёлтой точкой выбранной AEGIS цели, справа — комбинированный снимок RMI с девятью лазерными точками ChemCam на цели",
-            px: "1570x859", status: acquired}
+            px: "1570x859", kind: evidence, status: acquired}
     status: candidate
 
   - id: s-f6-ingenuity-navigation-failure
@@ -232,7 +232,7 @@ cases:
             source: "https://images-assets.nasa.gov/image/PIA26236/PIA26236~orig.jpg",
             page: "NASA Photojournal PIA26236 — Perseverance Spots Ingenuity at Its Final Airfield",
             shows: "гладкая рябь песчаной поверхности в районе финального аэродрома Ingenuity, снято камерой Perseverance — иллюстрирует визуально однородный, бесструктурный рельеф, который сломал навигацию MAVeN",
-            px: "5044x2383", status: acquired}
+            px: "5044x2383", kind: texture, status: acquired}
     status: candidate
 
   - id: s-f5-dlr-thermoacoustic-cryo
@@ -250,7 +250,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Ariane_6_upper_stage_on_DLR_P5.2_test_stand_01.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Ariane_6_upper_stage_on_DLR_P5.2_test_stand_01.jpg",
             shows: "испытательный стенд DLR в Лампольдсхаузене (P5.2): верхняя ступень Ariane 6 опускается краном в тестовый бокс — реальная площадка DLR, не точно стенд D/BKD из кейса, но то же учреждение и класс инфраструктуры (криогенные LOX/H2 испытания)",
-            px: "2048x1363", status: acquired}
+            px: "2048x1363", kind: texture, status: acquired}
     status: candidate
 
   - id: s-f4-relativity-stargate-flaw
@@ -268,7 +268,7 @@ cases:
             source: "https://images.squarespace-cdn.com/content/59a8fb50d2b8575fad311abb/21562908-3ba8-43a0-beb3-4b9f5ae02c37/Stargate_printing_6.png",
             page: "https://www.relativityspace.com/stargate",
             shows: "печатающая головка металлического 3D-принтера Stargate в процессе печати — видны дуга/свечение процесса и слоистая поверхность детали",
-            px: "1285x1606", status: acquired}
+            px: "1285x1606", kind: texture, status: acquired}
     status: candidate
 
   - id: s-f6-esa-phisat1-cloudscout
@@ -286,7 +286,7 @@ cases:
             source: "https://web.archive.org/web/20240112132047/https://www.esa.int/var/esa/storage/images/applications/observing_the_earth/ph-sat/21851339-2-eng-GB/Ph-Sat_pillars.jpg",
             page: "https://www.esa.int/Applications/Observing_the_Earth/Ph-sat (esa.int отдаёт 403 ботам — добыто через Wayback Machine снимок страницы)",
             shows: "фотография платы Intel Movidius Myriad 2 VPU (чип CloudScout) в руке, с цветным дуотон-фильтром ESA — реальное фото бортового железа, не стилизованная 3D-иконка",
-            px: "1920x1302", status: acquired}
+            px: "1920x1302", kind: texture, status: acquired}
     status: candidate
 
   - id: s-f6-storm-ai-geomagnetic-storm
@@ -304,7 +304,7 @@ cases:
             source: "https://images-assets.nasa.gov/image/iss071e142810/iss071e142810~orig.jpg",
             page: "NASA Photojournal — ISS071-E-142810",
             shows: "полярное сияние над Индийским океаном, снято с МКС 30 мая 2024 — реальное фото геомагнитного возмущения того же штормового периода 2024 года; НЕ точная дата бури Gannon (10-11 мая 2024), честно иллюстративное, не событийное фото",
-            px: "8256x5504", status: acquired}
+            px: "8256x5504", kind: texture, status: acquired}
     status: candidate
 
   # ====================== КОНТРАСТНЫЙ ОБЪЕКТ — ДОПОЛНИТЕЛЬНЫЙ МАТЕРИАЛ ======================
@@ -329,7 +329,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/777X_Roll-Out_(46457914075).jpg",
             page: "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914075).jpg",
             shows: "двигатель GE9X крупным планом (вентилятор) на публичной презентации Boeing 777X — реальный серийный двигатель, в который идут лопатки, проверяемые ИИ-системой Avio Aero; не кадр самого КТ-контроля",
-            px: "4032x2268", status: acquired}
+            px: "4032x2268", kind: texture, status: acquired}
     status: candidate
 
 # ===================================================================================

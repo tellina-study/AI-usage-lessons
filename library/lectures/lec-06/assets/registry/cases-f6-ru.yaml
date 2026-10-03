@@ -54,7 +54,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Rolls-Royce_Trent_1000_(7976551649).jpg",
             page: "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_1000_(7976551649).jpg",
             shows: "двигатель Rolls-Royce Trent 1000 на крыле самолёта крупным планом (не кадр из телеметрии/мониторинга — иллюстрация изделия)",
-            px: "3484x2430", status: acquired}
+            px: "3484x2430", kind: texture, status: acquired}
     status: candidate
 
   - id: f6-elevator-otis-one
@@ -83,7 +83,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Otis_Elevator.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Otis_Elevator.jpg",
             shows: "дверцы лифта Otis крупным планом (генерическая иллюстрация изделия, не конкретно платформа ONE)",
-            px: "1024x768", quality: low, status: acquired}
+            px: "1024x768", quality: low, kind: texture, status: acquired}
     status: candidate
 
   - id: f6-heavy-cat-helios
@@ -113,7 +113,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_330_Excavator.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Caterpillar_330_Excavator.jpg",
             shows: "экскаватор Caterpillar 330 на стройплощадке (генерическая иллюстрация техники, не кадр интерфейса Helios)",
-            px: "5479x3653", status: acquired}
+            px: "5479x3653", kind: texture, status: acquired}
     status: candidate
 
   - id: f6-ru-kamaz-fleetly-telematics
@@ -146,7 +146,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Auto_KamAZ-65117_Moscow_Rudnevoy_Street_%D0%9C712%D0%A3%D0%9D197_2024-10_036.JPG",
             page: "https://commons.wikimedia.org/wiki/Category:KamAZ-65117",
             shows: "современный грузовик КАМАЗ-65117 на дороге в Москве (2024) — регистр указывал на категорию устаревшей модели KamAZ-5410 (1970-80е), заменено на актуальную модель того же класса",
-            px: "3872x2592", status: acquired}
+            px: "3872x2592", kind: texture, status: acquired}
     status: candidate
 
   - id: f6-ru-esp-pump-overfit-habr
@@ -178,7 +178,7 @@ cases:
             source: "https://habrastorage.org/r/w1560/getpro/habr/upload_files/0d4/48c/08f/0d448c08f538ed7a6ab03a1f5f6992d0.png",
             page: "https://habr.com/ru/articles/650829/",
             shows: "гистограмма распределения значений признаков по годам (2019/2020/2021) из статьи автора — иллюстрирует дрейф данных между периодами",
-            px: "646x508", quality: low, status: acquired}
+            px: "646x508", quality: low, kind: evidence, status: acquired}
     status: candidate
 
   - id: f6-aero-acms-rare-failure-imbalance
@@ -213,7 +213,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Aircraft_Maintenance,_AMN,_Teuge_Airport.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Aircraft_Maintenance,_AMN,_Teuge_Airport.jpg",
             shows: "техники выполняют обслуживание двигателя/винта самолёта (Cessna Caravan) в ангаре — генерическая иллюстрация темы обслуживания, не кадр из ACMS-журнала",
-            px: "3264x2448", status: acquired}
+            px: "3264x2448", kind: texture, status: acquired}
     status: candidate
 
   # ============================= РФ-КОНТУР (ФАЗЫ ①, ②, ④) =============================
@@ -248,7 +248,7 @@ cases:
             source: "https://habrastorage.org/r/w1560/getpro/habr/upload_files/642/7d3/60d/6427d360dfa12915b0a8cd160d90951b.png",
             page: "https://habr.com/ru/articles/1041530/",
             shows: "скриншот интерфейса T-FLEX CAD: 2D чертёж детали слева и 3D модель справа — реальный кадр из статьи (не og:image-мем, который стоял по исходной ссылке реестра)",
-            px: "1560x585", status: acquired}
+            px: "1560x585", kind: evidence, status: acquired}
     status: candidate
 
   - id: f1-ru-oak-tflex-rm-labse
@@ -279,7 +279,7 @@ cases:
             source: "https://www.tflex.ru/img/news/sig0823ai/3.png",
             page: "https://www.tflex.ru/about/publications/detail/index.php?ID=5268",
             shows: "реальный скриншот T-FLEX RM: таблица сравнения требований с коэффициентом подобия LaBSE (0-0.98) подсвеченными различиями формулировок",
-            px: "1287x736", status: acquired}
+            px: "1287x736", kind: evidence, status: acquired}
     status: candidate
 
   - id: f1-ru-nanosoft-nsr-specification
@@ -341,7 +341,7 @@ cases:
             source: "https://metallicheckiy-portal.ru/imguser/2026/6/6_13203_263999_b.jpg",
             page: "https://metallicheckiy-portal.ru/news/2026/6/13/odk_vnedrila_ii_dla_kontrola_lopatok_dvigatela_pd-8",
             shows: "роботизированный манипулятор выполняет прецизионную операцию над лотком мелких деталей (иллюстрация статьи)",
-            px: "800x538", quality: low, status: acquired}
+            px: "800x538", quality: low, kind: texture, status: acquired}
     status: candidate
 
   - id: f4-ru-odk-powder-am-quality
@@ -369,7 +369,7 @@ cases:
             source: "https://www.uecrus.com/upload/medialibrary/367/50ksh6rpnnl0w19tb7y1blc0uvofor8k/Neyrosetevaya-model-avtomaticheski-formiruet-dannye-dlya-dopuska-metallicheskikh-poroshkov-k-proizvodstvu-izdeliy-v-TSAT.jpg",
             page: "https://www.uecrus.com/press/odk-nachala-otsenivat-kachestvo-poroshkov-dlya-3d-pechati-s-pomoshchyu-ii/",
             shows: "инженер у монитора с СЭМ-снимком (растровый электронный микроскоп) частиц металлического порошка — реальная иллюстрация статьи",
-            px: "1024x611", status: acquired,
+            px: "1024x611", kind: evidence, status: acquired,
             note: "SSL-ошибка из реестра обойдена через curl -k (просроченный/неверный сертификат сайта, не блокировка контента)"}
     status: candidate
 
@@ -406,7 +406,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Norilsk_Nickel_plant_in_Monchegorsk.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Norilsk_Nickel_plant_in_Monchegorsk.jpg",
             shows: "промышленная площадка Норникеля в Мончегорске — реальный завод компании, не кадр интерфейса генеративного проектирования",
-            px: "2200x1125", status: acquired}
+            px: "2200x1125", kind: texture, status: acquired}
     status: candidate
 
   - id: f2-ru-severstal-proekt-ai-revizor
@@ -442,7 +442,7 @@ cases:
             source: "https://www.osp.ru//FileStorage/DOCUMENTS_ILLUSTRATIONS/(13270)/13270270/i_800.jpg",
             page: "https://cio.osp.ru/news/160926-Severstal-Proekt-vnedril-II-na-vseh-etapah-proektirovaniya",
             shows: "металлоконструкции промышленной стройплощадки (og:image статьи) — генерическая иллюстрация промышленного строительства, не скриншот AI-Ревизора",
-            px: "600x400", quality: low, status: acquired}
+            px: "600x400", quality: low, kind: texture, status: acquired}
     status: candidate
 
   - id: f1-ru-rosatom-npp-requirements-llm

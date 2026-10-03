@@ -21,7 +21,9 @@ TARGET_CASES = 40
 TARGET_VIDEOS = 14
 VIDEO_PER_SECTION_MIN = 2
 MIN_INDUSTRIES = 5
-MIN_CASES_PER_PHASE = 3   # план: 3-4 кейса на фазу; «хотя бы один успех и провал» это не гарантирует
+MIN_CASES_PER_PHASE = 3
+INDUSTRIES = {"авиация", "автомобиль", "энергетика", "космос",
+              "тяжёлое машиностроение", "нефтегаз", "судостроение", "прочее"}   # план: 3-4 кейса на фазу; «хотя бы один успех и провал» это не гарантирует
 MAX_PER_CLASS_TOPOPT = 3
 
 
@@ -95,9 +97,17 @@ def main(lec_dir):
 
     # --- отрасли ---
     inds = sorted({c.get("industry") for c in cases if c.get("industry")})
-    print(f"\nОтрасли ({len(inds)}): {', '.join(inds) if inds else '—'}")
-    if len(inds) < MIN_INDUSTRIES:
-        problems.append(f"отраслей {len(inds)}, нужно не менее {MIN_INDUSTRIES}")
+    off = sorted(i for i in inds if i not in INDUSTRIES)
+    counted = [i for i in inds if i in INDUSTRIES and i != "прочее"]
+    print(f"\nОтрасли из словаря ({len(counted)}): {', '.join(counted) if counted else '—'}")
+    if off:
+        print(f"Вне словаря ({len(off)}): {'; '.join(x[:50] for x in off[:6])}"
+              + (" …" if len(off) > 6 else ""))
+        problems.append(f"{len(off)} значений поля industry вне закрытого словаря — "
+                        f"уточнения переносятся в industry_detail, иначе проверка "
+                        f"разнообразия отраслей ничего не значит")
+    if len(counted) < MIN_INDUSTRIES:
+        problems.append(f"отраслей из словаря {len(counted)}, нужно не менее {MIN_INDUSTRIES}")
 
     # --- класс: лимит на топологическую оптимизацию ---
     topopt = [c for c in cases

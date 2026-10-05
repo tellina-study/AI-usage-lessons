@@ -4,7 +4,7 @@ type: case_study
 title: "Помощник внутри системы проектирования и генерация модели по описанию"
 assertion: "Языковой агент над программным интерфейсом системы проектирования уверенно предлагает вызовы, которых в этой версии интерфейса нет, — и процесс падает или вешает лицензию"
 chapter_ref: "§2.5"
-media: "assets/screenshots/f2-ru-tflex-llm-agent-hallucination.png"
+media: "assets/screenshots/f2-ru-tflex-llm-agent-hallucination-crop.png"
 timing_min: 1.3
 ---
 

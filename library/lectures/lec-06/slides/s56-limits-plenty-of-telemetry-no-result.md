@@ -4,7 +4,7 @@ type: assertion_visual
 title: "Граница: телеметрии много, результата нет"
 assertion: "Семьдесят триллионов точек телеметрии в год, триста тысяч подключённых устройств — и ни одного числа о том, что модель предсказала верно; прогноз в пятнадцать миллиардов софтверной выручки к 2020 году не исполнился, цифровой бизнес выделен из концерна"
 chapter_ref: "§6.4 + §6.8"
-media: "assets/screenshots/e-f6-ge-predix-failure-evidence.png"
+media: "assets/screenshots/e-f6-ge-predix-failure-evidence-crop.png"
 timing_min: 1.9
 ---
 

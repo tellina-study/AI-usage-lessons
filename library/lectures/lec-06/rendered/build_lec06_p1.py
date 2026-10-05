@@ -1525,32 +1525,47 @@ def build_s19(p):
 
 def build_s20(p):
     """Помощник внутри системы проектирования и генерация модели
-    по описанию. Три блока вместо четырёх — по разгрузке."""
+    по описанию.
+
+    Раскладка переставлена с «карточки в ряд, снимок полосой снизу» на
+    «карточки столбцом, снимок колонкой справа». Снимок обрезан до правого
+    окна трёхмерной модели (разбор читаемости, §1 s20) и стал почти
+    квадратным: в прежней нижней полосе высотой 2,58 дюйма он выходил
+    шириной 2,6 дюйма вместо 5,1 — то есть обрезка ради читаемости сама
+    бы её и съела. Колонкой справа он идёт в 4,5 дюйма.
+    """
     md = load_slide_md("s20")
     s = blank(p)
     title(s, md.title, size=26, y=0.28, h=0.98, tag="s20/заголовок")
-    cw, gap = 3.93, 0.23
     style = [("bot-message-square", MID, SURFACE, LIGHT, "blue"),
              ("alert-triangle", DEEP, GOLD_TINT, GOLD, "gold"),
              ("pen-tool", TEAL, TEAL_TINT, TEAL, "teal")]
-    body_sz = min(fit_size(plain(bold_head(l)[1]), cw - 0.52, 1.26, hi=15.0,
-                           lo=11.5, line_spacing=1.24)
-                  for l in md.lines[:3])
-    for i, line in enumerate(md.lines[:3]):
-        head, body = bold_head(line)
+    lx, lw, gap, top, bot = 0.55, 7.05, 0.12, 1.34, 6.92
+    parts = [bold_head(l) for l in md.lines[:3]]
+    room = bot - top - 2 * gap
+    # Высоты карточек — из их содержания: у трёх блоков оно разной длины,
+    # и равная высота либо режет второй, либо дарит пустоту третьему.
+    for head_sz, body_sz in ((16.5, 15.0), (16.0, 14.0), (15.0, 13.0),
+                             (14.0, 12.0), (13.0, 11.5)):
+        need = []
+        for head, body in parts:
+            hh = max(0.44, _est_height((head or "").rstrip(":"), head_sz,
+                                       lw - 1.06, 1.12, bold=True))
+            bh = _est_height(plain(body), body_sz, lw - 0.48, 1.24)
+            need.append(0.48 + hh + 0.14 + bh)
+        if sum(need) <= room:
+            break
+    extra = max(0.0, room - sum(need)) / len(need)
+    y = top
+    for i, (head, body) in enumerate(parts):
         ic, accent, fill, stroke, icol = style[i]
-        x = 0.55 + i * (cw + gap)
-        ocean_box(s, x, 1.34, cw, 2.94, fill=fill, stroke=stroke)
-        add_icon(s, ic, x + 0.26, 1.56, 0.46, color=icol)
-        hsz = fit_size(head or "", cw - 0.52, 0.84, hi=16.5, lo=13.0,
-                       line_spacing=1.18, bold=True, tag=f"s20/шапка{i + 1}")
-        text_box(s, x + 0.26, 2.10, cw - 0.52, 0.84, head or "", size=hsz,
-                 bold=True, color=accent, line_spacing=1.18,
-                 tag=f"s20/шапка{i + 1}")
-        text_box(s, x + 0.26, 2.98, cw - 0.52, 1.26, plain(body),
-                 size=body_sz, color=DEEP, line_spacing=1.24,
-                 tag=f"s20/тело{i + 1}")
-    media_panel(s, 1.80, 4.46, 9.75, 2.58, image=md.media, cap=md.cap(),
+        ch = need[i] + extra
+        card(s, lx, y, lw, ch, (head or "").rstrip(":"), plain(body),
+             icon=ic, accent=accent, fill=fill, stroke=stroke,
+             head_size=head_sz, body_size=body_sz, icon_color=icol,
+             tag=f"s20/к{i + 1}")
+        y += ch + gap
+    media_panel(s, 7.90, 1.34, 4.88, 5.56, image=md.media, cap=md.cap(),
                 tag="s20/свидетельство")
     speaker_notes(s, md.notes)
 
@@ -1568,18 +1583,21 @@ def build_s21(p):
         head, body = bold_head(line)
         fill, stroke, vcol = style[i]
         x = 0.55 + i * (cw + gap)
-        ocean_box(s, x, 1.22, cw, 2.76, fill=fill, stroke=stroke)
+        ocean_box(s, x, 1.22, cw, 2.46, fill=fill, stroke=stroke)
         vsz = fit_size(head or "", cw - 0.44, 1.10, hi=20.0, lo=15.0,
                        line_spacing=1.12, bold=True, tag=f"s21/число{i}")
         text_box(s, x + 0.22, 1.38, cw - 0.44, 1.10, head or "", size=vsz,
                  bold=True, color=vcol, align=PP_ALIGN.CENTER,
                  line_spacing=1.12, tag=f"s21/число{i}")
-        rect(s, x + 1.20, 2.52, cw - 2.40, 0.03, stroke)
-        bsz = fit_size(plain(body), cw - 0.44, 1.26, hi=15.0, lo=12.0,
+        rect(s, x + 1.20, 2.40, cw - 2.40, 0.03, stroke)
+        bsz = fit_size(plain(body), cw - 0.44, 1.14, hi=15.0, lo=12.0,
                        line_spacing=1.24, tag=f"s21/текст{i}")
-        text_box(s, x + 0.22, 2.64, cw - 0.44, 1.26, plain(body), size=bsz,
+        text_box(s, x + 0.22, 2.52, cw - 0.44, 1.14, plain(body), size=bsz,
                  color=DEEP, line_spacing=1.24, tag=f"s21/текст{i}")
-    media_panel(s, 2.40, 4.12, 8.55, 2.92, image=md.media, cap=md.cap(),
+    # Снимок обрезан до самой детали (легенда поля напряжений и служебные
+    # строки сняты) и стал почти квадратным — место под него поднято и
+    # углублено, иначе деталь выходит мельче, чем была до обрезки.
+    media_panel(s, 2.40, 3.80, 8.55, 3.24, image=md.media, cap=md.cap(),
                 tag="s21/свидетельство")
     speaker_notes(s, md.notes)
 
@@ -1771,7 +1789,7 @@ def build_s27(p):
 
 def build_s28(p):
     """Что даёт искусственный интеллект: суррогатная модель.
-    Второе изображение снято по разгрузке."""
+    Изображений у слайда больше нет — он держится на числах."""
     md = load_slide_md("s28")
     s = blank(p)
     title(s, md.title, size=28, tag="s28/заголовок")
@@ -1786,14 +1804,16 @@ def build_s28(p):
               runs_in(md.lines[1], lw - 0.56, 1.44, hi=18.0, lo=14.0,
                       accent_delta=1.0, line_spacing=1.22, tag="s28/б2"),
               line_spacing=1.22, anchor=MSO_ANCHOR.MIDDLE, tag="s28/б2")
+    # Полоса предсказания суррогата снята (разбор читаемости, §2 s28:
+    # пропорция 5,4 : 1, обе панели по-английски, поле давления тёмное на
+    # тёмном). Правую колонку целиком занимает третий блок — иначе на её
+    # месте осталась бы пустая рамка.
     rx, rw = 6.90, 5.88
-    media_panel(s, rx, 1.20, rw, 2.26, image=md.media, cap=md.cap(),
-                tag="s28/свидетельство")
-    ocean_box(s, rx, 3.70, rw, 1.66, fill=TEAL_TINT, stroke=TEAL)
-    text_runs(s, rx + 0.28, 3.86, rw - 0.56, 1.34,
-              runs_in(md.lines[2], rw - 0.56, 1.34, hi=16.0, lo=12.5,
-                      accent=TEAL, line_spacing=1.22, tag="s28/б3"),
-              line_spacing=1.22, anchor=MSO_ANCHOR.MIDDLE, tag="s28/б3")
+    ocean_box(s, rx, 1.20, rw, 4.16, fill=TEAL_TINT, stroke=TEAL)
+    text_runs(s, rx + 0.32, 1.44, rw - 0.64, 3.68,
+              runs_in(md.lines[2], rw - 0.64, 3.68, hi=19.5, lo=14.0,
+                      accent=TEAL, line_spacing=1.26, tag="s28/б3"),
+              line_spacing=1.26, anchor=MSO_ANCHOR.MIDDLE, tag="s28/б3")
     gold_band(s, 0.55, 5.62, 12.25, 1.24, plain(md.lines[3]), size=22,
               tag="s28/вывод")
     speaker_notes(s, md.notes)

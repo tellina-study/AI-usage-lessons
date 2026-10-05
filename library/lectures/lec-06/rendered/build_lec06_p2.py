@@ -116,8 +116,13 @@ def media_paths(sp):
     if m in ("", "none", "None"):
         return []
     if m.endswith(".mp4"):
+        # Кадр-постер по умолчанию зовётся как ролик с хвостом «-poster»;
+        # поле `poster` файла слайда перекрывает это имя. Так обрезанный
+        # постер (s42 — остаток тайм-кода, s43 — впечатанная английская
+        # подпись) живёт отдельным файлом, а исходный не трогается.
         return [{"kind": "video", "path": m,
-                 "poster": m.replace(".mp4", "-poster.png")}]
+                 "poster": str(meta.get("poster") or "").strip()
+                 or m.replace(".mp4", "-poster.png")}]
     return [{"kind": "image", "path": m}]
 
 
@@ -670,6 +675,12 @@ def media_stack(s, sp, x, y, w, h, caps, *, items=None):
 
 
 def lay_split(p, sp, md, *, rev=False, text_frac=0.52, gold="auto"):
+    # Снимок у слайда сняли (s38, s55, s58 — нечитаемые свидетельства) —
+    # колонку под него держать не за что: текст идёт во всю ширину. Та же
+    # развилка, что у разделителя выше, только здесь она отдаёт работу
+    # готовой раскладке, а не повторяет её.
+    if not media_paths(sp):
+        return lay_full(p, sp, md, gold=gold)
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
@@ -842,10 +853,11 @@ def tinted(slide, x, y, w, h, text, *, tint=TEAL_TINT, edge=TEAL, bar=TEAL,
 def build_s40(p, sp, md):
     """Доли порознь: текст слева, числа крупно справа, вывод золотом.
 
-    Снимка у слайда больше нет (`media: none` в его файле), и правую колонку
-    занимают не изображения, а сами числа отчёта — иначе на их месте осталась
-    бы пустота в треть слайда. Все слова здесь взяты из строк слайда:
-    знаменатель и две доли вынуты из его же жирных кусков.
+    Правую колонку занимают сами числа отчёта — знаменатель полосой и две
+    доли плитками, теперь рядом, а не одна под другой. Освободившейся
+    высоты хватило на обещанную фактуру: полоса головки блока цилиндров
+    под числами — то самое алюминиевое литьё, о контроле которого слайд.
+    Все слова здесь взяты из строк слайда.
     """
     meta, lines, caps, notes = md
     s = blank(p)
@@ -863,42 +875,52 @@ def build_s40(p, sp, md):
     tw = 7.45
     rx = MX + tw + 0.46
     rw = SLIDE_W - rx - MX
-    h_cap = (need_h([caps[0]], 11.0, MW - 0.24, ls=1.14) + 0.08) if caps else 0.0
+    h_cap = (need_h([caps[0]], 11.0, rw - 0.20, ls=1.14) + 0.08) if caps else 0.0
     h_con = callout_h(concl, MW, size=17.5, lo=0.80, hi=1.14)
-    body_h = avail - h_con - h_cap - 0.28 - (0.12 if caps else 0.0)
+    body_h = avail - h_con - 0.28
     obox(s, MX, y0, tw, body_h)
     fs = fit([lead, thr], tw - 0.90, body_h - 0.50, lo=12.5, hi=19.0, ls=1.28,
              bullet_len=3, tag="s40/текст")
     paras(s, MX + 0.42, y0 + 0.25, tw - 0.84, body_h - 0.50, [lead, thr],
           size=fs, ls=1.28, bullet="•  ")
-    # правая колонка: знаменатель полосой, под ним две доли плитками
+    # правая колонка: знаменатель полосой, под ним две доли рядом,
+    # под ними — фактура того самого литья
     h_den = need_h([den], 13.0, rw - 0.80, ls=1.16, bold=True) + 0.34
     tinted(s, rx, y0, rw, h_den, den, size=13.0, bold=True, pad=0.40)
-    ty = y0 + h_den + 0.20
+    ty = y0 + h_den + 0.16
     n = max(1, len(tiles))
     tail = nums.rsplit("—", 1)[-1].strip() if "—" in nums else ""
-    h_tail = (need_h([tail], 12.5, rw - 0.36, ls=1.18) + 0.14) if tail else 0.0
-    th = (body_h - h_den - 0.20 - 0.20 * (n - 1) - h_tail - 0.14) / n
+    h_tail = (need_h([tail], 12.0, rw - 0.36, ls=1.18) + 0.10) if tail else 0.0
+    th = 1.18
+    gap = 0.18
+    cw = (rw - gap * (n - 1)) / n
     for i, (num, lab) in enumerate(tiles):
-        yy = ty + i * (th + 0.20)
+        xx = rx + i * (cw + gap)
         col = MID if i == 0 else TEAL
-        obox(s, rx, yy, rw, th)
-        put(s, rx + 0.16, yy + 0.06, rw - 0.32, th * 0.58, num,
-            size=min(52.0, th * 36), bold=True, color=col,
+        obox(s, xx, ty, cw, th)
+        put(s, xx + 0.10, ty + 0.06, cw - 0.20, th * 0.52, num,
+            size=min(46.0, th * 34), bold=True, color=col,
             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ls=1.0)
-        put(s, rx + 0.16, yy + th * 0.60, rw - 0.32, th * 0.34, lab,
-            size=15.0, bold=True, color=DEEP, align=PP_ALIGN.CENTER, ls=1.06)
-    cy = y0 + body_h + 0.28
-    if tail and tiles:
-        put(s, rx + 0.18, y0 + body_h - h_tail, rw - 0.36, h_tail, tail,
-            size=12.5, italic=True, color=LIGHT, align=PP_ALIGN.CENTER,
-            ls=1.18)
-    callout(s, MX, cy, MW, h_con, concl, size=17.5)
+        put(s, xx + 0.08, ty + th * 0.56, cw - 0.16, th * 0.40, lab,
+            size=13.5, bold=True, color=DEEP, align=PP_ALIGN.CENTER, ls=1.06)
+    my = ty + th + 0.10
+    if tail:
+        put(s, rx + 0.14, my, rw - 0.28, h_tail, tail, size=12.0, italic=True,
+            color=LIGHT, align=PP_ALIGN.CENTER, ls=1.18)
+        my += h_tail + 0.10
+    items = media_paths(sp)
+    mh = y0 + body_h - my - h_cap - (0.10 if caps else 0.0)
+    box = None
+    if items and mh > 0.60:
+        box = framed_image(s, items[0]["path"], rx, my, rw, mh)
     if caps:
-        caption(s, MX + 0.12, cy + h_con + 0.12, MW - 0.24, h_cap, caps[0],
-                size=11.0)
+        cy_ = (box[1] + box[3] + 0.10) if box else my
+        caption(s, rx + 0.10, min(cy_, y0 + body_h - h_cap), rw - 0.20,
+                h_cap + 0.06, caps[0], size=11.0, align=PP_ALIGN.CENTER)
+    callout(s, MX, y0 + body_h + 0.28, MW, h_con, concl, size=17.5)
     notes_of(s, notes)
     return s
+
 
 def build_s44(p, sp, md):
     """Три величины — три карточки, следствие и вывод золотом.
@@ -1596,7 +1618,9 @@ PLAN = {
     "s36": ("split", {"rev": True, "text_frac": 0.46}),
     "s37": ("split", {"text_frac": 0.58}),
     "s38": ("split", {"rev": True, "text_frac": 0.47}),
-    "s39": ("split", {"text_frac": 0.52}),
+    # 0,52 → 0,46: обрезанная панель кривых идёт полосой 2,4 : 1, и в
+    # колонке 5,4 дюйма она выходила вдвое ниже текстового блока рядом.
+    "s39": ("split", {"text_frac": 0.46}),
     "s40": ("custom", build_s40),
     "s41": ("split", {"text_frac": 0.60}),
     "s42": ("divider", {"nav": 5, "head_size": 30.0}),
@@ -1609,7 +1633,9 @@ PLAN = {
     "s49": ("custom", build_s49),
     "s50": ("split", {"text_frac": 0.56}),
     "s51": ("custom", build_s51),
-    "s52": ("split", {"text_frac": 0.60}),
+    # 0,60 → 0,55: кадр обледеневшей лопасти на 4,2 дюйма читался серым
+    # пятном; ширина колонки под него поднята за счёт текстовой.
+    "s52": ("split", {"text_frac": 0.55}),
     "s53": ("divider", {"nav": 6, "head_size": 26.0}),
     "s54": ("split", {"text_frac": 0.56}),
     "s55": ("split", {"text_frac": 0.56}),

@@ -5,6 +5,7 @@ title: "База: зачем испытание, если есть расчёт"
 assertion: "Испытание — независимая проверка, а не вторая версия расчёта: стенд нагружает изделие тем, что расчёт обязан был предусмотреть, и спорит с ним на равных"
 chapter_ref: "§5.1 + §5.2"
 media: "assets/video/f5-vibration-test.mp4"
+poster: "assets/screenshots/f5-vibration-test-poster-crop.png"
 timing_min: 1.2
 ---
 

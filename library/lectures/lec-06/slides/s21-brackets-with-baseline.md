@@ -4,7 +4,7 @@ type: case_study
 title: "Два кронштейна с названной базой"
 assertion: "918 граммов стали превратились в 326 граммов титана при сохранённой жёсткости — минус 64%, и первый прогон той же оптимизации был отвергнут из-за ошибок в краевых условиях"
 chapter_ref: "§2.6"
-media: "assets/screenshots/f2-aero-a320-hinge.png"
+media: "assets/screenshots/f2-aero-a320-hinge-crop.png"
 timing_min: 1.5
 ---
 

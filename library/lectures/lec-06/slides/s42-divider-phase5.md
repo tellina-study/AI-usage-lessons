@@ -5,6 +5,7 @@ title: "Фаза ⑤. Испытания и измерения — на желе
 assertion: "Минимальная задержка, какая возможна для физического изделия, — и всё равно деталь уже изготовлена"
 chapter_ref: "Раздел 5, вводная"
 media: "assets/video/f5-tank-rupture.mp4"
+poster: "assets/screenshots/f5-tank-rupture-poster-crop.png"
 timing_min: 0.4
 ---
 

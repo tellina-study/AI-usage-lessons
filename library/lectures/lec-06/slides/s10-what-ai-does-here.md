@@ -4,7 +4,7 @@ type: assertion_visual
 title: "Что искусственный интеллект в этой фазе действительно умеет"
 assertion: "Разбор объёмных нормативов, сведение требований из разнородной документации и патентный поиск — работа с текстом, а не с физикой"
 chapter_ref: "§1.5 + §1.5a"
-media: "assets/screenshots/f1-ru-oak-tflex-rm-labse.png"
+media: "assets/screenshots/f1-ru-oak-tflex-rm-labse-crop.png"
 timing_min: 1.3
 ---
 

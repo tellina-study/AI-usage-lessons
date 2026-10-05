@@ -4,7 +4,7 @@ type: case_study
 title: "Провал фазы: сводная цифра скрыла картину"
 assertion: "Модель на сигналах плавильной ванны нашла 54 поры из 93 и выдала при этом 61 ложное срабатывание — сводная «точность» этого не показывает, а приёмочное решение принимают именно по ней"
 chapter_ref: "§4.11"
-media: "assets/screenshots/f4-fail-coeck-meltpool-porosity-tpr-tnr-evidence.png"
+media: "assets/screenshots/f4-fail-coeck-meltpool-porosity-tpr-tnr-evidence-crop.png"
 timing_min: 1.5
 ---
 

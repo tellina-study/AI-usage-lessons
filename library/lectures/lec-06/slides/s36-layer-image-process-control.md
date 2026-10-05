@@ -4,7 +4,7 @@ type: case_study
 title: "Контроль процесса печати по изображению слоя"
 assertion: "Выше 99% точности на снимках слоя порошка — лабораторный набор, где ни доли ложных тревог, ни разбиения на обучение и тест автор не раскрывает"
 chapter_ref: "§4.6"
-media: "assets/screenshots/f4-am-cnn-powder-bed.jpg"
+media: "assets/screenshots/f4-am-cnn-powder-bed-crop.jpg"
 timing_min: 1.3
 ---
 

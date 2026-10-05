@@ -55,7 +55,7 @@ OUT = HERE / "lec-06-p2.pptx"
 # поля и полосы
 MX = 0.55                      # левое/правое поле
 MW = SLIDE_W - 2 * MX          # 12.233 — рабочая ширина
-BODY_TOP = 1.78
+BODY_TOP = 1.52                # 1,78 минус высота снятого надзаголовка
 BODY_BOT = 6.98
 
 IDS = [f"s{i}" for i in range(36, 71)]
@@ -471,32 +471,38 @@ def caption(slide, x, y, w, h, text, *, size=10.5, align=PP_ALIGN.LEFT):
 
 
 # ── шапка слайда ──────────────────────────────────────────────────────────
-SECTION_EYEBROW = {
-    "Фаза ④. Изготовление и подготовка производства": "ФАЗА ④ · ИЗГОТОВЛЕНИЕ И ПОДГОТОВКА ПРОИЗВОДСТВА",
-    "Фаза ⑤. Испытания и измерения — на железе": "ФАЗА ⑤ · ИСПЫТАНИЯ И ИЗМЕРЕНИЯ, НА ЖЕЛЕЗЕ",
-    "Фаза ⑥. Модель внутри поставленного изделия": "ФАЗА ⑥ · МОДЕЛЬ ВНУТРИ ПОСТАВЛЕННОГО ИЗДЕЛИЯ",
-    "Сборка сквозного вопроса": "СБОРКА СКВОЗНОГО ВОПРОСА",
-    "Закрытие": "ЗАКРЫТИЕ",
-}
+#
+# Надзаголовка с названием фазы («ФАЗА ⑤ · ИСПЫТАНИЯ И ИЗМЕРЕНИЯ, НА ЖЕЛЕЗЕ»)
+# здесь больше нет. Он стоял над заголовком на всех 35 содержательных слайдах
+# этой половины, а первая половина его не несла вовсе — на стыке s35 → s36 это
+# было видно сразу. Снято у второй половины, а не добавлено первой: постоянная
+# навигационная полоса на содержательном слайде — антипаттерн курса
+# (CLAUDE.md), допустимый только на разделителях и обложке. Название фазы
+# по-прежнему называется на разделителе, крупно и в заголовке.
+#
+# TITLE_Y = 0.40 — та же высота заголовка, что у первой половины
+# (`build_lec06_p1.title`), поэтому при перелистывании строка не прыгает.
+# BODY_TOP опущен ровно на высоту снятого надзаголовка (0,26): весь слайд
+# поднялся на эту величину целиком, просвет между заголовком и телом остался
+# прежним, а тело выиграло 0,26 высоты.
+
+TITLE_Y = 0.40
 
 
 def head(slide, sp, *, title_size=26.0):
-    """Надзаголовок раздела, заголовок-утверждение, золотая полоса-акцент.
+    """Заголовок-утверждение и золотая полоса-акцент.
     Возвращает нижнюю границу шапки."""
-    eyebrow = SECTION_EYEBROW.get(sp.get("section", ""), "")
-    if eyebrow:
-        put(slide, MX, 0.32, MW, 0.28, eyebrow, size=12, bold=True,
-            color=TEAL, ls=1.0)
     title = sp["title"]
     size = title_size
     while size > 18.0 and n_lines(title, size, MW, True) > 2:
         size -= 0.5
     nl = n_lines(title, size, MW, True)
     h = nl * size * 1.12 * LH / 72.0 * 1.03
-    put(slide, MX, 0.66, MW, h, title, size=size, bold=True, color=DEEP,
+    put(slide, MX, TITLE_Y, MW, h, title, size=size, bold=True, color=DEEP,
         ls=1.12)
-    ry = 0.66 + h + 0.14
-    rect(slide, MX, ry, 1.15, 0.055, GOLD)
+    ry = TITLE_Y + h + 0.14
+    # золотая черта под заголовком снята: последнее отличие шапки от первой половины (сведение 2026-10-05)
+    # rect(slide, MX, ry, 1.15, 0.055, GOLD)
     return ry + 0.055
 
 
@@ -531,64 +537,113 @@ def nav_bar(slide, here):
 # ══════════════════════════════════════════════════════════════════════════
 #  РАСКЛАДКИ
 # ══════════════════════════════════════════════════════════════════════════
-def lay_divider(p, sp, md, nav_idx):
-    """Разделитель раздела: медиа слева, крупный заголовок справа, полоса разделов."""
+#  Разделитель — один вид на все семь
+#
+#  Половины рисовали его зеркально: первая — призрачная цифра фазы слева,
+#  текст по центру, медиа справа, тег залит золотом; вторая — бирюзовый
+#  надзаголовок, медиа слева, текст справа, тег золотым контуром. Выбран вид
+#  первой половины, и здесь он воспроизведён её же мерами (0,40/2,50/190 для
+#  цифры, 2,95/1,46 для заголовка, 3,46 для рамки смысла), чтобы семь
+#  разделителей сведённой деки совпадали не «на глаз», а по числам.
+#
+#  Почему он, а не свой: цифра фазы повторяет нумерацию указателя разделов
+#  внизу и держит левую половину слайда, когда медиа нет (s53) — вариант этой
+#  половины оставлял там пустое место; залитый золотом тег даёт слайду
+#  обязательный золотой якорь; и вид первой половины не требует бирюзового
+#  надзаголовка, который с содержательных слайдов как раз снят.
+#
+#  Низ текстовой колонки держим выше 6,30: в сведённой деке разделители
+#  рисует указатель первой половины, занимающий полосу 6,30–7,12.
+
+NUMERAL = ["0", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"]
+
+#  Место под медиа — то же, что у разделителей первой половины (s16).
+DIVIDER_MEDIA_BOX = (8.10, 1.60, 4.70, 3.70)
+
+
+def lay_divider(p, sp, md, nav_idx, *, head_size=30.0, media_box=None):
+    """Разделитель раздела: призрачная цифра фазы слева, заголовок и рамка
+    смысла по центру, медиа справа, указатель разделов внизу."""
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, SURFACE)
-    # ── левая половина: ролик (с постером) или фактура
+
     items = media_paths(sp)
-    # Без медиа дивайдер раскладывается во всю ширину: иначе слева остаётся
-    # пустая половина слайда (так случилось с s53, у которого фактуру сняли).
-    mw, mh = (6.30, 4.20) if items else (0.0, 0.0)
-    mx, my = MX, 1.24
-    cap_list = caps
+    title = lines[0].strip("*").strip()
+    tag = lines[-1] if "·" in lines[-1] else None
+    rest = lines[1:-1] if tag else lines[1:]
+
+    # «Фаза ⑤. Испытания и измерения» → две строки: номер фазы и её имя.
+    m = re.match(r"^(Фаза\s+[①-⑨]\.)\s+(.+)$", title)
+    head_lines = [m.group(1), m.group(2)] if m else [title]
+
+    mbox = media_box or DIVIDER_MEDIA_BOX
     if items:
+        num_x, num_w, num_size = 0.40, 2.50, 190
+        hx, hy = 2.95, 1.46
+        hw = mbox[0] - hx - 0.45
+        head_hi, frame_hi, frame_y, fh = head_size, 17.0, 3.46, 1.34
+        tag_sz, tag_h = 14.5, 0.48
+    else:
+        # Медиа нет — цифра и текстовая колонка укрупняются и занимают
+        # всю ширину, иначе правая половина слайда остаётся пустой.
+        num_x, num_w, num_size = 0.55, 3.10, 230
+        hx, hy = 3.95, 1.30
+        hw = SLIDE_W - hx - 0.70
+        head_hi, frame_hi, frame_y, fh = head_size + 8, 21.0, 3.62, 1.50
+        tag_sz, tag_h = 17.0, 0.64
+
+    # призрачная цифра фазы
+    # Рамка цифры прижата по верху, как у первой половины: при выравнивании
+    # по середине глиф садится на полдюйма ниже, и семь разделителей
+    # перестают совпадать.
+    put(s, num_x, 0.55, num_w, 4.10, NUMERAL[nav_idx], size=num_size,
+        bold=True, color=OUTLINE, align=PP_ALIGN.CENTER,
+        anchor=MSO_ANCHOR.TOP, ls=1.0)
+
+    # заголовок
+    bold_lines = [f"**{ln}**" for ln in head_lines]
+    hsz = fit(bold_lines, hw, 2.00, lo=24.0, hi=head_hi, ls=1.10,
+              gap_ratio=0.0, bold=True, tag=f"{sp['id']}/заголовок")
+    paras(s, hx, hy, hw, 2.00, bold_lines, size=hsz, ls=1.10, gap_pt=0,
+          color=DEEP, bold_color=DEEP, anchor=MSO_ANCHOR.TOP)
+
+    # рамка смысла. Высота по умолчанию — как у первой половины; если текст
+    # раздела длиннее её (s61 — два абзаца), рамка растёт вниз, но не ниже
+    # 5,90: тег-плашка под ней обязана остаться выше указателя разделов,
+    # который в сведённой деке начинается на 6,30.
+    fh_max = 5.90 - tag_h - 0.26 - frame_y
+    need = need_h(rest, 13.0, hw - 0.30, ls=1.28)
+    if need > fh:
+        fh = min(need + 0.06, max(fh, fh_max))
+    rect(s, hx, frame_y, 0.06, fh, TEAL)
+    fsz = fit(rest, hw - 0.30, fh, lo=13.0, hi=frame_hi, ls=1.28,
+              tag=f"{sp['id']}/рамка")
+    paras(s, hx + 0.26, frame_y, hw - 0.26, fh, rest, size=fsz, ls=1.28,
+          color=MID, bold_color=DEEP, anchor=MSO_ANCHOR.TOP)
+
+    # тег раздела — залит золотом
+    if tag:
+        tagw = min(hw, text_w(tag.replace("**", ""), tag_sz, True) / 72.0 + 0.80)
+        rect(s, hx, frame_y + fh + 0.26, tagw, tag_h, GOLD, radius=True,
+             adj=0.42)
+        put(s, hx + 0.08, frame_y + fh + 0.26, tagw - 0.16, tag_h, tag,
+            size=tag_sz, bold=True, color=DEEP, align=PP_ALIGN.CENTER,
+            anchor=MSO_ANCHOR.MIDDLE, ls=1.05)
+
+    # медиа справа
+    if items:
+        mx, my, mw, mh = mbox
         it = items[0]
         if it["kind"] == "video":
             box = framed_video(s, it["path"], it.get("poster"), mx, my, mw, mh)
         else:
             box = framed_image(s, it["path"], mx, my, mw, mh)
-        cy_ = box[1] + box[3] + 0.14 if box else my + mh + 0.14
-        caption(s, mx + 0.06, cy_, mw - 0.12, 0.74,
-                cap_list[0] if cap_list else None, size=11.0)
-    # ── правая половина: надзаголовок, заголовок, рамка смысла, тег
-    tx = MX + mw + 0.52 if items else MX
-    tw = SLIDE_W - tx - MX
-    title = lines[0].strip("*").strip()
-    tag = lines[-1] if "·" in lines[-1] else None
-    rest = lines[1:-1] if tag else lines[1:]
-    if "." in title:
-        pre, _, post = title.partition(".")
-        eyebrow, big = pre.upper(), post.strip()
-    else:
-        eyebrow, big = "РАЗДЕЛ", title
-    if items:
-        y_eye, y_big, h_big, y_rule, h_rule, y_tag = 1.26, 1.72, 1.86, 3.72, 1.42, 5.38
-        eye_sz, big_hi, rest_hi, tag_sz = 16.0, 38.0, 17.5, 14.0
-    else:
-        # Медиа нет — блок разворачивается во всю ширину и укрупняется,
-        # иначе половина слайда остаётся белой. Низ блока держим выше 5,96:
-        # в сводной деке дивайдеры рисует указатель первой половины, а он
-        # занимает полосу от 6,30 — тег-плашка ниже уехала бы прямо под него
-        # (поймано глазами на сведённом файле, s53).
-        y_eye, y_big, h_big, y_rule, h_rule, y_tag = 1.28, 1.80, 1.94, 3.94, 1.28, 5.32
-        eye_sz, big_hi, rest_hi, tag_sz = 19.0, 54.0, 21.0, 15.5
-    put(s, tx, y_eye, tw, 0.40, eyebrow, size=eye_sz, bold=True, color=TEAL,
-        ls=1.0)
-    tsz = fit([big], tw, h_big, lo=24.0, hi=big_hi, ls=1.10)
-    put(s, tx, y_big, tw, h_big, big, size=tsz, bold=True, color=DEEP,
-        ls=1.10)
-    rect(s, tx, y_rule, 0.085, h_rule, TEAL)
-    fsz = fit(rest, tw - 0.40, h_rule, lo=13.0, hi=rest_hi, ls=1.26)
-    paras(s, tx + 0.30, y_rule, tw - 0.30, h_rule, rest, size=fsz, color=MID,
-          ls=1.26, bold_color=DEEP)
-    if tag:
-        tagw = min(tw, 0.112 * len(tag) + 0.90)
-        rect(s, tx, y_tag, tagw, 0.60, GOLD_TINT, stroke=GOLD, pt=1.6,
-             radius=True, adj=0.26)
-        put(s, tx + 0.28, y_tag, tagw - 0.56, 0.60, tag, size=tag_sz,
-            bold=True, color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.0)
+        if caps:
+            cy_ = box[1] + box[3] + 0.12 if box else my + mh + 0.12
+            caption(s, mx + 0.06, cy_, mw - 0.12, 0.60, caps[0], size=11.0,
+                    align=PP_ALIGN.CENTER)
+
     nav_bar(s, nav_idx)
     notes_of(s, notes)
     return s
@@ -1153,16 +1208,17 @@ def build_s62(p, sp, md):
     set_bg(s, SURFACE)
     q = lines[0].lstrip("# ").strip()
     rest = lines[1:]
-    put(s, MX, 0.46, MW, 0.32, SECTION_EYEBROW["Сборка сквозного вопроса"],
-        size=12, bold=True, color=TEAL, ls=1.0)
+    # Надзаголовок снят вместе с остальными; рамка вопроса поднята на его
+    # высоту, чтобы сверху не осталось пустой полосы.
+    qy = 0.82
     qh = 2.76
-    obox(s, MX, 1.08, MW, qh, fill=GOLD_TINT, stroke=GOLD, pt=2.0)
-    rect(s, MX + 0.34, 1.42, 0.12, qh - 0.68, GOLD)
+    obox(s, MX, qy, MW, qh, fill=GOLD_TINT, stroke=GOLD, pt=2.0)
+    rect(s, MX + 0.34, qy + 0.34, 0.12, qh - 0.68, GOLD)
     qs = fit([q], MW - 1.40, qh - 0.50, lo=28.0, hi=44.0, ls=1.14, bold=True,
              tag="s62/вопрос")
-    put(s, MX + 0.74, 1.08, MW - 1.16, qh, q, size=qs, bold=True, color=DEEP,
+    put(s, MX + 0.74, qy, MW - 1.16, qh, q, size=qs, bold=True, color=DEEP,
         anchor=MSO_ANCHOR.MIDDLE, ls=1.14)
-    by = 1.08 + qh + 0.32
+    by = qy + qh + 0.32
     bh = BODY_BOT - by
     gap = 0.28
     cw = (MW - 2 * gap) / 3
@@ -1511,15 +1567,15 @@ def build_s70(p, sp, md):
                 size=11.5, italic=True, color=WHITE,
                 anchor=MSO_ANCHOR.MIDDLE, ls=1.20)
     tx, tw = MX, hx - MX - 0.50
-    put(s, tx, 0.50, tw, 0.30, SECTION_EYEBROW["Закрытие"], size=12,
-        bold=True, color=TEAL, ls=1.0)
+    # Надзаголовок «ЗАКРЫТИЕ» снят вместе с остальными; шапка и тело подняты
+    # на его высоту, заголовок встал на 0,40 — там же, где у первой половины.
     ts = fit([sp["title"]], tw, 0.72, lo=24.0, hi=34.0, ls=1.10, bold=True,
              tag="s70/заголовок")
-    put(s, tx, 0.88, tw, 0.76, sp["title"], size=ts, bold=True, color=DEEP,
+    put(s, tx, TITLE_Y, tw, 0.76, sp["title"], size=ts, bold=True, color=DEEP,
         ls=1.10)
-    rect(s, tx, 1.72, 1.15, 0.055, GOLD)
+    rect(s, tx, 1.24, 1.15, 0.055, GOLD)
     body, gline = lines[:4], lines[4]
-    by = 2.00
+    by = 1.52
     bot = SLIDE_H - 0.44
     h_gold = callout_h(gline, tw, size=16.0, lo=0.90, hi=1.40)
     bh = bot - by - h_gold - 0.26
@@ -1543,7 +1599,7 @@ PLAN = {
     "s39": ("split", {"text_frac": 0.52}),
     "s40": ("custom", build_s40),
     "s41": ("split", {"text_frac": 0.60}),
-    "s42": ("divider", {"nav": 5}),
+    "s42": ("divider", {"nav": 5, "head_size": 30.0}),
     "s43": ("split", {"rev": True, "text_frac": 0.56}),
     "s44": ("custom", build_s44),
     "s45": ("custom", build_s45),
@@ -1554,7 +1610,7 @@ PLAN = {
     "s50": ("split", {"text_frac": 0.56}),
     "s51": ("custom", build_s51),
     "s52": ("split", {"text_frac": 0.60}),
-    "s53": ("divider", {"nav": 6}),
+    "s53": ("divider", {"nav": 6, "head_size": 26.0}),
     "s54": ("split", {"text_frac": 0.56}),
     "s55": ("split", {"text_frac": 0.56}),
     "s56": ("split", {"rev": True, "text_frac": 0.56}),
@@ -1562,7 +1618,8 @@ PLAN = {
     "s58": ("split", {"text_frac": 0.56}),
     "s59": ("split", {"text_frac": 0.58}),
     "s60": ("custom", build_s60),
-    "s61": ("divider", {"nav": 7}),
+    "s61": ("divider", {"nav": 7, "head_size": 34.0,
+                        "media_box": (8.86, 1.60, 3.94, 3.70)}),
     "s62": ("custom", build_s62),
     "s63": ("custom", build_s63),
     "s64": ("custom", build_s64),
@@ -1586,7 +1643,8 @@ def main():
         if kind == "custom":
             arg(p, sp, md)
         elif kind == "divider":
-            lay_divider(p, sp, md, arg["nav"])
+            a = dict(arg)
+            lay_divider(p, sp, md, a.pop("nav"), **a)
         elif kind == "split":
             lay_split(p, sp, md, **arg)
         elif kind == "topstrip":

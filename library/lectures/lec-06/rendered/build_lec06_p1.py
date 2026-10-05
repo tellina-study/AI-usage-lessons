@@ -1048,8 +1048,14 @@ def build_s05(p):
 
 
 def build_s06(p):
-    """Проверить нечем, пока деталь не изготовлена. Ролик снят — текст
-    занял освободившуюся правую половину тремя колонками."""
+    """Проверить нечем, пока деталь не изготовлена.
+
+    Ролик чистой комнаты снят (решение владельца 2026-10-05), на его место
+    и файл слайда, и каркас ставят снимок двигателя крупным планом: вещество,
+    которое уже появилось, — пока его нет, проверять нечего. Сборщик этот
+    снимок не вставлял, и слайд оставался единственным местом деки, где
+    объявленное медиа не доходило до показа. Снимок занимает правую колонку
+    нижней полосы, а два рычага встали друг под другом во всю её ширину."""
     md = load_slide_md("s06")
     s = blank(p)
     title(s, md.title, size=30, tag="s06/заголовок")
@@ -1067,19 +1073,23 @@ def build_s06(p):
     gold_band(s, 0.55, 3.26, 12.25, 1.00, plain(md.lines[1]), size=21,
               tag="s06/золото")
     lead, rest = after_colon(md.lines[2])
-    text_box(s, 0.55, 4.48, 12.25, 0.40, lead, size=17, bold=True, color=MID,
+    lw = 8.30                               # левая колонка нижней полосы
+    text_box(s, 0.55, 4.48, lw, 0.40, lead, size=17, bold=True, color=MID,
              tag="s06/рычаги")
     lev = [t.strip(" .;").lstrip("и ") for t in rest.split(";") if t.strip()]
     for i, body in enumerate(lev):
-        x = 0.55 + i * (6.02 + 0.21)
-        ocean_box(s, x, 4.98, 6.02, 1.68)
-        add_icon(s, ["scan-eye", "trending-down"][i % 2], x + 0.26, 5.22,
+        y = 4.98 + i * 0.92
+        ocean_box(s, 0.55, y, lw, 0.86)
+        add_icon(s, ["scan-eye", "trending-down"][i % 2], 0.81, y + 0.20,
                  0.46, color="teal")
-        sz = fit_size(body, 4.86, 1.32, hi=17.0, lo=13.5, line_spacing=1.24,
-                      tag=f"s06/рычаг{i + 1}")
-        text_box(s, x + 0.92, 5.12, 4.86, 1.40, body, size=sz, color=DEEP,
-                 line_spacing=1.24, anchor=MSO_ANCHOR.MIDDLE,
+        sz = fit_size(body, lw - 1.18, 0.70, hi=17.0, lo=13.5,
+                      line_spacing=1.24, tag=f"s06/рычаг{i + 1}")
+        text_box(s, 1.47, y + 0.08, lw - 1.18, 0.70, body, size=sz,
+                 color=DEEP, line_spacing=1.24, anchor=MSO_ANCHOR.MIDDLE,
                  tag=f"s06/рычаг{i + 1}")
+    # Вещество, которое уже появилось: снимок из файла слайда — в правой
+    # колонке той же полосы, правым краем вровень с золотой выноской.
+    media_panel(s, 9.08, 4.48, 3.72, 2.28, image=md.media, tag="s06/медиа")
     speaker_notes(s, md.notes)
 
 

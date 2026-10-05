@@ -1,0 +1,527 @@
+# library/lectures/lec-06/deck-part3.yaml  —  ЧАСТЬ 3 из 3  (слайды s53–s70 + итоги)
+#
+# Начало и правила раскладки медиа — в `deck.yaml`. Слайды s25–s52 — в `deck-part2.yaml`.
+# Разбито по лимиту в 600 строк на документ (CLAUDE.md).
+
+slides:
+
+  # ═════════ ФАЗА ⑥ — МОДЕЛЬ ВНУТРИ ПОСТАВЛЕННОГО ИЗДЕЛИЯ (8 слайдов, 11 мин) ═════════
+
+  - id: s53
+    file: slides/s53-divider-phase6.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: section_divider
+    title: "Фаза ⑥. Модель внутри поставленного изделия"
+    assertion: "Прибор остался снаружи, модель уехала внутрь: задержка равна сроку службы, накопленное — весь выпуск"
+    chapter_ref: "§6.1 [for-slide-s53 — дивайдер назван самой главой]"
+    media:
+      kind: video
+      path: "assets/video/f6-rs25-hotfire.mp4"
+      poster: "assets/video/f6-rs25-hotfire-poster.png"
+      source: "https://images-assets.nasa.gov/video/SSC_2021-03-18_Hot_Fire_B-roll_4_Views/...~medium.mp4"
+      licence: "общественное достояние (NASA/SSC)"
+      duration_s: 14
+      shows: "стенд с факелом, общий план — изделие под нагрузкой"
+    carries_number: false
+    number_dropped: false
+    divider_tag: "3 рабочих случая · 4 провала"
+    bucket: false
+    timing_min: 0.4
+
+  - id: s54
+    file: slides/s54-base-connectivity-does-not-save-you.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: assertion_visual
+    title: "База: почему связь не спасает"
+    assertion: "Связь помогает, только если задержка обнаружения меньше времени реакции; когда модель решает на борту за доли секунды, а узнают об ошибке через месяцы, канал связи не меняет ничего"
+    chapter_ref: "§6.1 + §6.2 [for-slide-s54]"
+    media:
+      kind: texture
+      path: "assets/screenshots/f6-aero-rr-intelligentengine.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_1000_(7976551649).jpg"
+      shows: "двигатель на крыле самолёта крупным планом — изделие, внутри которого работает модель"
+    media_extra:
+      - kind: texture
+        path: "assets/screenshots/f6-ru-kamaz-fleetly-telematics.jpg"
+        source: "https://commons.wikimedia.org/wiki/Category:KamAZ-65117"
+        shows: "грузовик на дороге — телематика передаёт данные, но решение принимается на борту"
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.4
+
+  - id: s55
+    file: slides/s55-two-onboard-models-that-worked.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: case_study
+    title: "Что получилось: две бортовые модели"
+    assertion: "Свёрточная сеть на борту спутника отбирает кадры по облачности с точностью 92% при 1,03% ложноположительных, а классификация рельефа для марсохода даёт 96,67% по пикселям — и обе построены после того, как аппарат уже потеряли"
+    chapter_ref: "§6.3 [for-slide-s55]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/s-f6-esa-phisat1-cloudscout-evidence.png"
+      source: "https://www.mdpi.com/2072-4292/12/14/2205/pdf"
+      shows: "таблицы 3 и 4 рецензируемой публикации: точность на бортовом чипе 92% и ложноположительных 1,03% — именно те два числа, что цитирует кейс, плюс полная матрица ошибок"
+    media_extra:
+      - kind: evidence
+        path: "assets/screenshots/s-f6-nasa-spoc-terrain.png"
+        source: "https://nasa-jpl.github.io/SPOC/"
+        shows: "навигационный снимок слева и цветная карта классификации рельефа справа, бок о бок"
+      - kind: texture
+        path: "assets/screenshots/s-f6-esa-phisat1-cloudscout.jpg"
+        source: "https://www.esa.int/Applications/Observing_the_Earth/Ph-sat"
+        shows: "плата бортового вычислителя в руке — настоящее железо, не трёхмерная иконка"
+    carries_number: true
+    number_dropped: false
+    number_note: "контрфактуал назван в первоисточнике: разработка классификации рельефа мотивирована безвозвратной потерей марсохода в песке в 2009 году"
+    bucket: false
+    timing_min: 1.6
+
+  - id: s56
+    file: slides/s56-limits-plenty-of-telemetry-no-result.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: assertion_visual
+    protected: true
+    title: "Граница: телеметрии много, результата нет"
+    assertion: "Семьдесят триллионов точек телеметрии в год, триста тысяч подключённых устройств, шестнадцать петабайт — и ни одного числа о том, что модель предсказала верно; прогноз в пятнадцать миллиардов софтверной выручки к 2020 году не исполнился, цифровой бизнес продан"
+    chapter_ref: "§6.4 + §6.8 [for-slide-s56]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/e-f6-ge-predix-failure-evidence.png"
+      source: "https://www.ge.com/sites/default/files/ge_webcast_presentation_06232016_1.pdf"
+      shows: "собственный слайд компании от 23.06.2016 с диаграммой прогноза софтверной выручки: 5 → 6+ → около 15 миллиардов — первоисточник того самого прогноза"
+    media_extra:
+      - kind: evidence
+        path: "assets/screenshots/f6-elevator-otis-one-evidence.jpg"
+        source: "https://www.otis.com/documents/256045/35474965/IoT_Brochure_WHQ_EN_0118_Letter_R6_V4-lores.pdf"
+        shows: "кадр интерфейса платформы мониторинга парка с подписями «99% HEALTHY» и «ZERO SERVICE REQUESTS» — результат, выраженный в состоянии, а не в предсказаниях"
+      - kind: evidence
+        path: "assets/screenshots/e-f6-deepmind-wind-forecast-evidence.png"
+        source: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/machine_learning-value_wind_ener.width-1200.format-webp.webp"
+        shows: "КОНТРПРИМЕР на том же слайде: собственная каскадная диаграмма с базовым сценарием и тремя вкладами — +20% к ценности выработки против явно названной базы"
+    carries_number: true
+    number_dropped: true
+    number_dropped_reason: "сняты 16 петабайт, 50 миллиардов записей в месяц и 1,5 миллиона машин по кейсу тяжёлой техники: это заявление с анонса, изображения-свидетельства под него нет. Остаются числа, под которыми лежит свидетельство: прогноз в 15 миллиардов (собственный слайд компании), 300 тысяч устройств (релиз + интерфейс), +20% к ценности выработки (своя диаграмма с базой)"
+    bucket: true
+    bucket_role: "границы метода, фаза ⑥"
+    timing_min: 1.9
+
+  - id: s57
+    file: slides/s57-lens-fires-on-the-press-release.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: case_study
+    protected: true
+    title: "Линза срабатывает на пресс-релизе уважаемой организации"
+    assertion: "Автономный выбор научных целей и навигация вертолёта описаны как искусственный интеллект, а внутри — заданные критерии отбора и фильтр Калмана; и отказ навигации на однородном песке — отказ фильтра, не модели"
+    chapter_ref: "§6.5 [for-slide-s57]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/s-f6-nasa-aegis-targeting.jpg"
+      source: "https://photojournal.jpl.nasa.gov/catalog/PIA20762"
+      shows: "официальный снимок: навигационный кадр с выбранной целью слева и комбинированный снимок с девятью точками спектрометра на цели справа"
+    media_extra:
+      - kind: texture
+        path: "assets/screenshots/s-f6-ingenuity-navigation-failure.jpg"
+        source: "NASA Photojournal PIA26236"
+        shows: "гладкая рябь песчаной поверхности — визуально однородный бесструктурный рельеф, который сломал навигацию"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "числа автономного наведения (выше 86% попаданий против ниже 20% при слепом наведении, рост числа измерений на 25%) относятся к успеху ДЕТЕРМИНИРОВАННОГО алгоритма; на этом слайде они сбили бы утверждение — слайд про то, что это не модель. Числа в заметках"
+    bucket: true
+    bucket_role: "линза «это назвали искусственным интеллектом, а это не он», фаза ⑥. В долю провалов ИИ не идёт — ИИ не участвовал (то же основание, что у орбитального аппарата с перепутанными единицами)"
+    timing_min: 1.8
+
+  - id: s58
+    file: slides/s58-failure-rare-event-is-a-blind-spot.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: case_study
+    protected: true
+    title: "Провал раздела: редкий отказ как слепое пятно"
+    assertion: "76–86% точности на обучающих данных превратились в примерно 30% предсказанных отказов на реальной эксплуатации, причём только в последние сутки перед отказом — обучающая выборка кончилась на границе месторождения"
+    chapter_ref: "§6.6 + §6.7 [for-slide-s58]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f6-ru-esp-pump-overfit-habr.png"
+      source: "https://habr.com/ru/articles/650829/"
+      shows: "гистограммы распределения признаков по годам из отчёта самого инженера — дрейф данных между периодами виден глазом"
+    media_extra:
+      - kind: texture
+        path: "assets/screenshots/f6-aero-acms-rare-failure-imbalance.jpg"
+        source: "https://commons.wikimedia.org/wiki/File:Aircraft_Maintenance,_AMN,_Teuge_Airport.jpg"
+        shows: "техники выполняют обслуживание двигателя в ангаре"
+    carries_number: true
+    number_dropped: true
+    number_dropped_reason: "по второму кейсу раздела (редкие отказы на бортовом журнале обслуживания) завышенная метрика снята ещё при сверке как неподтверждённая, и обратно не возвращается; изображение по нему — фактура. Числа слайда взяты из кейса погружного насоса, под которым лежит свидетельство"
+    bucket: true
+    bucket_role: "провал искусственного интеллекта по теме фазы ⑥"
+    timing_min: 1.8
+
+  - id: s59
+    file: slides/s59-handoff-to-lecture-12.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: assertion_visual
+    title: "Передача в Лекцию 12"
+    assertion: "Шкала автономии, цифровые двойники и обслуживание парка — несущий материал Лекции 12; здесь он назван вслух и не разбирается, потому что явная передача дешевле молчаливого пересечения"
+    chapter_ref: "§6.9 [for-slide-s59]"
+    media:
+      kind: texture
+      path: "assets/screenshots/f6-heavy-cat-helios.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:Caterpillar_330_Excavator.jpg"
+      shows: "экскаватор на стройплощадке — парк техники, разговор о котором идёт в Лекции 12"
+    media_extra:
+      - kind: texture
+        path: "assets/screenshots/f6-elevator-otis-one.jpg"
+        source: "https://commons.wikimedia.org/wiki/File:Otis_Elevator.jpg"
+        shows: "дверцы лифта крупным планом — второй парк того же разговора"
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.0
+
+  - id: s60
+    file: slides/s60-closing-the-loop-back-to-phase-1.md
+    section: "Фаза ⑥. Модель внутри поставленного изделия"
+    type: process
+    title: "Замыкание: дешёвый путь исправления ведёт в фазу ①"
+    assertion: "Задержка достигла предела, и единственное дешёвое исправление лежит там, где всё началось: в постановке — а не в модели, которая уже уехала внутрь изделия"
+    chapter_ref: "§6.10 [for-slide-s60]"
+    media:
+      kind: texture
+      path: "assets/screenshots/s-f6-storm-ai-geomagnetic-storm.jpg"
+      source: "NASA Photojournal ISS071-E-142810"
+      shows: "полярное сияние над океаном, снято с орбиты — та самая буря 2024 года, во время которой преимущество моделей плотности атмосферы обвалилось, когда аппараты уже летали"
+      honest_note: "фотография штормового периода 2024 года, НЕ точная дата бури из кейса — подпись обязана это сказать"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "сняты −50,8% и −67,7% снижения ошибки в среднем и обвал преимущества до 6,1% и 34,7% во время бури: изображение по кейсу — фактура. Числа в заметках, на слайде механизм"
+    bucket: false
+    timing_min: 1.1
+
+  # ═════════ СБОРКА СКВОЗНОГО ВОПРОСА (6 слайдов, 8 мин) ═════════
+
+  - id: s61
+    file: slides/s61-divider-spine-question.md
+    section: "Сборка сквозного вопроса"
+    type: section_divider
+    title: "Сборка сквозного вопроса"
+    assertion: "Не отдельный инструмент с собственным именем, а процедура измерения того, что лекция показывала шесть фаз подряд"
+    chapter_ref: "Раздел 7, вводная"
+    media:
+      kind: texture
+      path: "assets/screenshots/e-f2-turbine-cooling-cgan.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:2013-09-18_TrentTurbineBlades.jpg"
+      shows: "лопатки газовой турбины с отверстиями плёночного охлаждения крупным планом"
+    carries_number: false
+    number_dropped: false
+    divider_tag: "6 пар · 3 провала · 3 успеха"
+    bucket: false
+    timing_min: 0.4
+
+  - id: s62
+    file: slides/s62-the-question-itself.md
+    section: "Сборка сквозного вопроса"
+    type: assertion_visual
+    title: "Вопрос целиком"
+    assertion: "Каким прибором и на какой самой ранней стадии ты узнаешь, что модель ошиблась — один вопрос, а не три, потому что всё остальное оказалось переформулировкой самой оси"
+    chapter_ref: "§7.1 + §7.4 [for-slide-s61]"
+    media: {kind: none, reason: "вопрос — единственное содержание слайда; крупная типографика сильнее картинки"}
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.4
+
+  - id: s63
+    file: slides/s63-instrument-and-stage-gradations.md
+    section: "Сборка сквозного вопроса"
+    type: schema_matrix
+    title: "Градация прибора и градация стадии"
+    assertion: "Прибор бывает независимым, зависимым — той же модели или её родни — или отсутствует вовсе; стадия срабатывания бывает до материализации, на образце, на партии или у заказчика"
+    chapter_ref: "§7.2 + §7.3 [for-slide-s63 частично]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/e-f6-siemens-gamesa-pythia-evidence.png"
+      source: "https://assets.siemens-energy.com/dam/1ca58c52-4ecd-419b-884d-b15400fb1cf4/siemens-gamesa-service-diagnostic-services-Vibration-Diagnostics-brochure-p"
+      shows: "собственный график вендора: временной ряд вибрации, диагностика против обычной системы контроля состояния, явно размеченное окно опережения в 27 дней"
+    carries_number: true
+    number_dropped: false
+    number_note: "27 дней опережения и экономия 300 000 € — ЗАЯВЛЕНИЕ ВЕНДОРА, и подпись на слайде обязана это сказать. Кейс стоит здесь именно как пример ЗАВИСИМОГО прибора, который всё-таки сработал рано: ступень градации, а не достижение. Ступеней три, а не четыре — границу «того же семейства» против «той же модели» реестр провести не смог, и то, что нельзя провести по источнику, в инструмент не идёт"
+    bucket: false
+    timing_min: 1.6
+
+  - id: s64
+    file: slides/s64-independence-is-necessary-not-sufficient.md
+    section: "Сборка сквозного вопроса"
+    type: assertion_visual
+    protected: true
+    title: "Независимая проверка выявляет, а не предотвращает"
+    assertion: "Три самых дорогих провала этого набора имели независимый прибор — и он сработал после максимального накопления; независимость говорит, можно ли узнать, а когда — говорит самая ранняя стадия, на которой прибор способен запуститься"
+    chapter_ref: "§7.5 + §7.6 [for-slide-s62]"
+    media:
+      kind: evidence
+      reuse: true
+      paths:
+        - "assets/screenshots/f1-fail-deloitte-ai-hallucinated-compliance-report.png"
+        - "assets/screenshots/e-f6-ge-predix-failure-evidence.png"
+        - "assets/screenshots/f4-fail-coeck-meltpool-porosity-tpr-tnr-evidence.png"
+      shows: "полоса из трёх уже показанных свидетельств мелким планом — это ПРИПОМИНАНИЕ разобранных случаев, а не новый материал; слайд синтеза имеет на это право"
+      source: "см. s13, s56, s39"
+    carries_number: false
+    number_dropped: false
+    bucket: true
+    bucket_role: "находка этой работы: ломает утверждение, которое сам план два круга считал лучшим"
+    timing_min: 1.6
+
+  - id: s65
+    file: slides/s65-test-three-failures.md
+    section: "Сборка сквозного вопроса"
+    type: case_study
+    protected: true
+    title: "Тест: три провала — назови прибор, его градацию и стадию"
+    assertion: "Вопросы про факты прошлого, а не про оценку: по каждому из трёх разобранных провалов ответ проверяем — какой прибор был, какой он был по независимости и на какой стадии сработал"
+    chapter_ref: "§7.7 (три провала) [for-slide-s63]"
+    media:
+      kind: evidence
+      reuse: true
+      paths:
+        - "assets/screenshots/f1-fail-deloitte-ai-hallucinated-compliance-report.png"
+        - "assets/screenshots/f3-fail-pinn-cfd-barba-chuang.png"
+        - "assets/screenshots/f6-ru-esp-pump-overfit-habr.png"
+      shows: "три карточки теста с миниатюрами уже показанных свидетельств — тест ИМЕННО про эти случаи"
+      source: "см. s13, s31, s58"
+    carries_number: false
+    number_dropped: false
+    bucket: true
+    bucket_role: "тест сквозного вопроса, провальная половина. ВНИМАНИЕ: план считал эту позицию тремя слайдами (по одному на провал); здесь она собрана одним слайдом, и из-за этого объявленная доля бакета 23/70, а не 25/70"
+    timing_min: 1.6
+
+  - id: s66
+    file: slides/s66-test-three-successes.md
+    section: "Сборка сквозного вопроса"
+    type: case_study
+    title: "Тест: три успеха, и одна пара из разработки"
+    assertion: "Там, где прибор был независим и стоял рано, накопленного к моменту обнаружения оказалось ноль — и шестая пара взята из работы над этой самой лекцией: сверку с первоисточником поставили ПЕРЕД главой, а не после"
+    chapter_ref: "§7.7 (три успеха) + §7.8 [for-slide-s64]"
+    media: {kind: none, reason: "медиа не хватило: ИТ-пара — наша собственная работа, изображения под неё нет; три успеха уже показаны своими свидетельствами"}
+    carries_number: false
+    number_dropped: false
+    it_material: "ЕДИНСТВЕННАЯ пара теста из разработки — потолок на ИТ-материал соблюдён. Контрфактуал тут же: если бы сверку поставили после главы, накопленным были бы глава, дека и речь"
+    bucket: false
+    timing_min: 1.4
+
+  # ═════════ ЗАКРЫТИЕ (4 слайда, 5 мин) ═════════
+
+  - id: s67
+    file: slides/s67-where-the-right-tool-is-not-ai.md
+    section: "Закрытие"
+    type: assertion_visual
+    protected: true
+    title: "Где в этой дисциплине правильный инструмент — не искусственный интеллект"
+    assertion: "Нормоконтроль, допусковый контроль, поверка средств измерения и сертификация требуют воспроизводимого ответа на один и тот же вход — недетерминированный инструмент здесь непригоден не по качеству, а по устройству"
+    chapter_ref: "§8.1, первая половина [for-slide-s66]"
+    media:
+      kind: texture
+      path: "assets/screenshots/e-f6-inl-gan-human-error.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:NRC_Staff_Tour_the_Experimental_Breeder_Reactor_Control_Room_Museum_at_the_Idaho_National_Laboratory_(53008766"
+      shows: "пульт управления реактора — место, где правильный инструмент это регламент и человек, а не модель"
+      honest_note: "музейный пульт той же лаборатории, не текущий рабочий — подпись обязана это сказать"
+    carries_number: false
+    number_dropped: false
+    bucket: true
+    bucket_role: "закрытие: где искусственный интеллект не нужен, первый из двух"
+    timing_min: 1.3
+
+  - id: s68
+    file: slides/s68-what-to-use-instead.md
+    section: "Закрытие"
+    type: comparison
+    title: "Чем его заменить"
+    assertion: "На каждое место из предыдущего слайда есть названная альтернатива: детерминированная проверка правил, прямой расчёт, измерение независимым прибором и человек, который подписывается"
+    chapter_ref: "§8.1, вторая половина + §1.16 + §2.10 + §4.15 + §5.15 [for-slide-s67]"
+    media: {kind: none, reason: "таблица «место — неподходящий инструмент — подходящий» сама и есть визуал"}
+    carries_number: false
+    number_dropped: false
+    bucket: true
+    bucket_role: "закрытие: названная альтернатива, второй из двух"
+    timing_min: 1.3
+
+  - id: s69
+    file: slides/s69-what-transfers-to-software.md
+    section: "Закрытие"
+    type: assertion_visual
+    title: "Что переносится в разработку и что делать с ответом"
+    assertion: "Задержка в разработке мала, но не нулевая, и чем дешевле прибор, тем легче забыть спросить, чей он; а с ответом делают одно из двух — двигают прибор раньше, а если физически нельзя, уменьшают то, что накапливается до него"
+    chapter_ref: "§8.2 + §7.9 [for-slide-s68]"
+    media: {kind: none, reason: "две стрелки действия; изображения под методическое предписание нет"}
+    carries_number: false
+    number_dropped: false
+    transfer_to_software: "сводка переносов, собранных по фазам; собственных ИТ-кейсов на слайде нет"
+    bucket: false
+    timing_min: 1.2
+
+  - id: s70
+    file: slides/s70-bridge-to-lecture-7.md
+    section: "Закрытие"
+    type: hero_closing
+    hero_required: true
+    title: "Мост к Лекции 7"
+    assertion: "Эта лекция — отраслевое применение уже данного метода, и дальше задержка перестаёт измеряться в партиях и начинает измеряться в людях"
+    chapter_ref: "§8.3 + §8.4 [for-slide-s69, s70 — слито]"
+    media:
+      kind: texture
+      path: "assets/screenshots/e-f6-nrc-nuclear-lstm-anomaly.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:Presentation_at_Three_Mile_Island_Nuclear_Plant_Simulator_(28751374767).jpg"
+      shows: "полномасштабный симулятор пульта управления станции, люди за пультом — на конце задержки стоит человек"
+      hero_area_pct: 50
+      designer_caution: "ЭТО ТРЕНИРОВОЧНЫЙ СИМУЛЯТОР, не кадр аварии. Русская подпись обязана сказать это дословно, иначе слайд прочитается как намёк на аварию по вине модели — чего в материале нет"
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.2
+
+# ══════════════════════════════════════════════════════════════════════════
+# ИТОГИ
+# ══════════════════════════════════════════════════════════════════════════
+
+totals:
+  slides: 70
+  content_min: 88.0
+  slot_min: 100
+  questions_min: 12
+  by_section:
+    - {section: "Раздел 0. Вход", slides: 7, ids: "s01–s07", min: 8.0}
+    - {section: "Фаза ①. Требования и концепт", slides: 8, ids: "s08–s15", min: 11.0}
+    - {section: "Фаза ②. Модель", slides: 9, ids: "s16–s24", min: 11.0}
+    - {section: "Фаза ③. Расчёт и симуляция", slides: 8, ids: "s25–s32", min: 11.0}
+    - {section: "Фаза ④. Изготовление", slides: 9, ids: "s33–s41", min: 11.0}
+    - {section: "Фаза ⑤. Испытания и измерения", slides: 11, ids: "s42–s52", min: 12.0}
+    - {section: "Фаза ⑥. Модель внутри изделия", slides: 8, ids: "s53–s60", min: 11.0}
+    - {section: "Сборка сквозного вопроса", slides: 6, ids: "s61–s66", min: 8.0}
+    - {section: "Закрытие", slides: 4, ids: "s67–s70", min: 5.0}
+  type_counts:
+    hero_cover: 1
+    hero_closing: 1
+    section_divider: 7
+    assertion_visual: 30
+    case_study: 19
+    schema_matrix: 8
+    process: 2
+    comparison: 2
+
+ai_failure_judgment:
+  strict_in_slides: [s01, s12, s13, s14, s22, s23, s29, s30, s31, s38, s39, s40, s48, s49, s50, s51, s56, s57, s58, s64, s65, s67, s68]
+  count: 23
+  share_slides: "23 из 70 = 32,9% — порог 30% пройден"
+  strict_in_minutes: 35.1
+  share_minutes: "35,1 из 88 = 39,9%"
+  mapping_to_plan:
+    - "провал ИИ по теме фазы, по одному на шесть фаз (6): s13 · s23 · s31 · s39 · s50 · s58"
+    - "границы метода, отдельным слайдом на фазу, в ⑤ два (7): s12 · s22 · s29 · s38 · s48 · s49 · s56"
+    - "разложение на верные и ложные срабатывания, фаза ④ (1): s40"
+    - "линза «это назвали ИИ, а это не ИИ», одним слайдом на фазу (2): s51 · s57"
+    - "тест сквозного вопроса, провальная половина (1, а в плане 3): s65"
+    - "закрытие — где ИИ не нужен и чем заменить (2): s67 · s68"
+    - "хук-разоблачение (1): s01"
+    - "выдумывается не достижение, а его база (1): s14"
+    - "независимая проверка выявляет, а не предотвращает (1): s64"
+    - "разбор ожиданий вокруг физически-информированных сетей (1, план выводит его из-под сокращения особо, но в таблицу не внёс): s30"
+  divergence_from_plan: >
+    План объявлял 24 слайда из 70 = 34,3%, брифинг — 22 из 70. Здесь 23, и расхождение
+    объяснимо поимённо: три слайда теста сквозного вопроса собраны в один (−2), а разбор
+    физически-информированных сетей внесён в бакет явно (+1). 23/70 = 32,9%.
+  candidates_not_counted: >
+    s19 (разоблачение терминологической ловушки) и s20 (агент уверенно предлагает
+    несуществующие вызовы интерфейса) — оба по сути границы метода, но в заявленные 23
+    не внесены, чтобы доля не завышалась. При строгой переклассификации критиком доля
+    поднимается до 25/70 = 35,7%, а не падает.
+  protected_from_cut: "все 23 слайда бакета. Прежний порядок сокращения резал их и обрушивал порог — находка прожарки плана"
+
+cut_order:
+  note: "слайды бакета не сокращаются ни при каком сценарии"
+  steps:
+    - {step: 1, what: "полная выкладка условий оптимума", where: "s18 сжать до утверждения, выкладка остаётся в главе", saves_min: 0.6}
+    - {step: 2, what: "российский контур фазы ② до одного слайда", where: "s19 и s20 свести в один", saves_min: 1.3}
+    - {step: 3, what: "успехи фазы ① до одного", where: "s11 оставить один случай из двух", saves_min: 0.5}
+    - {step: 4, what: "фаза ③ до 9 минут за счёт второго успеха", where: "s28 оставить один суррогат из двух", saves_min: 0.8}
+    - {step: 5, what: "карта лекции", where: "s02 снять целиком", saves_min: 0.7}
+
+chapter_marker_remap:
+  note: >
+    Со s33 нумерация каркаса и карты главы совпадают слайд в слайд. До s32 каркас
+    сдвинут — ниже соответствие «маркер главы → слайд деки», по которому правятся
+    маркеры [for-slide-sNN] в chapter.md и chapter-part2.md.
+  map:
+    - "s01 → s01 · s02 → s03 · s03 → s04 · s04 → s05 · s05 → s06 · s06 → s07"
+    - "s07+s08 → s09 (слито) · s09 → s10 · s10+s11 → s11 (слито) · s12 → s13 · s13 → s12 · s14 → s15"
+    - "s15+s16 → s17 (слито) · s17 → s18 · s18 → s19 · s19 → s20 · s20 → s21 · s21 → s22 · s22 → s23 · s23 → s24"
+    - "s24 → s26 · s25+s26 → s27 (слито) · s27 → s28 · s28+s30 → s29 (слито) · s29 → s30 · s31 → s31 · s32 → s32"
+    - "НОВЫЕ слайды без маркера в главе: s02 (карта лекции) · s08 s16 s25 s33 s42 s53 s61 (дивайдеры) · s14 (§1.13) · s40 (§4.12) · s52 (§5.14) · s63 (§7.2+§7.3)"
+
+verify_day_of_items:
+  - "s10 — состав вендоров и версии моделей для разбора нормативов и патентного поиска; на видимый слой числа не выносить"
+  - "s12 — бенчмарк инженерных задач принят в сборник конференции; проверить, не вышла ли версия записи с иными числами"
+  - "s28 — релизы и заявления вендоров по суррогатным моделям в расчётных пакетах"
+
+glossary_lock:
+  headline_terms:
+    - "задержка обнаружения; стадия обнаружения (не срок)"
+    - "независимый прибор · зависимый прибор · прибора нет"
+    - "решает заданное уравнение против угадывает по выученным примерам"
+    - "топологическая оптимизация (НЕ «генеративный дизайн» как нейросеть)"
+    - "суррогатная модель; обучающая область; молчаливая ошибка"
+    - "допуск как решение; посадка; погрешность, повторяемость, воспроизводимость"
+    - "протокол испытаний; неразрушающий контроль; сертификация"
+    - "база (знаменатель, точка отсчёта) и контрфактуал"
+  russification_locked:
+    - "topology optimization → топологическая оптимизация"
+    - "surrogate model → суррогатная модель"
+    - "mesh convergence → сеточная сходимость"
+    - "design intent → замысел конструктора"
+    - "tolerance stack-up → накопление допусков (в деку не идёт — не прошло правило необходимости)"
+    - "toolpath → траектория инструмента"
+    - "build plate → платформа построения"
+    - "post-processing → финишная обработка"
+    - "digital thread → сквозная цифровая связь изделия"
+  inner_figure_captions: "подписи ВНУТРИ добытых рисунков остаются как есть; критик не заводит это находкой (решение владельца 2026-10-03)"
+
+# Все числа ниже посчитаны скриптом по этим же двум файлам, а не объявлены на глаз.
+media_summary:
+  images_on_disk: 55
+  images_placed_unique: 53
+  images_unused: 2
+  unused_list: ["e-f6-deepmind-wind-forecast.jpg (фактура ветропарка — дублирует жанр уже занятой фактуры на s26)", "e-f6-siemens-gamesa-pythia.jpg (фактура гондолы — свидетельство по тому же кейсу стоит на s63)"]
+  videos_ready: 9
+  videos_placed: 9
+  slides_with_media_any: 52
+  slides_with_media_first_use: 50
+  slides_with_recall_strip: 2
+  slides_without_media: 18
+  coverage_first_use: "50 из 70 = 71,4%"
+  coverage_with_recall: "52 из 70 = 74,3%"
+  target: "не ниже 77% (нужно 54 слайда) — НЕ ВЗЯТО, не хватает 4; разбор в deck-media-coverage.md"
+  by_kind: {evidence: 29, texture: 14, video: 9, none: 18}
+  number_bearing_slides: 22
+  number_bearing_with_evidence: 21
+  number_bearing_without_evidence: 1
+  number_bearing_without_evidence_list: ["s05 — даты публичных инцидентов разработки, изображений по 17 ИТ-кейсам нет вовсе"]
+  numbers_dropped_on_slides: [s09, s10, s13, s19, s20, s22, s24, s34, s35, s37, s51, s52, s56, s57, s58, s60]
+  numbers_dropped_count: 16
+
+media_gaps:
+  critical: >
+    СЕМЬ изображений фазы ⑤ помечены в реестре `status: acquired`, но на диске
+    отсутствуют вовсе — ни файла, ни .url: f5-fail-abl-rs1-static-fire-sensor-abort.jpg ·
+    f5-fail-vibration-shaker-outofband-smoothing.jpg · f5-space-nasa-ssme-sensorfault-anomaly.jpg ·
+    f5-ru-tvz-weld-geometry-robot.jpg · f5-auto-dae-adaptive-threshold-hil.jpg ·
+    f5-aero-missile-sensor-imputation-kaist.jpg (фактура; свидетельство по тому же кейсу есть) ·
+    f5-auto-ct-casting-net-aluminium.jpg (фактура; свидетельство есть). Реестр
+    переотчитывается: он объявляет 61 изображение, на диске 55.
+  consequence: "ядро лекции — фаза ⑤, 11 слайдов — обеспечено 4 изображениями и 2 роликами; пять слайдов идут без медиа, у s51 вместе с этим снято число"
+  wanted_by_priority:
+    - "s51 — кадр прерванного огневого испытания или страница пресс-сообщения с формулировкой про неисправный датчик (сильнейший материал раздела по плану)"
+    - "s48 — пара кривых «сырые отсчёты / после сглаживания»"
+    - "s45 — страница настоящего протокола испытаний (жанр назван в плане)"
+    - "s44 — фотография координатно-измерительной машины или поверочного стенда"
+    - "s27 — два поля напряжений одной детали при разных краевых условиях"
+    - "s23 — пара «что задали / что сломалось» по неполной постановке"
+    - "s22 — таблица структуры ошибок из первоисточника замера (вернёт числа на видимый слой)"
+    - "s49 — таблица телеметрии с помеченными восстановленными отсчётами"

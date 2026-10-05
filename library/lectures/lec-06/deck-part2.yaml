@@ -1,0 +1,547 @@
+# library/lectures/lec-06/deck-part2.yaml  —  ЧАСТЬ 2 из 3  (слайды s25–s52)
+#
+# Начало, правила раскладки медиа и расхождения с планом — в `deck.yaml`.
+# Итоги, бакет, порядок сокращения и сводка медиа — в `deck-part3.yaml`.
+# Разбито по лимиту в 600 строк на документ (CLAUDE.md).
+
+slides:
+
+  # ═════════ ФАЗА ③ — РАСЧЁТ И СИМУЛЯЦИЯ, ДО ЖЕЛЕЗА (8 слайдов, 11 мин) ═════════
+  # Раздел отдал один слайд Разделу 0 — он первый донор в порядке сокращения (plan, ступень 4).
+
+  - id: s25
+    file: slides/s25-divider-phase3.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: section_divider
+    title: "Фаза ③. Расчёт и симуляция — до железа"
+    assertion: "Расчёт проверяется расчётом: задержка мала, а независимости нет — настоящая проверка переносит обнаружение на испытание"
+    chapter_ref: "Раздел 3, вводная"
+    media:
+      kind: video
+      path: "assets/video/f3-cfd-wing-sim.mp4"
+      poster: "assets/video/f3-cfd-wing-sim-poster.png"
+      source: "https://www.nasa.gov/wp-content/uploads/2024/06/fun3d-cfd-sim-wmles-5-2-scale-crmhl-video.mp4"
+      licence: "общественное достояние (NASA)"
+      duration_s: 19.5
+      shows: "поле течения в цвете по числу Маха — настоящий расчёт, а не визуализация идеи"
+    carries_number: false
+    number_dropped: false
+    divider_tag: "3 рабочих случая · 2 провала"
+    bucket: false
+    timing_min: 0.4
+
+  - id: s26
+    file: slides/s26-base-fem-and-material-model.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: schema_matrix
+    title: "База: конечно-элементный расчёт и модель материала"
+    assertion: "Расчёт считает не изделие, а его модель: сетку, модель материала и краевые условия — и всё, что в них уже упрощено, упрощено до того, как появилось первое число"
+    chapter_ref: "§3.1 + §3.3a [for-slide-s24]"
+    media:
+      kind: texture
+      path: "assets/screenshots/f3-energy-siemens-gamesa-wake-superres.jpg"
+      source: "https://www.digitalengineering247.com/article/nvidia-announces-digital-twin-platform-for-scientific-computing/"
+      shows: "настоящая фотография офшорного ветропарка — объект, который считают; НЕ визуализация расчёта следа"
+      registry_note: "в реестре честно переклассифицировано из evidence в texture: под числом «40 дней → 15 минут» это изображение доказывало бы не то, что показывает"
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.4
+
+  - id: s27
+    file: slides/s27-base-boundary-conditions-and-coupled-physics.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: assertion_visual
+    title: "База: краевые условия — главный источник ошибки"
+    assertion: "Ошибка в краевых условиях не обсуждается расчётом: он сходится, даёт красивое поле и правильные единицы — а связанная физика стоит дороже суммы частей именно потому, что условия на стыке задать негде"
+    chapter_ref: "§3.2 + §3.3 [for-slide-s25, s26 — слито]"
+    media: {kind: none, reason: "медиа не хватило: кадра «одна геометрия, два набора краевых условий, два разных результата» в библиотеке нет"}
+    carries_number: false
+    number_dropped: false
+    media_wanted: "пара полей напряжений одной детали при разных краевых условиях — самый дешёвый способ показать этот механизм"
+    bucket: false
+    timing_min: 1.6
+
+  - id: s28
+    file: slides/s28-what-ai-does-surrogate-models.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: case_study
+    title: "Что даёт искусственный интеллект: суррогатная модель"
+    assertion: "Суррогат, обученный на 288 прогонах расчёта, предсказывает сопротивление корпуса судна со средней относительной ошибкой 4,88% за восемь секунд вместо часов — и работает ровно в той области, из которой взяты эти 288 прогонов"
+    chapter_ref: "§3.4 [for-slide-s27]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f3-shipbuilding-ansys-simai-hull.png"
+      source: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf"
+      shows: "прямое сравнение из технического документа: предсказание суррогата против цели расчёта, поле давления на корпусе"
+    media_extra:
+      - kind: evidence
+        path: "assets/screenshots/f3-oilgas-offshore-jacket-surrogate.png"
+        source: "https://eudl.eu/pdf/10.4108/eai.11-10-2022.2326422"
+        shows: "рисунки 5 и 6 статьи рядом: исходный против оптимального проекта по всем девяти трубчатым элементам — масса 4 344 → 2 702 единицы, минус 38%"
+    carries_number: true
+    number_dropped: false
+    number_note: "оба числа с базой: 4,88% средней ошибки на 288 прогонах (244 обучающих / 20 проверочных / 20 тестовых); −38% массы от 4 344 к 2 702, ошибка суррогата по девяти переменным 0,13–1,51%"
+    verify_day_of: true
+    tools_2026: "суррогатные модели в тяжёлых расчётных пакетах — релизы и заявления вендоров сверить в день лекции"
+    bucket: false
+    timing_min: 1.6
+
+  - id: s29
+    file: slides/s29-limits-silent-error-and-missing-denominator.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: assertion_visual
+    protected: true
+    title: "Границы: молчаливая ошибка и пропавший знаменатель"
+    assertion: "Вне обучающей области суррогат не поднимает флага — он выдаёт уверенное число; а заявленное ускорение «в сто тысяч раз» не называет ни решателя, ни железа, с которыми сравнивают, то есть знаменателя у него нет"
+    chapter_ref: "§3.5 + §3.7 [for-slide-s28, s30 — слито; план держит границы фазы ③ одним слайдом, разделение надвое — заявленная контрмера при строгой переклассификации]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f3-oilgas-shell-physicsnemo-ccs.png"
+      source: "https://developer.nvidia.com/blog/spotlight-shell-accelerates-co2-storage-modeling-100000x-using-nvidia-physicsnemo/"
+      shows: "панели из самого блога: средняя абсолютная ошибка и разброс «суррогат против численной симуляции» по миграции шлейфа и по давлению, R² от 0,956 до 0,993"
+    carries_number: true
+    number_dropped: false
+    number_note: "«в сто тысяч раз» подаётся КАК ПРИМЕР отсутствующего знаменателя, а не как достижение: конкретный решатель и железо в источнике не названы, и сам вендор это оговаривает. R²>0,97 — проверяемая часть того же кейса"
+    bucket: true
+    bucket_role: "границы метода, фаза ③"
+    timing_min: 1.8
+
+  - id: s30
+    file: slides/s30-physics-informed-networks-hype.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: assertion_visual
+    protected: true
+    title: "Физически-информированные сети: разбор ожиданий"
+    assertion: "На уравнении конвекции при коэффициенте выше десяти ошибка подходит к ста процентам — сеть выдаёт почти постоянное поле там, где решение бежит волной; как исследовательский слой это живо, как промышленный инструмент стагнирует"
+    chapter_ref: "§3.6 [for-slide-s29]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f3-fail-pinn-convection-reaction-diffusion.png"
+      source: "https://arxiv.org/abs/2109.01050"
+      shows: "рисунок 1(c) статьи — предсказание при коэффициенте 30: почти постоянное поле вместо бегущей волны"
+    carries_number: true
+    number_dropped: false
+    number_note: "числа прочитаны в полном тексте: 75,0% при коэффициенте 20 · 89,7% при 30 · 96,1% при 40 · предел «почти 100%» при коэффициенте выше 10 — прямая цитата. Два кейса реестра со статусом candidate (микрореактор, критичность) на слайд НЕ идут"
+    bucket: true
+    bucket_role: "разбор ожиданий вокруг метода; план выводит этот слайд из-под сокращения особо"
+    timing_min: 1.6
+
+  - id: s31
+    file: slides/s31-failure-pinn-on-standard-cfd.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: case_study
+    protected: true
+    title: "Провал фазы: отказы на эталонных задачах гидродинамики"
+    assertion: "Тридцать два часа обучения на ускорителе дали точность грубой сетки шестнадцать на шестнадцать — традиционный решатель брал ту же точность меньше чем за двадцать секунд на заметно слабее железе, и срыв вихрей сеть не развила вовсе"
+    chapter_ref: "§3.8 [for-slide-s31]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f3-fail-pinn-cfd-barba-chuang.png"
+      source: "https://arxiv.org/html/2205.14249v3"
+      shows: "график коэффициентов во времени: традиционный решатель честно развивает нарастающий периодический срыв вихрей, сеть остаётся плоской линией навсегда"
+    carries_number: true
+    number_dropped: false
+    number_note: "база названа в самом первоисточнике: 32 часа на ускорителе против менее 20 секунд у решателя при сравнимой грубой точности"
+    bucket: true
+    bucket_role: "провал искусственного интеллекта по теме фазы ③"
+    timing_min: 1.6
+
+  - id: s32
+    file: slides/s32-delay-phase3-calculation-checks-calculation.md
+    section: "Фаза ③. Расчёт и симуляция — до железа"
+    type: assertion_visual
+    title: "Задержка фазы ③: расчёт проверяется расчётом"
+    assertion: "Задержка здесь мала, а независимости нет — и это ровно то, про что Лекция 4 сказала «гейт с таким судьёй измеряет надёжность судьи»: тесты к коду, написанные той же моделью, дают нулевую задержку при нулевой независимости"
+    chapter_ref: "§3.9 + §3.10 [for-slide-s32]"
+    media: {kind: none, reason: "схема «расчёт → расчёт → испытание», где независимость появляется только на третьей стрелке"}
+    carries_number: false
+    number_dropped: false
+    transfer_to_software: "строка переноса со ССЫЛКОЙ на Лекцию 4, без пересказа её материала (plan §«Территория Л4»)"
+    bucket: false
+    timing_min: 1.0
+
+
+  # ═════════ ФАЗА ④ — ИЗГОТОВЛЕНИЕ И ПОДГОТОВКА ПРОИЗВОДСТВА (9 слайдов, 11 мин) ═════════
+  # С этого слайда нумерация каркаса совпадает с картой главы слайд в слайд.
+
+  - id: s33
+    file: slides/s33-divider-phase4.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: section_divider
+    title: "Фаза ④. Изготовление и подготовка производства"
+    assertion: "Прибор сработает на изготовленной детали — а к этому моменту накоплены оснастка и партия"
+    chapter_ref: "Раздел 4, вводная"
+    media:
+      kind: video
+      path: "assets/video/f4-metal-printing.mp4"
+      poster: "assets/video/f4-metal-printing-poster.png"
+      source: "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23972/PIA23972.mp4"
+      licence: "общественное достояние (NASA/JPL-Caltech)"
+      duration_s: 14
+      shows: "ванна расплава под лучом, кольцевые слои — печать металлом в момент сплавления"
+    carries_number: false
+    number_dropped: false
+    divider_tag: "4 рабочих случая · 3 провала"
+    bucket: false
+    timing_min: 0.4
+
+  - id: s34
+    file: slides/s34-what-phase4-does-and-manufacturability.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: assertion_visual
+    title: "Фаза, которую легко пропустить, — и технологичность"
+    assertion: "Технологичность — свойство конструкции, а решение о ней принимают до появления детали: пропустить эту фазу значит отдать решение станку, который его не принимает, а просто делает что сказано"
+    chapter_ref: "§4.1 + §4.2 [for-slide-s33, s34]"
+    media:
+      kind: texture
+      path: "assets/screenshots/s-f4-relativity-stargate-flaw.jpg"
+      source: "https://www.relativityspace.com/stargate"
+      shows: "печатающая головка металлического принтера в работе — дуга процесса и слоистая поверхность детали"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "по этому кейсу численных показателей точности или выхода годной продукции в открытых источниках нет вовсе — контракт помечен как исследовательский этап. Утверждать «работает» без результатов нельзя, и на слайде это сказано"
+    bucket: false
+    timing_min: 1.0
+
+  - id: s35
+    file: slides/s35-base-tooling-shrinkage-measurement.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: schema_matrix
+    title: "База: оснастка, усадка, чем измеряют деталь"
+    assertion: "Пока прибор молчит, накапливается оснастка — и деталь выходит другой, чем модель, из-за усадки и остаточных деформаций; измеряют её не глазом, а координатной машиной и томографией"
+    chapter_ref: "§4.3 + §4.4 + §4.5 [for-slide-s35]"
+    media:
+      kind: texture
+      path: "assets/screenshots/f4-ru-odk-pd8-blade-vision.jpg"
+      source: "https://metallicheckiy-portal.ru/news/2026/6/13/odk_vnedrila_ii_dla_kontrola_lopatok_dvigatela_pd-8"
+      shows: "роботизированный манипулятор выполняет прецизионную операцию над лотком мелких деталей"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "заявленное ускорение контроля «примерно в 40 раз» снято с видимого слоя: числитель есть, а исходная скорость ручного осмотра в минутах на лопатку не названа — абсолютной базы нет, свидетельства тоже. На слайде кейс остаётся качественно"
+    bucket: false
+    timing_min: 1.3
+
+  - id: s36
+    file: slides/s36-layer-image-process-control.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: case_study
+    title: "Контроль процесса печати по изображению слоя"
+    assertion: "Свёрточные сети на снимках слоя порошка дают выше 99% точности — на исследовательском наборе, где ни доли ложных тревог, ни разбиения на обучение и тест автор не раскрывает"
+    chapter_ref: "§4.6 [for-slide-s36]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f4-am-cnn-powder-bed.jpg"
+      source: "https://accscience.com/journal/MSAM/4/3/10.36922/MSAM025150022"
+      shows: "графический абстракт статьи: настоящие снимки слоя порошка (норма и дефекты), конвейер сети, таблицы метрик, тестовый пример с рамками дефектов"
+    carries_number: true
+    number_dropped: false
+    number_note: "обязательная оговорка на слайде: это лабораторный набор, а не цех, и в аннотации приведена ТОЛЬКО сводная точность — доли верных и ложных срабатываний порознь не даны. Само это умолчание — материал слайда s40"
+    lens: "угадывает по выученным примерам"
+    bucket: false
+    timing_min: 1.3
+
+  - id: s37
+    file: slides/s37-ct-prelabelling-and-distortion-prediction.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: case_study
+    title: "Предразметка томографического контроля и предсказание деформаций"
+    assertion: "Модель размечает снимки раньше инспектора и оценивает качество порошка по снимкам электронного микроскопа — а предсказание деформаций в реестре осталось без сверенного случая, и это сказано прямо"
+    chapter_ref: "§4.7 + §4.8 [for-slide-s37]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f4-ru-odk-powder-am-quality.jpg"
+      source: "https://www.uecrus.com/press/odk-nachala-otsenivat-kachestvo-poroshkov-dlya-3d-pechati-s-pomoshchyu-ii/"
+      shows: "инженер у монитора со снимком частиц металлического порошка на электронном микроскопе"
+    media_extra:
+      - kind: texture
+        path: "assets/screenshots/contrast-f4-avioaero-ge9x-ct-inspection.jpg"
+        source: "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914075).jpg"
+        shows: "двигатель крупным планом — изделие, в которое идут проверяемые томографией лопатки"
+    carries_number: true
+    number_dropped: true
+    number_dropped_reason: "сняты числа кейса томографического контроля лопаток (около 60 000 лопаток в год, материал на 50% легче никелевых сплавов): изображение по этому кейсу — фактура (фотография двигателя), а не кадр самого контроля. Числа уходят в заметки; на видимом слое остаётся контрфактуал качественно — «до внедрения инспекторы просматривали снимки вручную»"
+    bucket: false
+    timing_min: 1.3
+
+  - id: s38
+    file: slides/s38-limits-claimed-accuracy-does-not-hold.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: assertion_visual
+    protected: true
+    title: "Граница: заявленная точность не держится на производственных данных"
+    assertion: "Классификатор по изображениям держит выше 97% и переносится между масштабами, а модель, предсказывающая пористость по параметрам режима на тех же образцах, даёт R² = 0,544 на малых и 0,776 на крупных — то есть на малых почти не предсказывает"
+    chapter_ref: "§4.9 + §4.10 [for-slide-s38, s39 — слито: оба раздела главы разбирают один и тот же сверенный случай]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f4-fail-fdm-porosity-mlp-scale-gap-evidence.png"
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12525203/"
+      shows: "рисунки 18 и 19 статьи рядом: разброс «предсказанная против настоящей пористости» против линии идеального предсказания, раздельно для малых и крупных образцов — на малых облако точек отрывается от диагонали"
+    carries_number: true
+    number_dropped: false
+    bucket: true
+    bucket_role: "границы метода, фаза ④"
+    timing_min: 1.5
+
+  - id: s39
+    file: slides/s39-failure-meltpool-summary-number-hid-it.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: case_study
+    protected: true
+    title: "Провал фазы: сводная цифра скрыла картину"
+    assertion: "Модель на сигналах плавильной ванны нашла 54 поры из 93 и выдала при этом 61 ложное срабатывание — сводная «точность» этого не показывает, а приёмочное решение принимают именно по ней"
+    chapter_ref: "§4.11 [for-slide-s40]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f4-fail-coeck-meltpool-porosity-tpr-tnr-evidence.png"
+      source: "https://www.osti.gov/servlets/purl/1862321"
+      shows: "рисунок 9 того же обзора, откуда взята цитата про 54 из 93 при 61 ложном срабатывании"
+      honest_note: "честная оговорка из реестра: отдельного графика именно с этой матрицей ошибок в источнике нет — фраза дана текстом в обзоре литературы, а на рисунке соседний разбор того же документа. Подпись на слайде обязана это сказать"
+    carries_number: true
+    number_dropped: false
+    bucket: true
+    bucket_role: "провал искусственного интеллекта по теме фазы ④"
+    timing_min: 1.5
+
+  - id: s40
+    file: slides/s40-report-the-two-rates-separately.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: assertion_visual
+    protected: true
+    title: "Доли порознь: верные обнаружения и ложные тревоги"
+    assertion: "Как выглядит честный отчёт о той же задаче: 301 размеченный дефект в знаменателе, 99% найдено, 87% точности — то есть примерно каждое восьмое срабатывание ложное, и это написано, а не спрятано в одну сводную цифру"
+    chapter_ref: "§4.12 + Deep-dive box «как выдумывается база» [слайд разложения отнесён планом к фазе ④, где лежит сам кейс]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f5-auto-ct-casting-net-aluminium-evidence.png"
+      source: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf"
+      shows: "результаты обнаружения дефектов в томографических объёмах литья с раздельными долями"
+      honest_note: "честная оговорка из реестра: это НЕ сама журнальная статья (она за платным доступом), а соседняя открытая конференционная работа ТЕХ ЖЕ ведущих авторов про ТОТ ЖЕ конвейер. Подпись обязана это сказать"
+    carries_number: true
+    number_dropped: false
+    number_note: "знаменатель назван явно — 6 новых томографических объёмов, 301 размеченный дефект"
+    bucket: true
+    bucket_role: "разложение на верные и ложные срабатывания"
+    timing_min: 1.5
+
+  - id: s41
+    file: slides/s41-delay-phase4-tooling-and-batch.md
+    section: "Фаза ④. Изготовление и подготовка производства"
+    type: assertion_visual
+    title: "Задержка фазы ④: прибор на детали, накоплено — оснастка и партия"
+    assertion: "Обнаружение здесь привязано к изготовленной детали, а к моменту обнаружения оплачены оснастка и партия; в разработке у этого есть близнец — миграция схемы данных, которую нельзя откатить"
+    chapter_ref: "§4.13 + §4.14 [for-slide-s41]"
+    media:
+      kind: texture
+      path: "assets/screenshots/e-f6-turbine-blade-creep-rul.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:Repair_process_for_a_V2500_high-pressure_turbine_guide_vane_(9).jpg"
+      shows: "направляющая лопатка турбины с перфорацией плёночного охлаждения крупным планом — деталь, в которую к моменту обнаружения уже вложены оснастка и партия"
+    carries_number: false
+    number_dropped: false
+    transfer_to_software: "строка переноса, без своего слайда"
+    bucket: false
+    timing_min: 1.2
+
+  # ═════════ ФАЗА ⑤ — ИСПЫТАНИЯ И ИЗМЕРЕНИЯ, НА ЖЕЛЕЗЕ (11 слайдов, 12 мин) ═════════
+  # Ядро лекции. ЗДЕСЬ ЖЕ ГЛАВНАЯ ДЫРА В МЕДИА: семь изображений, помеченных в реестре
+  # как acquired, на диске отсутствуют (см. `media_gaps` ниже). Пять слайдов идут без медиа.
+
+  - id: s42
+    file: slides/s42-divider-phase5.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: section_divider
+    title: "Фаза ⑤. Испытания и измерения — на железе"
+    assertion: "Минимальная задержка, какая возможна для физического изделия, — и всё равно деталь уже изготовлена"
+    chapter_ref: "Раздел 5, вводная"
+    media:
+      kind: video
+      path: "assets/video/f5-tank-rupture.mp4"
+      poster: "assets/video/f5-tank-rupture-poster.png"
+      source: "https://images-assets.nasa.gov/video/PD003-Test-Case-13B-4693-SE-12-05-2019/...~large.mp4"
+      licence: "общественное достояние (NASA/MSFC)"
+      duration_s: 14
+      shows: "обшивка рвётся, разлетаются фрагменты — испытание до разрушения"
+    carries_number: false
+    number_dropped: false
+    divider_tag: "3 рабочих случая · 3 провала"
+    bucket: false
+    timing_min: 0.4
+
+  - id: s43
+    file: slides/s43-base-why-test-if-there-is-calculation.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: assertion_visual
+    title: "База: зачем испытание, если есть расчёт"
+    assertion: "Испытание — независимый прибор, а не вторая версия расчёта: стенд нагружает изделие тем, что расчёт обязан был предусмотреть, и спорит с ним на равных"
+    chapter_ref: "§5.1 + §5.2 [for-slide-s42, s43 — слито]"
+    media:
+      kind: video
+      path: "assets/video/f5-vibration-test.mp4"
+      poster: "assets/video/f5-vibration-test-poster.png"
+      source: "https://svs.gsfc.nasa.gov/vis/a010000/a012500/a012546/Webb_Vibration_Testing_Social_Media_Video.mp4"
+      licence: "общественное достояние (NASA Goddard)"
+      duration_s: 13
+      shows: "стенд с поясняющей надписью"
+      honest_note: "момента тряски в источнике нет — взят фрагмент с поясняющей надписью; записано при нарезке"
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.2
+
+  - id: s44
+    file: slides/s44-base-error-repeatability-reproducibility.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: schema_matrix
+    title: "База: погрешность, повторяемость, воспроизводимость"
+    assertion: "Три разные величины, которые в разговоре сливаются в одну «точность»: насколько прибор врёт, насколько он повторяет сам себя и насколько его повторяет другой прибор в другой лаборатории"
+    chapter_ref: "§5.3 [for-slide-s44]"
+    media: {kind: none, reason: "медиа не хватило: ни фотографии координатно-измерительной машины, ни кадра поверочного протокола в библиотеке нет"}
+    carries_number: false
+    number_dropped: false
+    media_wanted: "фотография координатно-измерительной машины или поверочного стенда (фактура) — слайд без чисел, фактура здесь уместна"
+    bucket: false
+    timing_min: 1.3
+
+  - id: s45
+    file: slides/s45-base-test-protocol-as-instrument.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: assertion_visual
+    title: "База: протокол испытаний — форма документа как устройство прибора"
+    assertion: "Протокол не отчёт о впечатлении, а устройство прибора на бумаге: условия, средства измерения с поверкой, порядок, сырые отсчёты и подписи — без этой формы результат неповторим и потому не результат"
+    chapter_ref: "§5.4 [for-slide-s45]"
+    media: {kind: none, reason: "медиа не хватило: протокол испытаний как документ в библиотеке отсутствует, хотя план называет этот жанр прямо"}
+    carries_number: false
+    number_dropped: false
+    media_wanted: "страница настоящего протокола испытаний (жанр назван в плане в списке «на чём держится красиво») — добыть к рендеру"
+    bucket: false
+    timing_min: 1.0
+
+  - id: s46
+    file: slides/s46-telemetry-anomalies-imputation.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: case_study
+    title: "Что даёт искусственный интеллект: телеметрия, аномалии, восстановление пропусков"
+    assertion: "На телеметрии лётных испытаний сеть восстанавливает пропуски точнее прежних подходов при разных долях потерянных отсчётов — и ровно так же гладко проходит сквозь внесённые выбросы, не замечая их"
+    chapter_ref: "§5.5 + §5.7 [for-slide-s46]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f5-aero-missile-sensor-imputation-kaist-evidence.png"
+      source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9738126/"
+      shows: "рисунок 11 статьи — предсказание сигнала датчика против истинного сигнала с внесёнными выбросами и увеличенный врез того же участка: предложенная кривая идёт гладко там, где в сигнале выброс"
+    carries_number: false
+    number_dropped: false
+    number_note: "первоисточник даёт качественное утверждение («предсказывает точнее всех во всех случаях»), конкретных долей по классам не приводит — на слайде так и сказано"
+    lens: "угадывает по выученным примерам"
+    bucket: false
+    timing_min: 1.1
+
+  - id: s47
+    file: slides/s47-computer-vision-in-ndt.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: case_study
+    title: "Что даёт искусственный интеллект: зрение в неразрушающем контроле"
+    assertion: "Сеть, обученная на 211 образцах и проверенная независимым прибором — томографией, — различает шесть классов дефектных областей с точностью 94%: 31 верное предсказание из 32 на тестовом наборе"
+    chapter_ref: "§5.6 + §5.11 [for-slide-s47]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f5-am-ct-selfhealing-evidence.png"
+      source: "https://aaltodoc.aalto.fi/handle/123456789/135676"
+      shows: "рисунок 14 статьи — матрица ошибок классификатора на тестовом наборе из 32 снимков: диагональ почти полностью заполнена, одна ошибка видна глазом"
+    carries_number: true
+    number_dropped: false
+    number_note: "главный смысл кейса — не 94%, а ТО, ЧЕМ проверяли: обучающая выборка 211, проверка томографией, то есть прибор независим от модели"
+    bucket: false
+    timing_min: 1.1
+
+  - id: s48
+    file: slides/s48-limit-smoothed-outlier-is-a-destroyed-measurement.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: assertion_visual
+    protected: true
+    title: "Граница: сглаженный выброс — уничтоженное измерение"
+    assertion: "Выброс и резонанс — это и есть то, ради чего ставили испытание; алгоритм, который их сглаживает, возвращает ровную кривую вместо измерения, и по самой кривой этого не видно"
+    chapter_ref: "§5.8 [for-slide-s48]"
+    media: {kind: none, reason: "медиа не хватило: изображение по кейсу помечено в реестре как acquired, но на диске отсутствует"}
+    carries_number: false
+    number_dropped: false
+    number_note: "первоисточник — методическое предупреждение производителя контроллеров вибростендов, а не инцидент с числами; числа здесь и не нужны"
+    media_wanted: "пара кривых «сырые отсчёты / после сглаживания» — самый прямой способ показать этот механизм; добыть к рендеру"
+    bucket: true
+    bucket_role: "границы метода, фаза ⑤, первый из двух"
+    timing_min: 1.3
+
+  - id: s49
+    file: slides/s49-limit-imputed-gap-is-a-hypothesis.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: assertion_visual
+    protected: true
+    title: "Граница: восстановленный пропуск — гипотеза, а не измерение"
+    assertion: "Восстановленный отсчёт выглядит в таблице точно так же, как измеренный, и ничем от него не помечен — а это предположение модели о том, что прибор показал бы, если бы работал"
+    chapter_ref: "§5.9 [for-slide-s49]"
+    media: {kind: none, reason: "медиа не хватило"}
+    carries_number: false
+    number_dropped: false
+    media_wanted: "таблица телеметрии, где восстановленные отсчёты помечены отдельно от измеренных"
+    bucket: true
+    bucket_role: "границы метода, фаза ⑤, второй из двух"
+    timing_min: 1.1
+
+  - id: s50
+    file: slides/s50-failure-cryogenic-thermoacoustic.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: case_study
+    protected: true
+    title: "Провал фазы: криогенные термоакустические испытания"
+    assertion: "Обученная модель предсказывала неустойчивость на данных конкретного стенда, а авторы написали прямым текстом, что надёжная способность предсказания не достигнута — провал, который признали сами исследователи"
+    chapter_ref: "§5.12 [for-slide-s50]"
+    media:
+      kind: texture
+      path: "assets/screenshots/s-f5-dlr-thermoacoustic-cryo.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:Ariane_6_upper_stage_on_DLR_P5.2_test_stand_01.jpg"
+      shows: "испытательный стенд: верхняя ступень опускается краном в тестовый бокс"
+      honest_note: "та же площадка и тот же класс инфраструктуры (криогенные испытания), но НЕ тот самый стенд из кейса — подпись обязана это сказать"
+    carries_number: false
+    number_dropped: false
+    number_note: "числа здесь и не нужны: утверждение кейса — собственная формулировка авторов, а не метрика. Фактура под слайдом без чисел допустима по правилу"
+    bucket: true
+    bucket_role: "провал искусственного интеллекта по теме фазы ⑤ (обученная модель, не детерминированный алгоритм)"
+    timing_min: 1.2
+
+  - id: s51
+    file: slides/s51-lens-the-instrument-fired-but-showed-the-wrong-thing.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: case_study
+    protected: true
+    title: "Линза: прибор сработал, но показал не то"
+    assertion: "Огневое испытание прервано автоматикой по показанию неисправного датчика давления — а настоящий дефект был на других двигателях; и тот же механизм наоборот: алгоритм не отличает дефект изделия от дефекта датчика"
+    chapter_ref: "§5.13 + §5.10 [for-slide-s51; §5.10 слит сюда — отказавший датчик и есть случай «дефект прибора, а не изделия»]"
+    media: {kind: none, reason: "медиа не хватило: изображение по этому кейсу помечено в реестре как acquired, но на диске отсутствует — а это, по плану, сильнейший материал раздела"}
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "сняты числа прерванного огневого испытания (все одиннадцать двигателей зажглись, главный режим продержался около нескольких секунд): изображения-свидетельства под кейс на диске нет. Слайд идёт качественно — механизм «прибор сработал, но показал не то» в числах и не нуждается"
+    media_wanted: "кадр прерванного огневого испытания либо страница пресс-сообщения с формулировкой про неисправный датчик — ПЕРВЫЙ приоритет добора"
+    bucket: true
+    bucket_role: "линза «это назвали искусственным интеллектом, а это не он», фаза ⑤ — два случая одним слайдом. В долю провалов ИИ кейсы не идут (ИИ не участвовал), в бакет границ идут"
+    timing_min: 1.5
+
+  - id: s52
+    file: slides/s52-delay-phase5-when-the-instrument-itself-is-faulty.md
+    section: "Фаза ⑤. Испытания и измерения — на железе"
+    type: assertion_visual
+    title: "Задержка фазы ⑤ и перенос: когда неисправен сам прибор"
+    assertion: "Прибор независим, но нечувствителен — и в разработке это та же метрика, которую сгладил дашборд, и тот же выброс, списанный как шум"
+    chapter_ref: "§5.14 [раздел главы без маркера]"
+    media:
+      kind: texture
+      path: "assets/screenshots/e-f6-wind-icing-false-alarm.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:Ice-at-rotor-blade-of-wind-turbine.jpg"
+      shows: "обледенение лопасти крупным планом — физическое явление, по которому диагностика даёт ложные срабатывания"
+      honest_note: "фотоиллюстрация явления, НЕ кадр из статьи про ложные тревоги"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "сняты 26,8% ложных срабатываний: кейс в реестре имеет статус candidate и помечен [VFY] — не выяснено, относится ли число к предлагаемому методу или к улучшаемому. Кейсы со статусом candidate в деку не идут"
+    transfer_to_software: "строка переноса, без своего слайда"
+    bucket: false
+    timing_min: 0.8
+
+# Продолжение — `deck-part3.yaml` (s53–s70 + итоги).

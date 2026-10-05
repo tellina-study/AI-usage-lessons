@@ -1,477 +1,584 @@
-# library/lectures/lec-06/deck.yaml
+# library/lectures/lec-06/deck.yaml  —  ЧАСТЬ 1 из 3  (слайды s01–s24)
 #
-# Deck-структура Лекции 6 «AI в инженерном проектировании и CAD/CAM» (32 слайда).
-# (Папка репо lec-06 совпадает с номером лекции по плану курса — 6.)
+# Каркас деки Лекции 6 «Инженерное изделие: от требования до отказа в поле».
+# 70 слайдов, 88 минут содержания при слоте 100 (12 минут на вопросы вне деки).
+# Issue #223 · ветка issue-223-lec-06-rework · собрано на Phase 4.5 (до рендера).
 #
-# Source: chapter v2 (status=reviewed, ~12,860 слов) +
-#   plan v2 (notes/lecture-6-review/plan-v2.md §4 — поэлементный план) +
-#   cascade-ограничения qa-reports/2026-05-17-v1/SYNTHESIS.md «НЕ для Phase 4».
-# Phase 6 multi-artifact pipeline — deck render v1 (book-first).
-# Issue #101 · downstream-каскад от chapter (source of truth).
+# ЧАСТЬ 2 — `deck-part2.yaml`: слайды s25–s52. ЧАСТЬ 3 — `deck-part3.yaml`:
+# слайды s53–s70 + итоги, бакет, порядок сокращения, карта переноса маркеров главы,
+# сводка медиа и дыры. Отчёт о покрытии медиа — `deck-media-coverage.md`.
 #
-# Phase 6 структурная правка: добавлен 6-й section-divider перед Частью 6
-#   (s29 «Часть 6. Синтез»); worked-decision → s30, правило+матрица → s31,
-#   Q&A → s32. Итого 32 слайда. duration_min сумма = 75.0 (Части 6
-#   минуты перераспределены: divider 0.3 + s30 2.4 + s31 2.4 + s32 0.9).
+# Источники каркаса: plan.md v15 (состав, раскладка бакета, потолок на ИТ-материал,
+# раскладка девяти роликов, два рода изображений) · chapter.md / chapter-part2..4.md
+# (маркеры [for-slide-sNN] и § разделов) · assets/registry/cases*.yaml (82 записи,
+# 62 рабочих инженерных кейса + 17 ИТ-кейсов) · assets/registry/video-direct.yaml
+# (9 роликов status: ready).
 #
-# Lec-N-1 паттерн (lec-07): lecture-map (s03), 6 section-divider'ов
-#   (s04/s09/s15/s20/s25/s29), выделенный Q&A (s32). Roadmap-bar ТОЛЬКО на
-#   divider'ах + cover (НЕ на каждом content-слайде).
+# ━━━ ЧЕМ ЭТОТ КАРКАС РАСХОДИТСЯ С ПЛАНОМ И С ГЛАВОЙ (читать до рендера) ━━━
 #
-# Палитра LOCKED — Ocean Gradient: Primary deep `#21295C` /
-#   Primary mid `#065A82` / Primary light `#1C7293` + Teal secondary
-#   `#028090` + Gold highlight `#F0AB00` (≥1×/слайд). Visual motif —
-#   «Ocean rounded box» (radius 12, surface `#F4F7FA`, stroke `#1C7293`)
-#   на каждом content-слайде (НЕ на cover).
+# 1. ДИВАЙДЕРЫ. Ни план, ни предварительная карта главы не выделили слайдов под
+#    дивайдеры разделов, хотя план требует фактуру «на дивайдерах, обложке и
+#    контекстных слайдах». Здесь дивайдеры взяты ВНУТРЬ бюджета раздела: семь
+#    дивайдеров (Фазы ①–⑥ + Сборка). Раздел 0 дивайдера не получает — его работу
+#    делают обложка s01 и карта s02; Закрытие тоже не получает — оно вытекает из
+#    Сборки.
+# 2. РАЗДЕЛ 0 — 7 слайдов вместо 6. План перечисляет в Разделе 0 карту лекции
+#    отдельным пунктом, но в число 6 её не включил. Слайд взят у Фазы ③ (9 → 8):
+#    именно её план назвал первым донором в порядке сокращения, ступень 4.
+# 3. СМЕЩЕНИЕ НУМЕРАЦИИ ПРОТИВ ГЛАВЫ. Со s33 нумерация совпадает с картой главы
+#    слайд в слайд (включая s53 = дивайдер Фазы ⑥, как и записано в chapter-part4).
+#    До s32 каркас сдвинут на +1…+2 из-за дивайдеров и карты лекции. Таблица
+#    соответствия — в `deck-part3.yaml`, ключ `chapter_marker_remap`. Глава сама
+#    пишет, что при расхождении истина — deck.yaml, а её маркеры правятся под неё.
+# 4. СЛИЯНИЯ ПАРАГРАФОВ ГЛАВЫ. Глава даёт 69 маркеров + ещё 11 разделов без
+#    маркеров, которые план требует слайдами (§1.9 границы, §1.13 выдумывается
+#    база, §5.13 линза и прочие). Поэтому 14 параграфов сведены в пары и тройки —
+#    каждое слияние названо в `chapter_ref` соответствующего слайда.
 #
-# Cascade-ограничения (ОБЯЗАТЕЛЬНО при рендере Phase 6):
-#   - s12/s17/s19/s21/s27 — ≤3 числа / ≤4 названия продукта на слайд.
-#   - s23 — Mars Climate Orbiter ведущий, Gimli/Hyatt одной строкой.
-#   - s24 — НЕ смешивать бенчмарки с катастрофами (это отдельный слайд).
-#   - APM FEM «~70% объёма» — НЕ точным числом на слайд (vendor-claim,
-#     только speaker_notes «по заявлению вендора»).
-#   - Непроверенные точные числа — диапазонами («масса −~40%»,
-#     «~45–63%», «до ~10³×»). [VERIFY-DAY-OF] — только speaker_notes.
+# ━━━ ЖЁСТКИЕ ПРАВИЛА РАСКЛАДКИ МЕДИА, ПО КОТОРЫМ СОБРАН ЭТОТ ФАЙЛ ━━━
+#
+# `media.kind` — род изображения из реестра:
+#   evidence — показывает РЕЗУЛЬТАТ (график, поле напряжений, снимок дефекта,
+#              интерфейс инструмента, страница отчёта, матрица ошибок);
+#   texture  — настоящая фотография машины, цеха, детали, площадки; результата
+#              не показывает, даёт масштаб и ощущение отрасли;
+#   video    — нарезанный ролик с чистой лицензией (постер информативен сам по себе
+#              и остаётся вместо ролика в PDF-раздатке и на сайте);
+#   none     — медиа нет; визуал слайда — схема, которую строит дизайнер.
+#
+# ПРАВИЛО ЧИСЛА (plan §«Два РАЗНЫХ рода изображений»): слайд, который несёт
+# измеримое утверждение, обязан нести изображение рода `evidence`. Фактура под
+# числом создаёт впечатление доказанности там, где доказательства нет. Если
+# свидетельства под кейс нет — число снимается с видимого слоя, слайд идёт
+# качественно, и это помечено полем `number_dropped: true` с причиной в
+# `number_dropped_reason`. Поле `carries_number` объявлено у каждого слайда.
+#
+# ОГОВОРКА О ЕДИНСТВЕННОМ ИСКЛЮЧЕНИИ. У s05 на видимом слое стоят СРОКИ публичных
+# ИТ-инцидентов (от двух с половиной месяцев до десяти лет) без изображения-
+# свидетельства: в библиотеке 17 ИТ-кейсов и у всех семнадцати изображения нет
+# вовсе. Это не фактура под числом — это даты задокументированных событий с
+# названным первоисточником на слайде, и плану они нужны прямо («сроки остаются
+# только там, где они сверены — в ИТ-ряду»). Помечено `number_evidence:
+# inline_source_citation` и вынесено в отчёт о покрытии отдельной строкой на
+# решение владельца.
+#
+# ПОТОЛОК НА ИТ-МАТЕРИАЛ (решение владельца 2026-10-05) соблюдён буквально:
+# отдельных ИТ-слайдов НОЛЬ. ИТ живёт вторым рядом на keystone-слайде s04 (и его
+# уточнением s05), одной парой в тесте s66 и строками переноса внутри разбора фаз
+# (s15, s24, s32, s41, s52) — без собственных слайдов.
+#
+# НИКАКОГО ТАЙМИНГА И МЕТОДИЧЕСКИХ КОММЕНТАРИЕВ НА ВИДИМОМ СЛОЕ. `timing_min`
+# здесь — метаданные для оркестрации; на дивайдерах, карте лекции, обложке и
+# закрытии минут нет. Теги дивайдеров — «N рабочих случаев · M провалов», не минуты.
 
 deck:
   lecture_number: 6
-  title: "AI в инженерном проектировании и CAD/CAM"
-  audience: "студенты-инженеры 3 курса ИУ6 МГТУ Баумана (универсальная подача)"
-  duration_min: 75
-  central_question: "Прежде чем доверять инструменту проектное решение — назови вид ИИ: детерминированная математика или обученная вероятностная модель? что оптимизируется и кто задал ограничения? кто несёт ответственность?"
+  title: "Лекция 6. Инженерное изделие: от требования до отказа в поле"
+  rpd_title: "AI в инженерном проектировании и CAD/CAM"
+  audience: "студенты-инженеры 3 курса, универсально, без отраслевой специализации"
+  duration_min: 100
+  content_min: 88
+  questions_min: 12
+  slides_total: 70
+  central_question: "Через сколько я узнаю, что модель ошиблась, и что к тому моменту будет сделано?"
+  keystone: "В разработке задержка обнаружения — хвост распределения. В инженерии — медиана. Отрасль построила под неё приборы и правила, которых в разработке нет."
+  spine_question: "Каким прибором и на какой самой ранней стадии ты узнаешь, что модель ошиблась?"
   learning_outcomes: [LO1, LO2, LO7]
   language: ru
-  status: finalized
-  version: v2
-  source: chapter v2 (status=reviewed, ~12,860 слов)
-  plan: notes/lecture-6-review/plan-v2.md
+  status: frame_only
+  phase: "Phase 4.5 — каркас и раскладка медиа; рендер не выполнялся"
+
+palette:
+  primary_deep: "#21295C"
+  primary_mid: "#065A82"
+  primary_light: "#1C7293"
+  teal: "#028090"
+  gold: "#F0AB00"
+  surface: "#F4F7FA"
+  background: "#FFFFFF"
+
+motif:
+  type: ocean_rounded_box
+  radius_pt: 12
+  stroke: "#1C7293"
+  stroke_pt: 1.5
+  surface: "#F4F7FA"
+  padding_pt: 16
+  cast_shadow: false
+
+typography:
+  heading_font: Inter
+  mono_font: "JetBrains Mono"
+  fallback_heading: Arial
+  sizes: {cover_title: 36, cover_hero: 60, slide_assertion: 28, sub_heading: 20, body: 16, caption: 12, mega_stat: 80}
+
+media_rules:
+  number_requires_evidence: true
+  texture_allowed_on: "дивайдеры · обложка · контекстные слайды без измеримых утверждений"
+  captions_language: ru
+  inner_figure_captions: "подписи ВНУТРИ добытых рисунков НЕ переводятся и НЕ перерисовываются (решение владельца 2026-10-03); рядом даётся русское объяснение осей"
+  attribution_required: "на каждом слайде с медиа — источник и дата мелким курсивом"
+  video_note: "ролик выпадает из PNG-контроля: в рендере виден только постер. Кадры проверяются отдельным проходом"
 
 slides:
-  # ─── Часть 0. Hook + центральный вопрос + карта (7 мин) ───
+
+  # ═════════ РАЗДЕЛ 0 — ВХОД (7 слайдов, 8 мин) ═════════
+
   - id: s01
-    file: slides/s01-cover.md
-    type: cover
-    duration_min: 0.5
-    assertion: "Лекция 6. AI в инженерном проектировании и CAD/CAM"
-    learning_goal: "Cover-слайд: title + meta"
-    learning_outcomes: []
-    chapter_ref: "frontmatter"
-    references: []
-    visual:
-      pattern: cover_distinct
-      primary: "Hero-cover: outline «06» крупно (200pt) + title 36pt + длительность + дата; Ocean palette, hero motif справа"
+    file: slides/s01-hook-bracket-not-a-neural-net.md
+    section: "Раздел 0. Вход"
+    type: hero_cover
+    hero_required: true
+    title: "Кронштейн, который показывают как работу нейросети"
+    assertion: "Деталь, которой иллюстрируют искусственный интеллект в проектировании, посчитана детерминированным оптимизатором — нейросети в ней нет ни одной"
+    chapter_ref: "§0.1 [for-slide-s01]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f2-auto-gm-seat-bracket.jpg"
+      source: "https://www.compositesworld.com/news/gm-seat-bracket-made-with-autodesk-generative-design-software"
+      shows: "фотография настоящего сгенерированного стального кронштейна сиденья — органическая геометрия, восемь деталей сведены в одну"
+      hero_area_pct: 55
+    carries_number: false
+    number_dropped: false
+    number_note: "числа этого кейса (8 деталей в 1, масса −40%, жёсткость +20%) стоят на s21, где под ними лежит свидетельство расчёта; хук идёт качественно"
+    bucket: true
+    bucket_role: "хук-разоблачение «это не нейросеть»"
+    timing_min: 1.5
 
   - id: s02
-    file: slides/s02-hook-bracket.md
-    type: assertion_visual
-    duration_min: 4
-    assertion: "Этот «органический» кронштейн спроектировал не генеративный AI, а детерминированный оптимизатор — постановка восходит к 1904 году."
-    learning_goal: "Concept-reveal hook: разоблачение «AI придумал деталь» → вход в центральный вопрос"
-    learning_outcomes: [LO1]
-    chapter_ref: "§0 — Кронштейн, который принимают за работу нейросети"
-    references: [autodesk-gm-bracket, michell-1904]
-    visual:
-      pattern: assertion_visual
-      primary: "Фото GM seat bracket (ажурная «органическая» форма) в Ocean rounded box; вопрос-overlay «Какой вид ИИ это спроектировал?» → reveal-блок «Ни один. Детерминированная оптимизация, 1904»"
+    file: slides/s02-lecture-map.md
+    section: "Раздел 0. Вход"
+    type: process
+    title: "Девять шагов изделия"
+    assertion: "Лекция идёт по жизни изделия: требование → модель → расчёт → изготовление → испытание → работа в поле — и возвращается в требование"
+    chapter_ref: "карта главы (без § — служебный слайд деки)"
+    media:
+      kind: video
+      path: "assets/video/s0-mission-wall.mp4"
+      poster: "assets/video/s0-mission-wall-poster.png"
+      source: "https://images-assets.nasa.gov/video/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel/...~large.mp4"
+      licence: "общественное достояние (NASA/JPL-Caltech)"
+      duration_s: 14
+      shows: "общий план сборочного зала"
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 0.7
+    visible_layer_ban: "минут на карте НЕТ"
 
   - id: s03
-    file: slides/s03-lecture-map.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "Спайн лекции — три вопроса к самому себе и шесть частей: классификация всех 6 классов ИИ, глубина — для трёх с высшей ценой ошибки."
-    learning_goal: "Карта лекции: 3 вопроса-якоря + 6 частей"
-    learning_outcomes: [LO1]
-    chapter_ref: "§Введение — три вопроса; §1.2 promise/delivery"
-    references: []
-    visual:
-      pattern: roadmap
-      primary: "3 вопроса-якоря крупно в Ocean rounded box + 6-card horizontal roadmap-bar (части 0–6); текущая часть gold. Roadmap-bar появляется здесь и далее только на divider'ах"
+    file: slides/s03-what-course-already-gave.md
+    section: "Раздел 0. Вход"
+    type: schema_matrix
+    title: "Что курс уже дал и какой вопрос остался"
+    assertion: "Лекции 4 и 5 дали три оси и велели начинать с наблюдаемости — но ни одна не сказала, что делать, когда прибор нельзя поставить раньше, чем появится вещество"
+    chapter_ref: "§0.2 [for-slide-s02]"
+    media: {kind: none, reason: "слайд ставит проблему схемой трёх осей; изображения под методическое утверждение в библиотеке нет и быть не может"}
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.2
 
-  # ─── Section divider (1) ───
   - id: s04
-    file: slides/s04-section1-divider.md
-    type: section_divider
-    duration_min: 0.3
-    assertion: "Часть 1 — Назови вид ИИ: фундамент и таксономия шести классов"
-    learning_goal: "Visual divider — переход в часть фундамента"
-    learning_outcomes: [LO1]
-    chapter_ref: "frontmatter"
-    references: []
-    visual:
-      pattern: section_divider_with_progress
-      primary: "Большое «1» + title + 1-фраза-фрейм + 7-card progress bar с gold-подсветкой текущей части"
+    file: slides/s04-keystone-detection-delay-scale.md
+    section: "Раздел 0. Вход"
+    type: schema_matrix
+    role: keystone
+    keystone: true
+    protected: true
+    title: "Шкала задержки обнаружения: два ряда"
+    assertion: "Одна и та же величина — через сколько узнают об ошибке — в разработке лежит в хвосте распределения, а в инженерии в медиане; цена читается в конце задержки, а не в начале"
+    chapter_ref: "§0.3 [for-slide-s03]"
+    media: {kind: none, reason: "шкала СТАДИЙ и есть визуал слайда; подставлять фотографию под методическую шкалу нечестно"}
+    carries_number: false
+    number_dropped: false
+    number_note: "шкала задана СТАДИЯМИ, не сроками: инженерного универсального срока реестр не даёт, и это сказано на слайде прямо. Сроки ИТ-ряда — на s05"
+    it_material: "второй ряд шкалы — 3–4 примера из разработки. Единственное место деки, где ИТ стоит наравне"
+    bucket: false
+    timing_min: 2.0
 
-  # ─── Часть 1. Фундамент + таксономия (13 мин) ───
   - id: s05
-    file: slides/s05-foundation-solve-vs-guess.md
+    file: slides/s05-delay-in-software-is-distributed.md
+    section: "Раздел 0. Вход"
     type: assertion_visual
-    duration_min: 3.5
-    assertion: "Детерминированная оптимизация решает заданное инженером уравнение; обученная порождающая модель угадывает по примерам и не содержит внутри физического закона."
-    learning_goal: "Несущая ось лекции: решать уравнение vs угадывать по примерам (фундамент перед таксономией)"
-    learning_outcomes: [LO1]
-    chapter_ref: "§1.1 — Фундаментальное различение"
-    references: []
-    visual:
-      pattern: comparison
-      primary: "Две равные колонки в Ocean rounded box: слева «РЕШАЕТ заданное уравнение» (физический закон внутри, тот же вход → тот же ответ), справа «УГАДЫВАЕТ по примерам» (закона внутри нет, воспроизводит «как обычно выглядит»). Без формул"
+    title: "В разработке задержка распределена, и граница проходит не по железу"
+    assertion: "«Запустим и посмотрим» воспитано медианой в секунды, а хвост у неё — месяцы и годы; отчёт с выдуманными ссылками без единой железки даёт ровно ту же длинную задержку"
+    chapter_ref: "§0.4 [for-slide-s04]"
+    media: {kind: none, reason: "ИТ-кейсов в библиотеке 17, изображений под них — ноль"}
+    carries_number: true
+    number_evidence: inline_source_citation
+    number_dropped: false
+    number_note: "ВНИМАНИЕ: единственный слайд деки, где измеримое утверждение стоит без изображения-свидетельства. На слайде — даты задокументированных публичных инцидентов (вредоносная зависимость найдена через ~2,5 месяца · утечка учётных данных вскрылась через 4 года · ошибки разметки эталонных наборов разобраны через ~10 лет) с названным первоисточником у каждой. Вынесено в отчёт о покрытии на решение владельца"
+    bucket: false
+    timing_min: 1.2
 
   - id: s06
-    file: slides/s06-taxonomy-axis.md
+    file: slides/s06-instrument-cannot-precede-matter.md
+    section: "Раздел 0. Вход"
     type: assertion_visual
-    duration_min: 3.5
-    assertion: "Шесть классов ИИ в проектировании ложатся на одну ось — детерминированное ↔ вероятностное; чем правее, тем меньше встроенных гарантий."
-    learning_goal: "Скелет таксономии: одна ось, 6 ярлыков с микроопределением (НЕ полная матрица — она на s31)"
-    learning_outcomes: [LO1]
-    chapter_ref: "§1.2 — Скелет таксономии: одна ось, шесть ярлыков"
-    references: []
-    visual:
-      pattern: schema_axis
-      primary: "Горизонтальная ось «детерминированное → вероятностное» со стрелкой; 6 ярлыков-меток вдоль оси (топ-оптимизация · эволюционные/GA · суррогат/PINN · CV · LLM-ассистент · генеративный AI геометрии), у каждого микроопределение одной строкой. Caption: «Полная матрица — в финале лекции»"
+    protected: true
+    title: "Прибор, который нельзя поставить раньше, чем появится вещество"
+    assertion: "Курс велел завести машинный оракул — а здесь оракула нет до тех пор, пока деталь не изготовлена, и это не упущение инженера, а свойство предмета"
+    chapter_ref: "§0.5 [for-slide-s05]"
+    media:
+      kind: video
+      path: "assets/video/s0-cleanroom-scale.mp4"
+      poster: "assets/video/s0-cleanroom-scale-poster.png"
+      source: "https://images-assets.nasa.gov/video/JPL-20230817-CLIPPRf-0001-Europa%20Clipper%20Spacecraft%20Assembly%20Media%20Reel/...~large.mp4"
+      licence: "общественное достояние (NASA/JPL-Caltech), прямо помечено как материал для прессы и публики"
+      duration_s: 12
+      shows: "аппарат на кране в чистой комнате, инженеры рядом для масштаба — вещество, которое уже появилось"
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 0.8
 
   - id: s07
-    file: slides/s07-pair-optim-surrogate.md
-    type: assertion_visual
-    duration_min: 3
-    assertion: "Оптимизационный ML и суррогат/PINN — узнать по границе: где ДА, где НЕТ, какая классическая альтернатива."
-    learning_goal: "Узнавание пары 1 (оптимизационный ML + суррогат/PINN): пример + граница + альтернатива"
-    learning_outcomes: [LO1]
-    chapter_ref: "§1.3 — Шесть классов: узнавание, пример, граница"
-    references: [michell-1904, bendsoe-kikuchi-1988]
-    visual:
-      pattern: matrix
-      primary: "2 строки-карточки (Оптимизационный ML / Суррогат-PINN) × 3 колонки (Когда ДА · Когда НЕТ · Классическая альтернатива); иконки Lucide per строка"
+    file: slides/s07-lens-solves-or-guesses.md
+    section: "Раздел 0. Вход"
+    type: comparison
+    title: "Решает заданное уравнение или угадывает по выученным примерам"
+    assertion: "Два класса инструмента ломаются по-разному: один честно выполняет неполную постановку, другой уверенно отвечает вне области, на которой учился — и в обоих случаях ошибка выглядит как результат"
+    chapter_ref: "§0.7 [for-slide-s06]"
+    media: {kind: none, reason: "две колонки сравнения — визуал сам; фотография здесь была бы украшением"}
+    carries_number: false
+    number_dropped: false
+    lens: "эта линза помечается дальше на каждой фазе; своего раздела и дивайдера не получает (plan)"
+    bucket: false
+    timing_min: 0.6
+
+  # ═════════ ФАЗА ① — ТРЕБОВАНИЯ И КОНЦЕПТ (8 слайдов, 11 мин) ═════════
 
   - id: s08
-    file: slides/s08-pair-genai-cv-ga.md
-    type: assertion_visual
-    duration_min: 3.2
-    assertion: "Генеративный AI/LLM, Computer Vision и эволюционные/GA — три класса, по одному реальному примеру и явной границе применимости."
-    learning_goal: "Узнавание пары 2 (генеративный AI/LLM + CV + GA); 3 вопроса-якоря как повторяющаяся рамка"
-    learning_outcomes: [LO1]
-    chapter_ref: "§1.3 — Шесть классов; три вопроса-якоря"
-    references: [nasa-st5-antenna-2006]
-    visual:
-      pattern: matrix
-      primary: "3 строки-карточки (Генеративный AI/LLM / Computer Vision / Эволюционные-GA) × 3 колонки (Когда ДА · Когда НЕТ · Альтернатива); иконки Lucide; внизу повтор 3 вопросов-якорей мелко"
-
-  # ─── Section divider (2) ───
-  - id: s09
-    file: slides/s09-section2-divider.md
+    file: slides/s08-divider-phase1.md
+    section: "Фаза ①. Требования и концепт"
     type: section_divider
-    duration_min: 0.3
-    assertion: "Часть 2 — Генеративный дизайн — это не генеративный AI"
-    learning_goal: "Visual divider — переход в часть оптимизационного ML"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "frontmatter"
-    references: []
-    visual:
-      pattern: section_divider_with_progress
-      primary: "Большое «2» + title + 1-фраза-фрейм + 7-card progress bar с gold-подсветкой текущей части"
+    title: "Фаза ①. Требования и концепт"
+    assertion: "Ошибка в постановке правится дешевле всего и вскрывается позже всего — здесь задержка велика при дешёвой правке"
+    chapter_ref: "Раздел 1, вводная"
+    media:
+      kind: video
+      path: "assets/video/f1-fairing-fit-check.mp4"
+      poster: "assets/video/f1-fairing-fit-check-poster.png"
+      source: "https://images-assets.nasa.gov/video/KSC-20220813-MH-RNB01-0001-JPSS_2_Atlas_V_Fairing_Fit_Check_Astrotech_VSFB_WITH_SLATE-3311803/...~medium.mp4"
+      licence: "общественное достояние (NASA/KSC)"
+      duration_s: 12
+      shows: "трое техников у изделия на примерке обтекателя — требование, которое проверяют прикладыванием"
+      honest_note: "исходник вертикальный, чёрные поля обрезаны в самом файле"
+    carries_number: false
+    number_dropped: false
+    divider_tag: "3 рабочих случая · 2 провала"
+    bucket: false
+    timing_min: 0.4
 
-  # ─── Часть 2. GD = оптимизационный ML ≠ генеративный AI (15 мин) ───
+  - id: s09
+    file: slides/s09-base-requirement-as-contract.md
+    section: "Фаза ①. Требования и концепт"
+    type: schema_matrix
+    title: "База фазы: требование, случай загружения, допуск, сертификация"
+    assertion: "Четыре понятия, без которых провал этой фазы не формулируется: требование — контракт, а не текст; случай загружения — выбор; допуск — решение; сертификация — ограничение сверху"
+    chapter_ref: "§1.1 + §1.2 + §1.3 + §1.4 [for-slide-s07, s08 — слито в один слайд базы]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f1-ru-nanosoft-nsr-specification.png"
+      source: "«Нанософт», публикация о модулях NSR Specification"
+      shows: "нормативное требование, переведённое в машиночитаемый вид — требование как объект, а не как абзац"
+      registry_note: "изображение лежит на диске, но в записи реестра поле image не заполнено — единственный такой случай из 55"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "«Нанософт» не приводит ни одной количественной метрики (скорость, полнота поиска, объём обработанного) — в реестре помечено [VFY]. На слайде только механизм"
+    bucket: false
+    timing_min: 1.5
+
   - id: s10
-    file: slides/s10-terminology-trap.md
+    file: slides/s10-what-ai-does-here.md
+    section: "Фаза ①. Требования и концепт"
     type: assertion_visual
-    duration_min: 2.5
-    assertion: "«AI generates the design» — маркетинговая подмена: под капотом детерминированный оптимизатор решает поставленную инженером задачу, а не порождающая модель."
-    learning_goal: "Терминологическая ловушка (FAILURE/judgment): спрашивать «какой это вид ИИ» до доверия"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§2.1 — Терминологическая ловушка"
-    references: [autodesk-fusion-blog-topopt]
-    visual:
-      pattern: comparison
-      primary: "Две колонки-контраст в Ocean rounded box: «Маркетинг говорит: AI generates the design» vs «Что на самом деле: детерминированный оптимизатор решает заданную инженером задачу»; gold-выделение урока внизу"
+    title: "Что искусственный интеллект в этой фазе действительно умеет"
+    assertion: "Разбор объёмных нормативов, сведение требований из разнородной документации и патентный поиск — работа с текстом, а не с физикой"
+    chapter_ref: "§1.5 + §1.5a [for-slide-s09]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f1-ru-oak-tflex-rm-labse.png"
+      source: "https://www.tflex.ru/about/publications/detail/index.php?ID=5268"
+      shows: "интерфейс управления требованиями: таблица сравнения с коэффициентом подобия 0–0,98 и подсвеченными расхождениями формулировок"
+    media_extra:
+      - kind: evidence
+        path: "assets/screenshots/f1-space-ecss-requirements-rag.png"
+        source: "https://arxiv.org/html/2507.07689"
+        shows: "схема конвейера: стандарты + документ миссии → сгенерированные требования"
+    carries_number: true
+    number_dropped: true
+    number_dropped_reason: "порог подобия 0,8 остаётся — он виден на самом свидетельстве. Снята вендорская формулировка «читает текст на 150% больше стандартного»: смысл метрики в публикации не раскрыт, знаменателя нет"
+    tools_2026: "большие языковые модели общего назначения; российский контур — модули управления требованиями; патентный поиск — вендоры уточнить в день лекции"
+    bucket: false
+    timing_min: 1.3
 
   - id: s11
-    file: slides/s11-classical-pedigree.md
-    type: assertion_visual
-    duration_min: 3.8
-    assertion: "Топологическая оптимизация — это градиентный спуск, двигающий не веса сети, а плотность материала, минимизируя массу при известном из сопромата ограничении σ_vM ≤ [σ]."
-    learning_goal: "Классическая родословная от ИЗВЕСТНОГО (сопромат + градиентный спуск из лекции 2) → SIMP; KKT/Лагранж только name-drop"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§2.2 — Классическая родословная: от известного к SIMP; §2.3 — KKT (name-drop)"
-    references: [michell-1904, cauchy-1847, bendsoe-kikuchi-1988, bendsoe-1989-simp]
-    visual:
-      pattern: schema_timeline
-      primary: "Горизонтальная родословная-timeline: «известно из сопромата: недогружен → можно убрать» → Мичелл 1904 (интуиция) → Коши 1847 / градиентный спуск из лекции 2 → Бендсё–Кикучи 1988 → SIMP 1989. Em-dash подписи, single-line. KKT — мелкая сноска «формальное условие оптимума, детали — в главе». Вывод-плашка: «сходимость к оптимуму, не сэмпл из распределения»"
+    file: slides/s11-successes-with-baseline.md
+    section: "Фаза ①. Требования и концепт"
+    type: case_study
+    title: "Успехи с названной базой"
+    assertion: "Там, где база названа, выигрыш настоящий: извлечение рисковых пунктов из подрядной документации даёт 92% против 70% у ручной выборки тех же инженеров — но два пилота из реестра так и остались без подтверждённого эффекта"
+    chapter_ref: "§1.6 + §1.7 + §1.8 [for-slide-s10, s11 — слито]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f1-epc-nlp-risk-clause-extraction-evidence.png"
+      source: "https://doi.org/10.3390/en14154632"
+      shows: "рисунок 8 статьи — реальный вывод модуля на тестовом контракте: частоты найденных рисковых меток, облако терминов, подсвеченный размеченный текст"
+    carries_number: true
+    number_dropped: false
+    number_note: "второе число слайда — 750 документов за 3 недели против 4–5 в месяц вручную (клиентский кейс консультанта) — своего изображения не имеет; на слайде стоит с названным источником, а свидетельство под слайдом доказывает первое утверждение"
+    bucket: false
+    timing_min: 1.5
 
   - id: s12
-    file: slides/s12-industrial-cases.md
+    file: slides/s12-limits-norm-is-never-approximately.md
+    section: "Фаза ①. Требования и концепт"
     type: assertion_visual
-    duration_min: 3
-    assertion: "GM seat bracket и Airbus bionic partition: радикальное снижение массы получено численной оптимизацией и перебором, а не диффузионной моделью."
-    learning_goal: "Реальные кейсы — вид ИИ = оптимизация+перебор, НЕ diffusion; cascade: ≤3 числа / ≤4 названия"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§2.4 — Реальные промышленные кейсы"
-    references: [autodesk-gm-bracket, airbus-bionic-partition]
-    visual:
-      pattern: matrix
-      primary: "2 кейс-карточки в Ocean rounded box: GM seat bracket (8→1 деталь, масса −~40%) + Airbus bionic partition (масса −~45%, Scalmalloy). По ≤3 числа на карточку; ярлык вида ИИ «оптимизация + перебор» на каждой; иконки Lucide"
+    protected: true
+    title: "Граница метода: норматив не бывает «примерно»"
+    assertion: "Модель не содержит физического закона, и точность её разбора рушится от переформулировки условия, а не от его усложнения — на бенчмарке инженерных задач отдельные модели теряют до 6,6 процентных пункта на малом возмущении формулировки"
+    chapter_ref: "§1.9 + §1.11 [for-slide-s13]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f1-fail-engibench-llm-engineering-reasoning.png"
+      source: "https://arxiv.org/abs/2509.17677"
+      shows: "тепловая карта точности из статьи: исходная против возмущённой формулировки по 15 моделям и 3 категориям задач — падение видно глазом"
+    carries_number: true
+    number_dropped: false
+    bucket: true
+    bucket_role: "границы метода, фаза ①"
+    verify_day_of: true
+    timing_min: 1.7
 
   - id: s13
-    file: slides/s13-russia-honest.md
-    type: assertion_visual
-    duration_min: 2.8
-    assertion: "В России APM FEM в КОМПАС-3D — это детерминированный SIMP, а не AI: та же терминологическая ловушка на отечественном инструменте."
-    learning_goal: "Россия (honest): достижения ОКБ Сухого + подмена понятий в РФ-маркетинге + честный пробел"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§2.5 — Россия: честная картина"
-    references: [okb-sukhoi-bracket-tass, askon-apm-fem]
-    visual:
-      pattern: matrix
-      primary: "3 honest-карточки в Ocean rounded box: «Реальные достижения» (ОКБ Сухого — кронштейн Су-57 ~на ¼ легче, LPBF) · «Подмена понятий» (APM FEM = детерминированный SIMP, не AI; C3D-ядро — стратегический актив) · «Где честно отстаём» (зрелого AI-генеративного движка уровня Fusion почти нет). Без точного числа APM FEM"
+    file: slides/s13-failure-hallucinated-references.md
+    section: "Фаза ①. Требования и концепт"
+    type: case_study
+    protected: true
+    title: "Провал фазы: выдуманные ссылки в отчёте для государственного заказчика"
+    assertion: "Около двадцати выдуманных ссылок и неверно приписанных цитат попали в итоговый отчёт по контракту на A$440 тысяч и были найдены сторонним учёным, а не заказчиком и не исполнителем"
+    chapter_ref: "§1.10 [for-slide-s12]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f1-fail-deloitte-ai-hallucinated-compliance-report.png"
+      source: "https://web.archive.org/web/20251125121405/https://www.dewr.gov.au/download/17099/..."
+      shows: "страница 205 самого отчёта — приложение со списком литературы, в котором и стояли выдуманные записи"
+    carries_number: true
+    number_dropped: true
+    number_dropped_reason: "сумма возврата источниками не раскрыта — на слайде говорится прямо, что известна цена контракта, а не размер возврата. A$440 тыс. подписано как ЦЕНА КОНТРАКТА, не как возврат"
+    bucket: true
+    bucket_role: "провал искусственного интеллекта по теме фазы ①"
+    timing_min: 1.8
 
   - id: s14
-    file: slides/s14-section2-failure.md
+    file: slides/s14-the-fabricated-thing-is-the-baseline.md
+    section: "Фаза ①. Требования и концепт"
     type: assertion_visual
-    duration_min: 2.9
-    assertion: "Главный риск топологической оптимизации — не «галлюцинация», а garbage-in → optimal garbage: безупречный оптимум под неполно заданную постановку."
-    learning_goal: "Провал раздела (FAILURE): неполные ограничения + неизготовимость + альтернатива (параметрика + ручная топ-оптимизация)"
-    learning_outcomes: [LO2, LO7]
-    chapter_ref: "§2.6 — Провал раздела: garbage-in → optimal garbage"
-    references: [isicad-generative-ru, mcgan-2024]
-    visual:
-      pattern: schema_pipeline
-      primary: "Pipeline-схема «Неполная постановка → детерминированный оптимизатор → математически безупречная, инженерно непригодная форма» (RIGHT_ARROW); рядом callout «неизготовимость литьём/ЧПУ» + gold-плашка альтернативы «классическая параметрика + ручная топ-оптимизация под технологичность»"
+    protected: true
+    title: "Выдумывается не достижение, а его база"
+    assertion: "Семь пойманных наборов чисел за одну эту работу — и ни в одном не выдумано само достижение: выдуман знаменатель, точка отсчёта, то, с чем сравнивают"
+    chapter_ref: "§1.13 + §1.12 [слайд из служебного раздела плана; маркера в главе нет]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f1-fail-llm-statics-load-calculations.png"
+      source: "https://arxiv.org/abs/2502.00562"
+      shows: "рисунок 6 статьи — точность моделей по семи стилям постановки против чёрной линии среднего балла студентов; эта линия и есть база, и без неё числа моделей ничего не значат"
+    carries_number: true
+    number_dropped: false
+    number_note: "база 75% (средний балл студентов) — главное число слайда, и оно взято ровно потому, что это база, а не достижение"
+    bucket: true
+    bucket_role: "находка этой работы: механизм, которым правдоподобная ложь попадает в инженерный документ"
+    timing_min: 1.5
 
-  # ─── Section divider (3) ───
   - id: s15
-    file: slides/s15-section3-divider.md
-    type: section_divider
-    duration_min: 0.3
-    assertion: "Часть 3 — ИИ ускоряет счёт, не заменяет физику"
-    learning_goal: "Visual divider — переход в часть суррогата/PINN"
-    learning_outcomes: [LO2]
-    chapter_ref: "frontmatter"
-    references: []
-    visual:
-      pattern: section_divider_with_progress
-      primary: "Большое «3» + title + 1-фраза-фрейм + 7-card progress bar с gold-подсветкой текущей части"
-
-  # ─── Часть 3. Surrogate/PINN: ускоряет счёт, не заменяет физику (12 мин) ───
-  - id: s16
-    file: slides/s16-known-to-surrogate.md
+    file: slides/s15-delay-phase1-cheap-fix-late-discovery.md
+    section: "Фаза ①. Требования и концепт"
     type: assertion_visual
-    duration_min: 3
-    assertion: "КЭ-анализ решает уравнения равновесия на сетке; суррогат не решает их, а угадывает поле напряжений по тысячам прошлых расчётов."
-    learning_goal: "От ИЗВЕСТНОГО КЭ-анализа к суррогату; Галёркин/K·u=f — только одной фразой (вывод — в главе)"
-    learning_outcomes: [LO2]
-    chapter_ref: "§3.1 — От известного КЭ-анализа к суррогату; §3.2 — слабая форма (фраза)"
-    references: [turner-clough-1956]
-    visual:
-      pattern: comparison
-      primary: "Две колонки в Ocean rounded box: «КЭ-решатель: сетка → решает K·u=f → поле напряжений (прослеживаемо)» vs «Суррогат: вход → выучил отображение на тысячах расчётов → ответ мгновенно, НЕ решая уравнение». Подпись: «под капотом — система уравнений равновесия; суррогат её не решает»"
+    title: "Задержка фазы ①: большая при дешёвой правке"
+    assertion: "Ошибку в требовании вскрывают на приёмке, когда правка ещё стоит абзаца, — и именно это рассогласование делает фазу опасной; в разработке у неё есть близнец: неоднозначное требование вскрывается на приёмке, не на сборке"
+    chapter_ref: "§1.14 + §1.15 [for-slide-s14]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f1-energy-nuclear-licensing-llm.png"
+      source: "https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf"
+      shows: "интерфейс инструмента разрешительной документации из официального отчёта лаборатории — 208-страничный черновик главы за сутки против четырёх-шести недель командой людей"
+    carries_number: true
+    number_dropped: false
+    number_note: "контрфактуал 4–6 недель назван в первоисточнике. Обязательная оговорка на слайде: единичный пилотный прогон без формальной оценки качества — то есть прибор, который узнает о качестве, ещё не сработал"
+    transfer_to_software: "строка переноса, без своего слайда (потолок на ИТ-материал)"
+    bucket: false
+    timing_min: 1.3
+
+  # ═════════ ФАЗА ② — МОДЕЛЬ (9 слайдов, 11 мин) ═════════
+
+  - id: s16
+    file: slides/s16-divider-phase2.md
+    section: "Фаза ②. Модель"
+    type: section_divider
+    title: "Фаза ②. Модель"
+    assertion: "Прибор здесь есть и он быстр — но проверяет построенное против прежнего замысла, поэтому молчит"
+    chapter_ref: "Раздел 2, вводная"
+    media:
+      kind: texture
+      path: "assets/screenshots/f2-ru-nornickel-generative-design-buildings.jpg"
+      source: "https://commons.wikimedia.org/wiki/File:Norilsk_Nickel_plant_in_Monchegorsk.jpg"
+      shows: "промышленная площадка — настоящий завод компании, чей кейс разбирается в фазе"
+    carries_number: false
+    number_dropped: false
+    divider_tag: "4 рабочих случая · 2 провала"
+    bucket: false
+    timing_min: 0.4
 
   - id: s17
-    file: slides/s17-state-2026.md
-    type: data_chart
-    duration_min: 2.5
-    assertion: "К 2026 крупные вендоры превратили суррогаты в продукт; заявленные ускорения «до N×» — верхняя граница на узком классе задач, не типичное."
-    learning_goal: "Состояние 2026 (диапазоны, критическое чтение чисел); cascade: ≤3–4 названия"
-    learning_outcomes: [LO2]
-    chapter_ref: "§3.3 — Состояние 2026: что предлагает рынок"
-    references: [ansys-simai-2026, altair-physicsai-2026, nvidia-physicsnemo]
-    visual:
-      pattern: matrix
-      primary: "3–4 продукт-карточки в Ocean rounded box (Ansys SimAI · Altair PhysicsAI · NVIDIA PhysicsNeMo) с ускорением как «до ~10²–10³×»; gold-плашка-caveat «N× — верхняя граница на выгодном частном случае; стоимость обучающего архива в ROI не входит»"
+    file: slides/s17-base-parametric-model-and-design-intent.md
+    section: "Фаза ②. Модель"
+    type: schema_matrix
+    title: "База: параметрическая модель, замысел конструктора, допуск и посадка"
+    assertion: "Модель несёт не форму, а замысел — порядок построения и то, что от чего зависит; допуск здесь решение конструктора, а посадка — пара решений, и ни то ни другое из геометрии не читается"
+    chapter_ref: "§2.1 + §2.2 [for-slide-s15, s16 — слито]"
+    media: {kind: none, reason: "схема дерева построения и пары «вал — отверстие»; изображения под учебное определение в библиотеке нет"}
+    carries_number: false
+    number_dropped: false
+    bucket: false
+    timing_min: 1.3
 
   - id: s18
-    file: slides/s18-pinn-hype-vs-reality.md
+    file: slides/s18-generative-design-is-topology-optimization.md
+    section: "Фаза ②. Модель"
     type: assertion_visual
-    duration_min: 3.3
-    assertion: "PINN сглаживает резкие переходы: у концентратора напряжений (известен из сопромата) он «размазывает» пик и выдаёт заниженное — наихудший тип ошибки в расчёте на прочность."
-    learning_goal: "PINN: хайп vs реальность (FAILURE/limitation) — спектральный сдвиг у концентратора; где реально полезен"
-    learning_outcomes: [LO2]
-    chapter_ref: "§3.4 — PINN: хайп против реальности"
-    references: [pinn-flaws-sciencedirect-2025, pinn-vs-fem-oxford]
-    visual:
-      pattern: assertion_visual
-      primary: "Иллюстрация-эскиз: реальный острый пик напряжения у выточки/отверстия (истинная кривая) vs сглаженная «размазанная» кривая PINN с заниженным пиком, gold-маркер на опасном занижении. Справа: «где PINN полезен» — разреженные данные, обратные задачи, сложная геометрия (НЕ замена FEM/CFD)"
+    title: "Генеративный дизайн — это топологическая оптимизация"
+    assertion: "Инструмент решает заданную задачу минимизации при заданных ограничениях: форма проступает из заготовки шаг за шагом, и каждый шаг — счёт, а не догадка"
+    chapter_ref: "§2.3 + §2.3a [for-slide-s17]"
+    media:
+      kind: video
+      path: "assets/video/f2-topology-optimization.mp4"
+      poster: "assets/video/f2-topology-optimization-poster.png"
+      source: "https://upload.wikimedia.org/wikipedia/commons/2/24/3D_Topology_Optimization_with_Internal_Contact.webm"
+      licence: "CC0 1.0 — полностью открыто"
+      duration_s: 17.5
+      shows: "форма меняется итерация за итерацией, проступает отверстие"
+      honest_note: "исходник 8,8 с, зациклен вдвое — это запись факта, а не выдача за найденное"
+    carries_number: false
+    number_dropped: false
+    lens: "решает заданное уравнение"
+    tools_2026: "вендор-режим, не вендор-бренд: генеративный дизайн в системах среднего класса; копайлоты поверх тяжёлых систем проектирования; слой «текст → модель» незрелый"
+    bucket: false
+    timing_min: 1.3
 
   - id: s19
-    file: slides/s19-why-surrogate-criterion.md
+    file: slides/s19-terminology-trap.md
+    section: "Фаза ②. Модель"
     type: assertion_visual
-    duration_min: 2.6
-    assertion: "Суррогат ускоряет перебор сотен вариантов на этапе поиска; финал по отобранным кандидатам считает аттестованный детерминированный решатель."
-    learning_goal: "Зачем тогда суррогат + критерий применимости (молчаливая ошибка вне домена) + Россия; cascade: ≤3 числа / ≤4 названия"
-    learning_outcomes: [LO2]
-    chapter_ref: "§3.5 — Зачем тогда суррогат: критерий применимости и Россия"
-    references: [logos-rosatom, cml-bench-spbpu]
-    visual:
-      pattern: schema_pipeline
-      primary: "Pipeline «сотни вариантов → суррогат отсеивает быстро → 5–10 кандидатов → аттестованный решатель считает финал» (RIGHT_ARROW); gold-плашка-критерий «суррогат валиден только в обучающем домене; экстраполяция = молчаливая ошибка». Россия: «Логос» + CML-Bench одной строкой"
+    title: "Терминологическая ловушка: нейросети здесь нет"
+    assertion: "Слово «генеративный» в названии инструмента и слово «генеративный» в названии нейросети обозначают разные вещи, и на этой подмене строится половина отраслевых заявлений"
+    chapter_ref: "§2.4 [for-slide-s18]"
+    media:
+      kind: texture
+      path: "assets/screenshots/f2-ru-severstal-proekt-ai-revizor.jpg"
+      source: "https://cio.osp.ru/news/160926-Severstal-Proekt-vnedril-II-na-vseh-etapah-proektirovaniya"
+      shows: "металлоконструкции промышленной стройплощадки — иллюстрация к публикации, где не раскрыто, обученная ли это модель или детерминированная проверка правил"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "сняты самоотчётные проценты российского кейса генеративного проектирования зданий (задания быстрее на 83%, цифровая модель на 80%): внутренние данные компании, независимым аудитом не подтверждены, изображения-свидетельства нет, а под фактурой они читались бы как доказанные"
+    bucket: false
+    bucket_note: "кандидат в бакет при строгой переклассификации — в заявленные 23 не включён, чтобы не завышать долю"
+    timing_min: 1.5
 
-  # ─── Section divider (4) ───
   - id: s20
-    file: slides/s20-section4-divider.md
-    type: section_divider
-    duration_min: 0.3
-    assertion: "Часть 4 — Где галлюцинация стоит дорого"
-    learning_goal: "Visual divider — переход в часть генеративного AI/LLM"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "frontmatter"
-    references: []
-    visual:
-      pattern: section_divider_with_progress
-      primary: "Большое «4» + title + 1-фраза-фрейм + 7-card progress bar; 1-фраза-фрейм отсылает к фундаменту: genAI не содержит физического закона"
+    file: slides/s20-copilots-and-text-to-cad.md
+    section: "Фаза ②. Модель"
+    type: case_study
+    title: "Копайлоты поверх систем проектирования и генерация модели по описанию"
+    assertion: "Языковой агент над программным интерфейсом системы проектирования уверенно предлагает вызовы, которых в этой версии интерфейса нет, — и процесс падает или вешает лицензию"
+    chapter_ref: "§2.5 [for-slide-s19]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f2-ru-tflex-llm-agent-hallucination.png"
+      source: "https://habr.com/ru/articles/1041530/"
+      shows: "кадр интерфейса системы проектирования из самого отчёта интегратора: чертёж слева, трёхмерная модель справа"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "первоисточник (собственный отчёт интегратора) количественных показателей не приводит вовсе — сбой задокументирован поимённо, доля сбоев нет"
+    known_gap: "утверждение про границу применимости «текст → трёхмерная модель» остаётся БЕЗ источника. Подгонять под него замер бытовых вычислений запрещено планом; либо находится отдельный источник, либо тезис снимается"
+    bucket: false
+    timing_min: 1.3
 
-  # ─── Часть 4. Генеративный AI и LLM в CAD: цена галлюцинации (12 мин) ───
   - id: s21
-    file: slides/s21-landscape-2026.md
-    type: assertion_visual
-    duration_min: 2.8
-    assertion: "Зрелое — это LLM как интерфейс к детерминированным операциям; генерация геометрии по тексту в 2026 — концепт и ранняя бета."
-    learning_goal: "Ландшафт 2026 (маркетинг vs зрелость); cascade: ≤3 числа / ≤4 названия; Autodesk-цитату не дословно"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§4.2 — Ландшафт 2026: маркетинг против зрелости"
-    references: [autodesk-bernini, autodesk-neural-cad]
-    visual:
-      pattern: comparison
-      primary: "Две колонки-зрелость в Ocean rounded box: «Зрелый слой: LLM-копайлоты как интерфейс» (Autodesk Assistant, Siemens Design Copilot) vs «Незрелый слой: text-to-CAD / нейро-CAD» (Zoo.dev, Bernini — сам вендор пометил «strictly experimental»). gold-выделение vendor-самооценки Bernini"
+    file: slides/s21-brackets-with-baseline.md
+    section: "Фаза ②. Модель"
+    type: case_study
+    title: "Два кронштейна с названной базой"
+    assertion: "918 граммов стали превратились в 326 граммов титана при сохранённой жёсткости — минус 64%, и первый прогон той же оптимизации был отвергнут из-за ошибок в краевых условиях"
+    chapter_ref: "§2.6 [for-slide-s20]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/f2-aero-a320-hinge.png"
+      source: "https://www.topology-opt.com/2011/05/additive-layer-manufactured-alm-aerospace-part/"
+      shows: "кадр постпроцессора расчёта — поле напряжений оптимизированной петли навески"
+      quality_note: "654x382 — родной полный размер файла на первоисточнике, крупнее не существует (проверено, апскейл не делался)"
+    media_extra:
+      - kind: evidence
+        path: "assets/screenshots/f2-aero-ge-bracket.png"
+        source: "http://nimbusvault.net/publications/koala/inimpact/papers/sdm14-048.pdf"
+        shows: "рисунок 4 независимого академического разбора того же конкурса: результат топологической оптимизации и расчёт с зонами высоких напряжений"
+    carries_number: true
+    number_dropped: false
+    number_note: "три числа с базой: 918 → 326 г (−64%); 8 деталей в одну при −40% массы и +20% жёсткости; −70% массы в открытом конкурсе (абсолютных значений первоисточник не даёт, и это сказано). Счёт классов: топологическая оптимизация — 3 кейса, лимит плана исчерпан"
+    bucket: false
+    timing_min: 1.5
 
   - id: s22
-    file: slides/s22-llm-pattern.md
+    file: slides/s22-limits-plans-the-calculation-does-not-do-it.md
+    section: "Фаза ②. Модель"
     type: assertion_visual
-    duration_min: 2.7
-    assertion: "LLM хорошо генерирует черновик технического текста с точной терминологией формы — но фактическое наполнение подлежит обязательной сверке инженера."
-    learning_goal: "Паттерн LLM: где полезен (черновик под обязательную проверку); демо-структура промпта"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§4.3 — Паттерн: где LLM полезен"
-    references: []
-    visual:
-      pattern: schema_pipeline
-      primary: "Pipeline «промпт с точной терминологией формы → LLM → черновик пояснительной записки/ТУ → ОБЯЗАТЕЛЬНАЯ верификация инженером по первоисточнику» (RIGHT_ARROW); gold-плашка границы: «правильная форма + потенциально неверное содержание»"
+    protected: true
+    title: "Граница метода: модель планирует вычисление, но не выполняет его"
+    assertion: "Языковая модель почти никогда не говорит «не знаю» — она отвечает близко и неверно в последних значащих цифрах, а там, где есть допуск, «почти верно» равно «неверно», и по самому ответу не видно, какой у вас случай"
+    chapter_ref: "§2.7 [for-slide-s21]"
+    media: {kind: none, reason: "свидетельства под структуру ошибок замера в библиотеке нет; фактура под процентами была бы ровно тем, чему лекция учит не поддаваться"}
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "структура ошибок замера бытовых вычислений (35% — округление и точность, 33% — арифметика, 0,1% — выдумки; верхняя граница 70–74%) снята с видимого слоя: изображения-свидетельства нет. Числа уходят в заметки к слайду вместе с четырьмя запретами подачи из плана — не называть замер инженерным бенчмарком, не привязывать к генерации моделей и чертежей, не произносить «каждая третья деталь», не называть протестированные модели флагманами"
+    bucket: true
+    bucket_role: "границы метода, фаза ②"
+    media_wanted: "таблица структуры ошибок из первоисточника замера — добыть к рендеру, тогда числа вернутся на видимый слой"
+    timing_min: 1.5
 
   - id: s23
-    file: slides/s23-antipattern-mars.md
-    type: assertion_visual
-    duration_min: 3.5
-    assertion: "Mars Climate Orbiter: $327 млн потеряны из-за непроверенного рассогласования единиц на стыке систем — LLM в проекте это ровно такой «стык систем»."
-    learning_goal: "Антипаттерн LLM + исторические провалы (FAILURE-ядро); Mars ВЕДУЩИЙ, Gimli/Hyatt — строкой (cascade)"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§4.4 — Антипаттерн и исторические провалы: Mars Climate Orbiter и его братья"
-    references: [nasa-mco-mishap-1999, gimli-glider, hyatt-regency]
-    visual:
-      pattern: assertion_visual
-      primary: "Доминирующий блок Mars Climate Orbiter в Ocean rounded box: фунт-сила↔Н, расхождение ×4,45, $327 млн, «каждый предполагал, что проверит другой» → проекция «LLM = такой стык систем, уверенно путает единицы». Внизу одной строкой каждый: Gimli Glider (неверный коэф. пересчёта топлива) · Hyatt Regency (изменение узла без пересчёта). Доказательная база — на следующем слайде"
+    file: slides/s23-garbage-in-optimal-garbage.md
+    section: "Фаза ②. Модель"
+    type: case_study
+    protected: true
+    title: "Провал фазы: мусор на входе — оптимальный мусор на выходе"
+    assertion: "Оптимизатор честно выполняет неполную постановку: пропущенный случай загружения не вызывает ошибки, он даёт правильно посчитанную деталь, которая сломается по той нагрузке, которую забыли задать"
+    chapter_ref: "§2.8 [for-slide-s22]"
+    media: {kind: none, reason: "медиа не хватило: свидетельства под этот механизм в библиотеке нет"}
+    carries_number: false
+    number_dropped: false
+    bucket: true
+    bucket_role: "провал искусственного интеллекта по теме фазы ②"
+    media_wanted: "кадр расчёта с пропущенным случаем загружения — пара «что задали / что сломалось»; или снимок места разрушения детали, спроектированной по неполной постановке"
+    timing_min: 1.2
 
   - id: s24
-    file: slides/s24-benchmarks-lesson.md
-    type: data_chart
-    duration_min: 2.7
-    assertion: "На реальных инженерных расчётах сильнейшие модели ошибаются примерно у трети–половины задач — «уверенно ошибается» опаснее, чем «не знает»."
-    learning_goal: "Бенчмарки + выученный урок (отдельно от катастроф — cascade s24); LLM не источник истины по нормам/числам"
-    learning_outcomes: [LO1, LO7]
-    chapter_ref: "§4.5 — Бенчмарки и выученный урок"
-    references: [orca-benchmark-2025, engibench-2025, aerospace-llm-2025]
-    visual:
-      pattern: data_chart
-      primary: "Bar/range chart: ORCA ~45–63% точности (5 SOTA-моделей, диапазон) + EngiBench падение при перефразировке + аэрокосмический кейс (рекомендация нарушала 3 стандарта сразу). gold-выделение урока: «LLM — не источник истины по маркам/ГОСТ/допускам; независимая верификация на каждом интерфейсе с ИИ»"
-
-  # ─── Section divider (5) ───
-  - id: s25
-    file: slides/s25-section5-divider.md
-    type: section_divider
-    duration_min: 0.3
-    assertion: "Часть 5 — Когда сказать ИИ «нет»"
-    learning_goal: "Visual divider — переход в часть критериев неприменимости и ответственности"
-    learning_outcomes: [LO2, LO7]
-    chapter_ref: "frontmatter"
-    references: []
-    visual:
-      pattern: section_divider_with_progress
-      primary: "Большое «5» + title + 1-фраза-фрейм + 7-card progress bar с gold-подсветкой текущей части"
-
-  # ─── Часть 5. Где ИИ не нужен/не применим + ответственность (12 мин) ───
-  - id: s26
-    file: slides/s26-criteria-table.md
+    file: slides/s24-delay-phase2-the-instrument-is-blind.md
+    section: "Фаза ②. Модель"
     type: assertion_visual
-    duration_min: 3.8
-    assertion: "Чем выше детерминированность задачи и цена ошибки, тем меньше в ней места вероятностному ИИ — для каждого критерия есть более правильный инструмент."
-    learning_goal: "Критерии неприменимости + правильный инструмент (judgment-ядро, таблица)"
-    learning_outcomes: [LO2, LO7]
-    chapter_ref: "§5.1 — Критерии неприменимости и правильный инструмент"
-    references: [vonmises-1913, gost-eskd]
-    visual:
-      pattern: schema_matrix
-      primary: "Таблица-критерии в Ocean rounded box: строки = критерии (сертификационный расчёт · коэф. запаса · нормоконтроль ГОСТ · юр. ответственность · есть точный решатель · безопасность жизни · единицы на стыке · изменение силовой схемы) × 2 колонки (Почему вероятностный ИИ не годится · Более правильный инструмент). Fill ≥75%, single-line cells, иконки per строка"
+    title: "Задержка фазы ②: прибор есть, и он слеп"
+    assertion: "Нулевая задержка при нулевой чувствительности — проверка проходит за секунды, потому что проверяет построенное против прежнего замысла; в разработке это правка от модели, которая компилируется и проходит тесты, кодирующие прежний замысел"
+    chapter_ref: "§2.9 + §2.11 [for-slide-s23]"
+    media:
+      kind: evidence
+      path: "assets/screenshots/e-f2-ge-proml-ideas-blade.png"
+      source: "https://www.ge.com/news/press-releases/ge-integrating-ai-to-enable-performance-informed-gas-turbine-inverse-design"
+      shows: "визуализация поля течения рядом с трёхмерной моделью лопатки — расчёт, которым проверяют расчёт"
+    carries_number: false
+    number_dropped: true
+    number_dropped_reason: "точность прямой модели >90% на 231 точном и 249 грубых расчётах относится к обратному проектированию лопатки, а не к утверждению этого слайда; число остаётся в заметках"
+    transfer_to_software: "строка переноса, без своего слайда"
+    bucket: false
+    timing_min: 1.0
 
-  - id: s27
-    file: slides/s27-russia-norms.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "В России границы ИИ-геометрии конкретны: барьер ЕСКД, аттестация Ростехнадзора, 187-ФЗ/58-ФЗ (облако vs on-premise), машина не субъект авторского права."
-    learning_goal: "Россия — нормативные границы; cascade: ≤3 числа / ≤4 названия"
-    learning_outcomes: [LO2, LO7]
-    chapter_ref: "§5.2 — Россия: нормативные границы"
-    references: [eskd-gost, apm-structure3d-rostech, fz-187-kii]
-    visual:
-      pattern: matrix
-      primary: "4 граница-карточки в Ocean rounded box: «Барьер ЕСКД» (выращенная геометрия не ложится на 2D-чертёж) · «Аттестация» (APM Structure3D — аттестат Ростехнадзора; без аттестованной верификации не допускается) · «187-ФЗ/58-ФЗ» (облако vs on-premise; лицензионная блокировка как риск) · «Право/IP» (машина не субъект права РФ). Иконки Lucide per карточка"
-
-  - id: s28
-    file: slides/s28-human-vs-ai-triz.md
-    type: assertion_visual
-    duration_min: 2.9
-    assertion: "AI генерирует форму — человек отвечает, верифицирует и изобретает функцию; ТРИЗ формализует изобретение, оптимизатор лишь распределяет материал."
-    learning_goal: "Человек vs AI (подпись = деонтология, не делегируется) + ТРИЗ-контраст"
-    learning_outcomes: [LO2, LO7]
-    chapter_ref: "§5.3 — Человек против AI и контраст с ТРИЗ"
-    references: [altshuller-triz-1946]
-    visual:
-      pattern: comparison
-      primary: "Две колонки в Ocean rounded box: «AI: предлагает форму при фиксированной функции» vs «Человек: задаёт ограничения, ОТВЕЧАЕТ (подпись = деонтология), изобретает функцию». Под ними ТРИЗ-контраст: «ТРИЗ (Альтшуллер 1946) формализует изобретение — уровень выше оптимизатора формы». gold-плашка-формула «AI генерирует — человек отвечает, верифицирует и изобретает функцию»"
-
-  # ─── Section divider (6) ───
-  - id: s29
-    file: slides/s29-section6-divider.md
-    type: section_divider
-    duration_min: 0.3
-    assertion: "Часть 6 — Синтез: правило решения на конкретной задаче"
-    learning_goal: "Visual divider — переход в синтезирующую часть"
-    learning_outcomes: [LO1, LO2, LO7]
-    chapter_ref: "frontmatter"
-    references: []
-    visual:
-      pattern: section_divider_with_progress
-      primary: "Большое «6» + title + 1-фраза-фрейм + 7-card progress bar с gold-подсветкой текущей части"
-
-  # ─── Часть 6. Синтез + Бауманка + Q&A (6 мин) ───
-  - id: s30
-    file: slides/s30-worked-decision.md
-    type: assertion_visual
-    duration_min: 2.4
-    assertion: "Одна задача — облегчить кронштейн — даёт разные обоснованные ответы для серийной фрезеровки и для аддитива, проведённая по трём вопросам-якорям."
-    learning_goal: "Worked decision (измеримый LO7): задача → дерево по 3 вопросам → обоснованный класс + почему НЕ другие"
-    learning_outcomes: [LO1, LO2, LO7]
-    chapter_ref: "§6.1 — Worked decision: облегчить кронштейн"
-    references: []
-    visual:
-      pattern: schema_pipeline
-      primary: "Дерево решения: задача «облегчить кронштейн» → разветвление на 2 ветки (а) серийная фрезеровка / (б) аддитив; каждая ветка проходит 3 вопроса-якоря → разный обоснованный вывод (а: параметрика + ручная топ-оптимизация; б: детерминированная топ-оптимизация + финал на решателе). gold-выделение «один вопрос-якорь развёл ответы»"
-
-  - id: s31
-    file: slides/s31-decision-rule-matrix.md
-    type: assertion_visual
-    duration_min: 2.4
-    assertion: "Правило решения — пять вопросов; полная таксономическая матрица шести классов собрана из всех частей; этот спектр — текущая инженерная практика, в том числе в Бауманке."
-    learning_goal: "Правило решения (чек-лист 5 пунктов) + ПОЛНАЯ таксономическая матрица (кристаллизация s06) + Бауманский контекст"
-    learning_outcomes: [LO1, LO2, LO7]
-    chapter_ref: "§6.2 — Правило решения и полная таксономическая матрица"
-    references: []
-    visual:
-      pattern: schema_matrix
-      primary: "Слева — ментальный чек-лист 5 пунктов ВИЗУАЛЬНО ДОМИНИРУЕТ в Ocean rounded box (назови вид → детерм./вероятн.? → что оптимизирует, кто задал ограничения? → есть точный/нормативный инструмент? → кто отвечает?). Справа — компактная полная матрица 6 классов (Природа · Что гарантирует · Зрелость · Кто отвечает), subdued подтверждение, fill ≥75%, single-line. Внизу строка: профильные кафедры и суперкомпьютерные центры технических университетов работают со всем спектром"
-
-  - id: s32
-    file: slides/s32-qa.md
-    type: assertion_visual
-    duration_min: 0.9
-    assertion: "Q&A"
-    learning_goal: "Открытое Q&A с 3 backup-prompts (выделенный слайд, Lec-N-1 паттерн)"
-    learning_outcomes: []
-    chapter_ref: "frontmatter (closing)"
-    references: []
-    visual:
-      pattern: cover_distinct
-      primary: "Крупный «Q&A?» 80pt + иконка `message-circle-question` 96px gold + 3 backup-prompt chips в Ocean rounded box (12pt italic) + subdued course-contact card"
+# Продолжение — `deck-part2.yaml` (s25–s52), `deck-part3.yaml` (s53–s70 + итоги).

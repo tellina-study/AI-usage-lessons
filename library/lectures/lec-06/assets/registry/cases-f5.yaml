@@ -93,7 +93,7 @@ cases:
             source: "https://upload.wikimedia.org/wikipedia/commons/9/9a/B-1_Test_Stand_%2895-625-5%29.jpeg",
             page: "https://commons.wikimedia.org/wiki/File:B-1_Test_Stand_(95-625-5).jpeg",
             shows: "испытательный стенд B-1 для огневых испытаний SSME на Stennis Space Center (NASA, 1995, public domain) — тот же институт и класс инфраструктуры, что и в статье, НЕ точно стенд E-1 из кейса",
-            px: "2560x2048", quality: high, status: acquired, kind: texture}
+            px: "2560x2048", quality: high, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
     verification:
       status: verified
       checked: "число/база (1 системный отказ ТНА на тесте 853, ~130с; 4 отказа датчика, каждый найден ровно ОДНИМ из 4 алгоритмов; ~9 аномалий всего = 1+4+4; one-class SVM ложный пик на старте каждого теста); дата (январь 1996, тест 853); авторство (Schwabacher, Oza, Matthews, NASA Ames/Stennis); что измерялось (телеметрия огневых стендовых испытаний SSME/E-1)"
@@ -147,7 +147,7 @@ cases:
             source: "https://i0.wp.com/spacenews.com/wp-content/uploads/2024/08/abl-staticfire-jul24.jpg",
             page: "https://spacenews.com/fire-fed-by-leaking-engines-destroyed-abl-space-systems-rocket/",
             shows: "реальное фото ракеты RS1 на испытательном стенде во время именно этого огневого испытания в июле 2024 (фото ABL Space Systems, через SpaceNews)",
-            px: "[VFY] точные px не определены — og:image новостного CDN", quality: unknown, status: acquired, kind: evidence}
+            px: "[VFY] точные px не определены — og:image новостного CDN", quality: unknown, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: evidence}
     verification:
       status: verified
       checked: "причинно-следственная связь (кто/что вызвало останов vs кто/что было реальным дефектом); конкретные номера двигателей (10 — останов; 5 и 8 — пожар/дефект); частота 4.5 kHz; таймлайн пожара (0.5с главный режим, 11.5 мин до истощения воды, T+23:24 обрушение)"
@@ -200,7 +200,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Vibration_stand.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Vibration_stand.jpg",
             shows: "электродинамический вибростенд общего вида (Wikimedia Commons) — иллюстрирует класс оборудования, не точно тот стенд/испытание из кейса",
-            px: "3264x2448", quality: medium, status: acquired, kind: texture}
+            px: "3264x2448", quality: medium, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
     verification:
       status: verified
       checked: "документированный реальный случай vs иллюстративный пример; точность цитаты про 500 Гц/tracking filters; точность цитаты про сглаживание/flat results"
@@ -250,7 +250,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/004_Car_dyno_testing_-_new_car_test_of_Opel_Astra_K_at_Opel_factory_in_Gliwice,_Poland.jpg",
             page: "https://commons.wikimedia.org/wiki/Category:Engine_testing",
             shows: "шасси-динамометрический стенд для дорожных/ресурсных испытаний автомобиля (завод Opel, Гливице) — иллюстрирует класс испытания (тестовые записи с дорожного/стендового прогона), не точно тот автомобиль/запись из статьи",
-            px: "5184x3456", quality: high, status: acquired, kind: texture}
+            px: "5184x3456", quality: high, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
     verification:
       status: unresolved
       checked: "F1 93.91%/96.39% (реальные/виртуальные записи); цитаты про fixed threshold mechanism; раздельные доли TPR/FPR — НЕ найдены"
@@ -298,7 +298,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/LGM-30G_Minuteman_III_test_launch.jpg",
             page: "https://commons.wikimedia.org/wiki/File:LGM-30G_Minuteman_III_test_launch.jpg",
             shows: "лётное испытание баллистической ракеты (Wikimedia Commons, US Air Force) — иллюстрирует класс объекта «лётное испытание ракеты с телеметрией», не ту же ракету/испытание из статьи KAIST (конкретный тип ракеты в статье не раскрывается)",
-            px: "[VFY] точные px не проверены напрямую", quality: unknown, status: acquired, kind: texture}
+            px: "[VFY] точные px не проверены напрямую", quality: unknown, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
     image_evidence: {path: "assets/screenshots/f5-aero-missile-sensor-imputation-kaist-evidence.png", kind: evidence,
                      tier: 1, source: "https://pub.mdpi-res.com/sensors/sensors-22-09410/article_deploy/html/images/sensors-22-09410-g011.png",
                      page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9738126/ (Figure 11 — скачано напрямую через MDPI image-CDN pub.mdpi-res.com, MDPI/PMC HTML-страницы блокировали прямой curl/captcha)",
@@ -348,7 +348,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Zylinderkopf_Z22SE.JPG",
             page: "https://commons.wikimedia.org/wiki/Category:Cylinder_heads",
             shows: "алюминиевая головка блока цилиндров автомобильного двигателя (Wikimedia Commons) — иллюстрирует КЛАСС объекта (алюминиевая автомобильная отливка), НЕ кадр самого КТ-контроля и не тот же экземпляр из статьи",
-            px: "3264x2448", quality: medium, status: acquired, kind: texture}
+            px: "3264x2448", quality: medium, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
     image_evidence: {path: "assets/screenshots/f5-auto-ct-casting-net-aluminium-evidence.png", kind: evidence,
                      tier: 1, source: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf",
                      page: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf (Dakak, Bouvet, Gueye, Nguyen, Autret, Fayard, Kaftandjian, «Automation of Non-Destructive Evaluation of Casting Parts based on Computed Tomography and Machine Learning», 12th iCT Conference, Fürth 2023, CC BY 4.0 — скачан напрямую curl)",
@@ -397,7 +397,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Robotic_Welding_Cell.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Robotic_Welding_Cell.jpg",
             shows: "обобщённая роботизированная сварочная ячейка с защитными завесами (Wikimedia Commons) — иллюстрирует класс оборудования, НЕ реальная установка ТВЗ (фото самой установки ТВЗ на момент сбора не найдено — comnews.ru отдаёт только заглушку-лоадер вместо статьи)",
-            px: "[VFY] точные px не проверены напрямую", quality: unknown, status: acquired, kind: texture}
+            px: "[VFY] точные px не проверены напрямую", quality: unknown, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
     verification:
       status: verified
       checked: "цитата гл. сварщика ТМХ Технологии; пропускная способность 12-16 рам/сутки, план 20/сутки"

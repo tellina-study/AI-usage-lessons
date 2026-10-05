@@ -35,10 +35,25 @@ meta:
   outcomes: {успех: 4, провал: 2, смешанный: 1}
   industries_present: [космос, автомобиль, авиация, тяжёлое машиностроение]
   ai_class_counts: {примеры: 5, классический_алгоритм_не_примеры: 2}
-  images_acquired: 7   # все — ступень 2 (Wikimedia Commons) или 3 (пресс-фото), ни одна не
-                        # является кадром ИМЕННО этого кейса, кроме f5-fail-abl-rs1 (реальное
-                        # фото этого огневого испытания) — остальные честно помечены
-                        # kind: texture (класс оборудования/объекта, не сам случай)
+  images_acquired: 13   # ИСПРАВЛЕНО 2026-10-05 (докомплект фото-прохода issue #223): предыдущая
+                        # запись "7" была ЛОЖНОЙ — все 7 image-полей стояли status: acquired, но
+                        # файлов на диске не было (заполнено без скачивания). Статусы сброшены в
+                        # not_acquired, затем передобыто заново с проверкой существования файла
+                        # ПЕРЕД простановкой acquired. Итог нового прохода: 13 файлов на диске —
+                        # 6 evidence (график/снимок, несущий само измерение) + 6 texture (класс
+                        # оборудования) + 1 случай (f5-fail-abl-rs1), где "image" сам evidence
+                        # (реальное фото именно этого испытания) без отдельного texture-поля.
+                        # Evidence-свидетельства: f5-space-nasa (Fig.5 статьи — датчик "залип"
+                        # после 300с, 950x524, quality low по правилу <1000px, апскейл не делался);
+                        # f5-fail-abl-rs1 (реальное пресс-фото испытания, 1920x1080, evidence);
+                        # f5-fail-vibration-shaker (реальный PSD-график с того же сайта-источника,
+                        # 1126x752); f5-auto-dae-adaptive-threshold (Figure 13 статьи — Original
+                        # vs Reconstructed, 1990x1094, добыт через image-CDN pub.mdpi-res.com в
+                        # обход 403 на mdpi.com/doi.org); f5-aero-missile-kaist и
+                        # f5-auto-ct-casting-net — evidence уже были добыты раньше (не трогались).
+                        # Фаза ⑤ целиком (9 кейсов реестра: эти 7 + f5-am-ct-selfhealing +
+                        # s-f5-dlr-thermoacoustic-cryo) теперь имеет ЗНАЧИМО больше порога
+                        # "не менее 2 evidence на фазу" — 6 evidence именно в этом файле.
 
 cases:
 
@@ -93,7 +108,13 @@ cases:
             source: "https://upload.wikimedia.org/wikipedia/commons/9/9a/B-1_Test_Stand_%2895-625-5%29.jpeg",
             page: "https://commons.wikimedia.org/wiki/File:B-1_Test_Stand_(95-625-5).jpeg",
             shows: "испытательный стенд B-1 для огневых испытаний SSME на Stennis Space Center (NASA, 1995, public domain) — тот же институт и класс инфраструктуры, что и в статье, НЕ точно стенд E-1 из кейса",
-            px: "2560x2048", quality: high, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
+            px: "2560x2048", quality: high, status: acquired, kind: texture}
+    image_evidence: {path: "assets/screenshots/f5-space-nasa-ssme-sensorfault-anomaly-evidence.png", kind: evidence,
+            tier: 1, source: "https://c3.ndc.nasa.gov/dashlink/static/media/publication/AIAA-42783-102.pdf (Fig. 5, p. 472)",
+            page: "https://c3.ndc.nasa.gov/dashlink/static/media/publication/AIAA-42783-102.pdf — скачан напрямую curl, рисунок извлечён как встроенный объект через pymupdf (page.get_images), не растеризация страницы",
+            shows: "Figure 5 статьи — ровно УРОК-3 кейса в виде графика: два избыточных температурных датчика одного теста, одна и та же величина почти совпадает до ~300с, затем одна из кривых (зелёная) делает скачок на постоянно высокое значение и там же фиксируется ('залипает') — это и есть отказ датчика, который GritBot поймал как 'аномалию'. Подпись оригинала: 'GritBot detected a temperature sensor failure, shortly after 300 s. This graph shows two redundant temperature sensors for the same test of the same engine.' — дословное визуальное подтверждение result_baseline кейса (пункт 1: 'температурный датчик «залип»... после 300 с — нашёл GritBot').",
+            px: "950x524", quality: low, status: acquired,
+            note: "Встроенное разрешение рисунка в PDF — 950x524 (ниже порога 1000px по широкой стороне), апскейл не делался. Проверены все близлежащие рисунки (Fig.3 750x432, Fig.4 875x568, Fig.6 875x621) — ни один из figures статьи не превышает 1000px на родном разрешении; это разрешение растровой вставки в PDF 2009 года, не ограничение добычи."}
     verification:
       status: verified
       checked: "число/база (1 системный отказ ТНА на тесте 853, ~130с; 4 отказа датчика, каждый найден ровно ОДНИМ из 4 алгоритмов; ~9 аномалий всего = 1+4+4; one-class SVM ложный пик на старте каждого теста); дата (январь 1996, тест 853); авторство (Schwabacher, Oza, Matthews, NASA Ames/Stennis); что измерялось (телеметрия огневых стендовых испытаний SSME/E-1)"
@@ -146,8 +167,8 @@ cases:
     image: {path: "assets/screenshots/f5-fail-abl-rs1-static-fire-sensor-abort.jpg", tier: 3,
             source: "https://i0.wp.com/spacenews.com/wp-content/uploads/2024/08/abl-staticfire-jul24.jpg",
             page: "https://spacenews.com/fire-fed-by-leaking-engines-destroyed-abl-space-systems-rocket/",
-            shows: "реальное фото ракеты RS1 на испытательном стенде во время именно этого огневого испытания в июле 2024 (фото ABL Space Systems, через SpaceNews)",
-            px: "[VFY] точные px не определены — og:image новостного CDN", quality: unknown, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: evidence}
+            shows: "реальное фото огневого испытания первой ступени RS1 (Block 2) на стенде Kodiak, июль 2024: крупный план хвостовой части с работающими двигателями E2, видны пламя и дым из сопел — фото ABL Space Systems, опубликовано SpaceNews. Это фото самого испытания, не стоковая иллюстрация.",
+            px: "1920x1080", quality: high, status: acquired, kind: evidence}
     verification:
       status: verified
       checked: "причинно-следственная связь (кто/что вызвало останов vs кто/что было реальным дефектом); конкретные номера двигателей (10 — останов; 5 и 8 — пожар/дефект); частота 4.5 kHz; таймлайн пожара (0.5с главный режим, 11.5 мин до истощения воды, T+23:24 обрушение)"
@@ -200,7 +221,12 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Vibration_stand.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Vibration_stand.jpg",
             shows: "электродинамический вибростенд общего вида (Wikimedia Commons) — иллюстрирует класс оборудования, не точно тот стенд/испытание из кейса",
-            px: "3264x2448", quality: medium, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
+            px: "3264x2448", quality: medium, status: acquired, kind: texture}
+    image_evidence: {path: "assets/screenshots/f5-fail-vibration-shaker-outofband-smoothing-evidence.png", kind: evidence,
+            tier: 1, source: "https://vibrationresearch.com/wp-content/uploads/2024/10/FDSPSDkurtosis-linearaveragePSD.png",
+            page: "https://vibrationresearch.com/blog/validating-vibration-control-test-results/ (раздел «Clean Data vs. Accurate Data» той же статьи-первоисточника кейса — скачан напрямую curl)",
+            shows: "Реальный график PSD (спектральной плотности мощности) с того же вибростенда: две кривые — 'Ch4(Z)' (записанные данные) и 'psd(\"Ch4(Z)\")' (обработка контроллера) — на одних и тех же исходных данных расходятся в районе резонансных пиков (300-600 Гц), обработка заметно срезает/сглаживает высоту пиков относительно записи. Предваряется в статье абзацем 'A controller that smooths out ragged data can lead to bigger issues, such as a false pass due to under-testing' — прямая визуализация именно того механизма, который описывает result_baseline кейса (не точно идентичный случай с tracking filters на 500 Гц, но тот же производитель, та же статья, тот же урок про сглаживание).",
+            px: "1126x752", quality: high, status: acquired}
     verification:
       status: verified
       checked: "документированный реальный случай vs иллюстративный пример; точность цитаты про 500 Гц/tracking filters; точность цитаты про сглаживание/flat results"
@@ -250,7 +276,13 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/004_Car_dyno_testing_-_new_car_test_of_Opel_Astra_K_at_Opel_factory_in_Gliwice,_Poland.jpg",
             page: "https://commons.wikimedia.org/wiki/Category:Engine_testing",
             shows: "шасси-динамометрический стенд для дорожных/ресурсных испытаний автомобиля (завод Opel, Гливице) — иллюстрирует класс испытания (тестовые записи с дорожного/стендового прогона), не точно тот автомобиль/запись из статьи",
-            px: "5184x3456", quality: high, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
+            px: "5184x3456", quality: high, status: acquired, kind: texture}
+    image_evidence: {path: "assets/screenshots/f5-auto-dae-adaptive-threshold-hil-evidence.png", kind: evidence,
+            tier: 1, source: "https://pub.mdpi-res.com/electronics/electronics-15-02723/article_deploy/html/images/electronics-15-02723-g013.png",
+            page: "via DOI https://doi.org/10.3390/electronics15122723 — mdpi.com сам отдаёт 403 (Akamai), но официальный image-CDN статьи pub.mdpi-res.com отдаёт рисунки напрямую (тот же обход, что сработал для f5-aero-missile-sensor-imputation-kaist); скачан напрямую curl по прямому URL рисунка",
+            shows: "Figure 13 статьи (панель из 12 графиков) — реальные сенсорные каналы, синяя линия 'Original' (записанный сигнал) против красной 'Reconstructed' (восстановление denoising autoencoder). На нескольких каналах реконструкция заметно сглаживает/срезает форму исходного сигнала (убирает колебания, смещает уровень) — визуальный механизм, на котором строится result_baseline кейса: ошибка реконструкции относительно сглаженного сигнала решает, сигнализировать аномалию или нет, и порог (фиксированный vs адаптивный) определяет, пропустится ли искажение. Подписи на осях (Original/Reconstructed) прочитаны напрямую с самого рисунка; текст подписи Figure 13 в статье не читан (полный текст статьи недоступен, см. verification ниже) — shows описывает только то, что видно на изображении.",
+            px: "1990x1094", quality: high, status: acquired,
+            note: "Рисунок получен напрямую с официального MDPI image-CDN (не WebFetch, не растеризация текста) — это настоящий binary-контент статьи, но полный HTML/текст статьи (подписи рисунков, точные номера таблиц) остаётся недоступен (403 на mdpi.com и doi.org). Статус сверки кейса (verification.status: unresolved/candidate) этим НЕ меняется — картинка подтверждает визуальный механизм, не числа F1."}
     verification:
       status: unresolved
       checked: "F1 93.91%/96.39% (реальные/виртуальные записи); цитаты про fixed threshold mechanism; раздельные доли TPR/FPR — НЕ найдены"
@@ -298,7 +330,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/LGM-30G_Minuteman_III_test_launch.jpg",
             page: "https://commons.wikimedia.org/wiki/File:LGM-30G_Minuteman_III_test_launch.jpg",
             shows: "лётное испытание баллистической ракеты (Wikimedia Commons, US Air Force) — иллюстрирует класс объекта «лётное испытание ракеты с телеметрией», не ту же ракету/испытание из статьи KAIST (конкретный тип ракеты в статье не раскрывается)",
-            px: "[VFY] точные px не проверены напрямую", quality: unknown, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
+            px: "2400x3000", quality: high, status: acquired, kind: texture}
     image_evidence: {path: "assets/screenshots/f5-aero-missile-sensor-imputation-kaist-evidence.png", kind: evidence,
                      tier: 1, source: "https://pub.mdpi-res.com/sensors/sensors-22-09410/article_deploy/html/images/sensors-22-09410-g011.png",
                      page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9738126/ (Figure 11 — скачано напрямую через MDPI image-CDN pub.mdpi-res.com, MDPI/PMC HTML-страницы блокировали прямой curl/captcha)",
@@ -348,7 +380,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Zylinderkopf_Z22SE.JPG",
             page: "https://commons.wikimedia.org/wiki/Category:Cylinder_heads",
             shows: "алюминиевая головка блока цилиндров автомобильного двигателя (Wikimedia Commons) — иллюстрирует КЛАСС объекта (алюминиевая автомобильная отливка), НЕ кадр самого КТ-контроля и не тот же экземпляр из статьи",
-            px: "3264x2448", quality: medium, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
+            px: "3264x2448", quality: medium, status: acquired, kind: texture}
     image_evidence: {path: "assets/screenshots/f5-auto-ct-casting-net-aluminium-evidence.png", kind: evidence,
                      tier: 1, source: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf",
                      page: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf (Dakak, Bouvet, Gueye, Nguyen, Autret, Fayard, Kaftandjian, «Automation of Non-Destructive Evaluation of Casting Parts based on Computed Tomography and Machine Learning», 12th iCT Conference, Fürth 2023, CC BY 4.0 — скачан напрямую curl)",
@@ -397,7 +429,7 @@ cases:
             source: "https://commons.wikimedia.org/wiki/Special:FilePath/Robotic_Welding_Cell.jpg",
             page: "https://commons.wikimedia.org/wiki/File:Robotic_Welding_Cell.jpg",
             shows: "обобщённая роботизированная сварочная ячейка с защитными завесами (Wikimedia Commons) — иллюстрирует класс оборудования, НЕ реальная установка ТВЗ (фото самой установки ТВЗ на момент сбора не найдено — comnews.ru отдаёт только заглушку-лоадер вместо статьи)",
-            px: "[VFY] точные px не проверены напрямую", quality: unknown, status: not_acquired, note: "ПОМЕЧЕНО КАК ДОБЫТОЕ ОШИБОЧНО — файла на диске нет; сессия сбора заполнила поле, не скачивая. Исправлено 2026-10-05", kind: texture}
+            px: "3878x2527", quality: high, status: acquired, kind: texture}
     verification:
       status: verified
       checked: "цитата гл. сварщика ТМХ Технологии; пропускная способность 12-16 рам/сутки, план 20/сутки"
@@ -431,10 +463,22 @@ cases:
 #   кейсов (CT-Casting-Net, KAIST missile, автомобильный DAE) числа взяты из аннотаций
 #   через библиографические агрегаторы, НЕ из прочтения полного текста лично; явно
 #   помечено [VFY] в result_baseline каждого такого кейса.
-# - Ни одно изображение, кроме f5-fail-abl-rs1 (реальное пресс-фото именно этого
-#   испытания), не является кадром именно данного кейса — остальные честно помечены
-#   kind: texture (показывают класс оборудования/объекта). Все URL проверены
-#   HTTP 200 напрямую (curl) на момент сбора.
+# - [ИСПРАВЛЕНО 2026-10-05, фото-докомплект issue #223] Этот пункт был ЧАСТИЧНО НЕВЕРЕН и
+#   устарел: исходный проход заполнил все 7 image-полей status: acquired, не скачав ни одного
+#   файла — обнаружено и исправлено на not_acquired отдельным проходом, затем передобыто заново
+#   (см. meta.images_acquired выше, честная проверка — "файл существует на диске" — сделана
+#   перед каждой простановкой acquired). После передобычи 6 из 7 кейсов получили EVIDENCE —
+#   реальный рисунок/фото из самого первоисточника, не только texture класса оборудования:
+#   f5-space-nasa-ssme (Fig.5 статьи AIAA — график датчика, который "залип"), f5-fail-abl-rs1
+#   (реальное пресс-фото именно этого испытания), f5-fail-vibration-shaker (реальный PSD-график
+#   с того же сайта-источника), f5-auto-dae-adaptive-threshold (Figure 13 статьи — Original vs
+#   Reconstructed), f5-aero-missile-kaist и f5-auto-ct-casting-net (evidence из более раннего
+#   прохода, не тронуты). Только f5-ru-tvz-weld-geometry-robot остался БЕЗ evidence — реального
+#   фото именно этой ячейки ТВЗ в открытом доступе не нашлось (comnews.ru отдаёт только
+#   og:logo, wayback-снимок страницы тоже без фото статьи, metalinfo.ru отдал 503) — честно
+#   закрыт только texture (обобщённая роботизированная сварочная ячейка). Все URL проверены
+#   HTTP 200 напрямую (curl), все файлы проверены существованием на диске и визуальным
+#   просмотром перед простановкой acquired.
 # - Отклонённых кандидатов в этом проходе: 1 — маркетинговый блог-пост (Lincode /
 #   Edge AI and Vision Alliance, «What Happens When the Inspection AI Fails») с
 #   примерами Foxconn/Toyota/Samsung/Nike БЕЗ единой первичной ссылки и без единого

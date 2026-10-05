@@ -23,9 +23,13 @@ cases:
     phase: f2            # модель
     ai_class: уравнение  # топологическая оптимизация — детерминированный счёт
     what: "Открытый конкурс GE на облегчение кронштейна навески капота авиадвигателя; участники решали задачу топологической оптимизацией с изготовлением печатью металлом"
-    result_baseline: "[VFY] исходная масса против оптимизированной — взять из первоисточника GE/3D Systems, не из обзора"
     outcome: успех
     why_in_lecture: "Кандидат на СКВОЗНУЮ ЖЕЛЕЗКУ лекции: публично документированная цепочка постановка → оптимизация → печать → испытание"
+    # Плейсхолдер "[VFY] исходная масса против оптимизированной" удалён 2026-10-05:
+    # он стоял ВТОРЫМ ключом result_baseline в той же записи, YAML оставлял последний,
+    # и заглушка молча затиралась реальным значением. Пробел при этом РЕАЛЕН и остаётся:
+    # первоисточник абсолютной массы не приводит — это сказано в самом result_baseline ниже
+    # и в registry_gaps шапки chapter-part2.md (§2.6).
     result_baseline: "70% снижение массы (прямая цитата источника: «reducing weight by a staggering 70 percent»). Абсолютные значения массы (кг/фунты) в первоисточнике НЕ приводятся — только процент. Деталь прошла все требования GE по нагрузке («passed all the load condition requirements specified by the GE challenge»), материал — титан, изготовление возможно за 2 недели."
     source: "https://www.3dsystems.com/learning-center/case-studies/topology-optimization-and-dmp-combine-meet-ge-aircraft-engine-bracket"
     image: {path: "assets/screenshots/f2-aero-ge-bracket.png", kind: evidence, tier: 1,

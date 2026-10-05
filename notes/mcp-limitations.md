@@ -1183,3 +1183,72 @@ word-boundary ненадёжен на кириллице под `en_US.UTF-8` lo
 - **Другие зеркала, выручавшие в этой же работе:** Europe PMC, PMC, порталы исследований университетов, препринты, архивные снимки, собственные медиатеки агентств (для материалов в общественном достоянии).
 - **Status:** `active`.
 - **Ссылки:** issue #223, 2026-10-05.
+
+## [#223-8] Пустого `<a:effectLst/>` мало, чтобы убрать тень с автофигуры — LibreOffice рисует её по `<p:style>`
+
+- **Инструмент:** `python-pptx 1.0.2` + рендер PPTX → PDF через LibreOffice.
+- **Симптом:** у всех автофигур (скруглённые прямоугольники мотива, плашки, стрелки) в PDF и PNG мягкая тень справа-снизу — главный признак «PowerPoint 2003». Распространённый обход — добавить пустой `<a:effectLst/>` в `spPr` — **не помогает**: тень остаётся.
+- **Корневая причина:** `shapes.add_shape` кладёт рядом со `spPr` элемент `<p:style>` со ссылкой на эффект темы (`<a:effectRef idx="2">`). LibreOffice читает ссылку темы и рисует тень по ней, игнорируя пустой список эффектов в самой фигуре.
+- **Severity:** P2 — не ломает сборку, но портит весь дек разом и легко уезжает в финальную версию.
+- **Workaround (проверено, Лекция 6, вторая половина деки):** удалять сам элемент `<p:style>`:
+  ```python
+  A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+  P = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
+  for e in shp._element.spPr.findall(A + "effectLst"):
+      shp._element.spPr.remove(e)
+  etree.SubElement(shp._element.spPr, A + "effectLst")
+  for st in shp._element.findall(P + "style"):
+      shp._element.remove(st)   # ← вот это и снимает тень
+  ```
+- **Status:** `active`.
+- **Ссылки:** issue #223, 2026-10-05, сборка `build_lec06_p2.py`.
+
+## [#223-9] `python-pptx` не принимает JPEG в формате MPO — а на Викискладе такие есть
+
+- **Инструмент:** `python-pptx 1.0.2` (`shapes.add_picture`).
+- **Симптом:** сборка падает с `ValueError: unsupported image format, expected one of: dict_keys(['BMP','GIF','JPEG','PNG','TIFF','WMF']), got 'MPO'`. Файл при этом с расширением `.jpg`, открывается всеми просмотрщиками и выглядит обычной фотографией.
+- **Корневая причина:** MPO — мультикадровый JPEG (стереопара / серия из камеры). PIL определяет формат как `MPO`, а `python-pptx` сверяется со своим белым списком и такого формата не знает. В Лекции 6 такой оказалась ровно одна из 65 картинок (`f6-aero-acms-rare-failure-imbalance.jpg`, 3264×2448) — то есть падение случайное и находится только на сборке.
+- **Severity:** P1 — останавливает сборку деки целиком на одной картинке.
+- **Workaround:** перед вставкой прогонять файл через нормализацию и класть производную рядом (не подменяя исходник):
+  ```python
+  with Image.open(p) as im:
+      if im.format not in ("JPEG", "PNG", "GIF", "BMP", "TIFF"):
+          im.convert("RGB").save(derived / (p.stem + ".png"), "PNG")
+  ```
+  Там же удобно ужимать длинную сторону до ~2200 px: полноразмерные снимки с Викисклада давали деку на 97 МБ, после ужатия 45 МБ при той же картинке на экране.
+- **Как найти заранее:** `python3 -c "from PIL import Image; ..."` по всей папке ассетов — ищет всё, у чего `im.format` вне белого списка.
+- **Status:** `active`.
+- **Ссылки:** issue #223, 2026-10-05.
+
+## [#223-10] Подбор кегля «на глаз» по средней ширине знака промахивается на кириллице, а на жирном — вдвойне
+
+- **Инструмент:** собственные сборщики деков на `python-pptx` (`build_lec06*.py`) + рендер LibreOffice.
+- **Симптом:** текст вылезает за океанские рамки и за нижнюю границу слайда, хотя скрипт «посчитал», что он помещается. Особенно на выносках и плашках — там текст жирный.
+- **Корневая причина:** две сразу. (1) Оценка «средняя ширина знака ≈ 0,5 кегля» для кириллицы в Liberation Sans занижает ширину. (2) Даже с правильной мерой легко промахнуться, если мерить жирный текст обычным начертанием — жирный заметно шире, и строк выходит больше, чем посчитано.
+- **Severity:** P1 по стоимости: это основной источник переделок визуального цикла (в Лекции 6 — проходы 1–2 и 10 из 14).
+- **Workaround (проверено):** мерить настоящими метриками шрифта и обязательно передавать начертание:
+  ```python
+  from PIL import ImageFont
+  F = {False: ".../LiberationSans-Regular.ttf", True: ".../LiberationSans-Bold.ttf"}
+  def text_w(text, size, bold=False):
+      return ImageFont.truetype(F[bold], 200).getlength(text) / 200.0 * size
+  ```
+  Высота строки — `кегль × 1,19 × межстрочный`, сверху запас 4%. Шрифты лежат в `/home/harness/.local/libreoffice-portable/share/fonts/truetype/`; `Arial` в PPTX рендерится именно `LiberationSans` (метрически совместим), поэтому мера совпадает с разметкой.
+  Полезно, чтобы сборщик сам писал в лог все места, где пришлось опуститься ниже 12 pt, — список тесных мест ведёт правку вместо разглядывания снимков.
+- **Status:** `active`.
+- **Ссылки:** issue #223, 2026-10-05.
+
+## [#223-11] `soffice` и `pdftoppm` на этой машине работают только из портативного окружения
+
+- **Инструмент:** рендер PPTX → PDF → PNG.
+- **Симптом:** прямой вызов `/home/harness/.local/libreoffice-portable/program/soffice` падает с `oosplash: error while loading shared libraries: libXinerama.so.1: cannot open shared object file`. `pdftoppm` не находится вовсе (`command not found`), в `/usr/bin` его нет.
+- **Корневая причина:** LibreOffice и poppler поставлены без прав root, с собственным sysroot; нужные библиотеки и бинарники лежат в `/home/harness/.local/lo-sysroot` и на `PATH`/`LD_LIBRARY_PATH` по умолчанию не попадают.
+- **Workaround:** в начале любого скрипта рендера подключать готовое окружение, а не звать бинарники полным путём:
+  ```bash
+  source /home/harness/.local/lo-portable-env.sh
+  soffice --headless -env:UserInstallation=file:///tmp/lo-xx --convert-to pdf --outdir . deck.pptx
+  pdftoppm -r 110 -png deck.pdf snapshots/p
+  ```
+  Файл сам выставляет `LO_HOME`, `LO_SYSROOT`, `LD_LIBRARY_PATH`, `FONTCONFIG_FILE` и `PATH`. Отдельный `-env:UserInstallation` нужен, чтобы параллельные сессии не дрались за профиль.
+- **Status:** `active` (свойство установки, не баг).
+- **Ссылки:** issue #223, 2026-10-05.

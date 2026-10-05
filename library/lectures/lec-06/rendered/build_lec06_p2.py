@@ -71,7 +71,12 @@ def load_deck():
     return spec
 
 
+_MD_CACHE = {}
+
+
 def load_slide_md(sid):
+    if sid in _MD_CACHE:
+        return _MD_CACHE[sid]
     files = sorted(SLIDES_DIR.glob(f"{sid}-*.md"))
     if not files:
         raise FileNotFoundError(sid)
@@ -87,26 +92,33 @@ def load_slide_md(sid):
             caps.append(p.strip("*").strip())
         else:
             lines.append(p)
-    return meta, lines, caps, notes
+    out = (meta, lines, caps, notes)
+    _MD_CACHE[sid] = out
+    return out
 
 
 def media_paths(sp):
-    """Пути изображений/видео слайда в порядке каркаса."""
-    out = []
-    m = sp.get("media") or {}
-    if m.get("kind") == "video" and m.get("path"):
-        out.append({"kind": "video", "path": m["path"], "poster": m.get("poster")})
-    elif m.get("paths"):
-        for p in m["paths"]:
-            out.append({"kind": "image", "path": p})
-    elif m.get("path"):
-        out.append({"kind": "image", "path": m["path"]})
-    for e in sp.get("media_extra") or []:
-        if e.get("kind") == "video" and e.get("path"):
-            out.append({"kind": "video", "path": e["path"], "poster": e.get("poster")})
-        elif e.get("path"):
-            out.append({"kind": "image", "path": e["path"]})
-    return out
+    """Медиа слайда — из поля `media` ЕГО ФАЙЛА, а не из каркаса.
+
+    Источник истины — файл слайда: отзыв владельца снял ролики и нечитаемые
+    свидетельства именно там, и каркас местами отстал (s40, s53, s64, s65 —
+    картинка в каркасе есть, в файле слайда `media: none`; s55 — в каркасе
+    другой снимок; s56, s57 — второй снимок снят). Поэтому каркас здесь
+    больше не спрашивают, и `media_extra` не читают вовсе: у файла слайда
+    поле ровно одно, второго изображения не бывает по построению.
+
+    Возвращает список из нуля или одного элемента — вызывающие раскладки
+    рассчитаны на список и работают при пустом.
+    """
+    sid = sp["id"] if isinstance(sp, dict) else str(sp)
+    meta = load_slide_md(sid)[0]
+    m = str(meta.get("media") or "none").strip()
+    if m in ("", "none", "None"):
+        return []
+    if m.endswith(".mp4"):
+        return [{"kind": "video", "path": m,
+                 "poster": m.replace(".mp4", "-poster.png")}]
+    return [{"kind": "image", "path": m}]
 
 
 # ── примитивы ─────────────────────────────────────────────────────────────
@@ -525,10 +537,12 @@ def lay_divider(p, sp, md, nav_idx):
     s = blank(p)
     set_bg(s, SURFACE)
     # ── левая половина: ролик (с постером) или фактура
-    mw, mh = 6.30, 4.20
-    mx, my = MX, 1.24
     items = media_paths(sp)
-    cap_list = CAPTIONS.get(sp["id"], caps)
+    # Без медиа дивайдер раскладывается во всю ширину: иначе слева остаётся
+    # пустая половина слайда (так случилось с s53, у которого фактуру сняли).
+    mw, mh = (6.30, 4.20) if items else (0.0, 0.0)
+    mx, my = MX, 1.24
+    cap_list = caps
     if items:
         it = items[0]
         if it["kind"] == "video":
@@ -539,7 +553,7 @@ def lay_divider(p, sp, md, nav_idx):
         caption(s, mx + 0.06, cy_, mw - 0.12, 0.74,
                 cap_list[0] if cap_list else None, size=11.0)
     # ── правая половина: надзаголовок, заголовок, рамка смысла, тег
-    tx = MX + mw + 0.52
+    tx = MX + mw + 0.52 if items else MX
     tw = SLIDE_W - tx - MX
     title = lines[0].strip("*").strip()
     tag = lines[-1] if "·" in lines[-1] else None
@@ -549,20 +563,32 @@ def lay_divider(p, sp, md, nav_idx):
         eyebrow, big = pre.upper(), post.strip()
     else:
         eyebrow, big = "РАЗДЕЛ", title
-    put(s, tx, 1.26, tw, 0.36, eyebrow, size=16, bold=True, color=TEAL,
+    if items:
+        y_eye, y_big, h_big, y_rule, h_rule, y_tag = 1.26, 1.72, 1.86, 3.72, 1.42, 5.38
+        eye_sz, big_hi, rest_hi, tag_sz = 16.0, 38.0, 17.5, 14.0
+    else:
+        # Медиа нет — блок разворачивается во всю ширину и укрупняется,
+        # иначе половина слайда остаётся белой. Низ блока держим выше 5,96:
+        # в сводной деке дивайдеры рисует указатель первой половины, а он
+        # занимает полосу от 6,30 — тег-плашка ниже уехала бы прямо под него
+        # (поймано глазами на сведённом файле, s53).
+        y_eye, y_big, h_big, y_rule, h_rule, y_tag = 1.28, 1.80, 1.94, 3.94, 1.28, 5.32
+        eye_sz, big_hi, rest_hi, tag_sz = 19.0, 54.0, 21.0, 15.5
+    put(s, tx, y_eye, tw, 0.40, eyebrow, size=eye_sz, bold=True, color=TEAL,
         ls=1.0)
-    tsz = fit([big], tw, 1.82, lo=24.0, hi=38.0, ls=1.10)
-    put(s, tx, 1.72, tw, 1.86, big, size=tsz, bold=True, color=DEEP, ls=1.10)
-    rect(s, tx, 3.72, 0.085, 1.42, TEAL)
-    fsz = fit(rest, tw - 0.32, 1.42, lo=13.0, hi=17.5, ls=1.26)
-    paras(s, tx + 0.30, 3.72, tw - 0.30, 1.42, rest, size=fsz, color=MID,
+    tsz = fit([big], tw, h_big, lo=24.0, hi=big_hi, ls=1.10)
+    put(s, tx, y_big, tw, h_big, big, size=tsz, bold=True, color=DEEP,
+        ls=1.10)
+    rect(s, tx, y_rule, 0.085, h_rule, TEAL)
+    fsz = fit(rest, tw - 0.40, h_rule, lo=13.0, hi=rest_hi, ls=1.26)
+    paras(s, tx + 0.30, y_rule, tw - 0.30, h_rule, rest, size=fsz, color=MID,
           ls=1.26, bold_color=DEEP)
     if tag:
-        tagw = min(tw, 0.105 * len(tag) + 0.80)
-        rect(s, tx, 5.38, tagw, 0.58, GOLD_TINT, stroke=GOLD, pt=1.6,
+        tagw = min(tw, 0.112 * len(tag) + 0.90)
+        rect(s, tx, y_tag, tagw, 0.60, GOLD_TINT, stroke=GOLD, pt=1.6,
              radius=True, adj=0.26)
-        put(s, tx + 0.26, 5.38, tagw - 0.52, 0.58, tag, size=14.0, bold=True,
-            color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.0)
+        put(s, tx + 0.28, y_tag, tagw - 0.56, 0.60, tag, size=tag_sz,
+            bold=True, color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.0)
     nav_bar(s, nav_idx)
     notes_of(s, notes)
     return s
@@ -612,7 +638,7 @@ def lay_split(p, sp, md, *, rev=False, text_frac=0.52, gold="auto"):
           ls=1.26, bullet="•  ")
     if gline:
         callout(s, tx, y0 + bh + 0.22, tw, gh, gline)
-    cap_list = CAPTIONS.get(sp["id"], caps)
+    cap_list = caps
     media_stack(s, sp, mx, y0, mw, h, cap_list)
     notes_of(s, notes)
     return s
@@ -639,13 +665,18 @@ def lay_topstrip(p, sp, md, *, gold="auto", strip_items=None,
     body = [l for i, l in enumerate(lines) if i != gold_idx]
     gline = lines[gold_idx] if gold_idx is not None else None
     items = strip_items if strip_items is not None else media_paths(sp)
+    if len(items) < 2:
+        # Полоса из одного снимка — это не полоса: он уезжает маркой на дно
+        # слайда, а текст висит над пустотой. Такой слайд собирает раскладка
+        # «текст и медиа колонками».
+        return lay_split(p, sp, md, gold=gold, text_frac=text_frac)
     n = max(1, len(items))
     avail = BODY_BOT - y0
     tw = MW * text_frac if gline else MW
     # высота текста — из содержания при целевом кегле 14 пт
     th = need_h(body, 14.0, tw - 0.90, ls=1.26, bullet_len=3) + 0.50
     cap_h = max(need_h([c], 10.5, (MW - 0.26 * (n - 1)) / n - 0.08, ls=1.14)
-                for c in (CAPTIONS.get(sp["id"], caps) or [""])) + 0.12
+                for c in (caps or [""])) + 0.12
     th = max(1.60, min(th, avail - 1.45 - cap_h - 0.30))
     if gline:
         obox(s, MX, y0, tw, th)
@@ -664,7 +695,7 @@ def lay_topstrip(p, sp, md, *, gold="auto", strip_items=None,
     sy = y0 + th + 0.30
     gap = 0.26
     cw = (MW - gap * (n - 1)) / n
-    cap_list = CAPTIONS.get(sp["id"], caps)
+    cap_list = caps
     ih = BODY_BOT - sy - cap_h
     for i, it in enumerate(items):
         x = MX + i * (cw + gap)
@@ -705,9 +736,13 @@ def lay_full(p, sp, md, *, gold="auto"):
 
 # индекс строки под золотую выноску (по смыслу, не механически)
 GOLD_IDX = {
-    "s36": 2, "s37": 3, "s38": 3, "s39": 4, "s41": 3, "s43": 4, "s46": 4,
-    "s47": 3, "s48": 4, "s50": 4, "s52": 3, "s54": 4, "s55": 4, "s56": 4,
-    "s57": 4, "s58": 4, "s59": 4, "s64": 3, "s67": 4, "s69": 4,
+    # Индекс строки под золотую выноску — по смыслу, не механически.
+    # Пересчитано после сокращения видимого текста: у части слайдов строк
+    # стало меньше, и прежние индексы указывали за конец списка (тогда
+    # выноску молча получала последняя строка — иногда не та).
+    "s36": 3, "s37": 2, "s38": 3, "s39": 3, "s41": 3, "s43": 3, "s46": 3,
+    "s50": 3, "s52": 3, "s54": 4, "s55": 4, "s56": 4, "s57": 4, "s58": 3,
+    "s59": 4, "s67": 4, "s69": 4,
 }
 
 
@@ -720,123 +755,6 @@ def resolve_gold(sid, lines, mode):
     if idx is not None and 0 <= idx < len(lines):
         return idx
     return len(lines) - 1 if lines else None
-
-
-# ══════════════════════════════════════════════════════════════════════════
-#  ПОДПИСИ К ИЗОБРАЖЕНИЯМ
-#  Порядок соответствует порядку медиа в каркасе (media, затем media_extra).
-#  Там, где каркас требует оговорки («подпись обязана это сказать»), она здесь.
-# ══════════════════════════════════════════════════════════════════════════
-CAPTIONS = {
-    "s36": ["Графический абстракт публикации: снимки слоя порошка, конвейер "
-            "сети, таблицы показателей. Исследовательский набор, не цех"],
-    "s37": ["Снимок частиц металлического порошка на электронном микроскопе — "
-            "само измерение, по которому считают погрешность",
-            "Двигатель — изделие, в которое идут проверяемые томографией "
-            "лопатки. Кадр самого контроля на фотографии не изображён"],
-    "s38": ["Рисунки публикации рядом: предсказанная пористость против "
-            "настоящей, порознь для малых и крупных образцов. На малых облако "
-            "точек отрывается от диагонали"],
-    "s39": ["Рисунок того же обзора, откуда взята цитата. Отдельного графика "
-            "именно с этой матрицей ошибок в источнике нет: фраза дана "
-            "текстом, на рисунке соседний разбор того же документа"],
-    "s40": ["Раздельные доли обнаружения дефектов в томографических объёмах "
-            "литья. Это не сама журнальная статья (закрыта платным доступом), "
-            "а открытая конференционная работа тех же ведущих авторов про тот "
-            "же конвейер",
-            "Головка блока цилиндров — класс литой детали, которую "
-            "просвечивают томографом. Объём из разбираемой работы на "
-            "фотографии не изображён"],
-    "s41": ["Направляющая лопатка турбины с перфорацией плёночного охлаждения "
-            "— деталь, в которую к моменту обнаружения уже вложены оснастка и "
-            "партия"],
-    "s42": ["Испытание до разрушения: обшивка рвётся, разлетаются фрагменты. "
-            "NASA, общественное достояние"],
-    "s43": ["Вибростенд с поясняющей надписью. Момента тряски в источнике "
-            "нет — взят фрагмент с надписью. NASA Goddard, общественное "
-            "достояние"],
-    "s44": [],
-    "s45": [],
-    "s46": ["Предсказание сигнала датчика против истинного сигнала с "
-            "внесёнными выбросами, с увеличенным врезом: предложенная кривая "
-            "идёт гладко там, где в сигнале выброс",
-            "Пуск на лётных испытаниях — откуда берётся телеметрия, в которой "
-            "потом ищут пропуски. Аппарат того же класса; изделие из "
-            "разбираемой работы не изображено"],
-    "s47": ["Матрица ошибок классификатора на тестовом наборе из 32 снимков: "
-            "диагональ почти полностью заполнена, одна ошибка видна глазом"],
-    "s48": ["График: одна запись вибростенда в двух видах — записанные "
-            "отсчёты и выход обработки контроллера. Подписи осей внутри "
-            "рисунка английские: по горизонтали частота, по вертикали "
-            "спектральная плотность мощности",
-            "Вибростенд — класс оборудования. Стенд и испытание из "
-            "разбираемого случая на фотографии не изображены"],
-    "s49": ["Реальные каналы тестовых записей: записанный сигнал и "
-            "восстановление модели. Восстановление сглаживает форму и "
-            "смещает уровень, то есть измерению не равно",
-            "Шасси-динамометрический стенд — класс испытания, откуда берутся "
-            "записи с пропусками"],
-    "s50": ["Испытательный стенд: верхняя ступень опускается краном в "
-            "тестовый бокс. Та же площадка и тот же класс криогенных "
-            "испытаний, но не тот самый стенд из разбираемого случая"],
-    "s51": ["Фото того самого прожига: хвостовая часть с работающими "
-            "двигателями. ABL Space Systems, июль 2024",
-            "Залипший датчик: два избыточных термодатчика одного испытания "
-            "идут вместе, потом один уходит на постоянное значение и там "
-            "остаётся. Алгоритм выдал это как «аномалию». Разбор стендовых "
-            "записей, NASA, 2009"],
-    "s52": ["Обледенение лопасти крупным планом — физическое явление, по "
-            "которому диагностика даёт ложные срабатывания. Фотоиллюстрация "
-            "явления, не кадр из разбираемой работы"],
-    "s53": ["Стенд с факелом, общий план — изделие под нагрузкой. NASA, "
-            "общественное достояние"],
-    "s54": ["Двигатель на крыле самолёта — изделие, внутри которого работает "
-            "модель",
-            "Грузовик на дороге: телематика передаёт данные, а решение "
-            "принимается на борту"],
-    "s55": ["Таблицы рецензируемой публикации: точность на бортовом чипе 92% "
-            "и ложноположительных 1,03% — те самые два числа",
-            "Навигационный снимок слева и цветная карта классификации "
-            "рельефа справа",
-            "Плата бортового вычислителя в руке — настоящее железо"],
-    "s56": ["Собственный слайд компании от 23.06.2016: прогноз софтверной "
-            "выручки 5 → 6+ → около 15 млрд",
-            "Интерфейс платформы мониторинга парка: исправность и заявки на "
-            "обслуживание. Результат выражен состоянием, а не предсказаниями",
-            "Контрпример: каскадная диаграмма с базовым сценарием и тремя "
-            "вкладами — +20% к ценности выработки против названной базы"],
-    "s57": ["Навигационный кадр с выбранной целью слева и комбинированный "
-            "снимок с девятью точками спектрометра на цели справа. NASA JPL",
-            "Гладкая рябь песчаной поверхности — визуально однородный "
-            "бесструктурный рельеф, который сломал навигацию"],
-    "s58": ["Гистограммы распределения признаков по годам из отчёта самого "
-            "инженера — дрейф данных между периодами виден глазом",
-            "Техники обслуживают двигатель в ангаре. Фотоиллюстрация жанра; "
-            "парк и записи разбираемого случая не изображены"],
-    "s59": ["Экскаватор на стройплощадке — парк техники, разговор о котором "
-            "идёт в Лекции 12",
-            "Дверцы лифта крупным планом — второй парк того же разговора"],
-    "s60": ["Полярное сияние над океаном, снято с орбиты: штормовой период "
-            "2024 года. Не точная дата бури из разбираемого случая"],
-    "s61": ["Лопатки газовой турбины с отверстиями плёночного охлаждения "
-            "крупным планом"],
-    "s62": [],
-    "s63": ["График поставщика услуги: временной ряд вибрации, диагностика "
-            "против обычной системы контроля состояния, размеченное окно "
-            "опережения 27 дней. Это заявление вендора"],
-    "s64": ["Уже показанный случай: прерванное огневое испытание",
-            "Уже показанный случай: навигация вертолёта на однородном песке",
-            "Уже показанный случай: отчёт с выдуманными ссылками"],
-    "s65": ["", "", ""],
-    "s66": [],
-    "s67": ["Пульт управления реактора — место, где правильный инструмент это "
-            "регламент и человек. Музейный пульт той же лаборатории, не "
-            "текущий рабочий"],
-    "s68": [],
-    "s69": [],
-    "s70": ["Полномасштабный тренировочный симулятор пульта управления "
-            "станции. Это учебный симулятор, а не кадр происшествия"],
-}
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -867,84 +785,91 @@ def tinted(slide, x, y, w, h, text, *, tint=TEAL_TINT, edge=TEAL, bar=TEAL,
 
 
 def build_s40(p, sp, md):
-    """Доли порознь: знаменатель, две доли крупно, порог, вывод."""
+    """Доли порознь: текст слева, числа крупно справа, вывод золотом.
+
+    Снимка у слайда больше нет (`media: none` в его файле), и правую колонку
+    занимают не изображения, а сами числа отчёта — иначе на их месте осталась
+    бы пустота в треть слайда. Все слова здесь взяты из строк слайда:
+    знаменатель и две доли вынуты из его же жирных кусков.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.24)
-    tw = 7.90
-    mx, mw = MX + tw + 0.45, MW - tw - 0.45
     avail = BODY_BOT - y0
-    lead = lines[0]
-    denom = "Знаменатель назван: 6 новых объёмов, 301 размеченный дефект"
-    subcap = "Доли приведены порознь — примерно каждое восьмое срабатывание ложное"
-    thr = ["У обнаружителя одна настройка — порог. Он двигает обе доли "
-           "одновременно и в одну сторону.",
-           "Поднять обнаружение, не подняв ложные тревоги, при фиксированном "
-           "методе нельзя."]
-    concl = "Выбирая рабочую точку, вы выбираете, чем платите."
-    gap = 0.15
-    h_lead = need_h([lead], 13.5, tw, ls=1.20) + 0.10
-    h_den = need_h([denom], 14.0, tw - 0.72, ls=1.14, bold=True) + 0.32
-    h_sub = need_h([subcap], 12.5, tw - 0.20, ls=1.16) + 0.10
-    h_con = callout_h(concl, tw, size=16.5, lo=0.70, hi=0.96)
-    h_thr = need_h(thr, 12.0, tw - 0.86, ls=1.22, gap_ratio=0.40,
-                   bullet_len=3) + 0.40
-    h_tiles = avail - (h_lead + h_den + h_sub + h_thr + h_con + 5 * gap)
-    if h_tiles < 1.00:                       # не хватило — ужимаем порог
-        h_thr = max(0.72, h_thr + h_tiles - 1.00)
-        h_tiles = 1.00
-    h_tiles = min(h_tiles, 1.55)
-    y = y0
-    put(s, MX, y, tw, h_lead, lead, size=13.5, color=DEEP, ls=1.20, rich=True,
-        bold_color=MID)
-    y += h_lead + gap
-    tinted(s, MX, y, tw, h_den, denom, size=14.0, bold=True, pad=0.42)
-    y += h_den + gap
-    tw2, tg = (tw - 0.26) / 2, 0.26
-    for i, (num, lab, col) in enumerate([("99%", "найдено", MID),
-                                         ("87%", "точности находок", TEAL)]):
-        x = MX + i * (tw2 + tg)
-        obox(s, x, y, tw2, h_tiles)
-        put(s, x + 0.10, y + 0.08, tw2 - 0.20, h_tiles * 0.56, num,
-            size=min(50, h_tiles * 34), bold=True, color=col,
+    lead, nums, thr, concl = lines[0], lines[1], lines[2], lines[3]
+    bolds = re.findall(r"\*\*(.+?)\*\*", nums)
+    den = bolds[0].replace(", ", " · ") if bolds else ""
+    tiles = []
+    for b in bolds[1:]:
+        m = re.match(r"^([\d.,]+\s*%)\s*(.*)$", b)
+        if m:
+            tiles.append((m.group(1), m.group(2).strip()))
+    tw = 7.45
+    rx = MX + tw + 0.46
+    rw = SLIDE_W - rx - MX
+    h_cap = (need_h([caps[0]], 11.0, MW - 0.24, ls=1.14) + 0.08) if caps else 0.0
+    h_con = callout_h(concl, MW, size=17.5, lo=0.80, hi=1.14)
+    body_h = avail - h_con - h_cap - 0.28 - (0.12 if caps else 0.0)
+    obox(s, MX, y0, tw, body_h)
+    fs = fit([lead, thr], tw - 0.90, body_h - 0.50, lo=12.5, hi=19.0, ls=1.28,
+             bullet_len=3, tag="s40/текст")
+    paras(s, MX + 0.42, y0 + 0.25, tw - 0.84, body_h - 0.50, [lead, thr],
+          size=fs, ls=1.28, bullet="•  ")
+    # правая колонка: знаменатель полосой, под ним две доли плитками
+    h_den = need_h([den], 13.0, rw - 0.80, ls=1.16, bold=True) + 0.34
+    tinted(s, rx, y0, rw, h_den, den, size=13.0, bold=True, pad=0.40)
+    ty = y0 + h_den + 0.20
+    n = max(1, len(tiles))
+    tail = nums.rsplit("—", 1)[-1].strip() if "—" in nums else ""
+    h_tail = (need_h([tail], 12.5, rw - 0.36, ls=1.18) + 0.14) if tail else 0.0
+    th = (body_h - h_den - 0.20 - 0.20 * (n - 1) - h_tail - 0.14) / n
+    for i, (num, lab) in enumerate(tiles):
+        yy = ty + i * (th + 0.20)
+        col = MID if i == 0 else TEAL
+        obox(s, rx, yy, rw, th)
+        put(s, rx + 0.16, yy + 0.06, rw - 0.32, th * 0.58, num,
+            size=min(52.0, th * 36), bold=True, color=col,
             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ls=1.0)
-        put(s, x + 0.10, y + h_tiles * 0.62, tw2 - 0.20, h_tiles * 0.32, lab,
-            size=15.5, bold=True, color=DEEP, align=PP_ALIGN.CENTER, ls=1.04)
-    y += h_tiles + gap
-    put(s, MX + 0.10, y, tw - 0.20, h_sub, subcap, size=12.5, italic=True,
-        color=LIGHT, ls=1.16)
-    y += h_sub + gap
-    obox(s, MX, y, tw, h_thr)
-    fs = fit(thr, tw - 0.86, h_thr - 0.40, lo=11.0, hi=12.5, ls=1.22,
-             gap_ratio=0.40, bullet_len=3, tag="s40/порог")
-    paras(s, MX + 0.40, y + 0.20, tw - 0.80, h_thr - 0.40, thr, size=fs,
-          ls=1.22, bullet="•  ", gap_pt=fs * 0.40)
-    y += h_thr + gap
-    callout(s, MX, y, tw, h_con, concl, size=16.5)
-    media_stack(s, sp, mx, y0, mw, avail, CAPTIONS["s40"])
+        put(s, rx + 0.16, yy + th * 0.60, rw - 0.32, th * 0.34, lab,
+            size=15.0, bold=True, color=DEEP, align=PP_ALIGN.CENTER, ls=1.06)
+    cy = y0 + body_h + 0.28
+    if tail and tiles:
+        put(s, rx + 0.18, y0 + body_h - h_tail, rw - 0.36, h_tail, tail,
+            size=12.5, italic=True, color=LIGHT, align=PP_ALIGN.CENTER,
+            ls=1.18)
+    callout(s, MX, cy, MW, h_con, concl, size=17.5)
+    if caps:
+        caption(s, MX + 0.12, cy + h_con + 0.12, MW - 0.24, h_cap, caps[0],
+                size=11.0)
     notes_of(s, notes)
     return s
 
-
 def build_s44(p, sp, md):
-    """Три величины, сливающиеся в «точность» — три карточки и два следствия."""
+    """Три величины — три карточки, следствие и вывод золотом.
+
+    Слайд сократили, и три определения теперь живут в двух абзацах, а не в
+    трёх: пары «термин — определение» вынимаются из жирных кусков, сколько бы
+    строк под них ни было отведено.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.26)
     avail = BODY_BOT - y0
     terms = []
-    for ln in lines[:3]:
-        m = re.match(r"\*\*(.+?)\*\*\s*(.*)$", ln)
-        terms.append((m.group(1), m.group(2).lstrip("— ").strip()))
-    h_gold = callout_h(lines[4], MW, size=16.0, lo=0.74, hi=1.10)
-    h_note = need_h([lines[3]], 15.5, MW - 1.0, ls=1.26, bullet_len=3) + 0.46
+    for ln in lines:
+        for t, d in re.findall(r"\*\*(.+?)\*\*\s*—\s*([^*]+)", ln):
+            terms.append((t.strip(), d.strip()))
+    note, gline = lines[-2], lines[-1]
+    h_gold = callout_h(gline, MW, size=16.5, lo=0.76, hi=1.14)
+    h_note = need_h([note], 15.5, MW - 1.0, ls=1.26, bullet_len=3) + 0.46
     ch = avail - h_gold - h_note - 0.60
-    ch = max(2.10, min(2.70, ch))
+    ch = max(2.10, min(2.80, ch))
     gap = 0.30
-    cw = (MW - 2 * gap) / 3
-    cols = [MID, TEAL, DEEP]
+    n = max(1, len(terms))
+    cw = (MW - (n - 1) * gap) / n
+    cols = [MID, TEAL, DEEP, LIGHT][:n]
     fs = card_font([[d] for _, d in terms], cw - 0.60, ch - 1.10, lo=12.0,
                    hi=15.5, ls=1.26, tag="s44")
     for i, (t, d) in enumerate(terms):
@@ -957,37 +882,41 @@ def build_s44(p, sp, md):
             ls=1.0)
         put(s, x + 0.30, y0 + 0.84, cw - 0.60, ch - 1.00, d, size=fs,
             color=DEEP, ls=1.26, anchor=MSO_ANCHOR.MIDDLE)
-        if i < 2:
+        if i < n - 1:
             arrow(s, x + cw + 0.04, y0 + ch / 2 - 0.16, gap - 0.08, 0.32,
                   fill=LIGHT)
     ny = y0 + ch + 0.30
     obox(s, MX, ny, MW, h_note)
-    fn = fit([lines[3]], MW - 1.0, h_note - 0.46, lo=13.0, hi=16.5, ls=1.26,
+    fn = fit([note], MW - 1.0, h_note - 0.46, lo=13.0, hi=16.5, ls=1.26,
              bullet_len=3, tag="s44/следствие")
-    paras(s, MX + 0.46, ny + 0.22, MW - 0.92, h_note - 0.44, [lines[3]],
+    paras(s, MX + 0.46, ny + 0.22, MW - 0.92, h_note - 0.44, [note],
           size=fn, ls=1.26, bullet="•  ")
-    callout(s, MX, ny + h_note + 0.30, MW, h_gold, lines[4], size=16.0)
+    callout(s, MX, ny + h_note + 0.30, MW, h_gold, gline, size=16.5)
     notes_of(s, notes)
     return s
 
-
 def build_s45(p, sp, md):
-    """Протокол как устройство прибора: перечень полей и два следствия."""
+    """Перечень полей протокола слева, вопрос золотом справа во всю высоту.
+
+    Строк на слайде стало четыре вместо пяти: отдельного «следствия» больше
+    нет, и правая колонка целиком отдана вопросу — иначе над ним осталась бы
+    пустая рамка.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.26)
     h = BODY_BOT - y0
-    dw = 6.70
+    dw = 7.05
     obox(s, MX, y0, dw, h, fill=WHITE, stroke=LIGHT, pt=1.5)
     rect(s, MX, y0, dw, 0.60, MID, radius=True, adj=0.10)
     rect(s, MX, y0 + 0.50, dw, 0.10, MID)
     put(s, MX + 0.30, y0, dw - 0.60, 0.58, "ЧТО ОБЯЗАН СОДЕРЖАТЬ ПРОТОКОЛ",
         size=14.5, bold=True, color=WHITE, anchor=MSO_ANCHOR.MIDDLE, ls=1.0)
-    rows = lines[:3]
+    rows = lines[:-1]
     ry = y0 + 0.78
     rh = (h - 0.78 - 0.20) / len(rows)
-    fs = min(fit([r], dw - 1.30, rh - 0.20, lo=12.0, hi=15.5, ls=1.24,
+    fs = min(fit([r], dw - 1.30, rh - 0.20, lo=12.0, hi=16.0, ls=1.24,
                  tag="s45/строка") for r in rows)
     for i, r in enumerate(rows):
         yy = ry + i * rh
@@ -1002,138 +931,151 @@ def build_s45(p, sp, md):
             anchor=MSO_ANCHOR.MIDDLE, rich=True, bold_color=MID)
     rx = MX + dw + 0.46
     rw = SLIDE_W - rx - MX
-    h_gold = callout_h(lines[4], rw, size=16.0, lo=1.30, hi=2.60)
-    h_top = h - h_gold - 0.28
-    obox(s, rx, y0, rw, h_top)
-    ft = fit([lines[3]], rw - 0.90, h_top - 0.46, lo=13.0, hi=17.0, ls=1.28,
-             bullet_len=3, tag="s45/следствие")
-    paras(s, rx + 0.42, y0 + 0.22, rw - 0.84, h_top - 0.44, [lines[3]],
-          size=ft, ls=1.28, bullet="•  ")
-    callout(s, rx, y0 + h_top + 0.28, rw, h_gold, lines[4], max_size=18.0)
+    callout(s, rx, y0, rw, h, lines[-1], max_size=22.0)
     notes_of(s, notes)
     return s
 
+def build_s47(p, sp, md):
+    """Три карточки и вывод золотом — снимка у слайда больше нет.
+
+    Раньше это была раскладка «текст слева, матрица ошибок справа»; снимок
+    сняли по отзыву владельца, и правая колонка осталась бы пустой. Текст
+    разложен в три карточки во всю ширину, вывод — золотой полосой внизу.
+    Шапок у карточек нет намеренно: своих слов для них слайд не даёт, а
+    выдумывать ярлыки — добавлять содержание, которого в источнике нет.
+    """
+    meta, lines, caps, notes = md
+    s = blank(p)
+    set_bg(s, WHITE)
+    y0 = max(BODY_TOP, head(s, sp) + 0.26)
+    avail = BODY_BOT - y0
+    body, gline = lines[:-1], lines[-1]
+    h_gold = callout_h(gline, MW, size=17.0, lo=0.92, hi=1.34)
+    ch = avail - h_gold - 0.32
+    n = len(body)
+    gap = 0.30
+    cw = (MW - (n - 1) * gap) / n
+    cols = [MID, TEAL, LIGHT, DEEP][:n]
+    fs = card_font([[t] for t in body], cw - 0.82, ch - 0.46, lo=13.0,
+                   hi=18.0, ls=1.30, tag="s47")
+    for i, t in enumerate(body):
+        x = MX + i * (cw + gap)
+        obox(s, x, y0, cw, ch)
+        rect(s, x + 0.20, y0 + 0.22, 0.10, ch - 0.44, cols[i])
+        put(s, x + 0.50, y0 + 0.22, cw - 0.78, ch - 0.44, t, size=fs,
+            color=DEEP, ls=1.30, anchor=MSO_ANCHOR.MIDDLE, rich=True,
+            bold_color=MID)
+    callout(s, MX, y0 + ch + 0.32, MW, h_gold, gline, size=17.0)
+    notes_of(s, notes)
+    return s
 
 def build_s48(p, sp, md):
-    """График слева крупно, русское объяснение осей рядом; текст справа."""
+    """График слева во всю высоту, текст справа, вывод золотом.
+
+    Второй снимок (фотография стенда) и абзац про английские подписи осей
+    сняты: первого больше нет в файле слайда, второй был нашим текстом, а не
+    текстом слайда. График занял освободившуюся высоту.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.26)
-    gw = 6.35
     avail = BODY_BOT - y0
-    axis = ("Подписи осей внутри рисунка английские: по горизонтали частота, "
-            "по вертикали спектральная плотность мощности. Две кривые — "
-            "записанные отсчёты и выход обработки контроллера")
-    h_axis = need_h([axis], 12.5, gw - 0.56, ls=1.22) + 0.30
-    h_thumb = 1.26
-    gh_ = 3.0
-    gh_ = avail - h_axis - h_thumb - 0.32
-    framed_image(s, sp["media"]["path"], MX, y0, gw, gh_)
-    ay = y0 + gh_ + 0.16
-    tinted(s, MX, ay, gw, h_axis, axis, size=12.5, bold=False, pad=0.36)
-    ty = ay + h_axis + 0.16
-    framed_image(s, sp["media_extra"][0]["path"], MX, ty, 2.60, h_thumb)
-    caption(s, MX + 2.76, ty + 0.02, gw - 2.76, h_thumb - 0.04,
-            CAPTIONS["s48"][1], size=10.5)
-    rx = MX + gw + 0.44
+    items = media_paths(sp)
+    gw = 6.55
+    h_cap = (need_h([caps[0]], 11.0, gw - 0.16, ls=1.14) + 0.10) if caps else 0.0
+    box = None
+    if items:
+        box = framed_image(s, items[0]["path"], MX, y0, gw, avail - h_cap -
+                           (0.12 if caps else 0.0))
+    if caps:
+        cy = (box[1] + box[3] + 0.12) if box else y0 + avail - h_cap
+        caption(s, MX + 0.08, min(cy, y0 + avail - h_cap), gw - 0.16,
+                h_cap + 0.06, caps[0], size=11.0)
+    rx = MX + gw + 0.46
     rw = SLIDE_W - rx - MX
-    body, gline = lines[:4], lines[4]
-    h_gold = callout_h(gline, rw, size=15.0, lo=0.95, hi=1.35)
-    bh = avail - h_gold - 0.22
+    body, gline = lines[:-1], lines[-1]
+    h_gold = callout_h(gline, rw, size=15.5, lo=1.00, hi=1.50)
+    bh = avail - h_gold - 0.24
     obox(s, rx, y0, rw, bh)
-    fs = fit(body, rw - 0.86, bh - 0.46, lo=12.0, hi=15.5, ls=1.24,
+    fs = fit(body, rw - 0.86, bh - 0.46, lo=12.0, hi=16.5, ls=1.26,
              bullet_len=3, tag="s48/текст")
     paras(s, rx + 0.40, y0 + 0.23, rw - 0.80, bh - 0.46, body, size=fs,
-          ls=1.24, bullet="•  ")
-    callout(s, rx, y0 + bh + 0.22, rw, h_gold, gline, max_size=15.5)
+          ls=1.26, bullet="•  ")
+    callout(s, rx, y0 + bh + 0.24, rw, h_gold, gline, max_size=16.0)
     notes_of(s, notes)
     return s
-
 
 def build_s49(p, sp, md):
-    """Свидетельство и оговорка, что числа с этого случая не берутся."""
+    """Текст и правила слева, свидетельство справа во всю высоту.
+
+    Второй снимок снят, наш трёхстрочный абзац-оговорка — тоже: у слайда
+    теперь своя однострочная подпись, она и стоит под рисунком.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.26)
     avail = BODY_BOT - y0
-    tw = 7.35
-    body, gline, last = lines[:3], lines[3], lines[4]
-    h_gold = callout_h(gline, tw, size=14.5, lo=0.95, hi=1.35)
-    h_last = need_h([last], 13.0, tw - 0.86, ls=1.24, bullet_len=3) + 0.40
-    bh = avail - h_gold - h_last - 0.44
+    tw = 7.05
+    body, gline = lines[:-1], lines[-1]
+    h_gold = callout_h(gline, tw, size=15.0, lo=1.10, hi=1.70)
+    bh = avail - h_gold - 0.26
     obox(s, MX, y0, tw, bh)
-    fs = fit(body, tw - 0.86, bh - 0.46, lo=12.0, hi=15.0, ls=1.24,
+    fs = fit(body, tw - 0.86, bh - 0.46, lo=12.5, hi=17.0, ls=1.28,
              bullet_len=3, tag="s49/текст")
     paras(s, MX + 0.40, y0 + 0.23, tw - 0.80, bh - 0.46, body, size=fs,
-          ls=1.24, bullet="•  ")
-    callout(s, MX, y0 + bh + 0.22, tw, h_gold, gline, max_size=14.5)
-    ly = y0 + bh + 0.22 + h_gold + 0.22
-    obox(s, MX, ly, tw, h_last, fill=WHITE, stroke=LIGHT)
-    fl = fit([last], tw - 0.86, h_last - 0.42, lo=12.0, hi=14.5, ls=1.24,
-             bullet_len=3, tag="s49/хвост")
-    paras(s, MX + 0.40, ly + 0.20, tw - 0.80, h_last - 0.40, [last], size=fl,
-          ls=1.24, bullet="•  ")
-    # правая колонка
-    rx = MX + tw + 0.44
+          ls=1.28, bullet="•  ")
+    callout(s, MX, y0 + bh + 0.26, tw, h_gold, gline, max_size=16.0)
+    rx = MX + tw + 0.46
     rw = SLIDE_W - rx - MX
-    warn = ("Случай в статусе кандидата: полный текст публикации не открылся, "
-            "сверка не пройдена. Числа с него не берутся — рисунок показывает "
-            "механизм, показателя не даёт")
-    h_warn = need_h([warn], 12.0, rw - 0.70, ls=1.20) + 0.32
-    h_cap1 = need_h([caps[0]], 10.5, rw - 0.12, ls=1.14) + 0.10
-    h_small = 1.05
-    h_img = avail - h_cap1 - h_warn - h_small - 0.46
-    framed_image(s, sp["media"]["path"], rx, y0, rw, h_img)
-    caption(s, rx + 0.04, y0 + h_img + 0.10, rw - 0.08, h_cap1, caps[0],
-            size=10.5)
-    cy = y0 + h_img + 0.10 + h_cap1 + 0.16
-    tinted(s, rx, cy, rw, h_warn, warn, size=12.0, bold=True, pad=0.38)
-    ty = cy + h_warn + 0.18
-    framed_image(s, sp["media_extra"][0]["path"], rx, ty, 2.05, h_small)
-    caption(s, rx + 2.22, ty + 0.02, rw - 2.22, h_small - 0.04,
-            CAPTIONS["s49"][1], size=10.0)
+    items = media_paths(sp)
+    h_cap = (need_h([caps[0]], 11.0, rw - 0.16, ls=1.14) + 0.10) if caps else 0.0
+    if items:
+        box = framed_image(s, items[0]["path"], rx, y0, rw,
+                           avail - h_cap - (0.12 if caps else 0.0))
+        if caps:
+            cy = box[1] + box[3] + 0.12
+            caption(s, rx + 0.08, min(cy, y0 + avail - h_cap), rw - 0.16,
+                    h_cap + 0.06, caps[0], size=11.0)
     notes_of(s, notes)
     return s
 
-
 def build_s51(p, sp, md):
-    """Прибор сработал, но показал не то: два свидетельства и числа с базой."""
+    """Текст слева, фотография того же прожига справа во всю высоту.
+
+    Второй снимок (график залипшего датчика) снят по отзыву владельца —
+    мелкие кривые на половине колонки не читались. Оставшаяся фотография
+    заняла всю высоту, подпись к ней — однострочная, из файла слайда.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.26)
     avail = BODY_BOT - y0
-    tw = 7.30
-    body = [lines[0], lines[1], lines[3]]
-    gline, concl = lines[2], lines[4]
-    h_gold = callout_h(gline, tw, size=15.0, lo=0.90, hi=1.25)
-    h_con = need_h([concl], 13.5, tw - 0.72, ls=1.20) + 0.32
-    bh = avail - h_gold - h_con - 0.46
+    tw = 7.15
+    body, gline = lines[:-1], lines[-1]
+    h_gold = callout_h(gline, tw, size=15.5, lo=1.00, hi=1.50)
+    bh = avail - h_gold - 0.26
     obox(s, MX, y0, tw, bh)
-    fs = fit(body, tw - 0.86, bh - 0.44, lo=12.0, hi=14.5, ls=1.22,
+    fs = fit(body, tw - 0.86, bh - 0.46, lo=12.0, hi=16.5, ls=1.26,
              bullet_len=3, tag="s51/текст")
-    paras(s, MX + 0.40, y0 + 0.22, tw - 0.80, bh - 0.44, body, size=fs,
-          ls=1.22, bullet="•  ")
-    callout(s, MX, y0 + bh + 0.22, tw, h_gold, gline, max_size=15.0)
-    cy = y0 + bh + 0.22 + h_gold + 0.24
-    tinted(s, MX, cy, tw, h_con, concl, size=None, lo=11.5, hi=14.0,
-           bold=False, tint=SURFACE)
-    rx = MX + tw + 0.44
+    paras(s, MX + 0.40, y0 + 0.23, tw - 0.80, bh - 0.46, body, size=fs,
+          ls=1.26, bullet="•  ")
+    callout(s, MX, y0 + bh + 0.26, tw, h_gold, gline, max_size=16.0)
+    rx = MX + tw + 0.46
     rw = SLIDE_W - rx - MX
-    c1 = need_h([caps[0]], 10.5, rw - 0.12, ls=1.14) + 0.10
-    c2 = need_h([caps[1]], 10.0, rw - 0.12, ls=1.14) + 0.10
-    free = avail - c1 - c2 - 0.32
-    h1, h2 = free * 0.52, free * 0.48
-    framed_image(s, sp["media"]["path"], rx, y0, rw, h1)
-    caption(s, rx + 0.04, y0 + h1 + 0.08, rw - 0.08, c1, caps[0], size=10.5)
-    y2 = y0 + h1 + 0.08 + c1 + 0.12
-    framed_image(s, sp["media_extra"][0]["path"], rx, y2, rw, h2)
-    caption(s, rx + 0.04, y2 + h2 + 0.08, rw - 0.08, c2, caps[1], size=10.0)
+    items = media_paths(sp)
+    h_cap = (need_h([caps[0]], 11.0, rw - 0.16, ls=1.14) + 0.10) if caps else 0.0
+    if items:
+        box = framed_image(s, items[0]["path"], rx, y0, rw,
+                           avail - h_cap - (0.12 if caps else 0.0))
+        if caps:
+            cy = box[1] + box[3] + 0.12
+            caption(s, rx + 0.08, min(cy, y0 + avail - h_cap), rw - 0.16,
+                    h_cap + 0.06, caps[0], size=11.0)
     notes_of(s, notes)
     return s
-
 
 def build_s60(p, sp, md):
     """Замыкание: три правки — три требования, петля справа налево в фазу ①."""
@@ -1153,24 +1095,31 @@ def build_s60(p, sp, md):
         bold_color=MID)
     cy = y0 + h_top + 0.26
     ch = avail - h_top - h_loop - 0.52
-    # фактура — во всю высоту правой колонки, вровень с карточками
-    cap_h = need_h([CAPTIONS["s60"][0]], 10.0, iw - 0.12, ls=1.14) + 0.12
-    framed_image(s, sp["media"]["path"], ix, y0, iw, ch + h_top + 0.26 - cap_h
-                 - 0.10)
-    caption(s, ix + 0.04, cy + ch - cap_h, iw - 0.08, cap_h,
-            CAPTIONS["s60"][0], size=10.0)
+    # фактура — во всю высоту правой колонки, вровень с карточками.
+    # Подписи у неё больше нет (владелец снял абзацные подписи), и
+    # освободившуюся полосу забирает сам рисунок.
+    items = media_paths(sp)
+    if items:
+        framed_image(s, items[0]["path"], ix, y0, iw, ch + h_top + 0.26)
     gap = 0.26
     cw = (tw - 2 * gap) / 3
-    heads = ["требование к измерению", "требование к области применимости",
-             "требование к приёмке"]
     cols = [MID, TEAL, LIGHT]
-    bodies = []
-    for i in range(3):
-        src_ = lines[i + 1]
-        lead = src_.split("лечится", 1)[0].strip().rstrip(",")
-        tail = src_.split("лечится", 1)[1] if "лечится" in src_ else src_
-        tail = re.sub(r"^\s*\*\*[^*]+\*\*\s*:?\s*", "", tail).strip()
-        bodies.append([lead, tail])
+    heads, bodies = [], []
+    for ln in lines[1:4]:
+        m = re.match(r"(.*?)\*\*(.+?)\*\*\s*:?\s*(.*)$", ln, re.S)
+        if not m:
+            heads.append("")
+            bodies.append([ln])
+            continue
+        lead = re.sub(r"(,|—|-)?\s*лечится\s*$", "", m.group(1).strip())
+        lead = lead.strip().rstrip(",—- ").strip()
+        # В строке слайда требование стоит в творительном («лечится
+        # требованием к приёмке»); шапкой карточки оно идёт в именительном.
+        heads.append(m.group(2).strip().replace("требованием", "требование"))
+        tail = m.group(3).strip()
+        if tail:
+            tail = tail[0].upper() + tail[1:]
+        bodies.append([t for t in (lead, tail) if t])
     hh = 0.86
     fs = card_font(bodies, cw - 0.52, ch - hh - 0.28, lo=10.5, hi=13.0,
                    ls=1.22, gap_ratio=0.40, tag="s60")
@@ -1230,80 +1179,89 @@ def build_s62(p, sp, md):
 
 
 def build_s63(p, sp, md):
-    """Две лестницы и свидетельство: прибор — три ступени, стадия — четыре."""
+    """Две лестницы: чем проверяешь — три степени, на каком шаге — четыре.
+
+    Снимок (график поставщика с окном опережения) снят по отзыву владельца, и
+    правая лестница заняла всю освободившуюся высоту. Содержание ступеней
+    больше не записано в этом файле: три степени читаются из первой строки
+    слайда, четыре шага — из второй, то есть правка слайда доходит до схемы
+    сама.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.20)
     avail = BODY_BOT - y0
-    lw = 6.90
+    lw = 7.30
     rx = MX + lw + 0.44
     rw = SLIDE_W - rx - MX
-    dev = [("Независимый",
-            "томография детали · фактические отказы в эксплуатации · "
-            "физическая модель как эталон · внешний читатель с каталогом"),
-           ("Зависимый",
-            "качество на отложенной части той же выборки · тесты, написанные "
-            "той же моделью, что код"),
-           ("Прибора нет",
-            "резервная копия, не проверенная обратным восстановлением · "
-            "допущение, заложенное в алгоритм")]
-    st = [("До материализации", "расчёт, модель, документ"),
-          ("На образце", "одна деталь, одна оснастка, один прогон"),
-          ("На партии", "серия и настроенный процесс"),
-          ("У заказчика", "весь выпуск")]
-    vcap = "График поставщика: размеченное окно опережения 27 дней. Заявление вендора"
-    bot = [lines[2], lines[3], lines[4]]
-    bcw = (MW - 2 * 0.28) / 3
-    h_bot = max(need_h([t], 11.5, bcw - 0.74, ls=1.20) for t in bot) + 0.34
-    h_bot = max(1.00, min(1.55, h_bot))
+    # три степени — из первой строки: «Не зависит от модели: … Зависит: …
+    # Проверки нет: …»
+    first = re.sub(r"^\*\*[^*]+\*\*\s*", "", lines[0]).strip()
+    keys = ["Не зависит от модели", "Зависит", "Проверки нет"]
+    dev = []
+    for i, k in enumerate(keys):
+        start = first.find(k + ":")
+        if start < 0:
+            continue
+        start += len(k) + 1
+        nxt = len(first)
+        for k2 in keys[i + 1:]:
+            j = first.find(k2 + ":", start)
+            if j > 0:
+                nxt = min(nxt, j)
+        body = first[start:nxt].strip().rstrip(".").strip()
+        dev.append((k, re.sub(r";\s*", " · ", body)))
+    # четыре шага — из второй строки, после жирной шапки
+    second = re.sub(r"^\*\*[^*]+\*\*\s*", "", lines[1]).strip().rstrip(".")
+    st = [x.strip().capitalize() for x in second.split("·") if x.strip()]
+    bot = lines[2:]
+    bcw = (MW - (len(bot) - 1) * 0.28) / len(bot)
+    h_bot = max(need_h([t], 12.5, bcw - 0.74, ls=1.20) for t in bot) + 0.36
+    h_bot = max(1.00, min(1.60, h_bot))
     top_h = avail - h_bot - 0.26
-    lab_h = 0.30
-    # ── левая лестница: прибор, подпись слева в цветной плашке
-    put(s, MX, y0, lw, lab_h, "ПРИБОР — ТРИ СТУПЕНИ", size=11.5, bold=True,
-        color=TEAL, ls=1.0)
-    rh = (top_h - lab_h) / 3
+    lab_h = 0.32
+    put(s, MX, y0, lw, lab_h, "ЧЕМ ПРОВЕРЯЕШЬ — ТРИ СТЕПЕНИ", size=11.5,
+        bold=True, color=TEAL, ls=1.0)
+    n = max(1, len(dev))
+    rh = (top_h - lab_h) / n
     cols = [MID, LIGHT, SLATE]
-    fd = min(fit([d], lw - 2.60, rh - 0.30, lo=9.5, hi=13.0, ls=1.20,
-                 tag="s63/прибор") for _, d in dev)
+    fd = min(fit([d], lw - 3.10, rh - 0.30, lo=10.5, hi=14.5, ls=1.20,
+                 tag="s63/степень") for _, d in dev)
     for i, (t, d) in enumerate(dev):
         yy = y0 + lab_h + i * rh
-        bh = rh - 0.14
+        bh = rh - 0.16
         obox(s, MX, yy, lw, bh)
-        rect(s, MX, yy, 2.10, bh, cols[i], radius=True, adj=0.10)
-        rect(s, MX + 1.90, yy, 0.20, bh, cols[i])
-        put(s, MX + 0.14, yy, 1.82, bh, t, size=13.0, bold=True, color=WHITE,
+        rect(s, MX, yy, 2.60, bh, cols[i], radius=True, adj=0.10)
+        rect(s, MX + 2.40, yy, 0.20, bh, cols[i])
+        put(s, MX + 0.14, yy, 2.32, bh, t, size=13.0, bold=True, color=WHITE,
             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ls=1.06)
-        put(s, MX + 2.30, yy, lw - 2.56, bh, d, size=fd, color=DEEP,
+        put(s, MX + 2.80, yy, lw - 3.06, bh, d, size=fd, color=DEEP,
             anchor=MSO_ANCHOR.MIDDLE, ls=1.20)
-    # ── правая лестница: стадия, однострочные ступени
-    put(s, rx, y0, rw, lab_h, "СТАДИЯ — ЧЕТЫРЕ СТУПЕНИ", size=11.5, bold=True,
-        color=TEAL, ls=1.0)
-    srh = 0.44
+    put(s, rx, y0, rw, lab_h, "НА КАКОМ ШАГЕ ВИДНО — ЧЕТЫРЕ", size=11.5,
+        bold=True, color=TEAL, ls=1.0)
+    m = max(1, len(st))
+    srh = (top_h - lab_h) / m
     tints = [WHITE, TEAL_TINT, GOLD_TINT, GOLD_TINT]
     edges = [LIGHT, TEAL, GOLD, GOLD]
-    for i, (t, d) in enumerate(st):
+    fsz = min(fit([t], rw - 0.80, srh - 0.26, lo=12.0, hi=18.0, ls=1.08,
+                  bold=True, tag="s63/шаг") for t in st)
+    for i, t in enumerate(st):
         yy = y0 + lab_h + i * srh
-        ind = i * 0.16
-        obox(s, rx + ind, yy, rw - ind, srh - 0.08, fill=tints[i],
-             stroke=edges[i], pt=1.4)
-        put(s, rx + ind + 0.18, yy, 1.70, srh - 0.08, t, size=11.5, bold=True,
-            color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.0)
-        put(s, rx + ind + 1.94, yy, rw - ind - 2.12, srh - 0.08, d, size=9.5,
-            color=SLATE, anchor=MSO_ANCHOR.MIDDLE, ls=1.08)
-    iy = y0 + lab_h + 4 * srh + 0.14
-    h_vcap = need_h([vcap], 9.5, rw - 0.12, ls=1.12) + 0.10
-    h_vimg = max(0.70, (y0 + top_h) - iy - h_vcap - 0.06)
-    framed_image(s, sp["media"]["path"], rx, iy, rw, h_vimg)
-    caption(s, rx + 0.04, iy + h_vimg + 0.06, rw - 0.08, h_vcap, vcap,
-            size=9.5)
-    # ── нижняя полоса: три оставшиеся строки видимого текста
+        ind = i * 0.22
+        obox(s, rx + ind, yy, rw - ind, srh - 0.14, fill=tints[i % 4],
+             stroke=edges[i % 4], pt=1.5)
+        put(s, rx + ind + 0.26, yy, rw - ind - 0.52, srh - 0.14, t, size=fsz,
+            bold=True, color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.08)
+        if i < m - 1:
+            arrow(s, rx + ind + (rw - ind) / 2 - 0.16, yy + srh - 0.16, 0.32,
+                  0.14, fill=LIGHT, shape=MSO_SHAPE.DOWN_ARROW)
     by = y0 + top_h + 0.26
-    fb = min(fit([t], bcw - 0.74, h_bot - 0.30, lo=10.0, hi=12.5, ls=1.20,
+    fb = min(fit([t], bcw - 0.74, h_bot - 0.30, lo=10.5, hi=13.5, ls=1.20,
                  tag="s63/низ") for t in bot)
     for i, t in enumerate(bot):
         x = MX + i * (bcw + 0.28)
-        gold_card = (i == 2)
+        gold_card = (i == len(bot) - 1)
         rect(s, x, by, bcw, h_bot, GOLD_TINT if gold_card else SURFACE,
              stroke=GOLD if gold_card else LIGHT,
              pt=1.8 if gold_card else 1.5, radius=True, adj=0.12)
@@ -1315,50 +1273,104 @@ def build_s63(p, sp, md):
     notes_of(s, notes)
     return s
 
+def build_s64(p, sp, md):
+    """Опровержение прежней формулировки: что утверждали, что проверили, что вышло.
+
+    Полоса из трёх уже показанных снимков снята по отзыву владельца (мелким
+    планом они не читались), и слайд собран без медиа: сверху — прежнее
+    утверждение, под ним две карточки проверки, затем вывод золотом и
+    оговорка о выборке.
+    """
+    meta, lines, caps, notes = md
+    s = blank(p)
+    set_bg(s, WHITE)
+    y0 = max(BODY_TOP, head(s, sp) + 0.26)
+    avail = BODY_BOT - y0
+    claim, gline, caveat = lines[0], lines[-2], lines[-1]
+    mid = lines[1:-2]
+    h_claim = need_h([claim], 15.0, MW - 0.90, ls=1.22) + 0.36
+    h_gold = callout_h(gline, MW, size=17.5, lo=0.84, hi=1.24)
+    h_cav = need_h([caveat], 13.0, MW - 0.90, ls=1.20) + 0.34
+    ch = avail - h_claim - h_gold - h_cav - 0.78
+    ch = max(1.40, ch)
+    tinted(s, MX, y0, MW, h_claim, claim, size=15.0, bold=False,
+           tint=SURFACE, edge=LIGHT, bar=LIGHT, pad=0.44)
+    cy = y0 + h_claim + 0.26
+    n = max(1, len(mid))
+    gap = 0.30
+    cw = (MW - (n - 1) * gap) / n
+    cols = [TEAL, MID, LIGHT][:n]
+    fs = card_font([[t] for t in mid], cw - 0.82, ch - 0.44, lo=12.5, hi=17.0,
+                   ls=1.28, tag="s64")
+    for i, t in enumerate(mid):
+        x = MX + i * (cw + gap)
+        obox(s, x, cy, cw, ch)
+        rect(s, x + 0.20, cy + 0.20, 0.10, ch - 0.40, cols[i])
+        put(s, x + 0.50, cy + 0.20, cw - 0.78, ch - 0.40, t, size=fs,
+            color=DEEP, ls=1.28, anchor=MSO_ANCHOR.MIDDLE, rich=True,
+            bold_color=MID)
+    gy = cy + ch + 0.28
+    callout(s, MX, gy, MW, h_gold, gline, size=17.5)
+    vy = gy + h_gold + 0.24
+    rect(s, MX, vy, MW, h_cav, WHITE, stroke=TEAL, pt=1.5, radius=True,
+         adj=0.12)
+    rect(s, MX + 0.16, vy + 0.12, 0.08, h_cav - 0.24, TEAL)
+    put(s, MX + 0.44, vy + 0.10, MW - 0.70, h_cav - 0.20, caveat, size=13.0,
+        color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.20, rich=True,
+        bold_color=MID)
+    notes_of(s, notes)
+    return s
+
 
 def build_s65(p, sp, md):
-    """Тест по трём провалам: карточка на случай, с миниатюрой свидетельства."""
+    """Тест по трём провалам: вопрос золотом сверху, карточка на случай.
+
+    Миниатюры свидетельств сняты (мелким планом они не читались), и строк на
+    слайде стало четыре вместо пяти: отдельного итога внизу больше нет.
+    Карточки забрали всю освободившуюся высоту, а золото держит сам вопрос.
+    """
     meta, lines, caps, notes = md
     s = blank(p)
     set_bg(s, WHITE)
     y0 = max(BODY_TOP, head(s, sp) + 0.22)
-    h_q = need_h([lines[0]], 14.5, MW - 0.86, ls=1.12) + 0.26
-    h_gold = callout_h(lines[4], MW, size=14.5, lo=0.62, hi=0.84)
-    obox(s, MX, y0, MW, h_q, fill=TEAL_TINT, stroke=TEAL)
-    put(s, MX + 0.42, y0, MW - 0.84, h_q, lines[0], size=14.5, bold=True,
-        color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.12)
-    cy = y0 + h_q + 0.22
-    ch = BODY_BOT - cy - h_gold - 0.22
-    gap, cw = 0.28, (MW - 0.56) / 3
-    items = media_paths(sp)
+    h_q = need_h([lines[0]], 15.5, MW - 0.92, ls=1.14) + 0.34
+    rect(s, MX, y0, MW, h_q, GOLD_TINT, stroke=GOLD, pt=2.0, radius=True,
+         adj=0.12)
+    rect(s, MX + 0.16, y0 + 0.14, 0.10, h_q - 0.28, GOLD)
+    put(s, MX + 0.46, y0, MW - 0.90, h_q, lines[0], size=15.5, bold=True,
+        color=DEEP, anchor=MSO_ANCHOR.MIDDLE, ls=1.14)
+    cy = y0 + h_q + 0.28
+    ch = BODY_BOT - cy
+    cases = lines[1:]
+    n = max(1, len(cases))
+    gap = 0.28
+    cw = (MW - (n - 1) * gap) / n
     titles, bodies = [], []
-    for i in range(3):
-        m = re.match(r"\*\*(.+?)\*\*\s*(.*)$", lines[i + 1])
-        titles.append(strip_dot(m.group(1)))
-        bodies.append([r.strip() for r in m.group(2).split(".") if r.strip()])
-    hh = 0.66
-    ith = 1.14
-    th = ch - hh - ith - 0.30
-    fs = card_font(bodies, cw - 0.56, th, lo=10.0, hi=12.5, ls=1.20,
-                   gap_ratio=0.30, tag="s65")
-    for i in range(3):
+    for ln in cases:
+        m = re.match(r"\*\*(.+?)\*\*\s*(.*)$", ln)
+        if m:
+            titles.append(strip_dot(m.group(1)))
+            bodies.append([r.strip() for r in m.group(2).split(".")
+                           if r.strip()])
+        else:
+            titles.append("")
+            bodies.append([ln])
+    hh = 0.80
+    fs = card_font(bodies, cw - 0.56, ch - hh - 0.34, lo=11.5, hi=18.0,
+                   ls=1.24, gap_ratio=0.34, tag="s65")
+    for i in range(n):
         x = MX + i * (cw + gap)
         obox(s, x, cy, cw, ch)
         rect(s, x, cy, cw, hh, MID, radius=True, adj=0.10)
         rect(s, x, cy + hh - 0.10, cw, 0.10, MID)
-        put(s, x + 0.14, cy, cw - 0.28, hh, titles[i], size=12.5, bold=True,
+        put(s, x + 0.16, cy, cw - 0.32, hh, titles[i], size=13.5, bold=True,
             color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
-            ls=1.06)
-        if i < len(items):
-            framed_image(s, items[i]["path"], x + 0.22, cy + hh + 0.10,
-                         cw - 0.44, ith, frame=False, pad=0.0)
-        paras(s, x + 0.28, cy + hh + ith + 0.18, cw - 0.56, th, bodies[i],
-              size=fs, ls=1.20, gap_pt=fs * 0.30, color=DEEP, bold_color=MID,
-              anchor=MSO_ANCHOR.TOP)
-    callout(s, MX, BODY_BOT - h_gold, MW, h_gold, lines[4], size=15.0)
+            ls=1.08)
+        paras(s, x + 0.28, cy + hh + 0.18, cw - 0.56, ch - hh - 0.34,
+              bodies[i], size=fs, ls=1.24, gap_pt=fs * 0.34, color=DEEP,
+              bold_color=MID, anchor=MSO_ANCHOR.TOP)
     notes_of(s, notes)
     return s
-
 
 def build_s66(p, sp, md):
     """Три успеха и седьмая пара из нашей работы — промашка."""
@@ -1377,8 +1389,10 @@ def build_s66(p, sp, md):
     m7 = re.match(r"\*\*(.+?)\*\*\s*(.*)$", lines[3])
     t7 = strip_dot(m7.group(1))
     b7 = [strip_dot(r) for r in m7.group(2).split(". ") if r.strip()]
-    # низ: итог одной фразой и контрфактуал
-    h_bot = max(need_h([lines[5]], 12.0, 7.30, ls=1.22) + 0.30, 0.82)
+    # низ: итог одной фразой во всю ширину (контрфактуальной шестой строки
+    # у слайда больше нет — она ушла при сокращении текста)
+    last = lines[-1]
+    h_bot = max(need_h([last], 13.0, MW - 0.80, ls=1.22) + 0.34, 0.86)
     # седьмая пара — поперёк: имя слева, строки в двух колонках справа
     h7 = max(need_h(b7[:2], 12.5, 4.30, ls=1.20, gap_ratio=0.34),
              need_h(b7[2:], 12.5, 4.30, ls=1.20, gap_ratio=0.34)) + 0.46
@@ -1418,19 +1432,12 @@ def build_s66(p, sp, md):
               color=DEEP, bold_color=MID)
     ry = sy + h7 + 0.26
     rh = BODY_BOT - ry
-    lwid = 4.30
-    obox(s, MX, ry, lwid, rh, fill=SURFACE, stroke=LIGHT, pt=1.8)
-    fl = fit([lines[4]], lwid - 0.52, rh - 0.22, lo=13.0, hi=17.0, ls=1.08,
-             bold=True, tag="s66/итог")
-    put(s, MX + 0.26, ry, lwid - 0.52, rh, lines[4], size=fl, bold=True,
-        color=DEEP, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, ls=1.08)
-    cx = MX + lwid + 0.30
-    ccw = SLIDE_W - MX - cx
-    obox(s, cx, ry, ccw, rh, fill=WHITE, stroke=TEAL, pt=1.8)
-    fc = fit([lines[5]], ccw - 0.76, rh - 0.26, lo=11.0, hi=13.0, ls=1.22,
-             tag="s66/контрфактуал")
-    put(s, cx + 0.38, ry, ccw - 0.74, rh, lines[5], size=fc, color=DEEP,
-        ls=1.22, rich=True, bold_color=MID, anchor=MSO_ANCHOR.MIDDLE)
+    obox(s, MX, ry, MW, rh, fill=SURFACE, stroke=LIGHT, pt=1.8)
+    rect(s, MX + 0.18, ry + 0.14, 0.09, rh - 0.28, TEAL)
+    fl = fit([last], MW - 0.90, rh - 0.26, lo=13.0, hi=18.0, ls=1.18,
+             tag="s66/итог")
+    put(s, MX + 0.48, ry, MW - 0.92, rh, last, size=fl, color=DEEP,
+        anchor=MSO_ANCHOR.MIDDLE, ls=1.18, rich=True, bold_color=MID)
     notes_of(s, notes)
     return s
 
@@ -1480,7 +1487,8 @@ def build_s70(p, sp, md):
     s = blank(p)
     set_bg(s, WHITE)
     hx, hw = SLIDE_W - 6.10, 6.10          # 6,10 × 7,50 = 45,8% площади
-    p_img = prep_image(LEC / sp["media"]["path"])
+    items = media_paths(sp)
+    p_img = prep_image(LEC / items[0]["path"]) if items else Path("/nonexistent")
     cap_h = 1.10
     if p_img.exists():
         r = img_ratio(p_img)
@@ -1495,10 +1503,13 @@ def build_s70(p, sp, md):
                                  height=Inches(ah))
         rect(s, 0, 0, hx, SLIDE_H, WHITE)
         rect(s, hx - 0.07, 0, 0.07, SLIDE_H, GOLD)
-        rect(s, hx, SLIDE_H - cap_h, hw, cap_h, DEEP)
-        put(s, hx + 0.30, SLIDE_H - cap_h, hw - 0.60, cap_h,
-            CAPTIONS["s70"][0], size=11.5, italic=True, color=WHITE,
-            anchor=MSO_ANCHOR.MIDDLE, ls=1.20)
+        # Подписи под hero больше нет: владелец снял абзацные подписи, и в
+        # файле слайда её нет. Если слайд её вернёт — она встанет сюда.
+        if caps:
+            rect(s, hx, SLIDE_H - cap_h, hw, cap_h, DEEP)
+            put(s, hx + 0.30, SLIDE_H - cap_h, hw - 0.60, cap_h, caps[0],
+                size=11.5, italic=True, color=WHITE,
+                anchor=MSO_ANCHOR.MIDDLE, ls=1.20)
     tx, tw = MX, hx - MX - 0.50
     put(s, tx, 0.50, tw, 0.30, SECTION_EYEBROW["Закрытие"], size=12,
         bold=True, color=TEAL, ls=1.0)
@@ -1536,8 +1547,8 @@ PLAN = {
     "s43": ("split", {"rev": True, "text_frac": 0.56}),
     "s44": ("custom", build_s44),
     "s45": ("custom", build_s45),
-    "s46": ("topstrip", {}),
-    "s47": ("split", {"rev": True, "text_frac": 0.52}),
+    "s46": ("split", {"text_frac": 0.56}),
+    "s47": ("custom", build_s47),
     "s48": ("custom", build_s48),
     "s49": ("custom", build_s49),
     "s50": ("split", {"text_frac": 0.56}),
@@ -1545,8 +1556,8 @@ PLAN = {
     "s52": ("split", {"text_frac": 0.60}),
     "s53": ("divider", {"nav": 6}),
     "s54": ("split", {"text_frac": 0.56}),
-    "s55": ("topstrip", {}),
-    "s56": ("topstrip", {}),
+    "s55": ("split", {"text_frac": 0.56}),
+    "s56": ("split", {"rev": True, "text_frac": 0.56}),
     "s57": ("split", {"text_frac": 0.54}),
     "s58": ("split", {"text_frac": 0.56}),
     "s59": ("split", {"text_frac": 0.58}),
@@ -1554,7 +1565,7 @@ PLAN = {
     "s61": ("divider", {"nav": 7}),
     "s62": ("custom", build_s62),
     "s63": ("custom", build_s63),
-    "s64": ("topstrip", {}),
+    "s64": ("custom", build_s64),
     "s65": ("custom", build_s65),
     "s66": ("custom", build_s66),
     "s67": ("split", {"text_frac": 0.58}),

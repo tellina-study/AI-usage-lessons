@@ -4,7 +4,7 @@ type: assertion_visual
 title: "Проверить нечем, пока деталь не изготовлена"
 assertion: "Курс велел завести машинный оракул — а здесь проверять нечего, пока деталь не изготовлена, и это не упущение инженера, а свойство предмета"
 chapter_ref: "§0.5"
-media: "none"
+media: "assets/screenshots/contrast-f4-avioaero-ge9x-ct-inspection.jpg"
 timing_min: 0.8
 ---
 

@@ -20,7 +20,9 @@ YTDLP="$HOME/.local/bin/yt-dlp"
 FFMPEG="$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')"
 [ -x "$YTDLP" ] || { echo "нет yt-dlp: pip install --user --break-system-packages yt-dlp"; exit 1; }
 
-if [ "$DUR" -gt 20 ]; then echo "ОТКАЗ: $DUR с — больше 20; ролик забирает внимание целиком"; exit 1; fi
+# Потолок по длительности снят (решение владельца, issue #223 2026-10-05):
+# сколько ролик занимает времени лекции — решает владелец при приёмке деки, не скрипт.
+[ "$DUR" -gt 60 ] && echo "ВНИМАНИЕ: $DUR с — длинный ролик, проверь, что это намеренно"
 
 mkdir -p "$(dirname "$OUT")"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT

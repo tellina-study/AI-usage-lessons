@@ -41,6 +41,7 @@ meta:
     - "Замена YouTube-NASA на прямые файлы — ЗАКРЫТА для 5 из 6 позиций (s0 ×2 клипа из одного реела, f5-01, f5-02, f6-замена); s0-03 (запасной, live-stream) признан лишним и не переносится."
     - "f6-03 заменён НЕ тем же сюжетом: прямого файла конкретно 'NASA Now: Jet Engine Testing' (NASA Glenn PSL) в images.nasa.gov не нашлось. Вместо него — RS-25 Green Run hot-fire (NASA Stennis), тот же класс 'двигатель под нагрузкой', драматичнее и без риска talking-head, но это другая съёмка, не прямой эквивалент исходного ролика."
     - "f1 (ПРИОРИТЕТ №4, слабейший раздел) — закрыт частично. Прямого видео 'обход изделия со штангенциркулем/лазерным сканером' в NASA-библиотеке и на Wikimedia Commons не нашлось при целевом поиске (десяток формулировок запроса). Лучшая натурная замена — JPSS-2 Atlas V Fairing Fit Check (техники физически обходят и подгоняют обтекатель) — это натурная съёмка настоящего изделия, но не буквально 'замеры', и видео в портретной ориентации (чёрные поля по бокам)."
+    - "НАРЕЗКА ВЫПОЛНЕНА (2026-10-05, третий проход) — все 9 кандидатов нарезаны, постеры сняты и визуально проверены (Read tool), статус всех status: ready. Оба приоритетных ролика задания закрыты: f4-metal-printing.mp4 (печать металлом, фаза ④) и f5-tank-rupture.mp4 (испытание до разрушения, фаза ⑤). Итого 9/9 готово, 0 failed. Суммарный вес 9 .mp4 — 42 МБ (с постерами — 56 МБ). Для каждого ролика таймкод вырезки уточнён по факту просмотра кадров (не по ориентировочному таймкоду реестра) — у f4, f5-tank-rupture, f5-vibration-test, s0×2, f6 фактическое окно сдвинуто относительно исходной оценки. f2 (8.77с исходник) зациклен ×2 до 17.5с честно, без подмены. f1 улучшен обрезкой чёрных полей (cropdetect), но портретный формат остаётся структурным ограничением. f3 (CFD-симуляция) пересобран с понижением битрейта — первый проход дал непригодные 102 МБ. Подробности по каждому — поля path/poster/clip_start/clip_duration/px/size_mb/cut_notes у каждого кандидата ниже."
 
 candidates:
 
@@ -73,7 +74,21 @@ candidates:
       data in any format – generally are not subject to copyright in the
       United States." (nasa.gov/multimedia/guidelines/index.html). Кредит на
       странице-источнике: "Credits: NASA/JPL-Caltech".
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/f4-metal-printing.mp4"
+    poster: "library/lectures/lec-06/assets/video/f4-metal-printing-poster.png"
+    clip_start: "0:20"
+    clip_duration: 14
+    px: "1152x864"
+    size_mb: 0.93
+    cut_notes: >
+      ПРОСМОТРЕНО покадрово (0:05–0:40, шаг ~5с): яркое пятно лазерного
+      сплавления устойчиво видно на 0:22–0:37 (не на всём заявленном
+      0:10–0:35 — на 0:10–0:18 пятно слабое/голова заслоняет). Вырезка сужена
+      до 0:20–0:34 (14с) — стабильно яркое пятно весь клип. Постер на 0:27
+      (середина) открыт и проверен — чёткое жёлтое пятно сплавления, кольца
+      слоёв детали, печатающая головка, тёмный фон. Видео само в портретной
+      компоновке не обнаружено (в отличие от f1) — кадр полный 1152×864.
     notes: >
       Публикация страницы — October 19, 2020. Старый прямой URL
       photojournal.jpl.nasa.gov/archive/PIA23972.mp4 редиректит (301) на
@@ -111,7 +126,21 @@ candidates:
       "This file is made available under the Creative Commons CC0 1.0
       Universal Public Domain Dedication." (страница файла на
       commons.wikimedia.org). Автор: AHFrederiksen.
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/f2-topology-optimization.mp4"
+    poster: "library/lectures/lec-06/assets/video/f2-topology-optimization-poster.png"
+    clip_start: "0:00 (×2 — зациклен)"
+    clip_duration: 17.53
+    px: "730x560"
+    size_mb: 0.81
+    cut_notes: >
+      Исходник всего 8.77с — короче целевых 10-20с. Зациклен дважды
+      (stream_loop) до 17.53с (под лимитом 20с) — честная альтернатива,
+      проговорена в исходной оговорке реестра. Ширина 731 была нечётной
+      (ffmpeg отказывался кодировать в H.264) — обрезана до 730 (scale
+      730:560), потеря незаметна. Постер на 4с открыт и проверен — жёлтая
+      3D-форма с проёмом, читается как "форма меняется по итерациям" без
+      звука. Чистый белый фон, без чёрных полей.
     notes: >
       ЧЕСТНАЯ ОГОВОРКА: это лучший найденный скачиваемый+чисто лицензированный
       кандидат на f2, но НЕ идеальное визуальное соответствие "форма
@@ -155,7 +184,23 @@ candidates:
       Описание реела на images.nasa.gov: "B-roll for media and public use."
       Плюс общее "NASA content ... generally are not subject to copyright in
       the United States" (nasa.gov/multimedia/guidelines/index.html).
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/s0-cleanroom-scale.mp4"
+    poster: "library/lectures/lec-06/assets/video/s0-cleanroom-scale-poster.png"
+    clip_start: "1:10"
+    clip_duration: 12
+    px: "1920x1080"
+    size_mb: 3.9
+    cut_notes: >
+      Реел скачан целиком (350 МБ, 9:06) — curl оказался быстрым (~32 МБ/с),
+      потоковый seek не понадобился. Титровый слайд ролика (0:05) прочитан —
+      подтверждает сегменты из реестра. ПРОСМОТРЕНО по заявленному
+      0:45-1:44 и соседним секундам (0:47, 0:55, 1:00, 1:08, 1:10, 1:16,
+      1:18, 1:20 — чёрный кадр-склейка, пропущен) — лучший план оказался не
+      на исходном 1:00, а на 1:08-1:20: аппарат на кране над опорным кольцом,
+      ~10 инженеров в чистых костюмах вокруг, двухэтажная галерея с окнами
+      на фоне. Вырезка 1:10-1:22. Постер на 6с открыт и проверен — масштаб
+      цеха считывается мгновенно, ровно то, что нужно хуку s0.
     notes: >
       ЗАМЕНЯЕТ оригинальный s0-01 (YouTube W4jZqelMQbs, тот же сюжет Europa
       Clipper clean room, не скачивается). Реел сам по себе открывается
@@ -186,7 +231,21 @@ candidates:
     download_verified: true
     download_probe: "тот же файл что s0-new-01, см. выше — HTTP 200 подтверждён однократно для обоих клипов"
     licence_quote: "см. s0-new-01 (тот же источник/реел)"
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/s0-mission-wall.mp4"
+    poster: "library/lectures/lec-06/assets/video/s0-mission-wall-poster.png"
+    clip_start: "1:46"
+    clip_duration: 14
+    px: "1920x1080"
+    size_mb: 2.6
+    cut_notes: >
+      Тот же файл, что s0-new-01 (переиспользован, второй раз не качался).
+      ПРОСМОТРЕНО 1:46-2:04 ("wide gallery view") плотно (1:48, 1:52, 1:55,
+      1:58, 2:02) — аппарат на жёлтом кране поднимается у стены с флагом
+      США, логотипами NASA/JPL и mission-patch плакатами миссий; несколько
+      инженеров внизу. Вырезка 1:46-2:00. Постер на 7с открыт и проверен —
+      грандиозный план, второй clean-room ракурс даёт визуальное
+      разнообразие к s0-cleanroom-scale, как и планировал реестр.
     notes: >
       ЗАМЕНЯЕТ оригинальный s0-02 (YouTube O7iwkKFAKzs, NASA Kennedy clean
       room — другой центр NASA, но тот же визуальный сюжет "общий план
@@ -229,7 +288,24 @@ candidates:
       "Please give credit for this item to: NASA's Goddard Space Flight
       Center" (svs.gsfc.nasa.gov/12546), плюс общие guidelines
       nasa.gov/multimedia/guidelines/index.html.
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/f5-vibration-test.mp4"
+    poster: "library/lectures/lec-06/assets/video/f5-vibration-test-poster.png"
+    clip_start: "0:05"
+    clip_duration: 13
+    px: "1920x1080"
+    size_mb: 4.8
+    cut_notes: >
+      ПРОСМОТРЕНО плотно по всему ролику (22 кадра, шаг ~4с, 0:02–1:26) —
+      явного момента активной тряски/вибрации НЕ найдено нигде в ролике (это
+      репортажный монтаж подготовки + субтитры, подтверждает честную
+      оговорку реестра). Взят установочный план 0:05–0:18 — телескоп в
+      защитной плёнке, субтитр в кадре "The telescope element of the Webb
+      Telescope is complete and ready for the most rigorous battery of
+      testing to date at NASA's Goddard Space Flight Center" — ролик
+      полностью самообъясняется БЕЗ звука за счёт встроенного субтитра,
+      это компенсирует отсутствие видимой тряски. Постер на 3с открыт и
+      проверен — хорошо читается.
     notes: >
       ЗАМЕНЯЕТ оригинальный f5-01 (YouTube kxIJ4dJ31gg, тот же сюжет —
       видео подтверждено oEmbed как "Vibration Testing of NASA's James Webb
@@ -269,7 +345,23 @@ candidates:
       (images-api.nasa.gov/search), nasa_id
       PD003-Test-Case-13B-4693-SE-12-05-2019, title "Space Launch System
       Liquid Hydrogen Tank Test (Dec 5, 2019)".
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/f5-tank-rupture.mp4"
+    poster: "library/lectures/lec-06/assets/video/f5-tank-rupture-poster.png"
+    clip_start: "0:24"
+    clip_duration: 14
+    px: "1906x1080"
+    size_mb: 8.3
+    cut_notes: >
+      ПРОСМОТРЕНО покадрово (0:10–0:42): бак цел на 0:20–0:25, разрушение
+      происходит между 0:25 и 0:28 (быстрее, чем предполагал таймкод
+      реестра 0:30–0:42), обломки изоляции продолжают лететь до 0:40+.
+      Вырезка сдвинута на 0:24–0:38 (14с) — захватывает короткий момент "до"
+      и весь драматичный момент разрушения с разлетающимися обломками.
+      Постер на 0:31 открыт и проверен — отличный самодостаточный кадр:
+      вздувшаяся/рвущаяся обшивка бака, десятки обломков изоляции в
+      воздухе, таймштамп в кадре (12/5/2019 22:58) подтверждает подлинность.
+      ПРИОРИТЕТ №2 задания ("испытание до разрушения") — закрыт.
     notes: >
       ЗАМЕНЯЕТ оригинальный f5-02 (YouTube -W5EXElmqC4, тот же тест,
       подтверждён oEmbed как "Space Launch System Liquid Hydrogen Tank
@@ -306,7 +398,22 @@ candidates:
       Общие "NASA content ... generally are not subject to copyright in the
       United States" (nasa.gov/multimedia/guidelines/index.html). Найдено
       через images-api.nasa.gov/search?q=rocket+engine+hot+fire+test.
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/f6-rs25-hotfire.mp4"
+    poster: "library/lectures/lec-06/assets/video/f6-rs25-hotfire-poster.png"
+    clip_start: "4:55"
+    clip_duration: 14
+    px: "1280x720"
+    size_mb: 2.8
+    cut_notes: >
+      Скачан medium.mp4 целиком (642 МБ, 35:13) — не потоковым seek, прямой
+      curl оказался достаточно быстрым (~34 МБ/с). ПРОСМОТРЕНО по всей
+      длине (2:00, 5:00, 8:00, 10:00, 15:00, 20:00, 25:00, 30:00) — на 5:00 и
+      10:00 оба — отличный устойчивый аэровид с полным облаком выхлопа,
+      взят участок 4:55–5:09, проверена устойчивость кадра на 4:55/5:05/5:10/
+      5:15 — облако стабильно на всём диапазоне. Постер на 7с открыт и
+      проверен — монументальный план: вышка с логотипом NASA, гигантское
+      белое облако выхлопа стелется по лесу, самодостаточно без звука.
     notes: >
       ЭТО НЕ ПРЯМАЯ ЗАМЕНА f6-03 (которым был YouTube TcKPczKDLqc, "NASA Now:
       Jet Engine Testing" — турбореактивный двигатель в Propulsion Systems
@@ -342,7 +449,25 @@ candidates:
     download_verified: true
     download_probe: "HTTP 200 (HEAD) · content-length 109 695 592 байт (109.7 МБ — заметно больше, чем можно было бы ожидать от 'тихого 20-секундного ролика'; сам файл не выкачан полностью в этом проходе, только HEAD-проверка; при нарезке стоит дополнительно проверить ffprobe duration, т.к. байтовый размер не бьётся с ожиданием 20с при разумном битрейте)"
     licence_quote: "общие NASA guidelines, см. другие записи этого файла"
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/f3-cfd-wing-sim.mp4"
+    poster: "library/lectures/lec-06/assets/video/f3-cfd-wing-sim-poster.png"
+    clip_start: "0:00"
+    clip_duration: 19.5
+    px: "1280x720 (уменьшено с 1920x1080)"
+    size_mb: 16.96
+    cut_notes: >
+      Полностью скачан и проверен (ffprobe: ровно 20.00с, h264, БЕЗ звуковой
+      дорожки — заявленные 109.7 МБ подтверждены, тихий ролик). ПРОСМОТРЕНО
+      покадрово (0:02–0:19) — турбулентный поток вдоль крыла/мотогондолы,
+      цветовая шкала "mach" внизу кадра делает ролик самообъясняющим без
+      звука на любом кадре. Взят почти весь ролик (0:00–19.5с — чуть меньше
+      20с лимита). ВАЖНО: первый проход на 1920×1080 crf23 дал 102 МБ —
+      непригодно тяжёлый файл (турбулентная визуализация — высокочастотный
+      шум, почти не сжимается) и первый encode не уложился в таймаут.
+      Пересобран с scale 1280×720 + crf30 → 17 МБ, визуально разборчивость
+      не пострадала (форма вихрей/заливка по-прежнему читаются). Постер на
+      9с открыт и проверен.
     notes: >
       Этот кандидат УЖЕ был прямым файлом в video-candidates.yaml (не
       YouTube) — изменений не вносилось, только повторно подтверждено, что
@@ -375,7 +500,31 @@ candidates:
     licence_quote: >
       Общие "NASA content ... generally are not subject to copyright in the
       United States" (nasa.gov/multimedia/guidelines/index.html).
-    status: verified
+    status: ready
+    path: "library/lectures/lec-06/assets/video/f1-fairing-fit-check.mp4"
+    poster: "library/lectures/lec-06/assets/video/f1-fairing-fit-check-poster.png"
+    clip_start: "0:05"
+    clip_duration: 12
+    px: "404x720 (портрет, обрезан от чёрных полей — см. cut_notes)"
+    size_mb: 0.85
+    poster_quality_after_cut: "improved-but-still-weak"
+    cut_notes: >
+      ПРОСМОТРЕНО покадрово (0:03–0:24) — подтверждена честная оговорка
+      реестра: исходник снят/смонтирован в портретной ориентации (контент —
+      центральная вертикальная полоса 404px в кадре 1280×720, чёрные поля по
+      бокам). Лучший момент — 0:07–0:17: 3 техника работают у основания
+      обтекателя вблизи камеры (на заявленных 0:08-0:20 в это время камера
+      местами далеко/пусто). УЛУЧШЕНИЕ: cropdetect нашёл точную рамку
+      контента (404×720 @ x=438) — вырезка 0:05–0:17 обрезана по этой рамке,
+      чёрные поля в САМОМ видеофайле убраны (crop=404:720:438:0), остаётся
+      только портретный 404×720 ролик без мёртвых полей внутри кадра.
+      Постер на 4с открыт и проверен — техники у основания обтекателя
+      видны чётко, НО кадр по-прежнему узкий портретный (аспект ~0.56) —
+      на 16:9 слайде потребует либо увеличения, либо полей от дизайнера.
+      poster_quality понижен с заявленного "weak" до
+      "improved-but-still-weak": чёрные поля убраны, но портретный формат
+      остаётся структурным ограничением исходника. Раздел f1 остаётся
+      слабейшим по качеству медиа, как и честно предупреждал реестр.
     notes: >
       ЧЕСТНАЯ ОГОВОРКА (раздел остаётся слабейшим даже после замены):
       это НЕ буквально "замеры штангенциркулем/лазерным сканером" из

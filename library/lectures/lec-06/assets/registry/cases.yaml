@@ -74,7 +74,7 @@ cases:
     phase: f2
     ai_class: уравнение
     what: "Кронштейн крепления ремня сиденья, топологическая оптимизация (Autodesk, 2018): 8 деталей сведены в одну"
-    result_baseline: "уже разобран в нынешней главе Л6 §2.4 — числа и база там есть, перепроверить"
+    result_baseline: "8 деталей сведены в 1; масса −40%, жёсткость +20%; перебрано >150 вариантов; май 2018. Числа подтверждены сверкой по двум отраслевым изданиям (см. verification.note). База: исходная сборка из 8 деталей того же назначения"
     outcome: успех
     source: "см. library/lectures/lec-06/chapter.md §2.4 + источники главы"
     image: {path: "assets/screenshots/f2-auto-gm-seat-bracket.jpg", kind: evidence, tier: 1, source: "https://d2n4wb9orp1vta.cloudfront.net/cms/brand/AM/2018-AM/0518-am-autodesk-gm.jpg",

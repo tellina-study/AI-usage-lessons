@@ -375,6 +375,79 @@ slides:
     bucket_role: "закрытие: названная альтернатива, второй из двух"
     timing_min: 1.3
 
+  # ═════════ УРОВЕНЬ ЦИКЛА (3 слайда, 4,4 мин) — добавлено 2026-10-06, план v17 ═════════
+  #
+  # Встают МЕЖДУ s68 и s69: системное утверждение делается до переноса наружу.
+  # Идентификаторы s69/s70 намеренно НЕ переименованы (на них ссылаются маркеры
+  # [for-slide-sNN] в главе) — порядок задан явно в rendered/build_lec06_p2.py.
+  # Главы под этот материал пока нет: chapter_ref стоит на ближайшее, см. chapter_gap.
+
+  - id: s71
+    file: slides/s71-what-got-sharper.md
+    section: "Закрытие"
+    type: assertion_visual
+    title: "Что стало острее, когда расшили участок"
+    assertion: "Шесть фаз читаются как цикл: расшитый участок перемещает узкое место на следующую непонизившуюся стрелку, нагрузка там растёт, и опоры у трёх механизмов разной твёрдости"
+    chapter_ref: "§6.10 + §7.9"
+    chapter_gap: "в главе не развёрнуто — материал написан под деку, глава дописывается отдельно"
+    media:
+      kind: texture
+      path: assets/screenshots/close-s71-wafer-prober.jpg
+      source: https://commons.wikimedia.org/wiki/File:Wafer_prober_service_configuration.jpg
+      shows: проверка кристаллов на кремниевой пластине — проверочная операция в производстве микросхем
+      honest_note: "операция того же класса, НЕ сам замер 2014-2018 — подпись обязана это сказать, и говорит"
+    number_evidence: inline_source_citation
+    number_evidence_note: "фактура под числом разрешена по прецеденту s40: доказательство числа — источник, названный в видимом тексте, а подпись прямо снимает с кадра роль доказательства"
+    carries_number: true
+    number_dropped: false
+    number_note: "10% против 4% годового роста спроса — один опрос, один период 2014-2018; оговорка про заказчика опроса названа на слайде"
+    bucket: true
+    bucket_role: "закрытие: ускорение участка не ускоряет систему, и опоры у механизмов неравные"
+    timing_min: 1.4
+
+  - id: s72
+    file: slides/s72-choosing-the-bottleneck.md
+    section: "Закрытие"
+    type: assertion_visual
+    title: "Узкое место выбирают, и у выбора есть ценник"
+    assertion: "В программе 737 MAX расшиваемым узким местом были сертификация и переобучение — выбранные сознательно; процедура, которая поймала бы отказ, была пропущена потому, что её выполнение вернуло бы снятое ограничение"
+    chapter_ref: "§7.9"
+    chapter_gap: "в главе не развёрнуто — материал написан под деку, глава дописывается отдельно"
+    media:
+      kind: evidence
+      path: assets/screenshots/close-s72-lion-air-pk-lqp.jpg
+      source: https://commons.wikimedia.org/wiki/File:Lion_Air_Boeing_737-MAX8_PK-LQP.jpg
+      shows: борт PK-LQP — тот самый самолёт, разрушенный как рейс JT610
+      evidence_verified_2026_10_06: "сверено оркестратором независимо через программный интерфейс Commons: описание файла говорит «29/10/2018 Written off. Crashed after t/o from CGK as JT610 (189/189)», лицензия CC BY-SA 2.0, бортовой номер читается на фюзеляже"
+    carries_number: true
+    number_dropped: false
+    number_note: "346 погибших = 189 + 157, два рейса, 29.10.2018 и 10.03.2019; мотив — цитата переписки 2013 года из отчёта комитета Палаты представителей"
+    bucket: true
+    bucket_role: "закрытие: провал от сознательной расшивки не того узкого места"
+    timing_min: 1.5
+
+  - id: s73
+    file: slides/s73-what-holds-and-how-firmly.md
+    section: "Закрытие"
+    type: assertion_visual
+    title: "Чем это держат и насколько твёрдо держится само"
+    assertion: "Три классические практики держат переехавшее узкое место с разной доказательной силой: инспекции кода доказаны измерениями, анализ отказов и конфигурационное управление закреплены нормативом и подтверждены разборами аварий"
+    chapter_ref: "§7.9 + §8.2"
+    chapter_gap: "в главе не развёрнуто — материал написан под деку, глава дописывается отдельно"
+    media:
+      kind: texture
+      path: assets/screenshots/close-s73-cmm-crankshaft.jpg
+      source: https://commons.wikimedia.org/wiki/File:Example_of_a_Cylindrical_Coordinate_Measuring_Machine.jpg
+      shows: измерение коленчатого вала на координатно-измерительной машине — контроль как операция
+      honest_note: "у инспекций кода, анализа отказов и конфигурационного управления нет фотографического эквивалента; взят соседний реальный класс — метрология"
+    number_evidence: inline_source_citation
+    carries_number: true
+    number_dropped: false
+    number_note: "минус 25% = прогноз 62 человеко-дня против 46,5 по факту, 4439 строк, Aetna, 1975; 82% — доля от всех дефектов за цикл, остальные 18% на тестировании и полугоде эксплуатации"
+    bucket: true
+    bucket_role: "закрытие: названная альтернатива с честной силой доказательства"
+    timing_min: 1.5
+
   - id: s69
     file: slides/s69-what-transfers-to-software.md
     section: "Закрытие"

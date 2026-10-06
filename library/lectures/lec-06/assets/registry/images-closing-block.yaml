@@ -1,0 +1,99 @@
+meta:
+  issue: 223
+  slides:
+  - s71
+  - s72
+  - s73
+  collected: 3
+  acquisition_tier_used:
+    tier_2_wikimedia_commons: 3
+  kind_counts:
+    evidence: 1
+    texture: 2
+  rejected_count: 0
+  note: 'Для всех трёх слайдов подошла 2-я ступень (Wikimedia Commons) — первая попытка (og:image с новостных
+    источников про 737 MAX) не потребовалась, т.к. Commons сразу дал сильный кандидат (борт, разбившийся
+    как рейс JT610, с явным описанием "Crashed... (189/189)"). Стилизованные карточки нигде не использовались
+    — ни на одном из трёх слайдов.
+
+    '
+  russified_caption_2026_10_06: 'Подписи переписаны по-русски: исходная к s71 содержала англицизм в видимом
+    слое, что правило курса запрещает.'
+images:
+- slide: s71
+  file: what-got-sharper
+  kind: texture
+  path: assets/screenshots/close-s71-wafer-prober.jpg
+  source_url: https://upload.wikimedia.org/wikipedia/commons/5/5b/Wafer_prober_service_configuration.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:Wafer_prober_service_configuration.jpg
+  license: CC BY-SA 3.0 (Wikimedia Commons, автор Ixnayonthetimmay, предоставлено MarTek, Inc.)
+  tier: 2
+  px: 1500x1165
+  quality: high
+  status: acquired
+  why: 'Слайд s71 — механизм «расшили одно узкое место, в другом месте стало острее»; измеренный пример
+    механизма в главе — верификация микросхем (годовой рост спроса на верификацию около 10% против 4%
+    у самого проектирования, Бейнбридж 1983). Фото — проверочная операция той же индустрии: кремниевая
+    пластина с кристаллами, загруженная в wafer-prober (установку для проверки/тестирования кристаллов
+    перед резкой), с пультом управления и монитором рядом. Это НЕ фото конкретного измеренного случая
+    1983 года (его не существует как фотографии) — честная фактура класса операции, не доказательство
+    числа. На слайде есть числа (10%/4%) — фактура НЕ ставится рядом с самим числом, несёт только общий
+    фон/контекст верификации как процесса.
+
+    '
+  caption_ru: 'На кадре — проверка кристаллов на кремниевой пластине: операция того же класса, что и в
+    приведённом замере. Самого замера здесь нет'
+  resized_2026_10_06: 'приведено к весу деки: длинная сторона 1920, качество 88. Суммарно 12,2 МБ → 0,9
+    МБ. Перенесено из assets/img в assets/screenshots по конвенции деки, префикс close- введён для блока
+    закрытия.'
+- slide: s72
+  file: choosing-the-bottleneck
+  kind: evidence
+  path: assets/screenshots/close-s72-lion-air-pk-lqp.jpg
+  source_url: https://upload.wikimedia.org/wikipedia/commons/d/d6/Lion_Air_Boeing_737-MAX8_PK-LQP.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:Lion_Air_Boeing_737-MAX8_PK-LQP.jpg
+  license: CC BY-SA 2.0 (Wikimedia Commons, автор PK-REN, источник — Flickr https://www.flickr.com/photos/pkaren/45953419622/)
+  tier: 2
+  px: 1920x1220
+  quality: high
+  status: acquired
+  why: 'Слайд несёт число погибших (кейс Boeing 737 MAX / MCAS) — по правилу курса такой слайд обязан
+    иметь evidence, не фактуру. Это фотография КОНКРЕТНОГО борта PK-LQP (Lion Air Boeing 737 MAX 8), снятого
+    в сентябре 2018 на земле; описание файла на Commons прямо называет его судьбу: "29/10/2018 Written
+    off. Crashed after t/o from CGK as JT610 (189/189)" — это тот самый самолёт, что разбился 29 октября
+    2018 рейсом JT610 (все 189 человек на борту погибли). Источник опознаётся однозначно (Wikimedia Commons,
+    с происхождением от конкретного фотографа на Flickr), подделки нет, регистрационный номер PK-LQP и
+    тип "BOEING 737 MAX 8" читаются прямо на фюзеляже на снимке.
+
+    '
+  caption_ru: Борт PK-LQP, разрушенный 29 октября 2018 года как рейс JT610. Снимок сделан до катастрофы.
+    Wikimedia Commons
+  resized_2026_10_06: 'приведено к весу деки: длинная сторона 1920, качество 88. Суммарно 12,2 МБ → 0,9
+    МБ. Перенесено из assets/img в assets/screenshots по конвенции деки, префикс close- введён для блока
+    закрытия.'
+- slide: s73
+  file: what-holds-and-how-firmly
+  kind: texture
+  path: assets/screenshots/close-s73-cmm-crankshaft.jpg
+  source_url: https://upload.wikimedia.org/wikipedia/commons/3/3a/Example_of_a_Cylindrical_Coordinate_Measuring_Machine.jpg
+  page_url: https://commons.wikimedia.org/wiki/File:Example_of_a_Cylindrical_Coordinate_Measuring_Machine.jpg
+  license: CC BY-SA 4.0 (Wikimedia Commons, автор Turbonut, собственная работа)
+  tier: 2
+  px: 1434x1920
+  quality: high
+  status: acquired
+  why: 'Слайд s73 — чем держат классические практики контроля (инспекции кода / FMEA / конфигурационное
+    управление) и насколько твёрдо. Ни одна из трёх практик не имеет прямого фотографического эквивалента
+    (код, нормативный документ, процесс управления конфигурацией — не визуальны), поэтому взята фактура
+    соседнего класса из того же поля задачи лекции — инженерного контроля вообще: координатно-измерительная
+    машина (цилиндрическая КИМ, Jenoptik Formline CFM3010) в процессе измерения коленвала (crankshaft
+    gauge) — метрологическая операция, прямой аналог «держит измерением», не иллюстрация конкретного найденного
+    в лекции случая. На слайде нет числа, которое это фото должно было бы доказывать — используется как
+    честная фактура класса операции.
+
+    '
+  caption_ru: 'На кадре — измерение коленчатого вала на координатно-измерительной машине: контроль как
+    операция. Фотоиллюстрация'
+  resized_2026_10_06: 'приведено к весу деки: длинная сторона 1920, качество 88. Суммарно 12,2 МБ → 0,9
+    МБ. Перенесено из assets/img в assets/screenshots по конвенции деки, префикс close- введён для блока
+    закрытия.'

@@ -4,7 +4,7 @@ type: section_divider
 title: "Фаза ⑥. Модель внутри поставленного изделия"
 assertion: "Проверка осталась снаружи, модель уехала внутрь: задержка равна сроку службы, накопленное — весь выпуск"
 chapter_ref: "§6.1"
-media: "none"
+media: "assets/screenshots/e-f6-siemens-gamesa-pythia.jpg"
 timing_min: 0.4
 ---
 

@@ -56,3 +56,5 @@ library/lectures/*/rendered/~$*
 # Python bytecode
 __pycache__/
 *.pyc
+library/lectures/lec-06/rendered/snap/
+library/lectures/lec-06/rendered/snapshots-new/

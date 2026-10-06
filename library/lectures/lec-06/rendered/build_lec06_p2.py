@@ -579,7 +579,10 @@ def lay_divider(p, sp, md, nav_idx, *, head_size=30.0, media_box=None):
     set_bg(s, SURFACE)
 
     items = media_paths(sp)
-    title = lines[0].strip("*").strip()
+    # Заголовок дивайдера приходит в двух формах: «**Фаза ⑥. …**» и
+    # «# Фаза ⑤. …». Снимаем обе, иначе решётка разметки уезжает на
+    # экран к студенту — так и было на s42 до 2026-10-06.
+    title = lines[0].lstrip("#").strip("*").strip()
     tag = lines[-1] if "·" in lines[-1] else None
     rest = lines[1:-1] if tag else lines[1:]
 

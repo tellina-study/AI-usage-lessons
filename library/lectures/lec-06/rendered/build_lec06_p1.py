@@ -1540,9 +1540,12 @@ def build_s20(p):
     md = load_slide_md("s20")
     s = blank(p)
     title(s, md.title, size=26, y=0.28, h=0.98, tag="s20/заголовок")
+    # Третья карточка несла снятый тезис «модель по описанию» (опоры в
+    # реестрах нет), теперь несёт самопочинку обёрток — «перо» сменено на
+    # нейтральный механизм. Палитра не тронута: цвет — решение дизайнера.
     style = [("bot-message-square", MID, SURFACE, LIGHT, "blue"),
              ("alert-triangle", DEEP, GOLD_TINT, GOLD, "gold"),
-             ("pen-tool", TEAL, TEAL_TINT, TEAL, "teal")]
+             ("cog", TEAL, TEAL_TINT, TEAL, "teal")]
     lx, lw, gap, top, bot = 0.55, 7.05, 0.12, 1.34, 6.92
     parts = [bold_head(l) for l in md.lines[:3]]
     room = bot - top - 2 * gap

@@ -913,11 +913,21 @@ def build_s02(p):
         if col < 2:
             arrow_r(s, x + cw + 0.015, y + ch / 2 - 0.09, 0.16, 0.18,
                     fill=LIGHT)
-    loop = plain(md.lines[4])
-    ocean_box(s, 0.55, 5.42, 12.25, 0.84, fill=TEAL_TINT, stroke=TEAL)
-    add_icon(s, "git-fork", 0.85, 5.62, 0.44, color="teal")
-    text_box(s, 1.50, 5.52, 10.90, 0.64, loop, size=17, color=DEEP,
-             anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.20, tag="s02/петля")
+    # Полоса замыкания петли — необязательный элемент: если пятой строки в
+    # слайде нет, полоса не рисуется, золотая врезка остаётся на своём месте
+    # и над ней просто больше воздуха. Прежде отсутствие строки роняло сборку
+    # с IndexError. Переделка под новую ось сняла эту строку ради бюджета в
+    # пять строк, и оказалось, что раскладка жёстко требовала ровно пяти.
+    # 2026-10-06.
+    if len(md.lines) > 4:
+        loop = plain(md.lines[4])
+        ocean_box(s, 0.55, 5.42, 12.25, 0.84, fill=TEAL_TINT, stroke=TEAL)
+        add_icon(s, "git-fork", 0.85, 5.62, 0.44, color="teal")
+        text_box(s, 1.50, 5.52, 10.90, 0.64, loop, size=17, color=DEEP,
+                 anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.20, tag="s02/петля")
+    else:
+        WARNINGS.append("[s02] пятой строки нет — полоса замыкания петли не "
+                        "нарисована; проверить, не нужна ли она под новой осью")
     q = plain(md.lines[3])
     gold_band(s, 0.55, 6.34, 12.25, 0.90, q,
               size=fit_size(q, 11.60, 0.42, hi=19.0, lo=15.0,
@@ -1546,7 +1556,13 @@ def build_s20(p):
     style = [("bot-message-square", MID, SURFACE, LIGHT, "blue"),
              ("alert-triangle", DEEP, GOLD_TINT, GOLD, "gold"),
              ("cog", TEAL, TEAL_TINT, TEAL, "teal")]
-    lx, lw, gap, top, bot = 0.55, 7.05, 0.12, 1.34, 6.92
+    # Без кадра карточки разворачиваются на всю ширину: иначе справа
+    # остаётся пять дюймов пустоты. Кадр у s20 снят оркестратором —
+    # добытый снимок 1993 года со шлемом виртуальной реальности уводил
+    # к другой технологии, а приблизительный кадр хуже его отсутствия.
+    # 2026-10-06.
+    _has_media = bool(md.media)
+    lx, lw, gap, top, bot = 0.55, (7.05 if _has_media else 12.25), 0.12, 1.34, 6.92
     parts = [bold_head(l) for l in md.lines[:3]]
     room = bot - top - 2 * gap
     # Высоты карточек — из их содержания: у трёх блоков оно разной длины,
@@ -1571,7 +1587,8 @@ def build_s20(p):
              head_size=head_sz, body_size=body_sz, icon_color=icol,
              tag=f"s20/к{i + 1}")
         y += ch + gap
-    media_panel(s, 7.90, 1.34, 4.88, 5.56, image=md.media, cap=md.cap(),
+    if _has_media:
+        media_panel(s, 7.90, 1.34, 4.88, 5.56, image=md.media, cap=md.cap(),
                 tag="s20/свидетельство")
     speaker_notes(s, md.notes)
 

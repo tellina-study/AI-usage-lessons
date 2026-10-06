@@ -1171,8 +1171,11 @@ def build_s10(p):
     s = blank(p)
     title(s, md.title, size=27, y=0.30, h=0.78, tag="s10/заголовок")
     cw, gap = 3.93, 0.23
+    # Средняя карточка несла границу («запрещено»), под новой осью несёт
+    # выигрыш — иконка сменена на file-text. Палитра не тронута намеренно:
+    # выбор цвета — решение дизайнера, не оркестратора. 2026-10-06.
     style = [("badge-check", TEAL, TEAL_TINT, TEAL, "teal"),
-             ("ban", MID, SURFACE, LIGHT, "blue"),
+             ("file-text", MID, SURFACE, LIGHT, "blue"),
              ("file-search", DEEP, GOLD_TINT, GOLD, "gold")]
     body_sz = min(fit_size(plain(bold_head(l)[1]), cw - 0.48, 1.18, hi=14.5,
                            lo=11.5, line_spacing=1.24) for l in md.lines[:3])

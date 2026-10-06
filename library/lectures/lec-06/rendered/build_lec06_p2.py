@@ -1665,6 +1665,13 @@ def main():
     for sid in IDS:
         sp = spec[sid]
         md = load_slide_md(sid)
+        # Заголовок — из файла слайда, а не из каркаса: слайды правит стилист,
+        # каркас отстаёт. Первая половина так делала с самого начала (md.title),
+        # вторая брала sp["title"] — из-за этого девять правленых заголовков
+        # не доезжали до экрана. Исправлено 2026-10-06.
+        _md_title = (md[0] or {}).get("title")
+        if _md_title and _md_title != sp.get("title"):
+            sp = {**sp, "title": _md_title}
         kind, arg = PLAN[sid]
         if kind == "custom":
             arg(p, sp, md)

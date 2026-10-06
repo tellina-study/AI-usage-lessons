@@ -937,44 +937,33 @@ def build_s02(p):
 
 
 def build_s03(p):
-    """Что курс уже дал и какой вопрос остался."""
+    """Заземление: из чего состоит работа над изделием и чем её держат.
+
+    Три равные карточки. Прежде первая строилась стопкой чипов через «×» —
+    форма под произведение «вероятность × влияние × обнаружимость» из
+    Лекции 4. Под новой осью произведения нет, в карточке оставался один
+    чип, и она читалась полупустой рядом с двумя залитыми текстом.
+    Выровнено 2026-10-06: все три карточки идут одним и тем же приёмом.
+    """
     md = load_slide_md("s03")
     s = blank(p)
-    title(s, md.title, size=29, tag="s03/заголовок")
-    cx, cy, cw, chh, gap = 0.55, 1.25, 3.93, 3.46, 0.23
-    # 1 — три оси курса, перечисление берётся из той же строки
-    h1, b1 = bold_head(md.lines[0])
-    ocean_box(s, cx, cy, cw, chh)
-    add_icon(s, "list-checks", cx + 0.24, cy + 0.24, 0.42)
-    text_box(s, cx + 0.82, cy + 0.24, cw - 1.06, 0.44, (h1 or "").rstrip(":"),
-             size=17, bold=True, color=MID, anchor=MSO_ANCHOR.MIDDLE,
-             tag="s03/к1")
-    axes = items(b1, " × ")
-    n = len(axes)
-    ch_h, ch_gap = 0.58, 0.34
-    block = n * ch_h + (n - 1) * ch_gap
-    top = cy + 0.92                       # ниже шапки карточки
-    ay = top + max(0.0, (cy + chh - 0.24 - top - block) / 2)
-    for j, ax in enumerate(axes):
-        chip(s, cx + 0.34, ay, cw - 0.68, ch_h, ax, fill=MID, size=15,
-             tag=f"s03/ось{j}")
-        ay += ch_h
-        if j < n - 1:
-            text_box(s, cx + 0.34, ay - 0.02, cw - 0.68, 0.42, "×", size=19,
-                     bold=True, color=TEAL, align=PP_ALIGN.CENTER)
-            ay += ch_gap
-    # 2, 3 — наблюдаемость и предупреждение
+    # Заголовок в одну строку: карточки начинаются с 1.25", и второй ряд
+    # заголовка уходил под них. Предупреждения при этом не было — по высоте
+    # своей рамки заголовок укладывался. Поймано осмотром снимка.
+    title(s, md.title, size=29, h=0.84, tag="s03/заголовок")
+    cx, cy, cw, chh, gap = 0.55, 1.32, 3.93, 3.39, 0.23
     for i, (line, ic, accent, icol) in enumerate([
+        (md.lines[0], "list-checks", MID, "blue"),
         (md.lines[1], "scan-eye", MID, "blue"),
         (md.lines[2], "alert-triangle", TEAL, "teal"),
     ]):
         head, body = bold_head(line)
-        x = cx + (i + 1) * (cw + gap)
+        x = cx + i * (cw + gap)
         bsz = fit_size(plain(body), cw - 0.48, chh - 1.30, hi=20.0, lo=15.0,
-                       line_spacing=1.24, tag=f"s03/к{i + 2}")
+                       line_spacing=1.24, tag=f"s03/к{i + 1}")
         card(s, x, cy, cw, chh, (head or "").rstrip(":"), body, icon=ic,
              accent=accent, head_size=17, body_size=bsz, icon_color=icol,
-             body_anchor=MSO_ANCHOR.MIDDLE, tag=f"s03/к{i + 2}")
+             body_anchor=MSO_ANCHOR.MIDDLE, tag=f"s03/к{i + 1}")
     gold_band(s, 0.55, 5.14, 12.25, 1.56, plain(md.lines[3]), size=26,
               tag="s03/вопрос")
     speaker_notes(s, md.notes)

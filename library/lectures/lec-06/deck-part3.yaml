@@ -392,10 +392,11 @@ slides:
     chapter_gap: "в главе не развёрнуто — материал написан под деку, глава дописывается отдельно"
     media:
       kind: texture
-      path: assets/screenshots/close-s71-wafer-prober.jpg
-      source: https://commons.wikimedia.org/wiki/File:Wafer_prober_service_configuration.jpg
-      shows: проверка кристаллов на кремниевой пластине — проверочная операция в производстве микросхем
-      honest_note: "операция того же класса, НЕ сам замер 2014-2018 — подпись обязана это сказать, и говорит"
+      path: assets/screenshots/close-s71-fab-cleanroom-researcher.jpg
+      source: https://commons.wikimedia.org/wiki/File:Silicon_wafer_researcher.jpg
+      shows: кремниевая пластина в чистой комнате — отрасль, о которой идёт речь
+      honest_note: "кадр НЕ проверочная операция и НЕ сам замер 2014-2018: исходное описание файла про полимерные нейроинтерфейсы. Подпись говорит ровно то, что видно — отрасль, а не проверка"
+      replaced_2026_10_06: "было close-s71-wafer-prober.jpg — вид сверху на установку со снятыми панелями: на слайде читался серым захламлённым ящиком без человека и без действия. Старый файл с диска не удалён"
     number_evidence: inline_source_citation
     number_evidence_note: "фактура под числом разрешена по прецеденту s40: доказательство числа — источник, названный в видимом тексте, а подпись прямо снимает с кадра роль доказательства"
     carries_number: true

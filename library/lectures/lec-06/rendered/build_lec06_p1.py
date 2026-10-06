@@ -856,6 +856,21 @@ def media_panel(slide, x, y, w, h, *, image=None, video=None, poster=None,
     return box
 
 
+def slide_media(slide, md, x, y, w, h, *, cap=None, cap_lines=None, tag=None):
+    """Кадр слайда в отведённом ему месте — тем же приёмом, что у дивайдера:
+    ролик идёт с постером, снимок вписывается в рамку-мотив.
+
+    Вызывать только когда кадр у слайда задан (`if md.media:`). Место под
+    кадр всюду необязательное: без кадра раскладка обязана идти прежней
+    широкой колонкой, а не оставлять пустую коробку. 2026-10-06.
+    """
+    if md.media_kind == "video":
+        return media_panel(slide, x, y, w, h, video=md.media, poster=md.poster,
+                           cap=cap, cap_lines=cap_lines, tag=tag)
+    return media_panel(slide, x, y, w, h, image=md.media, cap=cap,
+                       cap_lines=cap_lines, tag=tag)
+
+
 # ============================================================
 # РАЗДЕЛ 0 — ВХОД
 # ============================================================
@@ -951,7 +966,13 @@ def build_s03(p):
     # заголовка уходил под них. Предупреждения при этом не было — по высоте
     # своей рамки заголовок укладывался. Поймано осмотром снимка.
     title(s, md.title, size=29, h=0.84, tag="s03/заголовок")
-    cx, cy, cw, chh, gap = 0.55, 1.32, 3.93, 3.39, 0.23
+    # Место под кадр — приёмом s26: нижняя врезка ужимается до левой колонки,
+    # кадр встаёт справа от неё теми же числами (врезка 7,50 — кадр с 8,35
+    # шириной 4,45). Карточки при кадре поднимаются на четверть дюйма: под
+    # заголовком в одну строку этот запас всё равно пустует, а кадру он даёт
+    # высоту. Без кадра всё остаётся как было. 2026-10-06.
+    cx, cw, gap = 0.55, 3.93, 0.23
+    cy, chh = (1.10 if md.media else 1.32), 3.39
     for i, (line, ic, accent, icol) in enumerate([
         (md.lines[0], "list-checks", MID, "blue"),
         (md.lines[1], "scan-eye", MID, "blue"),
@@ -964,8 +985,16 @@ def build_s03(p):
         card(s, x, cy, cw, chh, (head or "").rstrip(":"), body, icon=ic,
              accent=accent, head_size=17, body_size=bsz, icon_color=icol,
              body_anchor=MSO_ANCHOR.MIDDLE, tag=f"s03/к{i + 1}")
-    gold_band(s, 0.55, 5.14, 12.25, 1.56, plain(md.lines[3]), size=26,
-              tag="s03/вопрос")
+    q = plain(md.lines[3])
+    if md.media:
+        gold_band(s, 0.55, 4.86, 7.50, 1.56, q,
+                  size=fit_size(q, 6.92, 1.46, hi=26.0, lo=18.0,
+                                line_spacing=1.20, bold=True, tag="s03/вопрос"),
+                  tag="s03/вопрос")
+        slide_media(s, md, 8.35, 4.64, 4.45, 2.78, cap=md.cap() or None,
+                    tag="s03/кадр")
+    else:
+        gold_band(s, 0.55, 5.14, 12.25, 1.56, q, size=26, tag="s03/вопрос")
     speaker_notes(s, md.notes)
 
 
@@ -977,9 +1006,18 @@ def build_s04(p):
     text_box(s, 0.55, 1.04, 12.25, 0.60, plain(md.lines[0]), size=14.5,
              bold=True, color=MID, line_spacing=1.20, tag="s04/оговорка")
     heads, rows = md.table[0], md.table[1:]
-    widths = [3.30, 4.45, 4.50]
+    # Место под кадр — приёмом s34: таблица ужимается до левой колонки
+    # (8,25 дюйма), кадр встаёт правее теми же числами (с 9,00 шириной 3,80)
+    # и по высоте идёт вровень с таблицей. Шапка в узких колонках переходит
+    # на две строки — поэтому при кадре она выше. Оговорка над таблицей и
+    # золотая врезка под ней остаются во всю ширину. Без кадра таблица
+    # прежняя. 2026-10-06.
+    if md.media:
+        widths, hh = [2.55, 2.90, 2.80], 0.72
+    else:
+        widths, hh = [3.30, 4.45, 4.50], 0.56
     icons = ["gauge", "terminal", "cog"]
-    tx, ty, hh, rh = 0.55, 1.76, 0.56, 0.60
+    tx, ty, rh = 0.55, 1.76, 0.60
     x = tx
     for name, w, ic in zip(heads, widths, icons):
         rect(s, x, ty, w, hh, MID)
@@ -1003,6 +1041,9 @@ def build_s04(p):
                          color=DEEP, anchor=MSO_ANCHOR.MIDDLE,
                          tag="s04/ячейка")
             x += w
+    if md.media:
+        slide_media(s, md, 9.00, ty, 3.80, hh + len(rows) * rh,
+                    cap=md.cap() or None, tag="s04/кадр")
     gold_band(s, 0.55, 6.02, 12.25, 0.88, plain(md.lines[1]), size=21,
               tag="s04/вывод")
     speaker_notes(s, md.notes)
@@ -1018,13 +1059,19 @@ def build_s05(p):
     md = load_slide_md("s05")
     s = blank(p)
     title(s, md.title, size=27, y=0.30, h=1.00, tag="s05/заголовок")
+    # Место под кадр. Строки-случаи сузить нечем: в каждой по две строки
+    # текста, и отъём двух с лишним дюймов ширины переводит их на три —
+    # поэтому кадр идёт приёмом s26, справа от нижней врезки. Высоту ему
+    # отдаёт полоса под заголовком: заголовок в одну строку, и до лида там
+    # пустует почти полдюйма — при кадре лид и строки поднимаются на 0,44.
+    # Без кадра всё остаётся как было. 2026-10-06.
     lead, tail = bold_head(md.lines[0])
-    text_box(s, 0.55, 1.42, 12.25, 0.44, lead, size=19, bold=True, color=MID,
+    lead_y, y = (1.00, 1.50) if md.media else (1.42, 1.94)
+    text_box(s, 0.55, lead_y, 12.25, 0.44, lead, size=19, bold=True, color=MID,
              tag="s05/лид")
     rows = items(tail)
     srcs = items(plain(md.cap()))
     icons = ["box", "server", "file-stack"]
-    y = 1.94
     for i, row in enumerate(rows):
         ocean_box(s, 0.55, y, 12.25, 1.22)
         add_icon(s, icons[i % len(icons)], 0.80, y + 0.38, 0.44)
@@ -1039,10 +1086,17 @@ def build_s05(p):
             text_box(s, 1.42, y + 0.86, 11.20, 0.28, f"({srcs[i]})", size=12,
                      italic=True, color=LIGHT, tag="s05/источник")
         y += 1.30
-    ocean_box(s, 0.55, 5.90, 12.25, 0.96, fill=TEAL_TINT, stroke=TEAL)
-    text_box(s, 0.90, 6.00, 11.55, 0.76, plain(md.lines[1]), size=18,
+    by, bw = (5.42, 7.50) if md.media else (5.90, 12.25)
+    ocean_box(s, 0.55, by, bw, 0.96, fill=TEAL_TINT, stroke=TEAL)
+    text_box(s, 0.90, by + 0.10, bw - 0.70, 0.76, plain(md.lines[1]), size=18,
              bold=True, color=DEEP, anchor=MSO_ANCHOR.MIDDLE,
              line_spacing=1.20, tag="s05/вывод")
+    if md.media:
+        # Курсивная строка слайда — список источников к трём случаям, он уже
+        # разобран выше построчно; подписью к кадру она быть не может.
+        # Подпись кадра — отдельная, вторая курсивная строка файла слайда.
+        slide_media(s, md, 8.35, 5.42, 4.45, 2.00, cap=md.cap(1) or None,
+                    tag="s05/кадр")
     speaker_notes(s, md.notes)
 
 
@@ -1098,8 +1152,17 @@ def build_s07(p):
     md = load_slide_md("s07")
     s = blank(p)
     title(s, md.title, size=27, y=0.30, h=1.06, tag="s07/заголовок")
+    # Место под кадр: обе колонки таблицы сужаются, кадр встаёт третьей
+    # колонкой справа и по высоте идёт вровень с таблицей (приём s34).
+    # Ячейки здесь короткие — при 4,30 дюйма ни одна не выходит за строку
+    # таблицы, поэтому ужимается именно таблица, а не кегль. Золотая
+    # врезка внизу остаётся во всю ширину. Без кадра всё как было.
+    # 2026-10-06.
     heads, rows = md.table[0], md.table[1:]
-    lx, rx, cw = 0.55, 6.78, 6.02
+    if md.media:
+        lx, rx, cw = 0.55, 5.05, 4.30
+    else:
+        lx, rx, cw = 0.55, 6.78, 6.02
     ty, hh, rh = 1.50, 0.66, 0.74
     cols = [(lx, MID, "function-square"), (rx, TEAL, "brain")]
     for (x, col, ic), head in zip(cols, heads):
@@ -1116,6 +1179,9 @@ def build_s07(p):
             text_runs(s, x + 0.26, y, cw - 0.48, rh,
                       runs_md(cell, size=15.5, accent=col), anchor=MSO_ANCHOR.MIDDLE,
                       line_spacing=1.18, tag=f"s07/пара{i + 1}")
+    if md.media:
+        slide_media(s, md, 9.65, ty, 3.15, hh + len(rows) * rh,
+                    cap=md.cap() or None, tag="s07/кадр")
     gold_band(s, 0.55, 6.04, 12.25, 0.88, plain(md.lines[0]), size=19,
               tag="s07/суррогат")
     speaker_notes(s, md.notes)
@@ -1126,18 +1192,40 @@ def build_s07(p):
 # ============================================================
 
 def build_s08(p):
-    # Ролик примерки обтекателя снят (решение владельца 2026-10-05) — медиа
-    # у слайда в файле больше нет, текстовая колонка занимает всю ширину.
-    divider(p, sid="s08", here=1, head_size=34)
+    # Ролик примерки обтекателя снят (решение владельца 2026-10-05), но место
+    # под кадр у дивайдера фазы ① теперь есть — ровно то же, что у дивайдера
+    # фазы ② (s16). Пока в файле слайда `media: "none"`, `divider` сам уводит
+    # раскладку в широкую колонку: номер крупнее, заголовок и рамка смысла во
+    # всю ширину — то есть без кадра слайд остаётся прежним.
+    #
+    # Рамка кадра у́же, чем у s16 (3,60 против 4,70, правым краем вровень):
+    # рамка смысла у этого дивайдера несёт два абзаца против одного у s16 —
+    # 191 знак против 96. При колонке кадра в 4,70 текстовой колонке
+    # достаётся 5,00, и кегль рамки падает до 12 пунктов (предупреждение
+    # «тесно»); при 3,60 текст идёт в 13,5. Отступление от образца здесь
+    # ради читаемости, а не ради вкуса. 2026-10-06.
+    divider(p, sid="s08", here=1, head_size=34,
+            media_box=(9.20, 1.60, 3.60, 3.70))
 
 
 def build_s09(p):
     """База фазы: четыре понятия. Изображение снято (на диске лежало
-    групповое фото вместо заявленного требования) — сетка 2×2 во всю ширину."""
+    групповое фото вместо заявленного требования) — сетка 2×2 во всю ширину.
+
+    Место под кадр — широкая полоса внизу. Четыре карточки здесь плотно
+    набраны текстом: сузить их на колонку нельзя (кегль тела падает до 11,5),
+    а ужать по высоте можно лишь на четверть дюйма. Поэтому кадр идёт не
+    рамкой-мотивом, вписанной по пропорциям файла — в полосе такой высоты она
+    схлопнулась бы до полутора дюймов ширины, — а полосой с обрезкой по
+    длинной стороне, тем же приёмом, которым на обложке стоит герой (s01).
+    Высоту полосе отдаёт запас под заголовком: он в одну строку, и при кадре
+    сетка поднимается на 0,40. Без кадра сетка стоит как прежде. 2026-10-06.
+    """
     md = load_slide_md("s09")
     s = blank(p)
     title(s, md.title, size=27, y=0.30, h=1.00, tag="s09/заголовок")
-    gx, gy, cw, chh, gap = 0.55, 1.46, 6.02, 2.32, 0.24
+    gx, cw, chh, gap = 0.55, 6.02, 2.32, 0.24
+    gy = 1.06 if md.media else 1.46
     icons = ["file-check", "layers", "ruler", "badge-check"]
     accent_frag = "чем и при каких условиях будет проверяться"
     for i, line in enumerate(md.lines[:4]):
@@ -1160,12 +1248,34 @@ def build_s09(p):
             runs = runs_md(body, size=sz)
         text_runs(s, x + 0.26, y + 0.84, bw, bh, runs, line_spacing=1.26,
                   anchor=MSO_ANCHOR.MIDDLE, tag=f"s09/тело{i + 1}")
+    if md.media:
+        cap = plain(md.cap())
+        band_y = gy + 2 * chh + gap + 0.12
+        band_h = 7.30 - band_y - (0.40 if cap else 0.0)
+        add_image_cover(s, md.media, gx, band_y, 12.25, band_h, tag="s09/полоса")
+        if cap:
+            caption(s, gx, band_y + band_h + 0.06, 12.25, cap,
+                    align=PP_ALIGN.RIGHT, size=11.5, tag="s09/подпись")
     speaker_notes(s, md.notes)
 
 
 def build_s10(p):
     """Что ИИ в этой фазе действительно умеет. Второе изображение снято
-    по разгрузке — остался один кадр интерфейса, шире и ниже."""
+    по разгрузке — остался один кадр интерфейса, шире и ниже.
+
+    Место под кадр здесь было, но схлопывалось. Рамка 9,75 × 3,32 вдвое
+    шире своей высоты, а кадр (788 × 543) — в полтора; рамка подгоняется
+    под пропорции файла, упирается в высоту, и из девяти с лишним дюймов
+    ширины кадру доставалось два с половиной. Хуже того, подпись в узкой
+    рамке переносится на большее число строк, от этого рамка под кадр ещё
+    ниже, а подпись ещё длиннее: сходимость в `media_panel` на четвёртом
+    шаге обрывается, и подписи отводится 1,26 дюйма при нужных 0,89 —
+    отсюда пустая коробка под текстом. Лечится местом, а не кодом: рамка
+    сужена до 6,90 и углублена до 3,90 (пропорции, близкие к кадру),
+    карточки над ней ужаты до своей же измеренной высоты. Кадр выходит
+    3,80 × 2,62 вместо 2,47 × 1,70 — вдвое с лишним по площади, подпись
+    укладывается в три строки и сходимость доходит до конца. 2026-10-06.
+    """
     md = load_slide_md("s10")
     s = blank(p)
     title(s, md.title, size=27, y=0.30, h=0.78, tag="s10/заголовок")
@@ -1182,12 +1292,14 @@ def build_s10(p):
         head, body = bold_head(line)
         ic, accent, fill, stroke, icol = style[i]
         x = 0.55 + i * (cw + gap)
-        card(s, x, 1.14, cw, 2.42, (head or "").rstrip(":"), body, icon=ic,
+        card(s, x, 1.14, cw, (2.24 if md.media else 2.42),
+             (head or "").rstrip(":"), body, icon=ic,
              accent=accent, fill=fill, stroke=stroke, head_size=16,
              body_size=body_sz, icon_color=icol, body_anchor=MSO_ANCHOR.MIDDLE,
              tag=f"s10/к{i + 1}")
-    media_panel(s, 1.80, 3.72, 9.75, 3.32, image=md.media, cap=md.cap(),
-                tag="s10/свидетельство")
+    if md.media:
+        slide_media(s, md, 3.20, 3.50, 6.90, 3.90, cap=md.cap() or None,
+                    tag="s10/свидетельство")
     speaker_notes(s, md.notes)
 
 
@@ -1222,10 +1334,29 @@ def build_s11(p):
                   line_spacing=1.26, tag="s11/пилоты-тело")
     text_box(s, rx + 0.32, 2.96, rw - 0.64, 2.40, plain(body3), size=sz,
              color=DEEP, line_spacing=1.26, tag="s11/пилоты-тело")
-    gold_band(s, 0.55, 5.78, 12.25, 0.94, plain(md.lines[3]), size=22,
-              tag="s11/вывод")
-    caption(s, 0.55, 6.86, 12.25, plain(md.cap()), align=PP_ALIGN.RIGHT,
-            size=12.5, tag="s11/источники")
+    # Место под кадр — приёмом s26, справа от нижней врезки. Три блока над
+    # ней сузить нечем: левые держат по числу с разбором, правый — честный
+    # остаток на 280 знаков, и при узкой колонке он уходит за десять строк.
+    # Поэтому кадру достаётся нижняя полоса: врезка вывода и строка
+    # источников ужимаются до левой колонки, кадр встаёт правее.
+    # Строка источников при этом переходит на две строки — ей отводится
+    # своя высота, за подпись к кадру она не выдаётся. Без кадра врезка и
+    # источники идут во всю ширину, как прежде. 2026-10-06.
+    q = plain(md.lines[3])
+    if md.media:
+        gold_band(s, 0.55, 5.78, 7.50, 0.94, q,
+                  size=fit_size(q, 6.92, 0.84, hi=22.0, lo=16.0,
+                                line_spacing=1.20, bold=True, tag="s11/вывод"),
+                  tag="s11/вывод")
+        text_box(s, 0.55, 6.82, 7.50, 0.56, plain(md.cap()), size=12.5,
+                 italic=True, color=LIGHT, align=PP_ALIGN.RIGHT,
+                 tag="s11/источники")
+        slide_media(s, md, 8.35, 5.60, 4.45, 1.82, cap=md.cap(1) or None,
+                    tag="s11/кадр")
+    else:
+        gold_band(s, 0.55, 5.78, 12.25, 0.94, q, size=22, tag="s11/вывод")
+        caption(s, 0.55, 6.86, 12.25, plain(md.cap()), align=PP_ALIGN.RIGHT,
+                size=12.5, tag="s11/источники")
     speaker_notes(s, md.notes)
 
 
@@ -1235,7 +1366,17 @@ def build_s12(p):
     md = load_slide_md("s12")
     s = blank(p)
     title(s, md.title, size=28, tag="s12/заголовок")
-    lx, lw = 0.55, 12.25
+    # Место под кадр — приёмом s34: три полосы ужимаются до левой колонки
+    # (8,25 дюйма), кадр встаёт правее теми же числами (с 9,00 шириной 3,80)
+    # и идёт во всю их высоту. Третья полоса при этом глубже: её тело на
+    # узкой колонке переходит с трёх строк на четыре. Кегли подбираются
+    # теми же `fit_size`, что и прежде, второй полосе он теперь тоже нужен —
+    # на 12,25 она укладывалась в две строки при жёстких 19 пунктах.
+    # Строка источника остаётся внизу во всю ширину — подписью к кадру она
+    # не становится. Без кадра все три полосы идут во всю ширину.
+    # 2026-10-06.
+    lx, lw = 0.55, (8.25 if md.media else 12.25)
+    b3_h, b3_body_h = (2.40, 1.54) if md.media else (1.86, 1.00)
     # 1 — пункт норматива либо есть, либо нет (золотой акцент внутри строки)
     ocean_box(s, lx, 1.40, lw, 1.56)
     sz = fit_size(plain(md.lines[0]), lw - 0.64, 1.16, hi=21.0, lo=16.0,
@@ -1247,19 +1388,24 @@ def build_s12(p):
     ocean_box(s, lx, 3.16, lw, 1.18, fill=WHITE, stroke=LIGHT)
     add_icon(s, "equal-not", lx + 0.32, 3.44, 0.50)
     text_box(s, lx + 1.00, 3.26, lw - 1.36, 0.98, plain(md.lines[1]),
-             size=19, color=DEEP, anchor=MSO_ANCHOR.MIDDLE,
+             size=fit_size(plain(md.lines[1]), lw - 1.36, 0.98, hi=19.0,
+                           lo=15.0, line_spacing=1.22, tag="s12/б2"),
+             color=DEEP, anchor=MSO_ANCHOR.MIDDLE,
              line_spacing=1.22, tag="s12/б2")
     # 3 — переформулировка условия сбивает точность
-    ocean_box(s, lx, 4.54, lw, 1.86, fill=TEAL_TINT, stroke=TEAL)
+    ocean_box(s, lx, 4.54, lw, b3_h, fill=TEAL_TINT, stroke=TEAL)
     head, body = bold_head(md.lines[2])
     text_box(s, lx + 0.32, 4.74, lw - 0.64, 0.52, head, size=22, bold=True,
              color=TEAL, tag="s12/б3")
-    sz = fit_size(plain(body), lw - 0.64, 1.00, hi=19.0, lo=15.0,
+    sz = fit_size(plain(body), lw - 0.64, b3_body_h, hi=19.0, lo=15.0,
                   line_spacing=1.24, tag="s12/б3т")
-    text_box(s, lx + 0.32, 5.36, lw - 0.64, 1.00, plain(body), size=sz,
+    text_box(s, lx + 0.32, 5.36, lw - 0.64, b3_body_h, plain(body), size=sz,
              color=DEEP, line_spacing=1.24, tag="s12/б3т")
-    caption(s, lx, 6.62, lw, md.cap(), align=PP_ALIGN.RIGHT, size=12.5,
-            tag="s12/источник")
+    if md.media:
+        slide_media(s, md, 9.00, 1.40, 3.80, 4.54 + b3_h - 1.40,
+                    cap=md.cap(1) or None, tag="s12/кадр")
+    caption(s, lx, (7.06 if md.media else 6.62), 12.25, md.cap(),
+            align=PP_ALIGN.RIGHT, size=12.5, tag="s12/источник")
     speaker_notes(s, md.notes)
 
 
@@ -1269,7 +1415,17 @@ def build_s13(p):
     md = load_slide_md("s13")
     s = blank(p)
     title(s, md.title, size=27, y=0.30, h=1.05, tag="s13/заголовок")
+    # Место под кадр — приёмом s26, но высокое: завязка остаётся во всю
+    # ширину, а три полосы под ней (два числа случая и строка «уехало
+    # вправо») ужимаются до левой колонки 7,50, и кадр встаёт справа от них
+    # во всю их высоту. Числа в полосах короткие, узкая колонка их не ломает;
+    # последняя полоса при кадре на четверть дюйма глубже — её строка на
+    # узкой колонке идёт в три строки вместо двух. Колонка здесь 7,80, а не
+    # 7,50, как на соседних слайдах: на 7,50 тело первого числа переходит на
+    # вторую строку и кегль падает до 14 («тесно»), на 7,80 остаётся одной
+    # строкой в 15. Без кадра все четыре полосы во всю ширину. 2026-10-06.
     lx, lw = 0.55, 12.25
+    nw = 7.80 if md.media else lw
     ocean_box(s, lx, 1.54, lw, 1.18)
     sz = fit_size(plain(md.lines[0]), lw - 0.64, 0.86, hi=19.0, lo=15.0,
                   line_spacing=1.24, tag="s13/б1")
@@ -1281,26 +1437,32 @@ def build_s13(p):
                                        (md.lines[2], 4.42, 1.34)]):
         head, body = bold_head(line)
         gold = (i == 1)
-        ocean_box(s, lx, y, lw, hh, fill=GOLD_TINT if gold else SURFACE,
+        ocean_box(s, lx, y, nw, hh, fill=GOLD_TINT if gold else SURFACE,
                   stroke=GOLD if gold else LIGHT, stroke_pt=1.8 if gold else 1.5)
         if gold:
             rect(s, lx, y, 0.07, hh, GOLD)
-        hsz = fit_size(head, lw - 0.70, 0.56, hi=22.0, lo=16.0,
+        hsz = fit_size(head, nw - 0.70, 0.56, hi=22.0, lo=16.0,
                        line_spacing=1.14, bold=True,
                        tag=f"s13/число{i + 1}")
-        text_box(s, lx + 0.34, y + 0.14, lw - 0.70, 0.56, head, size=hsz,
+        text_box(s, lx + 0.34, y + 0.14, nw - 0.70, 0.56, head, size=hsz,
                  bold=True, color=DEEP if gold else GOLD,
                  tag=f"s13/число{i + 1}")
-        sz = fit_size(plain(body), lw - 0.70, 0.56, hi=18.0, lo=14.5,
+        sz = fit_size(plain(body), nw - 0.70, 0.56, hi=18.0, lo=14.5,
                       line_spacing=1.22, tag=f"s13/тело{i + 1}")
-        text_box(s, lx + 0.34, y + 0.76, lw - 0.70, 0.50, plain(body),
+        text_box(s, lx + 0.34, y + 0.76, nw - 0.70, 0.50, plain(body),
                  size=sz, color=DEEP, line_spacing=1.22,
                  tag=f"s13/тело{i + 1}")
-    ocean_box(s, lx, 5.92, lw, 1.14, fill=TEAL_TINT, stroke=TEAL)
-    add_icon(s, "user-x", lx + 0.32, 6.21, 0.48, color="teal")
-    text_runs(s, lx + 1.00, 6.04, lw - 1.40, 0.92,
-              runs_md(md.lines[3], size=18, accent=TEAL, accent_size=19),
+    b4_h = 1.38 if md.media else 1.14
+    ocean_box(s, lx, 5.92, nw, b4_h, fill=TEAL_TINT, stroke=TEAL)
+    add_icon(s, "user-x", lx + 0.32, 6.21 + (b4_h - 1.14) / 2, 0.48,
+             color="teal")
+    text_runs(s, lx + 1.00, 6.04, nw - 1.40, b4_h - 0.22,
+              runs_in(md.lines[3], nw - 1.40, b4_h - 0.22, hi=18.0, lo=15.0,
+                      accent=TEAL, line_spacing=1.22, tag="s13/б4"),
               anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.22, tag="s13/б4")
+    if md.media:
+        slide_media(s, md, 8.65, 2.92, 4.15, 5.92 + b4_h - 2.92,
+                    cap=md.cap() or None, tag="s13/кадр")
     speaker_notes(s, md.notes)
 
 
@@ -1325,16 +1487,34 @@ def build_s14(p):
                   runs_md(line, size=top_sz, accent_size=top_sz),
                   line_spacing=1.26, anchor=MSO_ANCHOR.MIDDLE,
                   tag=f"s14/б{i + 1}")
-    gold_band(s, lx, 3.98, lw, 1.16, plain(md.lines[2]), size=26,
+    # Место под кадр — приёмом s26: верхний ряд карточек остаётся во всю
+    # ширину, а вывод и полоса с базой ужимаются до левой колонки 7,50,
+    # и кадр встаёт справа от них во всю их высоту. Кегль вывода при этом
+    # подбирается, а не задаётся жёстко: на 7,50 двадцать шесть пунктов
+    # выходят за рамку. Без кадра обе полосы идут во всю ширину.
+    # 2026-10-06.
+    nw = 7.50 if md.media else lw
+    q = plain(md.lines[2])
+    gold_band(s, lx, 3.98, nw, 1.16, q,
+              size=fit_size(q, nw - 0.58, 1.06, hi=26.0, lo=18.0,
+                            line_spacing=1.20, bold=True, tag="s14/вывод"),
               tag="s14/вывод")
     # база, названная в самом кейсе
-    ocean_box(s, lx, 5.38, lw, 1.56, fill=TEAL_TINT, stroke=TEAL)
+    ocean_box(s, lx, 5.38, nw, 1.56, fill=TEAL_TINT, stroke=TEAL)
     add_icon(s, "ruler", lx + 0.34, 5.90, 0.52, color="teal")
-    sz = fit_size(plain(md.lines[3]), lw - 1.50, 1.10, hi=20.0, lo=15.5,
-                  line_spacing=1.26, tag="s14/б4")
-    text_runs(s, lx + 1.06, 5.56, lw - 1.50, 1.18,
-              runs_md(md.lines[3], size=sz, accent=TEAL, accent_size=sz + 2),
+    # Кегль подбирается по акцентному прогону (`runs_in`), а не по голому
+    # тексту: акцент здесь на два пункта крупнее, и на узкой колонке разница
+    # решает — подбор по голому тексту давал 16,5 при акценте 18,5 и строку
+    # в полтора раза выше рамки. На всю ширину выходит тот же кегль 20, что
+    # и прежде. 2026-10-06.
+    text_runs(s, lx + 1.06, 5.56, nw - 1.50, 1.18,
+              runs_in(md.lines[3], nw - 1.50, 1.18, hi=20.0, lo=15.0,
+                      accent=TEAL, accent_delta=2.0, line_spacing=1.26,
+                      tag="s14/б4"),
               anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.26, tag="s14/б4")
+    if md.media:
+        slide_media(s, md, 8.35, 3.90, 4.45, 3.50, cap=md.cap() or None,
+                    tag="s14/кадр")
     speaker_notes(s, md.notes)
 
 
@@ -1353,26 +1533,46 @@ def build_s15(p):
              size=sz, color=DEEP, line_spacing=1.24, tag="s15/б1")
     gold_band(s, lx + cw + 0.24, 1.34, cw, 1.30, plain(md.lines[1]),
               size=19, tag="s15/б2")
+    # Место под кадр — приёмом s26: верхний ряд (польза и граница рядом)
+    # остаётся во всю ширину, а две нижние полосы ужимаются до левой колонки
+    # 7,50, и кадр встаёт справа от них во всю их высоту. На узкой колонке
+    # лид полосы практик переходит на две строки, а разбор цены правки — на
+    # три: обе полосы при кадре глубже на четверть дюйма, чипы и число
+    # сдвигаются следом. Без кадра всё остаётся как было. 2026-10-06.
+    nw = 7.50 if md.media else lw
+    tl_h, lead_h = (2.10, 0.80) if md.media else (1.86, 0.46)
+    bt_y, bt_h, body_h = (5.10, 1.90, 1.00) if md.media else (4.96, 1.70, 0.80)
     # что здесь можно сдвинуть к началу
     lead, rest = after_colon(md.lines[2])
-    ocean_box(s, lx, 2.88, lw, 1.86, fill=TEAL_TINT, stroke=TEAL)
-    text_box(s, lx + 0.32, 3.02, lw - 0.64, 0.46, lead, size=18, bold=True,
+    ocean_box(s, lx, 2.88, nw, tl_h, fill=TEAL_TINT, stroke=TEAL)
+    text_box(s, lx + 0.32, 3.02, nw - 0.64, lead_h, lead, size=18, bold=True,
              color=TEAL, line_spacing=1.18, tag="s15/лид3")
     tools = items(rest, ", ")
-    tw = (lw - 0.64 - 2 * 0.18) / 3
+    tw = (nw - 0.64 - 2 * 0.18) / 3
+    # Кегль чипов на узкой колонке меньше. Здесь мало отмерить высоту: в
+    # чипе 2,17 дюйма шириной «прослеживаемость» (1,99 в пятнадцати пунктах)
+    # по мерке проходит с запасом в сорок сотых, а на снимке разорвано
+    # посередине слова — у скруглённого прямоугольника LibreOffice оставляет
+    # тексту меньше, чем просят поля. В тринадцати слово занимает 1,60, и
+    # запас перестаёт быть на грани. Поймано осмотром снимка. 2026-10-06.
+    chip_sz = 13 if md.media else 15
     for j, t in enumerate(tools):
-        chip(s, lx + 0.32 + j * (tw + 0.18), 3.58, tw, 0.96, t, fill=WHITE,
-             stroke=TEAL, color=DEEP, size=15, tag=f"s15/сдвиг{j + 1}")
+        chip(s, lx + 0.32 + j * (tw + 0.18), 3.02 + lead_h + 0.10, tw, 0.96, t,
+             fill=WHITE, stroke=TEAL, color=DEEP, size=chip_sz,
+             tag=f"s15/сдвиг{j + 1}")
     # пилот с названным выигрышем и неназванным качеством
     head, body = bold_head(md.lines[3])
-    ocean_box(s, lx, 4.96, lw, 1.70)
-    text_box(s, lx + 0.32, 5.14, lw - 0.64, 0.58, head, size=24, bold=True,
-             color=GOLD, tag="s15/число")
-    sz = fit_size(plain(body), lw - 0.64, 0.86, hi=18.0, lo=14.5,
+    ocean_box(s, lx, bt_y, nw, bt_h)
+    text_box(s, lx + 0.32, bt_y + 0.18, nw - 0.64, 0.58, head, size=24,
+             bold=True, color=GOLD, tag="s15/число")
+    sz = fit_size(plain(body), nw - 0.64, body_h + 0.06, hi=18.0, lo=14.5,
                   line_spacing=1.24, tag="s15/тело")
-    text_runs(s, lx + 0.32, 5.80, lw - 0.64, 0.80,
+    text_runs(s, lx + 0.32, bt_y + 0.84, nw - 0.64, body_h,
               runs_md(body, size=sz, accent=DEEP), line_spacing=1.24,
               tag="s15/тело")
+    if md.media:
+        slide_media(s, md, 8.35, 2.88, 4.45, bt_y + bt_h - 2.88,
+                    cap=md.cap() or None, tag="s15/кадр")
     speaker_notes(s, md.notes)
 
 

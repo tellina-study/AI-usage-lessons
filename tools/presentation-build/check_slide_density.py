@@ -26,7 +26,11 @@ import re
 import sys
 
 CHARS_PER_LINE = 78   # замер по рендеру Лекции 6, 110 точек на дюйм
-MAX_LINES = 5         # правило курса: 3–5 строк видимого текста
+MAX_LINES = 5         # ОРИЕНТИР, не порог: жёсткий предел снят решением
+                      # владельца 2026-10-06 («могут быть тяжёлые слайды»).
+                      # Инструмент остаётся замером — показывает, где слайд
+                      # тяжелеет. Настоящий предел физический: текст не должен
+                      # наезжать сам на себя, это ловят предупреждения сборки.
 MAX_LINES_PER_BLOCK = 2
 
 
@@ -63,15 +67,15 @@ def main(paths: list[str]) -> int:
             continue
         per = [est_lines(b) for b in blocks]
         total = sum(per)
-        flag = "" if total <= MAX_LINES else f"  ← больше {MAX_LINES}"
+        flag = "" if total <= MAX_LINES else f"  ← тяжёлый ({total} строк)"
         print(f"{path.split('/')[-1]:<52} блоков {len(blocks)}  строк ~{total}{flag}")
         if total > MAX_LINES:
             bad += 1
         for b, n in zip(blocks, per):
             if n > MAX_LINES_PER_BLOCK:
                 print(f"      блок ~{n} строк ({len(b)} знаков): {b[:70]}…")
-    print(f"\nслайдов выше нормы: {bad} из {len(paths)}")
-    return 1 if bad else 0
+    print(f"\nтяжёлых слайдов: {bad} из {len(paths)} — это замер, не дефект")
+    return 0
 
 
 if __name__ == "__main__":

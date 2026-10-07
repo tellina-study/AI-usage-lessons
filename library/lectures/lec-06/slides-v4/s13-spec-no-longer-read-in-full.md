@@ -5,7 +5,7 @@ title: "Спецификация, которую больше не читают 
 assertion: "Обученный классификатор решает, какие элементы автомобильной спецификации показать инженеру, и проверено это контролируемым опытом по перекрёстной схеме: 16 участников проверяли две спецификации, каждый и с инструментом, и без"
 source: "Jonas Paul Winkler, Jannis Grönberg, Andreas Vogelsang. «Optimizing for Recall in Automatic Requirements Classification: An Empirical Study». IEEE RE 2019, с. 40–50"
 media: "assets/screenshots/c01-s13-winkler-t3-experiment-overview.png"
-timing_min: 1.1
+timing_min: 1.2
 ---
 
 ## Видимый текст слайда

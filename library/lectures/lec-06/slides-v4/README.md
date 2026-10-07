@@ -30,7 +30,7 @@
 ```yaml
 ---
 id: s07
-type: divider | assertion_visual | case | norm | summary
+type: cover | divider | assertion_visual | case | norm | summary
 title: "Человеческая фраза, не протокольная формула"
 assertion: "Одно утверждение слайда, целиком"
 source: "Автор, работа, год — или обозначение норматива с пунктом"

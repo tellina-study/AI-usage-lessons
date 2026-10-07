@@ -1680,6 +1680,38 @@ PLAN = {
 }
 
 
+def build_one(p, sid, spec=None):
+    """Собрать ОДИН слайд второй половины в уже существующую презентацию.
+
+    Вынесено из main() 2026-10-07, чтобы сводный сборщик мог чередовать слайды
+    двух половин. До этого он прогонял первую половину целиком, затем вторую, и
+    порядок показа упирался в границу файлов: фаза ④ разрезана между ними
+    (s33-s35 в первой, s36-s41 во второй), поэтому камера сгорания не могла
+    встать вторым слайдом фазы, как того требует рассказ.
+    """
+    if spec is None:
+        spec = load_deck()
+    sp = spec[sid]
+    md = load_slide_md(sid)
+    _md_title = (md[0] or {}).get("title")
+    if _md_title and _md_title != sp.get("title"):
+        sp = {**sp, "title": _md_title}
+    kind, arg = PLAN[sid]
+    if kind == "custom":
+        arg(p, sp, md)
+    elif kind == "divider":
+        a = dict(arg)
+        lay_divider(p, sp, md, a.pop("nav"), **a)
+    elif kind == "split":
+        lay_split(p, sp, md, **arg)
+    elif kind == "topstrip":
+        lay_topstrip(p, sp, md, **arg)
+    elif kind == "full":
+        lay_full(p, sp, md, **arg)
+    else:
+        raise ValueError(kind)
+
+
 def main():
     spec = load_deck()
     p = new_pres()

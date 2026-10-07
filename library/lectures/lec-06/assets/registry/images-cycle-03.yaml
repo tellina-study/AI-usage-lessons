@@ -1,0 +1,687 @@
+meta:
+  task: "Лекция 6, круг 4, раздел «3. Моделирование» (s3-01 … s3-23) — добыча кадров по
+    плану cycle-03-plan.md / cycle-03-plan-part2.md §8. Требование владельца этого круга:
+    убрать графики и матрицы, оставить таблицы-свидетельства и настоящие фотографии
+    железа и людей."
+  plan_refs:
+  - library/lectures/lec-06/plans/cycle-03-plan.md
+  - library/lectures/lec-06/plans/cycle-03-plan-part2.md
+  registry_of_cases: library/lectures/lec-06/assets/registry/cycle-03-modeling.yaml
+  naming: "mod-s3-NN-<slug>.<ext> — NN это местный номер слайда раздела (s3-01 … s3-23)"
+  status: done
+  collected: 35
+  slides_covered_by_this_wave: 18
+  slides_in_section: 23
+  slides_with_a_frame_after_this_wave: 21
+  kind_counts:
+    evidence: 25
+    texture: 9
+    texture_plus_evidence: 1
+  acquisition_tier_used:
+    tier_1_primary_source_direct: 27
+    tier_2_wikimedia_commons: 5
+    tier_3_official_archive_search: 3
+  rejected_or_not_acquired: 8
+  summary: 'Волна закрыла 18 слайдов раздела из 23. Остальные пять закрыты иначе: s3-04 и
+    s3-23 — собственные схемы, кадр им не нужен; s3-08, s3-10 и s3-19 уже имели кадры на
+    диске по плану.
+
+    Требование владельца этого круга («убрать графики и матрицы») выполнено буквально: ни
+    один контурный график, ни одна кривая, ни одна диаграмма рассеяния в волну не взяты.
+    Все 25 свидетельств — это ТАБЛИЦЫ С ЧИСЛАМИ и АБЗАЦЫ С ФОРМУЛИРОВКАМИ из
+    первоисточников, плюс три изображения тел (конструкции у Сосновика и Оселедца, у
+    Woldseth, полость у Herrmann) и рендеры кузовов — то есть картинки предметов, а не
+    графики. Единственное место, где график оказался незаменим и был отказан, —
+    s3-14 (см. not_acquired).
+
+    У двух слайдов фактура честно помечена как ЧУЖАЯ: s3-15 (Годива вместо стенда ВНИИЭФ,
+    камера детонации NASA вместо стенда Курчатовского института) и s3-14 (Нововоронежская
+    АЭС вместо ОКБ «Гидропресс»). Нарисованных карточек нет нигде.
+
+    Расхождений между ожидаемым и действительным содержимым кадра поймано три. (1) Номер
+    кадра тома Philosophical Magazine не выводится постоянным смещением — вклейки сбивают
+    его дважды (n600 = с. 557, n632 = с. 577, n644 = с. 589); первые два кадра показывали
+    совсем другие статьи и были отброшены. (2) У Gallica своё смещение (f536 = печатная
+    с. 532), нужная страница нашлась на f540. (3) Пункт 31 приказа № 141 физически разорван
+    переносом страницы — кадр склеен из двух, и это записано в его собственной заметке.
+
+    ПОБОЧНАЯ НАХОДКА, НЕ ИЗ ЭТОЙ ВОЛНЫ: в assets/screenshots лежат два байт-в-байт
+    одинаковых файла — new-s03-cmm-inspection.jpg и new-s24-cmm-metrologist-inspection.jpg
+    (md5 b4e04a5d90d27a9def1b317bfa713ffe). Один и тот же снимок стоит на двух слайдах деки
+    под разными именами. Ни одного из них эта волна не трогала; сообщается оркестратору.'
+images:
+  - slide: s3-09
+    kind: evidence
+    path: assets/screenshots/mod-s3-09-zhang-adjoint-vs-pinn-table2.png
+    what: "Таблица 2 целиком: (a) точность и (b) стоимость по четырём обратным задачам, две
+      колонки методов, одно железо."
+    source: "Zhen Zhang, Alessandro Alla, George Em Karniadakis, «Adjoint Method versus
+      Physics-Informed Neural Networks in PDE-Constrained Inverse Problems», препринт
+      arXiv:2606.12337v2, с. 13, Таблица 2"
+    source_url: https://arxiv.org/pdf/2606.12337v2
+    author: "Zhen Zhang, Alessandro Alla, George Em Karniadakis"
+    license: "arXiv, препринт в открытом доступе; воспроизведение фрагмента с атрибуцией —
+      добросовестное цитирование научной работы в учебном материале"
+    tier: 1
+    md5: 77f1918f2969de1319186112fa5afc54
+    px: 1751x1000
+    caption_ru: "Таблица 2 препринта Zhang и др.: четыре задачи, два метода, одно железо"
+    note: "Числа сверены с планом: 1107±21 против 195±4 · 1,9±0,2 против 196±1 ·
+      5825±350 против 410±13 · 1722 против 196±6. Совпадают."
+  - slide: s3-09
+    kind: evidence
+    path: assets/screenshots/mod-s3-09-zhang-cost-table2b.png
+    what: "Только подтаблица (b) «Cost: wall-clock, speedup and peak memory» — читается с
+      задних рядов крупнее, если полная Таблица 2 окажется мелкой."
+    source: "там же, Таблица 2(b)"
+    source_url: https://arxiv.org/pdf/2606.12337v2
+    author: "Zhen Zhang, Alessandro Alla, George Em Karniadakis"
+    license: "arXiv, препринт в открытом доступе; добросовестное цитирование"
+    tier: 1
+    md5: d1ee410ef90bc1f253c82123caef9f79
+    px: 1480x409
+    caption_ru: "Стоимость четырёх восстановлений: сопряжённый метод против сети, секунды"
+  - slide: s3-11
+    kind: evidence
+    path: assets/screenshots/mod-s3-11-shell-nvidia-runtimes-table2.png
+    what: "Таблица 2 рецензируемой работы Shell и NVIDIA: 3,037·10⁴ процессорных секунд на
+      прогон симулятора, 1,780·10⁻¹ секунды на предсказание, 7,205·10³ секунды на эпоху
+      обучения — та самая смета, из которой вычитается «в сто тысяч раз»."
+    source: "A. Chandra и др. (Shell, NVIDIA), «Fourier Neural Operator based surrogates for
+      CO₂ storage in realistic geologies», arXiv:2503.11031, с. 6, Таблица 2"
+    source_url: https://arxiv.org/pdf/2503.11031
+    author: "A. Chandra и соавторы (Shell, NVIDIA)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: 3aad7a9bf11b05ae8b249cbbed3d5818
+    px: 1588x713
+    caption_ru: "Таблица 2 работы Shell и NVIDIA: цена прогона, предсказания и эпохи обучения"
+  - slide: s3-11
+    kind: evidence
+    path: assets/screenshots/mod-s3-11-shell-nvidia-breakeven-paragraph.png
+    what: "Абзац с авторской арифметикой окупаемости: 1,094·10⁵ часа с обученной моделью
+      против 1,687·10⁵ часа прямым счётом на 20 000 вариантов. Отсюда «в полтора раза»."
+    source: "там же, с. 7, раздел про анализ окупаемости"
+    source_url: https://arxiv.org/pdf/2503.11031
+    author: "A. Chandra и соавторы (Shell, NVIDIA)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: a2c2ed92b590072499bbe2a6c7436dcb
+    px: 1588x763
+    caption_ru: "Авторская смета на 20 000 вариантов: 1,094·10⁵ часа против 1,687·10⁵ часа"
+    note: "Числа 1,54 раза и ≈12 970 вариантов в самом абзаце не напечатаны — это сложение
+      двух сумм, и на слайде они помечаются как расчёт (требование плана)."
+  - slide: s3-12
+    kind: evidence
+    path: assets/screenshots/mod-s3-12-roohi-breakeven-table13.png
+    what: "Таблица 13 — единственный в разделе случай, где точка окупаемости напечатана
+      автором: 664,65 с · 543,29 с · 121,36 с · 1,223× · 1155,61 с · 2016,60 с · 3172,21 с ·
+      9,52 прогона · 26,14 прогона."
+    source: "E. Roohi, «Accelerating Kinetic Fokker-Planck Simulations via a GPU-Native Deep
+      Neural Network Surrogate», препринт arXiv:2606.15622, с. 31, Таблица 13"
+    source_url: https://arxiv.org/pdf/2606.15622
+    author: "Ehsan Roohi (University of Massachusetts Amherst)"
+    license: "arXiv, препринт в открытом доступе; добросовестное цитирование"
+    tier: 1
+    md5: d2f016847914964578249f3710d1ec2c
+    px: 1942x875
+    caption_ru: "Таблица 13 препринта Roohi: окупаемость напечатана, а не выведена читателем"
+    note: "Все девять строк совпали с планом дословно. Слайд несёт штамп «препринт»."
+  - slide: s3-16
+    kind: evidence
+    path: assets/screenshots/mod-s3-16-sosnovik-oseledets-fig4.png
+    what: "Figure 4: вход (оптимизатор остановлен), градиент, выход сети, полный прогон —
+      две строки примеров. Это картинки конструкций, не график с осями."
+    source: "И. Сосновик, И. Оселедец, «Neural networks for topology optimization», препринт
+      arXiv:1709.09578, с. 7, Figure 4"
+    source_url: https://arxiv.org/pdf/1709.09578
+    author: "Ivan Sosnovik, Ivan Oseledets (Сколтех, ИВМ РАН, Университет Амстердама)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: 8cc24ee3dc2e77de74dbf1577c6f82ed
+    px: 1872x1109
+    caption_ru: "Оптимизатор остановлен на 5-й и 8-й итерации, сеть досказывает результат"
+    note: "ОСТОРОЖНО С ПОДПИСЬЮ. В подписи рисунка стоят 0,96/0,92 (8 итераций) и 0,98/0,95
+      (5 итераций) — это ДРУГАЯ пара замеров, чем 95,8 % и 92,0 % из плана (те взяты из
+      таблиц работы). Подпись слайда не должна смешивать эти числа."
+  - slide: s3-17
+    kind: evidence
+    path: assets/screenshots/mod-s3-17-woldseth-disconnection-fig4.png
+    what: "Figure 4 обзора: четыре картинки одной конструкции с подписанной податливостью
+      90,04 · 101,63 · 66,16 · 199,46 — разрыв стержня обведён красным. Кадр «метрика
+      качества не является инженерной величиной» в чистом виде."
+    source: "R. V. Woldseth, N. Aage, J. A. Bærentzen, O. Sigmund, «On the use of artificial
+      neural networks in topology optimisation», препринт arXiv:2208.02563, с. 9, Figure 4"
+    source_url: https://arxiv.org/pdf/2208.02563
+    author: "R. V. Woldseth, N. Aage, J. A. Bærentzen, O. Sigmund (DTU)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: e5eb8db44ca5731afd39f06c2e895627
+    px: 2209x709
+    caption_ru: "Разрыв стержня почти не виден в метрике и удваивает податливость"
+  - slide: s3-17
+    kind: evidence
+    path: assets/screenshots/mod-s3-17-woldseth-mae-vs-compliance-table2.png
+    what: "Таблица 2 обзора — числовая половина того же утверждения: ошибка по плотностям
+      0,0014 и 0,0039, расхождение по податливости 0,1288 и 2,0148."
+    source: "там же, с. 9, Таблица 2"
+    source_url: https://arxiv.org/pdf/2208.02563
+    author: "R. V. Woldseth, N. Aage, J. A. Bærentzen, O. Sigmund (DTU)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: ae31bc90cbc984c5c9f40e02bf90d82b
+    px: 1478x512
+    caption_ru: "Ошибка по плотностям 0,4 %, податливость выше вдвое — Таблица 2 обзора"
+  - slide: s3-13
+    kind: evidence
+    path: assets/screenshots/mod-s3-13-datadvance-dynacomp-fig12-times.png
+    what: "Числовая часть рис. 12 — таблица времён одной итерации по шагам для двух итераций.
+      Столбчатая диаграмма над таблицей СРЕЗАНА сознательно: по требованию этого круга график
+      не берётся, берётся таблица."
+    source: "S. Grihon, S. Alestra, E. Burnaev, P. Prikhodko, «Surrogate Modeling of Buckling
+      Analysis in Support of Composite Structure Optimization», DYNACOMP 2012, с. 10, рис. 12"
+    source_url: https://www.pseven.io/assets/files/publications/grihon12b.pdf
+    author: "S. Grihon (Airbus), S. Alestra (EADS IW), E. Burnaev, P. Prikhodko (DATADVANCE)"
+    license: "Доклад конференции, выложен в открытый доступ самим разработчиком (pseven.io);
+      добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: cb03b1d7f10df8a9a1a24cb55da501bf
+    px: 3038x625
+    caption_ru: "Время одной итерации по шагам: решатель NASTRAN суррогат не трогает"
+    note: "Сложение проверено прямо по кадру и сходится с планом: заменённые шаги 0:37+3:50 =
+      4:27 против 1:40+11:06 = 12:46; полная итерация 14:13 против 22:07. Кадр очень широкий
+      (4,9:1) — это полоса под таблицу, в узкую колонку не ставить."
+  - slide: s3-22
+    kind: evidence
+    path: assets/screenshots/mod-s3-22-easa-su01-surrogate-objective.png
+    what: "Раздел 3.1.14.4 «Considerations specific to surrogate modelling» целиком с рамкой
+      объектива SU-01 внизу — реальная страница 87 концепт-документа регулятора авиации."
+    source: "EASA Concept Paper: guidance for Level 1 & 2 machine learning applications,
+      Issue 02 (06.03.2024), печатная с. 87 из 283, § 3.1.14.4"
+    source_url: https://www.easa.europa.eu/en/downloads/139504/en
+    author: "European Union Aviation Safety Agency"
+    license: "Официальный документ EASA в открытом доступе; добросовестное цитирование
+      фрагмента с атрибуцией. Документ помечен 'Proprietary document. Copies are not
+      controlled' — на слайде воспроизводится как цитата нормативного источника."
+    tier: 1
+    md5: 2207bb9fc1e059ef44047798b2866068
+    px: 2646x1190
+    caption_ru: "Концепт-документ EASA, с. 87: объектив SU-01 для суррогатной модели"
+  - slide: s3-22
+    kind: evidence
+    path: assets/screenshots/mod-s3-22-easa-su01-box.png
+    what: "Только рамка объектива SU-01 — вариант для узкой полосы под заголовком."
+    source: "там же, с. 87"
+    source_url: https://www.easa.europa.eu/en/downloads/139504/en
+    author: "European Union Aviation Safety Agency"
+    license: "Официальный документ EASA в открытом доступе; добросовестное цитирование"
+    tier: 1
+    md5: 561f259c268eca0ec40fa0280101a95e
+    px: 3306x327
+    caption_ru: "Объектив SU-01: показать точность эталонной модели"
+    note: "Пропорция 10:1 — это полоса, не картинка. Ставить во всю ширину слайда."
+  - slide: s3-22
+    kind: evidence
+    path: assets/screenshots/mod-s3-22-easa-su02-another-step-away.png
+    what: "Рамка объектива SU-02 вместе с абзацем, где стоит дословная формулировка
+      «another step away from reality»."
+    source: "там же, с. 88"
+    source_url: https://www.easa.europa.eu/en/downloads/139504/en
+    author: "European Union Aviation Safety Agency"
+    license: "Официальный документ EASA в открытом доступе; добросовестное цитирование"
+    tier: 1
+    md5: fa7a1de5f08017fe620c3c0dc67ed63b
+    px: 2646x645
+    caption_ru: "Объектив SU-02 и формулировка «ещё один шаг в сторону от реальности»"
+  - slide: s3-22
+    kind: evidence
+    path: assets/screenshots/mod-s3-22-easa-page87-full.png
+    what: "Вся страница 87 целиком, с шапкой EASA и колонтитулом «Page 87 of 283» — кадр
+      «это настоящий документ регулятора», а не цитата без адреса."
+    source: "там же, с. 87"
+    source_url: https://www.easa.europa.eu/en/downloads/139504/en
+    author: "European Union Aviation Safety Agency"
+    license: "Официальный документ EASA в открытом доступе; добросовестное цитирование"
+    tier: 1
+    md5: 9773df6bbd1fa68853264e0ec4cd1e39
+    px: 1323x1871
+    caption_ru: "Страница 87 из 283 концепт-документа EASA"
+    note: "ПОРТРЕТНЫЙ кадр (0,71). В узкую колонку не годится — только крупно, на половину
+      слайда и больше, иначе текст нечитаем. Если места нет, брать вместо него su01-box."
+  - slide: s3-06
+    kind: texture+evidence
+    path: assets/screenshots/mod-s3-06-osmangazi-bridge-girder-fig1.png
+    what: "Фотография моста Османгази с наложенной геометрией секции пролётного строения и
+      врезкой с настоящей секцией на транспортёрах. Фотография реального сооружения, не
+      график."
+    source: "M. Baandrup, O. Sigmund, H. Polk, N. Aage, «Closing the gap towards super-long
+      suspension bridges using computational morphogenesis», Nature Communications, 2020,
+      т. 11, ст. 2735, Fig. 1"
+    source_url: https://www.nature.com/articles/s41467-020-16599-6
+    file_url: "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-16599-6/MediaObjects/41467_2020_16599_Fig1_HTML.png"
+    author: "M. Baandrup, O. Sigmund, H. Polk, N. Aage"
+    license: "CC BY 4.0 (открытый доступ, лицензия проверена на странице статьи —
+      creativecommons.org/licenses/by/4.0). Переиспользование законно при указании авторов."
+    tier: 1
+    md5: a3ea8dbb4a184e2abb5336a4648c614d
+    px: 1751x1098
+    caption_ru: "Мост Османгази: пролёт 1550 м, секция 75 м. Baandrup и др., Nature
+      Communications, 2020, CC BY 4.0"
+    note: "На кадре подписи только размерные (1550 m, 75 m) — русификация подписи не требуется,
+      но числа на экране надо назвать словами в тексте слайда."
+  - slide: s3-01
+    kind: texture
+    path: assets/screenshots/mod-s3-01-optimised-girder-morphology-fig3.png
+    what: "Рассчитанная морфология секции пролётного строения — объёмный вид внутренней
+      структуры, которую выдал расчёт на 2,1 млрд элементов. Изделия ещё нет, а оно уже
+      выглядит вот так: ровно смысл дивайдера."
+    source: "Baandrup и др., Nature Communications, 2020, т. 11, ст. 2735, Fig. 3"
+    source_url: https://www.nature.com/articles/s41467-020-16599-6
+    file_url: "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-16599-6/MediaObjects/41467_2020_16599_Fig3_HTML.png"
+    author: "M. Baandrup, O. Sigmund, H. Polk, N. Aage"
+    license: "CC BY 4.0, проверено на странице статьи"
+    tier: 1
+    md5: e7d99ecedce293f94f173b016117c2e2
+    px: 1750x1239
+    caption_ru: "Рассчитанная внутренняя структура секции моста. Baandrup и др., Nature
+      Communications, 2020, CC BY 4.0"
+    note: "Кадр без единой подписи на латинице — на дивайдер ложится чисто."
+  - slide: s3-02
+    kind: texture
+    path: assets/screenshots/mod-s3-02-existing-girder-geometry-fig2.png
+    what: "Схема существующей конструкции секции с названными элементами и размерами —
+      предмет расчёта, названный своими именами."
+    source: "Baandrup и др., Nature Communications, 2020, т. 11, ст. 2735, Fig. 2"
+    source_url: https://www.nature.com/articles/s41467-020-16599-6
+    file_url: "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-020-16599-6/MediaObjects/41467_2020_16599_Fig2_HTML.png"
+    author: "M. Baandrup, O. Sigmund, H. Polk, N. Aage"
+    license: "CC BY 4.0, проверено на странице статьи"
+    tier: 1
+    md5: 2fcdab77c48d46a5b7ddbfa47a7e41c7
+    px: 1349x758
+    caption_ru: "Секция пролётного строения: обшивка, диафрагмы, корыта, подвески"
+    note: "ВНИМАНИЕ: подписи на кадре английские (Skin plates, Diaphragms, Walkways, Troughs,
+      Hangers). Для русского дека это англицизмы на видимом слое. Либо подписи
+      перерисовываются по-русски, либо кадр не берётся — решение за верстающей сессией.
+      Запасной вариант для s3-02 ниже (вычислительный центр), он этой беды не имеет."
+  - slide: s3-18
+    kind: evidence
+    path: assets/screenshots/mod-s3-18-drivaernet-three-body-types.png
+    what: "Три типа кузова эталонного набора — Estateback, Fastback, Notchback. Именно тот
+      третий тип, которого не было в обучении, и есть выход за распределение."
+    source: "M. Elrefaie и др., «DrivAerNet++: A Large-Scale Multimodal Car Dataset with
+      Computational Fluid Dynamics Simulations and Deep Learning Benchmarks»,
+      arXiv:2406.09624, с. 4, Figure 2 (левая колонка)"
+    source_url: https://arxiv.org/pdf/2406.09624
+    author: "Mohamed Elrefaie и соавторы (MIT)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией. Сам набор
+      данных DrivAerNet++ распространяется по CC BY-NC 4.0."
+    tier: 1
+    md5: bfea6570e1354e8acd01543470096104
+    px: 862x967
+    caption_ru: "Три типа кузова набора DrivAerNet++: обучение на двух, проверка на третьем"
+    note: "Пропорция 0,89 — почти квадрат, в узкую колонку ставить нельзя: три кузова
+      схлопнутся. Если нужен широкий кадр, берите drivaernet-fig2-geometries (1,90).
+      Подписи на кадре английские (Estateback / Fastback / Notchback) — это названия
+      типов кузова, а не термины; в курсе они и так произносятся. Решение о русификации —
+      за верстающей сессией."
+  - slide: s3-18
+    kind: evidence
+    path: assets/screenshots/mod-s3-18-drivaernet-fig2-geometries.png
+    what: "Полный рис. 2: три кузова плюс варианты днища и колёс — показывает, из чего
+      собрано разнообразие набора."
+    source: "там же, с. 4, Figure 2"
+    source_url: https://arxiv.org/pdf/2406.09624
+    author: "Mohamed Elrefaie и соавторы (MIT)"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: e7098f23faa45c84afa7540d54d2e6f2
+    px: 1834x967
+    caption_ru: "Из чего собрано разнообразие набора: кузов, днище, колёса"
+  - slide: s3-05
+    kind: evidence
+    path: assets/screenshots/mod-s3-05-cauchy-1847-title.png
+    what: "Шапка первой страницы работы Коши 1847 года: номер страницы, рубрика «ANALYSE
+      MATHÉMATIQUE» и заглавие «Méthode générale pour la résolution des systèmes d'équations
+      simultanées; par M. Augustin Cauchy»."
+    source: "Comptes Rendus hebdomadaires des séances de l'Académie des sciences, т. 25 (1847),
+      с. 536; скан Национальной библиотеки Франции (Gallica), ark:/12148/bpt6k2982c, кадр f540"
+    source_url: "https://gallica.bnf.fr/iiif/ark:/12148/bpt6k2982c/f540/full/1600,/0/native.jpg"
+    page_url: https://gallica.bnf.fr/ark:/12148/bpt6k2982c
+    author: "Augustin Louis Cauchy"
+    license: "Общественное достояние (1847). Скан Gallica/BnF — «domaine public»"
+    tier: 1
+    md5: c6704e625cc83b353574973d3b2d10e3
+    px: 1110x270
+    caption_ru: "Коши, 1847: метод наискорейшего спуска впервые напечатан"
+    note: "Проверено глазами: страница 536 — именно начало работы Коши, рубрика и заглавие
+      читаются. Соседний кадр f536 показывает страницу 532 — смещение сканера учтено."
+  - slide: s3-05
+    kind: evidence
+    path: assets/screenshots/mod-s3-05-cauchy-1847-opening.png
+    what: "То же плюс первый абзац работы — вариант, если на слайде есть место под текст."
+    source: "там же, с. 536"
+    source_url: "https://gallica.bnf.fr/iiif/ark:/12148/bpt6k2982c/f540/full/1600,/0/native.jpg"
+    author: "Augustin Louis Cauchy"
+    license: "Общественное достояние (1847); скан Gallica/BnF"
+    tier: 1
+    md5: d2e8a9b9b302594c87d93b31d132b0f4
+    px: 1110x670
+    caption_ru: "Первая страница работы Коши, 1847"
+  - slide: s3-05
+    kind: evidence
+    path: assets/screenshots/mod-s3-05-michell-1904-title.png
+    what: "Заглавие работы Мичелла: «LVIII. The Limits of Economy of Material in
+      Frame-structures. By A. G. M. Michell, M.C.E., Melbourne»."
+    source: "The London, Edinburgh and Dublin Philosophical Magazine, сер. 6, т. 8, № 47,
+      ноябрь 1904, с. 589; скан тома на Internet Archive, londonedinburgh681904lon, кадр n644"
+    source_url: "https://archive.org/download/londonedinburgh681904lon/page/n644_w1400.jpg"
+    page_url: https://archive.org/details/londonedinburgh681904lon
+    author: "A. G. M. Michell"
+    license: "Общественное достояние (публикация 1904 года)"
+    tier: 1
+    md5: 69a6fded0da6df0c116f3689ed4819dc
+    px: 2070x270
+    caption_ru: "Мичелл, 1904: критерий оптимальности конструкции"
+    note: "Номер кадра найден подбором: n600 = печатная с. 557, n632 = с. 577 (вклейки сбивают
+      постоянное смещение), n644 = с. 589. Проверено по колонтитулу и по колонтитулу тома."
+  - slide: s3-05
+    kind: evidence
+    path: assets/screenshots/mod-s3-05-michell-1904-opening-page.png
+    what: "Нижняя половина страницы 589 целиком: заглавие, начало текста и нижний колонтитул
+      «Phil. Mag. S. 6. Vol. 8. No. 47. Nov. 1904» — выходные данные видны прямо на кадре."
+    source: "там же, с. 589"
+    source_url: "https://archive.org/download/londonedinburgh681904lon/page/n644_w1400.jpg"
+    author: "A. G. M. Michell"
+    license: "Общественное достояние (1904)"
+    tier: 1
+    md5: f2ac46c2bb919c4d94653ff2b708670c
+    px: 2070x2420
+    caption_ru: "Работа Мичелла, Philosophical Magazine, ноябрь 1904"
+    note: "ПОРТРЕТНЫЙ кадр (0,86) — ставить крупно либо брать вместо него узкую полосу
+      michell-1904-title."
+  - slide: s3-07
+    kind: evidence
+    path: assets/screenshots/mod-s3-07-herrmann-mse-statement.png
+    what: "Абзац §4.1.3 препринта, где напечатано само утверждение слайда: ошибка падает с
+      3,2·10⁻³ при кусочно-постоянном представлении до 9,5·10⁻⁴ при представлении сетью, и
+      «this increase in accuracy is achieved without a significant increase in computational
+      effort»."
+    source: "L. Herrmann, T. Bürchner, F. Dietrich, S. Kollmannsberger, «On the Use of Neural
+      Networks for Full Waveform Inversion», препринт arXiv:2303.03260, с. 14, §4.1.3"
+    source_url: https://arxiv.org/pdf/2303.03260
+    author: "L. Herrmann, T. Bürchner, F. Dietrich, S. Kollmannsberger (TUM)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: 4dde6c7ec91dc073d677b737777f2c81
+    px: 2623x423
+    caption_ru: "Авторская формулировка: точность лучше без заметного роста затрат"
+    note: "Полоса 6,2:1 — только во всю ширину. Статья вышла в CMAME 2023, т. 415, ст. 116278;
+      кадр взят из открытого препринта того же текста."
+  - slide: s3-07
+    kind: evidence
+    path: assets/screenshots/mod-s3-07-herrmann-fig18-3d-void.png
+    what: "Figure 18: найденная полость в кубе, вырезанном из томограммы керна — сопряжённый
+      метод, гибрид и истина, с подписанными ошибками 0,0338 / 0,00826 и 0,0124 / 0,00280 и
+      подписью «около 29,1 с на эпоху у обоих методов». Это объёмные изображения тела, а не
+      график с осями."
+    source: "там же, с. 20, Figure 18"
+    source_url: https://arxiv.org/pdf/2303.03260
+    author: "L. Herrmann, T. Bürchner, F. Dietrich, S. Kollmannsberger (TUM)"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: fb758b94895d0f458702dd8717966227
+    px: 1705x1554
+    caption_ru: "Найденная полость: классика, гибрид, истина — при одном и том же времени"
+    note: "Числа на кадре совпадают с планом (0,0338 / 0,00826 / 0,0124 / 0,00280 и 29,1 с).
+      Подписи на кадре английские."
+  - slide: s3-20
+    kind: evidence
+    path: assets/screenshots/mod-s3-20-ansys-simai-claim.png
+    what: "Собственные слова поставщика, снятые с его же документа: экономия «from minutes to
+      hours», предсказание «around 8 seconds» — и ни одного числа про стоимость базового
+      расчёта. Снизу — фирменный колонтитул, чтобы было видно, чей это документ."
+    source: "Ansys, «How to improve hull designs with Ansys SimAI», whitepaper (выложен NAFEMS),
+      с. 3, раздел «Application to Ship Hull Optimization»"
+    source_url: "https://www.nafems.org/downloads/dropbox/nologin/nrc24_americas/ansys/how_to_improve_hull_designs_with_ansys_simai.pdf"
+    author: "Ansys Inc."
+    license: "Рекламно-технический документ поставщика в открытом доступе; воспроизведение
+      фрагмента как предмета разбора (цитирование)"
+    tier: 1
+    md5: 6038959cc08d4b62c0fbf698aa2b0ea5
+    px: 2284x394
+    caption_ru: "Заявление поставщика: 8 секунд на предсказание — и ни слова о цене базового расчёта"
+    note: "Это и есть запрошенный планом «снимок вендорской страницы как документа», но взятый
+      не с веб-страницы, а из того же PDF-первоисточника, который реестр уже проверял целиком.
+      Браузера в этой сессии нет, и рисовать карточку вместо снимка запрещено, поэтому взят
+      документ. Полоса 5,8:1 — во всю ширину."
+  - slide: s3-21
+    kind: evidence
+    path: assets/screenshots/mod-s3-21-prikaz-141-titul.png
+    what: "Первая страница приказа со штампом Минюста: «ЗАРЕГИСТРИРОВАНО Регистрационный
+      № 73783 от 08 июня 2023», номер 141, дата 4 апреля 2023, подпись руководителя
+      А. В. Трембицкого. Настоящий скан официальной публикации."
+    source: "Приказ Ростехнадзора от 04.04.2023 № 141, официальное опубликование на
+      publication.pravo.gov.ru, номер опубликования 0001202306080016"
+    source_url: "http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202306080016"
+    page_url: "http://publication.pravo.gov.ru/document/0001202306080016"
+    author: "Ростехнадзор (Федеральная служба по экологическому, технологическому и атомному надзору)"
+    license: "Официальный документ органа власти — не объект авторского права (ст. 1259 ч. 6
+      ГК РФ); официальное опубликование"
+    tier: 1
+    md5: 2ee0d1ab095888f30017d77d3e4cc008
+    px: 1666x2382
+    caption_ru: "Приказ Ростехнадзора № 141 от 04.04.2023, зарегистрирован Минюстом 08.06.2023"
+    note: "ПОРТРЕТНЫЙ кадр (0,70) — ставить крупно. Все реквизиты плана (№ 141, дата, Минюст
+      № 73783, 08.06.2023) проверены прямо по кадру и совпали. Пункт 2 приказа на этой же
+      странице признаёт утратившим силу приказ № 325 от 30.07.2018 — это ровно та база
+      «нормы раньше не было», которую план называет на s3-21."
+  - slide: s3-21
+    kind: evidence
+    path: assets/screenshots/mod-s3-21-prikaz-141-punkt-31.png
+    what: "Сам пункт 31 Приложения № 2 целиком: область применения, структура и тип ИНС
+      (количество слоёв, количество нейронов на каждом из слоёв, функции активации),
+      обоснование достаточности базы тестов для обучения и тестирование на тестах, отличных
+      от обучающих."
+    source: "там же, Приложение № 2, пункт 31 (печатные страницы 31–32 документа)"
+    source_url: "http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202306080016"
+    author: "Ростехнадзор"
+    license: "Официальный документ органа власти — не объект авторского права"
+    tier: 1
+    md5: 3a633e720a80b8107ab3892e2a5cb741
+    px: 1814x1167
+    caption_ru: "Пункт 31: единственное прямое требование к нейросетевой расчётной модели"
+    note: "ВАЖНО ДЛЯ ЧЕСТНОСТИ: кадр СКЛЕЕН из двух последовательных страниц одного документа
+      (низ с. 31 и верх с. 32) — пункт физически разорван переносом. Склейка отмечена зазором;
+      ни одного слова не выпущено и порядок не менялся. Если верстающая сессия не хочет
+      склейки, пункт придётся ставить двумя кадрами."
+  - slide: s3-21
+    kind: evidence
+    path: assets/screenshots/mod-s3-21-gost-57700-24-titul.png
+    what: "Титульный лист ГОСТ Р 57700.24-2020 «Компьютерные модели и моделирование.
+      Валидационный базис»."
+    source: "ГОСТ Р 57700.24-2020, титульный лист; скан распространяемой перепечатки
+      (files.stroyinf.ru, карточка 74122)"
+    source_url: "https://files.stroyinf.ru/Data/741/74122/0.gif"
+    page_url: "https://files.stroyinf.ru/Index/741/74122.htm"
+    author: "Росстандарт / Стандартинформ"
+    license: "Текст национального стандарта — официальный документ, не объект авторского права
+      (ст. 1259 ч. 6 ГК РФ)"
+    tier: 3
+    md5: 6afb884b1222fccc20e74813c253ba67
+    px: 661x935
+    caption_ru: "ГОСТ Р 57700.24-2020 «Валидационный базис»"
+    note: "ДВЕ ОГОВОРКИ. (1) Разрешение низкое — 661×935; обозначение и название читаются, но
+      крупнее четверти слайда ставить не стоит. (2) Это скан коммерческой перепечатки, а не
+      карточка официального портала — ровно тот риск, о котором предупреждает §11 п.5 плана.
+      Статус действия по этому кадру НЕ проверяется: сверять с указателем «Национальные
+      стандарты», как и требует план."
+  - slide: s3-02
+    kind: texture
+    path: assets/screenshots/mod-s3-02-lomonosov-supercomputer.jpg
+    alt_slide: s3-06
+    what: "Машинный зал суперкомпьютера «Ломоносов» в МГУ: ряд стоек, на дверце — силуэт
+      главного здания МГУ из единиц и нулей. Место, где расчёт физически происходит."
+    source: "Wikimedia Commons, файл «Суперкомпьютер «Ломоносов» в МГУ.jpg»"
+    source_url: "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%BF%D0%B5%D1%80%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80_%C2%AB%D0%9B%D0%BE%D0%BC%D0%BE%D0%BD%D0%BE%D1%81%D0%BE%D0%B2%C2%BB_%D0%B2_%D0%9C%D0%93%D0%A3.jpg"
+    author: "участник Wikimedia Commons Nadir of Moscow"
+    license: "CC BY-SA 4.0"
+    tier: 2
+    md5: 7f2980def2d2182274ec4de76e3ab3a5
+    px: 1080x864
+    caption_ru: "Машинный зал суперкомпьютера «Ломоносов», МГУ. Фотография, Wikimedia Commons, CC BY-SA 4.0"
+    note: "Назначен s3-02; годится и на s3-06, где стоит число «85 часов на ~16 000 ядрах» —
+      там он был бы прямее по смыслу, но s3-06 уже закрыт фотографией моста. Разрешение
+      1080×864 — на половину слайда хватает, на полный экран нет. Это ФАКТУРА: ни одного
+      числа лекции он не доказывает."
+  - slide: s3-03
+    kind: texture
+    path: assets/screenshots/mod-s3-03-wing-loads-test-rig.jpg
+    what: "Крыло закреплено в силовой раме и выгнуто нагрузкой: видны захват у корня,
+      гидравлические нагружатели снизу, мерная линейка прогиба справа. Ровно та работа, из
+      которой берутся краевые условия расчёта — что закреплено и что нагружено."
+    source: "NASA Armstrong Flight Research Center, «Experimental Wing Verified During Loads
+      Testing», 2018, NASA ID AFRC2018-0091-1072"
+    source_url: "http://images-assets.nasa.gov/image/AFRC2018-0091-1072/AFRC2018-0091-1072~orig.jpg"
+    page_url: https://images.nasa.gov/details/AFRC2018-0091-1072
+    author: "NASA Armstrong Flight Research Center"
+    license: "Общественное достояние (NASA)"
+    tier: 3
+    md5: 7085f69b38b7d249c4927402bb8671ea
+    px: 2400x1601
+    caption_ru: "Испытание крыла на нагружение в силовой раме. Фотография, NASA"
+    note: "Исходник 6133×4093, уменьшен до 2400 по ширине. ФАКТУРА: это не стенд из какого-либо
+      разбираемого случая раздела, а операция «закрепить и нагрузить» как таковая."
+  - slide: s3-07
+    kind: texture
+    path: assets/screenshots/mod-s3-07-ultrasonic-weld-scan.jpg
+    what: "Оператор ведёт сканер ультразвукового контроля по шву, рядом прибор с экраном.
+      Настоящая работа дефектоскопии — та самая стадия, обратную задачу которой решает кейс."
+    source: "Wikimedia Commons, файл «Ultrasonic pipeline test.jpg»"
+    source_url: "https://commons.wikimedia.org/wiki/File:Ultrasonic_pipeline_test.jpg"
+    author: "участник английской Википедии Davidmack"
+    license: "Public domain (выложено автором в общественное достояние)"
+    tier: 2
+    md5: 282f6efb280a11d102691393f9b7bd6f
+    px: 2272x1704
+    caption_ru: "Ультразвуковой контроль сварного шва. Фотография, Wikimedia Commons"
+    note: "ПРОВЕРЕНО НА ПОВТОР: в деке уже есть кадр дефектоскопии —
+      new-s52-weld-ndt-calibration-holes.jpg (архивный, чёрно-белый, помещение). Этот —
+      цветной, на открытом воздухе, другой прибор и другой ракурс; md5 разные. Если
+      верстающая сессия сочтёт сюжет повтором, слайд s3-07 остаётся с двумя свидетельствами
+      Herrmann и без фактуры."
+  - slide: s3-13
+    kind: texture
+    path: assets/screenshots/mod-s3-13-a350-final-assembly-toulouse.jpg
+    what: "Линия окончательной сборки A350 в Тулузе: фюзеляжи на стапелях, крыло с видимой
+      силовой схемой. Изделие, для предварительного подбора композитных кессонов которого и
+      применялся разбираемый суррогат."
+    source: "Wikimedia Commons, файл «Airbus A350-941 on the assembly line in Toulouse.jpg»"
+    source_url: "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_on_the_assembly_line_in_Toulouse.jpg"
+    author: "участник Wikimedia Commons Bernd K"
+    license: "CC BY-SA 4.0"
+    tier: 2
+    md5: 779cb1e67ac07514e23409b0f7f392e8
+    px: 1600x1067
+    caption_ru: "Линия сборки A350, Тулуза. Фотография, Wikimedia Commons, CC BY-SA 4.0"
+    note: "ФАКТУРА. Это сборочный цех, а НЕ снимок композитного кессона крыла и не снимок
+      процесса предварительного подбора. Подпись не должна утверждать больше, чем видно."
+  - slide: s3-14
+    kind: texture
+    path: assets/screenshots/mod-s3-14-npp-control-room.jpg
+    what: "Блочный щит управления Нововоронежской АЭС: мнемосхема во всю стену, два оператора
+      в форме «Росэнергоатома» за пультом. Место, где суточный график нагрузки превращается в
+      действия, то есть предмет разбираемого обоснования маневренного режима."
+    source: "Wikimedia Commons / архив РИА Новости, файл «RIAN archive 342604 The Novovoronezh
+      nuclear power plant.jpg»"
+    source_url: "https://commons.wikimedia.org/wiki/File:RIAN_archive_342604_The_Novovoronezh_nuclear_power_plant.jpg"
+    author: "Сергей Пятаков / РИА Новости"
+    license: "CC BY-SA 3.0"
+    tier: 2
+    md5: 5a144eb68d5f789906be8235c729aa02
+    px: 1024x680
+    caption_ru: "Блочный щит управления Нововоронежской АЭС. Фотография, РИА Новости,
+      Wikimedia Commons, CC BY-SA 3.0"
+    note: "Разрешение 1024×680 — больше половины слайда не ставить. ФАКТУРА: разбираемая работа
+      сделана в ОКБ «Гидропресс», снимок к ней прямого отношения не имеет, это отрасль и тип
+      установки, а не та самая установка."
+  - slide: s3-15
+    kind: texture
+    path: assets/screenshots/mod-s3-15-godiva-critical-assembly.jpg
+    what: "Критическая сборка «Годива» в Лос-Аламосе: шаровая активная зона, разведённая на
+      три части в раме, механизм сведения. Класс установки, о котором идёт речь в левой
+      половине слайда — сферические и цилиндрические критические сборки."
+    source: "Wikimedia Commons, файл «Godiva device.jpg» (архив Лос-Аламосской национальной
+      лаборатории)"
+    source_url: "https://commons.wikimedia.org/wiki/File:Godiva_device.jpg"
+    author: "Los Alamos National Laboratory / Министерство энергетики США"
+    license: "Public domain"
+    tier: 2
+    md5: ee7e944808cd06a292b73974d5400406
+    px: 1970x1143
+    caption_ru: "Критическая сборка «Годива», Лос-Аламос. Архивная фотография"
+    note: "ЧЕСТНАЯ ОГОВОРКА, ОБЯЗАТЕЛЬНАЯ К СОБЛЮДЕНИЮ: это НЕ установка РФЯЦ-ВНИИЭФ.
+      Собственной открытой медиатеки с фотографиями стендов ФКБН у ВНИИЭФ найти не удалось
+      (искалось целевым поиском, см. not_acquired). Подпись не должна называть Саров или
+      ВНИИЭФ. Кадр состоит из двух панелей — при нужде берётся левая половина."
+  - slide: s3-15
+    kind: texture
+    path: assets/screenshots/mod-s3-15-rotating-detonation-test.jpg
+    what: "Огневое испытание камеры вращающейся детонации на стенде: синий факел во всю
+      длину кадра, обвязка датчиков и трубопроводов. Фактура под правую половину слайда —
+      химическая кинетика горения, которую в кейсе заменяют сетью."
+    source: "NASA Marshall Space Flight Center, «3D-printed Rotating Detonation Rocket Engine
+      Test», 2023, NASA ID «09-27-2023-HF-12 _062»"
+    source_url: "http://images-assets.nasa.gov/image/09-27-2023-HF-12%20_062/09-27-2023-HF-12%20_062~large.jpg"
+    page_url: "https://images.nasa.gov/details/09-27-2023-HF-12%20_062"
+    author: "NASA Marshall Space Flight Center"
+    license: "Общественное достояние (NASA)"
+    tier: 3
+    md5: ff996b2c15ccfd03867385d143bcfd0d
+    px: 1920x1280
+    caption_ru: "Огневое испытание камеры детонационного горения. Фотография, NASA"
+    note: "ЧЕСТНАЯ ОГОВОРКА: это НЕ стенд НИЦ «Курчатовский институт» и не водородно-воздушная
+      смесь из разбираемой работы, а горение в ракетной камере. Фактура класса «стенд
+      горения», не иллюстрация конкретного замера. Оригинал в формате tiff не брался — взята
+      опубликованная версия large.jpg."
+not_acquired:
+  - slide: s3-04
+    reason: "Кадр не добывался и не должен был: по плану это собственная схема поля методов,
+      её рисует верстающая сессия."
+  - slide: s3-23
+    reason: "То же — собственная схема, повтор поля методов с заполненными клетками."
+  - slide: s3-14
+    reason: "ГРАФИК ОТКАЗАН СОЗНАТЕЛЬНО. План просил «графики прогнозной и расчётной кривых
+      максимальной температуры топлива» из статьи ОКБ «Гидропресс» (ВАНТ, 2025, вып. 1,
+      с. 39–50, pdf открыт: https://vant.vniief.ru/publication/vant_math/2025/125/files/39-50.pdf).
+      Это кривые с осями — ровно то, что владелец в этом круге велел убрать. Вместо них слайд
+      получил фактуру (блочный щит Нововоронежской АЭС). Свидетельства у s3-14 нет: числа
+      «10 суток против суток» и «ошибка 2–3 %» остаются подпёртыми только ссылкой в видимом
+      тексте. ЭТО ИЗВЕСТНЫЙ ПРОБЕЛ — решать владельцу: либо слайд живёт без свидетельства,
+      либо для него делается исключение из запрета на графики."
+  - slide: s3-15
+    reason: "Своей медиатеки РФЯЦ-ВНИИЭФ (стенды ФКБН/ФКБН-2М) и НИЦ «Курчатовский институт»
+      (стенд горения) в открытом доступе найти не удалось — целевой поиск дал только
+      текстовые публикации и отчёты, фотографий установок в свободной лицензии нет. Обе
+      половины слайда закрыты честно помеченной ЧУЖОЙ фактурой того же класса («Годива»,
+      Лос-Аламос; детонационная камера, NASA). Подпись обязана это говорить."
+  - slide: s3-20
+    reason: "Вторая половина слайда (след ветропарка, Siemens Gamesa) кадра в этой волне не
+      получила: у неё уже есть кадр на диске —
+      assets/screenshots/f3-energy-siemens-gamesa-wake-superres.jpg (25 КБ, реестр
+      cases-f1-f3.yaml). Дублировать его новым файлом смысла нет; проверить его пригодность
+      должна верстающая сессия. Первая половина (Ansys SimAI) добыта — см. images выше."
+  - slide: s3-08
+    reason: "Отдельного кадра не добывалось: по плану у слайда уже лежат на диске
+      f3-fail-pinn-cfd-barba-chuang.png и -ru.png. Запрошенный планом Fig. 18 препринта
+      Herrmann ДОБЫТ и записан выше под s3-07 (mod-s3-07-herrmann-fig18-3d-void.png) — он
+      годится и сюда, числа 29,1 с в обеих колонках на нём напечатаны."
+  - slide: s3-10
+    reason: "Кадр уже на диске (f3-oilgas-shell-physicsnemo-ccs.png), по плану добычи не
+      требует. ОТДЕЛЬНО: этот существующий кадр — диаграммы рассеяния, то есть ровно тот жанр,
+      который владелец в этом круге велел убирать. Замена ему добыта в этой же волне:
+      mod-s3-11-shell-nvidia-runtimes-table2.png — таблица времён той же работы. Решение за
+      верстающей сессией."
+  - slide: s3-19
+    reason: "Кадры уже на диске (f2-aero-ge-bracket.png, f2-aero-a320-hinge.png,
+      f2-auto-gm-seat-bracket.jpg), добычи по плану не требуют."

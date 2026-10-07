@@ -17,7 +17,7 @@ timing_min: 2.2
 
 Замена дорогого расчёта подогнанной зависимостью придумана за семьдесят пять лет до нынешних суррогатов. Обученная модель даёт этому приёму ещё один базис.
 
-Michell, Philosophical Magazine, сер. 6, 1904, т. 8, № 47, с. 589–597 · Cauchy, Comptes Rendus de l'Académie des sciences, 1847, т. 25, с. 536–538 · Bendsøe, Kikuchi, CMAME, 1988, т. 71, № 2, с. 197–224 · атрибуция SIMP — по обзору Rozvany, 2009, § 2
+Michell, Philosophical Magazine, сер. 6, 1904, т. 8, № 47, с. 589–597 · Cauchy, Comptes Rendus de l'Académie des sciences, 1847, т. 25, с. 536–538 · Bendsøe, Kikuchi, CMAME, 1988, т. 71, № 2, с. 197–224 · атрибуция SIMP — по обзору Rozvany, 2009, раздел 2
 
 *Cauchy, 1847: метод наискорейшего спуска впервые напечатан*
 

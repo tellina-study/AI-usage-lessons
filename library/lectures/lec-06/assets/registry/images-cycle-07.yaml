@@ -1,0 +1,736 @@
+# Реестр ДОБЫЧИ КАДРОВ для раздела «7. Контроль производства» Лекции 6.
+# Задание: plans/cycle-07-plan.md (поле «кадр» у каждого из 21 слайда).
+# Кейсы и числа: registry/cycle-07-inspection.yaml — этот файл их НЕ дублирует и НЕ правит.
+#
+# Два вида кадра, как поставлено в задании:
+#   evidence (свидетельство) — вырезка из первоисточника, доказывающая число на слайде;
+#   texture  (фактура)       — настоящая фотография техники/людей, доказательством не являющаяся.
+#
+# Правила, под которыми собрано:
+#   * подделок нет: ни одной нарисованной карточки в палитре деки вместо фотографии;
+#     где настоящий кадр добыть не удалось — слайд остаётся без кадра, причина названа в not_acquired;
+#   * у каждого файла посчитан md5 и сверен со всеми 150 картинками каталога assets/ — совпадений нет;
+#   * все кадры проверены глазами после вырезки: «что ожидалось» против «что на кадре»;
+#   * подпись к кадру — ОДНА короткая строка, расширенные подписи запрещены.
+#
+# Файлы лежат в assets/screenshots/ с префиксом c07-sNN- (NN — номер слайда ВНУТРИ раздела 7,
+# как в cycle-07-plan.md, не сквозной номер деки). Рядом с каждым — файл .url с адресом добычи.
+
+meta:
+  section: "7. Контроль производства — приёмка, неразрушающий контроль, метрология"
+  plan: "library/lectures/lec-06/plans/cycle-07-plan.md"
+  slides_total: 21
+  slides_requiring_acquired_image: 18        # s14, s19, s21 несут собственные схемы деки, кадра не просят
+  slides_with_image_before: 0
+  slides_with_image_after: 16
+  slides_still_without_image: [s04, s08]
+  images_acquired: 25
+  kind_counts:
+    evidence: 18
+    texture: 7
+  acquisition_tier_used:
+    tier_1_primary_source_pdf_crop: 13       # PDF первоисточника скачан curl'ом, вырезано pymupdf
+    tier_2_wikimedia_commons: 6
+    tier_3_publisher_figure_cdn: 6           # media.springernature.com — тот же приём, что #223-7 для MDPI
+  duplicate_check: >
+    md5 посчитан у всех 25 добытых файлов и сверен со всеми 150 картинками каталога assets/.
+    Совпадений у добытого НЕТ. Зато сверка нашла ЧУЖОЙ дубль, который стоял тут до меня:
+    screenshots/new-s03-cmm-inspection.jpg и screenshots/new-s24-cmm-metrologist-inspection.jpg —
+    байт в байт один файл (md5 b4e04a5d90d27a9def1b317bfa713ffe), то есть одна и та же фотография
+    координатно-измерительной машины стоит на двух разных слайдах деки. Я его не трогал (правка
+    чужих кадров в задание не входит), но на s20 намеренно взят ТРЕТИЙ, другой снимок КИМ, чтобы
+    не сделать тройной повтор.
+  workarounds_used:
+    - >
+      НОВОЕ, просится в notes/mcp-limitations.md: link.springer.com отдаёт и PDF, и страницу статьи
+      за JS-заглушкой («Enable JavaScript and cookies to continue»), а СОБСТВЕННЫЙ медиа-CDN
+      издательства отдаёт рисунки без авторизации — ровно как MDPI в записи #223-7:
+      https://media.springernature.com/lw1500/springer-static/image/art%3A<DOI с %2F>/MediaObjects/<j>_<год>_<id>_Fig<N>_HTML.png
+      (у части рисунков расширение .jpg; без префикса lw1500/lw685 отдаётся заглушка).
+      Этим добыты 6 кадров из 25: все рисунки Tyystjärvi 2024 (s11, s12), обе кривые обнаружения
+      Virkkunen 2021 (s09) и фотография сканера на трубе (s01). Без него у s09 пришлось бы брать
+      несвободный препринт, а у s11/s12 не было бы ничего.
+    - >
+      Репозиторий Аалто (research.aalto.fi/files/...) в этот заход тоже встретил JS-заглушкой —
+      прошлый проход скачивал оттуда PDF свободно. Обход — CDN издательства (выше) и ndt.net.
+    - >
+      ndt.net отдаёт PDF только с браузерным User-Agent и заголовком Referer: https://www.ndt.net/
+      (без них 403). Так скачаны Dakak 2023 и Koskinen 2021.
+    - >
+      Лицензия диссертации Bertovic не указана ни в самом PDF, ни на HTML-странице репозитория
+      (DSpace на Angular, в разметке её нет). Достаётся из REST API репозитория:
+      https://api-depositonce.tu-berlin.de/server/api/pid/find?id=hdl:11303/4982 → dc.rights.uri =
+      https://creativecommons.org/licenses/by/3.0/de/ (CC BY 3.0 DE).
+  licenses_checked: >
+    Все пять первоисточников проверены поимённо, а не по памяти плана.
+    Dakak 2023 — CC BY 4.0 (строка «Licensed under a Creative Commons Attribution 4.0 International
+    License» в подвале каждой страницы PDF).
+    Koskinen 2021 — CC BY 4.0 (блок Open Access на с.12 PDF).
+    Tyystjärvi 2024 — CC BY (OpenAlex: обе копии помечены cc-by).
+    Virkkunen 2021 — ЖУРНАЛЬНАЯ версия CC BY (OpenAlex: cc-by у Springer и у Aaltodoc). Это важнее,
+    чем кажется: план разрешал брать кадры из препринта arXiv:1903.11399, а у препринта лицензия
+    НЕСВОБОДНАЯ (arXiv perpetual non-exclusive distribution license, права у авторов). Поэтому обе
+    кривые обнаружения взяты из журнальной версии по CC BY, а не из препринта, и перерисовывать
+    их, как предусматривал запасной вариант плана, не понадобилось.
+    Bertovic 2015 — CC BY 3.0 DE (см. обход выше).
+    Amarasinghe 2023 (DVQI) — только препринт arXiv:2312.09232, лицензия НЕСВОБОДНАЯ
+    (arXiv non-exclusive distribution license, © авторы/DarwinAI). Два кадра взяты как учебная
+    цитата с указанием источника на слайде — это разрешено правилом курса про учебное
+    использование (§5.7), но это НЕ свободная лицензия, и в реестре помечено отдельно.
+
+images:
+
+  # ---------- Шаг 1: заземление ----------
+
+  - slide: s01
+    kind: texture
+    file: assets/screenshots/c07-s01-virkkunen-zetec-pipe-scanner.jpg
+    what_is_on_it: >
+      Настоящая установка: механизированный сканер Zetec, закреплённый хомутом на трубе, датчик на
+      винтовой направляющей ведёт по стыковому шву; цех, поддоны, кабели. Тот самый образец, на
+      котором получены числа слайда s09.
+    source: "I. Virkkunen и др., «Augmented Ultrasonic Data for Machine Learning», J. Nondestructive Evaluation, 2021, 40:4, Рис. 1"
+    source_url: "https://doi.org/10.1007/s10921-020-00739-5"
+    file_url: "https://media.springernature.com/lw1500/springer-static/image/art%3A10.1007%2Fs10921-020-00739-5/MediaObjects/10921_2020_739_Fig1_HTML.jpg"
+    author: "I. Virkkunen, T. Koskinen, O. Jessen-Juhler, J. Rinta-aho (VTT, Университет Аалто, Trueflaw)"
+    license: "CC BY 4.0"
+    md5: 1fb1c16900a4d29a4911670c2dff7799
+    size_px: "1498×845 (ландшафт)"
+    tier: "ступень 3 — медиа-CDN издательства (обход JS-заглушки link.springer.com)"
+    caption: "Сканер на трубе: установка, с которой сняты данные Virkkunen и др., 2021"
+    note: >
+      План допускал фотографию из препринта и требовал проверить его лицензию. Проверено: препринт
+      несвободен, журнальная версия CC BY — взят тот же рисунок из неё.
+
+  # ---------- Шаг 2: что работает / что не работает ----------
+
+  - slide: s05
+    kind: evidence
+    file: assets/screenshots/c07-s05-koskinen-f4-panels-a-i.png
+    what_is_on_it: >
+      Две панели Рис. 4 рядом, как просил план: слева (a) — обучение на всех шести видах дефектов,
+      точки прижаты к верхней кромке, ложных вызовов нет; справа (i) — обучение на расчётных
+      дефектах CIVA, россыпь точек по всему полю видна без подписи. Это и есть «131 против нуля» в
+      картинке.
+    source: "T. Koskinen и др., «The Effect of Different Flaw Data to Machine Learning Powered Ultrasonic Inspection», J. Nondestructive Evaluation, 2021, 40:24, Рис. 4, панели a и i (с. 8)"
+    source_url: "https://doi.org/10.1007/s10921-021-00757-x"
+    file_url: "https://www.ndt.net/article/ndt-review/papers/Koskinen2021_Article_TheEffectOfDifferentFlawDataTo.pdf"
+    author: "T. Koskinen, I. Virkkunen, O. Siljama, O. Jessen-Juhler (VTT, Университет Аалто, Trueflaw)"
+    license: "CC BY 4.0"
+    md5: 07178559010f0489f8c00243bcc6e881
+    size_px: "2540×866 (ландшафт)"
+    tier: "ступень 1 — PDF первоисточника, вырезка pymupdf"
+    caption: "Koskinen и др., 2021, Рис. 4: обучение на изготовленных дефектах (a) и на расчётных (i)"
+    note: >
+      Две панели вырезаны из одного рисунка и поставлены в ряд, чтобы кадр лёг в ландшафт; ничего
+      не дорисовано и не подписано. Буквы панелей (a и i) оставлены на месте.
+
+  # ---------- Шаги 3–4: кейсы и цена ----------
+
+  - slide: s06
+    kind: evidence
+    file: assets/screenshots/c07-s06-dakak-f2-segmentation-compare.png
+    what_is_on_it: >
+      Первые три ряда Рис. 2: слева пара «срез томограммы → двоичная маска» в версии «только
+      дефекты», справа та же пара в версии «все перепады яркости». В правой колонке к дефекту
+      добавлены контуры кромок и артефактов — видно сам выбор стороны ошибки.
+    source: "A.R. Dakak и др., «Automation of Non-Destructive Evaluation of Casting Parts based on Computed Tomography and Machine Learning», iCT 2023, Рис. 2 (с. 3)"
+    source_url: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf"
+    file_url: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf"
+    author: "A.R. Dakak, P. Bouvet, L. Gueye, D. Nguyen, A. Autret, B. Fayard, V. Kaftandjian (CTIF, INSA-Lyon, NOVITOM)"
+    license: "CC BY 4.0"
+    md5: 458cd235bb2ec842d48c06973da9bf64
+    size_px: "1437×705 (ландшафт)"
+    tier: "ступень 1 — PDF первоисточника (ndt.net отдаёт только с браузерным UA и Referer), вырезка pymupdf"
+    caption: "Dakak и др., 2023, Рис. 2: сегментация «только дефекты» (слева) против «все перепады» (справа)"
+    note: >
+      Полный рисунок — семь рядов и портретный; взяты три верхних ряда, чтобы кадр стал ландшафтным.
+      Ряды не перемешаны, порядок исходный.
+
+  - slide: s07
+    kind: evidence
+    file: assets/screenshots/c07-s07-dakak-t3-six-volumes.png
+    what_is_on_it: >
+      Таблица 3 целиком и без английской подписи: шесть объёмов V1–V6, колонки «указаний до
+      классификации» (504/676/587/220/167/354), «после» (24/30/45/19/40/24), ложные тревоги
+      (12/0/14/0/0/0), POD, IoU, время, и строка Average: 4,33 · 99,03 · 63,66 · 15 с.
+    source: "Dakak и др., iCT 2023, Таблица 3 (с. 5)"
+    source_url: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf"
+    file_url: "https://www.ndt.net/article/ctc2023/papers/Contribution_147_final.pdf"
+    author: "A.R. Dakak и др. (CTIF, INSA-Lyon, NOVITOM)"
+    license: "CC BY 4.0"
+    md5: 0010ae7da97e8e11759b6b0f196ded10
+    size_px: "1488×527 (ландшафт)"
+    tier: "ступень 1 — PDF первоисточника, вырезка pymupdf"
+    caption: "Dakak и др., 2023, Таблица 3: шесть объёмов, 2508 указаний до классификации и 182 после"
+    note: >
+      План отсылал к уже добытому по соседнему реестру снимку
+      assets/screenshots/f5-auto-ct-casting-net-aluminium-evidence.png (md5
+      47da959ffca3ddb56742769647083f8b). Он проверен глазами: это ТА ЖЕ Таблица 3 из того же PDF, но
+      вместе с Таблицей 2, с английскими подписями обеих таблиц и с куском заголовка раздела 3
+      внизу. Для слайда вырезана чистая таблица без подписей — отдельный файл, другой md5,
+      содержание то же. Старый файл не трогал.
+
+  - slide: s09
+    kind: evidence
+    file: assets/screenshots/c07-s09-virkkunen-pod-human-vs-model.png
+    what_is_on_it: >
+      Две кривые обнаружения рядом, одна шкала у обеих: слева кривая контролёра — пологая S,
+      выходит на 90% около 5,6 мм; справа кривая модели — почти вертикальная ступенька у 0,9 мм.
+      Кадр без единого слова, ровно как просил план.
+    source: "Virkkunen и др., J. Nondestructive Evaluation, 2021, 40:4, Рис. 6 (контролёр) и Рис. 7 (модель)"
+    source_url: "https://doi.org/10.1007/s10921-020-00739-5"
+    file_url: "https://media.springernature.com/lw1500/springer-static/image/art%3A10.1007%2Fs10921-020-00739-5/MediaObjects/10921_2020_739_Fig6_HTML.png и ..._Fig7_HTML.png"
+    author: "I. Virkkunen и др. (VTT, Университет Аалто, Trueflaw)"
+    license: "CC BY 4.0"
+    md5: cf041e4fe258b6d3c995c914daceabcb
+    size_px: "3090×868 (ландшафт)"
+    tier: "ступень 3 — медиа-CDN издательства"
+    caption: "Virkkunen и др., 2021: кривая обнаружения у контролёра (слева) и у модели (справа)"
+    note: >
+      РАСХОЖДЕНИЕ С ПЛАНОМ, названное честно. План ссылался на «Рис. 5 и Рис. 6 препринта». В
+      ЖУРНАЛЬНОЙ версии нумерация другая: Рис. 5 — кривые обучения (потери и точность по эпохам),
+      человеческая кривая — Рис. 6, машинная — Рис. 7. Взяты Рис. 6 и Рис. 7 журнальной версии,
+      потому что у неё CC BY, а у препринта лицензия несвободная. Содержание кадра то самое.
+      Панели поставлены рядом без подписей — какая из них чья, говорит слайд.
+
+  - slide: s09
+    kind: evidence
+    file: assets/screenshots/c07-s09-virkkunen-t1-inspectors-vs-model.png
+    what_is_on_it: >
+      Таблица 1: Previous data 1–2,5 / 130 · Inspector 1 3,0 / 36 · Inspector 2 2,7 / 917 ·
+      Inspector 3 5,6 / 2 · ML classifier 0,9 / 0. Колонка подписана a90/50, не a90/95.
+    source: "Virkkunen и др., препринт arXiv:1903.11399, Таблица 1 (с. 7)"
+    source_url: "https://arxiv.org/abs/1903.11399"
+    file_url: "https://arxiv.org/pdf/1903.11399"
+    author: "I. Virkkunen и др."
+    license: >
+      НЕСВОБОДНАЯ: arXiv perpetual non-exclusive distribution license, права у авторов. Берётся как
+      учебная цитата с указанием источника (разрешение §5.7 про учебное использование).
+    md5: 16f6befbfb2dbc761a1498106a2f98fb
+    size_px: "805×298 (ландшафт)"
+    tier: "ступень 1 — PDF препринта, вырезка pymupdf"
+    caption: "Virkkunen и др., 2021, Таблица 1: три контролёра и модель на одних 200 изображениях"
+    note: >
+      Таблиц на медиа-CDN издательства нет — только рисунки, поэтому единственный доступный кадр
+      таблицы вырезан из препринта. Числа сверены с реестром кейсов: сходятся клетка в клетку.
+      Запасной кадр: если несвободная лицензия на слайде нежелательна, слайд может обойтись одними
+      кривыми (они CC BY), а числа произнести текстом.
+
+  - slide: s10
+    kind: evidence
+    file: assets/screenshots/c07-s10-koskinen-f5-pod-grid.png
+    what_is_on_it: >
+      Рис. 5 целиком: восемь кривых обнаружения (панели a–h) с подписанными порогами
+      a90/95 — 1,05 · 1,05 · 3,45 · 7,65 · 1,05 · 3,45 · 16,65 · 2,55 мм. Одна сеть, один прибор,
+      один образец; меняется только состав обучающей выборки.
+    source: "Koskinen и др., J. Nondestructive Evaluation, 2021, 40:24, Рис. 5 (с. 9)"
+    source_url: "https://doi.org/10.1007/s10921-021-00757-x"
+    file_url: "https://www.ndt.net/article/ndt-review/papers/Koskinen2021_Article_TheEffectOfDifferentFlawDataTo.pdf"
+    author: "T. Koskinen и др. (VTT, Университет Аалто, Trueflaw)"
+    license: "CC BY 4.0"
+    md5: 99da4b27f85b894c367d9859ebf2b37f
+    size_px: "1215×1618 — ПОРТРЕТ, в узкую колонку не ставить"
+    tier: "ступень 1 — PDF первоисточника, вырезка pymupdf"
+    caption: "Koskinen и др., 2021, Рис. 5: порог обнаружения восьми версий одной сети"
+    note: >
+      Кадр портретный по своей природе (4 ряда × 2 колонки) — годится только на полноэкранный
+      слайд или правую половину широкого. Для обычной врезки есть ландшафтный вариант ниже.
+
+  - slide: s10
+    kind: evidence
+    file: assets/screenshots/c07-s10-koskinen-f5-row-a-d-g.png
+    what_is_on_it: >
+      Три панели того же Рис. 5 в один ряд: (a) 1,05 мм — обучение на всех видах дефектов;
+      (d) 7,65 мм — только крупные 17 и 26 мм; (g) 16,65 мм — только кристаллизационная трещина
+      6 мм, худший результат набора. Буквы панелей и подписи порогов исходные.
+    source: "Koskinen и др., 2021, Рис. 5, панели a, d, g"
+    source_url: "https://doi.org/10.1007/s10921-021-00757-x"
+    file_url: "https://www.ndt.net/article/ndt-review/papers/Koskinen2021_Article_TheEffectOfDifferentFlawDataTo.pdf"
+    author: "T. Koskinen и др."
+    license: "CC BY 4.0"
+    md5: e85f29ca8232b6b973e8e2f0ff2940d6
+    size_px: "1742×426 (ландшафт)"
+    tier: "ступень 1 — PDF первоисточника, вырезка pymupdf"
+    caption: "Koskinen и др., 2021: от 1,05 мм до 16,65 мм — меняется только обучающая выборка"
+    note: >
+      ВНИМАНИЕ, РАСХОЖДЕНИЕ С ПЛАНОМ И РЕЕСТРОМ КЕЙСОВ — см. раздел discrepancies в конце файла.
+      На кадре худший порог равен 16,65 мм (панель g), а не 7,65 мм; 7,65 мм — это панель d.
+      Подпись выше написана по тому, что НА КАДРЕ. Если слайд оставит формулировку «в 7,3 раза»,
+      кадр будет ей противоречить, и это заметят с первого ряда.
+
+  - slide: s11
+    kind: evidence
+    file: assets/screenshots/c07-s11-tyystjarvi-f6a-size-histogram.png
+    what_is_on_it: >
+      Панель (a) Рис. 6: распределение размеров 10 037 указаний, собранных моделью с 451 снимка.
+      Подпись панели «(a) AI, 451 radiographs» оставлена на кадре.
+    source: "T. Tyystjärvi и др., «Deploying Machine Learning for Radiography of Aerospace Welds», J. Nondestructive Evaluation, 2024, 43:24, Рис. 6a"
+    source_url: "https://doi.org/10.1007/s10921-023-01041-w"
+    file_url: "https://media.springernature.com/lw1500/springer-static/image/art%3A10.1007%2Fs10921-023-01041-w/MediaObjects/10921_2023_1041_Fig6_HTML.png"
+    author: "T. Tyystjärvi, P. Fridolf, A. Rosell, I. Virkkunen (Trueflaw, Аалто, GKN Aerospace Engine Systems)"
+    license: "CC BY 4.0"
+    md5: c56443a35a7f7ca688f5709de5ab9c65
+    size_px: "748×558 (почти квадрат)"
+    tier: "ступень 3 — медиа-CDN издательства"
+    caption: "Tyystjärvi и др., 2024, Рис. 6a: 10 037 указаний с 451 снимка по размеру"
+    note: >
+      На оси диаметра в публикации нет числовых меток (авторы их сняли) — на слайде нельзя
+      произносить конкретные миллиметры по этому кадру, он показывает ФОРМУ распределения.
+
+  - slide: s11
+    kind: evidence
+    file: assets/screenshots/c07-s11-tyystjarvi-f7a-indications-over-time.png
+    what_is_on_it: >
+      Панель (a) Рис. 7: число указаний на снимок по датам выпуска, январь–август 2022, и две
+      пунктирные линии среднего — около 13,5 на первой половине периода и около 7 на второй. Та
+      самая ступенька, p = 1,3·10⁻¹⁰.
+    source: "Tyystjärvi и др., 2024, Рис. 7a"
+    source_url: "https://doi.org/10.1007/s10921-023-01041-w"
+    file_url: "https://media.springernature.com/lw1500/springer-static/image/art%3A10.1007%2Fs10921-023-01041-w/MediaObjects/10921_2023_1041_Fig7_HTML.png"
+    author: "T. Tyystjärvi и др."
+    license: "CC BY 4.0"
+    md5: bd5e71fd5403df295317494a68f43b0a
+    size_px: "970×425 (ландшафт)"
+    tier: "ступень 3 — медиа-CDN издательства"
+    caption: "Tyystjärvi и др., 2024, Рис. 7a: ступенька пористости между половинами периода"
+
+  - slide: s12
+    kind: evidence
+    file: assets/screenshots/c07-s12-tyystjarvi-f5-inspector-view.jpg
+    what_is_on_it: >
+      Три кадра одного снимка подряд: исходный радиографический снимок · он же с зелёными
+      кружками указаний модели · он же с красным контуром оценённой области. Ровно «что видит
+      контролёр», настоящий вывод системы, а не макет.
+    source: "Tyystjärvi и др., 2024, Рис. 5"
+    source_url: "https://doi.org/10.1007/s10921-023-01041-w"
+    file_url: "https://media.springernature.com/lw1500/springer-static/image/art%3A10.1007%2Fs10921-023-01041-w/MediaObjects/10921_2023_1041_Fig5_HTML.jpg"
+    author: "T. Tyystjärvi и др."
+    license: "CC BY 4.0"
+    md5: 87f6bffa66f3084390d7a3c56e243512
+    size_px: "1500×503 (ландшафт)"
+    tier: "ступень 3 — медиа-CDN издательства"
+    caption: "Tyystjärvi и др., 2024, Рис. 5: снимок, указания модели, оценённая область"
+    note: >
+      План просил «снимок рабочего окна подсказки». Отдельного снимка интерфейса в публикации нет —
+      этот рисунок и есть то, что система накладывает на снимок у рабочего места. Снимка окна
+      программы целиком в открытом доступе не нашлось; выдумывать его нельзя.
+
+  - slide: s12
+    kind: evidence
+    file: assets/screenshots/c07-s12-tyystjarvi-f9b-false-call-rate.png
+    what_is_on_it: >
+      Панель (b) Рис. 9: доля ложных вызовов по 38 участкам швов (1A…5E). Участки первого шва
+      стоят втрое выше остальных, пики 1B (0,082) и 1I (0,061), отдельный выброс 4H (0,061).
+    source: "Tyystjärvi и др., 2024, Рис. 9b"
+    source_url: "https://doi.org/10.1007/s10921-023-01041-w"
+    file_url: "https://media.springernature.com/lw1500/springer-static/image/art%3A10.1007%2Fs10921-023-01041-w/MediaObjects/10921_2023_1041_Fig9_HTML.png"
+    author: "T. Tyystjärvi и др."
+    license: "CC BY 4.0"
+    md5: b7e4473748fa18ff8152ac07ca5f2547
+    size_px: "970×450 (ландшафт)"
+    tier: "ступень 3 — медиа-CDN издательства"
+    caption: "Tyystjärvi и др., 2024, Рис. 9b: ложные вызовы по участкам швов"
+    note: >
+      Уточнение против формулировки плана «где два шва выбиваются»: на кадре систематически выше
+      весь ПЕРВЫЙ шов (участки 1A–1J), и отдельно торчит 4H. Говорить лучше так.
+
+  - slide: s13
+    kind: evidence
+    file: assets/screenshots/c07-s13-bertovic-f24-aid-protocol.png
+    what_is_on_it: >
+      Протокол «автоматического помощника», какой выдавали участникам: слева C-скан кольцевого
+      шва крышки контейнера с обведёнными и пронумерованными указаниями, справа таблица
+      измерений — номер указания, площадь, интенсивность, положение, ширина и высота.
+    source: "M. Bertovic, «Human factors in non-destructive testing (NDT): risks and challenges of mechanised NDT», диссертация, Технический университет Берлина, 2015, Рис. 24 (с. 107)"
+    source_url: "https://depositonce.tu-berlin.de/handle/11303/4982"
+    file_url: "https://depositonce.tu-berlin.de/bitstream/11303/4982/1/bertovic_marija.pdf"
+    author: "M. Bertovic (BAM — Федеральный институт исследования и испытания материалов, Берлин)"
+    license: "CC BY 3.0 DE (dc.rights.uri репозитория DepositOnce, см. обход в meta)"
+    md5: 8ceb7003ec72d5e18ea9806893ec04bf
+    size_px: "1967×737 (ландшафт)"
+    tier: "ступень 1 — PDF первоисточника, две вырезки pymupdf, поставлены рядом"
+    caption: "Bertovic, 2015, Рис. 24: протокол помощника, который участники проверяли и подписывали"
+    note: >
+      Английская легенда колонок (Area/Min/Max/XM/YM/BX/BY) из-под таблицы в кадр не взята — она
+      длинная и на русском слайде читалась бы как англицизмы. Сам протокол и таблица чисел —
+      исходные, ничего не дорисовано.
+
+  - slide: s15
+    kind: evidence
+    file: assets/screenshots/c07-s15-bertovic-f28-correct-data-spoiled.png
+    what_is_on_it: >
+      Два столбика Рис. 28: по обнаружению 85,3% верных решений против 14,7% испорченных, по
+      размеру 29,4% против 70,6%. Числа подписаны прямо на столбиках.
+    source: "M. Bertovic, 2015, Рис. 28 (с. 115)"
+    source_url: "https://depositonce.tu-berlin.de/handle/11303/4982"
+    file_url: "https://depositonce.tu-berlin.de/bitstream/11303/4982/1/bertovic_marija.pdf"
+    author: "M. Bertovic (BAM, Технический университет Берлина)"
+    license: "CC BY 3.0 DE"
+    md5: 5875fc9cb87ea169828d276801a8d25f
+    size_px: "1079×705 (ландшафт)"
+    tier: "ступень 1 — PDF первоисточника, вырезка pymupdf"
+    caption: "Bertovic, 2015, Рис. 28: что участники сделали с данными, где помощник был прав"
+    note: >
+      Подписи осей на кадре английские («Detection rate», «Correct sizing rate», «incorrect/correct
+      decision»). Числа 85,3 / 14,7 / 29,4 / 70,6 читаются и без них.
+
+  - slide: s15
+    kind: evidence
+    file: assets/screenshots/c07-s15-bertovic-f27-verification-behaviour.png
+    what_is_on_it: >
+      Два графика Рис. 27 рядом: частота приближения и измерения у тех, кто соглашался с ошибками
+      помощника редко и часто. Слева по пропускам (36,37 против 34,94 по приближению; 35,30
+      против 34,35 по измерению), справа по ошибкам размера и ложным тревогам.
+    source: "M. Bertovic, 2015, Рис. 27 (с. 113)"
+    source_url: "https://depositonce.tu-berlin.de/handle/11303/4982"
+    file_url: "https://depositonce.tu-berlin.de/bitstream/11303/4982/1/bertovic_marija.pdf"
+    author: "M. Bertovic (BAM, Технический университет Берлина)"
+    license: "CC BY 3.0 DE"
+    md5: efb641e058cf5a7a7129cc1a03efbfad
+    size_px: "1615×764 (ландшафт)"
+    tier: "ступень 1 — PDF первоисточника, вырезка pymupdf"
+    caption: "Bertovic, 2015, Рис. 27: кто чаще соглашался с помощником, тот реже проверял"
+    note: >
+      Честная оговорка для подписи на слайде: разница на графике маленькая по абсолютной величине
+      (около 1,4 из 36) при большом размере эффекта d = 1,56. Кадр иллюстрирует направление, а не
+      масштаб; числа из плана (56,7% и 38,6%) на этом кадре НЕ стоят — они в тексте работы.
+
+  - slide: s16
+    kind: evidence
+    file: assets/screenshots/c07-s16-amarasinghe-f2-workflow.png
+    what_is_on_it: >
+      Схема потока контроля из самой публикации: плата → установка съёмки → обнаружение
+      компонентов → распознавание дефектов → светофор → проверка оператором (ложный дефект /
+      настоящий дефект) → переделка либо «контроль завершён». Место человека в линии названо
+      прямо.
+    source: "C.-E. Amarasinghe и др. (DarwinAI), «DVQI: A Multi-task, Hardware-integrated Artificial Intelligence System for Automated Visual Inspection in Electronics Manufacturing», arXiv:2312.09232, 2023, Рис. 2"
+    source_url: "https://arxiv.org/abs/2312.09232"
+    file_url: "https://arxiv.org/pdf/2312.09232"
+    author: "C.-E. Amarasinghe и др., DarwinAI"
+    license: >
+      НЕСВОБОДНАЯ: arXiv perpetual non-exclusive distribution license, © авторы. Учебная цитата с
+      указанием источника на слайде (§5.7).
+    md5: efba90fc6abf84a8344bafa177fadbec
+    size_px: "1750×795 (ландшафт)"
+    tier: "ступень 1 — PDF препринта, вырезка pymupdf"
+    caption: "DarwinAI, 2023, Рис. 2: где в линии стоит модель и где стоит оператор"
+    note: >
+      Подписи на схеме английские (PCBA, Imaging System, Operator Review, Rework). Это рисунок
+      вендора, перерисовывать его нельзя — на слайде нужна русская подпись-расшифровка рядом.
+
+  - slide: s16
+    kind: evidence
+    file: assets/screenshots/c07-s16-amarasinghe-f6-operator-gui.png
+    what_is_on_it: >
+      Настоящий снимок рабочего окна системы: плата крупно с разноцветными рамками найденных
+      дефектов, слева список «0/60 Defects Reviewed» с типами дефектов и панелью обратной связи
+      оператора («No Defect / Missing / Other Defect / Skewed / Wrong Component…»), справа
+      сравнение с эталонной платой. Штамп времени на снимке — 14 августа 2023.
+    source: "Amarasinghe и др. (DarwinAI), arXiv:2312.09232, 2023, Рис. 6"
+    source_url: "https://arxiv.org/abs/2312.09232"
+    file_url: "https://arxiv.org/pdf/2312.09232"
+    author: "C.-E. Amarasinghe и др., DarwinAI"
+    license: "НЕСВОБОДНАЯ: arXiv non-exclusive distribution license, © авторы. Учебная цитата."
+    md5: 33439f8a1027cccb5827431bb28ffe3e
+    size_px: "1695×980 (ландшафт)"
+    tier: "ступень 1 — PDF препринта, вырезка pymupdf"
+    caption: "DarwinAI, 2023, Рис. 6: окно оператора — и панель, через которую он размечает обратную связь"
+    note: >
+      Кадра в плане не было, а он прямо доказывает тезис слайда про неназванную вторую цену:
+      панель обратной связи оператора видна в интерфейсе, то есть эта работа действительно есть,
+      и её объём в смете отсутствует.
+
+  # ---------- Норматив ----------
+
+  - slide: s18
+    kind: evidence
+    file: assets/screenshots/c07-s18-fnp478-p12-abzac2.png
+    what_is_on_it: >
+      Абзац целиком и крупно, как просил план, с официальной публикации: «К применению при НК
+      допускаются сертифицированные средства и алгоритмы автоматической интерпретации
+      результатов НК.» Шрифт и разбивка строк — подлинные, это скан официального текста, а не
+      набранная заново строка.
+    source: "Приказ Ростехнадзора от 01.12.2020 № 478, ФНП «Основные требования к проведению неразрушающего контроля…», п. 12 абз. 2 (с. 6 приложения)"
+    source_url: "http://publication.pravo.gov.ru/Document/View/0001202012250050"
+    file_url: "http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202012250050"
+    author: "Ростехнадзор (официальное опубликование, государственный интернет-портал правовой информации)"
+    license: "Официальный документ органа власти — объект без авторских прав (ст. 1259 ч. 6 п. 1 ГК РФ)"
+    md5: 9e626cce5c419eaafab90a3347dbad32
+    size_px: "3054×230 (узкая лента, ставить во всю ширину слайда)"
+    tier: "ступень 1 — PDF официального опубликования, вырезка pymupdf при 400 dpi"
+    caption: "Приказ Ростехнадзора № 478, п. 12: единственная строка про автоматическую интерпретацию"
+    note: >
+      PDF официальной публикации — СКАН без текстового слоя (8 страниц, текста извлечь нельзя),
+      поэтому нужную страницу пришлось искать глазами по отрисованным страницам; п. 12 стоит на
+      шестой странице приложения. Это же объясняет, почему кадр слегка «рябой» — таков оригинал.
+
+  - slide: s18
+    kind: evidence
+    file: assets/screenshots/c07-s18-fnp478-p12-full.png
+    what_is_on_it: >
+      Пункт 12 обоими абзацами: первый — про средства измерений с действующей поверкой по
+      102-ФЗ, второй — про сертифицированные средства и алгоритмы автоматической интерпретации.
+      Запасной вариант, если слайду нужен весь пункт, а не одна строка.
+    source: "Приказ Ростехнадзора от 01.12.2020 № 478, п. 12 (с. 6 приложения)"
+    source_url: "http://publication.pravo.gov.ru/Document/View/0001202012250050"
+    file_url: "http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202012250050"
+    author: "Ростехнадзор"
+    license: "Официальный документ органа власти — объект без авторских прав"
+    md5: f81127e33acceb62a97f652f065f394b
+    size_px: "2291×938 (ландшафт)"
+    tier: "ступень 1 — PDF официального опубликования, вырезка pymupdf при 300 dpi"
+    caption: "Приказ Ростехнадзора № 478, пункт 12 целиком: поверка и автоматическая интерпретация"
+
+  # ---------- ФАКТУРА (доказательством не является) ----------
+
+  - slide: s02
+    kind: texture
+    file: assets/screenshots/c07-s02-ndi-inspection-log-workstation.jpg
+    what_is_on_it: >
+      Работник службы неразрушающего контроля за рабочим местом: на столе деталь (торсионная
+      труба), рядом монитор с программой учёта, в руках — папка с бумажным протоколом. Ровно то,
+      о чём слайд: кто смотрит, с чем сравнивает и кто подписывается.
+    source: "Авиабаза Довер, США, 12 марта 2015; 436-я эскадрилья технического обслуживания"
+    source_url: "https://commons.wikimedia.org/wiki/File:Nondestructive_Inspection_150312-F-PT194-020.jpg"
+    file_url: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Nondestructive_Inspection_150312-F-PT194-020.jpg"
+    author: "Airman 1st Class William Johnson, ВВС США"
+    license: "Общественное достояние (произведение служащего правительства США)"
+    md5: f98f3b4e615aea6427a666dafde98244
+    size_px: "2400×1714 (ландшафт; исходник 4584×3274, ужат)"
+    tier: "ступень 2 — Викисклад"
+    caption: "Рабочее место приёмочного контроля: деталь, программа учёта и бумажный протокол"
+    note: >
+      Честно: это НЕ контролёр за просмотром рентгеновского снимка (такого кадра со свободной
+      лицензией найти не удалось, см. not_acquired) и не российское предприятие. Это фактура
+      класса операции «оформление результатов контроля», и подпись сформулирована так, чтобы не
+      утверждать большего. Кадр в военной форме — если это нежелательно, слайд может обойтись без
+      него, числа слайда идут из работы Dakak и названы в тексте.
+
+  - slide: s03
+    kind: texture
+    file: assets/screenshots/c07-s03-penetrant-crack-inspection-part.jpg
+    what_is_on_it: >
+      Рука в перчатке держит авиационный палец под ультрафиолетом после капиллярной пропитки:
+      светящиеся точки — то, что ищут глазами. Настоящий поиск трещины человеком, крупно.
+    source: "379-я экспедиционная эскадрилья технического обслуживания, 6 августа 2013"
+    source_url: "https://commons.wikimedia.org/wiki/File:Nondestructive_inspection,_Finding_the_cracks_130806-F-JF989-080.jpg"
+    file_url: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nondestructive_inspection%2C_Finding_the_cracks_130806-F-JF989-080.jpg"
+    author: "Senior Airman Benjamin Stratton, ВВС США"
+    license: "Общественное достояние (произведение служащего правительства США)"
+    md5: 6020d5a66d1ad5f8226f99a18de8fb03
+    size_px: "2400×1596 (ландшафт; исходник 4251×2827, ужат)"
+    tier: "ступень 2 — Викисклад"
+    caption: "Поиск трещины глазами: деталь под ультрафиолетом после капиллярной пропитки"
+    note: >
+      Расхождение, названное прямо: слайд говорит про ВИЗУАЛЬНЫЙ контроль прецизионных деталей
+      (работа See, 2015), а на кадре капиллярный контроль — пропитка плюс ультрафиолет. Общее тут
+      настоящее: человек ищет дефект глазами на детали в руках. Если слайду нужна именно работа
+      See — кадра её постановки не существует в открытом доступе, и лучше оставить два числа
+      крупно, как план и предусматривал.
+
+  - slide: s13
+    kind: texture
+    file: assets/screenshots/c07-s13-eddy-current-probe-bench-1980.jpg
+    what_is_on_it: >
+      Лабораторный стол вихретокового контроля: датчик на координатном приводе над деталью,
+      слева самописец с развёрткой на миллиметровке, справа прибор с экраном. Съёмка 28 июля
+      1980 года.
+    source: "Национальное управление архивов и документации США (NARA), 17497423, фотограф Дэниел Лэйти"
+    source_url: "https://commons.wikimedia.org/wiki/File:EDDY_CURRENT_PROBE_-_NARA_-_17497423.jpg"
+    file_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/EDDY_CURRENT_PROBE_-_NARA_-_17497423.jpg/1920px-EDDY_CURRENT_PROBE_-_NARA_-_17497423.jpg"
+    author: "Daniel Laity, NARA"
+    license: "Общественное достояние (фонд NARA)"
+    md5: 54c91838d106983fcaea7f612f2e405b
+    size_px: "1920×1485 (ландшафт)"
+    tier: "ступень 2 — Викисклад (фонд NARA)"
+    caption: "Стенд вихретокового контроля, архив NARA, 1980"
+    note: >
+      Это стенд, а не крышка контейнера и не опыт Бертович: целевой поиск кадра вихретокового
+      контроля крышки контейнера с отработавшим топливом (то, на чём ставился опыт) ничего со
+      свободной лицензией не дал. Кадр архивный и чёрно-белый — рядом со свежими графиками
+      смотрится как другая эпоха; если это мешает, слайд закрывает Рис. 24 того же кейса
+      (c07-s13-bertovic-f24-aid-protocol.png), а эту фотографию можно не ставить.
+
+  - slide: s16
+    kind: texture
+    file: assets/screenshots/c07-s16-reflow-oven-smt-line.jpg
+    what_is_on_it: >
+      Печь оплавления Heller в цехе поверхностного монтажа: длинный тоннель конвейера, пульт,
+      монитор с профилем нагрева. Именно та операция, ПОСЛЕ которой стоит разбираемый в слайде
+      контроль плат.
+    source: "Викисклад, «Reflow oven»"
+    source_url: "https://commons.wikimedia.org/wiki/File:Reflow_oven.jpg"
+    file_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Reflow_oven.jpg/1920px-Reflow_oven.jpg"
+    author: "участник Викисклада Nelatan"
+    license: "CC BY-SA 3.0"
+    md5: 74cb38115f6c5b29c9e5fd807fa6f79e
+    size_px: "1920×1440 (ландшафт)"
+    tier: "ступень 2 — Викисклад"
+    caption: "Печь оплавления на линии поверхностного монтажа (Викисклад, CC BY-SA 3.0)"
+    note: >
+      План просил «фотографию линии поверхностного монтажа». Снимка линии целиком с людьми со
+      свободной лицензией не нашлось; взята печь оплавления — та самая операция, которую слайд и
+      называет. Это не линия заказчика DarwinAI (его не называют даже в публикации).
+
+  - slide: s17
+    kind: texture
+    file: assets/screenshots/c07-s17-cold-rolling-mill-hall.jpg
+    what_is_on_it: >
+      Пролёт стана холодной прокатки: четырёхклетевой непрерывный стан, ряды приводных двигателей
+      вдоль линии, мостки и лестницы, в правой части кадра фигура человека для масштаба.
+    source: "Годовой финансовый отчёт Европейского объединения угля и стали за 1985 год; стан Сент-Агат, Флоранж, Франция"
+    source_url: "https://commons.wikimedia.org/wiki/File:ECSC_Financial_report_1985_Sainte-Agathe_Laminoir.jpg"
+    file_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/ECSC_Financial_report_1985_Sainte-Agathe_Laminoir.jpg/1920px-ECSC_Financial_report_1985_Sainte-Agathe_Laminoir.jpg"
+    author: "Европейское объединение угля и стали (ЕОУС)"
+    license: "CC BY-SA 4.0"
+    md5: cb3f7a61b7a3184ffac0ee854a916441
+    size_px: "1920×1129 (ландшафт)"
+    tier: "ступень 2 — Викисклад"
+    caption: "Стан холодной прокатки, Флоранж, Франция, 1985 (отчёт ЕОУС, CC BY-SA 4.0)"
+    note: >
+      ЭТО НЕ «СЕВЕРСТАЛЬ», и подпись обязана это говорить. Снимок стана или участка контроля
+      «Северстали» со свободной или собственной пресс-лицензией добыть не удалось: на их сайте
+      в открытой разметке лежит только общий баннер для соцсетей, медиатеки с лицензией нет.
+      Кадр годится как фактура «вот как выглядит стан», и слайд всё равно называет свой источник
+      («Строительная газета», 2023) в видимом тексте — без этого фактуру под числами ставить
+      нельзя.
+
+  - slide: s20
+    kind: texture
+    file: assets/screenshots/c07-s20-coordinate-measuring-machine.png
+    what_is_on_it: >
+      Координатно-измерительная машина портального типа в измерительной: гранитный стол,
+      сканирующая головка на пиноли, поворотный стол справа, пульт на столе, рабочее место с
+      монитором на заднем плане.
+    source: "Викисклад, «5 Axis Scanning Coordinate Measurement Machine (CMM)»"
+    source_url: "https://commons.wikimedia.org/wiki/File:5_Axis_Scanning_Coordinate_Measurement_Machine_(CMM).png"
+    file_url: "https://upload.wikimedia.org/wikipedia/commons/9/9e/5_Axis_Scanning_Coordinate_Measurement_Machine_%28CMM%29.png"
+    author: "AB Technology (Newark) Ltd"
+    license: "CC BY-SA 4.0"
+    md5: 7ed918e2a81d883642a7e89561d76ff8
+    size_px: "2048×1536 (ландшафт)"
+    tier: "ступень 2 — Викисклад"
+    caption: "Координатно-измерительная машина в измерительной (Викисклад, CC BY-SA 4.0)"
+    note: >
+      Намеренно взят ТРЕТИЙ, отличный от двух уже лежащих в каталоге снимков КИМ: у
+      new-s03-cmm-inspection.jpg и new-s24-cmm-metrologist-inspection.jpg один и тот же md5, то
+      есть это один файл на двух слайдах. Этот кадр — машина целиком в помещении, те два — портрет
+      метролога у стойки; спутать нельзя. Слайд s20 условный: если проверка по метрологии не
+      состоится, слайд снимается, и кадр просто не используется.
+
+# ================= ЧЕГО ДОБЫТЬ НЕ УДАЛОСЬ =================
+# Подделок вместо этого не сделано ни одной. Слайды остаются без кадра.
+
+not_acquired:
+
+  - slide: s08
+    asked_for: "снимок страницы поставщика со сводной цифрой точности («99,5%+ обнаружения», «в 40 раз быстрее»)"
+    why: >
+      Нужен СНИМОК ЖИВОЙ ВЕБ-СТРАНИЦЫ, а в этом окружении нет ни одного браузера, которым его
+      можно снять: проверено отсутствие chromium / chromium-browser / google-chrome / firefox /
+      wkhtmltoimage / cutycapt, модуль playwright не установлен. Скачать HTML можно, превратить
+      его в снимок — нечем.
+      Отрисовать страницу своими средствами и выдать за снимок — ровно та подделка, которая
+      запрещена: получится карточка с дословным заголовком, а не снимок сайта.
+    what_was_tried: >
+      Проверено наличие headless-браузера (ничего нет). Проверено, нет ли у страниц поставщиков
+      годного og:image: у severstal.com отдаётся общий баннер для соцсетей, самой цифры на нём
+      нет. Сводные цифры поставщиков живут в тексте страниц, а не в картинках, поэтому ни один
+      из шести уровней добычи картинки сюда не применим в принципе.
+    what_to_do: >
+      Снимок делается в браузере за полминуты — это работа для того, у кого браузер есть.
+      Либо слайд строится без кадра: дословные формулировки на нём и так стоят текстом слева, и
+      это его сила. Для отечественной части (ОДК, лопатки ПД-8) в каталоге уже лежит настоящий
+      кадр с прошлых заходов — screenshots/f4-ru-odk-pd8-blade-vision.jpg; он фактура, а не
+      доказательство цифры «в 40 раз», и ставить его надо только с подписью, что это за кадр.
+
+  - slide: s04
+    asked_for: "плитка из четырёх кадров последующих слайдов (план допускал как вариант)"
+    why: >
+      Отдельной добычи не требует: все четыре кадра уже лежат — Dakak (s06/s07), Tyystjärvi
+      (s11/s12), Virkkunen (s09), DarwinAI (s16). Собирать из них плитку — решение по вёрстке,
+      а не добыча, и принимать его должен тот, кто собирает деку: четыре графика разной природы
+      в одной плитке легко превращаются в кашу.
+    what_to_do: >
+      Если плитка нужна, брать по одному кадру на каждую из четырёх названных работ из списка
+      выше; новых файлов для этого добывать не надо.
+
+  - slide: s13_s14
+    asked_for: "фотография лабораторного участка вихретокового контроля крышки контейнера (тот самый опыт)"
+    why: >
+      Кадра именно этой постановки (BAM, вихретоковый контроль сварного шва крышки контейнера с
+      отработавшим ядерным топливом) в открытом доступе нет. В диссертации фотографии установки
+      тоже нет — только C-сканы и протоколы.
+    what_to_do: >
+      Поставлен общий стенд вихретокового контроля (c07-s13-eddy-current-probe-bench-1980.jpg) с
+      честной подписью, что это не та установка. s14 по плану несёт собственную таблицу два на
+      два и фотографии не требует.
+
+  - slide: s12
+    asked_for: "снимок рабочего окна программы-подсказки на заводе GKN"
+    why: >
+      Снимка интерфейса в публикации нет, и в открытом доступе он не встречается: Trueflaw и GKN
+      показывают только результат наложения на снимок. Это закрытая заводская система.
+    what_to_do: >
+      Поставлен Рис. 5 той же работы (c07-s12-tyystjarvi-f5-inspector-view.jpg) — это и есть то,
+      что система накладывает на снимок у рабочего места.
+
+# ================= РАСХОЖДЕНИЯ «ЧТО ЖДАЛИ» ↔ «ЧТО НА КАДРЕ» =================
+# Содержание плана и реестра кейсов я не правлю — только называю, что видно на добытых кадрах.
+
+discrepancies:
+
+  - where: "s10 · план и cycle-07-inspection.yaml · «разброс в 7,3 раза», «худший результат набора 7,65 мм», «десять кривых обнаружения»"
+    what_the_frame_shows: >
+      На Рис. 5 работы Koskinen ВОСЕМЬ панелей (a–h), а не десять, и подписанные пороги такие:
+      a 1,05 · b 1,05 · c 3,45 · d 7,65 · e 1,05 · f 3,45 · g 16,65 · h 2,55 мм. Худший — панель
+      g (обучение на одной кристаллизационной трещине 6 мм), и он равен 16,65 мм, а не 7,65.
+      7,65 мм — это панель d, обучение только на крупных дефектах 17 и 26 мм.
+      Значит разброс от состава обучающей выборки не в 7,3 раза, а в 15,9 раза (16,65 / 1,05).
+      Десять панелей — у Рис. 4 (варианты a–j, там же расчётные дефекты i и j); у Рис. 5 панелей
+      для расчётных вариантов нет.
+    why_it_matters: >
+      Реестр кейсов сам отметил подозрение в этом месте («в подписи к Рис. 5 число у него не
+      продублировано») — подозрение подтвердилось, число в подписи есть и оно другое. Пара
+      «1,05 → 7,65 мм» и формула «в 7,3 раза» проходят по плану через s05, s10, s18 и s21, то
+      есть четыре слайда. Если оставить их рядом с кадром, кадр будет их опровергать.
+    what_i_did: >
+      Кадры добыл и подписал по тому, что НА НИХ. Текст плана и реестра кейсов не трогал — это
+      не моя работа; решение за владельцем и за тем, кто правит план.
+
+  - where: "s09 · план · «пара кривых обнаружения со страницы 7 препринта, Рис. 5 и Рис. 6»"
+    what_the_frame_shows: >
+      В журнальной версии (CC BY) нумерация другая: Рис. 5 — кривые обучения по эпохам,
+      человеческая кривая обнаружения — Рис. 6, машинная — Рис. 7. Номера препринта и журнала
+      не совпадают.
+    what_i_did: "Взяты Рис. 6 и Рис. 7 журнальной версии; в подписи стоят журнальные номера."
+
+  - where: "s09 · план · «лицензию препринта проверить; если несвободная — перерисовать кривые»"
+    what_the_frame_shows: >
+      Препринт arXiv действительно несвободен. Но ЖУРНАЛЬНАЯ версия той же работы — CC BY,
+      чего план не предполагал. Перерисовывать ничего не понадобилось.
+    what_i_did: "Кривые взяты из версии CC BY. Перерисовки нет."
+
+  - where: "s12 · план · «Рис. 9b — доля ложных вызовов по участкам шва, где ДВА ШВА выбиваются»"
+    what_the_frame_shows: >
+      На кадре систематически выше весь первый шов целиком (участки 1A–1J, доля 0,010–0,082), и
+      отдельно торчит участок 4H. То есть это «один шов целиком плюс один участок другого», а не
+      «два шва».
+    what_i_did: "Кадр добыт, подпись написана по кадру; формулировку слайда стоит поправить."
+
+  - where: "s07 · план · «снимок уже добыт: f5-auto-ct-casting-net-aluminium-evidence.png»"
+    what_the_frame_shows: >
+      Снимок действительно есть и действительно содержит нужную Таблицу 3 — проверено глазами,
+      числа сходятся. Но он снят вместе с Таблицей 2, с английскими подписями обеих таблиц и с
+      обрезанным заголовком раздела 3 внизу. Для слайда это лишнее.
+    what_i_did: "Вырезана чистая Таблица 3 отдельным файлом; старый снимок оставлен как был."
+
+  - where: "каталог assets/ в целом (не этот раздел)"
+    what_the_frame_shows: >
+      screenshots/new-s03-cmm-inspection.jpg и screenshots/new-s24-cmm-metrologist-inspection.jpg
+      — один и тот же файл (md5 b4e04a5d90d27a9def1b317bfa713ffe). Одна фотография КИМ стоит на
+      двух слайдах деки.
+    what_i_did: >
+      Не трогал (чужие кадры в задание не входят), но на s20 взял заведомо другой снимок КИМ и
+      пишу сюда, чтобы дубль не уехал в сборку незамеченным.

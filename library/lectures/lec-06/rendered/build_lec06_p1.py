@@ -1259,6 +1259,190 @@ def build_s09(p):
     speaker_notes(s, md.notes)
 
 
+
+def build_s09a(p):
+    """База фазы, вторая половина: против чего считают прочность.
+
+    ДОГОВОР РАСКЛАДКИ — пять блоков видимого текста, по номерам:
+      lines[0..2] — три карточки в ряд, каждая формы «**Шапка** тело»
+                    (жирная шапка в начале абзаца, остальное телом);
+      lines[3]    — бирюзовая полоса, формы «**Лид:** тело» (жирный лид
+                    с двоеточием; без двоеточия лид уйдёт в тело целиком);
+      lines[4]    — золотая врезка, одна короткая фраза без разметки.
+    Подписей у слайда нет: строка источников не нужна (содержание базовое,
+    называемой работы под ним не стоит), и первая *курсивная* строка,
+    если она появится, пойдёт подписью к кадру.
+
+    Карточки собраны вручную, а не `card()`: шапка здесь полужирная, а
+    `card()` отмеряет ей высоту по светлому начертанию и на двухстрочной
+    шапке режет текст (поймано на первом прогоне s11b). Высота шапки тут
+    мерится тем же начертанием, которым рисуется, и тело встаёт под неё.
+
+    Место под кадр необязательное, приёмом s14/s15: бирюзовая полоса
+    ужимается до левой колонки 7,50 и становится глубже (на узкой колонке
+    её абзац идёт на строку длиннее), кадр встаёт справа от неё во всю её
+    высоту, а золотая врезка уходит под обоих во всю ширину. Карточки при
+    кадре ниже на 0,50 — высоту отдаёт им запас, который иначе съела бы
+    пустота под врезкой. Без кадра карточки выше, полоса и врезка идут во
+    всю ширину. 2026-10-07.
+    """
+    md = load_slide_md("s09a")
+    s = blank(p)
+    title(s, md.title, size=27, y=0.30, h=0.74, tag="s09a/заголовок")
+    has = bool(md.media)
+    gx, cw, gap = 0.55, 3.93, 0.23
+    cy, chh = 1.10, (2.70 if has else 3.20)
+    style = [("layers", MID, SURFACE, LIGHT, "blue"),
+             ("scale", TEAL, TEAL_TINT, TEAL, "teal"),
+             ("circle-alert", DEEP, GOLD_TINT, GOLD, "gold")]
+    parts, heads = [], []
+    for line in md.lines[:3]:
+        head, body = bold_head(line)
+        head = (head or "").rstrip(":")
+        hh = max(0.44, _est_height(head, 17.0, cw - 1.06, 1.14, bold=True))
+        parts.append((head, plain(body), hh))
+        heads.append(hh)
+    body_h = chh - 0.22 - max(heads) - 0.12 - 0.22
+    body_sz = min(fit_size(b, cw - 0.48, body_h, hi=16.0, lo=12.5,
+                           line_spacing=1.24) for _, b, _ in parts)
+    for i, (head, body, hh) in enumerate(parts):
+        ic, accent, fill, stroke, icol = style[i]
+        x = gx + i * (cw + gap)
+        ocean_box(s, x, cy, cw, chh, fill=fill, stroke=stroke)
+        add_icon(s, ic, x + 0.24, cy + 0.22, 0.42, color=icol)
+        text_box(s, x + 0.78, cy + 0.22, cw - 1.06, hh, head, size=17,
+                 bold=True, color=accent, anchor=MSO_ANCHOR.MIDDLE,
+                 line_spacing=1.14, tag=f"s09a/шапка{i + 1}")
+        by = cy + 0.22 + max(heads) + 0.12
+        text_box(s, x + 0.24, by, cw - 0.48, cy + chh - 0.22 - by, body,
+                 size=body_sz, color=DEEP, line_spacing=1.24,
+                 tag=f"s09a/тело{i + 1}")
+    # полоса: забытый случай коэффициентом запаса не закрывается
+    ty = cy + chh + 0.14
+    tw = 7.50 if has else 12.25
+    th = 1.98 if has else 1.60
+    ocean_box(s, gx, ty, tw, th, fill=TEAL_TINT, stroke=TEAL)
+    lead, rest = after_colon(md.lines[3])
+    lead = lead or ""
+    lh = max(0.44, _est_height(lead, 18.0, tw - 0.64, 1.18, bold=True))
+    text_box(s, gx + 0.32, ty + 0.16, tw - 0.64, lh, lead, size=18,
+             bold=True, color=TEAL, line_spacing=1.18, tag="s09a/лид4")
+    rb_y = ty + 0.16 + lh + 0.10
+    rb_h = ty + th - 0.14 - rb_y
+    sz = fit_size(rest, tw - 0.64, rb_h, hi=17.0, lo=13.0, line_spacing=1.26,
+                  tag="s09a/тело4")
+    text_box(s, gx + 0.32, rb_y, tw - 0.64, rb_h, rest, size=sz, color=DEEP,
+             line_spacing=1.26, tag="s09a/тело4")
+    if has:
+        slide_media(s, md, 8.35, ty, 4.45, th, cap=md.cap() or None,
+                    tag="s09a/кадр")
+    # врезка: мусор на входе — оптимальный мусор на выходе
+    gy = ty + th + 0.14
+    gh = min(0.96, 7.26 - gy)
+    q = plain(md.lines[4])
+    gold_band(s, gx, gy, 12.25, gh, q,
+              size=fit_size(q, 11.67, gh - 0.10, hi=24.0, lo=18.0,
+                            line_spacing=1.20, bold=True, tag="s09a/вывод"),
+              tag="s09a/вывод")
+    speaker_notes(s, md.notes)
+
+
+def build_s09b(p):
+    """Сертификационный базис и три формы подтверждения соответствия.
+
+    ДОГОВОР РАСКЛАДКИ — шесть блоков видимого текста, по номерам:
+      lines[0]    — верхняя рамка-лид во всю ширину, свободный абзац
+                    (**жирное** внутри подхватывается бирюзовым акцентом);
+      lines[1..3] — три карточки в ряд; шапка каждой обязана быть формы
+                    «**Название · стадия**» — часть до точки-разделителя
+                    идёт названием формы, часть после встаёт плашкой
+                    стадии («до материализации» · «на образце» · «чужое
+                    прошлое»). Без разделителя плашка не рисуется, и тело
+                    поднимается на её место;
+      lines[4]    — золотая врезка, одна фраза без разметки;
+      lines[5]    — бирюзовая полоса, формы «**Лид:** тело».
+    Подписей у слайда нет по той же причине, что у s09a; первая
+    *курсивная* строка, если появится, пойдёт подписью к кадру.
+
+    Место под кадр необязательное, приёмом s12: золотая врезка и
+    бирюзовая полоса ужимаются до левой колонки 8,25, кадр встаёт справа
+    от них узкой колонкой 3,80 во всю их высоту. Колонка здесь 8,25, а не
+    7,50, как у соседей: на 7,50 полоса остатка переходит на пятую строку
+    и кегль падает до десяти пунктов. Карточки при кадре ниже на 0,20 —
+    четвёртая строка полосы берёт высоту у них. Без кадра врезка и полоса
+    идут во всю ширину. 2026-10-07.
+    """
+    md = load_slide_md("s09b")
+    s = blank(p)
+    title(s, md.title, size=28, y=0.28, h=0.74, tag="s09b/заголовок")
+    has = bool(md.media)
+    gx, lw = 0.55, 12.25
+    # лид: внешний барьер и два условия к инструменту
+    ly, lh = 1.08, 1.46
+    ocean_box(s, gx, ly, lw, lh, fill=WHITE, stroke=LIGHT)
+    add_icon(s, "shield-check", gx + 0.32, ly + (lh - 0.52) / 2, 0.52)
+    # Кегль подбирается по акцентному прогону (`runs_in`), а не по голому
+    # тексту: в лиде два полужирных куска, и подбор по светлому начертанию
+    # обещает три строки там, где выходит четыре (поймано прогоном).
+    text_runs(s, gx + 1.06, ly + 0.15, lw - 1.50, lh - 0.30,
+              runs_in(md.lines[0], lw - 1.50, lh - 0.30, hi=17.0, lo=13.0,
+                      accent=TEAL, accent_delta=0.0, line_spacing=1.24,
+                      tag="s09b/лид"),
+              line_spacing=1.24, anchor=MSO_ANCHOR.MIDDLE, tag="s09b/лид")
+    # три формы подтверждения: название, плашка стадии, тело
+    cy, chh, cw, gap = ly + lh + 0.14, (2.30 if has else 2.46), 3.93, 0.23
+    style = [("function-square", MID, SURFACE, LIGHT, "blue"),
+             ("flask-conical", TEAL, TEAL_TINT, TEAL, "teal"),
+             ("git-branch", DEEP, GOLD_TINT, GOLD, "gold")]
+    parts = []
+    for line in md.lines[1:4]:
+        head, body = bold_head(line)
+        name, _, stage = (head or "").partition("·")
+        parts.append((name.strip(), stage.strip(), plain(body)))
+    chip_h = 0.36 if any(st for _, st, _ in parts) else 0.0
+    # Плашка стадии идёт ПОД названием формы, не поверх него: название
+    # занимает свои 0,42 от 0,20, и плашка начинается с 0,70. На первом
+    # прогоне она стояла на 0,46 и наезжала на название и значок.
+    body_h = chh - 0.70 - (chip_h + 0.06 if chip_h else 0.0) - 0.42
+    body_sz = min(fit_size(b, cw - 0.48, body_h, hi=15.5, lo=12.0,
+                           line_spacing=1.24) for _, _, b in parts)
+    for i, (name, stage, body) in enumerate(parts):
+        ic, accent, fill, stroke, icol = style[i]
+        x = gx + i * (cw + gap)
+        ocean_box(s, x, cy, cw, chh, fill=fill, stroke=stroke)
+        add_icon(s, ic, x + 0.24, cy + 0.20, 0.40, color=icol)
+        text_box(s, x + 0.76, cy + 0.20, cw - 1.00, 0.42, name, size=17,
+                 bold=True, color=accent, anchor=MSO_ANCHOR.MIDDLE,
+                 tag=f"s09b/форма{i + 1}")
+        by = cy + 0.70
+        if stage:
+            chip(s, x + 0.24, by, cw - 0.48, chip_h, stage, fill=WHITE,
+                 stroke=accent, color=DEEP, size=12,
+                 tag=f"s09b/стадия{i + 1}")
+            by += chip_h + 0.06
+        text_box(s, x + 0.24, by, cw - 0.48, cy + chh - 0.26 - by, body,
+                 size=body_sz, color=DEEP, line_spacing=1.24,
+                 tag=f"s09b/тело{i + 1}")
+    # вывод про непригодность и остаток запрета
+    nw = 8.25 if has else lw
+    gy, gh = cy + chh + 0.14, 0.80
+    q = plain(md.lines[4])
+    gold_band(s, gx, gy, nw, gh, q,
+              size=fit_size(q, nw - 0.58, gh - 0.10, hi=21.0, lo=15.0,
+                            line_spacing=1.20, bold=True, tag="s09b/вывод"),
+              tag="s09b/вывод")
+    ty = gy + gh + 0.14
+    th = 7.26 - ty
+    ocean_box(s, gx, ty, nw, th, fill=TEAL_TINT, stroke=TEAL)
+    text_runs(s, gx + 0.32, ty + 0.13, nw - 0.64, th - 0.26,
+              runs_in(md.lines[5], nw - 0.64, th - 0.26, hi=16.5, lo=12.5,
+                      accent=TEAL, line_spacing=1.24, tag="s09b/остаток"),
+              anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.24, tag="s09b/остаток")
+    if has:
+        slide_media(s, md, 9.00, gy, 3.80, ty + th - gy,
+                    cap=md.cap() or None, tag="s09b/кадр")
+    speaker_notes(s, md.notes)
+
 def build_s10(p):
     """Что ИИ в этой фазе действительно умеет. Второе изображение снято
     по разгрузке — остался один кадр интерфейса, шире и ниже.
@@ -1359,6 +1543,187 @@ def build_s11(p):
                 size=12.5, tag="s11/источники")
     speaker_notes(s, md.notes)
 
+
+
+def build_s11a(p):
+    """Разбор своим слайдом: 208 страниц за сутки — и что уехало вправо.
+
+    ДОГОВОР РАСКЛАДКИ — пять блоков видимого текста, по номерам:
+      lines[0]    — левая плитка числа, формы «**Число** тело»: жирная
+                    шапка идёт крупно в золотой рамке, остальное телом;
+      lines[1]    — верхняя полоса правой колонки, свободный абзац с
+                    **жирным** началом (кегль подбирается по акценту);
+      lines[2..4] — три полосы правой колонки, каждая формы
+                    «**Шапка** тело». Полос ровно три: высота ряда
+                    делится на их число, четвёртая не поместится.
+      caps[0]     — строка источников внизу во всю ширину, обязательна:
+                    число на этом слайде несёт свидетельство словами;
+      caps[1]     — подпись под кадром, когда кадр появится.
+
+    Место под кадр необязательное и живёт в левой колонке, под числом:
+    плитка числа ужимается по высоте с 5,42 до 2,60, кадр встаёт под ней
+    теми же 5,00 ширины. Правая колонка от кадра не зависит вовсе — три
+    полосы разбора стоят на своих местах в обоих случаях, и переносить
+    их незачем: сужать колонку разбора ради кадра значило бы разменять
+    разбор на фактуру. Без кадра плитка идёт во всю высоту колонки.
+    2026-10-07.
+    """
+    md = load_slide_md("s11a")
+    s = blank(p)
+    title(s, md.title, size=28, y=0.30, h=0.88, tag="s11a/заголовок")
+    has = bool(md.media)
+    lx, lw = 0.55, 5.00
+    rx, rw = 5.78, 7.02
+    top, bot = 1.36, 6.78
+    # левая колонка: число с названной базой
+    nh = 2.60 if has else (bot - top)
+    head, body = bold_head(md.lines[0])
+    ocean_box(s, lx, top, lw, nh, fill=GOLD_TINT, stroke=GOLD, stroke_pt=1.8)
+    rect(s, lx, top, 0.08, nh, GOLD)
+    hsz = fit_size(head, lw - 0.74, 0.74, hi=31.0, lo=21.0, line_spacing=1.10,
+                   bold=True, tag="s11a/число")
+    text_box(s, lx + 0.36, top + 0.18, lw - 0.74, 0.74, head, size=hsz,
+             bold=True, color=DEEP, line_spacing=1.10, tag="s11a/число")
+    bh = nh - 1.12
+    bsz = fit_size(plain(body), lw - 0.74, bh, hi=17.0, lo=13.0,
+                   line_spacing=1.26, tag="s11a/тело-числа")
+    text_box(s, lx + 0.36, top + 1.00, lw - 0.74, bh, plain(body), size=bsz,
+             color=DEEP, line_spacing=1.26, anchor=MSO_ANCHOR.MIDDLE,
+             tag="s11a/тело-числа")
+    if has:
+        slide_media(s, md, lx, top + nh + 0.18, lw, bot - (top + nh + 0.18),
+                    cap=md.cap(1) or None, tag="s11a/кадр")
+    # правая колонка: шапка разбора и три пункта уехавшей нагрузки
+    hh = 0.90
+    ocean_box(s, rx, top, rw, hh, fill=TEAL_TINT, stroke=TEAL)
+    add_icon(s, "trending-down", rx + 0.28, top + (hh - 0.44) / 2, 0.44,
+             color="teal")
+    text_runs(s, rx + 0.90, top + 0.12, rw - 1.24, hh - 0.24,
+              runs_in(md.lines[1], rw - 1.24, hh - 0.24, hi=16.0, lo=12.5,
+                      accent=TEAL, line_spacing=1.22, tag="s11a/шапка"),
+              anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.22, tag="s11a/шапка")
+    parts = [bold_head(l) for l in md.lines[2:5]]
+    n = max(1, len(parts))
+    sgap = 0.10
+    sy = top + hh + 0.12
+    sh = (bot - sy - (n - 1) * sgap) / n
+    bsz = min(fit_size(plain(b), rw - 0.64, sh - 0.78, hi=16.0, lo=12.5,
+                       line_spacing=1.24) for _, b in parts)
+    for i, (h3, b3) in enumerate(parts):
+        y = sy + i * (sh + sgap)
+        ocean_box(s, rx, y, rw, sh)
+        text_box(s, rx + 0.32, y + 0.14, rw - 0.64, 0.44,
+                 (h3 or "").rstrip(":"), size=17, bold=True, color=MID,
+                 anchor=MSO_ANCHOR.MIDDLE, tag=f"s11a/п{i + 1}")
+        text_box(s, rx + 0.32, y + 0.62, rw - 0.64, sh - 0.78, plain(b3),
+                 size=bsz, color=DEEP, line_spacing=1.24,
+                 tag=f"s11a/т{i + 1}")
+    # строка источников: две строки, поэтому не `caption()` (там одна)
+    text_box(s, lx, 6.90, 12.25, 0.54, plain(md.cap()), size=12.0,
+             italic=True, color=LIGHT, align=PP_ALIGN.RIGHT,
+             line_spacing=1.16, tag="s11a/источники")
+    speaker_notes(s, md.notes)
+
+
+def build_s11b(p):
+    """Честный остаток фазы: три успеха, ни одной независимой проверки.
+
+    ДОГОВОР РАСКЛАДКИ — шесть блоков видимого текста, по номерам:
+      lines[0]    — рамка-лид во всю ширину, свободный абзац в одну-две
+                    строки;
+      lines[1..3] — три карточки в ряд, каждая формы «**Шапка** тело»;
+      lines[4]    — ряд полос «пилот без результата»: форма обязательна,
+                    «**Лид:** пункт · пункт» — лид идёт подписью над
+                    рядом, пункты становятся полосами, и их столько,
+                    сколько кусков между точками-разделителями;
+      lines[5]    — золотая врезка, одна-две короткие фразы.
+    Подписи у слайда нет: все пять источников названы прямо в карточках и
+    полосах, отдельная строка источников дублировала бы их. Первая
+    *курсивная* строка, если появится, пойдёт подписью к кадру.
+
+    Карточки собраны вручную, а не `card()`: см. ту же причину в s09a —
+    `card()` мерит полужирную шапку светлым начертанием и на двухстрочной
+    шапке режет текст («Работа за платным доступом» — ровно такая).
+
+    Место под кадр необязательное, приёмом s12: подпись ряда, полосы и
+    золотая врезка ужимаются до левой колонки 8,25, кадр встаёт справа от
+    них узкой колонкой 3,80 во всю их высоту. Полосы при этом остаются
+    рядом и становятся глубже: на колонке 4,01 вместо 6,01 их абзацы идут
+    в пять строк вместо трёх. Столбцом их ставить нельзя — тогда ряду не
+    хватает высоты и кегль врезки падает. Карточки трёх успехов от кадра
+    не зависят вовсе. Без кадра полосы идут во всю ширину. 2026-10-07.
+    """
+    md = load_slide_md("s11b")
+    s = blank(p)
+    title(s, md.title, size=27, y=0.28, h=0.74, tag="s11b/заголовок")
+    has = bool(md.media)
+    gx, lw = 0.55, 12.25
+    ly, lh = 1.06, 0.64
+    ocean_box(s, gx, ly, lw, lh, fill=WHITE, stroke=LIGHT)
+    sz = fit_size(plain(md.lines[0]), lw - 0.64, lh - 0.18, hi=18.0, lo=14.0,
+                  line_spacing=1.20, tag="s11b/лид")
+    text_box(s, gx + 0.32, ly + 0.09, lw - 0.64, lh - 0.18,
+             plain(md.lines[0]), size=sz, color=DEEP, line_spacing=1.20,
+             anchor=MSO_ANCHOR.MIDDLE, tag="s11b/лид")
+    # три успеха: число с базой и причина, по которой проверки нет
+    cy, chh, cw, gap = ly + lh + 0.12, 2.68, 3.93, 0.23
+    # Значки читают ПРИЧИНУ, по которой проверки нет: закрытый доступ,
+    # интерес стороны, показавшей результат, и неизмеренное качество.
+    style = [("ban", MID, SURFACE, LIGHT, "blue"),
+             ("building-2", TEAL, TEAL_TINT, TEAL, "teal"),
+             ("help-circle", DEEP, GOLD_TINT, GOLD, "gold")]
+    parts, heads = [], []
+    for line in md.lines[1:4]:
+        head, body = bold_head(line)
+        head = (head or "").rstrip(":")
+        hh = max(0.42, _est_height(head, 16.0, cw - 1.02, 1.14, bold=True))
+        parts.append((head, plain(body), hh))
+        heads.append(hh)
+    body_h = chh - 0.20 - max(heads) - 0.10 - 0.22
+    bsz = min(fit_size(b, cw - 0.48, body_h, hi=15.0, lo=12.0,
+                       line_spacing=1.22) for _, b, _ in parts)
+    for i, (head, body, hh) in enumerate(parts):
+        ic, accent, fill, stroke, icol = style[i]
+        x = gx + i * (cw + gap)
+        ocean_box(s, x, cy, cw, chh, fill=fill, stroke=stroke)
+        add_icon(s, ic, x + 0.24, cy + 0.20, 0.38, color=icol)
+        text_box(s, x + 0.74, cy + 0.20, cw - 1.02, hh, head, size=16,
+                 bold=True, color=accent, anchor=MSO_ANCHOR.MIDDLE,
+                 line_spacing=1.14, tag=f"s11b/шапка{i + 1}")
+        by = cy + 0.20 + max(heads) + 0.10
+        text_box(s, x + 0.24, by, cw - 0.48, cy + chh - 0.22 - by, body,
+                 size=bsz, color=DEEP, line_spacing=1.22,
+                 tag=f"s11b/тело{i + 1}")
+    # два проекта без опубликованного результата
+    nw = 8.25 if has else lw
+    lead, rest = after_colon(md.lines[4])
+    cap_y = cy + chh + 0.12
+    text_box(s, gx, cap_y, nw, 0.32, lead or "", size=16, bold=True,
+             color=TEAL, tag="s11b/подпись-ряда")
+    rows = items(rest)
+    m = max(1, len(rows))
+    ry = cap_y + 0.36
+    rh = 1.20 if has else 1.04
+    bw = (nw - (m - 1) * 0.23) / m
+    boxes = [(gx + i * (bw + 0.23), ry, bw, rh) for i in range(m)]
+    rsz = min(fit_size(t, bx[2] - 0.64, bx[3] - 0.22, hi=14.5, lo=11.5,
+                       line_spacing=1.22) for t, bx in zip(rows, boxes))
+    for t, (bx, by, bww, bhh) in zip(rows, boxes):
+        ocean_box(s, bx, by, bww, bhh, fill=TEAL_TINT, stroke=TEAL)
+        text_box(s, bx + 0.32, by + 0.11, bww - 0.64, bhh - 0.22, t,
+                 size=rsz, color=DEEP, line_spacing=1.22,
+                 anchor=MSO_ANCHOR.MIDDLE, tag="s11b/полоса")
+    gy = max(by + bhh for _, by, _, bhh in boxes) + 0.12
+    gh = min(0.86, 7.26 - gy)
+    q = plain(md.lines[5])
+    gold_band(s, gx, gy, nw, gh, q,
+              size=fit_size(q, nw - 0.58, gh - 0.10, hi=20.0, lo=15.0,
+                            line_spacing=1.20, bold=True, tag="s11b/вывод"),
+              tag="s11b/вывод")
+    if has:
+        slide_media(s, md, 9.00, cap_y, 3.80, gy + gh - cap_y,
+                    cap=md.cap() or None, tag="s11b/кадр")
+    speaker_notes(s, md.notes)
 
 def build_s12(p):
     """Граница метода: норматив не бывает «примерно». Тепловая карта снята
@@ -1465,6 +1830,89 @@ def build_s13(p):
                     cap=md.cap() or None, tag="s13/кадр")
     speaker_notes(s, md.notes)
 
+
+
+def build_s13a(p):
+    """Вторая половина разбора: какой шаг должен был стоять.
+
+    ДОГОВОР РАСКЛАДКИ — четыре блока видимого текста, по номерам:
+      lines[0]    — верхняя рамка-лид во всю ширину, свободный абзац;
+      lines[1]    — ряд шагов: форма обязательна, «**Лид:** шаг · шаг ·
+                    шаг · шаг». Лид идёт подписью над рядом, каждый кусок
+                    между точками-разделителями становится карточкой с
+                    номерной плашкой — карточек ровно столько, сколько
+                    кусков, ряд считается от их числа, не от четвёрки;
+      lines[2]    — золотая врезка, одна фраза без разметки;
+      lines[3]    — бирюзовая полоса, формы «**Лид:** тело» (внутри тела
+                    допускается второе **жирное** — акцент).
+      caps[0]     — строка источников внизу во всю ширину, обязательна:
+                    атрибуция находки и исправленной версии отчёта;
+      caps[1]     — подпись под кадром, когда кадр появится.
+
+    Место под кадр необязательное, приёмом s13: лид и ряд шагов остаются
+    во всю ширину, а золотая врезка и бирюзовая полоса ужимаются до
+    левой колонки 7,50; кадр встаёт справа от них во всю их высоту.
+    Высота полосы одна в обоих случаях и отмерена по узкой колонке —
+    там абзац идёт в четыре строки против трёх на всю ширину; ряд шагов
+    и врезка отдали ей по 0,08 и 0,06 соответственно. Без кадра врезка и
+    полоса идут во всю ширину. 2026-10-07.
+    """
+    md = load_slide_md("s13a")
+    s = blank(p)
+    title(s, md.title, size=28, y=0.28, h=0.82, tag="s13a/заголовок")
+    has = bool(md.media)
+    gx, lw = 0.55, 12.25
+    # лид: три свойства пропущенной операции и место, где её можно поставить
+    ly, lh = 1.16, 1.12
+    ocean_box(s, gx, ly, lw, lh, fill=WHITE, stroke=LIGHT)
+    add_icon(s, "book-open", gx + 0.32, ly + (lh - 0.50) / 2, 0.50)
+    sz = fit_size(plain(md.lines[0]), lw - 1.46, lh - 0.28, hi=16.5, lo=13.0,
+                  line_spacing=1.24, tag="s13a/лид")
+    text_box(s, gx + 1.04, ly + 0.14, lw - 1.46, lh - 0.28,
+             plain(md.lines[0]), size=sz, color=DEEP, line_spacing=1.24,
+             anchor=MSO_ANCHOR.MIDDLE, tag="s13a/лид")
+    # ряд шагов: подпись над рядом, карточки с номерными плашками
+    lead, rest = after_colon(md.lines[1])
+    cap_y = ly + lh + 0.12
+    text_box(s, gx, cap_y, lw, 0.32, lead or "", size=16, bold=True,
+             color=TEAL, tag="s13a/подпись-шагов")
+    steps = items(rest)
+    n = max(1, len(steps))
+    sw = (lw - (n - 1) * 0.18) / n
+    sy, sh = cap_y + 0.36, 1.58
+    ssz = min(fit_size(t, sw - 0.44, sh - 0.88, hi=15.0, lo=11.5,
+                       line_spacing=1.22) for t in steps)
+    for i, t in enumerate(steps):
+        x = gx + i * (sw + 0.18)
+        ocean_box(s, x, sy, sw, sh)
+        chip(s, x + 0.22, sy + 0.16, 0.40, 0.40, str(i + 1), fill=MID,
+             color=WHITE, size=16, tag=f"s13a/номер{i + 1}")
+        text_box(s, x + 0.22, sy + 0.66, sw - 0.44, sh - 0.88, t, size=ssz,
+                 color=DEEP, line_spacing=1.22, anchor=MSO_ANCHOR.MIDDLE,
+                 tag=f"s13a/шаг{i + 1}")
+    # вывод и честный пробел знаменателя
+    nw = 7.50 if has else lw
+    gy, gh = sy + sh + 0.14, 0.74
+    q = plain(md.lines[2])
+    gold_band(s, gx, gy, nw, gh, q,
+              size=fit_size(q, nw - 0.58, gh - 0.10, hi=21.0, lo=15.0,
+                            line_spacing=1.20, bold=True, tag="s13a/вывод"),
+              tag="s13a/вывод")
+    ty = gy + gh + 0.14
+    th = 6.84 - ty
+    ocean_box(s, gx, ty, nw, th, fill=TEAL_TINT, stroke=TEAL)
+    text_runs(s, gx + 0.32, ty + 0.13, nw - 0.64, th - 0.26,
+              runs_in(md.lines[3], nw - 0.64, th - 0.26, hi=16.0, lo=12.5,
+                      accent=TEAL, line_spacing=1.24, tag="s13a/пробел"),
+              anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.24, tag="s13a/пробел")
+    if has:
+        slide_media(s, md, 8.35, gy, 4.45, ty + th - gy,
+                    cap=md.cap(1) or None, tag="s13a/кадр")
+    # строка источников: две строки, поэтому не `caption()` (там одна)
+    text_box(s, gx, 6.92, 12.25, 0.52, plain(md.cap()), size=12.0,
+             italic=True, color=LIGHT, align=PP_ALIGN.RIGHT,
+             line_spacing=1.16, tag="s13a/источники")
+    speaker_notes(s, md.notes)
 
 def build_s14(p):
     """Выдумывается не достижение, а его база. Рисунок статьи снят —
@@ -2288,13 +2736,16 @@ ORDER = [
     build_s01, build_s02, build_s03, build_s04, build_s05, build_s06,
     build_s07,
     # фаза ①: ДИВ → ПРОВАЛ → механизм провала → заземление → даёт → успех → граница → держат
-    build_s08, build_s13, build_s14, build_s09, build_s10, build_s11,
+    build_s08, build_s13, build_s14, build_s13a, build_s09, build_s09a,
+    build_s09b, build_s10, build_s11, build_s11a, build_s11b,
     build_s12, build_s15,
     # фаза ②: ДИВ → база → ДАЁТ → УСПЕХ подряд → что внутри → помощник → счёт
     build_s16, build_s17, build_s18, build_s21, build_s19, build_s20,
     build_s22, build_s23, build_s24,
-    build_s25, build_s26, build_s27, build_s28, build_s29, build_s30,
-    build_s31, build_s32, build_s33, build_s34, build_s35,
+    # фаза ③: вход со страха (s31), разбор метода закрывает вход (s30)
+    build_s25, build_s31, build_s26, build_s27, build_s28, build_s29,
+    build_s30, build_s32,
+    build_s33, build_s34, build_s35,
 ]
 
 

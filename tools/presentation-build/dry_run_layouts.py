@@ -80,7 +80,12 @@ def main(argv):
                                    if re.fullmatch(r"build_.*_p\d\.py", f)):
             mod = load_builder(builder_file)
             for fname in sorted(dir(mod)):
-                m = re.fullmatch(r"build_(s\d+)", fname)
+                # Слайды с буквенным хвостом (`s09a`, `s13a`) — вставки
+                # внутрь уже пронумерованного ряда: номера соседей
+                # завязаны на маркеры главы и ключи каркаса, поэтому
+                # вставка получает букву. Без хвоста в шаблоне их
+                # раскладки молча не прогонялись бы вовсе.
+                m = re.fullmatch(r"build_(s\d+[a-z]?)", fname)
                 if not m:
                     continue
                 sid = m.group(1)

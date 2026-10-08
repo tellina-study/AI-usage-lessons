@@ -23,7 +23,7 @@ timing_min: 0.9
 
 Herrmann, Bürchner, Dietrich, Kollmannsberger, «О применении нейросетей в полноволновой инверсии», Computer Methods in Applied Mechanics and Engineering, 2023, т. 415, ст. 116278
 
-*Ультразвуковой контроль сварного шва: поиск дефекта по отражённому сигналу*
+*Ультразвуковой контроль сварного шва*
 
 ## Заметки лектора
 

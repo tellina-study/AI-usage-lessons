@@ -1,7 +1,7 @@
 ---
 id: s49
 type: summary
-title: "Что получается и что нет"
+title: "Свод стадии: что получается, что нет, как решается, чем поддерживается"
 assertion: "Обученная модель открывает перебор там, где его прежде не ставили, и удешевляет заменённую часть расчёта; она не заменяет решатель целиком, не держит точность за границей обучающей выборки и не даёт отказа, который видно, — а держат результат те же классические практики, что и до неё"
 source: "Увакин и др., ВАНТ, 2025, вып. 1, с. 39–50 — https://vant.vniief.ru/publication/vant_math/2025/125/files/39-50.pdf · Chandra и др. (Shell, NVIDIA), arXiv:2503.11031 — https://arxiv.org/abs/2503.11031 · Chuang, Barba, SciPy 2022, arXiv:2205.14249 — https://arxiv.org/abs/2205.14249 · CarBench, arXiv:2512.07847 — https://arxiv.org/abs/2512.07847 · Woldseth и др., Structural and Multidisciplinary Optimization, 2022, ст. 294 — https://arxiv.org/abs/2208.02563"
 layout: two_columns

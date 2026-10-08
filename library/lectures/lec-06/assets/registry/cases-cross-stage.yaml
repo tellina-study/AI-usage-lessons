@@ -493,7 +493,15 @@ cases:
     url_checked: >
       https://www.digitallibrarynasampe.org/data/pdfs/s2021_pdfs/TP21-0000000472.pdf — 200,
       12 страниц, 617 КБ, скачан curl'ом и разобран pymupdf; все четыре цитаты и вся таблица
-      сверены по тексту (2026-10-08)
+      сверены по тексту (2026-10-08).
+      ПЕРЕСВЕРЕНО кругом 8 (2026-10-08, та же машина, curl + pymupdf): адрес по-прежнему 200,
+      617 186 байт, 12 страниц; таблица 1 («2 days / 1 day / 1 day / 2 days») и её сноска
+      «Compare to hand engineering of analysis algorithms, which typically requires 2 to 4 weeks»
+      на месте, как и цитата «any change in component design, raw materials or fabrication
+      process requires that these two steps be repeated». То есть «1–2 суток против 2–4 недель»
+      меряет РАЗРАБОТКУ АЛГОРИТМОВ РАЗБОРА, а не прогон контроля, и строка s123 переписана так,
+      чтобы это было видно без разбора: «встроенный контроль выкладки композита учат заново —
+      алгоритмы разбора 1–2 суток моделью против 2–4 недель руками»
     status: verified
     slide_placement:
       block: "Контроль и приёмка — либо финал «Второй виток», если раздел уже полон"

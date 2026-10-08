@@ -1,7 +1,7 @@
 ---
 id: s20
 type: summary
-title: "Что получается, что нет, и что уходит дальше"
+title: "Свод стадии: что получается, что нет, что стало с работой, что это держит"
 assertion: "На стадии требований обученная модель хорошо сводит и порождает объёмный текст и плохо отвечает за существование и дословность пункта; взамен сменился класс дефекта и перестроилось внимание человека, и держат эту нагрузку три классические практики, доступные в день написания документа"
 source: "Winkler, Grönberg, Vogelsang, IEEE RE 2019 — https://depositonce.tu-berlin.de/bitstreams/f39094a6-0fcf-45c9-9b98-e0a51cac4cbd/download · отчёт Айдахской национальной лаборатории INL/RPT-26-90824 Rev. 0 — https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf · ГОСТ 2.111-2013 «ЕСКД. Нормоконтроль» · Haskins, Stecklein и соавторы, «Error Cost Escalation Through the Project Life Cycle», Центр космических полётов имени Джонсона, НАСА, 2004 — https://ntrs.nasa.gov/api/citations/20100036670/downloads/20100036670.pdf"
 layout: two_columns

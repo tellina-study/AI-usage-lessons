@@ -1,7 +1,7 @@
 ---
 id: s117a
 type: summary
-title: "Карта стадии: какие клетки заняты"
+title: "Карта стадии: какая задача и какие данные"
 assertion: "На эксплуатации обученные модели заняты прогнозом и классификацией на показаниях датчиков, реже — распознаванием на снимке осмотра и бортовом кадре; генерации и планирования стадия не держит, а опыт столбцов друг в друга не переносится"
 source: "GE Aerospace, Blade Inspection Tool, пресс-релиз 23.10.2024 — https://www.geaerospace.com/news/press-releases/ge-aerospace-expanding-application-ai-blade-inspections-cfm-leap-and-ge9x-engines · AEGIS, NASA JPL — https://ai.jpl.nasa.gov/public/projects/aegis/"
 media_note: "кадра нет намеренно: слайд несёт карту стадии таблицей и места под изображение не оставляет"

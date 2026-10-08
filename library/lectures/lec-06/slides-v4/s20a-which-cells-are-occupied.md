@@ -1,7 +1,7 @@
 ---
 id: s20a
 type: summary
-title: "Карта стадии: задача × данные"
+title: "Карта стадии: какая задача и какие данные"
 assertion: "Стадия требований целиком умещается в текст, с единственным выходом в пару текста и изображения; заняты четыре типа задач из шести, прогноза и планирования нет вовсе, а генерация ни разу не стоит в одиночку — только в паре с поиском по документам"
 source: "Winkler, Grönberg, Vogelsang, IEEE RE 2019 — https://depositonce.tu-berlin.de/bitstreams/f39094a6-0fcf-45c9-9b98-e0a51cac4cbd/download · INL/RPT-26-90824 Rev. 0 — https://nric.inl.gov/content/uploads/34/2026/07/RPT-26-90824-Rev-0-Evaluation-of-AI-Enabled-Digital-Documented-Safety-Analysis-A-Case-Study.pdf · Nuclear News, 2 апреля 2026 — https://www.ans.org/news/article-7902/the-does-plan-for-ai-in-nrc-licensing/ · АСКОН, 12 мая 2026 — https://habr.com/ru/companies/ascon/articles/1031940/ · arXiv:2604.21715 — https://arxiv.org/abs/2604.21715 · SIGNAL, 24 сентября 2026 — https://sgnl.pro/news/signal-ai-analytics · для неразобранных клеток: Bashir и соавторы, REFSQ 2023 (Alstom) — http://www.es.mdh.se/pdf_publications/6625.pdf · «Цифрум» и РАСУ, Росатом, 2022 — https://www.comnews.ru/content/219304/2022-03-17/2022-w11/rosatom-razrabotal-cifrovoe-reshenie-dlya-intellektualnogo-analiza-dokumentacii"
 timing_min: 1.1

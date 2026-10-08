@@ -52,6 +52,7 @@ Issue #223. Слайды написаны, а открыть нечего — э
 Предупреждения `[высота]` и `[кегль]` считаются при сборке PPTX и от рендера
 не зависят: отладка раскладок идёт без него.
 """
+import hashlib
 import importlib.util
 import os
 import re
@@ -924,6 +925,117 @@ def build_only(spec):
 REPORT = HERE / "BUILD-V4.md"
 
 
+_MD5 = {}
+
+
+def file_md5(path):
+    """Отпечаток файла кадра. Считается содержимое, а не имя: один и тот же
+    снимок, сохранённый в каталоге активов дважды под разными именами, —
+    такой же повтор, как один файл на двух слайдах."""
+    p = Path(path)
+    if str(p) in _MD5:
+        return _MD5[str(p)]
+    h = hashlib.md5()
+    try:
+        with p.open("rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        out = h.hexdigest()
+    except Exception:                                # noqa: BLE001
+        out = "нечитаем:" + p.name
+    _MD5[str(p)] = out
+    return out
+
+
+def frame_reuse(sids):
+    """Какой кадр на каких слайдах стоит — и не занят ли он соседом.
+
+    Разделы круга 4 писались параллельно, по сессии на раздел, и о чужих
+    кадрах не знали. Значит, ловить повтор обязана сборка: она одна видит
+    всю деку сразу. Ревью нашло такие пары вручную (s03/s123, s04/s123a,
+    s96a/s119a) — ручная находка здесь и означает, что проверки не хватало.
+
+    Возвращает группы (отпечаток, имена файлов, [(слайд, раздел)], между
+    разделами ли) для всего, что стоит больше чем на одном слайде. Повтор
+    ВНУТРИ раздела часто осмыслен — это возврат к уже показанному кадру;
+    повтор МЕЖДУ разделами почти всегда значит, что кадр занят соседом,
+    и только он попадает в предупреждения.
+
+    Слайды при этом не правятся: кому кадр остаётся — решение сессий
+    разделов, а не сборщика."""
+    groups = {}
+    for sid in sids:
+        try:
+            md = b.load_slide_md(sid)
+        except Exception:                            # noqa: BLE001
+            continue
+        for p in frames(md):
+            g = groups.setdefault(file_md5(p), {"files": [], "slides": []})
+            if p.name not in g["files"]:
+                g["files"].append(p.name)
+            row = (sid, block_of(sid))
+            if row not in g["slides"]:
+                g["slides"].append(row)
+    out = []
+    for h, g in groups.items():
+        if len(g["slides"]) < 2:
+            continue
+        cross = len({k for _, k in g["slides"]}) > 1
+        out.append((h, g["files"], g["slides"], cross))
+        if cross:
+            b.WARNINGS.append(
+                "[кадр-повтор] " + ", ".join(g["files"]) + ": один кадр на "
+                "слайдах разных разделов — "
+                + " · ".join(f"{x} ({k})" for x, k in g["slides"]))
+    out.sort(key=lambda x: (not x[3], -len(x[2])))
+    return out
+
+
+IMG_EXT = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff", ".webp"}
+
+
+def asset_dupes(sids):
+    """Байт-в-байт одинаковые файлы в каталоге активов, под разными именами.
+
+    `frame_reuse` видит только то, что УЖЕ стоит на слайдах, и пару, из
+    которой использовано пока одно имя, пропускает. А это и есть ловушка:
+    второе имя лежит в активах и ждёт, пока соседний раздел его выберет, —
+    тогда тот же самый кадр окажется в двух разделах, и поймает это уже
+    ревью, а не сборка. Поэтому содержимое сверяется по ВСЕМУ каталогу,
+    а не только по занятым файлам.
+
+    Возвращает (отпечаток, [файлы], {файл: [слайды]}) для каждой группы
+    длиннее одного файла."""
+    used = {}
+    for sid in sids:
+        try:
+            md = b.load_slide_md(sid)
+        except Exception:                            # noqa: BLE001
+            continue
+        for p in frames(md):
+            used.setdefault(str(p), []).append(sid)
+    groups = {}
+    root = ROOT / "assets"
+    if root.exists():
+        for p in sorted(root.rglob("*")):
+            if p.is_file() and p.suffix.lower() in IMG_EXT:
+                groups.setdefault(file_md5(p), []).append(p)
+    out = []
+    for h, files in groups.items():
+        if len(files) < 2:
+            continue
+        where = {p.name: used.get(str(p), []) for p in files}
+        out.append((h, [p.name for p in files], where))
+        if any(where.values()):
+            b.WARNINGS.append(
+                "[кадр-дубль] " + ", ".join(p.name for p in files)
+                + ": один и тот же файл под разными именами; занято — "
+                + "; ".join(f"{n}: {', '.join(v)}"
+                            for n, v in where.items() if v))
+    out.sort(key=lambda x: (not any(x[2].values()), x[1][0]))
+    return out
+
+
 def frame_state(sids):
     """По каждому слайду: кадры, задание на добычу, служебная оговорка."""
     have, waiting, quiet, notes = [], [], [], []
@@ -944,7 +1056,7 @@ def frame_state(sids):
 
 
 def write_report(sids, have, waiting, quiet, notes, broken, npng,
-                 rendered):
+                 rendered, reuse, dupes):
     """BUILD-V4.md — всё служебное: что собрано, где тесно, каких кадров
     нет. Это и есть готовое задание волне добычи."""
     kinds = Counter(w.split("]")[0] + "]" for w in b.WARNINGS)
@@ -1024,7 +1136,10 @@ def write_report(sids, have, waiting, quiet, notes, broken, npng,
       "`[кегль]` — тело ужалось ниже читаемого с задних рядов. "
       "`[кадр]` — кадру досталось меньше "
       f"{MIN_IMG_W:.2f}\" ширины. `[подвал]` — подвал ужался ниже "
-      f"{FOOT_MIN_PT:.0f} пт.\n")
+      f"{FOOT_MIN_PT:.0f} пт. `[кадр-повтор]` — один и тот же кадр стоит на "
+      "слайдах разных разделов. `[кадр-дубль]` — один файл лежит в активах "
+      "под двумя именами. `[файлы]` — два файла на один номер слайда, "
+      "в деку пошёл один. `[слайд]` — слайд собрать не удалось.\n")
     if per_block:
         A("| раздел | предупреждений |")
         A("|---|---|")
@@ -1062,6 +1177,57 @@ def write_report(sids, have, waiting, quiet, notes, broken, npng,
           "самым артефактом, из-за которого эта сборка переделана.\n")
         for sid, blk, note in notes:
             A(f"- **{sid}** ({blk}) — {note}")
+        A("")
+    A("## Один кадр на нескольких слайдах\n")
+    if not reuse:
+        A("Таких нет: каждый кадр стоит ровно на одном слайде.\n")
+    else:
+        cross = [x for x in reuse if x[3]]
+        same = [x for x in reuse if not x[3]]
+        A(f"Кадров, стоящих больше чем на одном слайде: **{len(reuse)}** — "
+          f"между разделами **{len(cross)}**, внутри одного раздела "
+          f"{len(same)}.\n")
+        A("Разделы писались параллельно и о чужих кадрах не знали, поэтому "
+          "ловит это сборка: она одна видит всю деку сразу. Сверяется "
+          "СОДЕРЖИМОЕ файла, а не имя, — один снимок, лежащий в активах "
+          "дважды под разными именами, это тот же повтор. **Слайды не "
+          "правлены**: кому кадр остаётся, решают сессии разделов.\n")
+        if cross:
+            A("### Между разделами — почти всегда ошибка\n")
+            A("Кадр занят соседним разделом. Здесь же он попадает в "
+              "предупреждения как `[кадр-повтор]`.\n")
+            for _, files, slides, _c in cross:
+                A(f"- `{'` = `'.join(files)}` — "
+                  + " · ".join(f"**{x}** ({k})" for x, k in slides))
+            A("")
+        if same:
+            A("### Внутри одного раздела — часто осмысленный возврат\n")
+            A("Повтор кадра внутри своего раздела обычно намеренный: к уже "
+              "показанному кадру возвращаются. Проверить стоит, но ошибкой "
+              "это не считается.\n")
+            for _, files, slides, _c in same:
+                A(f"- `{'` = `'.join(files)}` — "
+                  + ", ".join(x for x, _k in slides)
+                  + f" ({slides[0][1]})")
+            A("")
+    A("### Один файл под двумя именами\n")
+    if not dupes:
+        A("В каталоге активов таких нет: все файлы различны по "
+          "содержимому.\n")
+    else:
+        live = [x for x in dupes if any(x[2].values())]
+        A(f"Групп байт-в-байт одинаковых файлов: **{len(dupes)}** (из них "
+          f"занятых слайдами — {len(live)}). Сверяется весь каталог "
+          "`assets/`, а не только занятые файлы: пара, из которой "
+          "использовано пока одно имя, — ловушка на будущее. Второе имя "
+          "лежит и ждёт, пока соседний раздел его выберет; тогда тот же "
+          "кадр окажется в двух разделах. Лишнее имя стоит убрать "
+          "независимо от того, какой слайд оставит кадр.\n")
+        for h, files, where in dupes:
+            tail = "; ".join(f"`{n}` → {', '.join(v)}"
+                             for n, v in where.items() if v) or "не занят"
+            A(f"- отпечаток `{h[:12]}` — " + ", ".join(f"`{x}`" for x in files)
+              + f" — {tail}")
         A("")
     A("## Как разложены кадры\n")
     A(f"- **колонка справа** (4,45\") — кадр обычной пропорции;")
@@ -1105,8 +1271,16 @@ def main():
     print(f"собрано слайдов: {len(sids)}   файл: {OUT}")
 
     have, waiting, quiet, notes = frame_state(sids)
+    reuse = frame_reuse(sids)
+    dupes = asset_dupes(sids)
     print(f"кадр есть: {len(have)} · кадра нет, заявлен: {len(waiting)} · "
           f"кадра нет и не заявлен: {len(quiet)}")
+    _x = sum(1 for r in reuse if r[3])
+    print(f"кадр на нескольких слайдах: {len(reuse)} "
+          f"(между разделами {_x}, внутри раздела {len(reuse) - _x})")
+    _d = sum(1 for d in dupes if any(d[2].values()))
+    print(f"один файл под разными именами: групп {len(dupes)}, "
+          f"занятых слайдами {_d}")
     if NO_FILE:
         print("\n!!! ЗАЯВЛЕН КАДР, ФАЙЛА НЕТ:")
         for m in NO_FILE:
@@ -1138,7 +1312,7 @@ def main():
     if not rendered:
         pngs = sorted(SNAPS.glob("*.png"))        # от прежнего прогона
     write_report(sids, have, waiting, quiet, notes, broken, len(pngs),
-                 rendered)
+                 rendered, reuse, dupes)
     print(f"отчёт: {REPORT}")
     return 0
 

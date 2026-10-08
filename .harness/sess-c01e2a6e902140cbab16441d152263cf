@@ -1,1 +1,1 @@
-{"session_id": "sess-c01e2a6e902140cbab16441d152263cf", "generation": 0, "host": "golive-harness-control", "transcript_ref": "aa9175da-00cf-419c-b7fb-2bbf63fd12ff", "provider": "claude", "model": "", "launch_tier": "native-claude", "base_url": "", "terminated": false}
+{"session_id": "sess-c01e2a6e902140cbab16441d152263cf", "generation": 2, "host": "golive-harness-control", "transcript_ref": "aa9175da-00cf-419c-b7fb-2bbf63fd12ff", "provider": "claude", "model": "claude-opus-5[1m]", "launch_tier": "native-claude", "base_url": "", "terminated": false}

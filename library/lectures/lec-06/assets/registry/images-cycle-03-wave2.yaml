@@ -1,0 +1,232 @@
+meta:
+  task: "Лекция 6, раздел «3. Моделирование» в разложенном виде (slides-v4, s33 … s49c,
+    45 слайдов) — ВТОРАЯ волна добычи кадров, под слайды, появившиеся при разложении.
+    Первая волна закрыта и лежит в images-cycle-03.yaml; ничего из неё здесь не
+    переснимается."
+  wave: 2
+  previous_wave: library/lectures/lec-06/assets/registry/images-cycle-03.yaml
+  registry_of_cases: library/lectures/lec-06/assets/registry/cycle-03-modeling.yaml
+  slides_dir: library/lectures/lec-06/slides-v4
+  naming: "mod2-sNN-<слаг>.<ext> — NN это номер слайда в slides-v4 (s33 … s49c)"
+  owner_rule: "«Убрать максимально картинки с графиками и матрицами». Свидетельство — это
+    таблица с числами или абзац с формулировкой; фактура — железо и люди. Кривые и
+    диаграммы рассеяния не берутся. Единственное записанное исключение — две кривые
+    температуры топлива для s43a."
+  status: in_progress
+images:
+  - slide: s39b
+    kind: evidence
+    path: assets/screenshots/mod2-s39b-herrmann-fig1-setup-void.png
+    what: "Схема постановки: прямоугольная плита с круглой полостью внутри, источник на
+      верхней кромке испускает волну (красные дуги), по той же кромке — ряд датчиков.
+      Рисунок 1 работы, концептуальная постановка обратной задачи."
+    source: "L. Herrmann, T. Burchner, F. Dietrich, S. Kollmannsberger, «On the Use of Neural
+      Networks for Full Waveform Inversion», препринт arXiv:2303.03260, с. 3, Figure 1"
+    source_url: https://arxiv.org/pdf/2303.03260
+    author: "L. Herrmann, T. Burchner, F. Dietrich, S. Kollmannsberger (ТУ Мюнхена)"
+    license: "arXiv, открытый доступ; добросовестное цитирование фрагмента с атрибуцией.
+      Журнальная версия — CMAME, 2023, т. 415, ст. 116278 (Elsevier, закрыта); кадр взят
+      из открытого препринта того же текста."
+    tier: 1
+    md5: 1f729d0cea7db1d66bb945c5b13928d2
+    px: 1112x591
+    aspect: 1.88
+    caption_ru: "Постановка обратной задачи: полость в плите, источник и ряд датчиков на кромке"
+    note: "РАСХОЖДЕНИЕ С ЗАДАНИЕМ, ЧЕСТНО. Слайд просил схему «плита 100 × 50 мм с 54
+      датчиками и 4 источниками». Такой единой картинки в работе НЕТ. Рисунок 1 — это
+      концептуальная постановка (один источник, девять датчиков, размеры не подписаны);
+      настоящая конфигурация показана Рисунком 6, но он изображает только ЧЕТВЕРТЬ плиты
+      (симметричная верхняя левая кромка) и размеры на нём подписаны в долях, а не в
+      миллиметрах, — на слайд он ложится непонятно. Поэтому схема взята концептуальная, а
+      числа 100 × 50 мм, 54 датчика и 4 источника закрыты отдельным кадром-свидетельством
+      (ниже). Подпись не должна утверждать, что на схеме видно 54 датчика."
+  - slide: s39b
+    kind: evidence
+    path: assets/screenshots/mod2-s39b-herrmann-100x50-plate-54-sensors.png
+    what: "Абзац §3.1, где напечатаны все числа постановки: отверстие диаметром 5 мм на
+      пластине 100 мм x 50 мм, «In total, 54 sensors and four sources are used on the top
+      edge in four separate measurements»."
+    source: "там же, печатная с. 10, §3.1 «Two-Dimensional Case»"
+    source_url: https://arxiv.org/pdf/2303.03260
+    author: "L. Herrmann, T. Burchner, F. Dietrich, S. Kollmannsberger (ТУ Мюнхена)"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: 000a22fa918980a31e9302a360ed7ab6
+    px: 1963x330
+    aspect: 5.95
+    caption_ru: "Постановка словами авторов: плита 100 x 50 мм, 54 датчика, четыре источника"
+    note: "ЛЕНТА 5,95:1 — только во всю ширину слайда, под текстом. Числа сверены глазами:
+      5 мм, 100 x 50 мм, 54 датчика, четыре источника, четыре отдельных измерения."
+  - slide: s40
+    kind: evidence
+    path: assets/screenshots/mod2-s40-chuang-barba-table1-weak-scaling.png
+    what: "Таблица 1 работы: время счёта на тысячу итераций обучения и эффективность
+      масштабирования на 1, 2, 4 и 8 ускорителях (85,0 / 87,7 / 89,1 / 90,1 секунды;
+      100 / 97 / 95 / 94 процента)."
+    source: "Pi-Yueh Chuang, Lorena A. Barba, «Experience report of physics-informed neural
+      networks in fluid simulations: pitfalls and frustration», SciPy 2022, препринт
+      arXiv:2205.14249v3, печатная с. 5, TABLE 1"
+    source_url: https://arxiv.org/pdf/2205.14249v3
+    author: "Pi-Yueh Chuang, Lorena A. Barba (Университет Джорджа Вашингтона)"
+    license: "arXiv, открытый доступ; доклад SciPy 2022. Добросовестное цитирование
+      фрагмента с атрибуцией."
+    tier: 1
+    md5: 3fd7a82b7c23857d3e739b46920084aa
+    px: 1072x374
+    aspect: 2.87
+    caption_ru: "Таблица 1: цена тысячи итераций обучения и эффективность на 1-8 ускорителях"
+    note: "Кадр склеен из двух вырезок одной страницы — сама таблица и её подпись; между
+      ними на странице стоит пустая полоса, она убрана. Ни одного слова не выпущено,
+      порядок не менялся. ЭТО НЕ ГРАФИК: таблица с числами."
+  - slide: s40
+    kind: evidence
+    path: assets/screenshots/mod2-s40-chuang-barba-abstract-32h-20s.png
+    what: "Три строки авторского резюме, где напечатаны оба числа слайда: «About 32 hours of
+      training were required for the PINN method's accuracy to match the accuracy of a
+      16 x 16 finite-difference simulation, which took less than 20 seconds»."
+    source: "там же, с. 1, резюме"
+    source_url: https://arxiv.org/pdf/2205.14249v3
+    author: "Pi-Yueh Chuang, Lorena A. Barba"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: 46bffd1a3dca8134917845cef82bc850
+    px: 1068x134
+    aspect: 7.97
+    caption_ru: "32 часа обучения против 20 секунд счёта — в резюме самих авторов"
+    note: "ЛЕНТА 8:1 — во всю ширину слайда. Это прямое свидетельство заголовка слайда
+      («32 часа ради грубой сетки»), которого сама Таблица 1 не даёт: таблица говорит про
+      цену итерации, а не про полное время обучения. Брать оба кадра вместе."
+  - slide: s40b
+    kind: evidence
+    path: assets/screenshots/mod2-s40b-chuang-barba-not-a-replacement.png
+    what: "Авторский вывод, набранный первым абзацем раздела 1: «Data-free PINN, however, is
+      not ready nor meant to replace traditional CFD solvers» — и дальше про то, кому это
+      может быть неочевидно."
+    source: "там же, печатная с. 2, раздел 1"
+    source_url: https://arxiv.org/pdf/2205.14249v3
+    author: "Pi-Yueh Chuang, Lorena A. Barba"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: ba105523b2c5f1c6cbe4b04c506cbc6c
+    px: 1139x204
+    aspect: 5.58
+    caption_ru: "Вывод авторов: сеть без данных не готова и не предназначена заменить решатель"
+    note: "ЛЕНТА 5,6:1 — во всю ширину. ОГОВОРКА: в заключении (раздел 5) такой формулировки
+      нет — там авторы говорят мягче («не отговариваем пробовать»). Дословная
+      рекомендация оставить классический решатель стоит во ВВЕДЕНИИ, и кадр взят оттуда.
+      Подпись не должна называть этот фрагмент заключением работы."
+  - slide: s41a
+    kind: evidence
+    path: assets/screenshots/mod2-s41a-chandra-r2-above-097.png
+    what: "Абзац, где напечатана точность: «In both metrics, we observe a R2 score greater
+      than 0.97, suggesting that the model would provide reasonable predictions in most
+      cases»."
+    source: "A. Chandra и др. (Shell, NVIDIA), «Fourier Neural Operator based surrogates for
+      CO2 storage in realistic geologies», arXiv:2503.11031, печатная с. 4"
+    source_url: https://arxiv.org/pdf/2503.11031
+    author: "A. Chandra и соавторы (Shell, NVIDIA)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией"
+    tier: 1
+    md5: 9313888b11efd8aa95e61f69231c0804
+    px: 1059x277
+    aspect: 3.82
+    caption_ru: "Коэффициент детерминации выше 0,97 по обеим метрикам — словами авторов"
+    note: "Полоса 3,8:1 — лента, место под текстом во всю ширину. Абзац начинается с
+      продолжения фразы с предыдущей колонки («our test set and assess predictions...») —
+      это честный разрыв колонки, не обрезка."
+  - slide: s44a
+    kind: evidence
+    path: assets/screenshots/mod2-s44a-sosnovik-tables1-2-vs-thresholding.png
+    what: "Таблицы 1 и 2 вместе: доля совпавших пикселов и пересечение площадей для
+      округления плотностей (Thresholding) и для сети на итерациях 5-80. На пятой итерации
+      92,9 против 95,8 и 86,8 против 92,0 — оба числа слайда на одном кадре."
+    source: "И. Сосновик, И. Оселедец, «Neural networks for topology optimization», препринт
+      arXiv:1709.09578, печатные с. 8, Table 1 и Table 2"
+    source_url: https://arxiv.org/pdf/1709.09578
+    author: "Ivan Sosnovik, Ivan Oseledets (Сколтех, ИВМ РАН, Университет Амстердама)"
+    license: "arXiv, открытый доступ; добросовестное цитирование с атрибуцией. Журнальная
+      версия — Russian Journal of Numerical Analysis and Mathematical Modelling, 2019,
+      т. 34, № 4 (De Gruyter, закрыта); кадр взят из открытого препринта того же текста."
+    tier: 1
+    md5: d14e5504811977b476e3f88efb074454
+    px: 1505x943
+    aspect: 1.6
+    caption_ru: "Сеть против округления плотностей: пикселы и пересечение площадей, итерации 5-80"
+    note: "Числа сверены глазами с видимым текстом слайда: 92,9 / 95,8 (пикселы, 5-я
+      итерация) и 86,8 / 92,0 (пересечение площадей, 5-я итерация) — совпадают. Строка
+      «Thresholding» это и есть округление плотностей без обучения."
+  - slide: s44a
+    kind: evidence
+    path: assets/screenshots/mod2-s44a-sosnovik-table1-thresholding-vs-cnn.png
+    what: "Только Таблица 1 — вариант для узкого места, если две таблицы не помещаются."
+    source: "там же, печатная с. 8, Table 1"
+    source_url: https://arxiv.org/pdf/1709.09578
+    author: "Ivan Sosnovik, Ivan Oseledets"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: dbadd5f06d1b34d8ffe735f41b4e5fc4
+    px: 1644x488
+    aspect: 3.37
+    caption_ru: "Доля совпавших пикселов: округление плотностей против сети"
+  - slide: s44b
+    kind: evidence
+    path: assets/screenshots/mod2-s44b-sosnovik-tables3-4-heat-conduction.png
+    what: "Таблицы 3 и 4 вместе — те же два показателя на задачах теплопроводности, то есть
+      ЗА ГРАНИЦЕЙ обучающей области (модели обучены на задачах минимальной податливости).
+      Жирным авторы выделили лучшее в столбце: с 40-й итерации лучшее — строка округления
+      плотностей."
+    source: "там же, печатная с. 9, Table 3 и Table 4"
+    source_url: https://arxiv.org/pdf/1709.09578
+    author: "Ivan Sosnovik, Ivan Oseledets"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: 965dad0342e86f5f30d93779e97cf065
+    px: 1505x982
+    aspect: 1.53
+    caption_ru: "На чужой физике округление плотностей обгоняет сеть: 99,9 против 99,5-99,7"
+    note: "Числа сверены глазами со слайдом: на 80-й итерации пересечение площадей 99,9 у
+      округления против 99,5 у сети, пикселы 99,9 против 99,7. Совпадают. Подзаголовок
+      таблиц прямо говорит «Models were trained on the minimal compliance dataset» — это
+      и есть доказательство, что проверка идёт вне области обучения."
+  - slide: s45
+    kind: evidence
+    path: assets/screenshots/mod2-s45-woldseth-breakeven-definition.png
+    what: "Определение порога окупаемости: формула (1) — отношение стоимости обучения к
+      разности стоимостей обычного метода и предлагаемого, — и следом фраза «For the direct
+      design models reviewed in this paper, the breakeven threshold is commonly equal to the
+      number of training samples used»."
+    source: "R. V. Woldseth, N. Aage, J. A. Baerentzen, O. Sigmund, «On the use of artificial
+      neural networks in topology optimisation», препринт arXiv:2208.02563, печатная с. 18,
+      раздел 3.1, формула (1)"
+    source_url: https://arxiv.org/pdf/2208.02563
+    author: "R. V. Woldseth, N. Aage, J. A. Baerentzen, O. Sigmund (Технический университет Дании)"
+    license: "arXiv, открытый доступ; добросовестное цитирование. Журнальная версия —
+      Structural and Multidisciplinary Optimization, 2022, т. 65, ст. 294, рубрика Review."
+    tier: 1
+    md5: f0bc501e72862866912af3a9641a4669
+    px: 1139x393
+    aspect: 2.9
+    caption_ru: "Порог окупаемости: цена обучения, делённая на выигрыш с одной задачи"
+    note: "Формула взята обзором у Keshavarzzadeh и др., 2021 — это сказано в тексте над
+      кадром и должно прозвучать в речи, иначе порог припишется самому обзору. На кадре
+      видна только вторая половина фразы с C_SIMP; начало предложения осталось выше."
+  - slide: s45b
+    kind: evidence
+    path: assets/screenshots/mod2-s45b-woldseth-14-of-111-journals.png
+    what: "Абзац про место публикации: «only 14 out of 111 ML-papers discussed in this review
+      have appeared in the Structural and Multidisciplinary Optimization (SMO) journal»,
+      и дальше — про то, что большинство выходит в непрофильных и физических журналах."
+    source: "там же, печатная с. 27, раздел выводов"
+    source_url: https://arxiv.org/pdf/2208.02563
+    author: "R. V. Woldseth, N. Aage, J. A. Baerentzen, O. Sigmund"
+    license: "arXiv, открытый доступ; добросовестное цитирование"
+    tier: 1
+    md5: ec85487142bc32ab01cb36bc64f49b48
+    px: 1139x303
+    aspect: 3.76
+    caption_ru: "14 работ из 111 вышли в профильном журнале по оптимизации"
+    note: "ВНИМАНИЕ НА ЖАНР. Слайд просил «распределение 111 работ по журналам» — такого
+      рисунка или таблицы в обзоре НЕТ. Распределение по журналам названо в обзоре ОДНОЙ
+      ФРАЗОЙ, и это она. Таблица 1 обзора распределяет 82 работы из 111 по категориям
+      применения, а не по журналам, — это другая величина, и подменять ею нельзя.
+      Лента 3,8:1."

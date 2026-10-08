@@ -27,11 +27,30 @@ Issue #223. Слайды написаны, а открыть нечего — э
    девять шагов, у круга 4 деление другое.
 
 Поля фронтматтера, которые сборщик понимает:
-  media · media_2 · media_span · media_needed · layout · type · source
+  media · media_2 · media_span · media_needed · media_note · layout · type ·
+  source
+
+`media_needed` и `media_note` — СЛУЖЕБНЫЕ: задание волне добычи и оговорка о
+доказательной силе кадра. На экран они не выводятся ни одной строкой; их
+место — отчёт сборки `BUILD-V4.md`. Слайд без кадра отдаёт тексту ширину,
+которую освободил отсутствующий кадр, и места под кадр на экране не
+обозначает ничем.
 
 Запуск:
-  python3 build_v4.py              — PPTX + PDF + PNG
-  python3 build_v4.py --no-render  — только PPTX
+  python3 build_v4.py                   — ТОЛЬКО PPTX (поведение по
+                                          умолчанию, решение владельца
+                                          2026-10-08: «давай пока без pdf и
+                                          png, отладимся на pptx»)
+  python3 build_v4.py --render          — ещё и PDF с PNG, частями
+  python3 build_v4.py --only s14,s101   — собрать и переснять ТОЛЬКО эти
+                                          слайды, остальную деку не трогая
+
+Рендер убран из обычного прогона не для удобства. `soffice --convert-to pdf`
+на этой деке за одни сутки дважды положил машину: сначала завис на 38 минут,
+съел 1,2 ГБ и утащил соседние процессы в ту же cgroup (снимали внешним TERM),
+потом стал падать с кодом 255 — `notes/mcp-limitations.md` [#223-6].
+Предупреждения `[высота]` и `[кегль]` считаются при сборке PPTX и от рендера
+не зависят: отладка раскладок идёт без него.
 """
 import importlib.util
 import os
@@ -143,9 +162,9 @@ MARGIN_X = 0.55
 FULL_W = b.SLIDE_W - 2 * MARGIN_X                   # 12.23"
 TITLE_Y, TITLE_H = 0.28, 0.84
 RULE_Y = 1.19
-BODY_TOP, BODY_BOT = 1.34, 7.08
+BODY_TOP, BODY_BOT = 1.34, 6.97
 BODY_H = BODY_BOT - BODY_TOP                        # 5.78"
-FOOT_Y, FOOT_H = 7.12, 0.32
+FOOT_Y, FOOT_H = 7.00, 0.50                         # подвал на три работы
 MEDIA_W = 4.45
 GAP_COL = 0.25
 COL_GAP = 0.40                                      # между колонками тела
@@ -154,7 +173,15 @@ NARROW_W = 10.40                                    # тело без кадра
                                                     # заявленной раскладки:
                                                     # 121 знак в строке из
                                                     # зала не читается
-SPAN_MAX_H = 2.90                                   # предел кадра-ленты
+SPAN_MAX_H = 2.90                                   # предел полосы кадров
+RIBBON_AR = 3.0                                     # шире этого — лента:
+                                                    # поперёк слайда под
+                                                    # текстом, не в колонку
+MIN_IMG_W = 2.20                                    # уже этого кадр в
+                                                    # колонке не читается
+FOOT_MIN_PT = 8.0                                   # ниже подвал не читается
+NO_FILE = []                                        # заявленные кадры, файла
+                                                    # которых нет на диске
 SHOW_SOURCE = True                                  # строка `source` из
                                                     # фронтматтера в подвале.
                                                     # На слайдах, где работа
@@ -322,34 +349,76 @@ def two_columns(s, blocks, x, y, w, h, tag):
 # кадр, дыра под кадр, подвал
 # ============================================================
 
-def span_box(path):
-    """Размер кадра-ленты: поперёк слайда под текстом. Лента 3054×230 в
-    боковой колонке занимает полосу в дюйм и роняет свой текст до 6 пт."""
-    p = norm_image(path)
+_FRAMES = {}
+
+
+def frames(md):
+    """Кадры слайда, которые ДЕЙСТВИТЕЛЬНО есть на диске: `media` и, если
+    задан, `media_2`.
+
+    Отсутствующий файл не превращается в надпись посреди слайда — он идёт в
+    отчёт сборки, а слайд собирается как слайд без кадра."""
+    if md.sid in _FRAMES:
+        return _FRAMES[md.sid]
+    want = [Path(md.media)] if md.media is not None else []
+    second = str(md.meta.get("media_2") or "").strip()
+    if second and want:
+        want.append(ROOT / second)
+    keep = []
+    for p in want:
+        if p.exists():
+            keep.append(p)
+        else:
+            NO_FILE.append(f"{md.sid}: нет файла {p}")
+    _FRAMES[md.sid] = keep
+    return keep
+
+
+def img_ratio(path):
+    """Высота кадра к ширине."""
     try:
-        with Image.open(p) as im:
+        with Image.open(norm_image(path)) as im:
             iw, ih = im.size
-        ratio = ih / iw
+        return ih / iw
     except Exception:                                # noqa: BLE001
-        return FULL_W, 1.40
-    pad, cap_h = 0.18, 0.40
-    w = FULL_W
-    h = w * ratio + 2 * pad + cap_h
-    if h > SPAN_MAX_H:
-        h = SPAN_MAX_H
-        w = (h - 2 * pad - cap_h) / ratio
-    return w, h
+        b.WARNINGS.append(f"[кадр] {Path(path).name}: пропорция не читается")
+        return 0.75
 
 
-def media_box(s, x, y, w, h, image, cap, tag, pad=0.18, max_cap=3):
+def is_ribbon(md, fr):
+    """Лента: заявлено `media_span` ИЛИ сам кадр шире 3:1.
+
+    Лента идёт полосой поперёк слайда под текстом. В боковой колонке 4,45"
+    лента 1920×192 даёт полоску в треть дюйма, висящую посреди пустой
+    высокой рамки, — ровно тот артефакт, который видно на снимках. Поле
+    `media_span` читается, но на него больше ничего не держится: пропорция
+    самого файла решает сама, а поле остаётся явным подтверждением."""
+    if not fr:
+        return False
+    if str(md.meta.get("media_span") or "").strip():
+        return True
+    return any(img_ratio(p) <= 1.0 / RIBBON_AR for p in fr)
+
+
+CAP_MAX_ROWS = 2        # подпись под кадром — строка-две, не абзац
+CAP_GAP = 0.10          # просвет между нижним краем кадра и подписью: без
+                        # него подпись упирается в кадр вплотную — на снимке
+                        # кадра приказа (s101) она почти касалась последней
+                        # строки сканированного текста
+
+
+def media_box(s, x, y, w, h, image, cap, tag, pad=0.18,
+              max_cap=CAP_MAX_ROWS):
     """Кадр в рамке-мотиве, который НИКОГДА не вылезает за отведённое место.
 
     `media_panel` из `build_lec06_p1.py` подгоняет рамку под пропорции кадра
     сходящимся счётом, и на узкой колонке с длинной подписью счёт расходится:
     на s14 (два кадра в колонке, подпись в две работы) нижняя рамка уехала
     за край слайда и легла поверх подвала. Поэтому здесь свой расчёт с
-    жёстким зажимом по высоте, а подпись, которой нужно больше трёх строк,
-    уходит в подвал целиком вместо того, чтобы рвать раскладку.
+    жёстким зажимом по высоте, а подпись, которой нужно больше двух строк,
+    уходит в подвал целиком вместо того, чтобы рвать раскладку. Две строки —
+    это предел: три строки курсива в колонке 4,45\" читаются абзацем и
+    отъедают у кадра почти дюйм высоты.
 
     Возвращает подпись, которая НЕ поместилась (или None)."""
     img = norm_image(image)
@@ -362,7 +431,7 @@ def media_box(s, x, y, w, h, image, cap, tag, pad=0.18, max_cap=3):
         b.MISSING_MEDIA.append(f"{tag}: не читается {Path(image).name}")
         ratio = 0.75
     spill = None
-    cap_h, iw_in, ih_in = (0.30 if cap else 0.0), w - 2 * pad, 0.0
+    cap_h, iw_in, ih_in = (0.30 + CAP_GAP if cap else 0.0), w - 2 * pad, 0.0
     for _ in range(4):
         inner = h - 2 * pad - cap_h
         iw_in = max(0.5, min(w - 2 * pad, inner / max(ratio, 0.01)))
@@ -373,7 +442,7 @@ def media_box(s, x, y, w, h, image, cap, tag, pad=0.18, max_cap=3):
         if rows > max_cap:                           # подпись в подвал
             spill, cap, cap_h = cap, None, 0.0
             continue
-        new = 0.30 * rows + 0.06
+        new = 0.30 * rows + 0.06 + CAP_GAP
         if abs(new - cap_h) < 0.02:
             break
         cap_h = new
@@ -381,6 +450,14 @@ def media_box(s, x, y, w, h, image, cap, tag, pad=0.18, max_cap=3):
     if ph > h:                                       # зажим: место главнее
         k = max(0.0, h - 2 * pad - cap_h) / max(ih_in, 0.01)
         iw_in, ih_in, ph = iw_in * k, ih_in * k, h
+    # подпись не вправе стоить кадру читаемый размер: сначала кадр, подпись
+    # уходит в подвал на всю ширину слайда
+    if cap and iw_in < MIN_IMG_W:
+        return media_box(s, x, y, w, h, image, None, tag, pad=pad,
+                         max_cap=max_cap) or cap
+    if iw_in < MIN_IMG_W:
+        b.WARNINGS.append(f"[кадр] {tag}: ширина {iw_in:.2f}\" "
+                          f"(< {MIN_IMG_W:.2f}\") — тесное место")
     pw = iw_in + 2 * pad
     px, py = x + (w - pw) / 2, y + (h - ph) / 2
     b.ocean_box(s, px, py, pw, ph, fill=b.WHITE)
@@ -393,39 +470,66 @@ def media_box(s, x, y, w, h, image, cap, tag, pad=0.18, max_cap=3):
     return spill
 
 
-def media_column(s, md, caps, x, y, w, h, tag):
+def media_column(s, md, fr, caps, x, y, w, h, tag):
     """Колонка кадра: один кадр или два (`media_2`) друг под другом.
-    Подпись каждого — своя: первая строка курсива первому, вторая второму."""
-    second = str(md.meta.get("media_2") or "").strip()
-    if second:
-        gap = 0.18
-        hh = (h - gap) / 2
-        a = media_box(s, x, y, w, hh, md.media,
-                      caps[0] if caps else None, f"{tag}/кадр1")
-        c = media_box(s, x, y + hh + gap, w, hh, ROOT / second,
-                      caps[1] if len(caps) > 1 else None, f"{tag}/кадр2")
-        used = min(2, len(caps))
-        return [x for x in (a, c) if x] + [b.plain(z) for z in caps[used:]]
-    a = media_box(s, x, y, w, h, md.media, caps[0] if caps else None,
-                  f"{tag}/кадр")
-    return ([a] if a else []) + [b.plain(z) for z in caps[1:]]
+    Подпись каждого — своя: первая строка курсива первому, вторая второму.
+
+    Высота двух кадров делится НЕ пополам, а по их собственным пропорциям.
+    При ровном делении портрет схлопывается в миниатюру: на s47a второй
+    кадр (661×935) выходил 1,04" шириной в колонке 4,45", на s14 — 1,58"."""
+    if len(fr) < 2:
+        a = media_box(s, x, y, w, h, fr[0], caps[0] if caps else None,
+                      f"{tag}/кадр")
+        return ([a] if a else []) + [b.plain(z) for z in caps[1:]]
+    gap, pad = 0.18, 0.18
+    avail = h - gap
+    nat = [(w - 2 * pad) * img_ratio(p) + 2 * pad for p in fr]
+    k = min(1.0, avail / max(sum(nat), 0.01))
+    hs = [n * k for n in nat]
+    slack = (avail - sum(hs)) / 2
+    hs = [n + slack for n in hs]
+    a = media_box(s, x, y, w, hs[0], fr[0], caps[0] if caps else None,
+                  f"{tag}/кадр1")
+    c = media_box(s, x, y + hs[0] + gap, w, hs[1], fr[1],
+                  caps[1] if len(caps) > 1 else None, f"{tag}/кадр2")
+    used = min(2, len(caps))
+    return [z for z in (a, c) if z] + [b.plain(z) for z in caps[used:]]
 
 
-def hole(s, x, y, w, h, md, tag):
-    """Дыра на месте кадра — видимая. Слайд без кадра обязан выглядеть
-    слайдом без кадра: иначе плотность врёт и дыру никто не закроет."""
-    b.ocean_box(s, x, y, w, h, fill=b.SURFACE, stroke=b.OUTLINE)
-    b.rect(s, x + 0.22, y + 0.22, w - 0.44, 0.30, b.GOLD_TINT,
-           stroke=b.GOLD, stroke_pt=1.2, radius=True, radius_adj=0.22)
-    b.text_box(s, x + 0.30, y + 0.24, w - 0.60, 0.26, "КАДРА НЕТ",
-               size=11.5, bold=True, color=b.DEEP, align=PP_ALIGN.CENTER)
-    want = str(md.meta.get("media_needed") or "").strip()
-    txt = "искать: " + want if want else "кадр не заявлен"
-    tw, th = w - 0.60, h - 0.95
-    sz = b.fit_size(txt, tw, th, hi=13.0, lo=8.0, line_spacing=1.20,
-                    floor=7.5)
-    b.text_box(s, x + 0.30, y + 0.66, tw, th, txt, size=sz, italic=True,
-               color=b.SLATE, line_spacing=1.20, align=PP_ALIGN.CENTER)
+def band_h(fr, caps):
+    """Высота полосы кадров под текстом — по пропорциям самих кадров, но не
+    выше SPAN_MAX_H."""
+    cw = FULL_W if len(fr) < 2 else (FULL_W - GAP_COL) / 2
+    pad = 0.18
+    cap_h = 0.36 if caps else 0.0
+    h = max((cw - 2 * pad) * img_ratio(p) + 2 * pad + cap_h for p in fr)
+    return min(max(h, 0.80), SPAN_MAX_H)
+
+
+def media_band(s, fr, caps, y, h, tag):
+    """Полоса кадров поперёк слайда под текстом: один кадр во всю ширину
+    или два рядом по половине. Два кадра стоят в своих половинах и на
+    подпись друг друга не наезжают — каждый зажат своей рамкой."""
+    if len(fr) < 2:
+        a = media_box(s, MARGIN_X, y, FULL_W, h, fr[0],
+                      caps[0] if caps else None, f"{tag}/лента")
+        return ([a] if a else []) + [b.plain(z) for z in caps[1:]]
+    cw = (FULL_W - GAP_COL) / 2
+    a = media_box(s, MARGIN_X, y, cw, h, fr[0], caps[0] if caps else None,
+                  f"{tag}/лента1")
+    c = media_box(s, MARGIN_X + cw + GAP_COL, y, cw, h, fr[1],
+                  caps[1] if len(caps) > 1 else None, f"{tag}/лента2")
+    used = min(2, len(caps))
+    return [z for z in (a, c) if z] + [b.plain(z) for z in caps[used:]]
+
+
+# Поля `media_needed` и `media_note` НА ЭКРАН НЕ ВЫВОДЯТСЯ — ни заголовком,
+# ни строкой, ни подписью. `media_needed` — задание волне добычи, `media_note`
+# — служебная оговорка о том, что кадр доказывает: и то и другое идёт в отчёт
+# сборки `BUILD-V4.md`, откуда волна добычи и берёт свой перечень. Слайд без
+# кадра просто отдаёт тексту ширину, которую освободил отсутствующий кадр; на
+# месте кадра не остаётся ни рамки, ни надписи. Появился `media` во
+# фронтматтере — раскладка сама сужает тело, правок текста слайда не нужно.
 
 
 def footer(s, md, spill):
@@ -439,8 +543,22 @@ def footer(s, md, spill):
     if not parts:
         return
     txt = "   ".join(parts)
-    sz = b.fit_size(txt, FULL_W, FOOT_H, hi=9.5, lo=7.0, line_spacing=1.10,
-                    floor=6.5)
+    # Подбор по ЧИСЛУ СТРОК с запасом в одну, а не по оценке высоты.
+    # `fit_size` считает высоту по своей же оценке переноса, и на s18b эта
+    # оценка ошиблась ровно на строку: подвал в три работы вылез за нижний
+    # край слайда, и последняя строка срезалась. Нижний край — не то место,
+    # где можно ошибаться на строку, поэтому здесь считается запас.
+    sz, rows = 9.5, 99
+    while sz > 6.5:
+        rows = b.n_lines(txt, sz, FULL_W) + 1          # запас в строку
+        if rows * sz * 1.10 * b.LH / 72.0 <= FOOT_H:
+            break
+        sz -= 0.5
+    if sz < FOOT_MIN_PT:
+        b.WARNINGS.append(
+            f"[подвал] {md.sid}: {len(txt)} знаков в подвале, кегль "
+            f"{sz:.1f} пт (< {FOOT_MIN_PT:.1f}) — подпись и источник вместе "
+            f"длиннее, чем помещается внизу слайда")
     b.text_box(s, MARGIN_X, FOOT_Y, FULL_W, FOOT_H, txt, size=sz,
                italic=True, color=b.SLATE, line_spacing=1.10)
 
@@ -462,20 +580,20 @@ def content(p, sid):
     lay = str(md.meta.get("layout") or "")
     two = ("two_columns" in lay) or ("две колонки" in lay)
     wide = "во всю ширину" in lay
-    has_media = md.media is not None
-    span = bool(str(md.meta.get("media_span") or "").strip()) and has_media
-    gap_hole = (not has_media) and bool(
-        str(md.meta.get("media_needed") or "").strip())
+    fr = frames(md)
+    band = is_ribbon(md, fr)
     has_table = any(k == "table" for k, _ in blocks)
 
-    bh, tw = BODY_H, FULL_W
-    if span:
-        _, sh = span_box(md.media)
-        bh = BODY_H - sh - 0.18
-    elif has_media or gap_hole:
+    bh, tw, bandh = BODY_H, FULL_W, 0.0
+    if band:
+        bandh = band_h(fr, caps)
+        bh = BODY_H - bandh - 0.18
+    elif fr:
         tw = FULL_W - MEDIA_W - GAP_COL
     elif not (two or wide or has_table):
-        tw = NARROW_W
+        tw = NARROW_W                                # кадра нет — тело берёт
+                                                     # ширину, которую он
+                                                     # освободил
 
     if not blocks:
         b.WARNINGS.append(f"[тело] {sid}: видимого текста нет")
@@ -485,18 +603,16 @@ def content(p, sid):
         size = fit_blocks(blocks, tw, bh, tag=sid)
         flow(s, blocks, MARGIN_X, BODY_TOP, tw, size, sid)
 
-    spill = [b.plain(c) for c in caps]
-    if span:
-        sw, sh = span_box(md.media)
-        one = media_box(s, MARGIN_X + (FULL_W - sw) / 2, BODY_BOT - sh, sw,
-                        sh, md.media, caps[0] if caps else None,
-                        f"{sid}/лента")
-        spill = ([one] if one else []) + [b.plain(c) for c in caps[1:]]
-    elif has_media:
-        spill = media_column(s, md, caps, MARGIN_X + tw + GAP_COL, BODY_TOP,
-                             MEDIA_W, BODY_H, sid)
-    elif gap_hole:
-        hole(s, MARGIN_X + tw + GAP_COL, BODY_TOP, MEDIA_W, BODY_H, md, sid)
+    # Курсивные строки слайда — это подписи К КАДРУ. Кадра нет — значит,
+    # и подписи нет: иначе в подвале остаётся строка «Конструкторское бюро
+    # за работой над изделием» под слайдом, где никакого бюро не показано.
+    # Придёт кадр — подпись вернётся из того же файла сама.
+    spill = []
+    if band:
+        spill = media_band(s, fr, caps, BODY_BOT - bandh, bandh, sid)
+    elif fr:
+        spill = media_column(s, md, fr, caps, MARGIN_X + tw + GAP_COL,
+                             BODY_TOP, MEDIA_W, BODY_H, sid)
     footer(s, md, spill)
     b.speaker_notes(s, md.notes)
     return s
@@ -509,10 +625,8 @@ def divider(p, sid):
     s = b.blank(p)
     b.set_bg(s, b.SURFACE)
     head = heading or md.title
-    has_media = md.media is not None
-    gap_hole = (not has_media) and bool(
-        str(md.meta.get("media_needed") or "").strip())
-    tw = (FULL_W - MEDIA_W - GAP_COL) if (has_media or gap_hole) else FULL_W
+    fr = frames(md)
+    tw = (FULL_W - MEDIA_W - GAP_COL) if fr else FULL_W
 
     b.text_box(s, MARGIN_X, 0.62, tw, 1.10, head,
                size=b.fit_size(head, tw, 1.10, hi=42.0, lo=24.0,
@@ -548,12 +662,11 @@ def divider(p, sid):
                    b.plain(band), size=bsz, bold=True, color=b.DEEP,
                    anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.24,
                    tag=f"{sid}/перечень")
-    spill = [b.plain(c) for c in caps]
-    if has_media:
-        spill = media_column(s, md, caps, b.SLIDE_W - MARGIN_X - MEDIA_W,
-                             0.62, MEDIA_W, 6.22, sid)
-    elif gap_hole:
-        hole(s, b.SLIDE_W - MARGIN_X - MEDIA_W, 0.62, MEDIA_W, 6.22, md, sid)
+    spill = []                                   # подпись без кадра — вон
+    if fr:
+        spill = media_column(s, md, fr, caps,
+                             b.SLIDE_W - MARGIN_X - MEDIA_W, 0.62, MEDIA_W,
+                             6.22, sid)
     footer(s, md, spill)
     b.speaker_notes(s, md.notes)
     return s
@@ -565,31 +678,33 @@ def cover(p, sid):
     _, blocks, caps = parse_body(sid)
     s = b.blank(p)
     b.set_bg(s, b.WHITE)
+    fr = frames(md)
     hx, hw = 7.733, 5.60
-    if md.media is not None:
-        b.add_image_cover(s, md.media, hx, 0, hw, b.SLIDE_H,
-                          tag=f"{sid}/герой")
+    if fr:
+        b.add_image_cover(s, fr[0], hx, 0, hw, b.SLIDE_H, tag=f"{sid}/герой")
         if caps:
             b.rect(s, hx, 6.72, hw, 0.78, b.DEEP)
             b.text_box(s, hx + 0.25, 6.90, hw - 0.50, 0.42,
                        b.plain(caps[0]), size=12.5, italic=True,
                        color=b.WHITE, align=PP_ALIGN.CENTER)
-    else:
-        hole(s, hx, 0.55, hw - 0.30, b.SLIDE_H - 1.10, md, sid)
-    b.rect(s, hx - 0.06, 0, 0.06, b.SLIDE_H, b.TEAL)
+        b.rect(s, hx - 0.06, 0, 0.06, b.SLIDE_H, b.TEAL)
+    # кадра-героя нет — полоса справа остаётся ПУСТОЙ: ни рамки, ни черты,
+    # ни надписи. Название забирает освободившуюся ширину. Придёт кадр —
+    # полоса вернётся сама, текст обложки править не нужно.
+    tw = 6.70 if fr else 11.90
 
     first = b.plain(blocks[0][1]) if blocks else md.title
     over, _, name = first.partition(".")
-    b.text_box(s, 0.70, 0.80, 6.60, 0.40, over.strip().upper(), size=18,
+    b.text_box(s, 0.70, 0.80, tw - 0.10, 0.40, over.strip().upper(), size=18,
                bold=True, color=b.TEAL, tag=f"{sid}/надзаголовок")
     b.rect(s, 0.72, 1.28, 0.80, 0.055, b.TEAL)
-    b.title(s, (name or md.title).strip(), x=0.70, y=1.70, w=6.70, h=2.30,
+    b.title(s, (name or md.title).strip(), x=0.70, y=1.70, w=tw, h=2.30,
             size=30, lo=20.0, tag=f"{sid}/заголовок")
     rest = blocks[1:]
     if rest:
         b.rect(s, 0.72, 4.20, 0.06, 2.30, b.OUTLINE)
-        size = fit_blocks(rest, 6.35, 2.30, tag=f"{sid}/текст", hi=17.5)
-        flow(s, rest, 0.98, 4.20, 6.35, size, f"{sid}/текст")
+        size = fit_blocks(rest, tw - 0.35, 2.30, tag=f"{sid}/текст", hi=17.5)
+        flow(s, rest, 0.98, 4.20, tw - 0.35, size, f"{sid}/текст")
     b.speaker_notes(s, md.notes)
     return s
 
@@ -620,9 +735,23 @@ def sid_key(sid):
 
 
 def all_sids():
-    sids = sorted({f.name.split("-")[0]
-                   for f in b.SLIDES_DIR.glob("s*.md")}, key=sid_key)
+    """Номера слайдов по порядку файлов `slides-v4/sNN-*.md`.
+
+    Два файла на один номер — не редкость, когда слайд переписывают: старый
+    остаётся рядом с новым. `load_slide_md` берёт первый по алфавиту, то
+    есть молча выбирает один из двух. Молчать об этом нельзя: предупреждение
+    `[файлы]` называет оба имени и то, которое пошло в деку."""
+    files = sorted(b.SLIDES_DIR.glob("s*.md"))
+    by_sid = {}
+    for f in files:
+        by_sid.setdefault(f.name.split("-")[0], []).append(f.name)
+    sids = sorted(by_sid, key=sid_key)
     for sid in sids:
+        if len(by_sid[sid]) > 1:
+            b.WARNINGS.append(
+                f"[файлы] {sid}: файлов {len(by_sid[sid])} на один номер — "
+                + ", ".join(by_sid[sid])
+                + f"; в деку пошёл {by_sid[sid][0]}")
         n = sid_key(sid)[0]
         if not any(lo <= n <= hi for _, lo, hi in BLOCKS):
             b.WARNINGS.append(f"[порядок] {sid}: вне диапазонов блоков")
@@ -638,31 +767,51 @@ def block_of(sid):
 
 
 # ============================================================
-# рендер: по частям, а не одним куском
+# рендер: по частям, а не одним куском, и каждый вызов под таймаутом
 # ============================================================
-# Одним файлом не выходит: LibreOffice падает на деке целиком (239 слайдов,
-# 41 МБ) — `--convert-to pdf` крутится около десяти минут и возвращает 255,
-# оставив в профиле каталог `crash`. Проверено дважды. Поэтому дека
-# пересобирается частями по CHUNK слайдов, каждая часть переводится в PDF
-# своим вызовом soffice (падение одной части видно и не уносит остальные),
-# части сшиваются `pdfunite`. Снимки снимаются с каждой части и сразу
-# получают имя своего слайда.
+# Одним файлом не выходит: на деке целиком (239 слайдов, 41 МБ)
+# `--convert-to pdf` либо падает через десять минут с кодом 255 и каталогом
+# `crash` в профиле, либо виснет насовсем — 38 минут, 1,2 ГБ и соседние
+# процессы, затянутые в ту же cgroup (notes/mcp-limitations.md [#223-6]).
+# Поэтому: часть по CHUNK слайдов, КАЖДЫЙ внешний вызов под `timeout`, а
+# часть, которая не уложилась или упала, делится пополам — ожидание не
+# увеличивается никогда. Части сшиваются `pdfunite`.
 CHUNK = 30
+SOFF_T = 150                 # на часть в 30 слайдов хватает втрое
+TOPPM_T = 120
+UNITE_T = 120
+SPLIT_MAX = 4                # глубже не делим: пишем в отчёт как сломанное
+
+
+SKIPPED = []
 
 
 def build_deck(sids):
-    """Дека из перечисленных слайдов. Предупреждения пишутся как обычно."""
-    p = b.setup_pres()
+    """Дека из перечисленных слайдов. Предупреждения пишутся как обычно.
+
+    Слайд, на котором сборка спотыкается, НЕ роняет всю деку: он называется
+    в предупреждении `[слайд]` и пропускается. Иначе одного файла,
+    переименованного в соседней сессии посреди прогона, хватает, чтобы
+    вместо деки получить `IndexError` и ноль артефактов — так и случилось
+    при первом прогоне этой правки."""
+    p, built = b.setup_pres(), []
     for sid in sids:
-        md = b.load_slide_md(sid)
-        t = str(md.meta.get("type") or "")
-        if t == "cover":
-            cover(p, sid)
-        elif t == "divider":
-            divider(p, sid)
-        else:
-            content(p, sid)
-    return p
+        try:
+            md = b.load_slide_md(sid)
+            t = str(md.meta.get("type") or "")
+            if t == "cover":
+                cover(p, sid)
+            elif t == "divider":
+                divider(p, sid)
+            else:
+                content(p, sid)
+            built.append(sid)
+        except Exception as e:                       # noqa: BLE001
+            msg = f"[слайд] {sid}: собрать не удалось — {type(e).__name__}: {e}"
+            if msg not in SKIPPED:
+                SKIPPED.append(msg)
+                b.WARNINGS.append(msg)
+    return p, built
 
 
 def _sh(script):
@@ -671,76 +820,297 @@ def _sh(script):
                           capture_output=True, text=True)
 
 
+def render_part(tmp, chunk, name, pdfs, broken, depth=0):
+    """Часть деки → PDF → снимки. Упала или не уложилась в таймаут — делим
+    часть пополам и пробуем половины, а не ждём дольше."""
+    f = tmp / f"{name}.pptx"
+    saved = list(b.WARNINGS)                 # пересборка части не удваивает
+    deck, built = build_deck(chunk)          # предупреждения
+    deck.save(str(f))
+    b.WARNINGS[:] = saved
+    chunk = built or chunk                   # пропущенный слайд не должен
+                                             # разворачивать деление части
+    prof = f"/tmp/lo-v4-{name}"
+    r = _sh(f"rm -rf {prof} && mkdir -p {prof}\n"
+            f"timeout -k 5 {SOFF_T} soffice --headless "
+            f"-env:UserInstallation=file://{prof} --convert-to pdf "
+            f"--outdir {tmp.name} {tmp.name}/{f.name} >/dev/null 2>&1")
+    pdf = f.with_suffix(".pdf")
+    why = ""
+    if r.returncode == 0 and pdf.exists():
+        r2 = _sh(f"timeout -k 5 {TOPPM_T} pdftoppm -r 110 -png "
+                 f"{tmp.name}/{pdf.name} {tmp.name}/{name}-p")
+        pages = sorted(tmp.glob(f"{name}-p-*.png"))
+        if len(pages) == len(chunk):
+            for page, sid in zip(pages, chunk):
+                page.rename(SNAPS / f"{sid}.png")
+            pdfs.append(pdf)
+            f.unlink(missing_ok=True)
+            return
+        for pg in pages:
+            pg.unlink()
+        pdf.unlink(missing_ok=True)
+        why = (f"страниц {len(pages)} при {len(chunk)} слайдах "
+               f"(pdftoppm код {r2.returncode})")
+    else:
+        why = "soffice код " + str(r.returncode) + (
+            " — таймаут" if r.returncode in (124, 137) else "")
+    f.unlink(missing_ok=True)
+    if len(chunk) == 1 or depth >= SPLIT_MAX:
+        broken.append(f"{chunk[0]}–{chunk[-1]} ({len(chunk)} сл.): {why}")
+        return
+    half = len(chunk) // 2
+    render_part(tmp, chunk[:half], name + "a", pdfs, broken, depth + 1)
+    render_part(tmp, chunk[half:], name + "b", pdfs, broken, depth + 1)
+
+
 def render(sids):
     SNAPS.mkdir(parents=True, exist_ok=True)
     for f in SNAPS.glob("*.png"):
         f.unlink()
     tmp = HERE / "_render-v4"
-    if tmp.exists():
-        for f in tmp.iterdir():
-            f.unlink()
     tmp.mkdir(parents=True, exist_ok=True)
-
-    parts = []
-    saved = list(b.WARNINGS)                 # пересборка частей не удваивает
-    for i in range(0, len(sids), CHUNK):     # предупреждения
-        chunk = sids[i:i + CHUNK]
-        f = tmp / f"part-{i // CHUNK + 1:02d}.pptx"
-        build_deck(chunk).save(str(f))
-        parts.append((f, chunk))
-    b.WARNINGS[:] = saved
-
+    for f in tmp.iterdir():
+        if f.is_file():
+            f.unlink()
     pdfs, broken = [], []
-    for f, chunk in parts:
-        prof = f"/tmp/lo-v4-{f.stem}"
-        r = _sh(f"rm -rf {prof} && mkdir -p {prof}\n"
-                f"soffice --headless -env:UserInstallation=file://{prof} "
-                f"--convert-to pdf --outdir {tmp.name} {tmp.name}/{f.name} "
-                f">/dev/null 2>&1")
-        pdf = f.with_suffix(".pdf")
-        if r.returncode != 0 or not pdf.exists():
-            broken.append(f"{f.name} ({chunk[0]}–{chunk[-1]}): "
-                          f"soffice код {r.returncode}")
-            continue
-        r2 = _sh(f"pdftoppm -r 110 -png {tmp.name}/{pdf.name} "
-                 f"{tmp.name}/{f.stem}-p")
-        pages = sorted(tmp.glob(f"{f.stem}-p-*.png"))
-        if len(pages) != len(chunk):
-            broken.append(f"{f.name}: страниц {len(pages)}, слайдов "
-                          f"{len(chunk)} — снимки не переназначены "
-                          f"(pdftoppm код {r2.returncode})")
-            continue
-        for page, sid in zip(pages, chunk):
-            page.rename(SNAPS / f"{sid}.png")
-        pdfs.append(pdf)
-
+    for i in range(0, len(sids), CHUNK):
+        render_part(tmp, sids[i:i + CHUNK], f"part-{i // CHUNK + 1:02d}",
+                    pdfs, broken)
     if pdfs:
-        r = _sh("pdfunite " + " ".join(f"{tmp.name}/{x.name}" for x in pdfs)
+        r = _sh(f"timeout -k 5 {UNITE_T} pdfunite "
+                + " ".join(f"{tmp.name}/{x.name}" for x in pdfs)
                 + f" {PDF.name}")
         if r.returncode != 0:
             broken.append(f"pdfunite код {r.returncode}: {r.stderr[:200]}")
     for x in tmp.glob("*.pptx"):
         x.unlink()
-    return sorted(SNAPS.glob("*.png")), broken
+    return (sorted(SNAPS.glob("*.png"), key=lambda q: sid_key(q.stem)),
+            broken)
+
+
+def build_only(spec):
+    """Точечная сверка глазами: собрать и переснять ТОЛЬКО перечисленные
+    слайды. Остальная дека не трогается, сплошной рендер не запускается.
+
+      python3 build_v4.py --only s14,s47,s101
+
+    Это и есть санкционированный способ посмотреть на сборку глазами, пока
+    рендер полной деки выключен: десяток слайдов LibreOffice берёт за
+    секунды, и зависнуть ему не на чем."""
+    want = [x.strip() for x in spec.replace(" ", ",").split(",") if x.strip()]
+    if not want:
+        print("--only: не названо ни одного слайда")
+        return 1
+    SNAPS.mkdir(parents=True, exist_ok=True)
+    tmp = HERE / "_render-v4"
+    tmp.mkdir(parents=True, exist_ok=True)
+    pdfs, broken = [], []
+    render_part(tmp, want, "only", pdfs, broken)
+    for x in tmp.glob("only*.pdf"):
+        x.unlink()
+    done = [w for w in want if (SNAPS / f"{w}.png").exists()]
+    print(f"переснято {len(done)} из {len(want)}: " + ", ".join(done))
+    for w in b.WARNINGS:
+        print("   ", w)
+    for x in broken:
+        print("!!! ", x)
+    return 0
 
 
 # ============================================================
+# отчёт сборки: перечень слайдов, ждущих кадра, живёт ЗДЕСЬ, не на экране
+# ============================================================
+REPORT = HERE / "BUILD-V4.md"
+
+
+def frame_state(sids):
+    """По каждому слайду: кадры, задание на добычу, служебная оговорка."""
+    have, waiting, quiet, notes = [], [], [], []
+    for sid in sids:
+        md = b.load_slide_md(sid)
+        fr = frames(md)
+        want = str(md.meta.get("media_needed") or "").strip()
+        note = str(md.meta.get("media_note") or "").strip()
+        if fr:
+            have.append((sid, len(fr)))
+        elif want:
+            waiting.append((sid, block_of(sid), want))
+        else:
+            quiet.append(sid)
+        if note:
+            notes.append((sid, block_of(sid), note))
+    return have, waiting, quiet, notes
+
+
+def write_report(sids, have, waiting, quiet, notes, broken, npng,
+                 rendered):
+    """BUILD-V4.md — всё служебное: что собрано, где тесно, каких кадров
+    нет. Это и есть готовое задание волне добычи."""
+    kinds = Counter(w.split("]")[0] + "]" for w in b.WARNINGS)
+    per_block = Counter()
+    for w in b.WARNINGS:
+        m = re.search(r"\] (s\d+[a-z]*)", w)
+        if m:
+            per_block[block_of(m.group(1))] += 1
+    two = sum(1 for _, n in have if n > 1)
+    L = []
+    A = L.append
+    A("# Сборка деки круга 4 Лекции 6 — отчёт\n")
+    A("Собрано `build_v4.py`. Источник видимого текста — `slides-v4/`; "
+      "сборщик их не правит.\n")
+    A("## Что собрано\n")
+    A(f"- слайдов: **{len(sids)}**")
+    A(f"- PPTX: `{OUT.name}`"
+      + (f" ({OUT.stat().st_size / 1e6:.1f} МБ)" if OUT.exists() else ""))
+    if rendered:
+        A(f"- PDF: `{PDF.name}`"
+          + (f" ({PDF.stat().st_size / 1e6:.1f} МБ)" if PDF.exists() else
+             " — **не собран**"))
+        A(f"- снимков: {npng} из {len(sids)} в `{SNAPS.name}/`")
+    else:
+        A("- PDF и PNG — **в этом круге не собирались**")
+    A(f"- кадр вставлен: **{len(have)}** слайдов (из них два кадра — {two})")
+    A(f"- кадра нет, заявлен полем `media_needed`: **{len(waiting)}**")
+    A(f"- кадра нет и не заявлен (так задумано): **{len(quiet)}**\n")
+    A("")
+    if not rendered:
+        A("### Рендера в этом круге нет\n")
+        A("Решение владельца 2026-10-08: «давай пока без pdf и png, "
+          "отладимся на pptx». `python3 build_v4.py` теперь собирает только "
+          "PPTX; сплошной рендер остался за явным флагом `--render`.\n")
+        A("Причина, помимо указания: `soffice --convert-to pdf` на этой деке "
+          "за сутки дважды положил машину — зависание на 38 минут с 1,2 ГБ и "
+          "соседними процессами, затянутыми в ту же cgroup, затем падения с "
+          "кодом 255 (`notes/mcp-limitations.md` [#223-6]). Убрав рендер из "
+          "обычного прогона, мы убрали и этот риск.\n")
+        A("**Что от этого НЕ пострадало:** предупреждения `[высота]` и "
+          "`[кегль]` считаются при сборке PPTX настоящими метриками "
+          "Liberation Sans и от рендера не зависят — отладка раскладок идёт "
+          "без него. Посмотреть глазами на два-три слайда можно точечно: "
+          "`python3 build_v4.py --only s14,s101` собирает и снимает только "
+          "их.\n")
+        if npng:
+            A(f"В `{SNAPS.name}/` лежат {npng} снимков, а рядом "
+              f"`{PDF.name}` — от проверочного прогона с `--render`, которым "
+              "эта правка сверялась глазами, и от точечных пересъёмок "
+              "`--only`. **Это снимки прежних сборок, не последней**: "
+              "слайды с тех пор правились. Пересчитывать их заново не надо "
+              "— нужен один слайд, его снимает `--only`.\n")
+    if broken:
+        A("### Рендер прошёл не полностью\n")
+        for x in broken:
+            A(f"- {x}")
+        A("")
+    if SKIPPED:
+        A("### Слайды, которые собрать не удалось\n")
+        for x in SKIPPED:
+            A(f"- {x}")
+        A("\nЧаще всего это файл слайда, переименованный в соседней сессии "
+          "посреди прогона. Дека собирается без него; номер страницы при "
+          "этом сдвигается — снимки таких частей переснять после того, как "
+          "правка слайдов закончится.\n")
+    if NO_FILE:
+        A("### Заявленный кадр есть во фронтматтере, файла на диске нет\n")
+        for x in NO_FILE:
+            A(f"- {x}")
+        A("\nТакой слайд собран КАК СЛАЙД БЕЗ КАДРА — надписи «файла нет» "
+          "на экране не появляется.\n")
+    A("## Предупреждения раскладки\n")
+    A(f"Всего **{len(b.WARNINGS)}** на {len(sids)} слайдов: "
+      + (", ".join(f"`{k}` {v}" for k, v in sorted(kinds.items()))
+         or "нет") + ".\n")
+    A("`[высота]` — текст не влезает даже на нижнем кегле (блокирующее). "
+      "`[кегль]` — тело ужалось ниже читаемого с задних рядов. "
+      "`[кадр]` — кадру досталось меньше "
+      f"{MIN_IMG_W:.2f}\" ширины. `[подвал]` — подвал ужался ниже "
+      f"{FOOT_MIN_PT:.0f} пт.\n")
+    if per_block:
+        A("| раздел | предупреждений |")
+        A("|---|---|")
+        for name, n in sorted(per_block.items(), key=lambda kv: -kv[1]):
+            A(f"| {name} | {n} |")
+        A("")
+    if b.WARNINGS:
+        A("Полный перечень:\n")
+        for w in b.WARNINGS:
+            A(f"- {w}")
+        A("")
+    A("## Слайды, ждущие кадра — задание волне добычи\n")
+    A(f"**{len(waiting)}** слайдов. На экране об этом НЕТ НИ СЛОВА: тело "
+      "слайда занимает ширину, которую освободил отсутствующий кадр, место "
+      "под кадр остаётся пустым. Появился `media:` во фронтматтере — "
+      "раскладка сужает тело сама, текст слайда править не нужно.\n")
+    cur = None
+    for sid, blk, want in waiting:
+        if blk != cur:
+            cur = blk
+            A(f"\n### {blk}\n")
+        A(f"- **{sid}** — {want}")
+    A("")
+    if quiet:
+        A("## Слайды без кадра по замыслу\n")
+        A("Ни `media`, ни `media_needed` — таблицы, слайды на числах, "
+          "двухколонные разборы. Добывать для них нечего.\n")
+        A(", ".join(f"`{s}`" for s in quiet) + "\n")
+    if notes:
+        A("## `media_note` — что кадр доказывает, а что нет\n")
+        A(f"**{len(notes)}** слайдов. **На экран не выводится**: это "
+          "служебная оговорка о доказательной силе кадра, адресованная не "
+          "залу, а тому, кто кадр подбирал и проверял. Строки длиной в "
+          "абзац; под кадром в колонке 4,45\" любая из них стала бы тем "
+          "самым артефактом, из-за которого эта сборка переделана.\n")
+        for sid, blk, note in notes:
+            A(f"- **{sid}** ({blk}) — {note}")
+        A("")
+    A("## Как разложены кадры\n")
+    A(f"- **колонка справа** (4,45\") — кадр обычной пропорции;")
+    A(f"- **полоса поперёк слайда под текстом** — кадр шире "
+      f"{RIBBON_AR:.0f}:1 либо заявленный полем `media_span`. Пропорция "
+      "файла решает сама: лента 1920×192 в боковой колонке давала полоску "
+      "в треть дюйма посреди пустой высокой рамки;")
+    A("- **`media_2`, два кадра** — в колонке друг под другом, высоты "
+      "делятся по пропорциям самих кадров, а не пополам (при ровном делении "
+      "портрет схлопывался в миниатюру 1,04\" шириной); если хоть один из "
+      "двух — лента, пара уходит полосой под текст и встаёт рядом по "
+      "половине ширины;")
+    A(f"- **подпись** — не больше {CAP_MAX_ROWS} строк под кадром, своя у "
+      "каждого из двух кадров. Подпись, которой нужно больше, ИЛИ подпись, "
+      f"которая сжала бы кадр ниже {MIN_IMG_W:.2f}\", целиком уходит в "
+      "подвал на всю ширину слайда: место кадра важнее.\n")
+    A("## Чем эта сборка проще настоящей\n")
+    A("1. Раскладка одна на все содержательные слайды: заголовок, золотая "
+      "черта, тело одним потоком, кадр справа или полосой под текстом, "
+      "подвал с источником. Карточек, чипов, стрелок, иконок и числовых "
+      "плиток нет.")
+    A("2. Кегль один на всё тело слайда — наибольший, при котором тело "
+      "влезает.")
+    A("3. Полосы-указателя (`nav_bar`) нет: она привязана к прежнему "
+      "делению на девять шагов, у круга 4 деление другое.")
+    A("4. Рендера в обычном прогоне нет (см. выше). По флагу `--render` он "
+      f"идёт частями по {CHUNK} слайдов, каждый внешний вызов под `timeout` "
+      f"({SOFF_T} с на часть), а часть, которая не уложилась или упала, "
+      "делится пополам — ожидание не растёт никогда. Полную деку LibreOffice "
+      "не берёт ни при каких таймаутах.\n")
+    REPORT.write_text("\n".join(L), encoding="utf-8")
+
 
 def main():
+    if "--only" in sys.argv:
+        return build_only(sys.argv[sys.argv.index("--only") + 1])
     sids = all_sids()
-    build_deck(sids).save(str(OUT))
+    deck, built = build_deck(sids)
+    deck.save(str(OUT))
+    sids = built or sids
     print(f"собрано слайдов: {len(sids)}   файл: {OUT}")
 
-    # состояние кадров
-    with_media = [s for s in sids if b.load_slide_md(s).media is not None]
-    holes = [s for s in sids
-             if b.load_slide_md(s).media is None
-             and str(b.load_slide_md(s).meta.get("media_needed") or "").strip()]
-    none_at_all = [s for s in sids if s not in with_media and s not in holes]
-    print(f"кадр есть: {len(with_media)} · "
-          f"кадра нет, заявлен: {len(holes)} · "
-          f"кадра нет и не заявлен: {len(none_at_all)}")
-
+    have, waiting, quiet, notes = frame_state(sids)
+    print(f"кадр есть: {len(have)} · кадра нет, заявлен: {len(waiting)} · "
+          f"кадра нет и не заявлен: {len(quiet)}")
+    if NO_FILE:
+        print("\n!!! ЗАЯВЛЕН КАДР, ФАЙЛА НЕТ:")
+        for m in NO_FILE:
+            print("   ", m)
     if b.MISSING_MEDIA:
         print("\n!!! ОТСУТСТВУЮЩЕЕ МЕДИА:")
         for m in b.MISSING_MEDIA:
@@ -750,19 +1120,13 @@ def main():
     print(f"\nпредупреждения раскладки ({len(b.WARNINGS)}): "
           + (", ".join(f"{k} {v}" for k, v in sorted(kinds.items()))
              or "нет"))
-    per_block = Counter()
-    for w in b.WARNINGS:
-        m = re.search(r"\] (s\d+[a-z]*)", w)
-        if m:
-            per_block[block_of(m.group(1))] += 1
-    for name, n in sorted(per_block.items(),
-                          key=lambda kv: -kv[1]):
-        print(f"    {name}: {n}")
     for w in b.WARNINGS:
         print("   ", w)
-
     print(f"PPTX: {OUT} ({OUT.stat().st_size / 1e6:.1f} МБ)")
-    if "--no-render" not in sys.argv:
+
+    pngs, broken = [], []
+    rendered = "--render" in sys.argv
+    if rendered:
         pngs, broken = render(sids)
         print(f"снимков: {len(pngs)} из {len(sids)}  в {SNAPS}")
         if PDF.exists():
@@ -771,6 +1135,11 @@ def main():
             print("!!! рендер прошёл не полностью:")
             for x in broken:
                 print("   ", x)
+    if not rendered:
+        pngs = sorted(SNAPS.glob("*.png"))        # от прежнего прогона
+    write_report(sids, have, waiting, quiet, notes, broken, len(pngs),
+                 rendered)
+    print(f"отчёт: {REPORT}")
     return 0
 
 

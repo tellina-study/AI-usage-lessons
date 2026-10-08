@@ -237,12 +237,188 @@ def parse_body(sid):
 
 
 # ============================================================
+# ширины столбцов таблицы: по содержимому, а не по доле текста
+# ============================================================
+# `probe_v4.table_geom` делит ширину между столбцами ПРОПОРЦИОНАЛЬНО тому,
+# сколько в них текста. Столбцу с коротким словарём достаётся мало — и
+# достаётся меньше, чем занимает самое длинное слово в нём. Переноса по
+# слогам в деке нет, поэтому LibreOffice рвёт слово там, где кончилась
+# ширина: на s20a левый столбец давал «классифика/ция» и «распознава/ние».
+# Это читается как брак печати, а не как плотная вёрстка.
+#
+# Здесь у каждого столбца есть НИЖНИЙ ПРЕДЕЛ — самое длинное слово в нём
+# при выбранном кегле плюс поля ячейки. Ширина делится так: столбцу, чья
+# пропорциональная доля оказалась меньше предела, отдаётся предел, остаток
+# делится между остальными снова пропорционально, и так, пока деление не
+# устоится. Сумма пределов шире таблицы — уменьшается КЕГЛЬ ТАБЛИЦЫ
+# (`tbl_size`), а не столбец: таблица на полпункта мельче соседнего текста
+# читается, разорванное слово — нет. Кегль упёрся в нижний предел, а слово
+# всё равно не помещается — это выходит предупреждением `[столбец]`, со
+# словом и недостающей шириной, а не прячется в раскладке.
+#
+# Полей у ячейки два, и это не придирка, а две разные величины. `TBL_PAD`
+# — просторные поля, с которыми таблица меряется и обычно и живёт: слово
+# не упирается в линейку. `TBL_TIGHT` — последняя уступка перед
+# предупреждением: настоящий отступ текста в ячейке, с которым
+# `draw_table` её и рисует (`cx + 0.16`, `widths[j] - 0.32`), плюс малый
+# запас. Запас нужен: слову, которому досталось ровно по его ширине,
+# LibreOffice всё равно находит причину уехать на вторую строку — так на
+# s72 ломалась шапка («изображени/е», «структурированны/е»), когда тесный
+# предел был взят встык. Порядок уступок поэтому такой: просторные поля →
+# кегль мельче → тесные поля → `[столбец]`.
+TBL_PAD = 0.44                  # просторные поля, по ним меряются высоты
+TBL_TIGHT = 0.38                # 0,32 отступа ячейки плюс запас
+TBL_FLOOR = 8.0                 # ниже кегль таблицы не опускается
+TBL_DROP = 2.0                  # насколько таблица вправе отстать от тела
+
+
+def _rows(table):
+    """Таблица с выровненным числом ячеек в строках."""
+    ncol = max(len(r) for r in table)
+    return [list(r) + [""] * (ncol - len(r)) for r in table]
+
+
+def col_words(rows, j):
+    """Все слова столбца. Текст переносится только по пробелам, поэтому
+    отдельное слово — неделимый кусок."""
+    out = []
+    for r in rows:
+        out += b.plain(r[j]).split()
+    return out
+
+
+def col_min(rows, size, pad=TBL_PAD):
+    """Нижний предел ширины каждого столбца — самое длинное СЛОВО в нём.
+
+    Столбец уже него обязан разорвать слово посреди корня. Меряется
+    полужирным: шапка таблицы полужирная, и ячейки с выделением тоже."""
+    out = []
+    for j in range(len(rows[0])):
+        wmax = max([b.text_w(x, size, True) for x in col_words(rows, j)]
+                   or [0.0])
+        out.append(wmax / 72.0 + pad)
+    return out
+
+
+def col_want(rows, size):
+    """Сколько столбец занял бы, умести он самую длинную свою ячейку в одну
+    строку. По этой же величине ширину делили и раньше — она осталась
+    мерой «сколько в столбце текста», но теперь это ПОЖЕЛАНИЕ, которое
+    уступает пределу."""
+    return [max(b.text_w(b.plain(r[j]), size, True) for r in rows) / 72.0
+            + TBL_PAD for j in range(len(rows[0]))]
+
+
+def table_widths(rows, size, w):
+    """Ширины столбцов: по содержимому, но ни один не уже своего предела."""
+    mins, want = col_min(rows, size), col_want(rows, size)
+    if sum(mins) >= w:                      # просторные поля не влезли —
+        mins = col_min(rows, size, TBL_TIGHT)   # последняя уступка: тесные
+    if sum(mins) >= w:                      # не влезли и они —
+        k = w / sum(mins)                   # ужимаем пропорционально,
+        return [x * k for x in mins]        # зовущий выдаст `[столбец]`
+    if sum(want) <= w:                      # места больше, чем нужно
+        k = w / sum(want)
+        return [x * k for x in want]
+    fixed = [False] * len(mins)
+    widths = list(want)
+    for _ in range(len(mins) + 1):
+        taken = sum(mins[j] for j in range(len(mins)) if fixed[j])
+        tot = sum(want[j] for j in range(len(want)) if not fixed[j]) or 1.0
+        widths = [mins[j] if fixed[j] else (w - taken) * want[j] / tot
+                  for j in range(len(mins))]
+        hit = [j for j in range(len(mins))
+               if not fixed[j] and widths[j] < mins[j] - 1e-9]
+        if not hit:
+            break
+        for j in hit:
+            fixed[j] = True
+    tot = sum(widths)
+    if tot < w - 1e-9:                      # все столбцы на пределе, а
+        k = w / tot                         # место осталось — раздаём его:
+        widths = [x * k for x in widths]    # вверх двигать пределы можно
+    return widths
+
+
+_TBLSZ = {}
+
+
+def tbl_size(table, size, w):
+    """Кегль таблицы: на полпункта мельче тела — а если при нём пределы
+    столбцов не умещаются в ширину, ещё мельче, до `TBL_FLOOR`."""
+    rows = _rows(table)
+    key = (tuple(tuple(r) for r in rows), round(size, 1), round(w, 3))
+    if key not in _TBLSZ:
+        f = max(TBL_FLOOR, size - 0.5)
+        while f > TBL_FLOOR and sum(col_min(rows, f)) > w:
+            f -= 0.5
+        _TBLSZ[key] = f
+    return _TBLSZ[key]
+
+
+def tbl_ok(blocks, size, w):
+    """Не отстала ли таблица от тела слайда больше, чем на `TBL_DROP`.
+
+    Кегль таблицы подбирается отдельно от тела, и без этой проверки они
+    расходятся до нелепого: таблица, ужатая до 8 пт ради целых слов,
+    становится короче, свободная высота достаётся тексту, и тело вырастает
+    до 17 пт. На s72 это давало ровно такую пару — восьмипунктовая матрица
+    рядом с семнадцатипунктовым рассказом. Дека построена на одном кегле
+    тела (`BUILD-V4.md`, упрощение 2), таблица на полпункта мельче — её
+    единственное послабление; здесь оно и ограничено. Таблице нужно ещё
+    мельче — вниз идёт и тело, а не одна таблица."""
+    return all(size - tbl_size(v, size, w) <= TBL_DROP + 1e-9
+               for k, v in blocks if k == "table")
+
+
+def _table_geom(table, size, w):
+    """Замена `probe_v4.table_geom`: ширины по содержимому, высоты строк
+    считаются по ним же — остальное как было."""
+    rows = _rows(table)
+    widths = table_widths(rows, size, w)
+    heights = []
+    for r in rows:
+        n = max(b.n_lines(b.plain(c), size,
+                          max(0.12, widths[j] - TBL_PAD), True)
+                for j, c in enumerate(r))
+        heights.append(max(0.40, n * size * 1.16 * b.LH / 72.0 * b.SAFE
+                           + 0.18))
+    return widths, heights, rows
+
+
+pr.table_geom = _table_geom                 # `pr.draw_table` берёт её же
+
+
+_COL_WARNED = set()
+
+
+def check_cols(table, size, w, tag):
+    """`[столбец]`: столбец всё равно уже своего самого длинного слова.
+
+    Выдаётся один раз на столбец при ОТРИСОВКЕ, а не при подборе кегля:
+    иначе каждый шаг подбора писал бы своё предупреждение."""
+    rows = _rows(table)
+    widths = table_widths(rows, size, w)
+    mins = col_min(rows, size, TBL_TIGHT)   # за этой границей слово рвётся
+    for j in range(len(mins)):
+        if widths[j] + 1e-6 >= mins[j] or (tag, j) in _COL_WARNED:
+            continue
+        _COL_WARNED.add((tag, j))
+        longest = max(col_words(rows, j),
+                      key=lambda x: b.text_w(x, size, True))
+        b.WARNINGS.append(
+            f"[столбец] {tag}: столбец {j + 1} вышел {widths[j]:.2f}\" при "
+            f"{size:.1f} пт, а слову «{longest}» нужно {mins[j]:.2f}\" — "
+            f"оно будет разорвано переносом")
+
+
+# ============================================================
 # измерение и поток
 # ============================================================
 
 def block_h(kind, val, size, w):
     if kind == "table":
-        _, hs, _ = pr.table_geom(val, max(8.0, size - 0.5), w)
+        _, hs, _ = pr.table_geom(val, tbl_size(val, size, w), w)
         return sum(hs)
     return pr.para_h(val, size, pr.blk_width(kind, w))
 
@@ -257,7 +433,7 @@ def fit_blocks(blocks, w, h, *, tag="", hi=HI):
     `[высота]` и `[кегль]` — блокирующие, по ним и видно предел плотности."""
     f = hi
     while f > pr.FLOOR:
-        if blocks_h(blocks, f, w) <= h:
+        if blocks_h(blocks, f, w) <= h and tbl_ok(blocks, f, w):
             break
         f -= 0.5
     if f <= pr.FLOOR:
@@ -277,7 +453,9 @@ def flow(s, blocks, x, y, w, size, tag):
     cy = y
     for i, (kind, val) in enumerate(blocks):
         if kind == "table":
-            cy += pr.draw_table(s, x, cy, val, max(8.0, size - 0.5), w,
+            ts = tbl_size(val, size, w)
+            check_cols(val, ts, w, f"{tag}/таблица{i}")
+            cy += pr.draw_table(s, x, cy, val, ts, w,
                                 f"{tag}/таблица{i}") + GAP
             continue
         bw = pr.blk_width(kind, w)
@@ -302,41 +480,59 @@ def is_head(kind, val):
             and val.count("**") == 2)
 
 
-def split_two(blocks, size, w):
-    """Где разрезать тело на две колонки: там, где высокая колонка ниже.
+def cuts_of(blocks):
+    """Места, где тело можно разрезать на колонки.
 
     Разрез сразу ПОСЛЕ подзаголовка запрещён: на s102 он оставил вопрос
     «Что от этого стало с работой?» внизу левой колонки, а ответ на него —
-    вверху правой."""
+    вверху правой. Если запрет не оставил ни одного места, он снимается:
+    разрез где-то быть обязан, и выбор наугад (пополам по числу блоков)
+    хуже, чем выбор по высотам."""
+    ok = [i for i in range(1, len(blocks)) if not is_head(*blocks[i - 1])]
+    return ok or list(range(1, len(blocks))) or [1]
+
+
+def col_pair(hs, i):
+    """Высоты левой и правой колонок при разрезе перед блоком `i`."""
+    return (sum(hs[:i]) + GAP * (i - 1),
+            sum(hs[i:]) + GAP * (len(hs) - i - 1))
+
+
+def split_two(blocks, size, w, h=None):
+    """Где разрезать тело на две колонки — и влезает ли хоть один разрез.
+
+    Разрез ищется ПО ПЕРЕКОСУ, то есть по разнице высот колонок. Сумма
+    высот обеих колонок от места разреза не зависит (блоки те же, просветов
+    между ними всегда на два меньше, чем блоков), поэтому «высокая колонка
+    ниже» и «высоты ближе друг к другу» — одно и то же требование; по
+    числу блоков тело не делится никогда.
+
+    `h` — высота места под тело. Задана: сначала отбираются разрезы,
+    которые В НЕЁ ВЛЕЗАЮТ, и перекос считается уже среди них. Это и значит
+    не мельчить кегль там, где ровный разрез не влез, а соседний влезает.
+    Второе значение — нашёлся ли такой разрез вообще."""
     hs = [block_h(k, v, size, w) for k, v in blocks]
-    best = (None, 1)
-    for i in range(1, len(blocks)):
-        if is_head(*blocks[i - 1]):
-            continue
-        a = sum(hs[:i]) + GAP * (i - 1)
-        c = sum(hs[i:]) + GAP * (len(hs) - i - 1)
-        d = max(a, c)
-        if best[0] is None or d < best[0]:
-            best = (d, i)
-    return best[1] if best[0] is not None else max(1, len(blocks) // 2)
+    cuts = cuts_of(blocks)
+    fit = [i for i in cuts if max(col_pair(hs, i)) <= h] if h else []
+    pool = fit or cuts
+    best = min(pool, key=lambda i: abs(col_pair(hs, i)[0]
+                                       - col_pair(hs, i)[1]))
+    return best, (bool(fit) if h else True)
 
 
 def two_columns(s, blocks, x, y, w, h, tag):
     cw = (w - COL_GAP) / 2
-    f, i = HI, max(1, len(blocks) // 2)
+    f = HI
     while f > pr.FLOOR:
-        i = split_two(blocks, f, cw)
-        if (blocks_h(blocks[:i], f, cw) <= h
-                and blocks_h(blocks[i:], f, cw) <= h):
+        if tbl_ok(blocks, f, cw) and split_two(blocks, f, cw, h)[1]:
             break
         f -= 0.5
-    if f <= pr.FLOOR:
-        i = split_two(blocks, pr.FLOOR, cw)
-        over = max(blocks_h(blocks[:i], pr.FLOOR, cw),
-                   blocks_h(blocks[i:], pr.FLOOR, cw))
+    i, ok = split_two(blocks, f, cw, h)
+    if not ok:
+        over = max(col_pair([block_h(k, v, f, cw) for k, v in blocks], i))
         b.WARNINGS.append(
             f"[высота] {tag}: две колонки не влезают даже при "
-            f"{pr.FLOOR:.1f} пт — {over:.2f}\" против {h:.2f}\"")
+            f"{f:.1f} пт — {over:.2f}\" против {h:.2f}\"")
     elif f < pr.READABLE:
         b.WARNINGS.append(
             f"[кегль] {tag}: две колонки ужались до {f:.1f} пт "
@@ -1134,6 +1330,11 @@ def write_report(sids, have, waiting, quiet, notes, broken, npng,
          or "нет") + ".\n")
     A("`[высота]` — текст не влезает даже на нижнем кегле (блокирующее). "
       "`[кегль]` — тело ужалось ниже читаемого с задних рядов. "
+      "`[столбец]` — столбец таблицы уже самого длинного слова в нём, и "
+      "слово будет разорвано переносом посреди корня: ширины столбцов "
+      "подбираются по содержимому и кегль таблицы снижается до "
+      f"{TBL_FLOOR:.0f} пт, лишь бы этого не случилось, — предупреждение "
+      "значит, что не хватило и этого. "
       "`[кадр]` — кадру досталось меньше "
       f"{MIN_IMG_W:.2f}\" ширины. `[подвал]` — подвал ужался ниже "
       f"{FOOT_MIN_PT:.0f} пт. `[кадр-повтор]` — один и тот же кадр стоит на "
@@ -1250,7 +1451,10 @@ def write_report(sids, have, waiting, quiet, notes, broken, npng,
       "подвал с источником. Карточек, чипов, стрелок, иконок и числовых "
       "плиток нет.")
     A("2. Кегль один на всё тело слайда — наибольший, при котором тело "
-      "влезает.")
+      "влезает. Единственное послабление — таблица: она на полпункта "
+      "мельче тела, а если при этом кегле столбец оказывается уже самого "
+      "длинного слова в нём, мельче ещё, но не больше чем на "
+      f"{TBL_DROP:.0f} пт — дальше вниз идёт и тело.")
     A("3. Полосы-указателя (`nav_bar`) нет: она привязана к прежнему "
       "делению на девять шагов, у круга 4 деление другое.")
     A("4. Рендера в обычном прогоне нет (см. выше). По флагу `--render` он "

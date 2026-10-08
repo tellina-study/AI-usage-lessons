@@ -17,6 +17,38 @@
 (строка курсивом) и золотая врезка — у врезки свой бюджет, она короткая по
 построению.
 
+Курсивная строка исключается НЕ любая (исправлено 2026-10-08). Прежде
+пропускался любой блок целиком курсивом, где бы он ни стоял, — а курсив
+посреди тела это не подпись, а содержание: строка сетки курса
+(«Классификация на тексте. На входе элемент спецификации, на выходе метка
+…») стоит на каждом разборе и выводится в тело. Инструмент её не считал, и
+слайд приходил легче, чем он есть. Теперь пропускается только ЗАМЫКАЮЩАЯ
+череда однострочных курсивов в конце видимого текста — ровно то место, где
+по формату и стоит подпись под кадром, — и строка сетки эту череду
+обрывает. Правило взято у сборщика (`rendered/build_v4.py`, `split_caps` и
+`is_grid_line`), чтобы два инструмента не расходились в чтении одного и
+того же файла.
+
+ПРИМИТИВЫ КРУГА 6: `blocks` и `scheme` во фронтматтере
+------------------------------------------------------
+Круг 6 завёл два примитива, которых в теле слайда не видно, а на экране они
+занимают место: полоса плашек `blocks` (было · стало · привело к) и
+схема-конвейер `scheme`. Они описаны ВО ФРОНТМАТТЕРЕ, то есть в той части
+файла, которую этот инструмент не считает принципиально. Не учитывать их
+значило бы выдавать ложный ноль ровно на тех слайдах, которые круг 6 и
+переделывает.
+
+Надбавки сняты с настоящей геометрии сборщика (`plates_h`, `scheme_h`) на
+первых четырёх слайдах, которые эти поля получили, и переведены в
+оценочные строки по строке тела при 16 пт (0,341"):
+
+    полоса плашек, ряд без оговорок   4 строки   (замер: 4,6 во всю ширину)
+    полоса плашек, ряд с оговорками   6 строк    (замер: 4,6–6,7)
+    ряд схемы                         3 строки   (замер: 2,5 на ряд,
+                                                  подпись схемы внутри)
+
+Обе надбавки взяты в сторону утяжеления, как и прочие поправки здесь.
+
 ЧЕМ ИЗМЕРЕНЫ ПРЕДЕЛЫ: проба круга 4
 -----------------------------------
 Жёсткий предел «3–5 строк» снят владельцем 2026-10-06 («могут быть тяжёлые
@@ -132,13 +164,32 @@ CHARS_PER_LINE = 78      # замер по рендеру Лекции 6, 110 т
 
 TABLE_ROW_EXTRA = 1      # строка таблицы стоит целой строки экрана
 MEDIA_FACTOR = 1.5       # кадр, который слайд заявил, но ещё не получил
+PLATE_ROW_LINES = 4      # ряд полосы плашек `blocks` (до 4 плашек в ряд)
+PLATE_NOTE_LINES = 2     # … и ещё столько, если в ряду есть `note`
+PLATES_PER_ROW = 4       # столько плашек сборщик ставит в один ряд
+SCHEME_ROW_LINES = 3     # ряд схемы `scheme` вместе с долей подписи
 
 LIMIT_FRAMED = 16        # слайд с кадром: тело в узкой колонке одним потоком
 LIMIT_FULL_WIDTH = 18    # слайд без кадра, текст во всю ширину холста
 LIMIT_TWO_COLUMN = 22    # слайд без кадра, `layout: two_columns`
 TARGET_GAP = 2           # «цель» — предел минус столько: запас на раскладку
 
-_TABLE_SEP = re.compile(r"^\|[\s:|-]+\|$")
+# Разделительная строка таблицы — только дефисы и двоеточия, И ДЕФИС
+# ОБЯЗАН БЫТЬ. Без последнего требования строка пустой матрицы («|  |  |»)
+# читалась как разделитель и не считалась вовсе, а матрица, нарисованная в
+# пустую как образец для заполнения, ровно из таких строк и состоит. Та же
+# правка сделана в сборщике (`build_v4._is_sep`).
+_TABLE_SEP = re.compile(r"^\|[\s:|-]*-[\s:|-]*\|$")
+
+# Строка сетки курса: тип задачи из перечня Лекции 1 плюс вход и выход. Это
+# СОДЕРЖАНИЕ разбора, а не подпись под кадром, даже если стоит последней.
+# Повторяет `build_v4.is_grid_line`.
+_TASK = (r"классификац\w*|распознаван\w*|поиск\w*|генерац\w*"
+         r"|прогноз\w*|планирован\w*")
+_GRID_HEAD = re.compile(r"^\s*\*?(?:%s)(?:\s*(?:плюс|и|\+)\s*(?:%s))*\b"
+                        % (_TASK, _TASK), re.I)
+_GRID_IO = re.compile(r"на\s+вход\w*|на\s+выход\w*|^\s*\*?вход\s*[—:-]"
+                      r"|выход\s*[—:-]", re.I)
 
 NAME_COL = 60            # ширина колонки имени: самое длинное имя в курсе — 59
 WHY_COL = 13             # ширина причины предела: «во всю ширину» — 13 знаков
@@ -158,24 +209,43 @@ def _rows_word(n: int) -> str:
     return "строк"
 
 
+def _slide_word(n: int) -> str:
+    if n % 10 == 1 and n % 100 != 11:
+        return "слайд"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return "слайда"
+    return "слайдов"
+
+
 def _short(raw: str, width: int = 34) -> str:
     """Чужое значение поля — в одну строку вывода, с многоточием на обрыве."""
     return raw if len(raw) <= width else raw[:width - 1] + "…"
 
 
+def is_caption(block: str) -> bool:
+    """Подпись под кадром: ОДНА строка целиком курсивом, и не строка сетки.
+
+    Курсив в несколько строк подписью не бывает — формат отводит подписи
+    строку-две, а сборщик третью вовсе не выводит."""
+    b = block.strip()
+    if "\n" in b or not (b.startswith("*") and b.endswith("*")):
+        return False
+    if b.startswith("**"):
+        return False
+    return not (_GRID_HEAD.match(b) and _GRID_IO.search(b))
+
+
 def visible_blocks(text: str) -> list[str]:
+    """Блоки видимого текста. Подписи под кадром отбрасываются — но только
+    ЗАМЫКАЮЩАЯ их череда, а не любой курсив, где бы он ни стоял."""
     if "## Видимый текст слайда" not in text:
         return []
     vis = text.split("## Видимый текст слайда", 1)[1].split("## Заметки лектора")[0]
-    out = []
-    for raw in vis.split("\n\n"):
-        b = raw.strip()
-        if not b:
-            continue
-        if b.startswith("*") and b.endswith("*") and not b.startswith("**"):
-            continue          # подпись под кадром
-        out.append(b)
-    return out
+    blocks = [b for b in (raw.strip() for raw in vis.split("\n\n")) if b]
+    n = len(blocks)
+    while n and is_caption(blocks[n - 1]):
+        n -= 1
+    return blocks[:n]
 
 
 def table_rows(block: str) -> int:
@@ -188,15 +258,21 @@ def table_rows(block: str) -> int:
     return n
 
 
-def est_lines(block: str) -> int:
+def est_lines(block: str, blank_tables: bool = False) -> int:
     """Оценочные строки экрана для одного блока видимого текста.
 
     Знаки блока делятся на вместимость строки, плюс поправка на таблицу:
     каждая её строка занимает строку экрана, сколько бы знаков в ней ни было.
-    """
+
+    `blank_tables` — матрица показана НЕЗАПОЛНЕННОЙ (`matrix_empty` во
+    фронтматтере): клетки внутри сборщик очищает, на экране остаются оси и
+    пустая сетка, то есть строка на строку таблицы и ничего сверх."""
+    rows = table_rows(block)
+    if blank_tables and rows:
+        return rows
     plain = re.sub(r"[*_`#]", "", block)
     chars = max(1, -(-len(plain) // CHARS_PER_LINE))   # деление вверх
-    return chars + TABLE_ROW_EXTRA * table_rows(block)
+    return chars + TABLE_ROW_EXTRA * rows
 
 
 def frontmatter(text: str) -> str:
@@ -209,6 +285,76 @@ def frontmatter(text: str) -> str:
             break
         out.append(line)
     return "\n".join(out)
+
+
+try:
+    import yaml
+except ImportError:                      # замер не обязан падать из-за этого
+    yaml = None
+
+
+def front_data(fm: str) -> dict:
+    """Фронтматтер разобранным YAML — ради полей `blocks`/`scheme`/`matrix`,
+    у которых есть внутреннее устройство и которых регулярным выражением по
+    строке не прочесть. Нет `pyyaml` или YAML не разобрался — пустой
+    словарь, и это СКАЗАНО в выводе, а не замолчано."""
+    if yaml is None or not fm.strip():
+        return {}
+    try:
+        d = yaml.safe_load(fm)
+    except Exception:                                  # noqa: BLE001
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def _band_word(n: int) -> str:
+    if n % 10 == 1 and n % 100 != 11:
+        return "ряд"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return "ряда"
+    return "рядов"
+
+
+def matrix_empty(data: dict) -> bool:
+    """Матрица показана незаполненной: `matrix_empty: true` либо
+    `matrix: {empty: true}`. Повторяет `build_v4.matrix_is_empty`."""
+    if data.get("matrix_empty"):
+        return True
+    m = data.get("matrix")
+    if isinstance(m, dict):
+        return bool(m.get("empty"))
+    return str(m or "").strip().lower() in ("empty", "пустая", "пустую")
+
+
+def primitive_lines(data: dict) -> tuple[int, list[str]]:
+    """Сколько строк экрана съедают примитивы круга 6 — полоса плашек
+    `blocks` и схема-конвейер `scheme`.
+
+    Они стоят НАД телом и забирают его высоту: сборщик считает тело уже по
+    остатку. Значит, и замер обязан их считать, иначе слайд, где текста мало
+    только потому, что всё вынесено в плашки, приходит с ложным нулём."""
+    add, notes = 0, []
+    bl = data.get("blocks")
+    if isinstance(bl, list):
+        plates = [x for x in bl if isinstance(x, dict)]
+        rows = [plates[i:i + PLATES_PER_ROW]
+                for i in range(0, len(plates), PLATES_PER_ROW)]
+        n = sum(PLATE_ROW_LINES
+                + (PLATE_NOTE_LINES
+                   if any(str(p.get("note") or "").strip() for p in r) else 0)
+                for r in rows)
+        if n:
+            add += n
+            notes.append(f"плашек {len(plates)} в {len(rows)} "
+                         f"{_band_word(len(rows))}: +{n}")
+    sc = data.get("scheme")
+    if isinstance(sc, dict):
+        rr = [r for r in (sc.get("rows") or []) if isinstance(r, dict)]
+        if rr:
+            n = SCHEME_ROW_LINES * len(rr)
+            add += n
+            notes.append(f"схема {len(rr)} {_band_word(len(rr))}: +{n}")
+    return add, notes
 
 
 def layout_kind(fm: str) -> tuple[str, str]:
@@ -234,13 +380,18 @@ def layout_kind(fm: str) -> tuple[str, str]:
 
 def measure(text: str) -> dict:
     """Оценка одного слайда: строки, поправки, предел и вердикт."""
-    blocks = visible_blocks(text)
-    if not blocks:
-        return {}
-    raw = sum(est_lines(b) for b in blocks)
-    rows = sum(table_rows(b) for b in blocks)
-
     fm = frontmatter(text)
+    data = front_data(fm)
+    empty = matrix_empty(data)
+    prim, prim_notes = primitive_lines(data)
+    if yaml is None and re.search(r"^(blocks|scheme|matrix):", fm, re.M):
+        prim_notes.append("`blocks`/`scheme` не учтены: нет `pyyaml`")
+
+    blocks = visible_blocks(text)
+    if not blocks and not prim:
+        return {}
+    raw = sum(est_lines(b, empty) for b in blocks) + prim
+    rows = sum(table_rows(b) for b in blocks)
     has_media = re.search(r"^media(_2)?:", fm, re.M) is not None
     wants_media = re.search(r"^media_needed:", fm, re.M) is not None
     pending = wants_media and not has_media
@@ -260,7 +411,9 @@ def measure(text: str) -> dict:
     else:
         limit, why = LIMIT_FULL_WIDTH, "во всю ширину"
 
-    notes = []
+    notes = list(prim_notes)
+    if empty:
+        notes.append("матрица пустая: клетки не в счёт")
     if pending:
         notes.append(f"×1,5 от {raw}")
     if two and framed:
@@ -281,6 +434,7 @@ def measure(text: str) -> dict:
         verdict = "край"
 
     return {"blocks": len(blocks), "raw": raw, "rows": rows, "total": total,
+            "prim": prim,
             "limit": limit, "why": why, "over": max(0, over),
             "verdict": verdict, "pending": pending, "framed": framed,
             "layout": lay, "layout_raw": lay_raw, "notes": " · ".join(notes)}
@@ -316,6 +470,7 @@ def main(paths: list[str]) -> int:
     edge = [m for m in measured if m["verdict"] == "край"]
     tabs = [m for m in measured if m["rows"]]
     pend = [m for m in measured if m["pending"]]
+    prim = [m for m in measured if m.get("prim")]
     unknown = [m for m in measured if m["layout"] == "?"]
 
     print(f"\n{'─' * 78}")
@@ -337,7 +492,7 @@ def main(paths: list[str]) -> int:
         print(f"перебор: всего +{extra} {_rows_word(extra)},"
               f" наибольший +{worst['over']}")
     trows = sum(m["rows"] for m in tabs)
-    if tabs or pend:
+    if tabs or pend or prim:
         parts = []
         if tabs:
             add = TABLE_ROW_EXTRA * trows
@@ -345,6 +500,11 @@ def main(paths: list[str]) -> int:
                          f" за {trows} табличных)")
         if pend:
             parts.append(f"кадр заявлен, но не вставлен: {len(pend)} (×1,5)")
+        if prim:
+            parts.append(f"плашки и схемы: {len(prim)} "
+                         f"{_slide_word(len(prim))} "
+                         f"(+{sum(m['prim'] for m in prim)} "
+                         f"{_rows_word(sum(m['prim'] for m in prim))})")
         print("поправки: " + " · ".join(parts))
     else:
         print("поправки не применялись: ни таблиц, ни заявленных кадров")

@@ -19,16 +19,33 @@ Issue #223. Слайды написаны, а открыть нечего — э
 Чем этот сборщик ПРОЩЕ настоящего (сказано здесь, чтобы отчёт не выглядел
 прочнее, чем он есть) — подробно в `BUILD-V4.md`:
 
-1. Раскладка одна на всех: заголовок, золотая черта, тело одним потоком,
-   кадр справа (или лентой под текстом), подвал с источником. Карточек,
-   чипов, стрелок, иконок и числовых плиток нет.
+1. Раскладка одна на всех: заголовок, золотая черта, полоса плашек и
+   схема-конвейер (если слайд их объявил), тело одним потоком, кадр справа
+   (или лентой под текстом), подвал с источником. Карточек, чипов и иконок
+   нет; плитки чисел и стрелки есть ровно внутри двух примитивов круга 6 —
+   полосы `blocks` и схемы `scheme`, и больше нигде.
 2. Кегль один на всё тело слайда — наибольший, при котором тело влезает.
 3. Полосы-указателя (`nav_bar`) нет: она привязана к прежнему делению на
    девять шагов, у круга 4 деление другое.
 
 Поля фронтматтера, которые сборщик понимает:
   media · media_2 · media_span · media_needed · media_note · layout · type ·
-  source
+  source · blocks · scheme · matrix_empty (он же matrix.empty)
+
+Круг 6 добавил к ним три вещи, и все три — по разбору владельца 2026-10-08:
+
+  * `blocks` — ПОЛОСА ПЛАШЕК: «чтобы прям отдельными блочками были цифры:
+    было, стало, к чему привело — потому что сейчас надо из текста всё это
+    выискивать, это ужасно»;
+  * `scheme` — СХЕМА-КОНВЕЙЕР: «две-три таких схемки простых нарисовать
+    наглядных и убрать полотно текста — будет лучше», при прямом запрете
+    длинных конвейеров;
+  * `matrix_empty` — матрица, нарисованная В ПУСТУЮ как образец того, что
+    будем заполнять.
+
+И одно правило, которое владелец назвал забытым: URL в поле `source` и в
+заметках лектора становится НАСТОЯЩЕЙ гиперссылкой PPTX, а в теле видимого
+текста URL быть не должно — это блокирующее предупреждение `[ссылка]`.
 
 `media_needed` и `media_note` — СЛУЖЕБНЫЕ: задание волне добычи и оговорка о
 доказательной силе кадра. На экран они не выводятся ни одной строкой; их
@@ -190,6 +207,10 @@ SHOW_SOURCE = True                                  # строка `source` из
                                                     # это повтор — выключается
                                                     # здесь одной правкой.
 HI = 17.0                                           # верхний кегль тела
+MIN_BODY_H = 1.00                                   # меньше этого телу
+                                                    # не оставляют:
+                                                    # плашки и схема
+                                                    # съели слайд
 
 _ITALIC = re.compile(r"^\*(?!\*)(.+?)\*$")
 
@@ -279,6 +300,59 @@ def orphan_caps(sid, fr, caps):
 # порядок нужен. Фронтматтер, медиа и заметки по-прежнему берутся из
 # `load_slide_md`.
 
+_EMPTY_CELL = {"", "null", "none", "nil", "~"}
+
+
+def _is_sep(cells):
+    """Разделительная строка таблицы: только дефисы и двоеточия, и дефис
+    ОБЯЗАН быть.
+
+    Без требования дефиса строка пустой матрицы («| |  |  |») принималась за
+    разделитель и пропадала целиком — а матрица, нарисованная в пустую как
+    образец для заполнения, ровно из таких строк и состоит."""
+    return "-" in "".join(cells) and all(set(c) <= set("-: ") for c in cells)
+
+
+def _cell(text):
+    """Клетка матрицы. `null`, `~` и пустое — клетка ПОД ЗАПОЛНЕНИЕ: рисуется
+    рамкой без текста. Длинное тире клеткой под заполнение НЕ считается: им
+    в деке сказано «тут ничего нет», а это другое утверждение."""
+    t = text.strip()
+    return "" if t.lower() in _EMPTY_CELL else t
+
+
+def matrix_is_empty(sid):
+    """Фронтматтер просит показать матрицу НЕЗАПОЛНЕННОЙ: `matrix_empty: true`
+    либо `matrix: {empty: true}` (принимается и `matrix: empty`).
+
+    Владелец, разбор 2026-10-08: «можно прям матрицу, кстати, в пустую
+    нарисовать, которую мы будем заполнять, как пример». Шапка и первый
+    столбец — оси матрицы — остаются; очищаются только клетки внутри."""
+    meta = b.load_slide_md(sid).meta
+    if meta.get("matrix_empty"):
+        return True
+    m = meta.get("matrix")
+    if isinstance(m, dict):
+        return bool(m.get("empty"))
+    return str(m or "").strip().lower() in ("empty", "пустая", "пустую")
+
+
+def blank_cells(blocks):
+    """Оставить шапку и первый столбец, остальные клетки очистить."""
+    n = 0
+    for kind, val in blocks:
+        if kind != "table":
+            continue
+        for i, row in enumerate(val):
+            if i == 0:
+                continue
+            for j in range(1, len(row)):
+                if row[j]:
+                    row[j] = ""
+                    n += 1
+    return n
+
+
 def parse_body(sid):
     files = sorted(b.SLIDES_DIR.glob(f"{sid}-*.md"))
     raw = files[0].read_text(encoding="utf-8")
@@ -291,9 +365,10 @@ def parse_body(sid):
         if ln.startswith("# "):
             heading = ln[2:].strip()
         elif ln.startswith("|"):
-            cells = [c.strip() for c in ln.strip("|").split("|")]
-            if all(set(c) <= set("-: ") for c in cells):
+            raw = [c.strip() for c in ln.strip("|").split("|")]
+            if _is_sep(raw):
                 continue                             # разделительная строка
+            cells = [_cell(c) for c in raw]
             if blocks and blocks[-1][0] == "table":
                 blocks[-1][1].append(cells)
             else:
@@ -310,6 +385,16 @@ def parse_body(sid):
             blocks.append(["bullet", ln[2:].strip()])
         else:
             blocks.append(["para", ln])
+    if matrix_is_empty(sid):
+        n = blank_cells(blocks)
+        if not any(k == "table" for k, _ in blocks):
+            b.WARNINGS.append(
+                f"[матрица] {sid}: заявлена пустая матрица, а таблицы в теле "
+                "слайда нет — рисовать нечего")
+        elif n:
+            b.WARNINGS.append(
+                f"[матрица] {sid}: показана НЕЗАПОЛНЕННОЙ — очищено клеток "
+                f"{n}, оси (шапка и первый столбец) оставлены")
     caps = split_caps(blocks)
     return heading, blocks, caps
 
@@ -516,9 +601,21 @@ def fit_blocks(blocks, w, h, *, tag="", hi=HI):
         f -= 0.5
     if f <= pr.FLOOR:
         over = blocks_h(blocks, pr.FLOOR, w)
-        b.WARNINGS.append(
-            f"[высота] {tag}: не влезает даже при {pr.FLOOR:.1f} пт — "
-            f"{over:.2f}\" против {h:.2f}\" (вылет {over - h:.2f}\")")
+        if over > h:
+            b.WARNINGS.append(
+                f"[высота] {tag}: не влезает даже при {pr.FLOOR:.1f} пт — "
+                f"{over:.2f}\" против {h:.2f}\" (вылет {over - h:.2f}\")")
+        else:
+            # Подбор упёрся в пол не высотой, а `tbl_ok`: таблице при большем
+            # кегле не хватает ширины столбцов. Прежде это выходило как
+            # `[высота]` с ОТРИЦАТЕЛЬНЫМ вылетом («2,81" против 3,25"») —
+            # ложная тревога, по которой сессия раздела резала бы текст,
+            # который влезает.
+            b.WARNINGS.append(
+                f"[кегль] {tag}: тело опущено до пола {pr.FLOOR:.1f} пт не "
+                f"высотой, а таблицей — её столбцам при большем кегле не "
+                f"хватает ширины; само тело занимает {over:.2f}\" из "
+                f"{h:.2f}\"")
     elif f < pr.READABLE:
         b.WARNINGS.append(
             f"[кегль] {tag}: тело ужалось до {f:.1f} пт "
@@ -618,6 +715,660 @@ def two_columns(s, blocks, x, y, w, h, tag):
     flow(s, blocks[:i], x, y, cw, f, f"{tag}/лев")
     flow(s, blocks[i:], x + cw + COL_GAP, y, cw, f, f"{tag}/прав")
     b.rect(s, x + cw + COL_GAP / 2 - 0.005, y, 0.01, h, b.OUTLINE)
+
+
+# ============================================================
+# ГИПЕРССЫЛКИ: источник в подвале и ссылки в заметках — живые
+# ============================================================
+# Правило владельца, названное им забытым (разбор 2026-10-08): «В заметках
+# нигде нет гиперссылок, и на слайдах источники просто текст, а должна быть
+# гиперссылка для перехода. Это общее правило, оно у тебя уже было, я не
+# понимаю, почему ты его игнорируешь».
+#
+# Что здесь делается. URL в поле `source` и URL в заметках лектора
+# становятся НАСТОЯЩЕЙ гиперссылкой PPTX — `<a:hlinkClick r:id="…"/>` на
+# внешнее отношение в `slideN.xml.rels` / `notesSlideN.xml.rels`, а не
+# подчёркнутым синим текстом. Проверяется распаковкой готового файла.
+#
+# Якорем становится ОСМЫСЛЕННАЯ часть, а не голый адрес: «Deere, 2023 —
+# https://…» даёт в подвале «Deere, 2023» со ссылкой, а сам адрес из
+# видимой строки убирается. Семьдесят знаков адреса подвал не держит: он
+# ужимает кегль всей строки до нечитаемого и съедает место у подписи кадра.
+# Голый URL без названия сокращается до домена с началом пути.
+#
+# Разметка `[название](адрес)` понимается и в `source`, и в заметках. В
+# заметках адрес на месте НЕ убирается: заметки идут на сайт курса, там
+# адрес — часть читаемого текста.
+_URL = re.compile(r"(?:https?://|www\.)[^\s<>\"«»'()\[\]]+", re.I)
+_MDLINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
+_URL_TAIL = ".,;:!?…»\"'"
+
+LINKS = Counter()                       # сколько ссылок реально поставлено
+PRIM = Counter()                        # сколько примитивов нарисовано
+
+
+def _abs_url(u):
+    u = u.rstrip(_URL_TAIL)
+    low = u.lower()
+    return u if low.startswith(("http://", "https://")) else "https://" + u
+
+
+def short_url(u, lim=52):
+    """Адрес без схемы и `www.`, обрезанный: для якоря, которому нечем быть,
+    кроме самого адреса."""
+    t = re.sub(r"^https?://", "", u).rstrip("/")
+    t = re.sub(r"^www\.", "", t)
+    return t if len(t) <= lim else t[:lim - 1] + "…"
+
+
+def _bare_parts(text):
+    """Кусок текста → [(видимое, адрес или None), …] по голым URL."""
+    out, pos = [], 0
+    for m in _URL.finditer(text):
+        raw = m.group(0).rstrip(_URL_TAIL)
+        if m.start() > pos:
+            out.append((text[pos:m.start()], None))
+        out.append((raw, _abs_url(raw)))
+        pos = m.start() + len(raw)
+    if pos < len(text):
+        out.append((text[pos:], None))
+    return out
+
+
+def link_parts(text):
+    """Строка → [(видимый текст, адрес или None), …], ссылки на своих местах.
+
+    Понимается и `[название](адрес)`, и голый адрес. Это разбор ЗАМЕТОК:
+    адрес остаётся виден, потому что заметки читают как текст."""
+    out, pos = [], 0
+    for m in _MDLINK.finditer(text):
+        if m.start() > pos:
+            out += _bare_parts(text[pos:m.start()])
+        out.append((m.group(1), _abs_url(m.group(2))))
+        pos = m.end()
+    if pos < len(text):
+        out += _bare_parts(text[pos:])
+    return [p for p in out if p[0]]
+
+
+def _seg_parts(seg):
+    """Одна работа из поля `source` → прогоны подвала.
+
+    Голый адрес из видимой строки УБИРАЕТСЯ, ссылкой становится название
+    работы перед ним. Названия нет вовсе — якорем идёт сокращённый адрес."""
+    if _MDLINK.search(seg):
+        return link_parts(seg)
+    urls = [_abs_url(m.group(0)) for m in _URL.finditer(seg)]
+    if not urls:
+        return [(seg, None)]
+    vis = re.sub(r"\s{2,}", " ", _URL.sub("", seg))
+    vis = re.sub(r"\s*[—–-]\s*$", "", vis).strip(" ,;:·—–")
+    if not vis:
+        return [(short_url(urls[0]), urls[0])]
+    out = [(vis, urls[0])]
+    for u in urls[1:]:                  # у работы названо несколько адресов
+        out += [(" · ", None), (short_url(u, 34), u)]
+    return out
+
+
+def source_parts(src):
+    """Поле `source` целиком → прогоны подвала. Работы разделены « · »,
+    у каждой свой адрес и свой якорь."""
+    out = []
+    for i, seg in enumerate(src.split(" · ")):
+        if i:
+            out.append((" · ", None))
+        out += _seg_parts(seg)
+    return [p for p in out if p[0]]
+
+
+def apply_links(tb, runs, tag=""):
+    """Поставить гиперссылки на прогоны уже созданной надписи.
+
+    `b.text_runs` создаёт по одному прогону на каждый словарь и в том же
+    порядке — значит, плоская череда прогонов рамки совпадает с чередой
+    словарей. Совпадение ПРОВЕРЯЕТСЯ: не совпало — предупреждение, а не
+    молча расставленные не туда ссылки."""
+    rr = [r for p in tb.text_frame.paragraphs for r in p.runs]
+    if len(rr) != len(runs):
+        b.WARNINGS.append(f"[ссылка] {tag}: прогонов {len(rr)} при "
+                          f"{len(runs)} словарях — ссылки не поставлены")
+        return 0
+    n = 0
+    for r, cfg in zip(rr, runs):
+        if cfg.get("underline"):
+            r.font.underline = True
+        u = cfg.get("url")
+        if u:
+            r.hyperlink.address = u
+            n += 1
+    return n
+
+
+def notes_with_links(slide, text):
+    """Заметки лектора с ЖИВЫМИ ссылками вместо текста адреса.
+
+    Заменяет `b.speaker_notes`: та кладёт заметки одной строкой в `.text`, а
+    у строки нет прогонов, на которые можно поставить ссылку. Абзацы здесь
+    сохраняются ровно те же, что в файле слайда."""
+    tf = slide.notes_slide.notes_text_frame
+    tf.text = ""
+    n = 0
+    for i, ln in enumerate((text or "").split("\n")):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        for seg, url in (link_parts(ln) or [(ln, None)]):
+            r = p.add_run()
+            r.text = seg
+            if url:
+                r.hyperlink.address = url
+                r.font.underline = True
+                r.font.color.rgb = b.MID
+                n += 1
+    LINKS["заметки"] += n
+    return n
+
+
+SRC_URL = set()                         # слайды, у которых в `source` адрес
+SRC_PLAIN = set()                       # … и у которых его нет
+
+
+# ============================================================
+# ПОЛОСА ПЛАШЕК `blocks:` — цифры отдельными блочками
+# ============================================================
+# Владелец, разбор 2026-10-08: «чтобы прям отдельными блочками были цифры:
+# было, стало, к чему привело — потому что сейчас надо из текста всё это
+# выискивать, это ужасно».
+#
+# Контракт фронтматтера:
+#
+#   blocks:
+#     - label: Было
+#       value: "5 500 ч"
+#       note: "ручная вычитка, 208 страниц"
+#     - label: Стало
+#       value: "10 500 ч"
+#     - label: Привело к
+#       value: "лишний круг согласования"
+#
+# `note` необязателен. `key: true` помечает плашку с ключевым числом; не
+# помечено ничего — золото уходит ПОСЛЕДНЕЙ плашке, в значении которой есть
+# цифра. В паре «было · стало · привело к» это и есть то число, за которым
+# зал следит, и правило даёт ровно один золотой акцент на полосу.
+#
+# Полоса рисуется в палитре деки тем же мотивом, что рамка кадра: обычная
+# плашка — поверхность `#F4F7FA` с обводкой `#1C7293`, плашка ключевого
+# числа — белая с обводкой Gold `#F0AB00` и золотым значением. Белая
+# подложка под золотом нужна по контрасту: золото на золотом подтоне с
+# задних рядов сливается.
+#
+# Полоса занимает СВОЮ высоту: тело слайда начинается под ней, и его место
+# на эту высоту меньше. Поэтому плашки входят в счёт `[высота]` сами собой —
+# перегруженный плашками слайд ужимает тело и выдаёт предупреждение.
+BL_GAP, BL_PAD = 0.18, 0.16
+BL_MAX = 4                              # плашек в ряд: больше — второй ряд
+BL_LAB_PT = 10.0                        # капитель подписи сверху
+BL_NOTE_PT = 10.5                       # оговорка снизу
+BL_VAL_HI, BL_VAL_LO = 28.0, 13.0       # крупное значение
+BL_VAL_ROWS, BL_NOTE_ROWS = 2, 3
+GAP_PRIM = 0.22                         # просвет между примитивами и телом
+W_SAFE = 0.97                           # запас по ШИРИНЕ при измерении
+# переноса. `b.SAFE` страхует высоту, а ширину не страхует ничто, и на
+# пограничной строке метрика и LibreOffice расходятся на строку: «432 729
+# против 44 840» в плашке 2,15" метрикой укладывается в две строки ровно
+# впритык, а на экране встаёт тремя и наезжает на оговорку снизу (настоящий
+# s38a). Три процента ширины — цена этого расхождения. МЕРИТСЯ по суженной
+# ширине, РИСУЕТСЯ по полной: запас нужен решению «сколько строк», а не
+# самой надписи.
+
+
+def plates_of(md):
+    """Поле `blocks` → перечень плашек. Чужая форма поля не роняет сборку:
+    она называется предупреждением `[плашки]` и слайд собирается без полосы."""
+    raw = md.meta.get("blocks")
+    if raw in (None, "", [], {}):
+        return []
+    if not isinstance(raw, list):
+        b.WARNINGS.append(f"[плашки] {md.sid}: поле `blocks` — "
+                          f"{type(raw).__name__}, а должно быть списком")
+        return []
+    out = []
+    for i, it in enumerate(raw):
+        if not isinstance(it, dict):
+            b.WARNINGS.append(f"[плашки] {md.sid}: плашка {i + 1} не "
+                              "пара label/value")
+            continue
+        val = it.get("value")
+        p = {"label": str(it.get("label") or "").strip(),
+             "value": "" if val is None else str(val).strip(),
+             "note": str(it.get("note") or "").strip(),
+             "key": bool(it.get("key"))}
+        if not (p["label"] or p["value"]):
+            b.WARNINGS.append(f"[плашки] {md.sid}: плашка {i + 1} пуста")
+            continue
+        out.append(p)
+    if len(out) > BL_MAX:
+        b.WARNINGS.append(
+            f"[плашки] {md.sid}: плашек {len(out)} — в ряд встаёт не больше "
+            f"{BL_MAX}, остальные уходят во второй ряд и забирают у тела "
+            "ещё одну высоту полосы")
+    return out
+
+
+def prim_unsupported(md, kind):
+    """Примитив объявлен на слайде, который его не рисует. Молчать нельзя:
+    сессия раздела написала бы полосу плашек и не узнала, что её нет."""
+    for f, tagname in (("blocks", "плашки"), ("scheme", "схема")):
+        if md.meta.get(f):
+            b.WARNINGS.append(
+                f"[{tagname}] {md.sid}: поле `{f}` объявлено на слайде типа "
+                f"«{kind}» — полоса плашек и схема рисуются только на "
+                "содержательных слайдах (assertion_visual · case · norm · "
+                "summary)")
+
+
+def plate_gold(plates):
+    """Какие плашки несут ключевое число. Явное `key: true` — приоритет."""
+    keyed = {i for i, p in enumerate(plates) if p["key"]}
+    if keyed:
+        return keyed
+    nums = [i for i, p in enumerate(plates) if re.search(r"\d", p["value"])]
+    return {nums[-1]} if nums else set()
+
+
+def _plate_rows(plates):
+    return [plates[i:i + BL_MAX] for i in range(0, len(plates), BL_MAX)]
+
+
+def _plate_w(row, w):
+    return (w - BL_GAP * (len(row) - 1)) / len(row)
+
+
+def _val_fit(val, iw):
+    """Кегль значения и ЧИСЛО СТРОК, которое оно на деле займёт.
+
+    Кегль — наибольший, при котором значение укладывается в две строки И ни
+    одно его слово не шире плашки. Второе условие такое же, как у столбца
+    таблицы: перенос идёт по пробелам, и слово шире места LibreOffice рвёт
+    посреди корня — на настоящем s38a так вышло «податливо/сть».
+
+    Строки возвращаются НАСТОЯЩИЕ, а не обрезанные по пределу: значение,
+    которому и на нижнем кегле нужно три строки, обязано получить высоту под
+    три. Зажатое по пределу оно наезжало на оговорку снизу — тот же s38a,
+    «432 729 против 44 840» поверх своей же подписи."""
+    iw = max(0.3, iw * W_SAFE)
+    f = BL_VAL_HI
+    while f > BL_VAL_LO:
+        if (b.n_lines(val, f, iw, True) <= BL_VAL_ROWS
+                and b.text_w(max(val.split(), key=lambda x: len(x),
+                                 default=""), f, True) <= iw * 72.0):
+            break
+        f -= 0.5
+    return f, b.n_lines(val, f, iw, True)
+
+
+def _line_h(size, ls=1.10):
+    return size * ls * b.LH / 72.0 * b.SAFE
+
+
+def _lab_rows(p, iw):
+    """Строк под капитель подписи. Длинная подпись («ESO против решения
+    вручную») в плашку одной строкой не влезает, а высота, посчитанная по
+    одной строке, даёт наезд на значение — поймано на настоящем s38a."""
+    return b.n_lines(p["label"].upper(), BL_LAB_PT, max(0.3, iw * W_SAFE),
+                     True)
+
+
+def plate_h(p, pw):
+    """Высота одной плашки по её собственному содержимому."""
+    iw = pw - 2 * BL_PAD
+    h = 2 * BL_PAD
+    if p["label"]:
+        h += _lab_rows(p, iw) * _line_h(BL_LAB_PT, 1.08) + 0.05
+    if p["value"]:
+        f, rows = _val_fit(p["value"], iw)
+        h += rows * _line_h(f, 1.06)
+    if p["note"]:
+        h += 0.07 + b.n_lines(p["note"], BL_NOTE_PT, max(0.3, iw * W_SAFE)) \
+            * _line_h(BL_NOTE_PT, 1.14)
+    return h
+
+
+def plates_h(plates, w):
+    """Высота всей полосы — она же то, что полоса отнимает у тела слайда."""
+    rows = _plate_rows(plates)
+    return (sum(max(plate_h(p, _plate_w(r, w)) for p in r) for r in rows)
+            + BL_GAP * (len(rows) - 1))
+
+
+def _draw_plate(s, p, x, y, w, h, gold, tag):
+    b.ocean_box(s, x, y, w, h,
+                fill=b.WHITE if gold else b.SURFACE,
+                stroke=b.GOLD if gold else b.LIGHT,
+                stroke_pt=2.0 if gold else 1.4)
+    iw, cy = w - 2 * BL_PAD, y + BL_PAD
+    if p["label"]:
+        rows = _lab_rows(p, iw)
+        if rows > 2:
+            b.WARNINGS.append(
+                f"[плашки] {tag}: подпись «{p['label']}» заняла {rows} "
+                "строки — она задумана капителью в строку-две, длинное "
+                "место ей в `note`")
+        lh = rows * _line_h(BL_LAB_PT, 1.08)
+        b.text_box(s, x + BL_PAD, cy, iw, lh, p["label"].upper(),
+                   size=BL_LAB_PT, bold=True, color=b.TEAL,
+                   line_spacing=1.08, tag=f"{tag}/подпись")
+        cy += lh + 0.05
+    if p["value"]:
+        f, rows = _val_fit(p["value"], iw)
+        if rows > BL_VAL_ROWS:
+            b.WARNINGS.append(
+                f"[плашки] {tag}: значению «{p['value']}» и на {f:.1f} пт "
+                f"нужно {rows} строки — плашка держит крупное ЧИСЛО, а не "
+                "фразу: длинное в `note` или на отдельную плашку")
+        vh = rows * _line_h(f, 1.06)
+        b.text_box(s, x + BL_PAD, cy, iw, vh, p["value"], size=f, bold=True,
+                   color=b.GOLD if gold else b.DEEP, line_spacing=1.06,
+                   tag=f"{tag}/значение")
+        cy += vh
+    if p["note"]:
+        rows = b.n_lines(p["note"], BL_NOTE_PT, max(0.3, iw * W_SAFE))
+        if rows > BL_NOTE_ROWS:
+            b.WARNINGS.append(
+                f"[плашки] {tag}: оговорка заняла {rows} строки "
+                f"(> {BL_NOTE_ROWS}) — полоса плашек выросла на эту высоту "
+                "за счёт тела слайда")
+        b.text_box(s, x + BL_PAD, cy + 0.07, iw, rows * _line_h(BL_NOTE_PT,
+                                                                1.14),
+                   p["note"], size=BL_NOTE_PT, color=b.SLATE,
+                   line_spacing=1.14, tag=f"{tag}/оговорка")
+
+
+def draw_plates(s, plates, x, y, w, tag):
+    """Горизонтальная полоса плашек. Возвращает занятую высоту."""
+    gold, cy, k = plate_gold(plates), y, 0
+    for r in _plate_rows(plates):
+        pw = _plate_w(r, w)
+        rh = max(plate_h(p, pw) for p in r)
+        cx = x
+        for p in r:
+            _draw_plate(s, p, cx, cy, pw, rh, k in gold,
+                        f"{tag}/плашка{k + 1}")
+            cx += pw + BL_GAP
+            k += 1
+        cy += rh + BL_GAP
+    return cy - y - BL_GAP
+
+
+# ============================================================
+# СХЕМА-КОНВЕЙЕР `scheme:` — порядок работы без полотна текста
+# ============================================================
+# Владелец, разбор 2026-10-08: «две-три таких схемки простых нарисовать
+# наглядных и убрать полотно текста — будет лучше»; «типа текст → модель →
+# …, только не надо вот этот длинный пайплайн».
+#
+# Контракт фронтматтера:
+#
+#   scheme:
+#     caption: "подпись под схемой, необязательна"
+#     rows:
+#       - label: "Без модели"
+#         steps: ["чертёж", "вычитка инженером", "подпись"]
+#       - label: "С моделью"
+#         steps:
+#           - "чертёж"
+#           - {text: "модель отбирает спорное", ai: true}
+#           - "вычитка инженером"
+#
+# Шаг с участием модели выделяется обводкой Gold. Определяется двумя
+# способами, и ЯВНЫЙ сильнее: поле `ai: true` у шага, иначе вхождение
+# «модель» / «нейросет» / «ИИ» / «машинн» в текст шага. Второй способ нужен,
+# чтобы схему можно было написать списком строк, первый — чтобы шаг
+# «инженер проверяет то, что отобрала модель» не считался шагом модели.
+#
+# Больше четырёх шагов в ряду — предупреждение `[схема]`, блокирующее:
+# владелец прямо запретил длинные конвейеры («не надо вот этот длинный
+# пайплайн»).
+#
+# По рядам предел мягче, чем «один-два» из наказа круга, и это осознанное
+# отступление. Запрет владельца был про ДЛИНУ конвейера, а не про число
+# рядов, и первая же настоящая схема (`s02`, карта цикла изделия) разложила
+# семь стадий тремя рядами по 4 · 3 · 3 шага — ни один ряд не длинный, а
+# «один-два» зарубило бы её. Предел поэтому три ряда: четвёртый ряд — это
+# уже тот же длинный конвейер, сложенный вчетверо.
+SCH_LAB_W = 1.70                        # колонка подписи ряда слева
+SCH_LAB_PT = 11.5
+SCH_STEP_HI, SCH_STEP_LO = 13.5, 9.0
+SCH_STEP_ROWS = 3                       # строк текста в боксе шага
+SCH_ARROW_W, SCH_ARROW_H = 0.30, 0.16
+SCH_GAP = 0.09                          # просвет бокс — стрелка
+SCH_ROW_GAP = 0.18
+SCH_CAP_PT = 11.0
+SCH_MAX_STEPS = 4                       # владелец: «не надо длинный пайплайн»
+SCH_MAX_ROWS = 3                        # см. ниже: почему не 2
+SCH_MIN_STEP_W = 0.95                   # уже этого бокс не читается
+# «модел…» без «моделирован…»: стадия цикла «3. Моделирование» — не шаг
+# модели, и золотом её выделять нельзя. Поймано на настоящем s02, где
+# карта цикла изделия получила золотую обводку на стадии расчётов.
+_AI_WORD = re.compile(r"модел(?!иров)|нейросет|нейронн|машинн"
+                      r"|\bии\b|\bai\b", re.I)
+
+
+def scheme_of(md):
+    """Поле `scheme` → разобранная схема или None."""
+    raw = md.meta.get("scheme")
+    if raw in (None, "", [], {}):
+        return None
+    if not isinstance(raw, dict):
+        b.WARNINGS.append(f"[схема] {md.sid}: поле `scheme` — "
+                          f"{type(raw).__name__}, а должно быть "
+                          "caption/rows")
+        return None
+    rr = raw.get("rows")
+    if not isinstance(rr, list) or not rr:
+        b.WARNINGS.append(f"[схема] {md.sid}: в `scheme` нет `rows`")
+        return None
+    rows = []
+    for i, r in enumerate(rr):
+        if not isinstance(r, dict):
+            b.WARNINGS.append(f"[схема] {md.sid}: ряд {i + 1} не "
+                              "label/steps")
+            continue
+        steps = []
+        for st in (r.get("steps") or []):
+            if isinstance(st, dict):
+                t = str(st.get("text") or st.get("step") or "").strip()
+                flag = st.get("ai")
+                ai = bool(flag) if flag is not None else bool(_AI_WORD
+                                                              .search(t))
+            else:
+                t = str(st).strip()
+                ai = bool(_AI_WORD.search(t))
+            if t:
+                steps.append({"text": t, "ai": ai})
+        if not steps:
+            b.WARNINGS.append(f"[схема] {md.sid}: в ряду {i + 1} нет шагов")
+            continue
+        rows.append({"label": str(r.get("label") or "").strip(),
+                     "steps": steps})
+    if not rows:
+        return None
+    sch = {"caption": str(raw.get("caption") or "").strip(), "rows": rows}
+    sch["lab_w"] = SCH_LAB_W if any(r["label"] for r in rows) else 0.0
+    return sch
+
+
+def _step_w(sch, n, w):
+    avail = w - sch["lab_w"] - (0.10 if sch["lab_w"] else 0.0)
+    return (avail - (n - 1) * (SCH_ARROW_W + 2 * SCH_GAP)) / max(n, 1)
+
+
+def _step_iw(sch, r, w):
+    """Ширина ПОД ИЗМЕРЕНИЕ переноса внутри бокса шага — с тем же запасом
+    `W_SAFE`, по той же причине."""
+    return max(0.3, (_step_w(sch, len(r["steps"]), w) - 0.18) * W_SAFE)
+
+
+def _longest(text, f):
+    """Самое широкое СЛОВО шага: перенос идёт по пробелам, и слово шире
+    бокса LibreOffice разорвёт посреди корня. На первой же настоящей схеме
+    так вышло «Прототипировани/е»."""
+    return max(text.split(), key=lambda x: b.text_w(x, f, True), default="")
+
+
+def _step_fits(sch, f, w):
+    for r in sch["rows"]:
+        iw = _step_iw(sch, r, w)
+        for st in r["steps"]:
+            if b.n_lines(st["text"], f, iw, True) > SCH_STEP_ROWS:
+                return False
+            if b.text_w(_longest(st["text"], f), f, True) > iw * 72.0:
+                return False
+    return True
+
+
+def _step_size(sch, w):
+    """Один кегль на все шаги схемы: наибольший, при котором каждый шаг
+    укладывается в свой бокс в три строки И ни одно слово не шире бокса."""
+    f = SCH_STEP_HI
+    while f > SCH_STEP_LO:
+        if _step_fits(sch, f, w):
+            break
+        f -= 0.5
+    return f
+
+
+def _step_box_h(sch, w, f):
+    rows = max(min(SCH_STEP_ROWS,
+                   b.n_lines(st["text"], f,
+                             max(0.3, _step_w(sch, len(r["steps"]), w)
+                                 - 0.18), True))
+               for r in sch["rows"] for st in r["steps"])
+    return max(0.52, rows * _line_h(f, 1.08) + 0.20)
+
+
+def _cap_h(sch, w):
+    if not sch["caption"]:
+        return 0.0
+    return 0.08 + b.n_lines(sch["caption"], SCH_CAP_PT, w) \
+        * _line_h(SCH_CAP_PT, 1.14)
+
+
+def scheme_h(sch, w):
+    """Высота схемы — она же то, что схема отнимает у тела слайда."""
+    bh = _step_box_h(sch, w, _step_size(sch, w))
+    n = len(sch["rows"])
+    return n * bh + SCH_ROW_GAP * (n - 1) + _cap_h(sch, w)
+
+
+def check_scheme(sid, sch, w):
+    """Блокирующие предупреждения `[схема]`: длинный конвейер и тесный бокс."""
+    for i, r in enumerate(sch["rows"]):
+        if len(r["steps"]) > SCH_MAX_STEPS:
+            b.WARNINGS.append(
+                f"[схема] {sid}: в ряду «{r['label'] or i + 1}» "
+                f"{len(r['steps'])} шагов (> {SCH_MAX_STEPS}) — длинный "
+                "конвейер владельцем запрещён: «не надо вот этот длинный "
+                "пайплайн»")
+    if len(sch["rows"]) > SCH_MAX_ROWS:
+        b.WARNINGS.append(
+            f"[схема] {sid}: рядов {len(sch['rows'])} (> {SCH_MAX_ROWS}) — "
+            "схема перестала быть сравнением и стала тем самым длинным "
+            "конвейером, который запрещён")
+    f = _step_size(sch, w)
+    for r in sch["rows"]:
+        iw = _step_iw(sch, r, w)
+        for st in r["steps"]:
+            long = _longest(st["text"], f)
+            if long and b.text_w(long, f, True) > iw * 72.0:
+                b.WARNINGS.append(
+                    f"[схема] {sid}: слову «{long}» нужно "
+                    f"{b.text_w(long, f, True) / 72.0:.2f}\" при {f:.1f} пт, "
+                    f"а бокс шага вышел {iw:.2f}\" — слово будет разорвано "
+                    "переносом посреди корня")
+    narrow = min(_step_w(sch, len(r["steps"]), w) for r in sch["rows"])
+    if narrow < SCH_MIN_STEP_W:
+        b.WARNINGS.append(
+            f"[схема] {sid}: бокс шага вышел {narrow:.2f}\" "
+            f"(< {SCH_MIN_STEP_W:.2f}\") — шагов в ряду или кадра на слайде "
+            "слишком много для этой ширины")
+
+
+def draw_scheme(s, sch, x, y, w, tag):
+    """Схема-конвейер: ряды боксов со стрелками, подпись ряда слева."""
+    f = _step_size(sch, w)
+    bh = _step_box_h(sch, w, f)
+    cy = y
+    for i, r in enumerate(sch["rows"]):
+        if r["label"]:
+            b.text_box(s, x, cy + 0.04, sch["lab_w"] - 0.12, bh - 0.08,
+                       r["label"], size=SCH_LAB_PT, bold=True, color=b.MID,
+                       anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.10,
+                       tag=f"{tag}/ряд{i + 1}")
+        cx = x + sch["lab_w"] + (0.10 if sch["lab_w"] else 0.0)
+        sw = _step_w(sch, len(r["steps"]), w)
+        for j, st in enumerate(r["steps"]):
+            if j:
+                b.arrow_r(s, cx + SCH_GAP, cy + bh / 2 - SCH_ARROW_H / 2,
+                          SCH_ARROW_W, SCH_ARROW_H, b.LIGHT)
+                cx += SCH_ARROW_W + 2 * SCH_GAP
+            b.ocean_box(s, cx, cy, sw, bh,
+                        fill=b.WHITE if st["ai"] else b.SURFACE,
+                        stroke=b.GOLD if st["ai"] else b.LIGHT,
+                        stroke_pt=2.0 if st["ai"] else 1.3)
+            b.text_box(s, cx + 0.09, cy + 0.05, sw - 0.18, bh - 0.10,
+                       st["text"], size=f, bold=st["ai"], color=b.DEEP,
+                       align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
+                       line_spacing=1.08, tag=f"{tag}/шаг{i + 1}.{j + 1}")
+            cx += sw
+        cy += bh + SCH_ROW_GAP
+    cy -= SCH_ROW_GAP
+    ch = _cap_h(sch, w)
+    if ch:
+        b.text_box(s, x, cy + 0.08, w, ch - 0.08, sch["caption"],
+                   size=SCH_CAP_PT, italic=True, color=b.LIGHT,
+                   line_spacing=1.14, tag=f"{tag}/подпись")
+        cy += ch
+    return cy - y
+
+
+# ============================================================
+# `[ссылка]`: URL остался в теле видимого текста
+# ============================================================
+# Владелец просил об этом не менее пяти раз: «убери, пожалуйста, внутри
+# текста ссылки на материалы, они там мешают». Место ссылки — подвал (поле
+# `source`) и заметки; в теле она ломает чтение и ничего не добавляет.
+#
+# Ищется питоновским `re` ПОСТРОЧНО, а не грепом: `ugrep` в этом окружении
+# и молча не находит то, что находит `re` (`notes/mcp-limitations.md`
+# [#223-13]), и вешает cgroup на патологическом шаблоне ([#223-6]).
+_SRC_HINT = ("источник ставится в подвал (поле `source`) или в заметки, "
+             "в теле его быть не должно")
+
+
+def check_body_urls(sid, heading, blocks, caps, plates, sch):
+    texts = [heading or ""]
+    for k, v in blocks:
+        if k == "table":
+            texts += [c for row in v for c in row]
+        else:
+            texts.append(v)
+    texts += [str(c) for c in caps]
+    for p in plates:
+        texts += [p["label"], p["value"], p["note"]]
+    if sch:
+        texts.append(sch["caption"])
+        for r in sch["rows"]:
+            texts.append(r["label"])
+            texts += [st["text"] for st in r["steps"]]
+    found = []
+    for t in texts:
+        for ln in str(t or "").split("\n"):
+            found += [m.group(0) for m in _URL.finditer(ln)]
+    if found:
+        b.WARNINGS.append(
+            f"[ссылка] {sid}: в теле видимого текста {len(found)} "
+            f"URL — {', '.join(short_url(x, 34) for x in found[:2])}"
+            f"{' …' if len(found) > 2 else ''}; " + _SRC_HINT)
 
 
 # ============================================================
@@ -808,16 +1559,27 @@ def media_band(s, fr, caps, y, h, tag):
 
 
 def footer(s, md, spill):
-    """Подвал: подписи, не ушедшие под кадр, и источник из фронтматтера."""
-    parts = []
+    """Подвал: подписи, не ушедшие под кадр, и источник из фронтматтера.
+
+    Источник собирается ПРОГОНАМИ, а не одной строкой: URL внутри него
+    становится настоящей гиперссылкой, а якорем идёт название работы (см.
+    раздел «ГИПЕРССЫЛКИ» выше). Кегль подбирается по той строке, которая
+    в итоге видна, то есть уже без вырезанного адреса."""
+    seq = []
     if spill:
-        parts.append(" · ".join(b.plain(c) for c in spill))
+        seq.append((" · ".join(b.plain(c) for c in spill), None))
     src = str(md.meta.get("source") or "").strip()
-    if SHOW_SOURCE and src and src not in ("—", "-", "none", "None"):
-        parts.append("Источник: " + src)
-    if not parts:
+    real = src and src not in ("—", "-", "none", "None")
+    if real:
+        (SRC_URL if _URL.search(src) else SRC_PLAIN).add(md.sid)
+    if SHOW_SOURCE and real:
+        if seq:
+            seq.append(("   ", None))
+        seq.append(("Источник: ", None))
+        seq += source_parts(src)
+    if not seq:
         return
-    txt = "   ".join(parts)
+    txt = "".join(t for t, _ in seq)
     # Подбор по ЧИСЛУ СТРОК с запасом в одну, а не по оценке высоты.
     # `fit_size` считает высоту по своей же оценке переноса, и на s18b эта
     # оценка ошиблась ровно на строку: подвал в три работы вылез за нижний
@@ -834,8 +1596,12 @@ def footer(s, md, spill):
             f"[подвал] {md.sid}: {len(txt)} знаков в подвале, кегль "
             f"{sz:.1f} пт (< {FOOT_MIN_PT:.1f}) — подпись и источник вместе "
             f"длиннее, чем помещается внизу слайда")
-    b.text_box(s, MARGIN_X, FOOT_Y, FULL_W, FOOT_H, txt, size=sz,
-               italic=True, color=b.SLATE, line_spacing=1.10)
+    runs = [{"text": t, "size": sz, "italic": True,
+             "color": b.LIGHT if u else b.SLATE,
+             "underline": bool(u), "url": u} for t, u in seq]
+    tb = b.text_runs(s, MARGIN_X, FOOT_Y, FULL_W, FOOT_H, runs,
+                     line_spacing=1.10, tag=f"{md.sid}/подвал")
+    LINKS["подвал"] += apply_links(tb, runs, f"{md.sid}/подвал")
 
 
 # ============================================================
@@ -845,7 +1611,7 @@ def footer(s, md, spill):
 def content(p, sid):
     """assertion_visual · case · norm · summary — одна раскладка на всех."""
     md = b.load_slide_md(sid)
-    _, blocks, caps = parse_body(sid)
+    heading, blocks, caps = parse_body(sid)
     s = b.blank(p)
     b.set_bg(s, b.SURFACE if md.meta.get("type") == "summary" else b.WHITE)
     b.title(s, md.title, y=TITLE_Y, h=TITLE_H, x=MARGIN_X, w=FULL_W,
@@ -870,13 +1636,42 @@ def content(p, sid):
                                                      # ширину, которую он
                                                      # освободил
 
+    # Примитивы круга 6 — полоса плашек и схема-конвейер — стоят НАД телом
+    # и забирают его высоту. Поэтому они входят в счёт `[высота]` сами
+    # собой: тело считается уже по остатку, а не по полной высоте холста.
+    plates = plates_of(md)
+    sch = scheme_of(md)
+    check_body_urls(sid, heading, blocks, caps, plates, sch)
+    by, prim = BODY_TOP, 0.0
+    if plates:
+        ph = plates_h(plates, tw)
+        draw_plates(s, plates, MARGIN_X, by, tw, sid)
+        by, prim = by + ph + GAP_PRIM, prim + ph + GAP_PRIM
+        PRIM["слайдов с полосой плашек"] += 1
+        PRIM["плашек"] += len(plates)
+    if sch:
+        check_scheme(sid, sch, tw)
+        sh = scheme_h(sch, tw)
+        draw_scheme(s, sch, MARGIN_X, by, tw, sid)
+        by, prim = by + sh + GAP_PRIM, prim + sh + GAP_PRIM
+        PRIM["слайдов со схемой"] += 1
+        PRIM["рядов схем"] += len(sch["rows"])
+    bh -= prim
+    if blocks and bh < MIN_BODY_H:
+        b.WARNINGS.append(
+            f"[высота] {sid}: плашки и схема заняли {prim:.2f}\" и оставили "
+            f"телу {bh:.2f}\" (< {MIN_BODY_H:.2f}\") — слайд не держит сразу "
+            "и примитивы, и текст: часть текста в заметки или на соседний "
+            "слайд")
+
     if not blocks:
-        b.WARNINGS.append(f"[тело] {sid}: видимого текста нет")
+        if not (plates or sch):
+            b.WARNINGS.append(f"[тело] {sid}: видимого текста нет")
     elif two:
-        two_columns(s, blocks, MARGIN_X, BODY_TOP, tw, bh, sid)
+        two_columns(s, blocks, MARGIN_X, by, tw, bh, sid)
     else:
         size = fit_blocks(blocks, tw, bh, tag=sid)
-        flow(s, blocks, MARGIN_X, BODY_TOP, tw, size, sid)
+        flow(s, blocks, MARGIN_X, by, tw, size, sid)
 
     # `caps` здесь — уже только подписи К КАДРУ: содержательный курсив
     # (строка сетки курса) остался в теле и выведен потоком выше, см.
@@ -892,7 +1687,7 @@ def content(p, sid):
         spill = media_column(s, md, fr, caps, MARGIN_X + tw + GAP_COL,
                              BODY_TOP, MEDIA_W, BODY_H, sid)
     footer(s, md, spill)
-    b.speaker_notes(s, md.notes)
+    notes_with_links(s, md.notes)
     return s
 
 
@@ -900,6 +1695,8 @@ def divider(p, sid):
     """Разделитель раздела: номер и название, смысл стадии, состав раздела."""
     md = b.load_slide_md(sid)
     heading, blocks, caps = parse_body(sid)
+    prim_unsupported(md, "divider")
+    check_body_urls(sid, heading, blocks, caps, [], None)
     s = b.blank(p)
     b.set_bg(s, b.SURFACE)
     head = heading or md.title
@@ -947,14 +1744,16 @@ def divider(p, sid):
                              b.SLIDE_W - MARGIN_X - MEDIA_W, 0.62, MEDIA_W,
                              6.22, sid)
     footer(s, md, spill)
-    b.speaker_notes(s, md.notes)
+    notes_with_links(s, md.notes)
     return s
 
 
 def cover(p, sid):
     """Обложка: название лекции слева, кадр-герой полосой справа."""
     md = b.load_slide_md(sid)
-    _, blocks, caps = parse_body(sid)
+    heading, blocks, caps = parse_body(sid)
+    prim_unsupported(md, "cover")
+    check_body_urls(sid, heading, blocks, caps, [], None)
     s = b.blank(p)
     b.set_bg(s, b.WHITE)
     fr = frames(md)
@@ -985,7 +1784,7 @@ def cover(p, sid):
         b.rect(s, 0.72, 4.20, 0.06, 2.30, b.OUTLINE)
         size = fit_blocks(rest, tw - 0.35, 2.30, tag=f"{sid}/текст", hi=17.5)
         flow(s, rest, 0.98, 4.20, tw - 0.35, size, f"{sid}/текст")
-    b.speaker_notes(s, md.notes)
+    notes_with_links(s, md.notes)
     return s
 
 
@@ -1424,6 +2223,15 @@ def write_report(sids, have, waiting, quiet, notes, broken, npng,
       "слайдах разных разделов. `[кадр-дубль]` — один файл лежит в активах "
       "под двумя именами. `[файлы]` — два файла на один номер слайда, "
       "в деку пошёл один. `[слайд]` — слайд собрать не удалось.\n")
+    A("Заведены кругом 6: `[ссылка]` — **блокирующее**, в теле видимого "
+      "текста остался URL (место ссылки — подвал и заметки; владелец просил "
+      "об этом не менее пяти раз). `[схема]` — **блокирующее**, в ряду "
+      f"схемы больше {SCH_MAX_STEPS} шагов, рядов больше {SCH_MAX_ROWS} или "
+      "бокс шага вышел уже "
+      f"{SCH_MIN_STEP_W:.2f}\". `[плашки]` — полоса плашек описана не тем "
+      "видом, объявлена там, где не рисуется, или плашек больше "
+      f"{BL_MAX} на ряд. `[матрица]` — матрица показана незаполненной (или "
+      "заявлена, а таблицы нет).\n")
     if per_block:
         A("| раздел | предупреждений |")
         A("|---|---|")
@@ -1434,6 +2242,39 @@ def write_report(sids, have, waiting, quiet, notes, broken, npng,
         A("Полный перечень:\n")
         for w in b.WARNINGS:
             A(f"- {w}")
+        A("")
+    A("## Гиперссылки — правило, названное владельцем забытым\n")
+    A("> «В заметках нигде нет гиперссылок, и на слайдах источники просто "
+      "текст, а должна быть гиперссылка для перехода. Это общее правило, оно "
+      "у тебя уже было, я не понимаю, почему ты его игнорируешь.» — разбор "
+      "2026-10-08.\n")
+    A(f"- ссылок поставлено в подвалах: **{LINKS['подвал']}**")
+    A(f"- ссылок поставлено в заметках лектора: **{LINKS['заметки']}**")
+    A(f"- слайдов, у которых в `source` есть адрес: **{len(SRC_URL)}**; "
+      f"источник назван, а адреса нет: **{len(SRC_PLAIN)}**\n")
+    A("Ссылка — настоящая: прогон текста несёт `<a:hlinkClick r:id=\"…\"/>`, "
+      "а отношение с `TargetMode=\"External\"` лежит в "
+      "`ppt/slides/_rels/slideN.xml.rels` (подвал) и "
+      "`ppt/notesSlides/_rels/notesSlideN.xml.rels` (заметки). Проверяется "
+      "распаковкой готового файла, не самоотчётом:\n")
+    A("```sh")
+    A("python3 -c \"import zipfile,re,sys; z=zipfile.ZipFile("
+      "'lec-06-v4.pptx'); "
+      "print(sum(len(re.findall(b'hlinkClick', z.read(n))) "
+      "for n in z.namelist() if n.endswith('.xml')))\"")
+    A("```\n")
+    if SRC_PLAIN:
+        A("Слайды, где источник назван текстом без адреса — ссылке неоткуда "
+          "взяться, адрес добавляют сессии разделов в поле `source`:\n")
+        A(", ".join(f"`{s}`" for s in sorted(SRC_PLAIN, key=sid_key)) + "\n")
+    A("## Плашки и схемы — примитивы круга 6\n")
+    if not PRIM:
+        A("Ни одного слайда с полосой плашек или схемой-конвейером пока нет: "
+          "поля `blocks` и `scheme` во фронтматтере не встретились. Сборщик "
+          "их понимает — контракт в `slides-v4/README.md`.\n")
+    else:
+        for k, v in sorted(PRIM.items()):
+            A(f"- {k}: **{v}**")
         A("")
     A("## Слайды, ждущие кадра — задание волне добычи\n")
     A(f"**{len(waiting)}** слайдов. На экране об этом НЕТ НИ СЛОВА: тело "
@@ -1530,9 +2371,10 @@ def write_report(sids, have, waiting, quiet, notes, broken, npng,
       "подвал на всю ширину слайда: место кадра важнее.\n")
     A("## Чем эта сборка проще настоящей\n")
     A("1. Раскладка одна на все содержательные слайды: заголовок, золотая "
-      "черта, тело одним потоком, кадр справа или полосой под текстом, "
-      "подвал с источником. Карточек, чипов, стрелок, иконок и числовых "
-      "плиток нет.")
+      "черта, полоса плашек и схема-конвейер (если слайд их объявил), тело "
+      "одним потоком, кадр справа или полосой под текстом, подвал с "
+      "источником. Карточек, чипов и иконок нет; плитки чисел и стрелки "
+      "живут ровно внутри примитивов `blocks` и `scheme`.")
     A("2. Кегль один на всё тело слайда — наибольший, при котором тело "
       "влезает. Единственное послабление — таблица: она на полпункта "
       "мельче тела, а если при этом кегле столбец оказывается уже самого "
@@ -1576,6 +2418,13 @@ def main():
         print("\n!!! ОТСУТСТВУЮЩЕЕ МЕДИА:")
         for m in b.MISSING_MEDIA:
             print("   ", m)
+
+    print(f"ссылок: подвал {LINKS['подвал']} · заметки "
+          f"{LINKS['заметки']} · `source` с адресом {len(SRC_URL)} из "
+          f"{len(SRC_URL) + len(SRC_PLAIN)}")
+    if PRIM:
+        print("примитивы: "
+              + " · ".join(f"{k} {v}" for k, v in sorted(PRIM.items())))
 
     kinds = Counter(w.split("]")[0] + "]" for w in b.WARNINGS)
     print(f"\nпредупреждения раскладки ({len(b.WARNINGS)}): "

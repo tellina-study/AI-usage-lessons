@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "easy",
+    "model": "google/gemini-3.1-flash-image",
+    "wall_s": 8.83,
+    "how_saved": "b64_json",
+    "saved_path": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-case3-experiment-0c8e774a/library/seminars/sem-13/stend/zamery-3/raw/b_easy_google_gemini-3.1-flash-image.png",
+    "raw_response_keys": [
+      "created",
+      "data",
+      "usage"
+    ]
+  },
+  {
+    "kind": "easy",
+    "model": "openai/gpt-5.4-image-2",
+    "wall_s": 12.89,
+    "how_saved": "b64_json",
+    "saved_path": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-case3-experiment-0c8e774a/library/seminars/sem-13/stend/zamery-3/raw/b_easy_openai_gpt-5.4-image-2.png",
+    "raw_response_keys": [
+      "created",
+      "data",
+      "usage"
+    ]
+  },
+  {
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "wall_s": 8.79,
+    "how_saved": "b64_json",
+    "saved_path": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-case3-experiment-0c8e774a/library/seminars/sem-13/stend/zamery-3/raw/b_hard_google_gemini-3.1-flash-image.png",
+    "raw_response_keys": [
+      "created",
+      "data",
+      "usage"
+    ]
+  }
+]

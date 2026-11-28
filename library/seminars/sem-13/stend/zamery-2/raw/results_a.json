@@ -1,0 +1,432 @@
+{
+  "a-gemini3pro-light-01": {
+    "variant": "A",
+    "tag": "light-01",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.137754,
+    "wall_s": 17.41,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.17848714192708334,
+    "frac_changed_outside": 0.07974238309913616,
+    "frac_changed_inside": 0.7041695906432749,
+    "ssim": 0.943622640747568,
+    "file": "raw/results/a-gemini3pro-light-01.jpg"
+  },
+  "a-gemini31flash-light-01": {
+    "variant": "A",
+    "tag": "light-01",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677785,
+    "wall_s": 9.53,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.16963704427083334,
+    "frac_changed_outside": 0.06823464536482912,
+    "frac_changed_inside": 0.7094678362573099,
+    "ssim": 0.9439324728926266,
+    "file": "raw/results/a-gemini31flash-light-01.jpg"
+  },
+  "a-gpt54img2-light-01": {
+    "variant": "A",
+    "tag": "light-01",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012662,
+    "wall_s": 19.46,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.19038714784564395,
+    "frac_changed_outside": 0.08526447145254981,
+    "frac_changed_inside": 0.7500233918128655,
+    "ssim": 0.9399285885693616,
+    "file": "raw/results/a-gpt54img2-light-01.jpg"
+  },
+  "a-gemini3pro-light-02": {
+    "variant": "A",
+    "tag": "light-02",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138372,
+    "wall_s": 18.23,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.057888146602746215,
+    "frac_changed_outside": 0.010070272170676912,
+    "frac_changed_inside": 0.35850404312668466,
+    "ssim": 0.9343281711947333,
+    "file": "raw/results/a-gemini3pro-light-02.jpg"
+  },
+  "a-gemini31flash-light-02": {
+    "variant": "A",
+    "tag": "light-02",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067774,
+    "wall_s": 9.59,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.07070090553977272,
+    "frac_changed_outside": 0.02736498653724125,
+    "frac_changed_inside": 0.3431401617250674,
+    "ssim": 0.9204604400562689,
+    "file": "raw/results/a-gemini31flash-light-02.jpg"
+  },
+  "a-gpt54img2-light-02": {
+    "variant": "A",
+    "tag": "light-02",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012598,
+    "wall_s": 11.6,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.06252404415246213,
+    "frac_changed_outside": 0.014834759642593768,
+    "frac_changed_inside": 0.36233153638814014,
+    "ssim": 0.9029716862088782,
+    "file": "raw/results/a-gpt54img2-light-02.jpg"
+  },
+  "a-gemini3pro-light-03": {
+    "variant": "A",
+    "tag": "light-03",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.137958,
+    "wall_s": 18.5,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.09296486594460228,
+    "frac_changed_outside": 0.01638603243746519,
+    "frac_changed_inside": 0.7122521008403362,
+    "ssim": 0.9345262292119156,
+    "file": "raw/results/a-gemini3pro-light-03.jpg"
+  },
+  "a-gemini31flash-light-03": {
+    "variant": "A",
+    "tag": "light-03",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677725,
+    "wall_s": 9.35,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10450975822679924,
+    "frac_changed_outside": 0.024844546232947885,
+    "frac_changed_inside": 0.7487563025210084,
+    "ssim": 0.9312643249325679,
+    "file": "raw/results/a-gemini31flash-light-03.jpg"
+  },
+  "a-gpt54img2-light-03": {
+    "variant": "A",
+    "tag": "light-03",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.023284,
+    "wall_s": 16.15,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.19203232273910986,
+    "frac_changed_outside": 0.11745488099889437,
+    "frac_changed_inside": 0.7951344537815126,
+    "ssim": 0.8583047933743815,
+    "file": "raw/results/a-gpt54img2-light-03.jpg"
+  },
+  "a-gemini3pro-light-04": {
+    "variant": "A",
+    "tag": "light-04",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138706,
+    "wall_s": 18.4,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.214324951171875,
+    "frac_changed_outside": 0.014676604703931579,
+    "frac_changed_inside": 0.6350459770114942,
+    "ssim": 0.8809570586278123,
+    "file": "raw/results/a-gemini3pro-light-04.jpg"
+  },
+  "a-gemini31flash-light-04": {
+    "variant": "A",
+    "tag": "light-04",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677735,
+    "wall_s": 10.64,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.21500743519176135,
+    "frac_changed_outside": 0.014792512108914779,
+    "frac_changed_inside": 0.6369224137931034,
+    "ssim": 0.9024145653231804,
+    "file": "raw/results/a-gemini31flash-light-04.jpg"
+  },
+  "a-gpt54img2-light-04": {
+    "variant": "A",
+    "tag": "light-04",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012582,
+    "wall_s": 11.52,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.22544167258522727,
+    "frac_changed_outside": 0.015834315137234368,
+    "frac_changed_inside": 0.6671494252873563,
+    "ssim": 0.8330722349074374,
+    "file": "raw/results/a-gpt54img2-light-04.jpg"
+  },
+  "a-gemini3pro-light-05": {
+    "variant": "A",
+    "tag": "light-05",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.137776,
+    "wall_s": 17.52,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.11256917317708333,
+    "frac_changed_outside": 0.02931941045157473,
+    "frac_changed_inside": 0.5056243386243386,
+    "ssim": 0.9537336377712964,
+    "file": "raw/results/a-gemini3pro-light-05.jpg"
+  },
+  "a-gemini31flash-light-05": {
+    "variant": "A",
+    "tag": "light-05",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067772,
+    "wall_s": 11.48,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.11970566258285985,
+    "frac_changed_outside": 0.03627524811059412,
+    "frac_changed_inside": 0.5136137566137566,
+    "ssim": 0.9389984043138563,
+    "file": "raw/results/a-gemini31flash-light-05.jpg"
+  },
+  "a-gpt54img2-light-05": {
+    "variant": "A",
+    "tag": "light-05",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.023268,
+    "wall_s": 16.4,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.22517626213304925,
+    "frac_changed_outside": 0.14475919600512807,
+    "frac_changed_inside": 0.6048571428571429,
+    "ssim": 0.7977931119459727,
+    "file": "raw/results/a-gpt54img2-light-05.jpg"
+  },
+  "a-gemini3pro-hard-01": {
+    "variant": "A",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138034,
+    "wall_s": 18.66,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10389385801373106,
+    "frac_changed_outside": 0.07975996200311769,
+    "frac_changed_inside": 0.35160416666666666,
+    "ssim": 0.968667309639235,
+    "file": "raw/results/a-gemini3pro-hard-01.jpg"
+  },
+  "a-gemini31flash-hard-01": {
+    "variant": "A",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0678875,
+    "wall_s": 11.84,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10194998076467802,
+    "frac_changed_outside": 0.07782865679397247,
+    "frac_changed_inside": 0.34953125,
+    "ssim": 0.973678835654107,
+    "file": "raw/results/a-gemini31flash-hard-01.jpg"
+  },
+  "a-gpt54img2-hard-01": {
+    "error": "[edit-a-gpt54img2-hard-01] неожиданная форма ответа шлюза: {\"exec_id\": \"13539\", \"node_ms\": 560, \"wall_s\": 1.32, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.32}"
+  },
+  "a-gemini3pro-hard-02": {
+    "error": "[edit-a-gemini3pro-hard-02] неожиданная форма ответа шлюза: {\"exec_id\": \"13540\", \"node_ms\": 247, \"wall_s\": 1.29, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.29}"
+  },
+  "a-gemini31flash-hard-02": {
+    "error": "[edit-a-gemini31flash-hard-02] неожиданная форма ответа шлюза: {\"exec_id\": \"13541\", \"node_ms\": 273, \"wall_s\": 1.3, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.3}"
+  },
+  "a-gpt54img2-hard-02": {
+    "error": "[edit-a-gpt54img2-hard-02] неожиданная форма ответа шлюза: {\"exec_id\": \"13542\", \"node_ms\": 330, \"wall_s\": 1.31, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.31}"
+  },
+  "a-gemini3pro-hard-03": {
+    "error": "[edit-a-gemini3pro-hard-03] неожиданная форма ответа шлюза: {\"exec_id\": \"13543\", \"node_ms\": 516, \"wall_s\": 1.32, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.32}"
+  },
+  "a-gemini31flash-hard-03": {
+    "error": "[edit-a-gemini31flash-hard-03] неожиданная форма ответа шлюза: {\"exec_id\": \"13544\", \"node_ms\": 684, \"wall_s\": 1.33, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.33}"
+  },
+  "a-gpt54img2-hard-03": {
+    "error": "[edit-a-gpt54img2-hard-03] неожиданная форма ответа шлюза: {\"exec_id\": \"13545\", \"node_ms\": 464, \"wall_s\": 1.32, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.32}"
+  },
+  "a-gemini3pro-hard-04": {
+    "error": "[edit-a-gemini3pro-hard-04] неожиданная форма ответа шлюза: {\"exec_id\": \"13546\", \"node_ms\": 964, \"wall_s\": 1.31, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.31}"
+  },
+  "a-gemini31flash-hard-04": {
+    "error": "[edit-a-gemini31flash-hard-04] неожиданная форма ответа шлюза: {\"exec_id\": \"13547\", \"node_ms\": 1278, \"wall_s\": 2.47, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 2.47}"
+  },
+  "a-gpt54img2-hard-04": {
+    "error": "[edit-a-gpt54img2-hard-04] неожиданная форма ответа шлюза: {\"exec_id\": \"13548\", \"node_ms\": 1135, \"wall_s\": 2.47, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 2.47}"
+  },
+  "a-gemini3pro-hard-05": {
+    "error": "[edit-a-gemini3pro-hard-05] неожиданная форма ответа шлюза: {\"exec_id\": \"13549\", \"node_ms\": 972, \"wall_s\": 2.48, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 2.48}"
+  },
+  "a-gemini31flash-hard-05": {
+    "error": "[edit-a-gemini31flash-hard-05] неожиданная форма ответа шлюза: {\"exec_id\": \"13550\", \"node_ms\": 690, \"wall_s\": 1.33, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.33}"
+  },
+  "a-gpt54img2-hard-05": {
+    "error": "[edit-a-gpt54img2-hard-05] неожиданная форма ответа шлюза: {\"exec_id\": \"13551\", \"node_ms\": 1009, \"wall_s\": 1.39, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.39}"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "c-operation-light-01": {
+    "variant": "C",
+    "tag": "light-01",
+    "kind": "light",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 2.711,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.13392038056344696,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.8468654970760234,
+    "ssim": 0.9656615038606813,
+    "file": "raw/results/c-operation-light-01.jpg"
+  },
+  "c-operation-light-02": {
+    "variant": "C",
+    "tag": "light-02",
+    "kind": "light",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 3.74,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.1372366240530303,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 1.0,
+    "ssim": 0.8878790305915899,
+    "file": "raw/results/c-operation-light-02.jpg"
+  },
+  "c-operation-light-03": {
+    "variant": "C",
+    "tag": "light-03",
+    "kind": "light",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 2.999,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10950076941287878,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.9950252100840337,
+    "ssim": 0.9543107181131877,
+    "file": "raw/results/c-operation-light-03.jpg"
+  },
+  "c-operation-light-04": {
+    "variant": "C",
+    "tag": "light-04",
+    "kind": "light",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 3.955,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.32145829634232953,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.9988706896551725,
+    "ssim": 0.7836542931799584,
+    "file": "raw/results/c-operation-light-04.jpg"
+  },
+  "c-operation-light-05": {
+    "variant": "C",
+    "tag": "light-05",
+    "kind": "light",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 3.865,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.09615071614583333,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.5501164021164021,
+    "ssim": 0.9959564607409471,
+    "file": "raw/results/c-operation-light-05.jpg"
+  },
+  "c-operation-hard-01": {
+    "variant": "C",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 2.822,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.08462986801609848,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.9532708333333333,
+    "ssim": 0.9838767834694123,
+    "file": "raw/results/c-operation-hard-01.jpg"
+  },
+  "c-operation-hard-02": {
+    "variant": "C",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 2.638,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.005612460049715909,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.42589473684210527,
+    "ssim": 0.9998515748563577,
+    "file": "raw/results/c-operation-hard-02.jpg"
+  },
+  "c-operation-hard-03": {
+    "variant": "C",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 2.754,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.07987652402935606,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.853498023715415,
+    "ssim": 0.9971129678248256,
+    "file": "raw/results/c-operation-hard-03.jpg"
+  },
+  "c-operation-hard-04": {
+    "variant": "C",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 2.563,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.030844948508522728,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.9926785714285714,
+    "ssim": 0.9976081681353492,
+    "file": "raw/results/c-operation-hard-04.jpg"
+  },
+  "c-operation-hard-05": {
+    "variant": "C",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": null,
+    "tool": "n8n Edit Image (crop+composite) + local HSV/fill (Pillow/numpy)",
+    "cost": 0.0,
+    "wall_s": 2.033,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.013376871744791666,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.8766666666666667,
+    "ssim": 0.9990083740399636,
+    "file": "raw/results/c-operation-hard-05.jpg"
+  }
+}

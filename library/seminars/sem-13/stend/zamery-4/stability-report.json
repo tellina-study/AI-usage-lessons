@@ -1,0 +1,112 @@
+{
+  "stable": 67,
+  "unstable": 13,
+  "total": 80,
+  "unstable_on_correct": 11,
+  "unstable_cases": [
+    {
+      "judge": "openai/gpt-4o-mini",
+      "mode": "ref",
+      "pair": "e1",
+      "variant": "correct",
+      "rep1": "no_error",
+      "rep2": "error"
+    },
+    {
+      "judge": "openai/gpt-4o-mini",
+      "mode": "blind",
+      "pair": "e1",
+      "variant": "correct",
+      "rep1": "no_error",
+      "rep2": "error"
+    },
+    {
+      "judge": "google/gemini-3-pro-image",
+      "mode": "blind",
+      "pair": "e2",
+      "variant": "correct",
+      "rep1": "no_error",
+      "rep2": "error"
+    },
+    {
+      "judge": "openai/gpt-4o-mini",
+      "mode": "ref",
+      "pair": "e4",
+      "variant": "correct",
+      "rep1": "error",
+      "rep2": "no_error"
+    },
+    {
+      "judge": "google/gemini-3-pro-image",
+      "mode": "blind",
+      "pair": "e4",
+      "variant": "correct",
+      "rep1": "error",
+      "rep2": "no_error"
+    },
+    {
+      "judge": "google/gemini-3-pro-image",
+      "mode": "ref",
+      "pair": "e4",
+      "variant": "broken",
+      "rep1": "error",
+      "rep2": "no_error"
+    },
+    {
+      "judge": "openai/gpt-4o-mini",
+      "mode": "ref",
+      "pair": "e5",
+      "variant": "correct",
+      "rep1": "no_error",
+      "rep2": "error"
+    },
+    {
+      "judge": "google/gemini-3-pro-image",
+      "mode": "ref",
+      "pair": "e5",
+      "variant": "correct",
+      "rep1": "error",
+      "rep2": "no_error"
+    },
+    {
+      "judge": "google/gemini-3-pro-image",
+      "mode": "blind",
+      "pair": "e5",
+      "variant": "correct",
+      "rep1": "error",
+      "rep2": "no_error"
+    },
+    {
+      "judge": "openai/gpt-4o-mini",
+      "mode": "blind",
+      "pair": "h3",
+      "variant": "correct",
+      "rep1": "no_error",
+      "rep2": "error"
+    },
+    {
+      "judge": "google/gemini-3-pro-image",
+      "mode": "blind",
+      "pair": "h3",
+      "variant": "correct",
+      "rep1": "no_error",
+      "rep2": "error"
+    },
+    {
+      "judge": "openai/gpt-4o-mini",
+      "mode": "ref",
+      "pair": "h4",
+      "variant": "correct",
+      "rep1": "no_error",
+      "rep2": "error"
+    },
+    {
+      "judge": "openai/gpt-4o-mini",
+      "mode": "blind",
+      "pair": "h4",
+      "variant": "broken",
+      "rep1": "error",
+      "rep2": "no_error"
+    }
+  ]
+}

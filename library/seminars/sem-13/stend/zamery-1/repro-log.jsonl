@@ -1,0 +1,6 @@
+{"idx": 1, "bucket": "easy", "fio": "Ivanov A.", "run": 2, "cost": 0.141344, "wall_s": 20.65, "path": "raw/repro-01-run2.png", "ok": true}
+{"idx": 1, "bucket": "easy", "fio": "Ivanov A.", "run": 3, "cost": 0.138092, "wall_s": 18.4, "path": "raw/repro-01-run3.png", "ok": true}
+{"idx": 11, "bucket": "hard", "fio": "Королёва-Вишневецкая А. С.", "run": 2, "cost": 0.139804, "wall_s": 19.7, "path": "raw/repro-11-run2.png", "ok": true}
+{"idx": 11, "bucket": "hard", "fio": "Королёва-Вишневецкая А. С.", "run": 3, "cost": 0.138088, "wall_s": 18.38, "path": "raw/repro-11-run3.png", "ok": true}
+{"idx": 12, "bucket": "hard", "fio": "Ёлкина-Прозоровская М. В.", "run": 2, "cost": 0.138602, "wall_s": 19.6, "path": "raw/repro-12-run2.png", "ok": true}
+{"idx": 12, "bucket": "hard", "fio": "Ёлкина-Прозоровская М. В.", "run": 3, "cost": 0.139106, "wall_s": 18.36, "path": "raw/repro-12-run3.png", "ok": true}

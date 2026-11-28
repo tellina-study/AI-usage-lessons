@@ -1,0 +1,182 @@
+[
+  {
+    "idx": 1,
+    "bucket": "easy",
+    "fio": "Ivanov A.",
+    "number": "СЕМ13-001",
+    "path": "raw/b-01.png",
+    "wall_s": 0.0559,
+    "cost": 0.0
+  },
+  {
+    "idx": 2,
+    "bucket": "easy",
+    "fio": "Smith J.",
+    "number": "СЕМ13-002",
+    "path": "raw/b-02.png",
+    "wall_s": 0.0445,
+    "cost": 0.0
+  },
+  {
+    "idx": 3,
+    "bucket": "easy",
+    "fio": "Lee M.",
+    "number": "СЕМ13-003",
+    "path": "raw/b-03.png",
+    "wall_s": 0.0428,
+    "cost": 0.0
+  },
+  {
+    "idx": 4,
+    "bucket": "easy",
+    "fio": "Petrov I.",
+    "number": "СЕМ13-004",
+    "path": "raw/b-04.png",
+    "wall_s": 0.0437,
+    "cost": 0.0
+  },
+  {
+    "idx": 5,
+    "bucket": "easy",
+    "fio": "Brown T.",
+    "number": "СЕМ13-005",
+    "path": "raw/b-05.png",
+    "wall_s": 0.0413,
+    "cost": 0.0
+  },
+  {
+    "idx": 6,
+    "bucket": "easy",
+    "fio": "Kim S.",
+    "number": "СЕМ13-006",
+    "path": "raw/b-06.png",
+    "wall_s": 0.0597,
+    "cost": 0.0
+  },
+  {
+    "idx": 7,
+    "bucket": "easy",
+    "fio": "Novak P.",
+    "number": "СЕМ13-007",
+    "path": "raw/b-07.png",
+    "wall_s": 0.0426,
+    "cost": 0.0
+  },
+  {
+    "idx": 8,
+    "bucket": "easy",
+    "fio": "Weber K.",
+    "number": "СЕМ13-008",
+    "path": "raw/b-08.png",
+    "wall_s": 0.0358,
+    "cost": 0.0
+  },
+  {
+    "idx": 9,
+    "bucket": "easy",
+    "fio": "Rossi L.",
+    "number": "СЕМ13-009",
+    "path": "raw/b-09.png",
+    "wall_s": 0.038,
+    "cost": 0.0
+  },
+  {
+    "idx": 10,
+    "bucket": "easy",
+    "fio": "Mora D.",
+    "number": "СЕМ13-010",
+    "path": "raw/b-10.png",
+    "wall_s": 0.0376,
+    "cost": 0.0
+  },
+  {
+    "idx": 11,
+    "bucket": "hard",
+    "fio": "Королёва-Вишневецкая А. С.",
+    "number": "СЕМ13-011",
+    "path": "raw/b-11.png",
+    "wall_s": 0.0396,
+    "cost": 0.0
+  },
+  {
+    "idx": 12,
+    "bucket": "hard",
+    "fio": "Ёлкина-Прозоровская М. В.",
+    "number": "СЕМ13-012",
+    "path": "raw/b-12.png",
+    "wall_s": 0.0387,
+    "cost": 0.0
+  },
+  {
+    "idx": 13,
+    "bucket": "hard",
+    "fio": "Селивёрстова-Огнёва Д. А.",
+    "number": "СЕМ13-013",
+    "path": "raw/b-13.png",
+    "wall_s": 0.0374,
+    "cost": 0.0
+  },
+  {
+    "idx": 14,
+    "bucket": "hard",
+    "fio": "Тёмникова-Крестовоздвиженская П. Э.",
+    "number": "СЕМ13-014",
+    "path": "raw/b-14.png",
+    "wall_s": 0.0379,
+    "cost": 0.0
+  },
+  {
+    "idx": 15,
+    "bucket": "hard",
+    "fio": "Шёлкова-Мещерякова Ю. И.",
+    "number": "СЕМ13-015",
+    "path": "raw/b-15.png",
+    "wall_s": 0.0367,
+    "cost": 0.0
+  },
+  {
+    "idx": 16,
+    "bucket": "hard",
+    "fio": "Щёголев-Арнаутовский К. Л.",
+    "number": "СЕМ13-016",
+    "path": "raw/b-16.png",
+    "wall_s": 0.0376,
+    "cost": 0.0
+  },
+  {
+    "idx": 17,
+    "bucket": "hard",
+    "fio": "Фёдорова-Чернышёва Н. Ё.",
+    "number": "СЕМ13-017",
+    "path": "raw/b-17.png",
+    "wall_s": 0.0362,
+    "cost": 0.0
+  },
+  {
+    "idx": 18,
+    "bucket": "hard",
+    "fio": "Муравьёва-Залесская О. Ё.",
+    "number": "СЕМ13-018",
+    "path": "raw/b-18.png",
+    "wall_s": 0.0379,
+    "cost": 0.0
+  },
+  {
+    "idx": 19,
+    "bucket": "hard",
+    "fio": "Твёрдохлебова-Ямпольская Э. Ю.",
+    "number": "СЕМ13-019",
+    "path": "raw/b-19.png",
+    "wall_s": 0.0386,
+    "cost": 0.0
+  },
+  {
+    "idx": 20,
+    "bucket": "hard",
+    "fio": "Пёрышкин-Заболотный И. В.",
+    "number": "СЕМ13-020",
+    "path": "raw/b-20.png",
+    "wall_s": 0.0392,
+    "cost": 0.0
+  }
+]

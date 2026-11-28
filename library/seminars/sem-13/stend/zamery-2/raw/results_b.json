@@ -1,0 +1,422 @@
+{
+  "b-gemini31flash-light-01": {
+    "variant": "B",
+    "tag": "light-01",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677785,
+    "wall_s": 7.62,
+    "region": [
+      500,
+      190,
+      380,
+      450
+    ],
+    "patch_requested_size": [
+      380,
+      450
+    ],
+    "patch_cropped_size": [
+      380,
+      450
+    ],
+    "patch_returned_size": [
+      944,
+      1118
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.1278409090909091,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.8084210526315789,
+    "ssim": 0.9640328972913651,
+    "file": "raw/results/b-gemini31flash-light-01.jpg"
+  },
+  "b-gemini31flash-light-02": {
+    "variant": "B",
+    "tag": "light-02",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067774,
+    "wall_s": 8.74,
+    "region": [
+      610,
+      195,
+      280,
+      530
+    ],
+    "patch_requested_size": [
+      280,
+      530
+    ],
+    "patch_cropped_size": [
+      280,
+      530
+    ],
+    "patch_returned_size": [
+      752,
+      1423
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.04716537937973485,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.34367924528301885,
+    "ssim": 0.9686252080901542,
+    "file": "raw/results/b-gemini31flash-light-02.jpg"
+  },
+  "b-gemini31flash-light-03": {
+    "variant": "B",
+    "tag": "light-03",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677725,
+    "wall_s": 8.74,
+    "region": [
+      560,
+      390,
+      340,
+      350
+    ],
+    "patch_requested_size": [
+      340,
+      350
+    ],
+    "patch_cropped_size": [
+      340,
+      350
+    ],
+    "patch_returned_size": [
+      1024,
+      1054
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.06490811434659091,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.5898151260504202,
+    "ssim": 0.9608206311697203,
+    "file": "raw/results/b-gemini31flash-light-03.jpg"
+  },
+  "b-gemini31flash-light-04": {
+    "variant": "B",
+    "tag": "light-04",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677735,
+    "wall_s": 9.09,
+    "region": [
+      420,
+      95,
+      600,
+      580
+    ],
+    "patch_requested_size": [
+      600,
+      580
+    ],
+    "patch_cropped_size": [
+      600,
+      580
+    ],
+    "patch_returned_size": [
+      1043,
+      1008
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.20585308652935605,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.6396494252873564,
+    "ssim": 0.9127820392229709,
+    "file": "raw/results/b-gemini31flash-light-04.jpg"
+  },
+  "b-gemini31flash-light-05": {
+    "variant": "B",
+    "tag": "light-05",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067772,
+    "wall_s": 8.78,
+    "region": [
+      500,
+      150,
+      450,
+      420
+    ],
+    "patch_requested_size": [
+      450,
+      420
+    ],
+    "patch_cropped_size": [
+      450,
+      420
+    ],
+    "patch_returned_size": [
+      1063,
+      992
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.08803581468986743,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.5036878306878307,
+    "ssim": 0.9758377674242562,
+    "file": "raw/results/b-gemini31flash-light-05.jpg"
+  },
+  "b-gemini31flash-hard-01": {
+    "variant": "B",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677795,
+    "wall_s": 10.06,
+    "region": [
+      400,
+      300,
+      600,
+      160
+    ],
+    "patch_requested_size": [
+      600,
+      160
+    ],
+    "patch_cropped_size": [
+      600,
+      160
+    ],
+    "patch_returned_size": [
+      1980,
+      528
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.051595052083333336,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.5811666666666667,
+    "ssim": 0.9624841786478613,
+    "file": "raw/results/b-gemini31flash-hard-01.jpg"
+  },
+  "b-gemini31flash-hard-02": {
+    "variant": "B",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677785,
+    "wall_s": 8.67,
+    "region": [
+      605,
+      575,
+      150,
+      95
+    ],
+    "patch_requested_size": [
+      150,
+      95
+    ],
+    "patch_cropped_size": [
+      150,
+      95
+    ],
+    "patch_returned_size": [
+      1288,
+      816
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.005291563091856061,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.4015438596491228,
+    "ssim": 0.9986487770687953,
+    "file": "raw/results/b-gemini31flash-hard-02.jpg"
+  },
+  "b-gemini31flash-hard-03": {
+    "variant": "B",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067773,
+    "wall_s": 10.84,
+    "region": [
+      470,
+      390,
+      440,
+      230
+    ],
+    "patch_requested_size": [
+      440,
+      230
+    ],
+    "patch_cropped_size": [
+      440,
+      230
+    ],
+    "patch_returned_size": [
+      1408,
+      736
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.05689123905066288,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.6078952569169961,
+    "ssim": 0.9888865721112825,
+    "file": "raw/results/b-gemini31flash-hard-03.jpg"
+  },
+  "b-gemini31flash-hard-04": {
+    "variant": "B",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067778,
+    "wall_s": 9.79,
+    "region": [
+      420,
+      470,
+      210,
+      160
+    ],
+    "patch_requested_size": [
+      210,
+      160
+    ],
+    "patch_cropped_size": [
+      210,
+      160
+    ],
+    "patch_returned_size": [
+      1176,
+      896
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.027681292909564392,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.8908630952380953,
+    "ssim": 0.9831041030981629,
+    "file": "raw/results/b-gemini31flash-hard-04.jpg"
+  },
+  "b-gemini31flash-hard-05": {
+    "variant": "B",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.06778,
+    "wall_s": 10.82,
+    "region": [
+      600,
+      480,
+      150,
+      110
+    ],
+    "patch_requested_size": [
+      150,
+      110
+    ],
+    "patch_cropped_size": [
+      150,
+      110
+    ],
+    "patch_returned_size": [
+      1200,
+      880
+    ],
+    "patch_size_mismatch": true,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.012038722182765152,
+    "frac_changed_outside": 0.0,
+    "frac_changed_inside": 0.788969696969697,
+    "ssim": 0.9941225443328393,
+    "file": "raw/results/b-gemini31flash-hard-05.jpg"
+  }
+}

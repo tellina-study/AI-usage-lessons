@@ -137,7 +137,7 @@ lectures:
     status: in-progress
     issue: 359
     updated_at: "2026-11-28"
-    repo_title_note: "переделка оси (issue #359): прежняя ось «шкала автономии A0→A3» снята; новая ось — цифровой двойник по 4 отраслям (аэрокосмос/производство/удалённые механизмы/города), линейка Kritzinger modell/shadow/twin. Статус in-progress: chapter.md написан (5 частей, book-editor), slides/speech — следующие фазы."
+    repo_title_note: "переделка оси (issue #359): прежняя ось «шкала автономии A0→A3» снята; новая ось — цифровой двойник по 4 отраслям (аэрокосмос/производство/удалённые механизмы/города), линейка Kritzinger modell/shadow/twin. Статус in-progress: chapter.md (5 частей, book-editor) и rendered/lec-12.pptx (53 слайда) готовы, оба прошли Fable-ревью APPROVE-WITH-POLISH. speech.md/speech.en.md — НЕ переписаны, по-прежнему описывают старую ось A0→A3 (не входили в scope переделки #359) — требуют отдельной фазы или явного owner-решения оставить устаревшими до следующего круга."
 
   - number: 13
     title: "AI в логистике и транспорте"

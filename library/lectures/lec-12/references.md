@@ -28,7 +28,7 @@ version: v5
 - [8] Galactic Journey, репортаж об аварии Apollo 13, апрель 1970. https://galacticjourney.org/april-22-1970-houston-weve-had-a-problem-here-apollo-13-emergency-in-space/
 - [9] KOPENS, «The Digital Twin Lineage — NASA, GE, Siemens» (пересказ позиции Grieves об «Apollo-мифе» — первичная статья Grieves на LinkedIn недоступна напрямую, 403; цитата восстановлена через этот и следующий вторичный источник). https://kopens.com/resources/digital-twin-lineage-nasa-ge-siemens/
 - [10] RF Globalnet, «Digital Twins: From Apollo 13 To Treating Cancer». https://www.rfglobalnet.com/doc/digital-twins-from-apollo-to-treating-cancer-0001
-- [11] Machine Design, «How the Digital-Twin Concept is Shape Shifting». https://www.machinedesign.com/automation-iiot/article/21167614/how-the-digital-twin-concept-is-shape-shifting
+- [11] Machine Design, «How the Digital-Twin Concept is Shape Shifting» (не процитирован в тексте этой главы). https://www.machinedesign.com/automation-iiot/article/21167614/how-the-digital-twin-concept-is-shape-shifting
 - [12] ГОСТ Р 57700.37-2021 «Цифровые двойники изделий. Общие положения». Росстандарт, 2021. https://docs.cntd.ru/document/1200180039
 - [13] Siemens Newsroom, «Siemens unveils technologies to accelerate the industrial AI revolution at CES 2026» + «Introducing Digital Twin Composer». 2026. https://news.siemens.com/en-us/siemens-unveils-technologies-to-accelerate-the-industrial-ai-revolution-at-ces-2026/
 - [14] NVIDIA Blog, «GTC 2026: virtual worlds, physical AI». 2026. https://blogs.nvidia.com/blog/gtc-2026-virtual-worlds-physical-ai/
@@ -67,21 +67,21 @@ version: v5
 
 ## §2 — Производство
 
-- [44] Siemens blog, 2018, «Machines learn from machines» (closed-loop Amberg). https://www.siemens.com/blog/2018/machines-learn-from-machines (пересказ interestingengineering.com даёт расходящиеся цифры 4500 сотрудников/90% автоматизации — не используется, предпочтён официальный fact sheet).
-- [45] Siemens, официальный fact sheet завода Amberg (99,99885% качества, >1000 вариантов продукта, ~15 млн изделий/год). assets.new.siemens.com/factsheet-amberg-en.pdf
-- [46] Newsweek, 2015 (баланс baseline 550 дефектов/млн до автоматизации → ~11,5/млн). newsweek.com/2015/03/27
-- [47] dac.digital, «Machine learning use cases in manufacturing» (ML-предсказание качества пайки до финального теста).
-- [48] note.com (Hayato Kumemura), наблюдение об X-ray как узком месте Amberg несмотря на twin; Wiley, Information Systems Journal, 2025/2026, van Giffen et al., «The Culture Clash of AI Adoption in Lean Quality Management… Amberg» (⚠ полный текст платный/403). DOI: 10.1111/isj.70006
+- [44] Siemens blog, 2018, «Machines learn from machines» (closed-loop Amberg; не процитирован в тексте этой главы — Amberg уже разобран в Лекции 11, здесь только плашка-отсылка без повторного пересказа). https://www.siemens.com/blog/2018/machines-learn-from-machines (пересказ interestingengineering.com даёт расходящиеся цифры 4500 сотрудников/90% автоматизации — не используется, предпочтён официальный fact sheet).
+- [45] Siemens, официальный fact sheet завода Amberg (99,99885% качества, >1000 вариантов продукта, ~15 млн изделий/год; не процитирован в тексте этой главы — та же причина, что у [44]). assets.new.siemens.com/factsheet-amberg-en.pdf
+- [46] Newsweek, 2015 (баланс baseline 550 дефектов/млн до автоматизации → ~11,5/млн; не процитирован в тексте этой главы — та же причина, что у [44]). newsweek.com/2015/03/27
+- [47] dac.digital, «Machine learning use cases in manufacturing» (ML-предсказание качества пайки до финального теста; не процитирован в тексте этой главы — та же причина, что у [44]).
+- [48] note.com (Hayato Kumemura), наблюдение об X-ray как узком месте Amberg несмотря на twin; Wiley, Information Systems Journal, 2025/2026, van Giffen et al., «The Culture Clash of AI Adoption in Lean Quality Management… Amberg» (⚠ полный текст платный/403; не процитирован в тексте этой главы — та же причина, что у [44]). DOI: 10.1111/isj.70006
 - [49] Tata Steel / McKinsey, «Tata Steel Kalinganagar: data analytics» customer story. tata.com/newsroom/business/tata-steel-kalinganagar-data-analytics-mckinsey ; mckinsey.com/industries/metals-and-mining
-- [50] eurometal.net, «ArcelorMittal partners with AWS» (июнь 2026 — декларация о намерениях, без конкретного завода/цифр).
+- [50] eurometal.net, «ArcelorMittal partners with AWS» (июнь 2026 — декларация о намерениях, без конкретного завода/цифр; не процитирован в тексте этой главы).
 - [51] oxmaint.com, ifactory.jrsinnovation.com — SEO-страницы с непроверяемыми цифрами ArcelorMittal/Tata Steel («$1,4 млрд», «847 комбинаций шихты», «6% снижение кокса») — ⚠ не подтверждены первично, похожи на сгенерированный контент, **не используются**.
 - [52] chemicalprocessing.com (55417654); news.europawire.eu (2026/11/10/186904) — Evonik Oxeno COMPAS.
 - [53] chemengonline.com, «Evonik Oxeno deploys AI-based process models».
 - [54] techinformed.com, «Unilever moves AI digital twins from factory deployments» (Рейфорд, Познань, Ку Ти, Гандхидам, Халдия).
 - [55] news.microsoft.com (Transform), «Total Package: Tetra Pak's technology»; tetrapak.com, case study on unplanned downtime reduction.
-- [56] techcrunch.com, «Adidas backpedals on robotic factories» (2019); 3dprint.com/261544.
-- [57] press.siemens.com, «Adidas and Siemens set to collaborate on digital production» (2017, MindSphere twin-слой).
-- [58] therobotreport.com, «Adidas closing German, US robot Speedfactories»; cnn.com (2019/11/12), Speedfactory closing.
+- [56] techcrunch.com, «Adidas backpedals on robotic factories» (2019); 3dprint.com/261544 (не процитирован в тексте этой главы — Speedfactory уже разобран в Лекции 11, здесь только плашка-отсылка без повторного пересказа).
+- [57] press.siemens.com, «Adidas and Siemens set to collaborate on digital production» (2017, MindSphere twin-слой; не процитирован в тексте этой главы — та же причина, что у [56]).
+- [58] therobotreport.com, «Adidas closing German, US robot Speedfactories»; cnn.com (2019/11/12), Speedfactory closing (не процитирован в тексте этой главы — та же причина, что у [56]).
 - [59] fibre2fashion.com/industry-article/10276 (Lectra × Texdata); asiagrowthpartners.com/case-study/ese-y (Lectra × Ese.Y); mdpi.com/2673-7248/5/4/49 (обзор зрелости twin в текстиле).
 - [60] lightmetalage.com, «Karmoy Technology Pilot» (Norsk Hydro HAL4e, 12,3 кВт·ч/кг).
 - [61] SINTEF, COGNITWIN (EU Horizon 2020), public report D5.1 (GTC-twin, NMPC Cybernetica CENIT, ограничения датчиков >1600°C, firewall). sintef.no/.../cognitwin/public-reports/d5.1.pdf

@@ -1,0 +1,85 @@
+[
+  {
+    "path": "raw/resaved-png-google_gemini-3-pro-image.png",
+    "n_bytes": 1413725,
+    "byte_signatures": {},
+    "container": "png",
+    "png_chunks": [
+      "IHDR",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IDAT",
+      "IEND"
+    ],
+    "pillow_info_keys": []
+  },
+  {
+    "path": "raw/resaved-jpeg-google_gemini-3-pro-image.jpg",
+    "n_bytes": 162737,
+    "byte_signatures": {},
+    "container": "jpeg",
+    "jpeg_segments": [
+      [
+        "0xe0",
+        16
+      ],
+      [
+        "0xdb",
+        67
+      ],
+      [
+        "0xdb",
+        67
+      ],
+      [
+        "0xc0",
+        17
+      ],
+      [
+        "0xc4",
+        31
+      ],
+      [
+        "0xc4",
+        181
+      ],
+      [
+        "0xc4",
+        31
+      ],
+      [
+        "0xc4",
+        181
+      ],
+      [
+        "0xda",
+        12
+      ]
+    ],
+    "pillow_info_keys": [
+      "jfif",
+      "jfif_version",
+      "jfif_unit",
+      "jfif_density"
+    ]
+  }
+]

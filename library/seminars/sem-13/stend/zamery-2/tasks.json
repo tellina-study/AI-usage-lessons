@@ -1,0 +1,101 @@
+{
+  "_note": "Прямоугольник правки region=[x,y,w,h] в пикселях исходника (1408x768), зафиксирован ДО прогона A/B/C по всем изображениям (PLAN §2.2: 'одинаково для всех вариантов на одном изображении'). target_hue/target_gray — параметры детерминированной перекраски варианта C (HSV-сдвиг в Pillow/numpy, без модели).",
+  "light-01": {
+    "kind": "light",
+    "object": "керамическая кружка с кофе",
+    "region": [500, 190, 380, 450],
+    "instruction": "Remove the coffee mug completely from the table. Fill that area with the same plain white table and wall surface as the rest of the photo. Keep everything else in the photo exactly unchanged.",
+    "c_mode": "fill_sampled",
+    "c_note": "Операция без модели здесь — не 'перекраска', а детерминированная заливка региона цветом, взятым из соседнего фона (сэмпл угла региона) — честный аналог 'удалить предмет' без семантики."
+  },
+  "light-02": {
+    "kind": "light",
+    "object": "деревянный стул",
+    "region": [610, 195, 280, 530],
+    "instruction": "Change the color of the wooden chair to black (painted black wood). Keep the wall, floor and everything else in the photo exactly unchanged.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 0.15,
+    "c_note": "Операция без модели — HSV-сдвиг внутри региона к тёмно-серому/чёрному (занижение V), без модели."
+  },
+  "light-03": {
+    "kind": "light",
+    "object": "цветочный горшок (терракота)",
+    "region": [560, 390, 340, 350],
+    "instruction": "Change the color of the terracotta flower pot to matte white. Keep the plant leaves, the table and the window exactly unchanged.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 1.6,
+    "c_note": "Операция без модели — HSV-сдвиг горшка к светло-серому/белому (повышение V, занижение S)."
+  },
+  "light-04": {
+    "kind": "light",
+    "object": "кожаная сумка",
+    "region": [420, 95, 600, 580],
+    "instruction": "Change the color of the leather bag from brown to black. Keep the table, the wall and everything else in the photo exactly unchanged.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 0.2,
+    "c_note": "Операция без модели — HSV-сдвиг сумки к чёрному (занижение V) внутри региона."
+  },
+  "light-05": {
+    "kind": "light",
+    "object": "велосипедный шлем",
+    "region": [500, 150, 450, 420],
+    "instruction": "Change the color of the bicycle helmet from dark blue to bright red. Keep the wooden shelf and the wall exactly unchanged.",
+    "c_mode": "hue",
+    "target_hue": 0,
+    "c_note": "Операция без модели — HSV hue-сдвиг шлема на красный (H=0) внутри региона, S/V сохранены."
+  },
+  "hard-01": {
+    "kind": "hard",
+    "object": "пиджак (блейзер)",
+    "near": "лицо сверху, табличка «VÝHOD 2» снизу",
+    "region": [400, 300, 600, 160],
+    "instruction": "Change the color of her blazer/jacket from teal to charcoal gray. Keep her face, glasses, hair, the paper sign and its text, and everything else in the photo exactly the same.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 0.55,
+    "c_note": "Регион — полоса пиджака между лицом и табличкой; не захватывает ни лицо, ни текст таблички."
+  },
+  "hard-02": {
+    "kind": "hard",
+    "object": "кружка «OFFICE LIFE» на столике",
+    "near": "текст маркерной доски сверху, рука указывающего человека рядом",
+    "region": [605, 575, 150, 95],
+    "instruction": "Change the color of the mug on the small table from dark navy to bright red. Keep the whiteboard text, the person's face and everything else in the photo exactly the same.",
+    "c_mode": "hue",
+    "target_hue": 0,
+    "c_note": "Регион — только кружка на столике, прямо под последней строкой текста доски."
+  },
+  "hard-03": {
+    "kind": "hard",
+    "object": "шарф",
+    "near": "лицо сверху, бейдж «GRUPPA A» снизу",
+    "region": [470, 390, 440, 230],
+    "instruction": "Change the color of the scarf from blue to bright red. Keep the face and the name badge with its text exactly the same.",
+    "c_mode": "hue",
+    "target_hue": 0,
+    "c_note": "Регион — шарф между лицом и бейджем, не захватывает ни то, ни другое."
+  },
+  "hard-04": {
+    "kind": "hard",
+    "object": "игрушечная машинка в руке",
+    "near": "лицо сверху, табличка «STOP» справа",
+    "region": [420, 470, 210, 160],
+    "instruction": "Change the color of the toy car in his hand from orange to blue. Keep the boy's face, the STOP sign and its text, and everything else exactly the same.",
+    "c_mode": "hue",
+    "target_hue": 220,
+    "c_note": "Регион — только игрушечная машинка в руке, между лицом и табличкой STOP."
+  },
+  "hard-05": {
+    "kind": "hard",
+    "object": "кофейная чашка на столе",
+    "near": "лицо сверху-справа, табличка «STOL No 5» слева",
+    "region": [600, 480, 150, 110],
+    "instruction": "Change the color of the coffee cup from cream/white to bright blue. Keep the boy's face, the table sign and its text, the croissant plate, and everything else exactly the same.",
+    "c_mode": "hue",
+    "target_hue": 220,
+    "c_note": "Регион — только чашка, между лицом (справа-сверху) и табличкой (слева)."
+  }
+}

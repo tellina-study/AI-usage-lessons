@@ -391,42 +391,302 @@
     "file": "raw/results/a-gemini31flash-hard-01.jpg"
   },
   "a-gpt54img2-hard-01": {
-    "error": "[edit-a-gpt54img2-hard-01] неожиданная форма ответа шлюза: {\"exec_id\": \"13539\", \"node_ms\": 560, \"wall_s\": 1.32, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.32}"
+    "variant": "A",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042258,
+    "wall_s": 31.68,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.18485699277935605,
+    "frac_changed_outside": 0.15889882112236944,
+    "frac_changed_inside": 0.45129166666666665,
+    "ssim": 0.9366992801264495,
+    "file": "raw/results/a-gpt54img2-hard-01.jpg"
   },
   "a-gemini3pro-hard-02": {
-    "error": "[edit-a-gemini3pro-hard-02] неожиданная форма ответа шлюза: {\"exec_id\": \"13540\", \"node_ms\": 247, \"wall_s\": 1.29, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.29}"
+    "variant": "A",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13809,
+    "wall_s": 18.94,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.033298376834753785,
+    "frac_changed_outside": 0.028742547516901043,
+    "frac_changed_inside": 0.3744561403508772,
+    "ssim": 0.9847854234699298,
+    "file": "raw/results/a-gemini3pro-hard-02.jpg"
   },
   "a-gemini31flash-hard-02": {
-    "error": "[edit-a-gemini31flash-hard-02] неожиданная форма ответа шлюза: {\"exec_id\": \"13541\", \"node_ms\": 273, \"wall_s\": 1.3, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.3}"
+    "variant": "A",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677785,
+    "wall_s": 10.54,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.035481770833333336,
+    "frac_changed_outside": 0.030502467448978252,
+    "frac_changed_inside": 0.40835087719298246,
+    "ssim": 0.983275944708113,
+    "file": "raw/results/a-gemini31flash-hard-02.jpg"
   },
   "a-gpt54img2-hard-02": {
-    "error": "[edit-a-gpt54img2-hard-02] неожиданная форма ответа шлюза: {\"exec_id\": \"13542\", \"node_ms\": 330, \"wall_s\": 1.31, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.31}"
+    "variant": "A",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042234,
+    "wall_s": 26.71,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.19263712565104166,
+    "frac_changed_outside": 0.1892091980650252,
+    "frac_changed_inside": 0.4493333333333333,
+    "ssim": 0.8536987308015458,
+    "file": "raw/results/a-gpt54img2-hard-02.jpg"
   },
   "a-gemini3pro-hard-03": {
-    "error": "[edit-a-gemini3pro-hard-03] неожиданная форма ответа шлюза: {\"exec_id\": \"13543\", \"node_ms\": 516, \"wall_s\": 1.32, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.32}"
+    "variant": "A",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13796,
+    "wall_s": 20.15,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.13033410274621213,
+    "frac_changed_outside": 0.07535831469661601,
+    "frac_changed_inside": 0.6627865612648222,
+    "ssim": 0.8899247085725015,
+    "file": "raw/results/a-gemini3pro-hard-03.jpg"
   },
   "a-gemini31flash-hard-03": {
-    "error": "[edit-a-gemini31flash-hard-03] неожиданная форма ответа шлюза: {\"exec_id\": \"13544\", \"node_ms\": 684, \"wall_s\": 1.33, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.33}"
+    "variant": "A",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067836,
+    "wall_s": 10.6,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.13477024887547348,
+    "frac_changed_outside": 0.08072181230513067,
+    "frac_changed_inside": 0.6582411067193676,
+    "ssim": 0.9413153428139972,
+    "file": "raw/results/a-gemini31flash-hard-03.jpg"
   },
   "a-gpt54img2-hard-03": {
-    "error": "[edit-a-gpt54img2-hard-03] неожиданная форма ответа шлюза: {\"exec_id\": \"13545\", \"node_ms\": 464, \"wall_s\": 1.32, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.32}"
+    "variant": "A",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.017074,
+    "wall_s": 16.44,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1699,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.3080509070194129,
+    "frac_changed_outside": 0.2598403907997192,
+    "frac_changed_inside": 0.7749802371541502,
+    "ssim": 0.7938668202936646,
+    "file": "raw/results/a-gpt54img2-hard-03.jpg"
   },
   "a-gemini3pro-hard-04": {
-    "error": "[edit-a-gemini3pro-hard-04] неожиданная форма ответа шлюза: {\"exec_id\": \"13546\", \"node_ms\": 964, \"wall_s\": 1.31, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.31}"
+    "variant": "A",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138016,
+    "wall_s": 20.0,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.049518007220643936,
+    "frac_changed_outside": 0.04044403976543889,
+    "frac_changed_inside": 0.33247023809523807,
+    "ssim": 0.9596282670148659,
+    "file": "raw/results/a-gemini3pro-hard-04.jpg"
   },
   "a-gemini31flash-hard-04": {
-    "error": "[edit-a-gemini31flash-hard-04] неожиданная форма ответа шлюза: {\"exec_id\": \"13547\", \"node_ms\": 1278, \"wall_s\": 2.47, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 2.47}"
+    "variant": "A",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067778,
+    "wall_s": 11.9,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.06214303681344697,
+    "frac_changed_outside": 0.05340999328080142,
+    "frac_changed_inside": 0.3344642857142857,
+    "ssim": 0.9555760822327433,
+    "file": "raw/results/a-gemini31flash-hard-04.jpg"
   },
   "a-gpt54img2-hard-04": {
-    "error": "[edit-a-gpt54img2-hard-04] неожиданная форма ответа шлюза: {\"exec_id\": \"13548\", \"node_ms\": 1135, \"wall_s\": 2.47, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 2.47}"
+    "variant": "A",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042226,
+    "wall_s": 24.76,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.17812370531486743,
+    "frac_changed_outside": 0.1654440397654389,
+    "frac_changed_inside": 0.5735119047619047,
+    "ssim": 0.8601945318654695,
+    "file": "raw/results/a-gpt54img2-hard-04.jpg"
   },
   "a-gemini3pro-hard-05": {
-    "error": "[edit-a-gemini3pro-hard-05] неожиданная форма ответа шлюза: {\"exec_id\": \"13549\", \"node_ms\": 972, \"wall_s\": 2.48, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 2.48}"
+    "variant": "A",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138288,
+    "wall_s": 19.09,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.08574884588068182,
+    "frac_changed_outside": 0.07631916036527417,
+    "frac_changed_inside": 0.6943030303030303,
+    "ssim": 0.9660786230562525,
+    "file": "raw/results/a-gemini3pro-hard-05.jpg"
   },
   "a-gemini31flash-hard-05": {
-    "error": "[edit-a-gemini31flash-hard-05] неожиданная форма ответа шлюза: {\"exec_id\": \"13550\", \"node_ms\": 690, \"wall_s\": 1.33, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.33}"
+    "variant": "A",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.06778,
+    "wall_s": 12.25,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10155325224905302,
+    "frac_changed_outside": 0.09259384473218613,
+    "frac_changed_inside": 0.6797575757575758,
+    "ssim": 0.9664960305563193,
+    "file": "raw/results/a-gemini31flash-hard-05.jpg"
   },
   "a-gpt54img2-hard-05": {
-    "error": "[edit-a-gpt54img2-hard-05] неожиданная форма ответа шлюза: {\"exec_id\": \"13551\", \"node_ms\": 1009, \"wall_s\": 1.39, \"response\": {\"error\": {\"message\": \"Insufficient credits. Add more using https://openrouter.ai/settings/credits\", \"code\": 402, \"metadata\": {\"limit_source\": \"openrouter_credits\", \"remedy_hint\": \"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.39}"
+    "variant": "A",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042266,
+    "wall_s": 27.24,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.2415188876065341,
+    "frac_changed_outside": 0.23331680509069874,
+    "frac_changed_inside": 0.7708484848484849,
+    "ssim": 0.9184452240164734,
+    "file": "raw/results/a-gpt54img2-hard-05.jpg"
   }
 }

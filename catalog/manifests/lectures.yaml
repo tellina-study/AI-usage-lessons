@@ -130,13 +130,14 @@ lectures:
     repo_title_note: "chapter v5 multi-part (30 930 слов, 3 файла ≤600 строк) + slides v2.2 (41 слайд, hero s01 Tesla + s39 BMW Welt) + speech v2 (5 289 spoken words, 75 мин); keystone Variant C «Discrete vs Process»; failure-bucket strict-in 41,1% chapter words"
 
   - number: 12
-    title: "AI в автоматизации производства и цифровые двойники"
+    title: "Цифровой двойник: от корабля NASA до целого города"
     module: 2
     learning_outcomes: [LO2, LO5, LO7]
     repo_dir: lec-12
-    status: produced
-    issue: 133
-    updated_at: "2026-05-22"
+    status: in-progress
+    issue: 359
+    updated_at: "2026-11-28"
+    repo_title_note: "переделка оси (issue #359): прежняя ось «шкала автономии A0→A3» снята; новая ось — цифровой двойник по 4 отраслям (аэрокосмос/производство/удалённые механизмы/города), линейка Kritzinger modell/shadow/twin. Статус in-progress: chapter.md написан (5 частей, book-editor), slides/speech — следующие фазы."
 
   - number: 13
     title: "AI в логистике и транспорте"

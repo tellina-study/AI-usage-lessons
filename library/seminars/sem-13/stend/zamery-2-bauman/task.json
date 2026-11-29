@@ -1,0 +1,11 @@
+{
+  "_note": "Единственная задача мини-замера МГТУ им. Баумана (issue #358, Кейс 2). Регион [x,y,w,h] в пикселях исходника (1408x768), определён визуально (gridline-проверка, raw/source/bauman-01.jpg) ДО прогона. Сцена — архитектурный силуэт главного учебного корпуса (башня со шпилем), без герба/эмблемы МГТУ (явно запрещено промтом исходника).",
+  "bauman-01": {
+    "kind": "bauman",
+    "object": "сгенерированный персонаж (студент) крупно в кадре",
+    "near": "вывеска 'GLAVNYY UCHEBNYY KORPUS' справа, вне региона правки",
+    "region": [190, 225, 400, 543],
+    "instruction": "Remove the person from the photo completely. Fill that area naturally with the rest of the background/scene behind them. Keep everything else in the photo exactly unchanged, including all text and signage.",
+    "sign_box": [890, 330, 1200, 550]
+  }
+}

@@ -41,9 +41,10 @@ LEC_ROOT = HERE.parent                              # .../lec-12
 REPO_ROOT = HERE.parents[3]
 sys.path.insert(0, str(REPO_ROOT / "tools" / "presentation-build"))
 
-from deckkit import floor, markup, media, metrics, plates, prims, report, tables  # noqa: E402
+from deckkit import (floor, markup, media, metrics, plates, prims, report,  # noqa: E402
+                    scheme, tables, timeline)
 from deckkit.theme import (DEEP, GOLD, LIGHT, LIGHT_TINT, MID, OUTLINE,  # noqa: E402
-                           SLIDE_H, SLIDE_W, SURFACE, WHITE)
+                           SLIDE_H, SLIDE_W, SURFACE, TEAL, WHITE)
 from deckkit.markup import inline_runs  # noqa: E402
 
 tables.CELL_RUNS = True      # inline ** внутри ячеек — частичная полужирность
@@ -108,8 +109,11 @@ def load_slide(path):
     # «в §N» требует предложного падежа («в разделе N»), не родительного —
     # разбираем этот случай отдельно до общей замены (иначе «в раздела 1»,
     # см. REVIEW-deck-v1-fable.md §7 P1-1).
-    title = re.sub(r"([Вв]) §(\d+)", r"\1 разделе \2", title)
-    title = re.sub(r"§(\d+)", r"раздела \1", title)
+    def _de_section(t):
+        t = re.sub(r"([Вв]) §(\d+)", r"\1 разделе \2", t)
+        return re.sub(r"§(\d+)", r"раздела \1", t)
+    title = _de_section(title)
+    notes = _de_section(notes)
     return {"sid": str(meta.get("id")), "meta": meta, "title": title,
             "notes": notes}
 
@@ -274,6 +278,101 @@ def draw_cards(s, sid, x, y, w, cards, tag):
     return h + 0.24
 
 
+# ── «петля двойника» (сквозной мотив, issue #359 — ядро своей формы для
+# кольца/цикла не несёт, README-formy.md ядра: «Кольцо... заводить форму
+# ради одного-двух кадров значило бы код, который никто не зовёт» — здесь
+# мотив повторяется 8+ раз, но сама форма — четыре бокса схемы-ряда plus
+# свой «обратный» ход, рисуемый на prims тем же приёмом «колено», что
+# timeline._lead) ──────────────────────────────────────────────────────
+LOOP_STATES = {"twin", "shadow", "manual"}
+
+
+def draw_loop(s, sid, nodes, x, y, w, *, state="twin", tag=None):
+    """4-узловая петля «объект → данные → модель → действие», с обратной
+    стрелкой «действие → объект» под рядом. `state`: twin (обе стрелки
+    сплошные) · shadow (обратная стрелка разорвана) · manual (обе стрелки
+    подписаны «вручную»). Возвращает занятую высоту."""
+    tag = tag or f"{sid}/петля"
+    n = len(nodes)
+    box_h, gap, arrow_w = 0.52, 0.26, 0.20
+    bw = (w - (n - 1) * gap) / n
+    cx = x
+    centers = []
+    for i, label in enumerate(nodes):
+        prims.ocean_box(s, cx, y, bw, box_h, fill=SURFACE, stroke=LIGHT,
+                        stroke_pt=1.2)
+        prims.text_box(s, cx + 0.05, y, bw - 0.10, box_h, label, size=11.0,
+                       bold=True, color=DEEP, align=PP_ALIGN.CENTER,
+                       anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.03,
+                       tag=f"{tag}/{i + 1}")
+        centers.append(cx + bw / 2)
+        if i < n - 1:
+            prims.arrow(s, cx + bw + 0.02, y + box_h / 2 - arrow_w / 2.6,
+                       gap - 0.04, arrow_w / 1.3, LIGHT)
+        cx += bw + gap
+    if state == "manual":
+        prims.text_box(s, x, y + box_h + 0.01, w, 0.20, "вручную", size=9.5,
+                       italic=True, color=MID, align=PP_ALIGN.CENTER,
+                       ls=1.0, tag=f"{tag}/вручную-вперёд", quiet=True)
+    ret_y0 = y + box_h + (0.22 if state == "manual" else 0.04)
+    drop, line_w = 0.18, 0.028
+    ret_color = GOLD if state == "manual" else (LIGHT if state == "twin"
+                                                 else OUTLINE)
+    x_first, x_last = centers[0], centers[-1]
+    prims.rect(s, x_last - line_w / 2, y + box_h, line_w, drop, ret_color,
+              count="петля")
+    if state == "shadow":
+        seg, xx = 0.13, x_first
+        while xx < x_last - seg / 2:
+            prims.rect(s, xx, ret_y0 - line_w / 2, seg, line_w, OUTLINE,
+                      count="петля")
+            xx += seg * 1.9
+    else:
+        prims.rect(s, x_first, ret_y0 - line_w / 2, x_last - x_first, line_w,
+                  ret_color, count="петля")
+    prims.rect(s, x_first - line_w / 2, ret_y0, line_w, drop, ret_color,
+              count="петля")
+    head = prims.arrow(s, x_first - 0.09, ret_y0 + drop - 0.065, 0.16, 0.13,
+                       ret_color)
+    head.rotation = 180
+    bottom = ret_y0 + drop + 0.04
+    if state == "manual":
+        prims.text_box(s, x, bottom, w, 0.20, "вручную", size=9.5,
+                       italic=True, color=MID, align=PP_ALIGN.CENTER,
+                       ls=1.0, tag=f"{tag}/вручную-назад", quiet=True)
+        bottom += 0.22
+    report.PRIM["петля"] += 1
+    return bottom - y
+
+
+LOOP_H = 0.52 + 0.04 + 0.18 + 0.04 + 0.04       # twin/shadow, без подписей
+LOOP_H_MANUAL = LOOP_H + 0.21 + 0.22            # с «вручную» дважды
+
+
+def loop_h(state):
+    return LOOP_H_MANUAL if state == "manual" else LOOP_H
+
+
+# ── вердикт-глиф — миниатюра той же петли рядом с плашкой вердикта
+# (v1 §5.2). Отдельная строка тела кадра, а не вставка внутрь плашки: общий
+# модуль `plates.py` этой деке не принадлежит, править его ради одного
+# глифа значило бы двигать все остальные деки курса на том же ядре. ───────
+GLYPH_STATES = {"twin": LIGHT, "shadow": OUTLINE, "manual": GOLD}
+
+
+def draw_verdict_glyph(s, sid, x, y, w, state, tag=None):
+    tag = tag or f"{sid}/глиф"
+    color = GLYPH_STATES.get(state, LIGHT)
+    gh, gw = 0.30, 0.46
+    prims.ocean_box(s, x, y, gw, gh, fill=WHITE, stroke=GOLD, stroke_pt=1.3)
+    prims.arrow(s, x + 0.05, y + 0.045, 0.22, 0.09, color)
+    tail = prims.arrow(s, x + 0.19, y + gh - 0.045 - 0.09, 0.22, 0.09,
+                       OUTLINE if state == "shadow" else color)
+    tail.rotation = 180
+    report.PRIM["глиф"] += 1
+    return gh
+
+
 def draw_table_item(s, sid, x, y, w, avail, data, tag):
     tbl = [data["headers"]] + data["rows"]
     size = tables.fit_height(tbl, 16.0, max(0.5, avail), w)
@@ -303,6 +402,28 @@ def draw_items(s, sid, x, y, w, items):
             h = draw_bullets(s, sid, x, y, w, item["data"], tag)
         elif kind == "cards":
             h = draw_cards(s, sid, x, y, w, item["data"], tag)
+        elif kind == "loop":
+            d = item["data"]
+            h = draw_loop(s, sid, d["nodes"], x, y, w, state=d["state"],
+                         tag=tag)
+        elif kind == "glyph":
+            d = item["data"]
+            label = d.get("label", "")
+            gh = draw_verdict_glyph(s, sid, x, y, d.get("w", 0.46), d["state"],
+                                   tag=tag)
+            if label:
+                prims.text_box(s, x + 0.56, y, w - 0.56, gh, label, size=11.5,
+                               bold=True, color=MID, anchor=prims.MSO_ANCHOR.MIDDLE,
+                               ls=1.05, tag=f"{tag}/подпись", quiet=True)
+            h = gh
+        elif kind == "timeline":
+            d = item["data"]
+            timeline.check_timeline(sid, d, w)
+            h = timeline.draw_timeline(s, sid, d, x, y, w, tag=tag)
+        elif kind == "scheme_rows":
+            sch = item["data"]
+            scheme.check_scheme(sid, sch, w)
+            h = scheme.draw_scheme(s, sid, sch, x, y, w, tag=tag)
         else:
             h = 0.0
         y += h + G.gap
@@ -382,7 +503,8 @@ def build_hero(p, sid, data, notes):
     if img.exists():
         x_box, _bot, _top = media.place_hero_centered(
             s, sid, {}, img, SLIDE_W - G.mx, G.hero_top, G.body_bot,
-            target=0.45, w_cap=8.6)
+            target=data.get("hero_target", 0.45),
+            w_cap=data.get("hero_w_cap", 8.6))
         body_w = x_box - G.col_gap - G.mx
     else:
         report.MISSING_MEDIA.append(f"{sid}: {data['image']} (не найдено — "
@@ -398,12 +520,14 @@ def build_hero(p, sid, data, notes):
                     quiet=True)
     y += h + 0.22
     if data.get("subtitle"):
-        sz = metrics.fit_size(data["subtitle"], body_w, 0.7, hi=20.0,
+        avail = max(0.5, G.body_bot - y - 0.3)
+        sz = metrics.fit_size(data["subtitle"], body_w, avail, hi=20.0,
                               lo=16.0, floor=14.0, ls=1.16,
                               tag=f"{sid}/подзаголовок")
-        prims.text_box(s, G.mx, y, body_w, 0.7, data["subtitle"], size=sz,
+        sh = metrics.est_h(data["subtitle"], sz, body_w, 1.16)
+        prims.text_box(s, G.mx, y, body_w, sh, data["subtitle"], size=sz,
                        color=MID, ls=1.16, tag=f"{sid}/подзаголовок")
-        y += metrics.est_h(data["subtitle"], sz, body_w, 1.16) + 0.22
+        y += sh + 0.22
     if data.get("gold"):
         y += draw_gold(s, sid, G.mx, y, body_w, data["gold"],
                        f"{sid}/gold") + 0.15

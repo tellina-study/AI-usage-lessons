@@ -5,7 +5,7 @@ parent: "chapter.md"
 title: "Глава 12. Источники"
 lecture_number: 12
 status: draft
-version: v5
+version: v6
 ---
 
 # Источники для Главы 12
@@ -64,6 +64,9 @@ version: v5
 - [41] National Defense Magazine, «BREAKING: B-52 Modernization Program $3 Billion Over Budget»; GAO-26-109272. https://www.nationaldefensemagazine.org/articles/2026/7/31/b52-modernization-program-3-billion-over-budget
 - [42] DataNetIoT, «Aerospace Digital Twin: What Actually Delivers in 2026» (FAA/EASA регуляторный разрыв). https://www.datanetiot.com/aerospace-digital-twin/
 - [43] ResearchGate, «On Risk of Digital Twin Implementation in Marine Industry: Learning from Aviation Industry» (⚠ полный текст недоступен, 403 — утверждение о 737 MAX как twin-провале НЕ принято как подтверждённое, цитируется только как отклонённая гипотеза). https://www.researchgate.net/publication/337248079
+- [101] blogs.nasa.gov, Boeing Crew Flight Test mission blog, посты июль–август 2024 (наземный огневой тест двигателя RCS в White Sands, вздутие тефлонового уплотнения). https://blogs.nasa.gov/crewflighttest/
+- [102] NASA, «NASA, Boeing Welcome Starliner Spacecraft to Earth» (пресс-релиз, сентябрь 2024). https://www.nasa.gov/news-release/nasa-boeing-welcome-starliner-spacecraft-to-earth/
+- [103] NASA, «Starliner Propulsion System Anomalies during the Crewed Flight Test» (итоговый отчёт, февраль 2026) — редкий случай официального итогового документа агентства по аварии. nasa.gov (PDF)
 
 ## §2 — Производство
 
@@ -86,6 +89,10 @@ version: v5
 - [60] lightmetalage.com, «Karmoy Technology Pilot» (Norsk Hydro HAL4e, 12,3 кВт·ч/кг).
 - [61] SINTEF, COGNITWIN (EU Horizon 2020), public report D5.1 (GTC-twin, NMPC Cybernetica CENIT, ограничения датчиков >1600°C, firewall). sintef.no/.../cognitwin/public-reports/d5.1.pdf
 - [62] hydro.com, «Karmoy technology pilot lives up to greener expectations» (перенос на Husnes 2020, заморозка расширения Karmøy 2022–2023).
+- [104] hydro.com, обновления по кибератаке LockerGoga, 25–27 марта 2019 (22 000 ПК, ~170 площадок, 40 стран, итог 650–750 млн NOK, Primary Metal — ручной режим). https://www.hydro.com/en/news/2019/update-on-cyber-attack/
+- [105] Microsoft Security Blog, «Norsk Hydro responds to breach with transparency» (2019) — публичная коммуникация компании об атаке без уплаты выкупа. https://www.microsoft.com/en-us/security/blog/
+- [106] Sensors (MDPI), академическая работа по частоте и цене breakout на данных реального завода непрерывной разливки стали (3–4 часа простоя, ~3 т металла на событие, ~6 событий/год на обследованной машине). https://www.mdpi.com/journal/sensors
+- [107] Fero Labs blog; Oxmaint blog — вендорские оценки долларовой цены одного breakout-события ($0,2–5 млн) ⚠ первично не подтверждены, используются в главе только как порядок величины с явной пометкой источника, не как факт.
 
 ## §3 — Сложные и удалённые механизмы
 
@@ -109,6 +116,13 @@ version: v5
 - [80] wes.copernicus.org/preprints/wes-2025-84 — препринт по предсказанию отказа преобразователя ветротурбины, статус withdrawn (август 2025, нечестный baseline).
 - [81] tandfonline.com, «Application and development of digital twinning in oil and gas exploitation and production» (2025). DOI: 10.1080/27525783.2025.2533862
 - [82] arXiv 2404.07959 (также Reliability Engineering and System Safety, 2023–2024) — зависимость точности структурного twin от размещения датчиков.
+- [108] Brazil Energy Insight; Upstream — разрыв гибкого water-injection райзера платформы Peregrino A (апрель 2020, коррозия, ремонт 7 райзеров, ~$60 млн нетто Equinor, возврат к полноценной добыче к концу августа 2022).
+- [109] Общеизвестный канонический источник по аварии Deepwater Horizon (2010) — 11 погибших, свыше $65 млрд затрат BP (используется только как калибровка масштаба цены ошибки отрасли, без привязки к twin).
+- [110] NOU 1981:11 — официальное норвежское государственное расследование катастрофы Alexander L. Kielland (27.03.1980): усталостная трещина от шва крепления гидрофона, дефект постройки 1976 года, 123 погибших из 212.
+- [111] Jakobsen, B., «The Sleipner Platform Accident» / анализ инженерной аварии Sleipner A (23.08.1991, Engineering Failure Analysis, 1994; также материалы SINTEF) — грубая сетка NASTRAN, занижение сдвиговых напряжений на ~45–47%, потеря ~$700 млн.
+- [112] Vineyard Wind и GE Vernova, совместный пресс-релиз, 09.08.2024 — «manufacturing deviation» на лопасти AW-38, причина — завод-изготовитель LM Wind Power (Гаспе).
+- [113] GE Vernova, форма 10-K перед SEC, 2024 — ~$0,9 млрд инкрементальных убытков по двум offshore-ветропроектам, EBITDA сегмента Wind −$588 млн.
+- [114] BSEE (Bureau of Safety and Environmental Enforcement), объявление о снятии приостановки операций на Vineyard Wind 1 (17.01.2025).
 
 ## §4 — Города
 
@@ -126,6 +140,9 @@ version: v5
 - [94] ScienceDirect, «Machine learning assisted predictive urban digital twin for intelligent monitoring of air quality index for smart city environment» (Дели, академический прототип). https://www.sciencedirect.com/science/article/pii/S1364815225002439
 - [95] Kruse, E.N., Nielsen, T.T., de Neergaard, M. «From epistemic promises to real world practices: the ongoing becoming of 3D models and urban digital twins in municipal planning». Computational Urban Science, 2026, 6(1). DOI: 10.1007/s43762-026-00299-w
 - [96] Centre for Digital Built Britain, «National Digital Twin Programme»; Wikipedia, «Centre for Digital Built Britain»; CDBB, «Digital Twin Hub transition».
+- [115] City of New York, «The New Normal: Combatting Storm-Driven Flooding in New York City» (отчёт мэрии, сентябрь 2021) — пик осадков урагана Ida 3,15″/час против проектной мощности канализации 1,5–2″/час; обязательство расширить «зачаточную» сеть датчиков подтопления.
+- [116] ABC7NY; рецензируемая научная статья с разбивкой жертв урагана Ida в Нью-Йорке — 13 погибших, 11 в подвальных квартирах, 5 из 6 таких квартир нелегальные перепланировки.
+- [117] CUNY Graduate Center, пресс-релиз о расширении сети датчиков FloodNet (январь 2023) — с 31 до ~500 датчиков, грант $7,2 млн.
 
 ## Нормативные акты и стандарты (упомянуты справочно)
 

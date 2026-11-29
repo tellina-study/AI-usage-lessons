@@ -1,5 +1,5 @@
 ---
-id: n30
+id: n32
 type: measured_outcome_table
 duration_min: 1.25
 assertion: "Склейка держит вне-масочную область на нуле изменений — ровно 0,000000 на всех 10 из 10 кадров"

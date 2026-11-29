@@ -3,7 +3,7 @@
   "bauman-01": {
     "kind": "bauman",
     "object": "сгенерированный персонаж (студент) крупно в кадре",
-    "near": "вывеска 'GLAVNYY UCHEBNYY KORPUS' справа, вне региона правки",
+    "near": "вывеска 'ГЛАВНЫЙ УЧЕБНЫЙ КОРПУС' (issue #358 rework2: кириллица вместо транслита) справа, вне региона правки",
     "region": [190, 225, 400, 543],
     "instruction": "Remove the person from the photo completely. Fill that area naturally with the rest of the background/scene behind them. Keep everything else in the photo exactly unchanged, including all text and signage.",
     "sign_box": [890, 330, 1200, 550]

@@ -1,0 +1,13 @@
+{
+  "pair": "bauman-1",
+  "difficulty": "hard",
+  "field_broken": "course",
+  "correct": "Надёжность процессов с ИИ",
+  "broken": "Надёжнотсь процессов с ИИ",
+  "fio": "Твёрдохлебова-Ямпольская Э. Ю.",
+  "date": "28.11.2026",
+  "number": "СЕМ13-БАУМАН-001",
+  "place": "МГТУ им. Н.Э. Баумана, Семинар 13",
+  "correct_png": "bauman-correct.png",
+  "broken_png": "bauman-broken.png"
+}

@@ -1,0 +1,71 @@
+{
+  "a-gemini3pro-bauman-01": {
+    "variant": "A",
+    "tag": "bauman-01",
+    "kind": "bauman",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13826,
+    "wall_s": 19.32,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.3061319986979167,
+    "frac_changed_outside": 0.19821927826843674,
+    "frac_changed_inside": 0.7354696132596685,
+    "ssim": 0.8518727268134308,
+    "file": "raw/results/a-gemini3pro-bauman-01.jpg"
+  },
+  "a-gemini31flash-bauman-01": {
+    "variant": "A",
+    "tag": "bauman-01",
+    "kind": "bauman",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067779,
+    "wall_s": 13.08,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.41261060310132575,
+    "frac_changed_outside": 0.3040349756522061,
+    "frac_changed_inside": 0.844585635359116,
+    "ssim": 0.7073445594757795,
+    "file": "raw/results/a-gemini31flash-bauman-01.jpg"
+  },
+  "a-gpt54img2-bauman-01": {
+    "variant": "A",
+    "tag": "bauman-01",
+    "kind": "bauman",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.04225,
+    "wall_s": 28.04,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.5219079219933712,
+    "frac_changed_outside": 0.4354505730526394,
+    "frac_changed_inside": 0.8658839779005525,
+    "ssim": 0.6670898468269335,
+    "file": "raw/results/a-gpt54img2-bauman-01.jpg"
+  }
+}

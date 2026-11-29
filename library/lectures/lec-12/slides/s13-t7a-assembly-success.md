@@ -3,12 +3,14 @@ id: s13
 type: assertion_visual
 duration_min: 2
 assertion: "Пример: Boeing T-7A Red Hawk — единая 3D-модель довела сборку до 36 месяцев от концепции до полёта, −98% дефектов сверления."
-learning_goal: "Разбор 3/7, половина 1 — успех digital thread"
+visual: "Boeing T-7A Red Hawk в полёте или на сборочной линии"
+acquisition_tier_expected: "1-2 (af.mil / Wikimedia, public domain)"
+learning_goal: "Разбор T-7A, половина 1 — успех digital thread; добавлено фото (прежде шло без иллюстрации)"
 ---
 
 ## Visible content
 
-Плашки «было → стало» (сборка T-7A Red Hawk, учебно-тренировочный самолёт ВВС США):
+Фото T-7A Red Hawk (в полёте либо на сборочной линии) в Ocean rounded box. Плашки «было → стало» (сборка T-7A Red Hawk, учебно-тренировочный самолёт ВВС США):
 
 - От концепции до первого полёта: **≈36 месяцев** (значительно быстрее традиционного цикла)
 - Дефекты сверления: **−98%**

@@ -1,31 +1,114 @@
 # library/lectures/lec-12/deck.yaml
 #
 # Deck-структура Лекции 12 «Цифровой двойник: от корабля NASA до целого города»
-# v2: 53 слайда — полная переделка на ось «цифровой двойник» (issue #359).
-# Старая ось «шкала автономии A0–A3» изъята целиком вместе со всеми 39 слайдами v1.
+# v3: 64 слайда — визуальное обогащение по владельческому комментарию (issue #359).
+# v2 (53 кадра, ось «цифровой двойник») — предыдущая версия, полностью сохранена
+# по содержательной форме кейсов; v3 добавляет аварии/происшествия к каждому из
+# семи разборов, hero-подачу фото экспозиций, вторую историческую аварию в
+# аэрокосмосе (Starliner), восьмой кейс §3 (GE Vernova), и схемы/иконки/таймлайны.
 #
-# Phase 5 (текст деки, без рендера). Issue #359.
-# Источники: library/lectures/lec-12/chapter.md + chapter-part2..5.md (v5, APPROVE-WITH-POLISH, Fable-ревью).
-# Чертёж: rework/PLAN-chapter-deck-v1.md §B + rework/REVIEW-chapter-v1-fable.md §9.
+# Phase 5 (текст деки, без рендера). Issue #359. Эта правка — текстовая фаза;
+# rendered/*.pptx/*.pdf НЕ обновлены этой правкой, рендер — следующая фаза.
+#
+# Источники: library/lectures/lec-12/chapter.md + chapter-part2..5.md (v6, +6 новых
+# эпизодов/аварий — Apollo 13, Boeing Starliner CFT, Norsk Hydro/LockerGoga,
+# Tata Steel breakout, SLB Peregrino/Kielland/Sleipner A, GE Vernova Haliade-X,
+# ураган Ida — issue #359, 2026-11-29).
+# Чертёж: rework/PLAN-visual-enrich-v1.md (аэрокосмос slide-level, §3.1 снятие
+# «миф»-риторики, §3.2 Apollo/таймлайн/Starliner, §5 схемы/иконки) +
+# rework/PLAN-visual-enrich-v2.md (расширение трёхтактной схемы на остальные 6
+# разборов, §2 GE Vernova — владелец одобрил вариант D, §5 минутный бюджет —
+# владелец одобрил путь 1+2).
+#
+# ЧТО ДОБАВЛЕНО (v2 → v3):
+#   §1 Аэрокосмос: s08b (Apollo 13 — авария+двойник, ОБЪЕДИНЁННЫЙ кадр),
+#     s08d (таймлайн термина, форма timeline), s09a (GE — пыль Залива, нештатный
+#     режим), s09b (SWA 1380 — граница видимости телеметрии), s10a (Orion hero),
+#     s12a (Starliner CFT — авария+наземный двойник, ОБЪЕДИНЁННЫЙ кадр)
+#   §2 Производство: s17a (Norsk Hydro — атака LockerGoga 2019), s20a (Tata Steel
+#     — breakout, цена крайнего случая)
+#   §3 Удалённые механизмы: s26a (SLB/Peregrino — цена ошибки и доступа, разрыв
+#     райзера 2020 + Deepwater Horizon), s27a (Shell Bonga — hero-экспозиция,
+#     перенесена с s28), s27b (Alexander L. Kielland 1980), s27c (Sleipner A 1991),
+#     s28b (GE Vernova — авария Haliade-X 2024), s28c (GE Vernova — ответ-мониторинг,
+#     8-я система §3)
+#   §4 Города: s36a (ураган Ida 2021 — происшествие + таймлайн-цепочка инвестиций
+#     FloodNet→RAFT, форма timeline, вторая работа)
+#
+# ЧТО СЛИТО (компенсационный пакет минутного бюджета, владелец одобрил путь 1+2
+# из PLAN-visual-enrich-v2.md §5):
+#   - s08b поглощает бывшие s08b+s08c плана (экспозиция+устройство/результат
+#     Apollo — один кадр вместо двух)
+#   - s12a поглощает бывшие s12a+s12b плана (экспозиция+наземный двойник
+#     Starliner — один кадр вместо двух)
+#   - s15a (упоминания §1: Rolls-Royce/Skywise/AVATAR/CWTWIN/PhysicsAI/Dassault)
+#     УДАЛЁН как отдельный кадр — содержимое перенесено в заметки s15
+#   - s28a (упоминания §3: BP APEX/Total Culzean/Aker BP/BHP/Rio Tinto/Petrobras/
+#     ConocoPhillips) УДАЛЁН как отдельный кадр — содержимое перенесено в заметки s28
+#   - s34 (классификация-тени, 4 города) — сжат текстом (3→2 мин), кадр не снят
+#   - s40 (CDBB) УДАЛЁН как отдельный кадр — слит в заметки s39 (Kruse)
+#
+# ЧТО СНЯТО ЦЕЛИКОМ:
+#   - s06 (история термина плашками, внутри §0) — РАСФОРМИРОВАН; визуальный
+#     таймлайн того же материала переехал в §1 как s08d, ПОСЛЕ живого разбора
+#     Apollo 13, а не как разоблачение перед ним (per PLAN-visual-enrich-v1 §3.1)
+#   - «Миф»-риторика Apollo 13 (s01, бывший s06) — снята: s01 теперь открытие +
+#     терминологическое уточнение, без драматургии разоблачения
+#
+# ПЕРЕСЧИТАНО:
+#   - s41 (сквозной счёт): 24→25 классифицированных систем (+1, GE Vernova —
+#     тень), 6 твин / 2 узких / 17 теней (было 16) ≈68% (было ≈67%); Apollo 13 и
+#     Starliner — ВНЕ счёта (физические дубликаты, та же логика что КАМАЗ)
+#   - duration_min всех затронутых кадров; сумма материала деки — см. ниже
+#
+# ЖЁСТКИЙ CUT-ORDER НА ВЕЧЕР (PLAN-visual-enrich-v2.md §5 п.2 — инструкция
+# лектору на случай нехватки времени; НЕ видимый текст на кадре, только здесь,
+# в метаданных YAML):
+#   Порядок резки при нехватке времени (снимаются целиком, по порядку, до тех
+#   пор пока не уложились в слот):
+#     1. s09b (SWA 1380 — граница телеметрии, самодостаточный строкой в s10)
+#     2. s27c (Sleipner A — самая дорогая по уроку резка, но не критичная для
+#        формы разбора Akselos)
+#     3. s28b + s28c (GE Vernova целиком — 8-я система §3, не критична для оси)
+#     4. s12 (F-35 CATDM — Glaessgen&Stargel на s12a достаточно для тезиса
+#        «twin без ИИ»)
+#     5. s24a (Росатом — можно оставить строкой на s24)
+#     6. s31 (кейсы-фальшивки — можно свернуть в одну плашку на s30)
+#     7. s38 (Rotterdam Pronto — хвост §4)
+#   Полная резка по этому списку = −16 мин от суммы материала ниже, доводит
+#   произносимое время до ≈115 мин при полной 64-кадровой деке (курсовая норма
+#   ×1,5 слота 75 мин = ≈112 мин — резка должна начинаться с первого пункта
+#   списка уже на этапе репетиции, не ждать нехватки времени в моменте).
+#
+# Сумма duration_min по разделам (материал деки, без cut-order):
+#   §0 (s01-s07, 7 кадров) — 12 мин
+#   §1 Аэрокосмос (s08-s15, 15 кадров) — 30 мин
+#   §2 Производство (s16-s24a, 13 кадров) — 27 мин
+#   §3 Удалённые механизмы (s25-s32, 15 кадров) — 29 мин
+#   §4 Города (s33-s39, 9 кадров) — 19 мин
+#   Закрытие + Q&A (s41-s45, 5 кадров) — 14 мин
+#   ИТОГО: 64 кадра, 131 мин материала (≈×1,75 слота; с полным cut-order ≈115 мин)
 #
 # Pattern carry-forward от Лекции 11 (образец):
 #   - section dividers (4 шт., один на отрасль): s08/s16/s25/s33
 #   - cover (s02), lecture-map (s03), ось одной фразой (s03a), словарь (s04),
 #     keystone-решётка 3×3 (s05) — ДО первого кейса, по канону отраслевого раздела
 #   - «устройство» (device) — 4 шт., один на раздел, ПЕРЕД кейсами: s08a/s16a/s25a/s33a
-#   - 7 полных разборов по форме «цена ошибки → классика → модель → что переехало»:
-#     GE ABM (s09-s10), Orion/NEC SIAT (s11), T-7A (s13-s14), Norsk Hydro (s17-s19),
-#     Tata Steel (s20-s22), SLB+Equinor (s26-s27), NYC DEP/RAFT (s36-s37)
-#   - сквозной счёт на закрытии (s41): 6 строгих twin / 2 узких twin-в-тени / 16 теней
-#     из 24 классифицированных операционных систем (КАМАЗ вне счёта — инженерный twin
-#     валидации, не эксплуатационная петля) ≈ 67% теней; счёт Б ≥17 чисел без базы
 #   - dedicated Q&A slide (s44), bridge к lec-13 (s45 closing hero — порт Роттердама)
-#   - Hero: s01 (Apollo 13, зал управления полётом, NASA public domain, ≥40% area)
-#           + s45 (порт Роттердама, press photo, ≥40% area)
+#   - Hero: s01 (Apollo 13) + s45 (Роттердам), ≥40% area — КАНОНИЧЕСКИЕ bookend hero.
+#     Дополнительно hero-подача (≥40% area) на экспозициях кейсов — s09, s10a, s17,
+#     s20, s26, s27a, s36 — per PLAN-visual-enrich-v1/v2 §3-4 (владельческий
+#     комментарий: «мало иллюстраций», добор фото + укрупнение существующих)
 #   - Roadmap-bar только на cover (s02) + section dividers (s08/s16/s25/s33), НЕ на
 #     каждом content slide
 #   - Таймингов и методических комментариев в видимом теле и в speaker notes — НЕТ
-#     (только в данном YAML, на уровне метаданных deck: duration_min)
+#     (только в данном YAML, на уровне метаданных deck: duration_min, cut-order)
+#   - Сквозной мотив «петля двойника» (3 состояния: twin/тень/вручную) + глиф-иконка
+#     вердикта в золотой рамке на каждом кадре с вердиктом — реализация на фазе
+#     рендера (presentation-designer), текстовые пометки visual_schema в slides/*.md
+#     этой фазы указывают, где схема нужна
+#   - Форма timeline (ядро deckkit) — 2 работы: s08d (история термина, 1970→2018),
+#     s36a (цепочка инвестиций Ida→RAFT, 2021→2026)
 
 deck:
   lecture_number: 12
@@ -36,46 +119,54 @@ deck:
   learning_outcomes: [LO2, LO5, LO7]
   language: ru
   status: draft
-  version: v2
-  source: "chapter v5 multi-part (status=draft, APPROVE-WITH-POLISH, ~31.8k слов; chapter.md + chapter-part2.md + chapter-part3.md + chapter-part4.md + chapter-part5.md)"
-  plan: "rework/PLAN-chapter-deck-v1.md + rework/REVIEW-chapter-v1-fable.md §9"
+  version: v3
+  source: "chapter v6 multi-part (status=draft, ~36.25k слов; chapter.md + chapter-part2.md + chapter-part3.md + chapter-part4.md + chapter-part5.md) — обогащена 6 новыми эпизодами/авариями issue #359, 2026-11-29"
+  plan: "rework/PLAN-visual-enrich-v1.md + rework/PLAN-visual-enrich-v2.md (владельческие решения: GE Vernova вариант D, минутный бюджет путь 1+2)"
   keystone_axis: "Цифровой двойник — не 3D-картинка, а замкнутая петля «объект → данные → модель → действие назад»: каждую систему четырёх отраслей — от двигателя самолёта до целого города — мы меряем одной линейкой (модель → тень → двойник) и отдельно спрашиваем, где в петле стоит ИИ (нигде / учится в ней / её звено), — и чем крупнее и удалённее объект, тем чаще продаваемый «двойник» оказывается тенью."
 
-# Final slide list (53 slides):
+# Final slide list (64 slides):
 #
-# Section 0 — Hook + Cover + ось + словарь + keystone (s01-s07):
-#   s01 — hero hook: Apollo 13, зал управления полётом (NASA public domain)
+# Section 0 — Hook + Cover + ось + словарь + keystone (s01-s07, s06 расформирован):
+#   s01 — hero hook: Apollo 13, зал управления полётом (NASA public domain) —
+#         открытие+уточнение термина, без «миф»-драматургии
 #   s02 — cover (title + meta + roadmap-bar)
 #   s03 — карта лекции (4 отрасли, без минут)
 #   s03a — ось одной фразой (keystone_axis дословно)
 #   s04 — словарь: двойник/тень/модель, петля, MPC, RL, SCADA, CFD/FEA
 #   s05 — KEYSTONE-решётка 3×3: линейка × 3 места ИИ, ДО первого кейса
-#   s06 — история 1970→2002→2010→2012→2018 с разночтениями + Apollo-миф + Helsinki Arena
 #   s07 — рынок 2026: 5 платформ + Predix-плашка + EY 50%/14%
 #
 # Section divider §1 — Аэрокосмос (s08):
-#   s08 — divider: GE ABM · Orion · T-7A · границы
+#   s08 — divider: Apollo 13 · GE ABM · Orion · Starliner · T-7A · границы
 #
 # §1 Аэрокосмос (s08a-s15):
 #   s08a — устройство: управление ресурсом планера/двигателя
-#   s09 — GE ABM — экспозиция (двигатель, Emirates pilot)
-#   s10 — GE ABM — результат +20%/−33%, оговорка источника
+#   s08b — Apollo 13: авария + наземный двойник (ОБЪЕДИНЁННЫЙ разбор)
+#   s08d — таймлайн термина (форма timeline, 1970→2018)
+#   s09 — GE ABM — экспозиция (hero-фото, двигатель, Emirates pilot)
+#   s09a — GE ABM — нештатный режим: пыль Персидского залива
+#   s09b — граница: SWA 1380 — усталость, которую телеметрия не видит
+#   s10 — GE ABM — результат +20%/−33%, оговорка источника, схема разорванной петли
+#   s10a — Orion hero-экспозиция
 #   s11 — Orion/NEC SIAT — 150к датчиков · 22 млрд соотношений · 50 мин без связи
+#   s12a — Boeing Starliner CFT: авария + наземный двойник (ОБЪЕДИНЁННЫЙ разбор)
 #   s12 — двойник без ИИ: Glaessgen&Stargel + F-35 CATDM (тень)
-#   s13 — T-7A — успех сборки (36 мес, −98% сверление, +75% FTQ)
+#   s13 — T-7A — успех сборки (36 мес, −98% сверление, +75% FTQ), +фото
 #   s14 — T-7A — «готовность не приехала» (Kendall over-hyped, LRIP 2022→2025)
-#   s15a — упоминания §1: спектр зрелости (Rolls-Royce → Skywise → AVATAR → CWTWIN → PhysicsAI → Dassault)
 #   s15 — границы §1: GAO 4/48 · Kendall ≈20% · B-52 $3 млрд · FAA/EASA
+#         (+ упоминания-спектр в заметках: Rolls-Royce/Skywise/AVATAR/CWTWIN/PhysicsAI/Dassault)
 #
 # Section divider §2 — Производство (s16):
 #   s16 — divider: Norsk Hydro · Tata Steel · парад теней · РФ
 #
 # §2 Производство (s16a-s24a):
 #   s16a — устройство + плашка-граница с Лекцией 11 (Amberg/FKDPP/Predix/Speedfactory)
-#   s17 — Norsk Hydro Karmøy — экспозиция (электролиз)
-#   s18 — Norsk Hydro — тройная плашка 12,3/13,8/14,1 кВт·ч/кг + NMPC
-#   s19 — Norsk Hydro — что переехало (датчики >1600°C, firewall, заморозка)
-#   s20 — Tata Steel Kalinganagar — экспозиция (окно 15°C из ~1600°C)
+#   s17 — Norsk Hydro Karmøy — экспозиция (hero-фото, электролиз)
+#   s17a — Norsk Hydro — атака LockerGoga, 19.03.2019 (происшествие, честная граница)
+#   s18 — Norsk Hydro — тройная плашка 12,3/13,8/14,1 кВт·ч/кг + NMPC, схема замкнутой петли
+#   s19 — Norsk Hydro — что переехало (датчики >1600°C, firewall — origin story к атаке, заморозка)
+#   s20 — Tata Steel Kalinganagar — экспозиция (hero-фото, окно 15°C из ~1600°C)
+#   s20a — Tata Steel — breakout: цена крайнего случая промаха окна
 #   s21 — Tata Steel — результат 85–90%/28–30 плавок/$4 млн
 #   s22 — Tata Steel — провал: дрейф → доверие 60%→85% → ручной override спас
 #   s23 — парад теней: Evonik · Unilever · Tetra Pak
@@ -83,14 +174,20 @@ deck:
 #   s24a — Росатом: почему тень — это правильно (регуляторика, параллель с FAA/EASA)
 #
 # Section divider §3 — Удалённые механизмы (s25):
-#   s25 — divider: SLB · Shell/Akselos · кейсы-фальшивки · границы
+#   s25 — divider: SLB · Shell/Akselos · GE Vernova · кейсы-фальшивки · границы
 #
 # §3 Удалённые механизмы (s25a-s32):
 #   s25a — устройство: экономика физического доступа
-#   s26 — SLB+Equinor Peregrino — экспозиция (автономное бурение)
+#   s26 — SLB+Equinor Peregrino — экспозиция (hero-фото, автономное бурение)
+#   s26a — SLB — цена ошибки и доступа (Peregrino A разрыв райзера 2020, Deepwater Horizon)
 #   s27 — SLB — результат 99%/2,6 км · ROP +60%, [VFY-baseline]
-#   s28 — Shell/Akselos — лучший кейс раздела обходится без ИИ
-#   s28a — упоминания §3: коллаж (BP APEX · Total Culzean · Aker BP · BHP · Rio Tinto · Petrobras · ConocoPhillips)
+#   s27a — Shell Bonga — hero-экспозиция (перенесена с s28)
+#   s27b — Alexander L. Kielland, 1980 — усталость, которую никто не считал (123/212)
+#   s27c — Sleipner A, 1991 — усталость, которую посчитали неправильно (~$700 млн)
+#   s28 — Shell/Akselos — лучший кейс раздела обходится без ИИ (ответ обоим урокам)
+#         (+ упоминания в заметках: BP APEX/Total Culzean/Aker BP/BHP/Rio Tinto/Petrobras/ConocoPhillips)
+#   s28b — GE Vernova Haliade-X — авария Vineyard Wind 1, 13.07.2024
+#   s28c — GE Vernova — ответ: мониторинг экземпляра, рождённый после аварии
 #   s29 — аудит ML-детекции утечек: 93,3% → 59,1%
 #   s30 — отозванный препринт: нечестный baseline
 #   s31 — кейсы, которых не было: Vestas / Rio Tinto «Оман»
@@ -99,18 +196,19 @@ deck:
 # Section divider §4 — Города (s33):
 #   s33 — divider: классификация · Нью-Йорк · Роттердам · Kruse
 #
-# §4 Города (s33a-s40):
+# §4 Города (s33a-s39):
 #   s33a — устройство: данные города, кто решает, классика (градплан/диспетчерская)
-#   s34 — классификация-тени: Сингапур · Цюрих · Бостон · СПб (4 города × 4 причины)
+#   s34 — классификация-тени: Сингапур · Цюрих · Бостон · СПб (сжато)
 #   s35 — узкие работающие петли: Шанхай · Шэньчжэнь · Москва (смешанный кейс)
-#   s36 — NYC DEP/RAFT — экспозиция (7500 миль труб, FloodNet)
+#   s36 — NYC DEP/RAFT — экспозиция (hero-фото, 7500 миль труб, FloodNet)
+#   s36a — ураган Ida, 01.09.2021 — происшествие + таймлайн-цепочка инвестиций
 #   s37 — NYC — результат: порог 2,15″ → 86 точек, решение за человеком
 #   s38 — Rotterdam Pronto: 92% против классической оценки — явный counterfactual
 #   s39 — Kruse 2026: Дания 19/98 (8 обновляют) · Швеция ~10/290 · Gartner не сбылся
-#   s40 — CDBB свёрнута: «двойник энтузиаста умирает с его уходом»
+#         + CDBB (слито): «двойник энтузиаста умирает с его уходом», страновой масштаб
 #
 # Section 5 — Закрытие + Q&A (s41-s45):
-#   s41 — сквозной счёт: Т (6 twin / 2 узких / 16 теней ≈67%) + Б (≥17 чисел без базы)
+#   s41 — сквозной счёт: Т (6 twin / 2 узких / 17 теней ≈68%) + Б (≥17 чисел без базы)
 #   s42 — итог-решётка: 4 вопроса (нужен ли twin / честнее тень / нужен ли ИИ / запрещена ли петля)
 #   s43 — пять вопросов поставщику цифрового двойника
 #   s44 — Q&A (dedicated)
@@ -121,7 +219,7 @@ slides:
     file: slides/s01-hero-apollo13.md
     type: hero_cover
     duration_min: 2
-    assertion: "«Houston, we've had a problem» — зал управления полётом Apollo 13 называют первым цифровым двойником в истории. Автор самой концепции говорит: нет."
+    assertion: "«Houston, we've had a problem». 330 000 км до Земли — и наземный двойник корабля, на котором проверяли каждое решение до передачи экипажу."
     learning_goal: "Hero hook + форшадоу keystone (петля на обоих концах которой — человек, не автоматика)"
     failure_bucket: strict_in
 
@@ -162,14 +260,6 @@ slides:
     learning_goal: "Keystone до первого кейса, по канону отраслевого раздела"
     failure_bucket: strict_in
 
-  - id: s06
-    file: slides/s06-history-timeline.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "У термина «цифровой двойник» нет одной даты рождения: петля (1970) ≠ концепция (2002) ≠ имя (2010) ≠ формализация (2012)."
-    learning_goal: "История с явными разночтениями + Apollo-миф + Helsinki Arena как устойчивая ошибка"
-    failure_bucket: strict_in
-
   - id: s07
     file: slides/s07-market-2026.md
     type: assertion_visual
@@ -182,7 +272,7 @@ slides:
     file: slides/s08-section1-divider.md
     type: section_divider
     duration_min: 1
-    assertion: "Раздел 1. Аэрокосмос — родина термина: GE ABM · Orion/NEC SIAT · T-7A · границы."
+    assertion: "Раздел 1. Аэрокосмос — родина термина: Apollo 13 · GE ABM · Orion · Starliner · T-7A · границы."
     learning_goal: "Section break"
 
   - id: s08a
@@ -192,27 +282,74 @@ slides:
     assertion: "Двойник в аэрокосмосе управляет ресурсом конкретного серийного экземпляра — не типа оборудования в среднем. Классика без двойника — календарное ТО по наработке."
     learning_goal: "Устройство §1 — до кейсов"
 
+  - id: s08b
+    file: slides/s08b-apollo13-avariya-i-dvoynik.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Apollo 13: три жизни в 330 000 км от Земли, ни одной готовой процедуры — и физический дубликат корабля, перенастроенный под аварию прежде, чем команды ушли экипажу."
+    learning_goal: "Полный разбор 1 — цена ошибки → классика → модель → результат → что переехало, на материале обложки"
+    failure_bucket: strict_in
+
+  - id: s08d
+    file: slides/s08d-history-timeline.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "У термина «цифровой двойник» нет одной даты рождения: петля (1970) ≠ концепция (2002) ≠ имя (2010) ≠ формализация (2012)."
+    learning_goal: "История термина — ПОСЛЕ живого разбора Apollo 13, форма timeline"
+    failure_bucket: strict_in
+
   - id: s09
     file: slides/s09-ge-abm-intro.md
     type: assertion_visual
     duration_min: 2
     assertion: "Пример: GE Aviation ABM — предиктивное обслуживание авиадвигателей."
-    learning_goal: "Экспозиция разбора 1/7"
+    learning_goal: "Экспозиция разбора GE ABM — hero-подача фото"
+
+  - id: s09a
+    file: slides/s09a-ge-dust-anomaly.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Нештатный режим, который телеметрия ловит: жаркие и пыльные среды забивают двигатели — ответ ABM — учащённые промывки, не предсказание одной аварии."
+    learning_goal: "Нештатный режим, пойманный аналитикой — флотовая статистика против индивидуального прогноза"
+    failure_bucket: strict_in
+
+  - id: s09b
+    file: slides/s09b-swa1380-boundary.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Southwest 1380, 2018: усталостная трещина лопатки вентилятора — класс отказа, который газодинамическая телеметрия не ловит в принципе. Ловит физический ультразвуковой контроль по директиве."
+    learning_goal: "Граница видимости телеметрии — первый кандидат cut-order"
+    failure_bucket: strict_in
 
   - id: s10
     file: slides/s10-ge-abm-results.md
     type: assertion_visual
     duration_min: 2
     assertion: "ABM у Emirates: время на крыле +20%, внеплановые снятия −33%. Вердикт по линейке — тень с советующим слоем, не двойник."
-    learning_goal: "Результат + baseline-оговорка + вердикт"
+    learning_goal: "Результат + baseline-оговорка + вердикт + схема разорванной петли"
     failure_bucket: strict_in
+
+  - id: s10a
+    file: slides/s10a-orion-hero.md
+    type: assertion_visual
+    duration_min: 1
+    assertion: "Пример: Orion, Artemis II — 50 минут за Луной без связи с Хьюстоном. Борт сам себе ЦУП."
+    learning_goal: "Hero-экспозиция единственного строгого twin §1 — до этого разбор шёл без иллюстрации"
 
   - id: s11
     file: slides/s11-orion-nec-siat.md
     type: assertion_visual
     duration_min: 3
     assertion: "Пример: Orion/NEC SIAT — 150 000 датчиков, 22 млрд логических соотношений, автономная детекция на 50 минутах без связи с Хьюстоном."
-    learning_goal: "Разбор 2/7 — единственный строгий twin §1 с ИИ-звеном петли"
+    learning_goal: "Разбор Orion — единственный строгий twin §1 с ИИ-звеном петли; мини-схема SIAT"
+    failure_bucket: strict_in
+
+  - id: s12a
+    file: slides/s12a-starliner-avariya-i-dvoynik.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Boeing Starliner CFT, 2024: наземный двойник полвека после Apollo — тот же метод, современная телеметрия. NASA не доверила ему жизнь экипажа."
+    learning_goal: "Современное эхо Apollo 13 — прямой мост к границам раздела"
     failure_bucket: strict_in
 
   - id: s12
@@ -220,7 +357,7 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Двойник без ИИ: Glaessgen&Stargel — чистая физика. F-35 CATDM — агрегация данных по парку, без контура решений: по линейке — тень, не двойник."
-    learning_goal: "Контраст: двойник ≠ ИИ; разные задачи — разные архитектурные ответы"
+    learning_goal: "Контраст: двойник ≠ ИИ; разные задачи — разные архитектурные ответы (четвёртый кандидат cut-order)"
     failure_bucket: strict_in
 
   - id: s13
@@ -228,29 +365,22 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Пример: Boeing T-7A Red Hawk — единая 3D-модель довела сборку до 36 месяцев от концепции до полёта, −98% дефектов сверления."
-    learning_goal: "Разбор 3/7, половина 1 — успех digital thread"
+    learning_goal: "Разбор T-7A, половина 1 — успех digital thread, +фото"
 
   - id: s14
     file: slides/s14-t7a-readiness-failure.md
     type: assertion_visual
     duration_min: 2
     assertion: "T-7A: сборка выиграла, готовность не приехала. Министр ВВС США: цифровой инжиниринг «over-hyped», реалистичная экономия — ≈20%, не революция."
-    learning_goal: "Разбор 3/7, половина 2 — провал на другом измерении той же системы"
+    learning_goal: "Разбор T-7A, половина 2 — провал на другом измерении той же системы"
     failure_bucket: strict_in
-
-  - id: s15a
-    file: slides/s15a-aerospace-mentions-spectrum.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Упоминания §1 — спектр зрелости: от флотового масштаба (Airbus Skywise, 12 000 бортов) до R&D-проектов (ESA CWTWIN, Northrop PhysicsAI)."
-    learning_goal: "Коллаж упоминаний в порядке убывания операционной зрелости"
 
   - id: s15
     file: slides/s15-aerospace-limits.md
     type: assertion_visual
     duration_min: 3
     assertion: "Границы §1: GAO — только 4 из 48 программ Space Force планируют twin. B-52 — twin оказался дороже самой модернизации ($3 млрд перерасход). Регулятор твин-данные не признаёт заменой испытаний."
-    learning_goal: "Институциональные ограничения — не один недовольный источник, а четыре независимых"
+    learning_goal: "Институциональные ограничения — не один недовольный источник, а четыре независимых; упоминания-спектр в заметках (слит бывший s15a)"
     failure_bucket: strict_in
 
   - id: s16
@@ -272,14 +402,22 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Пример: Norsk Hydro Karmøy — цифровой двойник электролиза алюминия."
-    learning_goal: "Экспозиция разбора 4/7"
+    learning_goal: "Экспозиция разбора Norsk Hydro — hero-подача фото"
+
+  - id: s17a
+    file: slides/s17a-norsk-hydro-lockergoga.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "LockerGoga, 19 марта 2019: 22 000 ПК, 170 площадок, 40 стран. Заводы перешли на ручное управление — и именно ручной режим, а не модель, удержал производство."
+    learning_goal: "Происшествие на том же заводе — объясняет firewall из s19 как шрам, не абстрактную меру"
+    failure_bucket: strict_in
 
   - id: s18
     file: slides/s18-norsk-hydro-results.md
     type: assertion_visual
     duration_min: 2
     assertion: "HAL4e — 12,3 кВт·ч/кг Al против мирового среднего 14,1 и собственного среднего Hydro 13,8. NMPC-контур замкнут автоматически — строгий двойник с ИИ-звеном петли."
-    learning_goal: "Редкий кейс главы с полной явной базой"
+    learning_goal: "Редкий кейс главы с полной явной базой + схема замкнутой петли"
     failure_bucket: strict_in
 
   - id: s19
@@ -287,7 +425,7 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Что переехало вправо: датчиков для >1600°C не существует, firewall изолирует twin, расширение Karmøy заморожено. «28%» — цифра всего консорциума, не Hydro."
-    learning_goal: "Ограничения масштабирования + урок атрибуции"
+    learning_goal: "Ограничения масштабирования + урок атрибуции + origin story firewall (шрам LockerGoga)"
     failure_bucket: strict_in
 
   - id: s20
@@ -295,7 +433,15 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Пример: Tata Steel Kalinganagar — узкое температурное окно непрерывной разливки."
-    learning_goal: "Экспозиция разбора 5/7"
+    learning_goal: "Экспозиция разбора Tata Steel — hero-подача фото"
+
+  - id: s20a
+    file: slides/s20a-tata-steel-breakout.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Breakout: прорыв незатвердевшей корки ниже кристаллизатора — жидкая сталь в машину. ~3–4 часа простоя, ~3 тонны металла, ~6 событий в год. Вот почему окно 15°C вообще стало задачей."
+    learning_goal: "Цена ошибки крайнего случая — объясняет экономику всей модели"
+    failure_bucket: strict_in
 
   - id: s21
     file: slides/s21-tata-steel-results.md
@@ -333,14 +479,14 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Росатом/АтомМайнд — переквалификация в тень, и это правильное решение: атомная регуляторика (Ростехнадзор, 187-ФЗ, Указ №250) структурно не допускает автоматическую петлю к реактору. Та же логика, что FAA/EASA в §1."
-    learning_goal: "Регуляторный разбор — параллель «две страны, две отрасли, одна логика»"
+    learning_goal: "Регуляторный разбор — параллель «две страны, две отрасли, одна логика» (пятый кандидат cut-order)"
     failure_bucket: strict_in
 
   - id: s25
     file: slides/s25-section3-divider.md
     type: section_divider
     duration_min: 1
-    assertion: "Раздел 3. Удалённые механизмы: SLB · Shell/Akselos · кейсы-фальшивки · границы."
+    assertion: "Раздел 3. Удалённые механизмы: SLB · Shell/Akselos · GE Vernova · кейсы-фальшивки · границы."
     learning_goal: "Section break"
 
   - id: s25a
@@ -355,7 +501,15 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Пример: SLB + Equinor Peregrino — автономное бурение на 2,6 км без постоянного участия человека."
-    learning_goal: "Экспозиция разбора 6/7"
+    learning_goal: "Экспозиция разбора SLB/Equinor — hero-подача фото"
+
+  - id: s26a
+    file: slides/s26a-slb-price-of-error.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Скважина $80–150 млн · судно ~$500 тыс./сут. Peregrino A, 2020: коррозия райзера → ~$60 млн, добыча стояла до августа 2022. Deepwater Horizon — 11 жизней, >$65 млрд."
+    learning_goal: "Цена ошибки и цена доступа — абсолютные числа прежде, чем сама модель"
+    failure_bucket: strict_in
 
   - id: s27
     file: slides/s27-slb-peregrino-results.md
@@ -365,20 +519,51 @@ slides:
     learning_goal: "Единственный строгий twin §3 — и единственный пробел базы, названный честно"
     failure_bucket: strict_in
 
+  - id: s27a
+    file: slides/s27a-shell-bonga-hero.md
+    type: assertion_visual
+    duration_min: 1
+    assertion: "Пример: Shell FPSO Bonga — конструкция в океане стареет 20 лет. Водолаз и ROV видят её раз в несколько лет."
+    learning_goal: "Hero-экспозиция для Shell/Akselos — прежде фото у кейса не было"
+
+  - id: s27b
+    file: slides/s27b-kielland.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Alexander L. Kielland, 1980: усталостная трещина от сварного шва, заложенная при постройке. 123 погибших из 212. Усталость, которую никто не считал."
+    learning_goal: "Происшествие 1/2 перед Akselos — цена несчитанной усталости, в жизнях"
+    failure_bucket: strict_in
+
+  - id: s27c
+    file: slides/s27c-sleipner.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Sleipner A, 1991: грубая КЭ-сетка занизила сдвиг на ~45–47%. Основание на дне за 18 минут, магнитуда 3.0, ~$700 млн. Здесь ошибся не металл — ошиблась модель."
+    learning_goal: "Происшествие 2/2 перед Akselos — цена неправильной модели, в долларах (второй кандидат cut-order)"
+    failure_bucket: strict_in
+
   - id: s28
     file: slides/s28-shell-akselos.md
     type: assertion_visual
     duration_min: 3
-    assertion: "Лучший кейс раздела обходится без ИИ: Shell/Akselos — 230 горячих точек из 15 000, +20 лет ресурса платформы, физика сокращённого базиса без единой нейросети. Вердикт — тень, не двойник."
-    learning_goal: "Именной тезис раздела — качество результата и строгость классификации — два разных измерения"
+    assertion: "Лучший кейс раздела обходится без ИИ: Shell/Akselos — 230 горячих точек из 15 000, двойник разблокировал ещё ~20 лет ресурса платформы возрастом ~50 лет, физика сокращённого базиса без единой нейросети. Вердикт — тень, не двойник."
+    learning_goal: "Именной тезис раздела — качество результата и строгость классификации — два разных измерения; упоминания §3 в заметках (слит бывший s28a)"
     failure_bucket: strict_in
 
-  - id: s28a
-    file: slides/s28a-remote-mentions-collage.md
+  - id: s28b
+    file: slides/s28b-ge-vernova-avariya.md
     type: assertion_visual
     duration_min: 2
-    assertion: "Упоминания §3 — коллаж: BP APEX, Total Culzean, Aker BP, BHP Escondida (узкий twin внутри тени), Rio Tinto, Petrobras, ConocoPhillips (ROI 400% — образец числа без методологии)."
-    learning_goal: "Семь упоминаний — счёт Б пополняется на кадре"
+    assertion: "13 июля 2024: лопасть Haliade-X 107 м разрушилась в 20 м от ступицы. Обломки на пляжах Нантакета. Причина — «производственное отклонение, которое должен был поймать заводской контроль качества»."
+    learning_goal: "Восьмая именованная система §3 — авария с первичкой уровня SEC (третий кандидат cut-order, вместе с s28c)"
+    failure_bucket: strict_in
+
+  - id: s28c
+    file: slides/s28c-ge-vernova-response.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "8 300+ записей УЗК существовали — дефект не распознали. Ответ: переобработка архива + новый алгоритм на оптоволокне внутри лопасти. Петля мониторинга экземпляра рождается ПОСЛЕ аварии, не заранее."
+    learning_goal: "Рождающаяся тень экземпляра — +1 в счёт теней закрытия (третий кандидат cut-order, вместе с s28b)"
     failure_bucket: strict_in
 
   - id: s29
@@ -402,7 +587,7 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Кейсы, которых не было: «Vestas −37%» и «Rio Tinto Оман −22%» — фабрикации, растиражированные без единой ссылки на первоисточник."
-    learning_goal: "Провал 3/5 §3 — отличать институциональный пробел от прямой фабрикации"
+    learning_goal: "Провал 3/5 §3 — отличать институциональный пробел от прямой фабрикации (шестой кандидат cut-order)"
     failure_bucket: strict_in
 
   - id: s32
@@ -430,9 +615,9 @@ slides:
   - id: s34
     file: slides/s34-cities-shadows-classification.md
     type: assertion_visual
-    duration_min: 3
+    duration_min: 2
     assertion: "Четыре города, четыре разные причины отсутствия петли: Сингапур (намеренная изоляция), Цюрих («manually entered»), Бостон (обновление дважды в год), Санкт-Петербург (ранний пилот, односторонний источник)."
-    learning_goal: "Классификация-тени — не список имён, а четыре разных причины одного вердикта"
+    learning_goal: "Классификация-тени — не список имён, а четыре разных причины одного вердикта (сжато — компенсационный пакет минутного бюджета)"
     failure_bucket: strict_in
 
   - id: s35
@@ -448,7 +633,15 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Пример: Нью-Йорк DEP/RAFT — 7500 миль труб ливневой канализации и сеть датчиков FloodNet."
-    learning_goal: "Экспозиция разбора 7/7"
+    learning_goal: "Экспозиция последнего полного разбора — hero-подача фото"
+
+  - id: s36a
+    file: slides/s36a-nyc-ida.md
+    type: assertion_visual
+    duration_min: 2
+    assertion: "Ида, ночь 01.09.2021: 3,15 дюйма/час против проектных 1,5–2. 13 погибших, 11 — в подвальных квартирах. Город получил дождь из проекции 2040-х уже в 2021."
+    learning_goal: "Происшествие, объясняющее FloodNet + таймлайн-цепочка инвестиций (форма timeline, вторая работа)"
+    failure_bucket: strict_in
 
   - id: s37
     file: slides/s37-nyc-dep-raft-results.md
@@ -463,31 +656,23 @@ slides:
     type: assertion_visual
     duration_min: 2
     assertion: "Rotterdam Pronto: ИИ предсказывает время прибытия судна с точностью 92% против явно названного baseline — «conventional estimation methods»."
-    learning_goal: "Образцовый counterfactual — редкость для городского раздела"
+    learning_goal: "Образцовый counterfactual — редкость для городского раздела (седьмой кандидат cut-order)"
     failure_bucket: strict_in
 
   - id: s39
     file: slides/s39-kruse-2026.md
     type: assertion_visual
     duration_min: 3
-    assertion: "Kruse 2026: в Дании только 19 из 98 муниципалитетов имеют 3D-модель города, живую держат только 8. В Швеции — ~10 из 290. Прогноз Gartner «500+ городов к 2025» не сбылся."
-    learning_goal: "Главный провал раздела — этнографическое исследование, не пресс-релиз"
-    failure_bucket: strict_in
-
-  - id: s40
-    file: slides/s40-cdbb-institutional-wind-down.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Centre for Digital Built Britain завершила работу в 2022 году. «Двойник энтузиаста умирает с его уходом» — институциональная находка, не техническая."
-    learning_goal: "Институциональное сворачивание — тот же паттерн, что у Kruse, на уровне целой страны"
+    assertion: "Kruse 2026: в Дании только 19 из 98 муниципалитетов имеют 3D-модель города, живую держат только 8. В Швеции — ~10 из 290. Прогноз Gartner «500+ городов к 2025» не сбылся. И на уровне целой страны: CDBB (Великобритания) закрылась в 2022 — «двойник энтузиаста умирает с его уходом»."
+    learning_goal: "Главный провал раздела — этнографическое исследование, не пресс-релиз; поглощает институциональное сворачивание CDBB (слит бывший s40)"
     failure_bucket: strict_in
 
   - id: s41
     file: slides/s41-crosscutting-count.md
     type: assertion_visual
     duration_min: 3
-    assertion: "Сквозной счёт: из 24 классифицированных систем — 6 строгих twin, 2 узких twin внутри тени, 16 теней (≈67%). Не менее 17 чисел вечера пришли без базы."
-    learning_goal: "Кадр закрытия — ось главы получает число"
+    assertion: "Сквозной счёт: из 25 классифицированных систем — 6 строгих twin, 2 узких twin внутри тени, 17 теней (≈68%). Не менее 17 чисел вечера пришли без базы."
+    learning_goal: "Кадр закрытия — ось главы получает число; пересчитан после добавления GE Vernova"
     failure_bucket: strict_in
 
   - id: s42

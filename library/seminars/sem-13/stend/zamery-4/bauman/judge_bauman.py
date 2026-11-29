@@ -24,8 +24,9 @@ with open("bauman-pair.json", encoding="utf-8") as f:
 def reference_text():
     return (
         "СЕРТИФИКАТ\n"
-        "подтверждает участие в курсе\n"
+        "подтверждает участие в семинаре курса\n"
         f"«{pair['correct']}»\n"
+        f"{pair['place']}\n"
         "выдан:\n"
         f"{pair['fio']}\n"
         f"Дата: {pair['date']}\n"

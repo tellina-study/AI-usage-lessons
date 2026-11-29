@@ -1,0 +1,692 @@
+{
+  "a-gemini3pro-light-01": {
+    "variant": "A",
+    "tag": "light-01",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138186,
+    "wall_s": 17.33,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.19243367513020834,
+    "frac_changed_outside": 0.0782748060073994,
+    "frac_changed_inside": 0.8001754385964912,
+    "ssim": 0.9296843151299082,
+    "file": "raw/results-v2/a-gemini3pro-light-01.jpg"
+  },
+  "a-gemini31flash-light-01": {
+    "variant": "A",
+    "tag": "light-01",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677785,
+    "wall_s": 9.07,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.16947335907907196,
+    "frac_changed_outside": 0.05094447813134376,
+    "frac_changed_inside": 0.8004795321637427,
+    "ssim": 0.9307884090177031,
+    "file": "raw/results-v2/a-gemini31flash-light-01.jpg"
+  },
+  "a-gpt54img2-light-01": {
+    "variant": "A",
+    "tag": "light-01",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012662,
+    "wall_s": 9.16,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.20256551106770834,
+    "frac_changed_outside": 0.08449882681711529,
+    "frac_changed_inside": 0.8311111111111111,
+    "ssim": 0.9278224339840826,
+    "file": "raw/results-v2/a-gpt54img2-light-01.jpg"
+  },
+  "a-gemini3pro-light-02": {
+    "variant": "A",
+    "tag": "light-02",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138648,
+    "wall_s": 19.43,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.054982503255208336,
+    "frac_changed_outside": 0.006772110651871924,
+    "frac_changed_inside": 0.35806603773584905,
+    "ssim": 0.9421289994914305,
+    "file": "raw/results-v2/a-gemini3pro-light-02.jpg"
+  },
+  "a-gemini31flash-light-02": {
+    "variant": "A",
+    "tag": "light-02",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067774,
+    "wall_s": 11.52,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.05121127041903409,
+    "frac_changed_outside": 0.006976838909945292,
+    "frac_changed_inside": 0.32929919137466307,
+    "ssim": 0.9428350159339268,
+    "file": "raw/results-v2/a-gemini31flash-light-02.jpg"
+  },
+  "a-gpt54img2-light-02": {
+    "variant": "A",
+    "tag": "light-02",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012598,
+    "wall_s": 11.71,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.07435654148910985,
+    "frac_changed_outside": 0.027919146272445076,
+    "frac_changed_inside": 0.36629380053908356,
+    "ssim": 0.9021450486653861,
+    "file": "raw/results-v2/a-gpt54img2-light-02.jpg"
+  },
+  "a-gemini3pro-light-03": {
+    "variant": "A",
+    "tag": "light-03",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13797,
+    "wall_s": 17.52,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10279245087594698,
+    "frac_changed_outside": 0.029237985585196146,
+    "frac_changed_inside": 0.6976218487394958,
+    "ssim": 0.9305509297254005,
+    "file": "raw/results-v2/a-gemini3pro-light-03.jpg"
+  },
+  "a-gemini31flash-light-03": {
+    "variant": "A",
+    "tag": "light-03",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677725,
+    "wall_s": 10.76,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.11012221827651515,
+    "frac_changed_outside": 0.036099357402342616,
+    "frac_changed_inside": 0.7087394957983193,
+    "ssim": 0.9265774419311396,
+    "file": "raw/results-v2/a-gemini31flash-light-03.jpg"
+  },
+  "a-gpt54img2-light-03": {
+    "variant": "A",
+    "tag": "light-03",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.023284,
+    "wall_s": 19.9,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.2648195208925189,
+    "frac_changed_outside": 0.20038988137298097,
+    "frac_changed_inside": 0.7858571428571428,
+    "ssim": 0.8010317908230622,
+    "file": "raw/results-v2/a-gpt54img2-light-03.jpg"
+  },
+  "a-gemini3pro-light-04": {
+    "variant": "A",
+    "tag": "light-04",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138082,
+    "wall_s": 19.34,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.16993482185132575,
+    "frac_changed_outside": 0.002781777719596806,
+    "frac_changed_inside": 0.5221781609195403,
+    "ssim": 0.9253958318529594,
+    "file": "raw/results-v2/a-gemini3pro-light-04.jpg"
+  },
+  "a-gemini31flash-light-04": {
+    "variant": "A",
+    "tag": "light-04",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677735,
+    "wall_s": 9.4,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.16980627811316287,
+    "frac_changed_outside": 0.002791323035301305,
+    "frac_changed_inside": 0.5217586206896552,
+    "ssim": 0.9326746269657733,
+    "file": "raw/results-v2/a-gemini31flash-light-04.jpg"
+  },
+  "a-gpt54img2-light-04": {
+    "variant": "A",
+    "tag": "light-04",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.017082,
+    "wall_s": 13.96,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.17301894679214014,
+    "frac_changed_outside": 0.004063577257058079,
+    "frac_changed_inside": 0.5290603448275862,
+    "ssim": 0.8774257971309714,
+    "file": "raw/results-v2/a-gpt54img2-light-04.jpg"
+  },
+  "a-gemini3pro-light-05": {
+    "variant": "A",
+    "tag": "light-05",
+    "kind": "light",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138028,
+    "wall_s": 18.54,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.094390869140625,
+    "frac_changed_outside": 0.027477071622602944,
+    "frac_changed_inside": 0.4103174603174603,
+    "ssim": 0.9465299756126138,
+    "file": "raw/results-v2/a-gemini3pro-light-05.jpg"
+  },
+  "a-gemini31flash-light-05": {
+    "variant": "A",
+    "tag": "light-05",
+    "kind": "light",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067772,
+    "wall_s": 9.36,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.07657322739109848,
+    "frac_changed_outside": 0.009572541531068736,
+    "frac_changed_inside": 0.39291005291005293,
+    "ssim": 0.9513309212432544,
+    "file": "raw/results-v2/a-gemini31flash-light-05.jpg"
+  },
+  "a-gpt54img2-light-05": {
+    "variant": "A",
+    "tag": "light-05",
+    "kind": "light",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.017058,
+    "wall_s": 15.21,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.1271991151751894,
+    "frac_changed_outside": 0.054422957962400154,
+    "frac_changed_inside": 0.4708042328042328,
+    "ssim": 0.9209390468907904,
+    "file": "raw/results-v2/a-gpt54img2-light-05.jpg"
+  },
+  "a-gemini3pro-hard-01": {
+    "variant": "A",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13806,
+    "wall_s": 21.35,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10810990767045454,
+    "frac_changed_outside": 0.08506330799399603,
+    "frac_changed_inside": 0.36196666666666666,
+    "ssim": 0.959770700843609,
+    "file": "raw/results-v2/a-gemini3pro-hard-01.jpg"
+  },
+  "a-gemini31flash-hard-01": {
+    "variant": "A",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067777,
+    "wall_s": 11.04,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.11891220555160985,
+    "frac_changed_outside": 0.09550468858438645,
+    "frac_changed_inside": 0.37674444444444444,
+    "ssim": 0.9362528397479876,
+    "file": "raw/results-v2/a-gemini31flash-hard-01.jpg"
+  },
+  "a-gpt54img2-hard-01": {
+    "variant": "A",
+    "tag": "hard-01",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042218,
+    "wall_s": 27.07,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.21707615707859848,
+    "frac_changed_outside": 0.19013985054632904,
+    "frac_changed_inside": 0.5137777777777778,
+    "ssim": 0.873873539676641,
+    "file": "raw/results-v2/a-gpt54img2-hard-01.jpg"
+  },
+  "a-gemini3pro-hard-02": {
+    "variant": "A",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.137656,
+    "wall_s": 18.76,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.07433434688683713,
+    "frac_changed_outside": 0.045499461013295,
+    "frac_changed_inside": 0.5906118881118881,
+    "ssim": 0.9647433945005018,
+    "file": "raw/results-v2/a-gemini3pro-hard-02.jpg"
+  },
+  "a-gemini31flash-hard-02": {
+    "variant": "A",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067862,
+    "wall_s": 9.79,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.07526282108191287,
+    "frac_changed_outside": 0.04702659001077973,
+    "frac_changed_inside": 0.5808216783216783,
+    "ssim": 0.9641354983914132,
+    "file": "raw/results-v2/a-gemini31flash-hard-02.jpg"
+  },
+  "a-gpt54img2-hard-02": {
+    "variant": "A",
+    "tag": "hard-02",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042194,
+    "wall_s": 26.61,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.16605354077888257,
+    "frac_changed_outside": 0.13819150431970503,
+    "frac_changed_inside": 0.6649125874125874,
+    "ssim": 0.9183678006520141,
+    "file": "raw/results-v2/a-gpt54img2-hard-02.jpg"
+  },
+  "a-gemini3pro-hard-03": {
+    "variant": "A",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13838,
+    "wall_s": 21.58,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.1271353056936553,
+    "frac_changed_outside": 0.08574760443363424,
+    "frac_changed_inside": 0.5279841897233202,
+    "ssim": 0.9475617171614729,
+    "file": "raw/results-v2/a-gemini3pro-hard-03.jpg"
+  },
+  "a-gemini31flash-hard-03": {
+    "variant": "A",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067773,
+    "wall_s": 13.02,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.1305514248934659,
+    "frac_changed_outside": 0.08927871822915816,
+    "frac_changed_inside": 0.5302865612648221,
+    "ssim": 0.9486112606714515,
+    "file": "raw/results-v2/a-gemini31flash-hard-03.jpg"
+  },
+  "a-gpt54img2-hard-03": {
+    "variant": "A",
+    "tag": "hard-03",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042154,
+    "wall_s": 26.41,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.2662630948153409,
+    "frac_changed_outside": 0.22969380009467996,
+    "frac_changed_inside": 0.6204446640316206,
+    "ssim": 0.8473150932690998,
+    "file": "raw/results-v2/a-gpt54img2-hard-03.jpg"
+  },
+  "a-gemini3pro-hard-04": {
+    "variant": "A",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138122,
+    "wall_s": 19.78,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.07803622159090909,
+    "frac_changed_outside": 0.06805222780260793,
+    "frac_changed_inside": 0.3406818181818182,
+    "ssim": 0.9577272574407796,
+    "file": "raw/results-v2/a-gemini3pro-hard-04.jpg"
+  },
+  "a-gemini31flash-hard-04": {
+    "variant": "A",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677805,
+    "wall_s": 11.94,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.08544551964962122,
+    "frac_changed_outside": 0.07555407086577892,
+    "frac_changed_inside": 0.34565656565656566,
+    "ssim": 0.9543739492332486,
+    "file": "raw/results-v2/a-gemini31flash-hard-04.jpg"
+  },
+  "a-gpt54img2-hard-04": {
+    "variant": "A",
+    "tag": "hard-04",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042258,
+    "wall_s": 28.87,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1697,
+      927
+    ],
+    "resized": true,
+    "frac_changed_total": 0.2524330832741477,
+    "frac_changed_outside": 0.23954829593450983,
+    "frac_changed_inside": 0.5913888888888889,
+    "ssim": 0.8674697915889308,
+    "file": "raw/results-v2/a-gpt54img2-hard-04.jpg"
+  },
+  "a-gemini3pro-hard-05": {
+    "variant": "A",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138204,
+    "wall_s": 19.0,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.0975332549124053,
+    "frac_changed_outside": 0.08827969887491727,
+    "frac_changed_inside": 0.6568181818181819,
+    "ssim": 0.9573539196268303,
+    "file": "raw/results-v2/a-gemini3pro-hard-05.jpg"
+  },
+  "a-gemini31flash-hard-05": {
+    "variant": "A",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.06778,
+    "wall_s": 11.37,
+    "size_mismatch": false,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1408,
+      768
+    ],
+    "resized": false,
+    "frac_changed_total": 0.10576930190577652,
+    "frac_changed_outside": 0.09668397659587269,
+    "frac_changed_inside": 0.6548863636363637,
+    "ssim": 0.9603330963935097,
+    "file": "raw/results-v2/a-gemini31flash-hard-05.jpg"
+  },
+  "a-gpt54img2-hard-05": {
+    "variant": "A",
+    "tag": "hard-05",
+    "kind": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.042266,
+    "wall_s": 28.42,
+    "size_mismatch": true,
+    "original_size": [
+      1408,
+      768
+    ],
+    "other_size": [
+      1698,
+      926
+    ],
+    "resized": true,
+    "frac_changed_total": 0.3615195534446023,
+    "frac_changed_outside": 0.3534064586968293,
+    "frac_changed_inside": 0.851875,
+    "ssim": 0.811144094345341,
+    "file": "raw/results-v2/a-gpt54img2-hard-05.jpg"
+  }
+}

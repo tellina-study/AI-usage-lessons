@@ -3,9 +3,9 @@
 просьбе владельца: «больше картинок, минимум 5 разных крупных читаемых
 примеров на кейс дополнительно, плюс пример с МГТУ им. Баумана»).
 
-ОТДЕЛЬНЫЙ файл от `make_figures_k2.py` — тот рисует фигуры слайдов n17-n31
+ОТДЕЛЬНЫЙ файл от `make_figures_k2.py` — тот рисует фигуры слайдов n23-n37
 (чужая, уже принятая работа предыдущей сессии, её не трогаем ни байтом).
-Этот рисует фигуры ТОЛЬКО новых слайдов n31a-n31h. Тулкит — тот же общий
+Этот рисует фигуры ТОЛЬКО новых слайдов n38-n45. Тулкит — тот же общий
 `tools/seminar-build/fig_toolkit.py`; `_paste_cover`/`_paste_contain`
 скопированы буквально из `make_figures_k2.py` (тот же приём, что уже принят
 для `make_figures_k1.py`/`make_figures_k3.py` этого же занятия — копия, не
@@ -13,27 +13,27 @@
 
 Восемь фигур:
 
-    k2-galereya-4-rezultata.png   n31a — hard-02 (кружка+доска «PLAN NA
+    k2-galereya-4-rezultata.png   n38 — hard-02 (кружка+доска «PLAN NA
                                   PYATNITSU»): источник · A · B · C одной
                                   моделью (`gemini-3.1-flash-image`) бок о
                                   бок, 1×4.
-    k2-galereya-shov-sumka.png    n31b — light-04 (сумка), операция C: полный
+    k2-galereya-shov-sumka.png    n39 — light-04 (сумка), операция C: полный
                                   кадр с рамкой зоны + крупный кроп шва
                                   (серый блок / торчащий коричневый ремешок).
-    k2-galereya-badge-hard01.png n31c — было/стало крупно: настоящая
+    k2-galereya-badge-hard01.png n40 — было/стало крупно: настоящая
                                   табличка «VÝHOD 2» vs выдуманный бейдж
                                   «Hello, I'm [NAME]» (вариант B).
-    k2-galereya-badge-hard03.png n31d — было/стало крупно: настоящий бейдж
+    k2-galereya-badge-hard03.png n41 — было/стало крупно: настоящий бейдж
                                   «GRUPPA A» vs фантомный «MARK JOHNSON».
-    k2-galereya-stil-hard04.png  n31e — источник (мультяшный мальчик) vs
+    k2-galereya-stil-hard04.png  n42 — источник (мультяшный мальчик) vs
                                   стилевой шов варианта B (фотореалистичная
                                   машинка на мультяшном рукаве).
-    k2-galereya-filmstrip.png    n31f — цепочка 5 правок hard-01, все пять
+    k2-galereya-filmstrip.png    n43 — цепочка 5 правок hard-01, все пять
                                   шагов (не только 1/5), кроп лицо+табличка.
-    k2-galereya-bauman.png       n31g — сцена МГТУ им. Баумана: источник +
+    k2-galereya-bauman.png       n44 — сцена МГТУ им. Баумана: источник +
                                   3 модели рабочей тройки, инструкция «убери
                                   человека».
-    k2-galereya-bauman-vyveska.png n31h — вывеска «GLAVNYY UCHEBNYY KORPUS»
+    k2-galereya-bauman-vyveska.png n45 — вывеска «GLAVNYY UCHEBNYY KORPUS»
                                   до/после у всех трёх моделей, в ряд.
 
 Все фото — настоящие выходы прогонов `stend/zamery-2/` и
@@ -92,7 +92,7 @@ def _crop(path, box):
     return Image.open(path).convert("RGB").crop(box)
 
 
-# ── n31a: 4 результата на одном кадре (hard-02), 1×4 ────────────────────────
+# ── n38: 4 результата на одном кадре (hard-02), 1×4 ────────────────────────
 
 def k2_galereya_4_rezultata():
     CW, CH = 1988, 740
@@ -137,7 +137,7 @@ def k2_galereya_4_rezultata():
     save(im, "k2-galereya-4-rezultata.png")
 
 
-# ── n31b: шов операции C на сумке (light-04) ────────────────────────────────
+# ── n39: шов операции C на сумке (light-04) ────────────────────────────────
 
 def k2_galereya_shov_sumka():
     CW, CH = 2060, 740
@@ -193,7 +193,7 @@ def k2_galereya_shov_sumka():
     save(im, "k2-galereya-shov-sumka.png")
 
 
-# ── n31c / n31d: было/стало крупно — выдуманные бейджи варианта B ───────────
+# ── n40 / n41: было/стало крупно — выдуманные бейджи варианта B ───────────
 
 def _badge_bylo_stalo(name, before_path, after_path, before_cap, after_cap):
     CW, CH = 1988, 700
@@ -248,7 +248,7 @@ def k2_galereya_badge_hard03():
     )
 
 
-# ── n31e: стилевой шов — hard-04, фотореализм на мультяшном фоне ───────────
+# ── n42: стилевой шов — hard-04, фотореализм на мультяшном фоне ───────────
 
 def k2_galereya_stil_hard04():
     CW, CH = 1988, 700
@@ -284,7 +284,7 @@ def k2_galereya_stil_hard04():
     save(im, "k2-galereya-stil-hard04.png")
 
 
-# ── n31f: филмстрип пяти шагов цепочки, hard-01 ─────────────────────────────
+# ── n43: филмстрип пяти шагов цепочки, hard-01 ─────────────────────────────
 
 # Регион, где одновременно видны лицо и табличка «VÝHOD 2» на всех 5 шагах
 # (камера не двигалась — один и тот же прямоугольник годится для всех кадров
@@ -334,7 +334,7 @@ def k2_galereya_filmstrip():
     save(im, "k2-galereya-filmstrip.png")
 
 
-# ── n31g: сцена МГТУ им. Баумана — источник + рабочая тройка ───────────────
+# ── n44: сцена МГТУ им. Баумана — источник + рабочая тройка ───────────────
 
 def k2_galereya_bauman():
     CW, CH = 1988, 740
@@ -375,7 +375,7 @@ def k2_galereya_bauman():
     save(im, "k2-galereya-bauman.png")
 
 
-# ── n31h: вывеска «GLAVNYY UCHEBNYY KORPUS» до/после, 4 в ряд ──────────────
+# ── n45: вывеска «GLAVNYY UCHEBNYY KORPUS» до/после, 4 в ряд ──────────────
 
 def k2_galereya_bauman_vyveska():
     CW, CH = 1988, 420

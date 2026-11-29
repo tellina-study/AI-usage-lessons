@@ -67,7 +67,7 @@ def _paste_contain(im, path, x, y, w, h, bg=W):
     """Вписать целиком, без обрезки — для вырезок, где важна каждая буква.
     Скопировано буквально из make_figures_k2.py::_paste_contain. Возвращает
     геометрию фактически вставленного изображения (px, py, nw, nh) — issue
-    #358, галерея n16a-n16f: разметка рамки-внимания на строке с именем
+    #358, галерея n17-n22: разметка рамки-внимания на строке с именем
     считается от ЭТИХ координат, не от координат ячейки, потому что документ
     почти никогда не заполняет ячейку целиком (альбомные и квадратные бланки
     вписываются по-разному)."""
@@ -240,7 +240,7 @@ def k1_mekhanika():
     save(im, "k1-mekhanika.png")
 
 
-# ── n16a-n16f: галерея настоящих изображений, крупно, целыми документами ────
+# ── n17-n22: галерея настоящих изображений, крупно, целыми документами ────
 # issue #358 — запрос владельца: минимум 5 разнообразных крупных читаемых
 # примеров поверх уже разобранного на n09-n16, плюс один новый пример на
 # сертификате самого курса (МГТУ им. Н.Э. Баумана). Все источники — уже
@@ -248,7 +248,7 @@ def k1_mekhanika():
 # (_paste_contain — без обрезки буквы), новых генераций нет.
 
 def k1_galereya_kaps():
-    """n16a — целый документ №20, расхождение регистра строки с именем."""
+    """n17 — целый документ №20, расхождение регистра строки с именем."""
     CW, LBL_H, DOC_H, GAP, CAP_H = 1500, 46, 660, 18, 130
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
@@ -262,12 +262,12 @@ def k1_galereya_kaps():
     box(d, 40, LBL_H + DOC_H + GAP, CW - 80, CAP_H,
         ["«Пёрышкин-Заболотный И. В.» — буквы верны, регистр заглавный",
          "вместо обычного; остальной бланк и соседние поля не затронуты"],
-        WARM, tc=GOLDINK, sz=19, outline=GOLD, where="n16a-подпись")
+        WARM, tc=GOLDINK, sz=19, outline=GOLD, where="n17-подпись")
     save(im, "k1-galereya-kaps.png")
 
 
 def k1_galereya_probel():
-    """n16b — два целых документа №18/№19, один и тот же сбой одной модели."""
+    """n18 — два целых документа №18/№19, один и тот же сбой одной модели."""
     CW, LBL_H, DOC_H, GAP, CAP_H = 1700, 50, 740, 16, 110
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
@@ -294,12 +294,12 @@ def k1_galereya_probel():
         d.rectangle([px, py, px + nw, py + nh], outline=GOLD, width=3)
         _hl(d, px, py, nw, nh, y0, y1, col=GOLD)
         box(d, x, LBL_H + DOC_H + GAP, pw, CAP_H, [tag, defect], WARM, tc=GOLDINK,
-            sz=17, outline=GOLD, where=f"n16b-подпись-{i + 1}")
+            sz=17, outline=GOLD, where=f"n18-подпись-{i + 1}")
     save(im, "k1-galereya-probel.png")
 
 
 def k1_galereya_stil():
-    """n16c — три целых документа одного промта, визуальный разброс стиля."""
+    """n19 — три целых документа одного промта, визуальный разброс стиля."""
     CW, LBL_H, DOC_H, GAP, CAP_H = 2040, 46, 560, 16, 90
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
@@ -318,12 +318,12 @@ def k1_galereya_stil():
         px, py, nw, nh = _paste_contain(im, path, x, LBL_H, pw, DOC_H)
         d.rectangle([px, py, px + nw, py + nh], outline=LIGHT, width=3)
         box(d, x, LBL_H + DOC_H + GAP, pw, CAP_H, [tag], SURF, tc=DEEP,
-            sz=16, outline=LIGHT, where=f"n16c-подпись-{i + 1}")
+            sz=16, outline=LIGHT, where=f"n19-подпись-{i + 1}")
     save(im, "k1-galereya-stil.png")
 
 
 def k1_galereya_legkiy_trudnyy():
-    """n16d — лёгкий случай (верно) и трудный случай (пробел пропал), одна модель."""
+    """n20 — лёгкий случай (верно) и трудный случай (пробел пропал), одна модель."""
     CW, LBL_H, DOC_H, GAP, CAP_H = 1700, 50, 740, 16, 120
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
@@ -333,7 +333,7 @@ def k1_galereya_legkiy_trudnyy():
     pad = 40
     pw = (CW - 3 * pad) // 2
     panels = [
-        (FIGS / "k1-n16d-src-gpt54-02-easy.png", 0.52, 0.70, TEAL,
+        (FIGS / "k1-n20-src-gpt54-02-easy.png", 0.52, 0.70, TEAL,
          "№02 · «Smith J.» — лёгкий случай", "текст верен полностью"),
         (FIGS / "k1-n11-src-gpt54-18-nospace.png", 0.52, 0.65, GOLD,
          "№18 · «Муравьёва-Залесская О. Ё.» — трудный", "пробел перед «О. Ё.» пропал"),
@@ -345,31 +345,31 @@ def k1_galereya_legkiy_trudnyy():
         _hl(d, px, py, nw, nh, y0, y1, col=col)
         box(d, x, LBL_H + DOC_H + GAP, pw, CAP_H, [tag, defect],
             PALE if col == TEAL else WARM, tc=DEEP if col == TEAL else GOLDINK,
-            sz=16, outline=col, where=f"n16d-подпись-{i + 1}")
+            sz=16, outline=col, where=f"n20-подпись-{i + 1}")
     save(im, "k1-galereya-legkiy-trudnyy.png")
 
 
 def k1_galereya_gibrid():
-    """n16e — способ C (гибрид) на том же трудном имени, пробел на месте по построению."""
+    """n21 — способ C (гибрид) на том же трудном имени, пробел на месте по построению."""
     CW, LBL_H, DOC_H, GAP, CAP_H = 1500, 46, 660, 18, 150
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
     d.text((40, 12),
             "способ C: фон рисует gemini-3-pro-image один раз, текст вставляет код",
             font=f(18), fill=LIGHT)
-    px, py, nw, nh = _paste_contain(im, FIGS / "k1-n16e-src-gibrid-11.png",
+    px, py, nw, nh = _paste_contain(im, FIGS / "k1-n21-src-gibrid-11.png",
                                      40, LBL_H, CW - 80, DOC_H)
     d.rectangle([px, py, px + nw, py + nh], outline=TEAL, width=3)
     _hl(d, px, py, nw, nh, 0.44, 0.58, col=TEAL)
     box(d, 40, LBL_H + DOC_H + GAP, CW - 80, CAP_H,
         ["«Королёва-Вишневецкая А. С.» — пробел перед «А. С.» на месте",
          "по построению: текст накладывает код, не угадывает модель"],
-        PALE, tc=DEEP, sz=19, outline=TEAL, where="n16e-подпись")
+        PALE, tc=DEEP, sz=19, outline=TEAL, where="n21-подпись")
     save(im, "k1-galereya-gibrid.png")
 
 
 def k1_bauman():
-    """n16f — сертификат этого курса: прогон 1 (верно) и прогон 3 (пробел пропал)."""
+    """n22 — сертификат этого курса: прогон 1 (верно) и прогон 3 (пробел пропал)."""
     CW, LBL_H, DOC_H, GAP, CAP_H, GAP2, FOOT_H = 1700, 50, 740, 14, 90, 10, 50
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H + GAP2 + FOOT_H), W)
     d = ImageDraw.Draw(im)
@@ -379,9 +379,9 @@ def k1_bauman():
     pad = 40
     pw = (CW - 3 * pad) // 2
     panels = [
-        (FIGS / "k1-n16f-src-bauman-gpt54-run1.png", 0.60, 0.72, TEAL,
+        (FIGS / "k1-n22-src-bauman-gpt54-run1.png", 0.60, 0.72, TEAL,
          "прогон 1", "пробел «В. Ё.» на месте"),
-        (FIGS / "k1-n16f-src-bauman-gpt54-run3.png", 0.595, 0.71, GOLD,
+        (FIGS / "k1-n22-src-bauman-gpt54-run3.png", 0.595, 0.71, GOLD,
          "прогон 3", "пробел пропал — «В.Ё.» слиплось"),
     ]
     for i, (path, y0, y1, col, tag, defect) in enumerate(panels):
@@ -391,11 +391,11 @@ def k1_bauman():
         _hl(d, px, py, nw, nh, y0, y1, col=col)
         box(d, x, LBL_H + DOC_H + GAP, pw, CAP_H, [tag, defect],
             PALE if col == TEAL else WARM, tc=DEEP if col == TEAL else GOLDINK,
-            sz=17, outline=col, where=f"n16f-подпись-{i + 1}")
+            sz=17, outline=col, where=f"n22-подпись-{i + 1}")
     foot_y = LBL_H + DOC_H + GAP + CAP_H + GAP2
     box(d, 40, foot_y, CW - 80, FOOT_H,
         ["1 из 3 прогонов — расхождение формы; совпадает с долей 3 из 10 (30%) этой же модели на трудном случае"],
-        SURF, tc=DEEP, sz=15, outline=LIGHT, where="n16f-итог")
+        SURF, tc=DEEP, sz=15, outline=LIGHT, where="n22-итог")
     save(im, "k1-bauman.png")
 
 

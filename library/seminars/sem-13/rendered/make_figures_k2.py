@@ -221,7 +221,7 @@ def k2_shvy():
          "стул: нога чернеет не до конца"),
         ("СКЛЕЙКА B (модель)", GOLD, GOLDINK, CROPS / "b-gemini31flash-light-04-seam.jpg",
          "сумка: ремешок меняет цвет не весь"),
-        ("СКЛЕЙКА B — стиль", RED, RED, CROPS / "b-gemini31flash-hard-01-seam.jpg",
+        ("СКЛЕЙКА B — тон", RED, RED, CROPS / "b-gemini31flash-hard-01-seam.jpg",
          "рубашка: патч в другой тональности"),
         ("ОПЕРАЦИЯ C (без модели)", TEAL, DEEP, RESULTS / "c-operation-light-01.jpg",
          "кружка: плоский прямоугольник вместо неё"),

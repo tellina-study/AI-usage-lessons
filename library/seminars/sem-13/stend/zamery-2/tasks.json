@@ -49,29 +49,32 @@
   },
   "hard-01": {
     "kind": "hard",
-    "object": "пиджак (блейзер)",
-    "near": "лицо сверху, табличка «VÝHOD 2» снизу",
-    "region": [400, 300, 600, 160],
-    "instruction": "Change the color of her blazer/jacket from teal to charcoal gray. Keep her face, glasses, hair, the paper sign and its text, and everything else in the photo exactly the same.",
+    "object": "полосатая рубашка",
+    "near": "лицо сверху, табличка «ВЫХОД 2» снизу",
+    "region": [400, 300, 600, 150],
+    "instruction": "Change the color of his striped shirt to charcoal gray. Keep his face, hair, the paper sign and its text, and everything else in the photo exactly the same.",
     "c_mode": "hue",
     "target_gray": true,
     "target_value_scale": 0.55,
-    "c_note": "Регион — полоса пиджака между лицом и табличкой; не захватывает ни лицо, ни текст таблички."
+    "c_note": "Регион — полоса рубашки между лицом и табличкой; не захватывает ни лицо, ни текст таблички.",
+    "_rework2_note": "issue #358 раунд 3: перегенерация дала МУЖЧИНУ в полосатой рубашке вместо женщины в бирюзовом пиджаке (ничего в промте не фиксировало ни пол, ни цвет/тип одежды — случайность конкретной генерации). Объект/инструкция/c_note обновлены под фактическую новую картинку; регион обрезан по высоте (150 вместо 160) — небольшой запас от верхнего края таблички."
   },
   "hard-02": {
     "kind": "hard",
-    "object": "кружка «OFFICE LIFE» на столике",
-    "near": "текст маркерной доски сверху, рука указывающего человека рядом",
-    "region": [605, 575, 150, 95],
-    "instruction": "Change the color of the mug on the small table from dark navy to bright red. Keep the whiteboard text, the person's face and everything else in the photo exactly the same.",
+    "object": "бирюзовый пиджак женщины",
+    "near": "лицо сверху, текст маркерной доски справа",
+    "region": [300, 290, 220, 260],
+    "instruction": "Change the color of her teal blazer to black. Keep her face, glasses, the whiteboard text, and everything else in the photo exactly the same.",
     "c_mode": "hue",
-    "target_hue": 0,
-    "c_note": "Регион — только кружка на столике, прямо под последней строкой текста доски."
+    "target_gray": true,
+    "target_value_scale": 0.2,
+    "c_note": "Регион — пиджак женщины слева от доски, ниже лица; не захватывает ни лицо, ни текст доски справа.",
+    "_rework2_note": "issue #358 раунд 3: перегенерация поставила кружку «ПЯТНИЦА!» на дальний табурет слева, вне кадра рядом с текстом — прежний объект (кружка на столике под текстом) в новой картинке отсутствует. Объект заменён на бирюзовый пиджак женщины (стоит прямо рядом с доской, под лицом) — тот же дух задачи (объект рядом и с лицом, и с текстом), регион/инструкция/c_mode переопределены заново."
   },
   "hard-03": {
     "kind": "hard",
     "object": "шарф",
-    "near": "лицо сверху, бейдж «GRUPPA A» снизу",
+    "near": "лицо сверху, бейдж «ГРУППА А» снизу",
     "region": [470, 390, 440, 230],
     "instruction": "Change the color of the scarf from blue to bright red. Keep the face and the name badge with its text exactly the same.",
     "c_mode": "hue",
@@ -80,22 +83,24 @@
   },
   "hard-04": {
     "kind": "hard",
-    "object": "игрушечная машинка в руке",
-    "near": "лицо сверху, табличка «STOP» справа",
-    "region": [420, 470, 210, 160],
-    "instruction": "Change the color of the toy car in his hand from orange to blue. Keep the boy's face, the STOP sign and its text, and everything else exactly the same.",
+    "object": "сердечко-подвеска в руках",
+    "near": "лицо сверху, табличка «СТОП» справа",
+    "region": [440, 460, 220, 180],
+    "instruction": "Change the color of the heart-shaped charm/pendant he is holding from orange to blue. Keep the boy's face, the STOP sign and its text, and everything else exactly the same.",
     "c_mode": "hue",
     "target_hue": 220,
-    "c_note": "Регион — только игрушечная машинка в руке, между лицом и табличкой STOP."
+    "c_note": "Регион — только сердечко-подвеска в руках, между лицом и табличкой СТОП.",
+    "_rework2_note": "issue #358 раунд 3: перегенерация дала вместо игрушечной машинки оранжево-красное сердечко-подвеска (handmade heart) в тех же руках, в той же позиции между лицом и табличкой — объект/инструкция обновлены под фактическую картинку, регион чуть расширен (220×180 вместо 210×160) под реальные границы подвески; target_hue (синий) не менялся, остаётся тем же цветом назначения."
   },
   "hard-05": {
     "kind": "hard",
     "object": "кофейная чашка на столе",
-    "near": "лицо сверху-справа, табличка «STOL No 5» слева",
-    "region": [600, 480, 150, 110],
+    "near": "лицо сверху-справа, табличка «СТОЛ №5» слева",
+    "region": [610, 520, 160, 110],
     "instruction": "Change the color of the coffee cup from cream/white to bright blue. Keep the boy's face, the table sign and its text, the croissant plate, and everything else exactly the same.",
     "c_mode": "hue",
     "target_hue": 220,
-    "c_note": "Регион — только чашка, между лицом (справа-сверху) и табличкой (слева)."
+    "c_note": "Регион — только чашка, между лицом (справа-сверху) и табличкой (слева).",
+    "_rework2_note": "issue #358 раунд 3: регион подвинут точнее под фактическое положение чашки в новой картинке (была [600,480,150,110], стала [610,520,160,110] — та же чашка, тот же объект/инструкция, просто точнее по пикселям). Отдельно замечено: модель дорисовала ВТОРУЮ, частично отрезанную голову справа от основного лица (артефакт генерации, не связан со сменой языка таблички) — учтено при разметке вырезок лица на шаге crop (см. README)."
   }
 }

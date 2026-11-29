@@ -24,38 +24,44 @@ issue: 358
 - чистая вёрстка/гибрид: `raw/b-*.png`, `raw/c-bg-*.png`, `raw/c-<model>-NN.png` — n10/n13;
   hero n01 — `raw/c-bg-google_gemini-3-pro-image.png`.
 
-**Кейс 2** (`zamery-2/`, числа: `README.md`, `raw/results_{a,b,c,chain}.json`):
-- **галлюцинации патча (слайд-доказательство n25):** `raw/crops/b-gemini31flash-hard-01-artifact.jpg`
-  («Hello, I'm [NAME]»), `raw/crops/b-gemini31flash-hard-03-artifact.jpg` («MARK JOHNSON»);
-  стилевой шов: `raw/crops/b-gemini31flash-hard-04-artifact.jpg`;
-- лицо/текст целы (n23): пары `raw/crops/source-hard-0N-{face,text}.jpg` ↔
-  `raw/crops/a-<model>-hard-0N-{face,text}.jpg`;
-- швы операции/склейки (n26): `raw/crops/b-gemini31flash-light-0{2,4}-seam.jpg`,
-  `raw/results/c-operation-light-01.jpg`, `raw/results/c-operation-hard-03.jpg`;
-- цепочка (n27): `raw/crops/chain-hard-01-step{1,5}-{face,text}.jpg` + `raw/results_chain.json`;
-- исходники сцен: `raw/source/*.jpg`.
+**Кейс 2** (`zamery-2/`, issue #358 раунд 3: транслит заменён кириллицей, весь замер
+пересчитан независимо — пути ниже указывают на НОВЫЙ материал `raw/*-v2/`; числа:
+`README-rework2.md`, `raw/results_{a,b,c,chain}_v2.json`; старый материал `raw/*` и
+`README.md` остаются нетронутыми как отчёт о первом, транслит-прогоне):
+- **галлюцинации патча (слайд-доказательство n25):** `raw/crops-v2/b-gemini31flash-hard-02-artifact.jpg`
+  («Q3 Project Goals»), `raw/crops-v2/b-gemini31flash-hard-05-artifact.jpg` («OPEN Daily 7AM-5PM» +
+  миниатюрное лицо); тональный/стилевой шов: `raw/crops-v2/b-gemini31flash-hard-01-seam.jpg`;
+- лицо/текст целы (n23): пары `raw/crops-v2/source-hard-0N-{face,text}.jpg` ↔
+  `raw/crops-v2/a-<model>-hard-0N-{face,text}.jpg`;
+- швы операции/склейки (n26): `raw/crops-v2/b-gemini31flash-light-0{2,4}-seam.jpg`,
+  `raw/results-v2/c-operation-light-01.jpg`, `raw/results-v2/c-operation-hard-03.jpg`;
+- цепочка (n27): `raw/crops-v2/chain-hard-01-step{1,5}-{face,text}.jpg` + `raw/results_chain_v2.json`;
+- исходники сцен: `raw/source-v2/*.jpg`.
 
-**Кейс 2 — галерея n31a–n31h** (issue #358, после первой сдачи деки): фигуры генерирует
+**Кейс 2 — галерея n31a–n31h** (issue #358, после первой сдачи деки; раунд 3 — материал
+обновлён до `raw/*-v2/` вместе с остальным кейсом): фигуры генерирует
 `rendered/make_figures_k2_galereya.py` (ОТДЕЛЬНЫЙ файл от `make_figures_k2.py` n17–n31,
 тот не трогался ни байтом), материал — тот же `zamery-2/` плюс новый мини-замер
 `zamery-2-bauman/`:
-- n31a (hard-02, 1×4 источник/A/B/C): `zamery-2/raw/source/hard-02.jpg`,
-  `raw/results/{a,b}-gemini31flash-hard-02.jpg`, `raw/results/c-operation-hard-02.jpg`;
-- n31b (шов операции C на сумке, light-04): `zamery-2/raw/results/c-operation-light-04.jpg`
+- n31a (hard-02, 1×4 источник/A/B/C): `zamery-2/raw/source-v2/hard-02.jpg`,
+  `raw/results-v2/{a,b}-gemini31flash-hard-02.jpg`, `raw/results-v2/c-operation-hard-02.jpg`;
+- n31b (шов операции C на сумке, light-04): `zamery-2/raw/results-v2/c-operation-light-04.jpg`
   (регион правки `[420,95,600,580]` из `tasks.json`, кроп строится по месту сборки, крупный
-  кроп на угол `[820,420,1300,768]`);
-- n31c/n31d (было/стало крупно, hard-01/hard-03): те же файлы, что n25 —
-  `zamery-2/raw/crops/source-hard-0{1,3}-text.jpg`,
-  `raw/crops/b-gemini31flash-hard-0{1,3}-artifact.jpg`;
-- n31e (стилевой шов, hard-04 — новый материал, впервые показан отдельным разбором):
-  `zamery-2/raw/source/hard-04.jpg`, `raw/crops/b-gemini31flash-hard-04-artifact.jpg`;
-- n31f (филмстрип пяти шагов, hard-01): `zamery-2/raw/results/chain-gemini31flash-hard-01-step{1..5}.jpg`,
-  числа — `zamery-2/README.md` таблица hard-01 (SSIM 0,9506/0,9364/0,9226/0,8859/0,9126);
-- n31g/n31h (сцена МГТУ им. Баумана, новый мини-замер `zamery-2-bauman/`, не трогает
-  закрытый `zamery-2/`): исходник `raw/source/bauman-01.jpg`, результаты
-  `raw/results/a-{gemini3pro,gemini31flash,gpt54img2}-bauman-01.jpg`, вырезки вывески
-  `raw/crops/{source,a-gemini3pro,a-gemini31flash,a-gpt54img2}-bauman-01-sign.jpg`,
-  числа — `zamery-2-bauman/README.md`.
+  кроп на угол `[380,60,900,260]` — сумка в новой генерации легла меньше региона, регион
+  красит фон вокруг неё наравне с объектом);
+- n31c/n31d (было/стало крупно, hard-02/hard-05): `zamery-2/raw/crops-v2/source-hard-0{2,5}-text.jpg`,
+  `raw/crops-v2/b-gemini31flash-hard-0{2,5}-artifact.jpg`;
+- n31e (тональный/стилевой шов, hard-01 — переехал с hard-04, который на этом прогоне
+  вышел чисто): `zamery-2/raw/source-v2/hard-01.jpg`, `raw/crops-v2/b-gemini31flash-hard-01-seam.jpg`;
+- n31f (филмстрип пяти шагов, hard-01): `zamery-2/raw/results-v2/chain-gemini31flash-hard-01-step{1..5}.jpg`,
+  числа — `zamery-2/README-rework2.md` таблица hard-01 (SSIM 0,9527/0,9300/0,9078/0,8677/0,8889);
+- n31g/n31h (сцена МГТУ им. Баумана, мини-замер `zamery-2-bauman/`, кириллическая вывеска
+  «ГЛАВНЫЙ УЧЕБНЫЙ КОРПУС»; находка этого прогона — `gemini-3-pro-image` инструкцию «убери
+  человека» не выполнила, строка в таблице n45 помечена отдельно): исходник
+  `raw/source-v2/bauman-01.jpg`, результаты
+  `raw/results-v2/a-{gemini3pro,gemini31flash,gpt54img2}-bauman-01.jpg`, вырезки вывески
+  `raw/crops-v2/{source,a-gemini3pro,a-gemini31flash,a-gpt54img2}-bauman-01-sign.jpg`,
+  числа — `zamery-2-bauman/README.md` «Прогон на кириллице».
 
 **Кейс 3** (`zamery-3/final/` — куратировано и закоммичено; числа: `attack_results.json`,
 `metadata_check.json`):

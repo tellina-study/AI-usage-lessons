@@ -172,7 +172,7 @@ def k2_galereya_shov_sumka():
                  fx + zoom_box[2] * scale, fy + zoom_box[3] * scale],
                 outline=RED, width=4)
     clabel(d, margin + leftw / 2, y0 + panel_h + 16,
-           "Полный кадр — тиловая рамка: регион правки · красная рамка: зум справа",
+           "Полный кадр — бирюзовая рамка: регион правки · красная рамка: зум справа",
            15, col=MUTE, limit=leftw, where="подпись-полный")
 
     # Правая панель — крупный кроп угла.
@@ -234,7 +234,7 @@ def k2_galereya_badge_hard01():
         CROPS / "source-hard-01-text.jpg",
         CROPS / "b-gemini31flash-hard-01-artifact.jpg",
         "Настоящая табличка «VÝHOD 2» — в исходнике, вне региона правки",
-        "В региона правки — выдуманный бейдж «Hello, I'm [NAME]», которого не было вовсе",
+        "В регионе правки — выдуманный бейдж «Hello, I'm [NAME]», которого не было вовсе",
     )
 
 

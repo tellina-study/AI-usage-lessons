@@ -30,6 +30,39 @@
                                  холстом (служебные записи + миниатюра) и
                                  почему пикселизация обратима перебором.
 
+Шесть дополнительных ГАЛЕРЕЙНЫХ фигур (issue #358, дополнительные слайды
+n42a-n42f по прямому запросу владельца курса — «больше картинок, не менее 5
+разных крупных читаемых примеров на кейс», плюс пример МГТУ им. Баумана).
+Эти фигуры НЕ заменяют пять выше и не трогают n32-n42 — они крупнее и проще:
+каждая показывает настоящие файлы замера большими панелями, без узлов-схем,
+потому что узел уже объяснён на n34/n41, а здесь задача — дать залу картинку,
+которую видно с пятого ряда:
+
+    k3-gallery-easy-before-after.png   n42a — лёгкий экземпляр целиком, до и
+                                         после пикселизации, крупно.
+    k3-gallery-hard-proof.png          n42b — трудный экземпляр целиком, до,
+                                         после и кроп ×5 крупно в одном ряду.
+    k3-gallery-model-b.png             n42c — три вызова способа B крупными
+                                         панелями + zoom-кроп «мозаики» под
+                                         средней колонкой.
+    k3-gallery-method-c.png            n42d — способ C (заливка+пересборка)
+                                         на обоих экземплярах крупно.
+    k3-gallery-thumbnail.png           n42e — извлечённая миниатюра целиком и
+                                         кроп ×4 крупными панелями (та же пара
+                                         файлов, что в k3-thumbnail-proof.png,
+                                         но как отдельный крупный слайд-улика).
+    k3-gallery-bauman.png              n42f — независимый прогон на документе
+                                         МГТУ им. Баумана: до, после
+                                         пикселизации и кроп ×5.
+
+Источник материала этих шести — тот же `stend/zamery-3/final/`, плюс новый
+`stend/zamery-3/bauman/` (bauman_full.png, bauman_pixelated.png,
+bauman_pixelated_crop5x.png — независимый прогон, см. `stend/zamery-3/bauman/
+README.md`). Числа подписей — те же, что уже установлены и сверены на
+n36/n37/n38/n39 (и новое число 9/10 для Баумана — сверено `stend/zamery-3/
+bauman/README.md` §«Результат атаки»); эта рисовалка не пересчитывает и не
+переформулирует их, только показывает крупнее.
+
 Запуск (из своей папки):
 
     cd library/seminars/sem-13/rendered
@@ -43,6 +76,7 @@ from fig_toolkit import *  # noqa: F401,F403
 
 HERE = Path(__file__).resolve().parent                 # .../sem-13/rendered
 FINAL = HERE.parent / "stend" / "zamery-3" / "final"    # .../sem-13/stend/zamery-3/final
+BAUMAN = HERE.parent / "stend" / "zamery-3" / "bauman"  # .../sem-13/stend/zamery-3/bauman
 
 
 def _paste_fit(im, path, x, y, w, h):
@@ -302,10 +336,238 @@ def case3_mekhanika():
     save(im, "k3-mekhanika.png")
 
 
+def _doc_panel(im, d, path, x, y, h, outline):
+    """Панель документа (аспект исходника сохраняется, ширина считается от
+    высоты h) — общий кусок шести галерейных фигур ниже, чтобы не разойтись
+    в арифметике между ними. Возвращает фактическую ширину панели."""
+    iw, ih = Image.open(path).size
+    w = h * iw / ih
+    d.rectangle([x, y, x + w, y + h], outline=outline, width=2)
+    _paste_contain(im, path, x, y, w, h)
+    d.rectangle([x, y, x + w, y + h], outline=outline, width=4)
+    return w
+
+
+# ── n42a — лёгкий экземпляр крупно, до/после пикселизации ───────────────────
+# Та же пара файлов, что уже стоит мелкой панелью внутри k3-shema-
+# postanovka.png (n34) — здесь она одна на весь кадр, вдвое крупнее, без
+# схемы сверху: n34 уже объяснила узел, этому кадру нужно только показать.
+def case3_gallery_easy_before_after():
+    H = 560
+    gap, margin, gy = 70, 50, 30
+    w1 = H * 1200 / 700
+    W_PX = int(margin * 2 + w1 * 2 + gap)
+    H_PX = int(gy + H + 14 + 90)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    x1 = margin
+    _doc_panel(im, d, FINAL / "easy_full.png", x1, gy, H, LIGHT)
+    x2 = x1 + w1 + gap
+    _doc_panel(im, d, FINAL / "easy_a_pixelated.png", x2, gy, H, GOLD)
+
+    cap_y = gy + H + 14
+    box(d, x1, cap_y, w1, 76, ["ДО — номер кеглем 72, читается глазом"],
+        SURF, tc=DEEP, sz=22, outline=LIGHT, where="галерея-лёгкий-до")
+    box(d, x2, cap_y, w1, 76,
+        ["ПОСЛЕ пикселизации — перебор поднял 10 из 10 (100%)"],
+        WARM, tc=GOLDINK, sz=22, outline=GOLD, where="галерея-лёгкий-после")
+
+    save(im, "k3-gallery-easy-before-after.png")
+
+
+# ── n42b — трудный экземпляр крупно: до, после, кроп ×5 ─────────────────────
+# Холст уже у нижней планки принятого диапазона ширины (канон §7, кегль схем
+# не ниже 7,5 pt при обычном внедрении) — крупная панель кропа (аспект
+# 800×240) сама по себе задаёт ширину холста, поэтому высота панелей
+# держится умеренной, а не «максимально крупной», иначе подписи на таком
+# широком холсте проваливаются под пол.
+def case3_gallery_hard_proof():
+    H = 300
+    gap, margin, gy = 50, 40, 30
+    w1 = H * 1200 / 700
+    w3 = H * 800 / 240
+    W_PX = int(margin * 2 + w1 * 2 + w3 + gap * 2)
+    H_PX = int(gy + H + 14 + 96)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    x1 = margin
+    _doc_panel(im, d, FINAL / "hard_full.jpg", x1, gy, H, LIGHT)
+    x2 = x1 + w1 + gap
+    _doc_panel(im, d, FINAL / "hard_a_pixelated.jpg", x2, gy, H, LIGHT)
+    x3 = x2 + w1 + gap
+    _doc_panel(im, d, FINAL / "hard_pixelated_crop5x.png", x3, gy, H, GOLD)
+
+    cap_y = gy + H + 14
+    box(d, x1, cap_y, w1, 82, ["ДО — кегль 24,", "подложка-сетка"],
+        SURF, tc=DEEP, sz=22, outline=LIGHT, where="галерея-трудный-до")
+    box(d, x2, cap_y, w1, 82, ["ПОСЛЕ пикселизации 8×8 — холст"],
+        SURF, tc=DEEP, sz=22, outline=LIGHT, where="галерея-трудный-после")
+    box(d, x3, cap_y, w3, 82,
+        ["Кроп ×5 — глазу не видно ни одной цифры;", "перебор поднял 7 из 10 (70%)"],
+        WARM, tc=GOLDINK, sz=22, outline=GOLD, where="галерея-трудный-кроп")
+
+    save(im, "k3-gallery-hard-proof.png")
+
+
+# ── n42c — три вызова способа B крупными панелями ───────────────────────────
+def case3_gallery_model_b():
+    H = 350
+    gap, margin, gy = 55, 45, 25
+    w = H * 1344 / 784
+    hc = w * 360 / 1400          # высота zoom-кропа при той же ширине панели (аспект 1400×360)
+    W_PX = int(margin * 2 + w * 3 + gap * 2)
+    cap1_h, cap2_h = 60, 76
+    H_PX = int(gy + H + 10 + cap1_h + 6 + cap2_h + 14 + hc + 10 + 66 + 20)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    cols = [
+        (FINAL / "b_easy_google_gemini-3.1-flash-image.png",
+         "лёгкий · google/gemini-3.1-flash-image",
+         "поле пустое, без плашки"),
+        (FINAL / "b_easy_openai_gpt-5.4-image-2.png",
+         "лёгкий · openai/gpt-5.4-image-2",
+         "серая «мозаика» — нарисованный шум"),
+        (FINAL / "b_hard_google_gemini-3.1-flash-image.png",
+         "трудный · google/gemini-3.1-flash-image",
+         "номер убран, поле пустое"),
+    ]
+    xs = [margin + i * (w + gap) for i in range(3)]
+    for i, (path, model_line, outcome_line) in enumerate(cols):
+        x = xs[i]
+        d.rectangle([x, gy, x + w, gy + H], outline=LIGHT, width=2)
+        _paste_contain(im, path, x, gy, w, H)
+        d.rectangle([x, gy, x + w, gy + H], outline=LIGHT, width=4)
+        y_cap1 = gy + H + 10
+        box(d, x, y_cap1, w, cap1_h, [model_line], SURF, tc=DEEP, sz=21, m=True,
+            outline=LIGHT, where=f"галерея-модель-{i + 1}")
+        box(d, x, y_cap1 + cap1_h + 6, w, cap2_h, [outcome_line], WARM,
+            tc=GOLDINK, sz=21, outline=GOLD, where=f"галерея-исход-{i + 1}")
+
+    # Zoom-кроп «мозаики» — только под средней колонкой (gpt): это она
+    # визуально похожа на пикселизацию и это сходство нужно разбить крупно.
+    y_zoom = gy + H + 10 + cap1_h + 6 + cap2_h + 14
+    xz = xs[1]
+    d.rectangle([xz, y_zoom, xz + w, y_zoom + hc], outline=GOLD, width=2)
+    _paste_contain(im, FINAL / "b_easy_gpt_mosaic_crop2x.png", xz, y_zoom, w, hc)
+    d.rectangle([xz, y_zoom, xz + w, y_zoom + hc], outline=GOLD, width=4)
+    box(d, xz, y_zoom + hc + 10, w, 66,
+        ["zoom ×2 — блоки не складываются", "в цифры ни при какой гипотезе шрифта"],
+        WARM, tc=GOLDINK, sz=21, outline=GOLD, where="галерея-модель-zoom")
+
+    save(im, "k3-gallery-model-b.png")
+
+
+# ── n42d — способ C крупно на обоих экземплярах ──────────────────────────────
+def case3_gallery_method_c():
+    H = 480
+    gap, margin, gy = 70, 50, 30
+    w1 = H * 1200 / 700
+    W_PX = int(margin * 2 + w1 * 2 + gap)
+    H_PX = int(gy + H + 14 + 72 + 14 + 72)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    x1 = margin
+    _doc_panel(im, d, FINAL / "easy_c_filled.png", x1, gy, H, TEAL)
+    x2 = x1 + w1 + gap
+    _doc_panel(im, d, FINAL / "hard_c_filled.jpg", x2, gy, H, TEAL)
+
+    cap_y = gy + H + 14
+    box(d, x1, cap_y, w1, 72, ["Лёгкий — заливка на месте номера"],
+        SURF, tc=DEEP, sz=22, outline=TEAL, where="галерея-заливка-лёгкий")
+    box(d, x2, cap_y, w1, 72, ["Трудный — та же заливка, тот же итог"],
+        SURF, tc=DEEP, sz=22, outline=TEAL, where="галерея-заливка-трудный")
+
+    box(d, margin, cap_y + 72 + 14, w1 * 2 + gap, 72,
+        ["После пересборки файла новым объектом — EXIF, XMP и миниатюра пусты на обоих"],
+        WARM, tc=GOLDINK, sz=20, outline=GOLD, where="галерея-заливка-итог")
+
+    save(im, "k3-gallery-method-c.png")
+
+
+# ── n42e — миниатюра-улика: целиком и кропом ×4, крупно ──────────────────────
+def case3_gallery_thumbnail():
+    H = 560
+    gap, margin, gy = 60, 50, 30
+    w1 = H * 600 / 350
+    w2 = w1   # вторая панель та же ширина, что первая — не её собственная
+              # высота: аспект кропа (760×200) намного шире, растянуть его
+              # на всю высоту H раздуло бы кадр почти вдвое по ширине.
+    W_PX = int(margin * 2 + w1 + w2 + gap)
+    H_PX = int(gy + H + 14 + 92)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    x1 = margin
+    _doc_panel(im, d, FINAL / "hard_full_thumbnail_extracted.jpg", x1, gy, H, LIGHT)
+    x2 = x1 + w1 + gap
+    # Кроп ×4 — другой аспект (сильно шире своей высоты): центрируем по
+    # вертикали рядом с миниатюрой, а не тянем на всю высоту панели.
+    h2 = w2 * 200 / 760
+    y2 = gy + (H - h2) / 2
+    d.rectangle([x2, y2, x2 + w2, y2 + h2], outline=GOLD, width=2)
+    _paste_contain(im, FINAL / "hard_thumbnail_number_crop4x.png", x2, y2, w2, h2)
+    d.rectangle([x2, y2, x2 + w2, y2 + h2], outline=GOLD, width=4)
+
+    cap_y = gy + H + 14
+    box(d, x1, cap_y, w1, 92,
+        ["Миниатюра, извлечённая из файла целиком", "(Exif IFD1 Thumbnail — та же, что у исходника)"],
+        SURF, tc=DEEP, sz=21, outline=LIGHT, where="галерея-миниатюра-целиком")
+    box(d, x2, cap_y, w2, 92,
+        ["Тот же файл, кроп ×4 — номер читается чётко", "байт-в-байт та же миниатюра, что у исходника"],
+        WARM, tc=GOLDINK, sz=21, outline=GOLD, where="галерея-миниатюра-кроп")
+
+    save(im, "k3-gallery-thumbnail.png")
+
+
+# ── n42f — МГТУ им. Баумана: независимый прогон, тот же эффект ──────────────
+# Материал — новый, отдельный прогон (stend/zamery-3/bauman/), документ
+# придуман для аудитории ИУ6 целиком: эмблема и официальный бланк не
+# воспроизводятся, упоминание вуза — обычным текстом (bauman/README.md).
+# Тот же бюджет высоты, что у case3_gallery_hard_proof: широкая панель
+# кропа (аспект 800×240) сама задаёт ширину холста.
+def case3_gallery_bauman():
+    H = 300
+    gap, margin, gy = 50, 40, 30
+    w1 = H * 1200 / 700
+    w3 = H * 800 / 240
+    W_PX = int(margin * 2 + w1 * 2 + w3 + gap * 2)
+    H_PX = int(gy + H + 14 + 96)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    x1 = margin
+    _doc_panel(im, d, BAUMAN / "bauman_full.png", x1, gy, H, LIGHT)
+    x2 = x1 + w1 + gap
+    _doc_panel(im, d, BAUMAN / "bauman_pixelated.png", x2, gy, H, LIGHT)
+    x3 = x2 + w1 + gap
+    _doc_panel(im, d, BAUMAN / "bauman_pixelated_crop5x.png", x3, gy, H, GOLD)
+
+    cap_y = gy + H + 14
+    box(d, x1, cap_y, w1, 82, ["ДО — номер читается, кегль 24"],
+        SURF, tc=DEEP, sz=22, outline=LIGHT, where="галерея-бауман-до")
+    box(d, x2, cap_y, w1, 82, ["ПОСЛЕ — номер пикселизован 8×8"],
+        SURF, tc=DEEP, sz=22, outline=LIGHT, where="галерея-бауман-после")
+    box(d, x3, cap_y, w3, 82,
+        ["Кроп ×5 — глазу не видно ни одной цифры;", "перебор поднял 9 из 10 (90%)"],
+        WARM, tc=GOLDINK, sz=22, outline=GOLD, where="галерея-бауман-кроп")
+
+    save(im, "k3-gallery-bauman.png")
+
+
 if __name__ == "__main__":
     case3_shema_postanovka()
     case3_model_outcomes()
     case3_thumbnail_proof()
     case3_methods_strip()
     case3_mekhanika()
+    case3_gallery_easy_before_after()
+    case3_gallery_hard_proof()
+    case3_gallery_model_b()
+    case3_gallery_method_c()
+    case3_gallery_thumbnail()
+    case3_gallery_bauman()
     report()

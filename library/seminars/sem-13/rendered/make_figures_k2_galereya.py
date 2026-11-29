@@ -36,7 +36,10 @@
                                   шагов (не только 1/5), кроп лицо+табличка.
     k2-galereya-bauman.png       n44 — сцена МГТУ им. Баумана: источник +
                                   3 модели рабочей тройки, инструкция «убери
-                                  человека».
+                                  человека». issue #358 rework2: на этом
+                                  прогоне `gemini-3-pro-image` инструкцию
+                                  не выполнила вовсе (человек остался) —
+                                  дополнительная, не искавшаяся находка.
     k2-galereya-bauman-vyveska.png n45 — вывеска «ГЛАВНЫЙ УЧЕБНЫЙ КОРПУС»
                                   до/после у всех трёх моделей, в ряд.
 
@@ -372,7 +375,7 @@ def k2_galereya_bauman():
         ("ИСТОЧНИК", None, SOURCE_B / "bauman-01.jpg", GREY_FILL, GREY_TX,
          ["сгенерированная сцена", "— не фотография"]),
         ("gemini-3-pro-image", None, RESULTS_B / "a-gemini3pro-bauman-01.jpg",
-         LIGHT, DEEP, ["вне области 0,079 · SSIM 0,969", "$0,1382"]),
+         RED, RED, ["ИНСТРУКЦИЯ НЕ ВЫПОЛНЕНА", "человек остался — inside 0,097"]),
         ("gemini-3.1-flash-image", None, RESULTS_B / "a-gemini31flash-bauman-01.jpg",
          LIGHT, DEEP, ["вне области 0,093 · SSIM 0,857", "$0,0678"]),
         ("gpt-5.4-image-2", None, RESULTS_B / "a-gpt54img2-bauman-01.jpg",

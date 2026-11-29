@@ -1,1 +1,4 @@
 raw/json/
+# PNG — byte-exact gateway originals, kept locally for metrics/image-to-image calls этой
+# сессии (issue #358); JPEG q=90 (save_jpg.py) — компактный коммитируемый материал.
+raw/**/*.png

@@ -1,0 +1,226 @@
+{
+  "chain-gemini31flash-light-01": {
+    "model": "google/gemini-3.1-flash-image",
+    "tag": "light-01",
+    "region": [
+      500,
+      190,
+      380,
+      450
+    ],
+    "steps": {
+      "1": {
+        "prompt": "Slightly brighten the overall lighting of the photo, just a subtle warm glow. Keep the composition and all objects exactly as they are.",
+        "cost": 0.067774,
+        "wall_s": 10.82,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.9873814438328599,
+        "frac_changed_outside": 0.9897269603578428,
+        "frac_changed_inside": 0.9748947368421053,
+        "ssim": 0.9810206738210926,
+        "file": "raw/results-v2/chain-gemini31flash-light-01-step1.jpg"
+      },
+      "2": {
+        "prompt": "Add a very subtle soft vignette darkening around the edges of the photo. Keep everything else exactly the same.",
+        "cost": 0.0678215,
+        "wall_s": 9.18,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.9951754483309659,
+        "frac_changed_outside": 0.9975141265279938,
+        "frac_changed_inside": 0.9827251461988304,
+        "ssim": 0.9670272718961006,
+        "file": "raw/results-v2/chain-gemini31flash-light-01-step2.jpg"
+      },
+      "3": {
+        "prompt": "Slightly increase the color saturation of the whole photo, just a small boost. Keep everything else exactly the same.",
+        "cost": 0.067841,
+        "wall_s": 13.81,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.9999713319720644,
+        "frac_changed_outside": 0.9999956060566115,
+        "frac_changed_inside": 0.9998421052631579,
+        "ssim": 0.9464941477312295,
+        "file": "raw/results-v2/chain-gemini31flash-light-01-step3.jpg"
+      },
+      "4": {
+        "prompt": "Add a faint, subtle film grain texture over the whole photo. Keep everything else exactly the same.",
+        "cost": 0.06777,
+        "wall_s": 9.22,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.9999833540482954,
+        "frac_changed_outside": 1.0,
+        "frac_changed_inside": 0.9998947368421053,
+        "ssim": 0.8943641824300932,
+        "file": "raw/results-v2/chain-gemini31flash-light-01-step4.jpg"
+      },
+      "5": {
+        "prompt": "Slightly sharpen the overall photo for a bit more clarity. Keep everything else exactly the same.",
+        "cost": 0.06777,
+        "wall_s": 9.28,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.9999861283735796,
+        "frac_changed_outside": 1.0,
+        "frac_changed_inside": 0.9999122807017544,
+        "ssim": 0.9480810648613247,
+        "file": "raw/results-v2/chain-gemini31flash-light-01-step5.jpg"
+      }
+    }
+  },
+  "chain-gemini31flash-hard-01": {
+    "model": "google/gemini-3.1-flash-image",
+    "tag": "hard-01",
+    "region": [
+      400,
+      300,
+      600,
+      150
+    ],
+    "steps": {
+      "1": {
+        "prompt": "Slightly brighten the overall lighting of the photo, just a subtle warm glow. Keep the composition and all objects exactly as they are.",
+        "cost": 0.067774,
+        "wall_s": 10.72,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.8665826970880682,
+        "frac_changed_outside": 0.8605842169821979,
+        "frac_changed_inside": 0.9326555555555556,
+        "ssim": 0.9526973540621134,
+        "file": "raw/results-v2/chain-gemini31flash-hard-01-step1.jpg"
+      },
+      "2": {
+        "prompt": "Add a very subtle soft vignette darkening around the edges of the photo. Keep everything else exactly the same.",
+        "cost": 0.0677705,
+        "wall_s": 10.83,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.8797015565814394,
+        "frac_changed_outside": 0.874234372730354,
+        "frac_changed_inside": 0.9399222222222222,
+        "ssim": 0.9299634840981249,
+        "file": "raw/results-v2/chain-gemini31flash-hard-01-step2.jpg"
+      },
+      "3": {
+        "prompt": "Slightly increase the color saturation of the whole photo, just a small boost. Keep everything else exactly the same.",
+        "cost": 0.067772,
+        "wall_s": 9.66,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.8961523807410038,
+        "frac_changed_outside": 0.891545215384367,
+        "frac_changed_inside": 0.9469,
+        "ssim": 0.9077722471357424,
+        "file": "raw/results-v2/chain-gemini31flash-hard-01-step3.jpg"
+      },
+      "4": {
+        "prompt": "Add a faint, subtle film grain texture over the whole photo. Keep everything else exactly the same.",
+        "cost": 0.06777,
+        "wall_s": 10.63,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.8927972966974432,
+        "frac_changed_outside": 0.8877190964992979,
+        "frac_changed_inside": 0.9487333333333333,
+        "ssim": 0.8677335184704537,
+        "file": "raw/results-v2/chain-gemini31flash-hard-01-step4.jpg"
+      },
+      "5": {
+        "prompt": "Slightly sharpen the overall photo for a bit more clarity. Keep everything else exactly the same.",
+        "cost": 0.067824,
+        "wall_s": 11.76,
+        "size_mismatch": false,
+        "original_size": [
+          1408,
+          768
+        ],
+        "other_size": [
+          1408,
+          768
+        ],
+        "resized": false,
+        "frac_changed_total": 0.8708607066761364,
+        "frac_changed_outside": 0.8641682402879324,
+        "frac_changed_inside": 0.9445777777777777,
+        "ssim": 0.8889223695111067,
+        "file": "raw/results-v2/chain-gemini31flash-hard-01-step5.jpg"
+      }
+    }
+  }
+}

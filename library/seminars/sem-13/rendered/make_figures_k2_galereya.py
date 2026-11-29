@@ -13,31 +13,42 @@
 
 Восемь фигур:
 
-    k2-galereya-4-rezultata.png   n38 — hard-02 (кружка+доска «PLAN NA
-                                  PYATNITSU»): источник · A · B · C одной
-                                  моделью (`gemini-3.1-flash-image`) бок о
-                                  бок, 1×4.
+    k2-galereya-4-rezultata.png   n38 — hard-02 (пиджак рядом с доской
+                                  «ПЛАН НА ПЯТНИЦУ»): источник · A · B · C
+                                  одной моделью (`gemini-3.1-flash-image`)
+                                  бок о бок, 1×4.
     k2-galereya-shov-sumka.png    n39 — light-04 (сумка), операция C: полный
                                   кадр с рамкой зоны + крупный кроп шва
-                                  (серый блок / торчащий коричневый ремешок).
-    k2-galereya-badge-hard01.png n40 — было/стало крупно: настоящая
-                                  табличка «VÝHOD 2» vs выдуманный бейдж
-                                  «Hello, I'm [NAME]» (вариант B).
-    k2-galereya-badge-hard03.png n41 — было/стало крупно: настоящий бейдж
-                                  «GRUPPA A» vs фантомный «MARK JOHNSON».
-    k2-galereya-stil-hard04.png  n42 — источник (мультяшный мальчик) vs
-                                  стилевой шов варианта B (фотореалистичная
-                                  машинка на мультяшном рукаве).
+                                  (регион красит фон наравне с объектом,
+                                  ручка торчит над рамкой нетронутой).
+    k2-galereya-badge-hard01.png n40 — было/стало крупно: настоящий текст
+                                  доски «ПЛАН НА ПЯТНИЦУ» vs выдуманная
+                                  карточка «Q3 Project Goals» (вариант B,
+                                  hard-02).
+    k2-galereya-badge-hard03.png n41 — было/стало крупно: настоящая
+                                  табличка «СТОЛ №5» vs выдуманная вывеска
+                                  «OPEN Daily 7AM-5PM» + миниатюрное лицо
+                                  (вариант B, hard-05).
+    k2-galereya-stil-hard04.png  n42 — источник (hard-01, единая
+                                  фотореалистичная тональность) vs
+                                  цветовой/стилевой шов патча варианта B.
     k2-galereya-filmstrip.png    n43 — цепочка 5 правок hard-01, все пять
                                   шагов (не только 1/5), кроп лицо+табличка.
     k2-galereya-bauman.png       n44 — сцена МГТУ им. Баумана: источник +
                                   3 модели рабочей тройки, инструкция «убери
-                                  человека».
-    k2-galereya-bauman-vyveska.png n45 — вывеска «GLAVNYY UCHEBNYY KORPUS»
+                                  человека». issue #358 rework2: на этом
+                                  прогоне `gemini-3-pro-image` инструкцию
+                                  не выполнила вовсе (человек остался) —
+                                  дополнительная, не искавшаяся находка.
+    k2-galereya-bauman-vyveska.png n45 — вывеска «ГЛАВНЫЙ УЧЕБНЫЙ КОРПУС»
                                   до/после у всех трёх моделей, в ряд.
 
 Все фото — настоящие выходы прогонов `stend/zamery-2/` и
-`stend/zamery-2-bauman/` (правило курса no-mock-fallbacks).
+`stend/zamery-2-bauman/` (правило курса no-mock-fallbacks). issue #358
+(rework2): транслит на табличках заменён кириллицей, весь материал —
+независимый пересчёт на НОВЫХ исходниках (`raw/*-v2/`); конкретные кадры/
+содержимое некоторых находок (n40/n41/n42) сменились относительно первого
+прогона — см. `stend/zamery-2/README-rework2.md`.
 
 Запуск (из своей папки):
 
@@ -52,14 +63,16 @@ from fig_toolkit import *  # noqa: F401,F403
 
 HERE = Path(__file__).resolve().parent                      # .../sem-13/rendered
 ZAMERY2 = HERE.parent / "stend" / "zamery-2"
-CROPS = ZAMERY2 / "raw" / "crops"
-RESULTS = ZAMERY2 / "raw" / "results"
-SOURCE = ZAMERY2 / "raw" / "source"
+# issue #358 (rework2): транслит заменён кириллицей, весь замер пересчитан независимо —
+# фигуры строятся на НОВОМ материале (raw/*-v2/), см. ZAMERY2/README-rework2.md
+CROPS = ZAMERY2 / "raw" / "crops-v2"
+RESULTS = ZAMERY2 / "raw" / "results-v2"
+SOURCE = ZAMERY2 / "raw" / "source-v2"
 
 ZAMERY2B = HERE.parent / "stend" / "zamery-2-bauman"
-CROPS_B = ZAMERY2B / "raw" / "crops"
-RESULTS_B = ZAMERY2B / "raw" / "results"
-SOURCE_B = ZAMERY2B / "raw" / "source"
+CROPS_B = ZAMERY2B / "raw" / "crops-v2"
+RESULTS_B = ZAMERY2B / "raw" / "results-v2"
+SOURCE_B = ZAMERY2B / "raw" / "source-v2"
 
 
 def _paste_cover(im, path, x, y, w, h):
@@ -99,18 +112,18 @@ def k2_galereya_4_rezultata():
     im = Image.new("RGB", (CW, CH), W)
     d = ImageDraw.Draw(im)
     d.text((40, 14),
-           "hard-02 — кружка на столике и доска «PLAN NA PYATNITSU»",
+           "hard-02 — пиджак рядом с доской «ПЛАН НА ПЯТНИЦУ»",
            font=f(21), fill=DEEP)
 
     cols = [
         ("ИСТОЧНИК", None, SOURCE / "hard-02.jpg", GREY_FILL, GREY_TX,
          ["кадр до правки"]),
         ("A — ИНСТРУКЦИЯ", "gemini-3.1-flash-image", RESULTS / "a-gemini31flash-hard-02.jpg",
-         LIGHT, DEEP, ["вне области 0,0305 · SSIM 0,9833", "$0,0678"]),
+         LIGHT, DEEP, ["вне области 0,0470 · SSIM 0,9641", "$0,0679"]),
         ("B — СКЛЕЙКА", "gemini-3.1-flash-image", RESULTS / "b-gemini31flash-hard-02.jpg",
-         GOLD, GOLDINK, ["вне области 0,000000 · SSIM 0,9986", "$0,0678"]),
+         GOLD, GOLDINK, ["вне области 0,000000 · SSIM 0,9503", "$0,0678"]),
         ("C — ОПЕРАЦИЯ", None, RESULTS / "c-operation-hard-02.jpg",
-         TEAL, DEEP, ["вне области 0,000000 · SSIM 0,9999", "$0 · 2,64с"]),
+         TEAL, DEEP, ["вне области 0,000000 · SSIM 0,9596", "$0 · 2,87с"]),
     ]
     margin, gap = 50, 36
     n = len(cols)
@@ -147,8 +160,12 @@ def k2_galereya_shov_sumka():
            font=f(21), fill=DEEP)
 
     # Регион правки (tasks.json light-04): [420, 95, 600, 580] на 1408×768.
+    # issue #358 rework2: на новом (кириллица-прогон) исходнике сумка в кадре лежит
+    # МЕНЬШЕ региона — прямоугольник перекрасил не только сумку, но и фон вокруг неё
+    # целиком (регион не различает объект/фон, красит всё внутри рамки без разбора) —
+    # нагляднее прежней находки (там регион был точнее подогнан под объект).
     rx, ry, rw, rh = 420, 95, 600, 580
-    zoom_box = (820, 420, 1300, 768)   # угол, где ремешок торчит за рамку
+    zoom_box = (380, 60, 900, 260)   # верх — ручка торчит за рамку региона
 
     y0, panel_h = 60, 560
     margin, gap = 46, 40
@@ -187,7 +204,7 @@ def k2_galereya_shov_sumka():
     im.paste(crop_big, (cx2, cy2))
     d.rectangle([cx2, cy2, cx2 + nw2, cy2 + nh2], outline=RED, width=5)
     clabel(d, x2 + rightw / 2, y0 + panel_h + 16,
-           "Крупно: чёрный прямоугольник обрывается резко — ремешок за его границей остался коричневым",
+           "Крупно: регион красит фон наравне с сумкой — ручка над рамкой осталась коричневой",
            15, col=GOLDINK, b=True, limit=rightw, where="подпись-кроп")
 
     save(im, "k2-galereya-shov-sumka.png")
@@ -229,26 +246,36 @@ def _badge_bylo_stalo(name, before_path, after_path, before_cap, after_cap):
 
 
 def k2_galereya_badge_hard01():
+    # issue #358 rework2: на кириллическом прогоне hard-02 даёт более яркий пример
+    # той же находки, чем hard-01 (там теперь — стилевой/цветовой шов, не текстовая
+    # галлюцинация) — карточка сохранена под прежним файлом/слотом слайда, содержание
+    # честно обновлено под фактический результат нового прогона.
     _badge_bylo_stalo(
         "k2-galereya-badge-hard01.png",
-        CROPS / "source-hard-01-text.jpg",
-        CROPS / "b-gemini31flash-hard-01-artifact.jpg",
-        "Настоящая табличка «VÝHOD 2» — в исходнике, вне региона правки",
-        "В регионе правки — выдуманный бейдж «Hello, I'm [NAME]», которого не было вовсе",
+        CROPS / "source-hard-02-text.jpg",
+        CROPS / "b-gemini31flash-hard-02-artifact.jpg",
+        "Настоящий текст доски «ПЛАН НА ПЯТНИЦУ» — в исходнике, вне региона правки",
+        "В регионе правки — выдуманная карточка «Q3 Project Goals», которой не было вовсе",
     )
 
 
 def k2_galereya_badge_hard03():
+    # issue #358 rework2: hard-05 — вторая находка галлюцинации на этом прогоне.
     _badge_bylo_stalo(
         "k2-galereya-badge-hard03.png",
-        CROPS / "source-hard-03-text.jpg",
-        CROPS / "b-gemini31flash-hard-03-artifact.jpg",
-        "Настоящий бейдж «GRUPPA A» — в исходнике",
-        "Поверх него — фантомный бейдж «MARK JOHNSON / DATA ANALYST», добавленный моделью",
+        CROPS / "source-hard-05-text.jpg",
+        CROPS / "b-gemini31flash-hard-05-artifact.jpg",
+        "Настоящая табличка «СТОЛ №5» — в исходнике",
+        "Рядом — выдуманная вывеска «OPEN Daily 7AM-5PM» и миниатюрное лицо, добавленные моделью",
     )
 
 
-# ── n42: стилевой шов — hard-04, фотореализм на мультяшном фоне ───────────
+# ── n42: стилевой/цветовой шов — hard-01, патч другой тональности ─────────
+# issue #358 rework2: на кириллическом прогоне hard-04 вышел ЧИСТО (без артефактов) —
+# находка "другой стиль/тональность патча" переехала на hard-01 (мужчина в полосатой
+# рубашке: патч перекрасил рубашку в серый, но заодно перерисовал видимый внутри
+# патча кусок лица/шеи/фона в чуть иной цветовой тональности, чем окружающий кадр).
+# Файл/слот слайда сохранён, содержание честно обновлено под факт нового прогона.
 
 def k2_galereya_stil_hard04():
     CW, CH = 1988, 700
@@ -260,23 +287,23 @@ def k2_galereya_stil_hard04():
     rightw = CW - 2 * margin - gap - leftw
     y0, hdr_h, img_h = 20, 70, 460
 
-    clabel(d, margin + leftw / 2, y0, "ИСТОЧНИК — мультяшный стиль всей сцены", 22,
+    clabel(d, margin + leftw / 2, y0, "ИСТОЧНИК — единая цветовая тональность кадра", 22,
            col=DEEP, b=True, limit=leftw, where="стиль-метка-источник")
     py = y0 + hdr_h
-    _paste_contain(im, SOURCE / "hard-04.jpg", margin, py, leftw, img_h)
+    _paste_contain(im, SOURCE / "hard-01.jpg", margin, py, leftw, img_h)
     d.rectangle([margin, py, margin + leftw, py + img_h], outline=GREY_FILL, width=4)
     cap_y = py + img_h + 16
     clabel(d, margin + leftw / 2, cap_y,
-           "мальчик, игрушечная машинка, табличка «STOP» — всё нарисовано одним мультяшным стилем",
+           "мужчина, полосатая рубашка, табличка «ВЫХОД 2» — одна фотореалистичная сцена",
            16, col=MUTE, limit=leftw, where="стиль-подпись-источник")
 
     x2 = margin + leftw + gap
-    clabel(d, x2 + rightw / 2, y0, "ПАТЧ ВАРИАНТА B — другой стиль", 22,
+    clabel(d, x2 + rightw / 2, y0, "ПАТЧ ВАРИАНТА B — другая тональность", 22,
            col=RED, b=True, limit=rightw, where="стиль-метка-патч")
-    _paste_contain(im, CROPS / "b-gemini31flash-hard-04-artifact.jpg", x2, py, rightw, img_h)
+    _paste_contain(im, CROPS / "b-gemini31flash-hard-01-seam.jpg", x2, py, rightw, img_h)
     d.rectangle([x2, py, x2 + rightw, py + img_h], outline=RED, width=5)
-    for j, ln in enumerate(wrap(d, "фотореалистичная машинка и мини-знак STOP "
-                                    "вклеены поверх мультяшных руки и свитера",
+    for j, ln in enumerate(wrap(d, "патч перекрасил рубашку в серый, но заодно "
+                                    "перерисовал лицо/фон внутри себя в другом свете",
                                     f(16, True), rightw - 10)):
         clabel(d, x2 + rightw / 2, cap_y + j * 22, ln, 16, col=GOLDINK, b=True,
                limit=rightw, where=f"стиль-подпись-патч-{j}")
@@ -286,17 +313,17 @@ def k2_galereya_stil_hard04():
 
 # ── n43: филмстрип пяти шагов цепочки, hard-01 ─────────────────────────────
 
-# Регион, где одновременно видны лицо и табличка «VÝHOD 2» на всех 5 шагах
+# Регион, где одновременно видны лицо и табличка «ВЫХОД 2» на всех 5 шагах
 # (камера не двигалась — один и тот же прямоугольник годится для всех кадров
 # цепочки). Подобран глазами по шагу 1 и шагу 5 (идентичная композиция).
 _FACE_SIGN_BOX = (480, 10, 940, 700)
 
 _CHAIN_STEPS = [
-    (1, "яркость", 0.9506),
-    (2, "виньетка", 0.9364),
-    (3, "насыщенность", 0.9226),
-    (4, "зерно", 0.8859),
-    (5, "резкость", 0.9126),
+    (1, "яркость", 0.9527),
+    (2, "виньетка", 0.9300),
+    (3, "насыщенность", 0.9078),
+    (4, "зерно", 0.8677),
+    (5, "резкость", 0.8889),
 ]
 
 
@@ -348,11 +375,11 @@ def k2_galereya_bauman():
         ("ИСТОЧНИК", None, SOURCE_B / "bauman-01.jpg", GREY_FILL, GREY_TX,
          ["сгенерированная сцена", "— не фотография"]),
         ("gemini-3-pro-image", None, RESULTS_B / "a-gemini3pro-bauman-01.jpg",
-         LIGHT, DEEP, ["вне области 0,198 · SSIM 0,852", "$0,1383"]),
+         RED, RED, ["ИНСТРУКЦИЯ НЕ ВЫПОЛНЕНА", "человек остался — inside 0,097"]),
         ("gemini-3.1-flash-image", None, RESULTS_B / "a-gemini31flash-bauman-01.jpg",
-         LIGHT, DEEP, ["вне области 0,304 · SSIM 0,707", "$0,0678"]),
+         LIGHT, DEEP, ["вне области 0,093 · SSIM 0,857", "$0,0678"]),
         ("gpt-5.4-image-2", None, RESULTS_B / "a-gpt54img2-bauman-01.jpg",
-         LIGHT, DEEP, ["вне области 0,436 · SSIM 0,667", "$0,0423"]),
+         LIGHT, DEEP, ["вне области 0,292 · SSIM 0,760", "$0,0423"]),
     ]
     margin, gap = 50, 36
     n = len(cols)
@@ -375,7 +402,7 @@ def k2_galereya_bauman():
     save(im, "k2-galereya-bauman.png")
 
 
-# ── n45: вывеска «GLAVNYY UCHEBNYY KORPUS» до/после, 4 в ряд ──────────────
+# ── n45: вывеска «ГЛАВНЫЙ УЧЕБНЫЙ КОРПУС» до/после, 4 в ряд ──────────────
 
 def k2_galereya_bauman_vyveska():
     CW, CH = 1988, 420

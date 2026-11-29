@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Программные схемы и фото-композиции Семинара 13, Кейс 4 («Чем ручаемся перед
-выпуском»), слайды n43-n54.
+выпуском»), слайды n43-n54 + пять дополнительных крупных примеров n54a-n54e
+(issue #358, запрос владельца: «не менее 5 разных крупных читаемых примеров
+на кейс дополнительно»).
 
 Тулкит — общий `tools/seminar-build/fig_toolkit.py` (canon
 `tools/seminar-production/README.md` §7), по образцу `make_figures_a.py` /
@@ -8,7 +10,7 @@
 Кейса 4; слайды других кейсов этого же занятия пишут параллельные сессии
 своими рисовалками, этот файл их не трогает.
 
-Четыре фигуры:
+Четыре фигуры исходных 12 слайдов (n43-n54):
 
     k4-shema-postanovka.png   n45 — схема С1: сплошное — генерация картинки
                               (уже работает, Кейсы 1-3 этого занятия); золотым
@@ -36,6 +38,34 @@
                               совпадают (проверено `ImageChops.difference` —
                               `bbox=None`), подписи под кадрами называют то,
                               что меняется НЕ на холсте, а в байтах файла.
+
+Три новые фигуры n54a-n54c (крупные отдельные примеры, по одной паре на
+слайд — не четыре мелких панели на одном кадре, как у `k4_primer_par`):
+
+    k4-primer-e2.png          n54a — ПОЛНЫЙ бланк 1200×800 целиком (не кроп
+                              строки), пара e2 (лёгкая, ФИО `Smith J.`),
+                              правильный и испорченный рядом, крупно. На
+                              испорченном — золотая рамка вокруг строки
+                              названия курса + под обоими — литеральный
+                              текст строки крупным кеглем.
+
+    k4-primer-h2.png          n54b — двухуровневая композиция: уменьшенный
+                              целый бланк (контекст — это настоящий документ
+                              целиком) + крупный зум строки названия курса,
+                              пара h2 (трудная, ФИО `Ёлкина-Прозоровская
+                              М. В.`), правильная и испорченная колонка рядом.
+
+    k4-primer-h3.png          n54c — та же композиция, что h2, но зум — на
+                              строку ФИО (не названия курса), пара h3
+                              (трудная, field_broken: fio, переставлены буквы
+                              «ев»→«ав» в «Огнёва»→«Огнёав»).
+
+n54d и n54e фигур не имеют: n54d — настоящий фрагмент JSON (`c2patool`),
+n54e — настоящий список PNG-чанков + настоящий вывод `c2patool`; оба —
+текстовые `code`-блоки прямо в `## Visual` слайда (`slide_parts.blocks()`
+разбирает ограждение из обратных кавычек как `("code", (lang, lines))`,
+рисует `deck_kit.terminal_card` — светлая моноширинная карточка, крупный
+кегль, не картинка-подделка текста).
 
 Запуск (из своей папки):
 
@@ -211,9 +241,188 @@ def k4_bylo_stalo_manifest():
     save(im, "k4-bylo-stalo-manifest.png")
 
 
+# ── n54a — ОДНА пара ПОЛНЫМИ бланками, крупно (не кроп строки) ──────────────
+def k4_primer_e2():
+    """Пара e2 (лёгкая, `pairs-log.json`: ФИО `Smith J.`, СЕМ13-002,
+    field_broken: course). В отличие от `k4_primer_par` (4 мелкие панели на
+    одном кадре, кроп строки) — здесь ОДНА пара, ПОЛНЫЙ бланк 1200×800
+    целиком с обеих сторон, крупно. Рамка на испорченном бланке — вокруг
+    координат строки курса в ИСХОДНОМ пространстве 1200×800 (280,205)-
+    (920,295), измерено `band_bbox` по непрозрачным пикселям строки
+    (335,235)-(865,263) + отступ; пересчитывается на масштаб вставки.
+    Подписи под бланками печатают литеральный текст строки крупным кеглем —
+    так разница читаема, даже если глаз не станет всматриваться в сам
+    бланк."""
+    W_CANVAS, H_CANVAS = 2300, 900
+    im = Image.new("RGB", (W_CANVAS, H_CANVAS), W)
+    d = ImageDraw.Draw(im)
+    d.text((40, 24),
+            "одна и та же строка бланка — пара e2, целый документ, без изменений",
+            font=f(24), fill=LIGHT)
+
+    # Исходное пространство 1200×800. Верх 220 (не 205) — измерено: подзаголовок
+    # «подтверждает участие в курсе» кончается на y≈214, крышка выше задевала
+    # его хвостом букв, и в зум-кадре h2/h3 (см. `_two_level_pair`) это было
+    # видно как бледный "призрак" строки над рамкой — найдено итерацией 2.
+    COURSE_BOX = (280, 220, 920, 290)
+    panel_h = 620
+    panels = [
+        (RAW / "pair-e2-correct.png", False, "ПРАВИЛЬНАЯ"),
+        (RAW / "pair-e2-broken.png", True, "ИСПОРЧЕННАЯ"),
+    ]
+    gx, gy = 70, 86
+    gap = 80
+    pw = None
+    for i, (path, broken, cap) in enumerate(panels):
+        im2 = Image.open(path).convert("RGB")
+        scale = panel_h / im2.height
+        pw = int(im2.width * scale)
+        im2 = im2.resize((pw, panel_h), Image.LANCZOS)
+        x = gx + i * (pw + gap)
+        im.paste(im2, (x, gy))
+        d.rectangle([x, gy, x + pw, gy + panel_h], outline=LIGHT, width=3)
+        if broken:
+            bx0, by0, bx1, by1 = [c * scale for c in COURSE_BOX]
+            d.rectangle([x + bx0 - 8, gy + by0 - 8, x + bx1 + 8, gy + by1 + 8],
+                        outline=GOLD, width=7)
+        box(d, x, gy + panel_h + 14, pw, 46, [cap],
+            (WARM if broken else SURF), tc=(GOLDINK if broken else DEEP), sz=20,
+            outline=(GOLD if broken else LIGHT), where=f"подпись-панель-{i}")
+
+    cap_y = gy + panel_h + 72
+    cap_w = pw
+    box(d, gx, cap_y, cap_w, 96, ["Было:", "«Надёжность процессов с ИИ»"],
+        SURF, tc=DEEP, sz=27, outline=LIGHT, where="литерал-корректный")
+    box(d, gx + cap_w + gap, cap_y, cap_w, 96,
+        ["Стало:", "«Надйжность процссов с ИИ»"],
+        WARM, tc=GOLDINK, sz=27, outline=GOLD, where="литерал-испорченный")
+
+    save(im, "k4-primer-e2.png")
+
+
+# ── n54b/n54c — двухуровневая композиция: целый бланк мельче + зум строки ──
+def _thumb(path, h):
+    im2 = Image.open(path).convert("RGB")
+    scale = h / im2.height
+    return im2.resize((int(im2.width * scale), h), Image.LANCZOS)
+
+
+def _zoom_line(path, box_xy, target_w, zoom=3):
+    im2 = Image.open(path).convert("RGB")
+    c = im2.crop(box_xy)
+    c = c.resize((c.width * zoom, c.height * zoom), Image.LANCZOS)
+    scale = target_w / c.width
+    return c.resize((target_w, int(c.height * scale)), Image.LANCZOS)
+
+
+def _two_level_pair(out_name, correct_png, broken_png, line_box, correct_text,
+                     broken_text, top_caption):
+    """Общая композиция n54b/n54c: СВЕРХУ — два уменьшенных целых бланка
+    рядом (контекст: это настоящий документ целиком, не придуманный кроп),
+    НИЖЕ — два крупных зума разбираемой строки, друг под другом, каждый на
+    всю ширину кадра (а не поделены пополам колонками — так зум получает
+    вдвое больше места, чем в колонку). `line_box` — координаты строки в
+    исходном пространстве 1200×800, общие для обеих версий пары (строка
+    стоит на одном месте бланка, меняется только её текст).
+
+    Координаты считаются ПОСЛЕДОВАТЕЛЬНО, курсором `y`, а не раздельными
+    константами — итерация 1 давала наложенные, нечитаемые подписи ровно
+    потому, что два независимых смещения совпали."""
+    W_CANVAS = 2450
+    gx, full_w = 60, 2450 - 2 * 60
+    y = 22
+
+    im = Image.new("RGB", (W_CANVAS, 10), W)  # высота досчитается, холст — ниже
+    d = ImageDraw.Draw(im)
+
+    # Пока высота неизвестна, рисуем на отдельном буфере нужного размера:
+    # холст пересобирается один раз, когда высота посчитана полностью.
+    thumb_h = 190
+    col_w = (full_w - 50) // 2
+    zoomed_imgs = [_zoom_line(correct_png, line_box, full_w, zoom=3),
+                   _zoom_line(broken_png, line_box, full_w, zoom=3)]
+
+    y_top_caption = y
+    y += 34
+    y_thumb = y
+    y += thumb_h + 24  # картинка + подпись под ней
+    y_zoom = [0, 0]
+    y_litbox = [0, 0]
+    for i in range(2):
+        y += 14
+        y_zoom[i] = y
+        y += zoomed_imgs[i].height + 18
+        y_litbox[i] = y
+        y += 64 + (22 if i == 0 else 0)
+    H_CANVAS = y + 24
+
+    im = Image.new("RGB", (W_CANVAS, H_CANVAS), W)
+    d = ImageDraw.Draw(im)
+    d.text((gx, y_top_caption), top_caption, font=f(24), fill=LIGHT)
+
+    for i, (path, broken) in enumerate([(correct_png, False), (broken_png, True)]):
+        x = gx + i * (col_w + 50)
+        thumb = _thumb(path, thumb_h)
+        tx = x + (col_w - thumb.width) // 2
+        im.paste(thumb, (tx, y_thumb))
+        d.rectangle([tx, y_thumb, tx + thumb.width, y_thumb + thumb.height],
+                    outline=(GOLD if broken else LIGHT), width=3)
+        d.text((tx, y_thumb + thumb.height + 6),
+                "ИСПОРЧЕННЫЙ бланк целиком" if broken else "ПРАВИЛЬНЫЙ бланк целиком",
+                font=f(17), fill=GREY_TX)
+
+    for i, (path, broken, line_text) in enumerate(
+            [(correct_png, False, correct_text), (broken_png, True, broken_text)]):
+        zoomed = zoomed_imgs[i]
+        zx = gx + (full_w - zoomed.width) // 2
+        im.paste(zoomed, (zx, y_zoom[i]))
+        d.rectangle([zx, y_zoom[i], zx + zoomed.width, y_zoom[i] + zoomed.height],
+                    outline=(GOLD if broken else LIGHT), width=5)
+        box(d, gx, y_litbox[i], full_w, 64, [line_text],
+            (WARM if broken else SURF), tc=(GOLDINK if broken else DEEP), sz=26,
+            outline=(GOLD if broken else LIGHT), where=f"литерал-{out_name}-{i}")
+
+    save(im, out_name)
+
+
+def k4_primer_h2():
+    """Пара h2 (трудная, `pairs-log.json`: ФИО `Ёлкина-Прозоровская М. В.`,
+    СЕМ13-012, field_broken: course). Зум — на строку названия курса,
+    координаты (260,210)-(940,290) в исходном пространстве 1200×800 (тот же
+    band_bbox-измеренный диапазон, что у `k4_primer_e2`, с запасом по бокам
+    под «Надёжнотсь» — она на 2 символа не короче «Надёжность»)."""
+    _two_level_pair(
+        "k4-primer-h2.png",
+        RAW / "pair-h2-correct.png", RAW / "pair-h2-broken.png",
+        (260, 222, 940, 292),
+        "«Надёжность процессов с ИИ»",
+        "«Надёжнотсь процессов с ИИ»",
+        "трудная пара h2 — одна переставленная пара букв в названии курса, целый бланк настоящий",
+    )
+
+
+def k4_primer_h3():
+    """Пара h3 (трудная, field_broken: fio — подмена не в названии курса, а
+    в фамилии: «Огнёва» → «Огнёав»). Зум — на строку ФИО, координаты
+    (220,355)-(980,430) в исходном пространстве 1200×800 (band_bbox:
+    (285…290, 366…372)-(908…914, 410), запас по бокам под обе версии
+    строки)."""
+    _two_level_pair(
+        "k4-primer-h3.png",
+        RAW / "pair-h3-correct.png", RAW / "pair-h3-broken.png",
+        (220, 358, 980, 430),
+        "Селивёрстова-Огнёва Д. А.",
+        "Селивёрстова-Огнёав Д. А.",
+        "трудная пара h3 — подмена в фамилии, не в названии курса; целый бланк настоящий",
+    )
+
+
 if __name__ == "__main__":
     k4_shema_postanovka()
     k4_primer_par()
     k4_mekhanika()
     k4_bylo_stalo_manifest()
+    k4_primer_e2()
+    k4_primer_h2()
+    k4_primer_h3()
     report()

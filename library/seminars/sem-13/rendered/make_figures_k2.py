@@ -12,12 +12,17 @@ fig_toolkit.py` (canon `tools/seminar-production/README.md` §7), по обра�
     k2-postanovka.png    n25 — схема С1 (исходник → [пунктир: правка] → анонс)
                           + полоса из 10 НАСТОЯЩИХ исходников замера (5 лёгких,
                           5 трудных), подписанных тегом файла.
-    k2-a-litso-tekst.png n29 — трудный кадр hard-01: лицо и табличка «VÝHOD 2»
+    k2-a-litso-tekst.png n29 — трудный кадр hard-01: лицо и табличка «ВЫХОД 2»
                           на источнике и после правки всеми тремя моделями
                           варианта A. НАСТОЯЩИЕ вырезки, не иллюстрация.
     k2-artefakty.png     n31 — ГЛАВНОЕ доказательство кейса: два подтверждённых
                           случая, когда вариант B (склейка) придумал содержимое,
-                          которого не было в исходнике (hard-01, hard-03).
+                          которого не было в исходнике (hard-02 — выдуманная
+                          карточка «Q3 Project Goals», hard-05 — выдуманная
+                          вывеска «OPEN Daily 7AM-5PM» + миниатюрное лицо).
+                          (issue #358 rework2: кириллические исходники —
+                          конкретные кадры/содержимое находки сменились
+                          относительно первого прогона, см. README-rework2.md)
     k2-shvy.png          n32 — шов склейки B (модель) рядом со швом операции C
                           (без модели) — геометрический дефект области виден
                           в обоих, резче у B.
@@ -45,9 +50,11 @@ from fig_toolkit import *  # noqa: F401,F403
 
 HERE = Path(__file__).resolve().parent                      # .../sem-13/rendered
 ZAMERY2 = HERE.parent / "stend" / "zamery-2"
-CROPS = ZAMERY2 / "raw" / "crops"
-RESULTS = ZAMERY2 / "raw" / "results"
-SOURCE = ZAMERY2 / "raw" / "source"
+# issue #358 (rework2): транслит на табличках заменён кириллицей, весь замер пересчитан
+# независимо — фигуры строятся на НОВОМ материале (raw/*-v2/), см. ZAMERY2/README-rework2.md
+CROPS = ZAMERY2 / "raw" / "crops-v2"
+RESULTS = ZAMERY2 / "raw" / "results-v2"
+SOURCE = ZAMERY2 / "raw" / "source-v2"
 
 
 def _paste_cover(im, path, x, y, w, h):
@@ -162,7 +169,7 @@ def k2_a_litso_tekst():
         d.rectangle([cx, ty, cx + colw, ty + text_h], outline=oc, width=3)
 
     d.text((margin, y0 + hdr_h - 30), "лицо", font=f(16, True), fill=MUTE)
-    d.text((margin, y0 + hdr_h + face_h + gap_rows - 30), "табличка «VÝHOD 2»",
+    d.text((margin, y0 + hdr_h + face_h + gap_rows - 30), "табличка «ВЫХОД 2»",
            font=f(16, True), fill=MUTE)
 
     save(im, "k2-a-litso-tekst.png")
@@ -181,23 +188,23 @@ def k2_artefakty():
     cellw = (CW - 2 * margin - gap) / 2
     y0, cellh = 66, 500
 
-    _paste_contain(im, CROPS / "b-gemini31flash-hard-01-artifact.jpg",
+    _paste_contain(im, CROPS / "b-gemini31flash-hard-02-artifact.jpg",
                    margin, y0, cellw, cellh)
     d.rectangle([margin, y0, margin + cellw, y0 + cellh], outline=RED, width=5)
     x2 = margin + cellw + gap
-    _paste_contain(im, CROPS / "b-gemini31flash-hard-03-artifact.jpg",
+    _paste_contain(im, CROPS / "b-gemini31flash-hard-05-artifact.jpg",
                    x2, y0, cellw, cellh)
     d.rectangle([x2, y0, x2 + cellw, y0 + cellh], outline=RED, width=5)
 
     cap_y = y0 + cellh + 16
     box(d, margin, cap_y, cellw, 150,
-        ["hard-01 — бейдж «Hello, I'm [NAME]»,",
-         "которого в исходнике не было вовсе"],
-        WARM, tc=GOLDINK, sz=20, outline=RED, where="подпись-hard01")
+        ["hard-02 — выдуманная карточка «Q3 Project",
+         "Goals», которой в природе не было вовсе"],
+        WARM, tc=GOLDINK, sz=20, outline=RED, where="подпись-hard02")
     box(d, x2, cap_y, cellw, 150,
-        ["hard-03 — фантомный бейдж «MARK JOHNSON",
-         "/ DATA ANALYST» поверх настоящего «GRUPPA A»"],
-        WARM, tc=GOLDINK, sz=20, outline=RED, where="подпись-hard03")
+        ["hard-05 — выдуманная вывеска «OPEN Daily",
+         "7AM-5PM» и миниатюрное лицо рядом с чашкой"],
+        WARM, tc=GOLDINK, sz=20, outline=RED, where="подпись-hard05")
 
     save(im, "k2-artefakty.png")
 
@@ -214,8 +221,8 @@ def k2_shvy():
          "стул: нога чернеет не до конца"),
         ("СКЛЕЙКА B (модель)", GOLD, GOLDINK, CROPS / "b-gemini31flash-light-04-seam.jpg",
          "сумка: ремешок меняет цвет не весь"),
-        ("СКЛЕЙКА B — стиль", RED, RED, CROPS / "b-gemini31flash-hard-04-artifact.jpg",
-         "игрушка: фотореализм на мультяшном фоне"),
+        ("СКЛЕЙКА B — стиль", RED, RED, CROPS / "b-gemini31flash-hard-01-seam.jpg",
+         "рубашка: патч в другой тональности"),
         ("ОПЕРАЦИЯ C (без модели)", TEAL, DEEP, RESULTS / "c-operation-light-01.jpg",
          "кружка: плоский прямоугольник вместо неё"),
         ("ОПЕРАЦИЯ C (без модели)", TEAL, DEEP, RESULTS / "c-operation-hard-03.jpg",
@@ -248,10 +255,10 @@ def k2_tsepochka():
     d = ImageDraw.Draw(im)
 
     cells = [
-        ("ШАГ 1 — SSIM 0,951 к оригиналу", "chain-hard-01-step1-face.jpg", "лицо"),
-        ("ШАГ 1 — SSIM 0,951 к оригиналу", "chain-hard-01-step1-text.jpg", "табличка"),
-        ("ШАГ 5 — SSIM 0,913 к оригиналу", "chain-hard-01-step5-face.jpg", "лицо"),
-        ("ШАГ 5 — SSIM 0,913 к оригиналу", "chain-hard-01-step5-text.jpg", "табличка"),
+        ("ШАГ 1 — SSIM 0,953 к оригиналу", "chain-hard-01-step1-face.jpg", "лицо"),
+        ("ШАГ 1 — SSIM 0,953 к оригиналу", "chain-hard-01-step1-text.jpg", "табличка"),
+        ("ШАГ 5 — SSIM 0,889 к оригиналу", "chain-hard-01-step5-face.jpg", "лицо"),
+        ("ШАГ 5 — SSIM 0,889 к оригиналу", "chain-hard-01-step5-text.jpg", "табличка"),
     ]
     margin, gap = 50, 30
     n = len(cells)
@@ -274,8 +281,8 @@ def k2_tsepochka():
 
 # ── n35: три механики одного кейса ──────────────────────────────────────────
 
-_LIGHT_SSIM = [0.9811, 0.9721, 0.9625, 0.9013, 0.9283]
-_HARD_SSIM = [0.9506, 0.9364, 0.9226, 0.8859, 0.9126]
+_LIGHT_SSIM = [0.9810, 0.9670, 0.9465, 0.8944, 0.9481]
+_HARD_SSIM = [0.9527, 0.9300, 0.9078, 0.8677, 0.8889]
 
 
 def _mini_chart(d, x, y, w, h):

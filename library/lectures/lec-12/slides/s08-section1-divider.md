@@ -2,7 +2,7 @@
 id: s08
 type: section_divider
 duration_min: 1
-assertion: "Раздел 1. Аэрокосмос — родина термина: Apollo 13 · GE ABM · Orion · Boeing Starliner · T-7A · границы."
+assertion: "Раздел 1. Аэрокосмос — родина термина."
 learning_goal: "Section break"
 ---
 

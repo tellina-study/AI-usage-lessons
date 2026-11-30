@@ -35,16 +35,18 @@ from pathlib import Path
 
 import yaml
 from pptx.enum.text import PP_ALIGN
+from pptx.oxml.ns import qn
 
 HERE = Path(__file__).resolve().parent             # .../lec-12/rendered
 LEC_ROOT = HERE.parent                              # .../lec-12
 REPO_ROOT = HERE.parents[3]
 sys.path.insert(0, str(REPO_ROOT / "tools" / "presentation-build"))
 
-from deckkit import (floor, markup, media, metrics, plates, prims, report,  # noqa: E402
-                    scheme, tables, timeline)
-from deckkit.theme import (DEEP, GOLD, LIGHT, LIGHT_TINT, MID, OUTLINE,  # noqa: E402
-                           SLIDE_H, SLIDE_W, SURFACE, TEAL, WHITE)
+from deckkit import (floor, ikonki, markup, media, metrics, plates, prims,  # noqa: E402
+                    report, scheme, tables, timeline)
+from deckkit.theme import (DEEP, GOLD, GOLD_TINT, LIGHT, LIGHT_TINT, MID,  # noqa: E402
+                           OUTLINE, SLIDE_H, SLIDE_W, SURFACE, TEAL,
+                           TEAL_TINT, WHITE)
 from deckkit.markup import inline_runs  # noqa: E402
 
 tables.CELL_RUNS = True      # inline ** внутри ячеек — частичная полужирность
@@ -52,6 +54,7 @@ tables.CELL_RUNS = True      # inline ** внутри ячеек — части�
 SLIDES_DIR = LEC_ROOT / "slides"
 OUT = HERE / "lec-12.pptx"
 SNAPS = HERE / "snapshots"
+ICON_DIR = HERE / "assets" / "icons"
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -373,6 +376,282 @@ def draw_verdict_glyph(s, sid, x, y, w, state, tag=None):
     return gh
 
 
+# ── «кольцо петли» (issue #359 v4 — главная объяснительная картинка
+# лекции, s03a). Четыре узла на углах прямоугольника, поток идёт по часовой
+# стрелке через три стороны, четвёртая (левая) сторона — «действие назад к
+# объекту», та же смысловая роль, что возвратный ход у `draw_loop`: сплошная
+# для twin, разорванная для shadow, подписанная «вручную» дважды для
+# manual. Это закрытый контур («кольцо»), а не ряд боксов — по форме, а не
+# по буквальной окружности: диагональные дуги python-pptx не даёт собрать
+# надёжно без freeform-риска, периметр прямоугольника даёт тот же замкнутый
+# цикл с предсказуемой геометрией. Используется как для главного кадра
+# (крупно), так и как мини-кольцо в углу кадров-механизмов (s09c/s18b/s27d)
+# и кадра s08d (мини-петля «вручную» у засечки 1970). ──────────────────────
+def draw_ring(s, sid, nodes, x, y, w, h, *, state="twin", highlight=None,
+             question=False, small=False, tag=None):
+    tag = tag or f"{sid}/кольцо"
+    nw, nh = (1.15, 0.46) if not small else (0.66, 0.32)
+    corners = {
+        "TL": (x + nw / 2, y + nh / 2),
+        "TR": (x + w - nw / 2, y + nh / 2),
+        "BR": (x + w - nw / 2, y + h - nh / 2),
+        "BL": (x + nw / 2, y + h - nh / 2),
+    }
+    order = ["TL", "TR", "BR", "BL"]
+    ret_color = GOLD if state == "manual" else (LIGHT if state == "twin"
+                                                 else OUTLINE)
+    for i, key in enumerate(order):
+        px, py = corners[key]
+        bx, by = px - nw / 2, py - nh / 2
+        hi = (highlight is not None and i == highlight)
+        if hi:
+            prims.tint_box(s, bx, by, nw, nh, tone="gold", stroke_pt=1.4)
+        else:
+            prims.ocean_box(s, bx, by, nw, nh, fill=SURFACE, stroke=LIGHT,
+                            stroke_pt=1.1)
+        label = nodes[i] if i < len(nodes) else ""
+        hi_lo, hi_hi = (6.5, 9.5) if not small else (5.5, 7.0)
+        fs = metrics.fit_size(label, nw - 0.06, nh, hi=hi_hi, lo=hi_lo,
+                              floor=hi_lo, bold=True, ls=1.0,
+                              tag=f"{tag}/{i + 1}")
+        prims.text_box(s, bx + 0.03, by, nw - 0.06, nh, label, size=fs,
+                       bold=True, color=GOLD if hi else DEEP,
+                       align=PP_ALIGN.CENTER,
+                       anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.0,
+                       tag=f"{tag}/{i + 1}", quiet=True)
+        if hi and question:
+            bs = 0.22 if not small else 0.18
+            qx, qy = bx + nw - bs * 0.6, by - bs * 0.4
+            prims.rect(s, qx, qy, bs, bs, WHITE, stroke=GOLD, stroke_pt=1.3,
+                      radius=True, radius_adj=0.5, count="петля-вопрос")
+            prims.text_box(s, qx, qy - 0.01, bs, bs, "?", size=fs - 0.5,
+                           bold=True, color=GOLD, align=PP_ALIGN.CENTER,
+                           anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.0,
+                           tag=f"{tag}/вопрос", quiet=True)
+    lw = 0.026 if not small else 0.020
+    # верхняя сторона: TL → TR
+    (tlx, tly), (trx, try_) = corners["TL"], corners["TR"]
+    prims.rect(s, tlx + nw / 2, tly - lw / 2, (trx - nw / 2) - (tlx + nw / 2),
+              lw, LIGHT, count="петля")
+    head = prims.arrow(s, trx - nw / 2 - 0.14, tly - 0.065, 0.16, 0.13, LIGHT)
+    # правая сторона: TR → BR
+    (brx, bry) = corners["BR"]
+    prims.rect(s, trx - lw / 2, tly + nh / 2, lw,
+              (bry - nh / 2) - (tly + nh / 2), LIGHT, count="петля")
+    head = prims.arrow(s, brx - 0.065, bry - nh / 2 - 0.14, 0.13, 0.16, LIGHT)
+    head.rotation = 90
+    # нижняя сторона: BR → BL (справа налево)
+    (blx, bly) = corners["BL"]
+    prims.rect(s, blx + nw / 2, bry - lw / 2, (brx - nw / 2) - (blx + nw / 2),
+              lw, LIGHT, count="петля")
+    head = prims.arrow(s, blx + nw / 2 - 0.02, bry - 0.065, 0.16, 0.13, LIGHT)
+    head.rotation = 180
+    # левая сторона (возврат): BL → TL — сплошная/разорванная/«вручную»
+    y0, y1 = tly + nh / 2, bly - nh / 2
+    if state == "shadow":
+        seg, yy = 0.11, y1
+        while yy > y0 + seg / 2:
+            prims.rect(s, blx - lw / 2, yy - seg, lw, seg, ret_color,
+                      count="петля")
+            yy -= seg * 1.9
+    else:
+        prims.rect(s, blx - lw / 2, y0, lw, y1 - y0, ret_color, count="петля")
+    head = prims.arrow(s, blx - 0.065, y0 - 0.02, 0.13, 0.16, ret_color)
+    head.rotation = 270
+    if state == "manual":
+        prims.text_box(s, blx - nw / 2 - 0.05, (y0 + y1) / 2 - 0.11, nw + 0.1,
+                       0.22, "вручную", size=fs - 1.0, italic=True, color=MID,
+                       align=PP_ALIGN.CENTER, ls=1.0,
+                       tag=f"{tag}/вручную", quiet=True)
+    report.PRIM["петля"] += 1
+    return h
+
+
+# ── иконографический пакет v4 (issue #359): карточки с иконкой (s03),
+# пиктограмма-решётка N клеток (s15/s39/s41), строки глоссария с мини-петлёй
+# (s04), 3×3-решётка мест ИИ (s05). ──────────────────────────────────────
+def draw_icon_cards(s, sid, x, y, w, cards, tag):
+    n = len(cards)
+    gap = 0.18
+    cw = (w - gap * (n - 1)) / n
+    icon_size = 0.38
+    title_h = 0.30
+    runs_list = []
+    for c in cards:
+        runs = inline_runs(c["body"], 12.5, DEEP)
+        metrics.fit_runs(runs, cw - 0.24, 10.0, ls=1.18,
+                         tag=f"{tag}/карточка", hi=1.0, lo=0.55)
+        runs_list.append(runs)
+    hs = [metrics.runs_h(r, cw - 0.24, 1.18) for r in runs_list]
+    body_h = max(hs) if hs else 0.6
+    h = icon_size + 0.10 + title_h + body_h + 0.30
+    cx = x
+    for i, c in enumerate(cards):
+        ctag = f"{tag}/карточка{i + 1}"
+        prims.ocean_box(s, cx, y, cw, h)
+        ikonki.draw_icon(s, ICON_DIR, c.get("icon"), cx + 0.14, y + 0.14,
+                         icon_size, tag=ctag)
+        ty = y + 0.14 + icon_size + 0.08
+        prims.text_box(s, cx + 0.14, ty, cw - 0.28, title_h, c["title"],
+                       size=13.0, bold=True, color=DEEP, ls=1.05, tag=ctag)
+        prims.text_runs(s, cx + 0.14, ty + title_h + 0.04, cw - 0.28,
+                        hs[i], runs_list[i], ls=1.18, tag=ctag, quiet=True)
+        cx += cw + gap
+    return h
+
+
+def draw_pictogram_grid(s, sid, x, y, w, data, tag):
+    total, filled = data["total"], data.get("filled", 0)
+    bright = data.get("bright", 0)
+    cols = data.get("cols") or min(16, total)
+    rows = -(-total // cols)
+    gap = 0.045
+    cell = min(0.26, (w - gap * (cols - 1)) / cols)
+    grid_w = cell * cols + gap * (cols - 1)
+    x0 = x + (w - grid_w) / 2
+    for i in range(total):
+        r, c = divmod(i, cols)
+        cx, cy = x0 + c * (cell + gap), y + r * (cell + gap)
+        if i < bright:
+            fill = GOLD
+        elif i < filled:
+            fill = TEAL
+        else:
+            fill = OUTLINE
+        prims.rect(s, cx, cy, cell, cell, fill, count="пиктограмма-клетка")
+    grid_h = rows * cell + (rows - 1) * gap
+    h = grid_h
+    cap = data.get("caption")
+    if cap:
+        cap_y = y + grid_h + 0.10
+        cap_h = metrics.est_h(cap, 12.5, w, 1.18)
+        prims.text_box(s, x, cap_y, w, cap_h, cap, size=12.5, color=MID,
+                       align=PP_ALIGN.CENTER, ls=1.18, tag=f"{tag}/подпись")
+        h += 0.10 + cap_h
+    return h
+
+
+def draw_glossary_rows(s, sid, x, y, w, rows, tag):
+    gap = 0.065
+    left_w = 0.60
+    yy = y
+    for i, row in enumerate(rows):
+        rtag = f"{tag}/{i + 1}"
+        term_runs = inline_runs(row["term"], 12.0, DEEP)
+        for r in term_runs:
+            r["bold"] = True
+        body_runs = inline_runs(row["text"], 11.0, DEEP)
+        body_runs[0]["newpara"] = True
+        body_runs[0]["space_before"] = 1
+        runs = term_runs + body_runs
+        tw = w - left_w - 0.26
+        metrics.fit_runs(runs, tw, 10.0, ls=1.08, tag=rtag, hi=1.0, lo=0.50)
+        rh = metrics.runs_h(runs, tw, 1.08)
+        box_h = max(rh + 0.12, 0.44)
+        prims.ocean_box(s, x, yy, w, box_h)
+        glyph = row.get("glyph")
+        icon = row.get("icon")
+        if glyph:
+            draw_verdict_glyph(s, sid, x + 0.10, yy + box_h / 2 - 0.15,
+                              left_w - 0.2, glyph, tag=f"{rtag}/глиф")
+        elif icon:
+            ikonki.draw_icon(s, ICON_DIR, icon, x + 0.13,
+                             yy + box_h / 2 - 0.15, 0.30,
+                             tag=f"{rtag}/иконка")
+        prims.text_runs(s, x + left_w + 0.06, yy + 0.06, tw, rh, runs,
+                        ls=1.08, tag=rtag, quiet=True)
+        yy += box_h + gap
+    return yy - y - gap
+
+
+def draw_ai_grid(s, sid, x, y, w, data, tag):
+    row_glyphs, row_labels = data["row_glyphs"], data["row_labels"]
+    col_icons, col_labels = data["col_icons"], data["col_labels"]
+    cells, verdicts = data["cells"], data.get("verdicts")
+    label_w, header_h, row_h, gap = 1.45, 0.58, 0.72, 0.07
+    ncols = len(col_labels)
+    hx = x + label_w + gap
+    col_w = (w - label_w - gap * ncols) / ncols
+    for j in range(ncols):
+        cx0 = hx + j * (col_w + gap)
+        ikonki.draw_icon(s, ICON_DIR, col_icons[j], cx0 + col_w / 2 - 0.15,
+                         y, 0.30, tag=f"{tag}/колонка{j + 1}/иконка")
+        sz = metrics.fit_size(col_labels[j], col_w, 0.28, hi=10.5, lo=8.0,
+                              floor=7.5, bold=True, ls=1.0,
+                              tag=f"{tag}/колонка{j + 1}")
+        prims.text_box(s, cx0, y + 0.32, col_w, 0.26, col_labels[j], size=sz,
+                       bold=True, color=MID, align=PP_ALIGN.CENTER, ls=1.0,
+                       tag=f"{tag}/колонка{j + 1}", quiet=True)
+    yy = y + header_h
+    for i in range(len(row_labels)):
+        rtag = f"{tag}/строка{i + 1}"
+        draw_verdict_glyph(s, sid, x, yy + row_h / 2 - 0.15, label_w - 0.5,
+                          row_glyphs[i], tag=f"{rtag}/глиф")
+        prims.text_box(s, x, yy + row_h / 2 + 0.18, label_w, 0.30,
+                       row_labels[i], size=11.0, bold=True, color=DEEP,
+                       align=PP_ALIGN.CENTER, ls=1.0, tag=rtag, quiet=True)
+        for j in range(ncols):
+            cx0 = hx + j * (col_w + gap)
+            verdict = verdicts[i][j] if verdicts else None
+            if verdict == "teal":
+                fillc, strokec = TEAL_TINT, TEAL
+            elif verdict == "grey":
+                fillc, strokec = LIGHT_TINT, OUTLINE
+            else:
+                fillc, strokec = WHITE, OUTLINE
+            prims.rect(s, cx0, yy, col_w, row_h, fillc, stroke=strokec,
+                      stroke_pt=1.0, radius=True, radius_adj=0.10,
+                      count="решётка-клетка")
+            txt = cells[i][j]
+            if txt:
+                sz = metrics.fit_size(txt, col_w - 0.12, row_h - 0.10,
+                                      hi=10.0, lo=7.5, floor=7.0, ls=1.05,
+                                      tag=f"{tag}/клетка{i + 1}-{j + 1}")
+                prims.text_box(s, cx0 + 0.06, yy + 0.05, col_w - 0.12,
+                               row_h - 0.10, txt, size=sz, color=DEEP,
+                               align=PP_ALIGN.CENTER,
+                               anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.05,
+                               tag=f"{tag}/клетка{i + 1}-{j + 1}", quiet=True)
+        yy += row_h + gap
+    return yy - y - gap
+
+
+# Выноска-callout на фото (issue #359 v4, часть А.1): короткая подпись
+# прямо на снимке, якорь — нижний левый угол его рамки. Непрозрачный DEEP
+# чип (не полупрозрачное затемнение всей фото-полосы, как у дивайдеров —
+# тут снимок маленький, и свет/тень кадра непредсказуемы под текстом).
+def draw_photo_callout(s, sid, img_x, img_bot, img_w, texts, tag):
+    yy = img_bot - 0.08
+    tw = max(1.6, min(img_w - 0.16, 3.7))
+    for i, t in enumerate(reversed(texts)):
+        runs = inline_runs(t, 10.0, WHITE)
+        for r in runs:
+            r["bold"] = True
+        metrics.fit_runs(runs, tw - 0.22, 0.9, ls=1.08, tag=f"{tag}/{i}",
+                         hi=0.6, lo=0.35)
+        th = metrics.runs_h(runs, tw - 0.22, 1.08)
+        ch = th + 0.14
+        yy -= ch
+        prims.rect(s, img_x + 0.08, yy, tw, ch, DEEP, count="фото-выноска")
+        prims.text_runs(s, img_x + 0.08 + 0.11, yy + 0.07, tw - 0.22, th,
+                        runs, ls=1.08, tag=f"{tag}/{i}", quiet=True)
+        yy -= 0.07
+
+
+def draw_gradient_bar(s, sid, x, y, w, caption, tag):
+    h = 0.30
+    stops = [LIGHT_TINT, TEAL_TINT, TEAL, MID]
+    seg_w = w / len(stops)
+    for i, c in enumerate(stops):
+        prims.rect(s, x + i * seg_w, y, seg_w + 0.01, h, c,
+                  count="градиент-бар")
+    cap_h = metrics.est_h(caption, 12.0, w, 1.10)
+    prims.text_box(s, x, y + h + 0.08, w, cap_h, caption, size=12.0,
+                   bold=True, color=MID, align=PP_ALIGN.CENTER, ls=1.10,
+                   tag=tag)
+    return h + 0.08 + cap_h
+
+
 def draw_table_item(s, sid, x, y, w, avail, data, tag):
     tbl = [data["headers"]] + data["rows"]
     size = tables.fit_height(tbl, 16.0, max(0.5, avail), w)
@@ -424,6 +703,24 @@ def draw_items(s, sid, x, y, w, items):
             sch = item["data"]
             scheme.check_scheme(sid, sch, w)
             h = scheme.draw_scheme(s, sid, sch, x, y, w, tag=tag)
+        elif kind == "ring":
+            d = item["data"]
+            rh = d.get("h", 1.9)
+            h = draw_ring(s, sid, d["nodes"], x, y, d.get("w", w), rh,
+                         state=d.get("state", "twin"),
+                         highlight=d.get("highlight"),
+                         question=bool(d.get("question")),
+                         small=bool(d.get("small")), tag=tag)
+        elif kind == "icon_cards":
+            h = draw_icon_cards(s, sid, x, y, w, item["data"], tag)
+        elif kind == "pictogram_grid":
+            h = draw_pictogram_grid(s, sid, x, y, w, item["data"], tag)
+        elif kind == "glossary_rows":
+            h = draw_glossary_rows(s, sid, x, y, w, item["data"], tag)
+        elif kind == "ai_grid":
+            h = draw_ai_grid(s, sid, x, y, w, item["data"], tag)
+        elif kind == "gradient_bar":
+            h = draw_gradient_bar(s, sid, x, y, w, item["data"], tag)
         else:
             h = 0.0
         y += h + G.gap
@@ -456,15 +753,79 @@ def build_cover(p):
     y += 0.55
     prims.rect(s, G.mx, y, 1.6, 0.07, GOLD, count="акцент")
     report.GOLD_SEEN.add("s02")
+    y += 0.30
+    # Фото-полоса масштаба (issue #359 v4, часть Б §2): 4 уже добытых
+    # ассета, повторно используемых — не новая добыча. Нарастание масштаба
+    # «двигатель → цех → FPSO → город» становится видимым, не декларативным.
+    scale_photos = [
+        ("assets/screenshots/s09-ge-engine.jpg", "Двигатель"),
+        ("assets/screenshots/s17-norsk-hydro-karmoy.jpg", "Цех"),
+        ("assets/screenshots/s27a-shell-bonga.jpg", "FPSO"),
+        ("assets/screenshots/s34a-singapore-marina-bay.jpg", "Город"),
+    ]
+    n = len(scale_photos)
+    gap = 0.18
+    strip_h = 1.55
+    cw = (G.full_w - gap * (n - 1)) / n
+    cx = G.mx
+    for photo, label in scale_photos:
+        img = HERE / photo
+        if img.exists():
+            prims.add_image_cover(s, img, cx, y, cw, strip_h,
+                                  tag=f"s02/полоса/{label}")
+        else:
+            report.MISSING_MEDIA.append(f"s02: {photo} (полоса масштаба — "
+                                        "не найдено)")
+            prims.rect(s, cx, y, cw, strip_h, OUTLINE, count="полоса-рамка")
+        prims.text_box(s, cx, y + strip_h + 0.04, cw, 0.24, label, size=10.5,
+                       bold=True, color=MID, align=PP_ALIGN.CENTER, ls=1.0,
+                       tag=f"s02/полоса/{label}/подпись", quiet=True)
+        cx += cw + gap
     draw_roadmap(s, "Введение")
     return s
+
+
+def _set_alpha(shp, pct):
+    srgb = shp.fill.fore_color._xFill.find(qn("a:srgbClr"))
+    if srgb is None:
+        return
+    srgb.append(srgb.makeelement(qn("a:alpha"), {"val": str(int(pct * 1000))}))
+
+
+# Фото-полоса разделителя (issue #359 v4, часть Б): нижняя треть кадра,
+# затемнение под Ocean — generic-тематическое фото раздела, не кейсовый
+# ассет. Источник — отдельной строкой НА полосе (credit), не в общем
+# `footer()`: у этих 4 кадров `## Speaker notes` не несёт своей строки
+# «Источник:» (дивайдер — не факт-кадр), подвал свободен.
+DIVIDER_STRIP_H = 2.15
+
+
+def draw_divider_photo(s, sid, photo, credit):
+    img = HERE / photo
+    y = SLIDE_H - DIVIDER_STRIP_H
+    if not img.exists():
+        report.MISSING_MEDIA.append(
+            f"{sid}: {photo} (фото-полоса дивайдера — не найдено, кадр "
+            "собран без полосы)")
+        return
+    prims.add_image_cover(s, img, 0, y, SLIDE_W, DIVIDER_STRIP_H,
+                          tag=f"{sid}/фото-полоса")
+    shade = prims.rect(s, 0, y, SLIDE_W, DIVIDER_STRIP_H, DEEP,
+                       count="полоса-темнение")
+    _set_alpha(shade, 48)
+    if credit:
+        # кредит стоит НАД строкой roadmap-чипов (чипы рисуются поверх
+        # фото-полосы последними, в y=[SLIDE_H-0.52, SLIDE_H-0.10])
+        prims.text_box(s, SLIDE_W - 5.2, SLIDE_H - 0.80, 5.0,
+                       0.22, credit, size=10.0, italic=True, color=WHITE,
+                       align=PP_ALIGN.RIGHT, ls=1.0,
+                       tag=f"{sid}/фото-кредит", quiet=True)
 
 
 def build_divider(p, sid, data, notes):
     s = prims.blank(p)
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
     prims.rect(s, 0, 0, 0.17, SLIDE_H, MID, count="полоса")
-    draw_roadmap(s, data["active"])
     body_x, body_w = G.mx + 0.22, G.full_w - 0.22
     y = 0.95
     sz = metrics.fit_size(data["title"], body_w, 1.30, hi=29.0, lo=20.0,
@@ -476,6 +837,8 @@ def build_divider(p, sid, data, notes):
     y += h + 0.10
     gold_tick(s, sid, body_x, y)
     y += 0.30
+    photo = data.get("photo")
+    bottom = (SLIDE_H - DIVIDER_STRIP_H - 0.18) if photo else (G.foot_y - 0.2)
     runs = []
     for i, (name, desc) in enumerate(data["items"]):
         line = f"**{name}** — {desc}" if desc else f"**{name}**"
@@ -484,14 +847,18 @@ def build_divider(p, sid, data, notes):
             pieces[0]["newpara"] = True
             pieces[0]["space_before"] = 11
         runs.extend(pieces)
-    avail = (G.foot_y - 0.2) - y
+    avail = bottom - y
     metrics.fit_runs(runs, body_w, avail, ls=1.26, tag=f"{sid}/перечень",
                      proj_base=16.5)
     floor.check_runs(runs, f"{sid}/перечень")
     h2 = metrics.runs_h(runs, body_w, 1.26)
     prims.text_runs(s, body_x, y, body_w, h2, runs, ls=1.26,
                     tag=f"{sid}/перечень", quiet=True)
-    footer(s, sid, notes)
+    if photo:
+        draw_divider_photo(s, sid, photo, data.get("credit", ""))
+    else:
+        footer(s, sid, notes)
+    draw_roadmap(s, data["active"])
     return s
 
 
@@ -501,11 +868,16 @@ def build_hero(p, sid, data, notes):
     img = HERE / data["image"]
     body_w = G.full_w
     if img.exists():
-        x_box, _bot, _top = media.place_hero_centered(
+        x_box, bot, _top = media.place_hero_centered(
             s, sid, {}, img, SLIDE_W - G.mx, G.hero_top, G.body_bot,
             target=data.get("hero_target", 0.45),
             w_cap=data.get("hero_w_cap", 8.6))
         body_w = x_box - G.col_gap - G.mx
+        if data.get("callout"):
+            texts = data["callout"]
+            texts = texts if isinstance(texts, list) else [texts]
+            draw_photo_callout(s, sid, x_box, bot, SLIDE_W - G.mx - x_box,
+                               texts, f"{sid}/выноска")
     else:
         report.MISSING_MEDIA.append(f"{sid}: {data['image']} (не найдено — "
                                     "кадр собран без hero-иллюстрации)")
@@ -575,6 +947,12 @@ def build_content(p, sid, title, notes, spec):
     draw_items(s, sid, G.mx, y0, body_w, spec["items"])
     if draw_img:
         media.draw_media(s, sid, img, *draw_img)
+        if spec.get("callout"):
+            ix, iy, iw, ih = draw_img
+            texts = spec["callout"]
+            texts = texts if isinstance(texts, list) else [texts]
+            draw_photo_callout(s, sid, ix, iy + ih, iw, texts,
+                               f"{sid}/выноска")
     footer(s, sid, notes)
     return s
 

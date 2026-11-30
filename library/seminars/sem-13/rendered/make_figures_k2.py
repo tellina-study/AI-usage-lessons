@@ -7,7 +7,7 @@ fig_toolkit.py` (canon `tools/seminar-production/README.md` §7), по обра�
 этого занятия пишут параллельные сессии своими рисовалками, этот файл их
 не трогает.
 
-Шесть фигур:
+Семь фигур:
 
     k2-postanovka.png    n25 — схема С1 (исходник → [пунктир: правка] → анонс)
                           + полоса из 10 НАСТОЯЩИХ исходников замера (5 лёгких,
@@ -15,6 +15,16 @@ fig_toolkit.py` (canon `tools/seminar-production/README.md` §7), по обра�
     k2-a-litso-tekst.png n29 — трудный кадр hard-01: лицо и табличка «ВЫХОД 2»
                           на источнике и после правки всеми тремя моделями
                           варианта A. НАСТОЯЩИЕ вырезки, не иллюстрация.
+    k2-nevosproizvodimost-stseny.png
+                          n27a (issue #358, вставка между n27 и n28) — повтор
+                          того же замера между раундом 2 (`raw/source/`,
+                          транслит) и раундом 3 (`raw/source-v2/`, кириллица):
+                          hard-01 меняет пол/одежду/фон персонажа целиком, хотя
+                          промт их не называл ни в одной версии; hard-05 на
+                          раунде 3 получает незапрошенную вторую, частично
+                          обрезанную голову (обведена красным) — к смене языка
+                          таблички это не относится. НАСТОЯЩИЕ полные кадры из
+                          обеих версий раунда, не кроп и не иллюстрация.
     k2-artefakty.png     n31 — ГЛАВНОЕ доказательство кейса: два подтверждённых
                           случая, когда вариант B (склейка) придумал содержимое,
                           которого не было в исходнике (hard-02 — выдуманная
@@ -55,6 +65,11 @@ ZAMERY2 = HERE.parent / "stend" / "zamery-2"
 CROPS = ZAMERY2 / "raw" / "crops-v2"
 RESULTS = ZAMERY2 / "raw" / "results-v2"
 SOURCE = ZAMERY2 / "raw" / "source-v2"
+# issue #358 (n27a): раунд 2 (транслит на табличках) — тот же замер, ДО
+# честного пересчёта на кириллицу. Нужен не для сравнения вариантов A/B/C
+# (это всегда SOURCE, раунд 3), а для показа того, что сама сцена между
+# раундами не воспроизвелась — находка из tasks.json `_rework2_note`.
+SOURCE_OLD = ZAMERY2 / "raw" / "source"
 
 
 def _paste_cover(im, path, x, y, w, h):
@@ -173,6 +188,87 @@ def k2_a_litso_tekst():
            font=f(16, True), fill=MUTE)
 
     save(im, "k2-a-litso-tekst.png")
+
+
+# ── n27a: повтор промта между раундами — другая сцена, не только стиль ─────
+
+def k2_nevosproizvodimost():
+    """hard-01 и hard-05: раунд 2 (`SOURCE_OLD`, транслит на табличке) рядом
+    с раундом 3 (`SOURCE`, кириллица) ТОГО ЖЕ промта. Единственная
+    сознательная правка промта между раундами — язык надписи (`gen_sources.py`);
+    пол/одежда/фон персонажа промт не называл ни разу ни в одной версии.
+    hard-01 меняет персонажа целиком; hard-05 получает незапрошенную вторую,
+    частично обрезанную голову — обведена красным, независимая находка
+    (`tasks.json` `_rework2_note`, не связана со сменой языка таблички)."""
+    CW, CH = 1988, 620
+    im = Image.new("RGB", (CW, CH), W)
+    d = ImageDraw.Draw(im)
+    d.text((40, 14),
+           "Тот же промт, перегенерированный заново — раунд 2 и раунд 3 одного замера",
+           font=f(22), fill=DEEP)
+
+    margin, gap = 60, 34
+    n = 4
+    colw = (CW - 2 * margin - (n - 1) * gap) / n
+    y_case, y_round = 58, 86
+    cellh = 300
+    y_img = y_round + 30
+    cap_y = y_img + cellh + 14
+    cap_h = 150
+
+    cols = [
+        ("hard-01", "раунд 2 · транслит", SOURCE_OLD / "hard-01.jpg", LIGHT),
+        ("hard-01", "раунд 3 · кириллица", SOURCE / "hard-01.jpg", GOLD),
+        ("hard-05", "раунд 2 · транслит", SOURCE_OLD / "hard-05.jpg", LIGHT),
+        ("hard-05", "раунд 3 · кириллица", SOURCE / "hard-05.jpg", GOLD),
+    ]
+
+    for i, (case, roundlabel, path, oc) in enumerate(cols):
+        cx = margin + i * (colw + gap)
+        if i % 2 == 0:
+            clabel(d, cx + colw + gap / 2, y_case, case, 20, col=DEEP, b=True,
+                   where=f"кейс-{case}")
+        clabel(d, cx + colw / 2, y_round, roundlabel, 16, col=oc, b=True,
+               limit=colw, where=f"раунд-{i}")
+        _paste_contain(im, path, cx, y_img, colw, cellh)
+        d.rectangle([cx, y_img, cx + colw, y_img + cellh], outline=oc, width=4)
+
+    # Незапрошенная вторая голова на hard-05/раунд 3 (последняя колонка) —
+    # та же letterbox-геометрия, что строит _paste_contain, повторена здесь,
+    # чтобы рамка легла ровно на изображение, а не на поле вокруг него.
+    pw, ph = Image.open(SOURCE / "hard-05.jpg").size
+    scale = min(colw / pw, cellh / ph)
+    nw, nh = pw * scale, ph * scale
+    x4 = margin + 3 * (colw + gap)
+    px, py = x4 + (colw - nw) / 2, y_img + (cellh - nh) / 2
+    fx1, fy1, fx2, fy2 = 0.47, 0.03, 0.74, 0.44  # доля кадра вокруг лишней головы
+    rx1, ry1, rx2, ry2 = px + fx1 * nw, py + fy1 * nh, px + fx2 * nw, py + fy2 * nh
+    d.rectangle([rx1, ry1, rx2, ry2], outline=RED, width=5)
+    # Подпись лежит на фотографии (кирпичная стена, бутылки) — без собственной
+    # плашки красный текст на таком фоне нечитаем. Белая капсула с полями даёт
+    # контраст независимо от того, что под ней на конкретном кадре.
+    lbl, lsz = "лишняя голова", 15
+    lfo = f(lsz, True)
+    ltw = d.textlength(lbl, font=lfo)
+    lcx, lcy = (rx1 + rx2) / 2, ry2 + 8
+    lpad_x, lpad_y = 10, 5
+    d.rounded_rectangle(
+        [lcx - ltw / 2 - lpad_x, lcy - lpad_y, lcx + ltw / 2 + lpad_x, lcy + lsz + lpad_y],
+        radius=8, fill=W, outline=RED, width=2)
+    clabel(d, lcx, lcy, lbl, lsz, col=RED, b=True)
+
+    cap_w = colw * 2 + gap
+    box(d, margin, cap_y, cap_w, cap_h,
+        ["hard-01 — пол, одежда и фон поменялись целиком,",
+         "хотя промт их не называл ни в одной из версий"],
+        WARM, tc=GOLDINK, sz=19, outline=GOLD, where="подпись-hard01")
+    x2 = margin + 2 * (colw + gap)
+    box(d, x2, cap_y, cap_w, cap_h,
+        ["hard-05 — незапрошенная вторая, частично",
+         "обрезанная голова; не связано со сменой языка"],
+        WARM, tc=GOLDINK, sz=19, outline=RED, where="подпись-hard05")
+
+    save(im, "k2-nevosproizvodimost-stseny.png")
 
 
 # ── n31: ГЛАВНЫЙ кадр — галлюцинация варианта B ─────────────────────────────
@@ -374,6 +470,7 @@ def k2_mehanika():
 def main():
     k2_postanovka()
     k2_a_litso_tekst()
+    k2_nevosproizvodimost()
     k2_artefakty()
     k2_shvy()
     k2_tsepochka()

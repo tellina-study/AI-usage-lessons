@@ -45,17 +45,17 @@ issue: 358
 нумерация §1.1/§6 этого документа, дивайдер кейса стоял на n17; issue #358, после первой
 сдачи деки; раунд 3 — материал обновлён до `raw/*-v2/` вместе с остальным кейсом): фигуры
 генерирует `rendered/make_figures_k2_galereya.py` (ОТДЕЛЬНЫЙ файл от `make_figures_k2.py`
-n17–n31, тот не трогался ни байтом), материал — тот же `zamery-2/` плюс новый мини-замер
+n17–n32, тот не трогался ни байтом), материал — тот же `zamery-2/` плюс новый мини-замер
 `zamery-2-bauman/`. **Файл-соответствие на ДЕЙСТВУЮЩУЮ нумерацию (issue #358, раунд 3,
 перестановка внутрь нарратива — каждый слайд переехал буквенным хвостом сразу за
 слайд-тезис, который он иллюстрирует, не единым блоком в конце кейса):**
-`n31a`→`slides/n32b-k2-galereya-4-rezultata.md` (после n32), `n31b`→
-`slides/n32a-k2-galereya-shov-sumka.md` (после n32), `n31c`→
-`slides/n31a-k2-galereya-badge-hard01.md` (после n31), `n31d`→
+`n31a`→`slides/n32b-k2-galereya-4-rezultata.md` (после n33), `n31b`→
+`slides/n32a-k2-galereya-shov-sumka.md` (после n33), `n31c`→
+`slides/n31a-k2-galereya-badge-hard01.md` (после n32), `n31d`→
 `slides/n31b-k2-galereya-badge-hard03.md` (после n31a), `n31e`→
 `slides/n31c-k2-galereya-stil-hard04.md` (после n31b), `n31f`→
-`slides/n33a-k2-galereya-filmstrip.md` (после n33), `n31g`→
-`slides/n29a-k2-galereya-bauman.md` (после n29), `n31h`→
+`slides/n33a-k2-galereya-filmstrip.md` (после n34), `n31g`→
+`slides/n29a-k2-galereya-bauman.md` (после n30), `n31h`→
 `slides/n29b-k2-galereya-bauman-chisla.md` (после n29a). Пути и числа в описании ниже —
 прежние, они не изменились, менялось только место слайда в деке:
 - n31a (hard-02, 1×4 источник/A/B/C): `zamery-2/raw/source-v2/hard-02.jpg`,
@@ -72,7 +72,7 @@ n17–n31, тот не трогался ни байтом), материал —
   числа — `zamery-2/README-rework2.md` таблица hard-01 (SSIM 0,9527/0,9300/0,9078/0,8677/0,8889);
 - n31g/n31h (сцена МГТУ им. Баумана, мини-замер `zamery-2-bauman/`, кириллическая вывеска
   «ГЛАВНЫЙ УЧЕБНЫЙ КОРПУС»; находка этого прогона — `gemini-3-pro-image` инструкцию «убери
-  человека» не выполнила, строка в таблице n45 помечена отдельно): исходник
+  человека» не выполнила, строка в таблице n46 помечена отдельно): исходник
   `raw/source-v2/bauman-01.jpg`, результаты
   `raw/results-v2/a-{gemini3pro,gemini31flash,gpt54img2}-bauman-01.jpg`, вырезки вывески
   `raw/crops-v2/{source,a-gemini3pro,a-gemini31flash,a-gpt54img2}-bauman-01-sign.jpg`,
@@ -80,21 +80,21 @@ n17–n31, тот не трогался ни байтом), материал —
 
 **Кейс 3** (`zamery-3/final/` — куратировано и закоммичено; числа: `attack_results.json`,
 `metadata_check.json`):
-- **миниатюра с номером (слайд-доказательство n39):** `hard_thumbnail_number_crop4x.png`
+- **миниатюра с номером (слайд-доказательство n40):** `hard_thumbnail_number_crop4x.png`
   (извлечённая миниатюра, номер читается) + `hard_full_thumbnail_extracted.jpg`;
-- нечитаемость глазом (n36): `hard_pixelated_crop5x.png`;
+- нечитаемость глазом (n37): `hard_pixelated_crop5x.png`;
 - способы: `easy_a_pixelated.png`, `hard_a_pixelated.jpg`, `easy_c_filled.png`,
-  `hard_c_filled.jpg`; модель (n38): `b_easy_google_gemini-3.1-flash-image.png`,
+  `hard_c_filled.jpg`; модель (n39): `b_easy_google_gemini-3.1-flash-image.png`,
   `b_easy_gpt_mosaic_crop2x.png` («мозаика»), `b_hard_google_gemini-3.1-flash-image.png`;
 - материал: `easy_full.png`, `hard_full.jpg`.
 
 **Кейс 4** (`zamery-4/`, числа: `README.md`, `graded-summary.json`, `stability-report.json`,
 `judge-log.jsonl`, `manifest-bytes-report.json`):
-- пары судьи (n47): `raw/pair-{e,h}N-{correct,broken}.png`;
-- манифест (n50–n51): `raw/manifest-<model>.png` (сырые байты шлюза с C2PA),
+- пары судьи (n48): `raw/pair-{e,h}N-{correct,broken}.png`;
+- манифест (n51–n52): `raw/manifest-<model>.png` (сырые байты шлюза с C2PA),
   `raw/c2patool-manifest-*.json` (вывод криптопроверки), `raw/resaved-png-google_gemini-3-pro-image.png`
   / `raw/resaved-jpeg-...jpg` / `raw/cropped10pct-...png` (манифест мёртв);
-- цитаты ответов судей (n49) — `judge-log.jsonl` (дата «из будущего», «CEM латиницей»,
+- цитаты ответов судей (n50) — `judge-log.jsonl` (дата «из будущего», «CEM латиницей»,
   две идентичные строки).
 
 **Правила сборки, повторённые здесь, чтобы не искать:** заметки 250–450 слов связным
@@ -103,5 +103,5 @@ n17–n31, тот не трогался ни байтом), материал —
 запрещена; два похожих числа не ставятся в одну фразу; таймингов и методкомментариев на
 видимом слое и в заметках нет; `deck.yaml` и `SVODKA-SLAIDOV.md` генерируются из файлов
 слайдов, руками не пишутся (§8.5); греп по кириллице — без `grep -P` (§8.6); дата на
-бланках 28.11.2026 — учебная константа замера, в заметках n49 оговаривается, почему судьи
+бланках 28.11.2026 — учебная константа замера, в заметках n50 оговаривается, почему судьи
 на неё реагируют.

@@ -143,6 +143,10 @@ version: v6
 - [115] City of New York, «The New Normal: Combatting Storm-Driven Flooding in New York City» (отчёт мэрии, сентябрь 2021) — пик осадков урагана Ida 3,15″/час против проектной мощности канализации 1,5–2″/час; обязательство расширить «зачаточную» сеть датчиков подтопления.
 - [116] ABC7NY; рецензируемая научная статья с разбивкой жертв урагана Ida в Нью-Йорке — 13 погибших, 11 в подвальных квартирах, 5 из 6 таких квартир нелегальные перепланировки.
 - [117] CUNY Graduate Center, пресс-релиз о расширении сети датчиков FloodNet (январь 2023) — с 31 до ~500 датчиков, грант $7,2 млн.
+- [118] Geo Week News, «Singapore Land Authority digital twin: Bentley Systems 3D mapping» (geoweeknews.com); Bentley Systems, case study PDF «Singapore Land Authority» (bentley.com/wp-content/uploads/cs-singapore-land-authority-ltr-en-lr.pdf) — экономия S$26 млн против оценки ~S$30 млн классической топосъёмки, ~год времени.
+- [119] JTC Corporation, «Punggol Digital District — Open Digital Platform» (jtc.gov.sg/punggoldigitaldistrict/odp) — свыше 20 000 датчиков, ML-оптимизация охлаждения, экономия указана как «projected» (проектная, не измеренная постфактум).
+- [120] Maritime and Port Authority of Singapore (MPA), пресс-релиз «Singapore Advances Maritime Innovation with Geospatial Partnerships and Launches Maritime Digital Twin» (24.03.2025, mpa.gov.sg) — совместный запуск MPA и GovTech.
+- [121] ORNL, «Real-world traffic demo reveals energy savings» (ornl.gov/news, 31.10.2023); Teknovation.biz, «DOE awards major grant to consortium led by UTC that will leverage Chattanooga's smart corridor» ($1,89 млн, консорциум UTC/Pittsburgh/Georgia Tech/ORNL/City of Chattanooga); TechXplore, «Simulations reveal potential for up to 17% energy savings through traffic congestion controls» (field-measured до 16%, симуляция до 17%, коридор Shallowford Road).
 
 ## Нормативные акты и стандарты (упомянуты справочно)
 

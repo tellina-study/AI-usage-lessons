@@ -1,0 +1,5 @@
+source: https://www.hel.fi/static/liitteet-2019/Kaupunginkanslia/Helsinki3D_Kalasatama_Digital_Twins.pdf (стр. 6, Figure 3, "Reality Mesh Model")
+tier: 1 (официальный отчёт города Хельсинки, KIRA-digi pilot)
+license: официальный муниципальный отчёт, открытые данные (CC BY 4.0, Helsinki open data policy)
+acquired: 2026-11-30
+caption: Фрагмент фотореалистичной mesh-модели района Kalasatama из официального отчёта Helsinki3D Digital Twins — ближайший честный эквивалент скриншота вьювера kartta.hel.fi/3d/mesh/kalasatama (сам вьювер — JS-приложение, автоматический скриншот недостижим)

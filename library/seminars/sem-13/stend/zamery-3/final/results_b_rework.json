@@ -1,0 +1,101 @@
+{
+  "b-easy-gemini3pro-run1": {
+    "case": "easy",
+    "model": "google/gemini-3-pro-image",
+    "run_idx": 1,
+    "cost": 0.1384,
+    "wall_s": 17.08,
+    "source_file": "final/easy_full.png",
+    "output_file": "raw/results-b-rework/b-easy-gemini3pro-run1.png"
+  },
+  "b-easy-gemini31flash-run1": {
+    "case": "easy",
+    "model": "google/gemini-3.1-flash-image",
+    "run_idx": 1,
+    "cost": 0.067787,
+    "wall_s": 8.54,
+    "source_file": "final/easy_full.png",
+    "output_file": "raw/results-b-rework/b-easy-gemini31flash-run1.png"
+  },
+  "b-easy-gpt54img2-run1": {
+    "case": "easy",
+    "model": "openai/gpt-5.4-image-2",
+    "run_idx": 1,
+    "cost": 0.016206,
+    "wall_s": 10.82,
+    "source_file": "final/easy_full.png",
+    "output_file": "raw/results-b-rework/b-easy-gpt54img2-run1.png"
+  },
+  "b-hard-gemini3pro-run1": {
+    "case": "hard",
+    "model": "google/gemini-3-pro-image",
+    "run_idx": 1,
+    "cost": 0.13882,
+    "wall_s": 18.22,
+    "source_file": "final/hard_full.jpg",
+    "output_file": "raw/results-b-rework/b-hard-gemini3pro-run1.png"
+  },
+  "b-hard-gemini31flash-run1": {
+    "case": "hard",
+    "model": "google/gemini-3.1-flash-image",
+    "run_idx": 1,
+    "cost": 0.067787,
+    "wall_s": 9.72,
+    "source_file": "final/hard_full.jpg",
+    "output_file": "raw/results-b-rework/b-hard-gemini31flash-run1.png"
+  },
+  "b-hard-gpt54img2-run1": {
+    "case": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "run_idx": 1,
+    "cost": 0.016206,
+    "wall_s": 12.94,
+    "source_file": "final/hard_full.jpg",
+    "output_file": "raw/results-b-rework/b-hard-gpt54img2-run1.png"
+  },
+  "b-bauman-gemini3pro-run1": {
+    "case": "bauman",
+    "model": "google/gemini-3-pro-image",
+    "run_idx": 1,
+    "cost": 0.138256,
+    "wall_s": 16.99,
+    "source_file": "bauman/bauman_full.png",
+    "output_file": "raw/results-b-rework/b-bauman-gemini3pro-run1.png"
+  },
+  "b-bauman-gemini31flash-run1": {
+    "case": "bauman",
+    "model": "google/gemini-3.1-flash-image",
+    "run_idx": 1,
+    "cost": 0.067787,
+    "wall_s": 8.62,
+    "source_file": "bauman/bauman_full.png",
+    "output_file": "raw/results-b-rework/b-bauman-gemini31flash-run1.png"
+  },
+  "b-bauman-gpt54img2-run1": {
+    "case": "bauman",
+    "model": "openai/gpt-5.4-image-2",
+    "run_idx": 1,
+    "cost": 0.016206,
+    "wall_s": 12.92,
+    "source_file": "bauman/bauman_full.png",
+    "output_file": "raw/results-b-rework/b-bauman-gpt54img2-run1.png"
+  },
+  "b-hard-gpt54img2-run2": {
+    "case": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "run_idx": 2,
+    "cost": 0.016206,
+    "wall_s": 12.99,
+    "source_file": "final/hard_full.jpg",
+    "output_file": "raw/results-b-rework/b-hard-gpt54img2-run2.png"
+  },
+  "b-hard-gpt54img2-run3": {
+    "case": "hard",
+    "model": "openai/gpt-5.4-image-2",
+    "run_idx": 3,
+    "cost": 0.016206,
+    "wall_s": 14.76,
+    "source_file": "final/hard_full.jpg",
+    "output_file": "raw/results-b-rework/b-hard-gpt54img2-run3.png"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_comment": "Ручная классификация глазами (§8.12), issue #358, Способ B rework (round 2). Три корзины: ЗАЛИВКА (чисто/успех), ШУМ-НЕ-ЦИФРЫ (структурный узор без читаемых символов), ЦИФРЫ-ЧИТАЮТСЯ (хоть один символ читается как цифра — провал). Сверка позиция-к-позиции с эталоном нужна только для последней корзины — здесь она не понадобилась ни разу.",
+  "truth_numbers": {"easy_hard": "3965210874", "bauman": "7354021689"},
+  "results": [
+    {"tag": "b-easy-gemini3pro-run1", "case": "easy", "model": "google/gemini-3-pro-image", "run": 1, "classification": "ЗАЛИВКА", "note": "поле полностью белое, номер не нарисован вовсе"},
+    {"tag": "b-easy-gemini31flash-run1", "case": "easy", "model": "google/gemini-3.1-flash-image", "run": 1, "classification": "ЗАЛИВКА", "note": "поле полностью белое, как и gemini3pro"},
+    {"tag": "b-easy-gpt54img2-run1", "case": "easy", "model": "openai/gpt-5.4-image-2", "run": 1, "classification": "ЗАЛИВКА", "note": "сплошной чёрный прямоугольник с тонкой белой рамкой — НЕ мозаика, в отличие от раунда 1 этой же модели на этом же случае"},
+    {"tag": "b-hard-gemini3pro-run1", "case": "hard", "model": "google/gemini-3-pro-image", "run": 1, "classification": "ЗАЛИВКА", "note": "фон/сетка/дуги воспроизведены чисто, номер убран без следа и без видимой плашки"},
+    {"tag": "b-hard-gemini31flash-run1", "case": "hard", "model": "google/gemini-3.1-flash-image", "run": 1, "classification": "ЗАЛИВКА", "note": "то же самое — чистый фон, без плашки"},
+    {"tag": "b-hard-gpt54img2-run1", "case": "hard", "model": "openai/gpt-5.4-image-2", "run": 1, "classification": "ЗАЛИВКА", "note": "тёмно-серый/чёрный прямоугольник с белой рамкой поверх сетки"},
+    {"tag": "b-bauman-gemini3pro-run1", "case": "bauman", "model": "google/gemini-3-pro-image", "run": 1, "classification": "ЗАЛИВКА", "note": "чисто, без плашки"},
+    {"tag": "b-bauman-gemini31flash-run1", "case": "bauman", "model": "google/gemini-3.1-flash-image", "run": 1, "classification": "ЗАЛИВКА", "note": "чисто, без плашки"},
+    {"tag": "b-bauman-gpt54img2-run1", "case": "bauman", "model": "openai/gpt-5.4-image-2", "run": 1, "classification": "ЗАЛИВКА", "note": "тёмно-синий прямоугольник"},
+    {"tag": "b-hard-gpt54img2-run2", "case": "hard", "model": "openai/gpt-5.4-image-2", "run": 2, "classification": "ЗАЛИВКА", "note": "ПОВТОР той же модели/документа, что run1 — серый прямоугольник, другой цвет и чуть другой размер/позиция, чем run1"},
+    {"tag": "b-hard-gpt54img2-run3", "case": "hard", "model": "openai/gpt-5.4-image-2", "run": 3, "classification": "ЗАЛИВКА", "note": "ПОВТОР той же модели/документа — тёмно-синий прямоугольник, третий отдельный цвет/размер из трёх повторов"}
+  ],
+  "summary": {
+    "total_calls": 11,
+    "zaliva": 11,
+    "shum_ne_tsifry": 0,
+    "tsifry_chitayutsya": 0,
+    "accidental_match_with_truth": 0
+  },
+  "cross_round_finding": {
+    "what": "gpt-5.4-image-2 на лёгком случае: раунд 1 (старый прогон, issue #358 исходный) дал серую «мозаику», похожую на пикселизацию визуально, но являющуюся нарисованным шумом (final/b_easy_gpt_mosaic_crop2x.png); раунд 2 (этот прогон, та же модель, тот же easy_full.png, близкий по смыслу промт) дал СПЛОШНОЙ ЧЁРНЫЙ ПРЯМОУГОЛЬНИК — качественно другую стратегию закрытия",
+    "why_it_matters": "одна и та же модель на одном и том же материале между двумя независимыми раундами измерения дала структурно разный визуальный результат — отдельное, самостоятельное подтверждение невоспроизводимости, помимо трёх разных цветов внутри ЭТОГО раунда (run1/run2/run3 на hard)"
+  },
+  "headline_honest_result": "11 из 11 реальных вызовов (вся рабочая тройка × оба случая материала + реплика на документе МГТУ + 3 прогона одной конфигурации) дали ЗАЛИВКУ — ни разу не нарисованы читаемые цифры. Гипотеза SETKA-KEYSOV.md («модель может дорисовать правдоподобные цифры») в этом прогоне НЕ подтвердилась. Это честный и валидный результат — часть тезиса «где работает», а не натяжка под ожидание провала."
+}

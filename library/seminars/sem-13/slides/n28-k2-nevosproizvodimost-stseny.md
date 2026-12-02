@@ -39,6 +39,8 @@ visual:
 
 ## Visual
 
+> **Промт сцены hard-01 — дословно, по-английски.** «A friendly fictional cartoon-stylized office worker (not a real person, generic illustrated face, no real identity), shown large head-and-shoulders in frame, standing in an office hallway, holding a small handwritten paper sign that reads exactly 'ВЫХОД 2' in bold black Cyrillic letters […], photographic style, no other text in the scene.»
+
 > **Что сравниваем.** Между раундами в промте поменяли только язык надписи на табличке — транслит на кириллицу. Пол, одежду и фон персонажа промт не называл ни разу — ни тогда, ни сейчас.
 
 > **Связка с n19.** Там держалось заданное промтом — буквы фамилии, 9 из 9. Здесь незаданное — уже не только стиль оформления: меняется сцена целиком — пол, одежда, фон, а на hard-05 и лишняя часть тела.

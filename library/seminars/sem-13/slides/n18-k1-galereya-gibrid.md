@@ -26,6 +26,8 @@ visual:
 
 ## Visual
 
+> **Промт фона способа C — дословно, по-английски (текст имени наложен кодом отдельно, не частью этого промта).** «Draw ONLY a landscape certificate background/border decoration, approx 1200x800 px, clean formal academic style (ornate border, laurel wreaths, seal emblem, cream paper texture). The background must be completely EMPTY in the center — no text, no letters, no numbers, no words anywhere in the image, not even placeholder text. Just decorative border and paper texture, ready for text to be added later by another process.»
+
 > **Способ C, `google/gemini-3-pro-image` + наложение кодом.** Фон, орнамент и золотая палитра — решение модели. Строка «Королёва-Вишневецкая А. С.» вставлена поверх тем же кодом, что и у способа B — пробел перед «А. С.» на месте по построению.
 
 ## Speaker notes

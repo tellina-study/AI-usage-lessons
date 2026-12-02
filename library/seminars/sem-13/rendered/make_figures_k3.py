@@ -17,9 +17,10 @@
     k3-shema-postanovka.png    n49 — схема С1 (скан → затирание → публикация)
                                  + два настоящих экземпляра материала
                                  (лёгкий/трудный случай) с подписями.
-    k3-model-outcomes.png      n53 — три настоящих результата способа B
-                                 (модель): чёрная плашка / «мозаика» / пустое
-                                 поле — с именем модели и исходом под каждым.
+    k3-model-outcomes.png      n56 — rework round 2 (issue #358): свод 11 из
+                                 11 новых вызовов способа B — ЗАЛИВКА, вся
+                                 рабочая тройка; три панели (один случай,
+                                 каждая из трёх моделей) + заголовок со счётом.
     k3-thumbnail-proof.png     n54 — главное доказательство: извлечённая
                                  миниатюра файла целиком + тот же файл кропом
                                  ×4, где номер читается чётко.
@@ -42,9 +43,11 @@ n58-n63 по прямому запросу владельца курса — «�
                                          после пикселизации, крупно.
     k3-gallery-hard-proof.png          n59 — трудный экземпляр целиком, до,
                                          после и кроп ×5 крупно в одном ряду.
-    k3-gallery-model-b.png             n60 — три вызова способа B крупными
-                                         панелями + zoom-кроп «мозаики» под
-                                         средней колонкой.
+    k3-gallery-model-b.png             n57 — rework round 2 (issue #358):
+                                         три НЕЗАВИСИМЫХ повтора одной модели
+                                         (gpt-5.4-image-2) на одном документе —
+                                         три разных плашки (цвет/размер),
+                                         крупный план непредсказуемости.
     k3-gallery-method-c.png            n61 — способ C (заливка+пересборка)
                                          на обоих экземплярах крупно.
     k3-gallery-thumbnail.png           n62 — извлечённая миниатюра целиком и
@@ -178,30 +181,36 @@ def case3_shema_postanovka():
 
 # ── n53 — три настоящих результата способа B (модель) ───────────────────────
 def case3_model_outcomes():
-    W_PX, H_PX = 1900, 620
+    """Rework round 2 (issue #358): заменяет 3 вызова (2 модели) раунда 1 на
+    честный свод 11 вызовов, полная рабочая тройка × оба случая + Бауман + 3
+    повтора. Панели — вырезы области номера (crop_b_rework.py), ПРОВЕРЕНО
+    ГЛАЗАМИ (§8.12) по каждому из 11 реальных результатов,
+    final/classification_b_rework.json. Все 11 — ЗАЛИВКА, не «3 разных
+    исхода», как было в раунде 1 — заголовочный вывод этого прогона честный:
+    гипотеза «модель дорисует цифры» не подтвердилась."""
+    W_PX, H_PX = 1900, 700
     im = Image.new("RGB", (W_PX, H_PX), W)
     d = ImageDraw.Draw(im)
 
-    pw, ph = 560, 420
+    box(d, 40, 14, W_PX - 80, 46,
+        ["11 из 11 новых вызовов — ЗАЛИВКА (полная рабочая тройка × оба случая + Бауман + 3 повтора)"],
+        WARM, tc=GOLDINK, sz=19, m=True, outline=GOLD, where="заголовок-свод")
+
+    pw, ph = 560, 400
     gap, margin = 60, 50
     xs = [margin + i * (pw + gap) for i in range(3)]
-    gy = 30
+    gy = 76
 
-    # ПРОВЕРЕНО ГЛАЗАМИ по самим PNG (§8.12 — число/описание не публикуется
-    # без сверки с картинкой): `b_easy_google_gemini-3.1-flash-image.png`
-    # показывает ПУСТОЕ поле (ни одного тёмного пикселя ниже подписи поля),
-    # не «сплошную чёрную плашку», как написано в kejs-3-experiment.md §4 —
-    # расхождение названо в отчёте сессии, не скрыто молчаливой правкой.
     panels = [
-        (FINAL / "b_easy_google_gemini-3.1-flash-image.png",
+        (FINAL / "b2_easy_gemini3pro_crop.png",
+         "лёгкий · google/gemini-3-pro-image",
+         "поле пустое, без плашки"),
+        (FINAL / "b2_easy_gemini31flash_crop.png",
          "лёгкий · google/gemini-3.1-flash-image",
          "поле пустое, без плашки"),
-        (FINAL / "b_easy_gpt_mosaic_crop2x.png",
+        (FINAL / "b2_easy_gpt54img2_crop.png",
          "лёгкий · openai/gpt-5.4-image-2",
-         "«мозаика» — нарисованный шум, не пикселизация"),
-        (FINAL / "b_hard_google_gemini-3.1-flash-image.png",
-         "трудный · google/gemini-3.1-flash-image",
-         "номер убран, поле пустое"),
+         "сплошной чёрный прямоугольник"),
     ]
     for i, (path, model_line, outcome_line) in enumerate(panels):
         x = xs[i]
@@ -413,26 +422,31 @@ def case3_gallery_hard_proof():
 
 # ── n60 — три вызова способа B крупными панелями ───────────────────────────
 def case3_gallery_model_b():
-    H = 350
-    gap, margin, gy = 55, 45, 25
-    w = H * 1344 / 784
-    hc = w * 360 / 1400          # высота zoom-кропа при той же ширине панели (аспект 1400×360)
+    """Rework round 2 (issue #358): заменяет галерею «три модели, три
+    исхода» раунда 1 на находку, которую раунд 1 не мог показать — ОДНА
+    модель, ОДИН документ, три независимых вызова, три разных плашки
+    (почти чёрная / серая / тёмно-синяя), слегка разного размера и позиции.
+    Классификация (успех) не меняется ни разу — конкретный результат меняется
+    каждый раз. Это и есть крупный план непредсказуемости (ссылка на n19/n28
+    — в заметках слайда, не на кадре, по правилу §5-no-methodology)."""
+    H = 330
+    gap, margin, gy = 50, 45, 90
+    w = H * 960 / 520            # аспект crop-панелей из crop_b_rework.py (padded box)
     W_PX = int(margin * 2 + w * 3 + gap * 2)
-    cap1_h, cap2_h = 60, 76
-    H_PX = int(gy + H + 10 + cap1_h + 6 + cap2_h + 14 + hc + 10 + 66 + 20)
+    cap1_h, cap2_h = 60, 70
+    H_PX = int(gy + H + 10 + cap1_h + 6 + cap2_h + 30)
     im = Image.new("RGB", (W_PX, H_PX), W)
     d = ImageDraw.Draw(im)
 
+    box(d, 30, 14, W_PX - 60, 60,
+        ["Та же модель (gpt-5.4-image-2), тот же документ, три независимых вызова —",
+         "три разных плашки. Успех устойчив, картинка — нет."],
+        WARM, tc=GOLDINK, sz=20, m=True, outline=GOLD, where="галерея-модель-заголовок")
+
     cols = [
-        (FINAL / "b_easy_google_gemini-3.1-flash-image.png",
-         "лёгкий · google/gemini-3.1-flash-image",
-         "поле пустое, без плашки"),
-        (FINAL / "b_easy_openai_gpt-5.4-image-2.png",
-         "лёгкий · openai/gpt-5.4-image-2",
-         "серая «мозаика» — нарисованный шум"),
-        (FINAL / "b_hard_google_gemini-3.1-flash-image.png",
-         "трудный · google/gemini-3.1-flash-image",
-         "номер убран, поле пустое"),
+        (FINAL / "b2_hard_gpt54img2_run1_crop.png", "вызов 1", "почти чёрный прямоугольник"),
+        (FINAL / "b2_hard_gpt54img2_run2_crop.png", "вызов 2", "серый прямоугольник"),
+        (FINAL / "b2_hard_gpt54img2_run3_crop.png", "вызов 3", "тёмно-синий прямоугольник"),
     ]
     xs = [margin + i * (w + gap) for i in range(3)]
     for i, (path, model_line, outcome_line) in enumerate(cols):
@@ -444,18 +458,7 @@ def case3_gallery_model_b():
         box(d, x, y_cap1, w, cap1_h, [model_line], SURF, tc=DEEP, sz=21, m=True,
             outline=LIGHT, where=f"галерея-модель-{i + 1}")
         box(d, x, y_cap1 + cap1_h + 6, w, cap2_h, [outcome_line], WARM,
-            tc=GOLDINK, sz=21, outline=GOLD, where=f"галерея-исход-{i + 1}")
-
-    # Zoom-кроп «мозаики» — только под средней колонкой (gpt): это она
-    # визуально похожа на пикселизацию и это сходство нужно разбить крупно.
-    y_zoom = gy + H + 10 + cap1_h + 6 + cap2_h + 14
-    xz = xs[1]
-    d.rectangle([xz, y_zoom, xz + w, y_zoom + hc], outline=GOLD, width=2)
-    _paste_contain(im, FINAL / "b_easy_gpt_mosaic_crop2x.png", xz, y_zoom, w, hc)
-    d.rectangle([xz, y_zoom, xz + w, y_zoom + hc], outline=GOLD, width=4)
-    box(d, xz, y_zoom + hc + 10, w, 66,
-        ["zoom ×2 — блоки не складываются", "в цифры ни при какой гипотезе шрифта"],
-        WARM, tc=GOLDINK, sz=21, outline=GOLD, where="галерея-модель-zoom")
+            tc=GOLDINK, sz=19, outline=GOLD, where=f"галерея-исход-{i + 1}")
 
     save(im, "k3-gallery-model-b.png")
 

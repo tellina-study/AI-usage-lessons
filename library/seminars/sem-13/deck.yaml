@@ -1490,7 +1490,8 @@ slides:
 
       '
     backup: Числа — stend/zamery-4/README.md, разделы «Материал» и «Судьи и режимы». Фигура — rendered/make_figures_k4.py::k4_primer_par(),
-      реальные кропы stend/zamery-4/raw/pair-e1-*.png и pair-h1-*.png, без изменений.
+      реальные кропы stend/zamery-4/raw/pair-e1-*.png и pair-h1-*.png, без изменений. Промт — stend/zamery-4/judge.py::build_prompt/SYSTEM_HINT,
+      дословно.
 - id: n69
   file: slides/n69-svod-sudi.md
   type: measured_outcome_table

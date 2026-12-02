@@ -1,0 +1,79 @@
+{
+  "logo_mug": {
+    "kind": "generate",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0672165,
+    "wall_s": 9.86,
+    "output_file": "raw/logo_mug.png"
+  },
+  "cartoon_face": {
+    "kind": "generate",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0672155,
+    "wall_s": 9.68,
+    "output_file": "raw/cartoon_face.png"
+  },
+  "ext-face-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13895,
+    "wall_s": 19.37,
+    "output_file": "raw/results-b-extend/ext-face-gemini3pro.png"
+  },
+  "ext-face-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677865,
+    "wall_s": 11.91,
+    "output_file": "raw/results-b-extend/ext-face-gemini31flash.png"
+  },
+  "ext-face-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.017314,
+    "wall_s": 15.17,
+    "output_file": "raw/results-b-extend/ext-face-gpt54img2.png"
+  },
+  "ext-logo-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138236,
+    "wall_s": 20.57,
+    "output_file": "raw/results-b-extend/ext-logo-gemini3pro.png"
+  },
+  "ext-logo-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067785,
+    "wall_s": 9.32,
+    "output_file": "raw/results-b-extend/ext-logo-gemini31flash.png"
+  },
+  "ext-logo-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012782,
+    "wall_s": 11.84,
+    "output_file": "raw/results-b-extend/ext-logo-gpt54img2.png"
+  },
+  "ext-style-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13823,
+    "wall_s": 19.35,
+    "output_file": "raw/results-b-extend/ext-style-gemini3pro.png"
+  },
+  "ext-style-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0677865,
+    "wall_s": 9.13,
+    "output_file": "raw/results-b-extend/ext-style-gemini31flash.png"
+  },
+  "ext-style-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012814,
+    "wall_s": 11.6,
+    "output_file": "raw/results-b-extend/ext-style-gpt54img2.png"
+  }
+}

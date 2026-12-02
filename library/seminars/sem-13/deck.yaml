@@ -241,8 +241,10 @@ slides:
       · что случилось). Коллаж из четырёх настоящих вырезок строки имени — буквы читаются, форма расходится.
 
       '
-    backup: Числа и номера документов — stend/zamery-1/README.md «Три реальных расхождения способа A».
+    backup: 'Числа и номера документов — stend/zamery-1/README.md «Три реальных расхождения способа A».
       Вырезки — rendered/figures/k1-n11-src-*.png, собраны в rendered/make_figures_k1.py::k1_raskhozhdeniya.
+      Промт — дословно из stend/zamery-1/run_a.py::build_prompt (issue #358: до этого слайда литерал промта
+      способа A не был процитирован ни на одном слайде кейса).'
 - id: n12
   file: slides/n12-k1-galereya-kaps.md
   type: error_group_breakdown

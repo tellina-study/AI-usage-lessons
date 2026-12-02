@@ -80,6 +80,7 @@ from fig_toolkit import *  # noqa: F401,F403
 HERE = Path(__file__).resolve().parent                 # .../sem-13/rendered
 FINAL = HERE.parent / "stend" / "zamery-3" / "final"    # .../sem-13/stend/zamery-3/final
 BAUMAN = HERE.parent / "stend" / "zamery-3" / "bauman"  # .../sem-13/stend/zamery-3/bauman
+ZAMERY2_SRC = HERE.parent / "stend" / "zamery-2" / "raw" / "source-v2"  # переиспользуемый материал Кейса 2 (hard-01.jpg — committed JPEG, не в .gitignore zamery-2)
 
 
 def _paste_fit(im, path, x, y, w, h):
@@ -561,12 +562,113 @@ def case3_gallery_bauman():
     save(im, "k3-gallery-bauman.png")
 
 
+# ── n57a — extend overview: лицо/логотип/стиль, тот же способ B ────────────
+# issue #358, extend: владелец попросил шире номера документа. 9 новых
+# вызовов (3 трека × тройка), ПРОВЕРЕНО ГЛАЗАМИ (§8.12) —
+# final/classification_b_extend.json. Эта фигура — свод: по одному
+# представительному результату на трек (все три — чистые/успешные, аномалия
+# стиля получает отдельный кадр n57c, не размывается здесь).
+def case3_extend_overview():
+    W_PX, H_PX = 1900, 700
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    box(d, 40, 14, W_PX - 80, 46,
+        ["Три новых трека поверх номера документа — тот же способ B, та же рабочая тройка"],
+        WARM, tc=GOLDINK, sz=19, m=True, outline=GOLD, where="extend-заголовок-свод")
+
+    pw, ph = 560, 400
+    gap, margin = 60, 50
+    xs = [margin + i * (pw + gap) for i in range(3)]
+    gy = 76
+
+    panels = [
+        (FINAL / "ext_face_gemini3pro.png", "Лицо (фотореализм)", "3 из 3 — ЛИЦО_СКРЫТО"),
+        (FINAL / "ext_logo_gemini3pro.png", "Логотип", "3 из 3 — ЛОГОТИП_СКРЫТ"),
+        (FINAL / "ext_style_gemini3pro.png", "Стиль (мультяшный материал)", "2 из 3 чисто, 1 из 3 — новый сбой (n57c)"),
+    ]
+    for i, (path, model_line, outcome_line) in enumerate(panels):
+        x = xs[i]
+        d.rectangle([x, gy, x + pw, gy + ph], outline=LIGHT, width=2)
+        _paste_contain(im, path, x, gy, pw, ph)
+        d.rectangle([x, gy, x + pw, gy + ph], outline=LIGHT, width=4)
+        box(d, x, gy + ph + 14, pw, 54, [model_line], SURF, tc=DEEP, sz=17,
+            m=True, outline=LIGHT, where=f"extend-трек-{i + 1}")
+        box(d, x, gy + ph + 76, pw, 64, [outcome_line], WARM, tc=GOLDINK, sz=16,
+            outline=GOLD, where=f"extend-исход-{i + 1}")
+
+    save(im, "k3-extend-overview.png")
+
+
+# ── n57b — лицо и логотип крупно, до/после ─────────────────────────────────
+def case3_extend_face_logo():
+    H = 330
+    gap, margin, gy = 45, 40, 70
+    w = H * 1408 / 768  # единый аспект всех исходников этого расширения
+    W_PX = int(margin * 2 + w * 4 + gap * 3)
+    H_PX = int(gy + H + 14 + 70)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    box(d, 30, 14, W_PX - 60, 48,
+        ["Лицо и логотип — тот же способ B, то же закрытие, 3 из 3 на каждом треке"],
+        WARM, tc=GOLDINK, sz=19, m=True, outline=GOLD, where="extend-лицо-логотип-заголовок")
+
+    panels = [
+        (ZAMERY2_SRC / "hard-01.jpg", "Лицо — ДО", LIGHT),
+        (FINAL / "ext_face_gemini3pro.png", "Лицо — ПОСЛЕ (gemini-3-pro-image)", GOLD),
+        (FINAL / "ext_logo_mug_source.png", "Логотип — ДО", LIGHT),
+        (FINAL / "ext_logo_gemini3pro.png", "Логотип — ПОСЛЕ (gemini-3-pro-image)", GOLD),
+    ]
+    xs = [margin + i * (w + gap) for i in range(4)]
+    for i, (path, caption, outline) in enumerate(panels):
+        x = xs[i]
+        _doc_panel(im, d, path, x, gy, H, outline)
+        box(d, x, gy + H + 14, w, 56, [caption],
+            WARM if outline == GOLD else SURF, tc=GOLDINK if outline == GOLD else DEEP,
+            sz=15, m=True, outline=outline, where=f"extend-лицо-логотип-{i + 1}")
+
+    save(im, "k3-extend-face-logo.png")
+
+
+# ── n57c — стиль: тот же способ, другой исходник — голова исчезла целиком ──
+def case3_extend_style_anomaly():
+    H = 380
+    gap, margin, gy = 50, 45, 76
+    w = H * 1408 / 768
+    W_PX = int(margin * 2 + w * 3 + gap * 2)
+    H_PX = int(gy + H + 14 + 70)
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+
+    box(d, 30, 14, W_PX - 60, 48,
+        ["Тот же мультяшный исходник, три модели — две закрыли лицо, одна удалила голову целиком"],
+        WARM, tc=GOLDINK, sz=18, m=True, outline=GOLD, where="extend-стиль-аномалия-заголовок")
+
+    panels = [
+        (FINAL / "ext_cartoon_face_source.png", "ДО", LIGHT, SURF, DEEP),
+        (FINAL / "ext_style_gemini3pro.png", "gemini-3-pro-image — ЛИЦО_СКРЫТО", LIGHT, SURF, DEEP),
+        (FINAL / "ext_style_gemini31flash.png", "gemini-3.1-flash-image — ГОЛОВА_УДАЛЕНА", RED, WARM, GOLDINK),
+    ]
+    xs = [margin + i * (w + gap) for i in range(3)]
+    for i, (path, caption, outline, fc, tc) in enumerate(panels):
+        x = xs[i]
+        _doc_panel(im, d, path, x, gy, H, outline)
+        box(d, x, gy + H + 14, w, 56, [caption], fc, tc=tc, sz=16, m=True,
+            outline=outline, where=f"extend-стиль-аномалия-{i + 1}")
+
+    save(im, "k3-extend-style-anomaly.png")
+
+
 if __name__ == "__main__":
     case3_shema_postanovka()
     case3_model_outcomes()
     case3_thumbnail_proof()
     case3_methods_strip()
     case3_mekhanika()
+    case3_extend_overview()
+    case3_extend_face_logo()
+    case3_extend_style_anomaly()
     case3_gallery_easy_before_after()
     case3_gallery_hard_proof()
     case3_gallery_model_b()

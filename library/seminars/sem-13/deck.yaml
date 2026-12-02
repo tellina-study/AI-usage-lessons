@@ -6,8 +6,8 @@
 #   Введение   n01–n04    4.00 мин
 #   Кейсы      n05–n22   23.00 мин
 #   Кейсы      n23–n46   31.50 мин
-#   Кейсы      n47–n63   20.50 мин
-#   Кейсы      n64–n81   24.75 мин
+#   Кейсы      n47–n63   19.25 мин
+#   Кейсы      n64–n81   26.00 мин
 #   Закрытие   n82–n84    5.75 мин
 #   ИТОГО                 114.25 мин при слоте 90
 
@@ -1391,7 +1391,30 @@ slides:
       (те же, что уже использует n54). Байт-в-байт идентичность миниатюре исходника — research/kejs-3-experiment.md
       §5, hashlib-сверка. Фигура — rendered/make_figures_k3.py::case3_gallery_thumbnail.
 - id: n63
-  file: slides/n63-k3-razbor-sravnenie.md
+  file: slides/n63-k3-galereya-zalivka.md
+  type: gallery_before_after
+  duration_min: 0.5
+  assertion: 'Способ C на обоих экземплярах крупно: ровная плашка на месте номера, файл пересобран новым
+    объектом без служебных записей'
+  learning_goal: 'ДОПОЛНИТЕЛЬНЫЙ галерейный кадр (issue #358, тот же запрос владельца, что у n61-c). Те
+    же два файла, что уже стоят мелкими панелями в k3-methods-strip.png (n55) — здесь они крупнее и одни
+    на кадре, без способа A рядом. Нижняя плашка-итог ссылается на НИЖНЮЮ СТРОКУ таблицы n54 («C: заливка
+    + пересборка файла» — все четыре поля пустые), а не повторяет таблицу целиком — это явно разведено
+    в брифе (n54/n55 уже владеют полной 4-колоночной/4-строчной сводкой). Тем же кругом (issue #358) кадр
+    переставлен раньше сравнения способов — n61/n62 → этот кадр → сравнение (бывший n63) — ради единой
+    формы подачи с A и B: крупный план до сравнения, не после.'
+  visual:
+    pattern: photo_before_after
+    figure: k3-gallery-method-c.png
+    primary: 'Два настоящих файла способа C крупно, рядом: лёгкий и трудный экземпляр после сплошной заливки
+      и пересборки файла новым объектом.
+
+      '
+    backup: Файлы — stend/zamery-3/final/easy_c_filled.png, hard_c_filled.jpg (те же, что уже использует
+      n55). Пустота всех четырёх полей — нижняя строка таблицы n54 (research/kejs-3-experiment.md §5,
+      stend/zamery-3/final/metadata_check.json). Фигура — rendered/make_figures_k3.py::case3_gallery_method_c.
+- id: n64
+  file: slides/n64-k3-razbor-sravnenie.md
   type: content
   duration_min: 1.75
   assertion: Четыре способа затирания — и только один из них абсолютно запрещён в этом процессе, не просто
@@ -1410,27 +1433,6 @@ slides:
     backup: Содержание таблицы — SLIDE-PLAN.md §3, Кейс 3, n55, дословно. Фигура — rendered/figures/k3-easy_a_pixelated.png,
       k3-hard_a_pixelated.jpg, k3-easy_c_filled.png, k3-hard_c_filled.jpg (все четыре — настоящие выходы
       прогона, stend/zamery-3/final/).
-- id: n64
-  file: slides/n64-k3-galereya-zalivka.md
-  type: gallery_before_after
-  duration_min: 0.5
-  assertion: 'Способ C на обоих экземплярах крупно: ровная плашка на месте номера, файл пересобран новым
-    объектом без служебных записей'
-  learning_goal: 'ДОПОЛНИТЕЛЬНЫЙ галерейный кадр (issue #358, тот же запрос владельца, что у n61-c). Те
-    же два файла, что уже стоят мелкими панелями в k3-methods-strip.png (n55) — здесь они крупнее и одни
-    на кадре, без способа A рядом. Нижняя плашка-итог ссылается на НИЖНЮЮ СТРОКУ таблицы n54 («C: заливка
-    + пересборка файла» — все четыре поля пустые), а не повторяет таблицу целиком — это явно разведено
-    в брифе (n54/n55 уже владеют полной 4-колоночной/4-строчной сводкой).'
-  visual:
-    pattern: photo_before_after
-    figure: k3-gallery-method-c.png
-    primary: 'Два настоящих файла способа C крупно, рядом: лёгкий и трудный экземпляр после сплошной заливки
-      и пересборки файла новым объектом.
-
-      '
-    backup: Файлы — stend/zamery-3/final/easy_c_filled.png, hard_c_filled.jpg (те же, что уже использует
-      n55). Пустота всех четырёх полей — нижняя строка таблицы n54 (research/kejs-3-experiment.md §5,
-      stend/zamery-3/final/metadata_check.json). Фигура — rendered/make_figures_k3.py::case3_gallery_method_c.
 - id: n65
   file: slides/n65-k3-mekhanika.md
   type: mechanism_node_graph

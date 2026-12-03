@@ -1,0 +1,4 @@
+raw/
+*.thumb.jpg
+__pycache__/
+*.pyc

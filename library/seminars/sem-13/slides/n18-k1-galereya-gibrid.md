@@ -26,13 +26,15 @@ visual:
 
 ## Visual
 
-> **Промт фона способа C — дословно, по-английски (текст имени наложен кодом отдельно, не частью этого промта).** «Draw ONLY a landscape certificate background/border decoration, approx 1200x800 px, clean formal academic style (ornate border, laurel wreaths, seal emblem, cream paper texture). The background must be completely EMPTY in the center — no text, no letters, no numbers, no words anywhere in the image, not even placeholder text. Just decorative border and paper texture, ready for text to be added later by another process.»
+> **Промт фона способа C — по-английски, с прямым запретом рисовать какой-либо текст** (дословный текст — в заметках; имя наложено кодом отдельно, не частью этого промта).
 
 > **Способ C, `google/gemini-3-pro-image` + наложение кодом.** Фон, орнамент и золотая палитра — решение модели. Строка «Королёва-Вишневецкая А. С.» вставлена поверх тем же кодом, что и у способа B — пробел перед «А. С.» на месте по построению.
 
 ## Speaker notes
 
 Документ на этом кадре — настоящая иллюстрация строки «Гибрид» из таблицы сравнения четырёх способов: фон документа модель рисует один раз на весь тираж, а текст полей — ФИО, дату, номер — поверх готового фона накладывает тот же код, что и в способе B, вёрстке по шаблону. Фамилия «Королёва-Вишневецкая А. С.» выбрана не случайно: под этим же номером одиннадцать способ A уже терял пробел перед инициалами — но на другой модели этой же тройки, `gpt-5.4-image-2`, не на той, что рисует фон здесь.
+
+Промт фона — дословно, по-английски: «Draw ONLY a landscape certificate background/border decoration, approx 1200x800 px, clean formal academic style (ornate border, laurel wreaths, seal emblem, cream paper texture). The background must be completely EMPTY in the center — no text, no letters, no numbers, no words anywhere in the image, not even placeholder text. Just decorative border and paper texture, ready for text to be added later by another process.»
 
 Здесь пробел между фамилией и инициалами стоит на своём месте не из-за удачной генерации. Текст в способе C вообще не угадывается моделью: строка вставляется программой по заранее заданным координатам, посимвольно, из того же списка данных, что и в способе B. Ручаться за неё можно той же причиной: ошибиться здесь можно только через ошибку в самом списке или в коде вставки, не через непредсказуемость модели.
 

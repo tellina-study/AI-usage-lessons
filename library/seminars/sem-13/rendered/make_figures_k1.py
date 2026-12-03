@@ -30,7 +30,7 @@
 
 Источник изображений — копии, уже положенные в `rendered/figures/` с
 префиксом `k1-...-src-...` (см. отчёт сессии): `k1-n11-src-*.png` для
-расхождений, `k1-n14-src-repro-run{1,2,3}.png` для воспроизводимости.
+расхождений, `k1-n19-src-repro-run{1,2,3}.png` для воспроизводимости.
 Рисовалка читает именно эти копии, не `stend/` напрямую — копии и есть
 designated-источник коллажей этого кейса.
 
@@ -152,20 +152,29 @@ def k1_raskhozhdeniya():
          "gpt-5.4-image-2 · №11", "пропал пробел", GOLD),
         (FIGS / "k1-n11-src-gpt54-18-nospace.png", 0.48, 0.66,
          "gpt-5.4-image-2 · №18", "пропал пробел", GOLD),
-        (FIGS / "k1-n11-src-gpt54-19-nospace.png", 0.48, 0.66,
+        # y0/y1 поправлены issue #358 (разбор по «скрины слишком мелкие»):
+        # при увеличении панели 0.48-0.66 стало видно, что верх буквы «Т»
+        # обрезан — строка на этом документе стоит на холсте выше, чем на
+        # остальных трёх. 0.40-0.60 ловит строку целиком, проверено глазами.
+        (FIGS / "k1-n11-src-gpt54-19-nospace.png", 0.40, 0.60,
          "gpt-5.4-image-2 · №19", "пропал пробел", GOLD),
     ]
-    CW, CH = 1900, 560
+    # Было: короб ph=330px на панель — вырезка строки имени (широкая, тонкая
+    # полоса) заполняла внутри него по высоте только 55-76px, 77-83% короба
+    # оставались пустым полем. py=60 держал банер-заголовок, дублировавший
+    # assertion/Visual слайда. Issue #358 (владелец: «скрины слишком
+    # мелкие») — короб ужат по фактическому содержимому, банер снят:
+    # итоговый canvas упал с 1900×560 до 1900×264 (-53% высоты), что при
+    # том же потолке высоты на слайде (`figure()`) даёт вырезкам в ~2.1
+    # раза больший физический размер на кадре.
+    CW, CH = 1900, 264
     im = Image.new("RGB", (CW, CH), W)
     d = ImageDraw.Draw(im)
-    d.text((40, 14),
-            "четыре строки имени — настоящие вырезки прогона, буквы верны во всех четырёх",
-            font=f(18), fill=LIGHT)
 
     pad = 30
     pw = (CW - 5 * pad) // 4
-    ph = 330
-    py = 60
+    ph = 120
+    py = 20
     for i, (path, y0, y1, model_tag, defect, col) in enumerate(panels):
         px = pad + i * (pw + pad)
         crop = _name_strip(path, y0, y1)
@@ -222,9 +231,9 @@ def k1_mekhanika():
             font=f(17), fill=LIGHT)
 
     panels = [
-        (FIGS / "k1-n14-src-repro-run1.png", "прогон 1 · способ A"),
-        (FIGS / "k1-n14-src-repro-run2.png", "прогон 2 · повтор"),
-        (FIGS / "k1-n14-src-repro-run3.png", "прогон 3 · повтор"),
+        (FIGS / "k1-n19-src-repro-run1.png", "прогон 1 · способ A"),
+        (FIGS / "k1-n19-src-repro-run2.png", "прогон 2 · повтор"),
+        (FIGS / "k1-n19-src-repro-run3.png", "прогон 3 · повтор"),
     ]
     pad = 36
     pw = (CW - 4 * pad) // 3
@@ -249,12 +258,12 @@ def k1_mekhanika():
 
 def k1_galereya_kaps():
     """n17 — целый документ №20, расхождение регистра строки с именем."""
-    CW, LBL_H, DOC_H, GAP, CAP_H = 1500, 46, 660, 18, 130
+    # Банер-заголовок снят (issue #358, владелец: «скрины слишком мелкие») —
+    # дублировал assertion/Visual слайда и отъедал высоту у документа без
+    # пользы; LBL_H ужат до небольшого верхнего поля.
+    CW, LBL_H, DOC_H, GAP, CAP_H = 1500, 16, 660, 18, 130
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
-    d.text((40, 12),
-            "целый бланк gemini-3-pro-image, документ №20 — рамка, дата и номер не изменились",
-            font=f(18), fill=LIGHT)
     px, py, nw, nh = _paste_contain(im, FIGS / "k1-n11-src-gemini3pro-20-caps.png",
                                      40, LBL_H, CW - 80, DOC_H)
     d.rectangle([px, py, px + nw, py + nh], outline=LIGHT, width=3)
@@ -268,12 +277,10 @@ def k1_galereya_kaps():
 
 def k1_galereya_probel():
     """n18 — два целых документа №18/№19, один и тот же сбой одной модели."""
-    CW, LBL_H, DOC_H, GAP, CAP_H = 1700, 50, 740, 16, 110
+    # Банер снят (issue #358, «скрины слишком мелкие») — см. k1_galereya_kaps.
+    CW, LBL_H, DOC_H, GAP, CAP_H = 1700, 16, 740, 16, 110
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
-    d.text((40, 12),
-            "тот же сбой gpt-5.4-image-2 на двух разных фамилиях — не единичный, системный",
-            font=f(18), fill=LIGHT)
     pad = 40
     pw = (CW - 3 * pad) // 2
     # доли строки с именем — у каждого документа свои (модель рисует бланк
@@ -309,9 +316,9 @@ def k1_galereya_stil():
     pad = 40
     pw = (CW - 4 * pad) // 3
     panels = [
-        (FIGS / "k1-n14-src-repro-run1.png", "прогон 1 · плоская графика"),
-        (FIGS / "k1-n14-src-repro-run2.png", "прогон 2 · другой декор"),
-        (FIGS / "k1-n14-src-repro-run3.png", "прогон 3 · фотореализм, стол"),
+        (FIGS / "k1-n19-src-repro-run1.png", "прогон 1 · плоская графика"),
+        (FIGS / "k1-n19-src-repro-run2.png", "прогон 2 · другой декор"),
+        (FIGS / "k1-n19-src-repro-run3.png", "прогон 3 · фотореализм, стол"),
     ]
     for i, (path, tag) in enumerate(panels):
         x = pad + i * (pw + pad)
@@ -324,12 +331,10 @@ def k1_galereya_stil():
 
 def k1_galereya_legkiy_trudnyy():
     """n20 — лёгкий случай (верно) и трудный случай (пробел пропал), одна модель."""
-    CW, LBL_H, DOC_H, GAP, CAP_H = 1700, 50, 740, 16, 120
+    # Банер снят (issue #358, «скрины слишком мелкие») — см. k1_galereya_kaps.
+    CW, LBL_H, DOC_H, GAP, CAP_H = 1700, 16, 740, 16, 120
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
-    d.text((40, 12),
-            "одна и та же модель, gpt-5.4-image-2 — короткая строка против длинной",
-            font=f(18), fill=LIGHT)
     pad = 40
     pw = (CW - 3 * pad) // 2
     panels = [
@@ -351,12 +356,10 @@ def k1_galereya_legkiy_trudnyy():
 
 def k1_galereya_gibrid():
     """n21 — способ C (гибрид) на том же трудном имени, пробел на месте по построению."""
-    CW, LBL_H, DOC_H, GAP, CAP_H = 1500, 46, 660, 18, 150
+    # Банер снят (issue #358, «скрины слишком мелкие») — см. k1_galereya_kaps.
+    CW, LBL_H, DOC_H, GAP, CAP_H = 1500, 16, 660, 18, 150
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H), W)
     d = ImageDraw.Draw(im)
-    d.text((40, 12),
-            "способ C: фон рисует gemini-3-pro-image один раз, текст вставляет код",
-            font=f(18), fill=LIGHT)
     px, py, nw, nh = _paste_contain(im, FIGS / "k1-n21-src-gibrid-11.png",
                                      40, LBL_H, CW - 80, DOC_H)
     d.rectangle([px, py, px + nw, py + nh], outline=TEAL, width=3)
@@ -370,12 +373,10 @@ def k1_galereya_gibrid():
 
 def k1_bauman():
     """n22 — сертификат этого курса: прогон 1 (верно) и прогон 3 (пробел пропал)."""
-    CW, LBL_H, DOC_H, GAP, CAP_H, GAP2, FOOT_H = 1700, 50, 740, 14, 90, 10, 50
+    # Банер снят (issue #358, «скрины слишком мелкие») — см. k1_galereya_kaps.
+    CW, LBL_H, DOC_H, GAP, CAP_H, GAP2, FOOT_H = 1700, 16, 740, 14, 90, 10, 50
     im = Image.new("RGB", (CW, LBL_H + DOC_H + GAP + CAP_H + GAP2 + FOOT_H), W)
     d = ImageDraw.Draw(im)
-    d.text((40, 12),
-            "сертификат этого курса · МГТУ им. Н.Э. Баумана · gpt-5.4-image-2, 3 прогона",
-            font=f(18), fill=LIGHT)
     pad = 40
     pw = (CW - 3 * pad) // 2
     panels = [

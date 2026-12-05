@@ -22,8 +22,8 @@ status: draft
 
 ## Видимый текст слайда
 
-> «Недостаточная культура безопасности Uber и неадекватные процедуры оценки рисков безопасности были названы в числе факторов аварии.» — NTSB, отчёт HAR-19/03
-> (оригинал: «Uber's inadequate safety culture and inadequate safety risk assessment procedures were cited as factors.»)
+«Недостаточная культура безопасности Uber и неадекватные процедуры оценки рисков безопасности были названы в числе факторов аварии.» — NTSB, отчёт HAR-19/03
+(оригинал: «Uber's inadequate safety culture and inadequate safety risk assessment procedures were cited as factors.»)
 
 ## Заметки лектора
 

@@ -8,7 +8,7 @@ learning_goal: "Роботакси Китая (Apollo Go / Pony.ai / WeRide)"
 learning_outcomes: [LO1]
 chapter_ref: "§3.3 — Apollo Go, Pony.ai, WeRide: китайский путь к юнит-экономике"
 blocks:
-  - {label: "Прогноз Goldman Sachs 2025-2035", value: "×700 рост до $47 млрд", note: "рынок роботакси Китая к 2035 году — оценка неустойчивая, проверять перед каждой лекцией", key: true}
+  - {label: "Прогноз Goldman Sachs 2025-2035", value: "×700 рост до $47 млрд", note: "рынок роботакси Китая к 2035 году — оценка неустойчивая", key: true}
 columns:
   left:
     head: "Apollo Go (Baidu)"

@@ -140,7 +140,7 @@ Cruise попыталась масштабироваться в SF быстре�
 
 Waymo масштабируется медленно, методично, sun-belt-city by sun-belt-city, с явной валидацией каждого нового района перед открытием для коммерческой эксплуатации, и с публичной отчётностью о safety. Это **дисциплинированная стратегия**, и она победила в долгосрочной перспективе.
 
-**Lesson инженерного смирения.** AV — это **не arrogance**, это **дисциплина**. Survivors — это те, кто **уважает среду**, **остаётся в narrow ODD**, **не overpromise**, **строит доверие с регулятором перед каждым расширением**. Cruise vs Waymo показывает, что разница между **выжившим и обанкротившимся** часто лежит **не в технологии**, а **в подходе**.
+**Урок инженерного смирения.** AV — это **не arrogance**, это **дисциплина**. Survivors — это те, кто **уважает среду**, **остаётся в narrow ODD**, **не overpromise**, **строит доверие с регулятором перед каждым расширением**. Cruise vs Waymo показывает, что разница между **выжившим и обанкротившимся** часто лежит **не в технологии**, а **в подходе**.
 
 Это **универсальный урок инженерии**, не только AV. Любая сложная инженерная система — авиация, медицинское оборудование, ядерная энергетика, химическое производство, и теперь AV — требует одного и того же: **дисциплина ODD, прозрачность с регулятором, безоговорочный приоритет безопасности над скоростью масштабирования**. Это **дисциплина инженерного смирения**, и она — главный навык, который инженер AI в transport должен освоить.
 
@@ -251,7 +251,7 @@ Waymo масштабируется медленно, методично, sun-bel
 47. **Konecranes container terminal automation case studies.**
 48. **ZPMC (Shanghai Zhenhua Heavy Industries) port automation customer references.**
 49. **KONUX Deutsche Bahn turnout monitoring case study.**
-50. **Starship Technologies milestones press releases** (9M+ deliveries, 2700+ robots, 150+ locations, 60+ universities).
+50. **Starship Technologies milestones press releases** (9M+ deliveries, 2700+ robots, 270+ locations, 65+ universities).
 51. **Coco Robotics LA развёртывание data** (1000+ robots, 500K deliveries).
 52. **Zipline annual updates** (100M autonomous miles 2025, 2M commercial deliveries January 2026, $7.6B valuation).
 53. **Zipline-US State Department partnership press release** (November 2025).

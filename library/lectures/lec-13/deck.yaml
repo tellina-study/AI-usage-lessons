@@ -24,7 +24,7 @@ deck:
   lecture_number: 13
   title: "AI в логистике и транспорте"
   audience: "студенты-инженеры 3 курса (универсальная, не отраслевая)"
-  duration_min: 75
+  duration_min: 90
   central_question: "В какой среде вы работаете — и что из этого следует для вашего AI-стека?"
   learning_outcomes: [LO1, LO2, LO7]
   language: ru

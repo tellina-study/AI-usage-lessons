@@ -14,7 +14,7 @@ type: speech
 length_words_target: ~6.8k (matches RU visible body)
 derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, deck.yaml, slides/*]
 keystone_axis: "The measured park triple (1,000,000 warehouse robots / ~10 Aurora / 3,067 Waymo) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
-pacing_target: "~88.0 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
+pacing_target: "~88.3 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
 slides_covered: [s01..s47]
@@ -23,7 +23,7 @@ notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) 
 
 # Lecture 13. AI in Logistics and Transportation — Lecturer's Speech
 
-**Duration:** ~88.0 minutes by summing `duration_min` in `deck.yaml` — target slot 90 minutes (Lecture 7 precedent), no further cutting needed, buffer retained.
+**Duration:** ~88.3 minutes by summing `duration_min` in `deck.yaml` — target slot 90 minutes (Lecture 7 precedent), no further cutting needed, buffer retained.
 **Slides:** 47 (38 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
 **Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (47 files).
 
@@ -89,7 +89,7 @@ Three pictures pose one question.
 
 If it were only about technology — all three use similar sensor stacks. If it were only about capital — Cruise had GM's ten billion, Waymo had Alphabet's practically infinite capital. If it were only about regulation — both operated in the same cities under the same DMV.
 
-It's about **the environment** and about the discipline of what we will today call the operational design domain — **ODD**. In what environment do you work — and what follows from that for your AI stack? This is the question I will keep returning to for the next hour and a quarter, and the answer will come together at the very end — by name, for each of the three pictures.
+It's about **the environment** and about the discipline of what we will today call the operational design domain — **ODD**. In what environment do you work — and what follows from that for your AI stack? This is the question I will keep returning to for the next hour and a half, and the answer will come together at the very end — by name, for each of the three pictures.
 
 [Transition to s02]
 
@@ -129,7 +129,7 @@ This is a heavy lecture. More than half of it is about failures. That is intenti
 
 ## s04 — Ten acronyms · 2 min
 
-Ten acronyms without which we can't go further. They'll recur for the whole hour.
+Ten acronyms without which we can't go further. They'll recur throughout the whole lecture.
 
 **SAE J3016** — the standard, six levels of automotive autonomy from zero to five. The key ones for us are L3 "you can take your eyes off the road" and L4 "driverless within a defined domain."
 
@@ -555,13 +555,13 @@ Tesla may turn out to be right in the long run. But for today the statistical ev
 
 ---
 
-## s29 — Level 4: Starship — the last mile on the sidewalk · 1.5 min
+## s29 — Level 4: Starship — the last mile on the sidewalk · 1.8 min
 
 Level four of the environment ladder — the last mile. The sidewalk instead of the roadway. I'm giving it its own full grounding, not a slide merged with aerial delivery — the sidewalk and the air are different environments with different failure physics.
 
 Classically this task was solved by a courier on foot or by bike — a person who resolves conflicts with pedestrians and curbs themselves.
 
-**Starship Technologies** — the dominant player: more than nine million autonomous deliveries, more than two thousand seven hundred robots, sixty-five university campuses in the US. A campus is a bounded territory with known infrastructure; in a dense city the same model doesn't scale — snow, vandalism, handing off a package without a human is impossible.
+**Starship Technologies** — the dominant player: more than nine million autonomous deliveries, more than two thousand seven hundred robots, more than two hundred seventy locations across seven countries, sixty-five university campuses in the US. A campus is a bounded territory with known infrastructure; in a dense city the same model doesn't scale — snow, vandalism, handing off a package without a human is impossible.
 
 **Coco Robotics** alongside it — more than a thousand robots in Los Angeles, expanding to Dallas, Miami, Helsinki, Chicago.
 

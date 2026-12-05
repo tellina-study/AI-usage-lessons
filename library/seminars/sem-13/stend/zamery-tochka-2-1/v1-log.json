@@ -1,0 +1,146 @@
+{
+  "gemini3pro-python": {
+    "kind": "v1",
+    "sujet_id": "python",
+    "sujet_name": "Программирование на Python",
+    "model": "google/gemini-3-pro-image",
+    "model_short": "gemini3pro",
+    "cost": 0.139718,
+    "wall_s": 20.06,
+    "output_file": "final/v1-gemini3pro-python.png"
+  },
+  "gemini31flash-python": {
+    "kind": "v1",
+    "sujet_id": "python",
+    "sujet_name": "Программирование на Python",
+    "model": "google/gemini-3.1-flash-image",
+    "model_short": "gemini31flash",
+    "cost": 0.0673355,
+    "wall_s": 8.54,
+    "output_file": "final/v1-gemini31flash-python.png"
+  },
+  "gpt54img2-python": {
+    "kind": "v1",
+    "sujet_id": "python",
+    "sujet_name": "Программирование на Python",
+    "model": "openai/gpt-5.4-image-2",
+    "model_short": "gpt54img2",
+    "cost": 0.009118,
+    "wall_s": 12.83,
+    "output_file": "final/v1-gpt54img2-python.png"
+  },
+  "gemini3pro-statistika": {
+    "kind": "v1",
+    "sujet_id": "statistika",
+    "sujet_name": "Анализ данных и статистика",
+    "model": "google/gemini-3-pro-image",
+    "model_short": "gemini3pro",
+    "cost": 0.14345,
+    "wall_s": 20.07,
+    "output_file": "final/v1-gemini3pro-statistika.png"
+  },
+  "gemini31flash-statistika": {
+    "kind": "v1",
+    "sujet_id": "statistika",
+    "sujet_name": "Анализ данных и статистика",
+    "model": "google/gemini-3.1-flash-image",
+    "model_short": "gemini31flash",
+    "cost": 0.0673355,
+    "wall_s": 8.57,
+    "output_file": "final/v1-gemini31flash-statistika.png"
+  },
+  "gpt54img2-statistika": {
+    "kind": "v1",
+    "sujet_id": "statistika",
+    "sujet_name": "Анализ данных и статистика",
+    "model": "openai/gpt-5.4-image-2",
+    "model_short": "gpt54img2",
+    "cost": 0.017714,
+    "wall_s": 16.93,
+    "output_file": "final/v1-gpt54img2-statistika.png"
+  },
+  "gemini3pro-kiberbez": {
+    "kind": "v1",
+    "sujet_id": "kiberbez",
+    "sujet_name": "Кибербезопасность для начинающих",
+    "model": "google/gemini-3-pro-image",
+    "model_short": "gemini3pro",
+    "cost": 0.140132,
+    "wall_s": 18.21,
+    "output_file": "final/v1-gemini3pro-kiberbez.png"
+  },
+  "gemini31flash-kiberbez": {
+    "kind": "v1",
+    "sujet_id": "kiberbez",
+    "sujet_name": "Кибербезопасность для начинающих",
+    "model": "google/gemini-3.1-flash-image",
+    "model_short": "gemini31flash",
+    "cost": 0.067337,
+    "wall_s": 8.66,
+    "output_file": "final/v1-gemini31flash-kiberbez.png"
+  },
+  "gpt54img2-kiberbez": {
+    "kind": "v1",
+    "sujet_id": "kiberbez",
+    "sujet_name": "Кибербезопасность для начинающих",
+    "model": "openai/gpt-5.4-image-2",
+    "model_short": "gpt54img2",
+    "cost": 0.01773,
+    "wall_s": 16.12,
+    "output_file": "final/v1-gpt54img2-kiberbez.png"
+  },
+  "gemini3pro-vystupleniya": {
+    "kind": "v1",
+    "sujet_id": "vystupleniya",
+    "sujet_name": "Публичные выступления",
+    "model": "google/gemini-3-pro-image",
+    "model_short": "gemini3pro",
+    "cost": 0.140326,
+    "wall_s": 18.1,
+    "output_file": "final/v1-gemini3pro-vystupleniya.png"
+  },
+  "gemini31flash-vystupleniya": {
+    "kind": "v1",
+    "sujet_id": "vystupleniya",
+    "sujet_name": "Публичные выступления",
+    "model": "google/gemini-3.1-flash-image",
+    "model_short": "gemini31flash",
+    "cost": 0.0673345,
+    "wall_s": 8.72,
+    "output_file": "final/v1-gemini31flash-vystupleniya.png"
+  },
+  "gpt54img2-vystupleniya": {
+    "kind": "v1",
+    "sujet_id": "vystupleniya",
+    "sujet_name": "Публичные выступления",
+    "model": "openai/gpt-5.4-image-2",
+    "model_short": "gpt54img2",
+    "cost": 0.009118,
+    "wall_s": 14.2,
+    "output_file": "final/v1-gpt54img2-vystupleniya.png"
+  },
+  "gemini3pro-ohrana-truda": {
+    "kind": "v1",
+    "sujet_id": "ohrana-truda",
+    "sujet_name": "Охрана труда на производстве",
+    "model": "google/gemini-3-pro-image",
+    "model_short": "gemini3pro",
+    "cost": 0.139994,
+    "wall_s": 19.69,
+    "output_file": "final/v1-gemini3pro-ohrana-truda.png"
+  },
+  "gemini31flash-ohrana-truda": {
+    "kind": "v1",
+    "sujet_id": "ohrana-truda",
+    "sujet_name": "Охрана труда на производстве",
+    "model": "google/gemini-3.1-flash-image",
+    "model_short": "gemini31flash",
+    "cost": 0.0673355,
+    "wall_s": 8.77,
+    "output_file": "final/v1-gemini31flash-ohrana-truda.png"
+  },
+  "gpt54img2-ohrana-truda": {
+    "kind": "v1",
+    "error": "[v1-gpt54img2-ohrana-truda] неожиданная форма ответа шлюза: {\"exec_id\": \"13911\", \"node_ms\": 355, \"wall_s\": 1.16, \"response\": {\"error\": {\"message\": \"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/798c99b879b9e98eb82c902755d240facf69ccc7144772836072bbde9313f0d9 $50.88 of $50.00 used; does not reset. Limit: Per-API key limit.\", \"code\": 403, \"metadata\": {\"limit_source\": \"openrouter_key_limit\", \"remedy_hint\": \"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/798c99b879b9e98eb82c902755d240facf69ccc7144772836072bbde9313f0d9, or use a key without a limit.\", \"scope\": \"key_limit\", \"limit_usd\": 50, \"spend_usd\": 50.880939610000006, \"resets_at\": null, \"manage_url\": \"https://openrouter.ai/workspaces/default/keys/798c99b879b9e98eb82c902755d240facf69ccc7144772836072bbde9313f0d9\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.16}"
+  }
+}

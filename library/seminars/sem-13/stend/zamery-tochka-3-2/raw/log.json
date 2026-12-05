@@ -1,0 +1,65 @@
+{
+  "restore-easy-architecture-gemini3pro": {
+    "cost": 0.139012,
+    "wall_s": 19.45,
+    "node_ms": 18104,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-easy-architecture-gemini3pro.png"
+  },
+  "restore-easy-architecture-gemini31flash": {
+    "cost": 0.067793,
+    "wall_s": 9.76,
+    "node_ms": 9236,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-easy-architecture-gemini31flash.png"
+  },
+  "restore-easy-architecture-gpt54img2": {
+    "cost": 0.03666,
+    "wall_s": 24.2,
+    "node_ms": 22514,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-easy-architecture-gpt54img2.png"
+  },
+  "restore-hard1-library-gemini3pro": {
+    "cost": 0.139144,
+    "wall_s": 19.27,
+    "node_ms": 18365,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-hard1-library-gemini3pro.png"
+  },
+  "restore-hard1-library-gemini31flash": {
+    "cost": 0.067793,
+    "wall_s": 10.79,
+    "node_ms": 9464,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-hard1-library-gemini31flash.png"
+  },
+  "restore-hard1-library-gpt54img2": {
+    "cost": 0.045852,
+    "wall_s": 32.33,
+    "node_ms": 31123,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-hard1-library-gpt54img2.png"
+  },
+  "restore-hard2-principal-gemini3pro": {
+    "cost": 0.13846,
+    "wall_s": 19.14,
+    "node_ms": 17935,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-hard2-principal-gemini3pro.png"
+  },
+  "restore-hard2-principal-gemini31flash": {
+    "cost": 0.067793,
+    "wall_s": 10.74,
+    "node_ms": 9798,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-hard2-principal-gemini31flash.png"
+  },
+  "restore-hard2-principal-gpt54img2": {
+    "cost": 0.141564,
+    "wall_s": 63.64,
+    "node_ms": 62681,
+    "media_type": "image/png",
+    "out": "/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt32-issledovanie-906d2e3e/library/seminars/sem-13/stend/zamery-tochka-3-2/restored/restore-hard2-principal-gpt54img2.png"
+  }
+}

@@ -2,7 +2,7 @@
 lecture: 13
 title: "AI в логистике и транспорте"
 module: 3
-duration_min: 75
+duration_min: 90
 length_words: ~30k
 status: draft
 version: 2

@@ -128,7 +128,7 @@ slides:
   - {id: s26, file: slides/s26-china-robotaxi.md, type: comparison, duration_min: 2, section: 3}
   - {id: s27, file: slides/s27-pony-ai-unit-economics.md, type: assertion_visual, duration_min: 2, section: 3}
   - {id: s28, file: slides/s28-tesla-robotaxi-austin.md, type: assertion_visual, duration_min: 2.5, section: 3, failure_bucket: strict_in}
-  - {id: s29, file: slides/s29-last-mile-starship.md, type: stage_overview, duration_min: 1.5, section: 3}
+  - {id: s29, file: slides/s29-last-mile-starship.md, type: stage_overview, duration_min: 1.8, section: 3}
   - {id: s30, file: slides/s30-last-mile-zipline.md, type: stage_overview, duration_min: 1.5, section: 3}
   - {id: s31, file: slides/s31-cruise-event.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
   - {id: s32, file: slides/s32-cruise-price.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}

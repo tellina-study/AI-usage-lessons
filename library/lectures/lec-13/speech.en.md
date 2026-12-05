@@ -2,7 +2,7 @@
 lecture: 13
 title: "AI in Logistics and Transportation"
 module: 3
-duration_min: 75
+duration_min: 90
 audience: "3rd-year engineering students (general, not domain specialists)"
 status: draft
 version: 2
@@ -14,7 +14,7 @@ type: speech
 length_words_target: ~6.8k (matches RU visible body)
 derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, deck.yaml, slides/*]
 keystone_axis: "The measured park triple (1,000,000 warehouse robots / ~10 Aurora / 3,067 Waymo) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
-pacing_target: "~88 minutes by summing duration_min in deck.yaml v2 (before presentation-designer's cut-order, which trims the deck to ≈78 min in parallel) — a preliminary number, not finalized; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
+pacing_target: "~88.0 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
 slides_covered: [s01..s47]
@@ -23,7 +23,7 @@ notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) 
 
 # Lecture 13. AI in Logistics and Transportation — Lecturer's Speech
 
-**Duration:** ~88 minutes by slide-sum (preliminary, before the deck's final cut-order) — target slot 75 minutes with buffer.
+**Duration:** ~88.0 minutes by summing `duration_min` in `deck.yaml` — target slot 90 minutes (Lecture 7 precedent), no further cutting needed, buffer retained.
 **Slides:** 47 (38 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
 **Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (47 files).
 
@@ -561,11 +561,11 @@ Level four of the environment ladder — the last mile. The sidewalk instead of 
 
 Classically this task was solved by a courier on foot or by bike — a person who resolves conflicts with pedestrians and curbs themselves.
 
-**Starship Technologies** — the dominant player: more than nine million autonomous deliveries, more than two thousand seven hundred robots, sixty-five university campuses in the US. Where it works — campuses: a bounded territory, known infrastructure. Where it doesn't scale — in a dense urban environment: snow, vandalism, package handoff without a human is impossible.
+**Starship Technologies** — the dominant player: more than nine million autonomous deliveries, more than two thousand seven hundred robots, sixty-five university campuses in the US. A campus is a bounded territory with known infrastructure; in a dense city the same model doesn't scale — snow, vandalism, handing off a package without a human is impossible.
 
 **Coco Robotics** alongside it — more than a thousand robots in Los Angeles, expanding to Dallas, Miami, Helsinki, Chicago.
 
-Campus ODD isn't a temporary limitation on the way to the city. It's a deliberately narrow niche by design. The stage's decision — delivery within a narrow pedestrian niche, not "a million drones across the city," as was promised in 2018-2020.
+The stage's decision was delivery within a narrow pedestrian niche, not "a million drones across the city," as was promised in 2018-2020 — and that call was right. But the campus itself, as the choice of niche, didn't hold up: in June 2026 Starship announced its exit from US university campuses, shifting more than twelve hundred robots to grocery delivery; the service isn't ending abruptly — it runs through the end of the 2026/27 admissions cycle. The lesson — a niche gets reassessed throughout a product's whole life, not just once.
 
 [Transition to s30]
 

@@ -103,20 +103,20 @@ slides:
   - {id: s01, file: slides/s01-hook-three-pictures.md, type: hero_cover, duration_min: 3, section: 0, failure_bucket: strict_in}
   - {id: s02, file: slides/s02-cover.md, type: cover, duration_min: 1, section: 0}
   - {id: s03, file: slides/s03-lecture-map.md, type: assertion_visual, duration_min: 1, section: 0}
-  - {id: s04, file: slides/s04-glossary.md, type: assertion_visual, duration_min: 2, section: 0}
+  - {id: s04, file: slides/s04-glossary.md, type: comparison, duration_min: 2, section: 0}
   - {id: s05, file: slides/s05-keystone-park-triple.md, type: keystone, duration_min: 2, section: 0, failure_bucket: strict_in}
   - {id: s06, file: slides/s06-section1-divider.md, type: section_divider, duration_min: 0.5, section: 1}
   - {id: s07, file: slides/s07-zazemlenie-sklad-port.md, type: stage_overview, duration_min: 1.5, section: 1}
   - {id: s08, file: slides/s08-symbotic-walmart.md, type: case_study, duration_min: 2, section: 1}
   - {id: s09, file: slides/s09-amazon-robotics.md, type: assertion_visual, duration_min: 2, section: 1}
   - {id: s10, file: slides/s10-amr-locus-greyorange.md, type: assertion_visual, duration_min: 2, section: 1, failure_bucket: strict_in}
-  - {id: s11, file: slides/s11-port-automation.md, type: assertion_visual, duration_min: 2, section: 1, failure_bucket: strict_in}
-  - {id: s12, file: slides/s12-rail-konux-limits.md, type: assertion_visual, duration_min: 2, section: 1, failure_bucket: strict_in}
+  - {id: s11, file: slides/s11-port-automation.md, type: comparison, duration_min: 2, section: 1, failure_bucket: strict_in}
+  - {id: s12, file: slides/s12-rail-konux-limits.md, type: comparison, duration_min: 2, section: 1, failure_bucket: strict_in}
   - {id: s13, file: slides/s13-ladder-section1-close.md, type: assertion_visual, duration_min: 1.5, section: 1, failure_bucket: strict_in}
   - {id: s14, file: slides/s14-section2-divider.md, type: section_divider, duration_min: 0.5, section: 2}
   - {id: s15, file: slides/s15-ups-orion-zazemlenie.md, type: stage_overview, duration_min: 3, section: 2, failure_bucket: strict_in}
   - {id: s16, file: slides/s16-aurora-dallas-houston.md, type: assertion_visual, duration_min: 2.5, section: 2}
-  - {id: s17, file: slides/s17-mobileye-kamaz.md, type: assertion_visual, duration_min: 2, section: 2}
+  - {id: s17, file: slides/s17-mobileye-kamaz.md, type: comparison, duration_min: 2, section: 2}
   - {id: s18, file: slides/s18-av-bankruptcy-timeline.md, type: assertion_visual, duration_min: 3, section: 2, failure_bucket: strict_in}
   - {id: s19, file: slides/s19-cumulative-20b-burned.md, type: assertion_visual, duration_min: 2, section: 2, failure_bucket: strict_in}
   - {id: s20, file: slides/s20-survivor-consolidation.md, type: comparison, duration_min: 2, section: 2, failure_bucket: strict_in}
@@ -125,11 +125,11 @@ slides:
   - {id: s23, file: slides/s23-ladder-section2-close.md, type: assertion_visual, duration_min: 1.5, section: 2, failure_bucket: strict_in}
   - {id: s24, file: slides/s24-section3-divider.md, type: section_divider, duration_min: 0.5, section: 3}
   - {id: s25, file: slides/s25-waymo-survivor.md, type: assertion_visual, duration_min: 3, section: 3}
-  - {id: s26, file: slides/s26-china-robotaxi.md, type: assertion_visual, duration_min: 2, section: 3}
+  - {id: s26, file: slides/s26-china-robotaxi.md, type: comparison, duration_min: 2, section: 3}
   - {id: s27, file: slides/s27-pony-ai-unit-economics.md, type: assertion_visual, duration_min: 2, section: 3}
   - {id: s28, file: slides/s28-tesla-robotaxi-austin.md, type: assertion_visual, duration_min: 2.5, section: 3, failure_bucket: strict_in}
-  - {id: s29, file: slides/s29-last-mile-starship.md, type: assertion_visual, duration_min: 1.5, section: 3}
-  - {id: s30, file: slides/s30-last-mile-zipline.md, type: assertion_visual, duration_min: 1.5, section: 3}
+  - {id: s29, file: slides/s29-last-mile-starship.md, type: stage_overview, duration_min: 1.5, section: 3}
+  - {id: s30, file: slides/s30-last-mile-zipline.md, type: stage_overview, duration_min: 1.5, section: 3}
   - {id: s31, file: slides/s31-cruise-event.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
   - {id: s32, file: slides/s32-cruise-price.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
   - {id: s33, file: slides/s33-uber-tempe-2018.md, type: assertion_visual, duration_min: 2.5, section: 3, failure_bucket: strict_in}
@@ -143,7 +143,7 @@ slides:
   - {id: s41, file: slides/s41-trucker-shortage-structural.md, type: assertion_visual, duration_min: 1.5, section: 4, failure_bucket: strict_in}
   - {id: s42, file: slides/s42-decision-framework.md, type: assertion_visual, duration_min: 3, section: 4, failure_bucket: strict_in}
   - {id: s43, file: slides/s43-alternative-toolkit.md, type: assertion_visual, duration_min: 2.5, section: 4, failure_bucket: strict_in}
-  - {id: s44, file: slides/s44-qa-clean.md, type: assertion_visual, duration_min: 1, section: 5}
+  - {id: s44, file: slides/s44-qa-clean.md, type: qa, duration_min: 1, section: 5}
   - {id: s45, file: slides/s45-vendor-checklist-card.md, type: assertion_visual, duration_min: 2, section: 5}
   - {id: s46, file: slides/s46-schet-skvoznoy-linii.md, type: assertion_visual, duration_min: 1.5, section: 5, failure_bucket: strict_in}
   - {id: s47, file: slides/s47-closing-ring-back-bridge.md, type: hero_closing, duration_min: 1.5, section: 5}

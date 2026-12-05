@@ -31,4 +31,4 @@ Ever Given в Suez Canal в марте 2021 — совершенно друго�
 
 Lessons. Первый — physical infrastructure problem требует engineering решения, не AI. Второй — глобальные supply chains не могут tolerate подобные disruptions: шесть дней блокировки одного канала — почти десять миллиардов долларов held up. Третий — альтернативные маршруты (Cape of Good Hope) тоже добавляют около тридцати процентов transit time, и Suez expansion проект (начат Египтом в 2014 году) показал, что часть канала всё ещё single-channel.
 
-Pedagogical point. Если ваш потенциальный vendor предлагает «AI решит инфраструктурные проблемы supply chain» — это red flag. Suez Ever Given — случай, где AI бесполезна. Alternative is engineering, не algorithm.
+Если ваш потенциальный вендор предлагает «ИИ решит инфраструктурные проблемы цепочки поставок» — это тревожный сигнал. Ever Given в Суэцком канале — случай, где ИИ бесполезен. Альтернатива — инженерное дело, не алгоритм.

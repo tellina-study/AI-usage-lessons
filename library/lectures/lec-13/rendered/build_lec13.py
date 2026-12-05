@@ -448,6 +448,45 @@ def split_named_items(t):
     return parts if len(parts) > 1 else [t]
 
 
+def _divider_content_height(sl, bb, body_w):
+    """Сухой прогон той же арифметики, что в `divider`, БЕЗ рисования —
+    только чтобы узнать итоговую высоту блока (заголовок + тело), и
+    вертикально отцентровать его в кадре (§ Visual Mass Balance, иначе
+    дивайдер с коротким телом стоит прилипшим к потолку, а нижние 50-65%
+    кадра пустуют — найдено на s06/s14/s24/s36)."""
+    y = 0.70
+    if sl.title:
+        sz = metrics.fit_size(sl.title, body_w, 1.05, hi=30.0, lo=20.0,
+                              floor=16.0, bold=True, ls=1.10,
+                              tag=f"{sl.sid}/дивайдер-имя-сух")
+        th = metrics.est_h(sl.title, sz, body_w, 1.10, True)
+        y += th + 0.04 + 0.14
+    blocks_left = len(slidefile.body_blocks(sl))
+    for kind, t in slidefile.body_blocks(sl):
+        blocks_left -= 1
+        if kind == "head":
+            sz = metrics.fit_size(t, body_w, 1.05, hi=30.0, lo=20.0,
+                                  floor=16.0, bold=True, ls=1.10,
+                                  tag=f"{sl.sid}/дивайдер-имя-сух")
+            h = metrics.est_h(t, sz, body_w, 1.10, True)
+            y = y + h + 0.04 + 0.10
+        else:
+            runs = []
+            for i, part in enumerate(split_named_items(t)):
+                piece = markup.inline_runs(part, 15.5, DEEP)
+                if i:
+                    piece[0]["newpara"] = True
+                    piece[0]["space_before"] = 6
+                runs.extend(piece)
+            reserve = 0.22 * blocks_left
+            avail = max(0.3, bb - y - reserve)
+            metrics.fit_runs(runs, body_w, avail, ls=1.20,
+                             tag=f"{sl.sid}/дивайдер-тело-сух", proj_base=15.5)
+            h = min(avail, metrics.runs_h(runs, body_w, 1.20))
+            y = y + h + 0.06
+    return y
+
+
 def divider(p, sl, root):
     s = prims.blank(p)
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
@@ -456,7 +495,9 @@ def divider(p, sl, root):
     bb = body_bot(sl)
     body_x = MX + 0.22
     body_w = FULL_W - 0.22
-    y = 0.70
+    content_bottom_dry = _divider_content_height(sl, bb, body_w)
+    slack = max(0.0, bb - content_bottom_dry)
+    y = 0.70 + slack * 0.38
     if sl.title:
         sz = metrics.fit_size(sl.title, body_w, 1.05, hi=30.0, lo=20.0,
                               floor=16.0, bold=True, ls=1.10,
@@ -567,7 +608,13 @@ def stage_overview(p, sl, root):
                 f"{avail:.2f}\" свободных")
         extra = avail - ik_h
         if extra > 0.5:
-            y += extra / 2
+            # §Visual Mass Balance (замер s07/s15/s37): общая пустота между
+            # определением и `itog` не исчезает от сдвига — она только
+            # переезжает между «до иконок» и «после иконок». 0.42 — ближе
+            # к середине (бывший /2), чем чистый подъём к определению:
+            # эмпирически так читается как одна группа «определение + как»,
+            # а не два далёких острова.
+            y += extra * 0.42
         ikonki.draw_ikonki(s, IKON_DIR, ik, MX, y, FULL_W, tag=sl.sid)
         y += ik_h + GAP
     else:

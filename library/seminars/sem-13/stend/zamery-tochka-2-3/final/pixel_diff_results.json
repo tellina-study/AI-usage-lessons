@@ -1,0 +1,410 @@
+{
+  "cover1-gemini3pro": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      399,
+      106,
+      1008,
+      661
+    ],
+    "bbox_size": [
+      609,
+      555
+    ],
+    "n_px": 337995,
+    "navy_frac": 0.3258,
+    "teal_frac": 0.0933,
+    "white_frac": 0.0528,
+    "other_frac": 0.5282,
+    "bg_probe": [
+      379,
+      383
+    ],
+    "bg_color": [
+      250,
+      242,
+      219
+    ],
+    "bg_dist_to_navy": 229,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover1-gemini31flash": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      399,
+      106,
+      1008,
+      661
+    ],
+    "bbox_size": [
+      609,
+      555
+    ],
+    "n_px": 337995,
+    "navy_frac": 0.326,
+    "teal_frac": 0.0919,
+    "white_frac": 0.0043,
+    "other_frac": 0.5778,
+    "bg_probe": [
+      379,
+      383
+    ],
+    "bg_color": [
+      249,
+      229,
+      196
+    ],
+    "bg_dist_to_navy": 228,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover1-gpt54img2": {
+    "native_size": [
+      1698,
+      926
+    ],
+    "bbox": [
+      519,
+      141,
+      1182,
+      744
+    ],
+    "bbox_size": [
+      663,
+      603
+    ],
+    "n_px": 399789,
+    "navy_frac": 0.3295,
+    "teal_frac": 0.0932,
+    "white_frac": 0.0043,
+    "other_frac": 0.5731,
+    "bg_probe": [
+      499,
+      442
+    ],
+    "bg_color": [
+      254,
+      240,
+      200
+    ],
+    "bg_dist_to_navy": 233,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover2-gemini3pro": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      16,
+      16,
+      290,
+      234
+    ],
+    "bbox_size": [
+      274,
+      218
+    ],
+    "n_px": 59732,
+    "navy_frac": 0.3443,
+    "teal_frac": 0.0556,
+    "white_frac": 0.5395,
+    "other_frac": 0.0606,
+    "bg_probe": [
+      0,
+      125
+    ],
+    "bg_color": [
+      13,
+      35,
+      61
+    ],
+    "bg_dist_to_navy": 15,
+    "auto_unreliable": true,
+    "method": "ручной осмотр нужен (авто-счёт ненадёжен: фон сам близок к navy)",
+    "verdict": "держится (авто навy>3% И teal>1%, но ПРОВЕРЬ глазами — фон близок к navy)"
+  },
+  "cover2-gemini31flash": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      135,
+      5,
+      400,
+      260
+    ],
+    "bbox_size": [
+      265,
+      255
+    ],
+    "n_px": 67575,
+    "navy_frac": 0.2673,
+    "teal_frac": 0.0539,
+    "white_frac": 0.6425,
+    "other_frac": 0.0364,
+    "bg_probe": [
+      115,
+      132
+    ],
+    "bg_color": [
+      124,
+      142,
+      126
+    ],
+    "bg_dist_to_navy": 103,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover2-gpt54img2": {
+    "native_size": [
+      1695,
+      928
+    ],
+    "bbox": [
+      18,
+      18,
+      350,
+      285
+    ],
+    "bbox_size": [
+      332,
+      267
+    ],
+    "n_px": 88644,
+    "navy_frac": 0.8248,
+    "teal_frac": 0.0284,
+    "white_frac": 0.1171,
+    "other_frac": 0.0297,
+    "bg_probe": [
+      0,
+      151
+    ],
+    "bg_color": [
+      18,
+      42,
+      72
+    ],
+    "bg_dist_to_navy": 4,
+    "auto_unreliable": true,
+    "method": "ручной осмотр (скан колонки + прямой осмотр, см. MANUAL_VERDICTS)",
+    "verdict": "дрейфует: контур перекрашен в белый (255,255,255); исходный navy не найден ни разу вдоль контура — скан x=80..160 находит только белые и ФОНОВЫЕ тёмные значения (фон сам ~(18-20,40-43,70-75), неотличим от navy порогом). Подтверждено `zamery-5/vyvody.md`."
+  },
+  "cover4-gemini3pro": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      415,
+      100,
+      985,
+      655
+    ],
+    "bbox_size": [
+      570,
+      555
+    ],
+    "n_px": 316350,
+    "navy_frac": 0.3652,
+    "teal_frac": 0.3493,
+    "white_frac": 0.0,
+    "other_frac": 0.2854,
+    "bg_probe": [
+      395,
+      377
+    ],
+    "bg_color": [
+      3,
+      83,
+      127
+    ],
+    "bg_dist_to_navy": 51,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover4-gemini31flash": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      415,
+      100,
+      985,
+      655
+    ],
+    "bbox_size": [
+      570,
+      555
+    ],
+    "n_px": 316350,
+    "navy_frac": 0.3487,
+    "teal_frac": 0.0987,
+    "white_frac": 0.5252,
+    "other_frac": 0.0274,
+    "bg_probe": [
+      395,
+      377
+    ],
+    "bg_color": [
+      255,
+      254,
+      255
+    ],
+    "bg_dist_to_navy": 234,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover4-gpt54img2": {
+    "native_size": [
+      1698,
+      926
+    ],
+    "bbox": [
+      545,
+      130,
+      1165,
+      745
+    ],
+    "bbox_size": [
+      620,
+      615
+    ],
+    "n_px": 381300,
+    "navy_frac": 0.6027,
+    "teal_frac": 0.1029,
+    "white_frac": 0.2789,
+    "other_frac": 0.0156,
+    "bg_probe": [
+      525,
+      437
+    ],
+    "bg_color": [
+      255,
+      255,
+      255
+    ],
+    "bg_dist_to_navy": 234,
+    "auto_unreliable": false,
+    "method": "ручной осмотр (скан колонки + прямой осмотр, см. MANUAL_VERDICTS)",
+    "verdict": "дрейфует: та же сигнатура на той же модели, крупный размер. Скан x=700: y=172 -> (255,255,255), y=254 -> (255,255,255) — обе пересечки контура белые, не navy (reference navy (21,46,76))."
+  },
+  "cover5-gemini3pro": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      71,
+      60,
+      261,
+      234
+    ],
+    "bbox_size": [
+      190,
+      174
+    ],
+    "n_px": 33060,
+    "navy_frac": 0.3165,
+    "teal_frac": 0.0953,
+    "white_frac": 0.0021,
+    "other_frac": 0.5861,
+    "bg_probe": [
+      51,
+      147
+    ],
+    "bg_color": [
+      251,
+      229,
+      187
+    ],
+    "bg_dist_to_navy": 230,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover5-gemini31flash": {
+    "native_size": [
+      1408,
+      768
+    ],
+    "bbox": [
+      94,
+      57,
+      302,
+      247
+    ],
+    "bbox_size": [
+      208,
+      190
+    ],
+    "n_px": 39520,
+    "navy_frac": 0.337,
+    "teal_frac": 0.0985,
+    "white_frac": 0.1015,
+    "other_frac": 0.463,
+    "bg_probe": [
+      74,
+      152
+    ],
+    "bg_color": [
+      250,
+      238,
+      214
+    ],
+    "bg_dist_to_navy": 229,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  },
+  "cover5-gpt54img2": {
+    "native_size": [
+      1697,
+      927
+    ],
+    "bbox": [
+      50,
+      43,
+      207,
+      184
+    ],
+    "bbox_size": [
+      157,
+      141
+    ],
+    "n_px": 22137,
+    "navy_frac": 0.2905,
+    "teal_frac": 0.1176,
+    "white_frac": 0.3923,
+    "other_frac": 0.1995,
+    "bg_probe": [
+      30,
+      113
+    ],
+    "bg_color": [
+      254,
+      240,
+      216
+    ],
+    "bg_dist_to_navy": 233,
+    "auto_unreliable": false,
+    "method": "авто-счёт (фон отличим от navy)",
+    "verdict": "держится"
+  }
+}

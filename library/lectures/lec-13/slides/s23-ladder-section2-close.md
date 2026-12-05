@@ -12,7 +12,7 @@ scheme:
   kind: lestnitsa
   direction: "вверх"
   axis: "структурированность среды"
-  caption: "Уровень 2 закрыт. Четыре причины schwankenia: capital intensity без revenue, регуляторная неопределённость, SPAC-bubble, sim-to-real gap."
+  caption: "Уровень 2 закрыт. Четыре причины schwankenia: капиталоёмкость без выручки, регуляторная неопределённость, пузырь SPAC, разрыв sim-to-real."
   rows:
     - label: "Пройдено"
       steps:

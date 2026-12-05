@@ -11,7 +11,7 @@ scheme:
   arrows: true
   rows:
     - label: "Crawl-walk-run"
-      steps: ["Crawl: safety operator, 2018-2024", "Walk: Dallas-Houston с оператором, 2023-2024", "Run: driverless commercial, май 2025"]
+      steps: ["Crawl: оператор безопасности, 2018-2024", "Walk: Даллас-Хьюстон с оператором, 2023-2024", "Run: беспилотная коммерческая эксплуатация, май 2025"]
 blocks:
   - {label: "Старт", value: "1 мая 2025", note: "первая коммерческая беспилотная эксплуатация в США"}
   - {label: "Маршрут", value: "Даллас-Хьюстон", note: "≈240 миль, федеральная трасса I-45, PACCAR Peterbilt"}

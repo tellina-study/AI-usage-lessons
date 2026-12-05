@@ -12,8 +12,8 @@ timeline:
   unit: "год остановки направления"
   stages: ["2020", "2021", "2022", "2023", "2024"]
   marks:
-    - {at: 0, head: "Starsky Robotics", text: "≈$20М сожжено; первый честный post-mortem от первого лица"}
-    - {at: 4, head: "Argo · Embark · Waymo Via · TuSimple", text: "Argo $7 млрд (Oct 2022) · Embark SPAC-крах (Mar 2023) · Waymo Via закрыта (2023) · TuSimple delisting 91%+ убытка (Jan 2024)"}
+    - {at: 0, head: "Starsky Robotics", text: "≈$20М сожжено; первый честный разбор провала от первого лица"}
+    - {at: 4, head: "Argo · Embark · Waymo Via · TuSimple", text: "Argo $7 млрд (окт. 2022) · Embark SPAC-крах (март 2023) · Waymo Via закрыта (2023) · TuSimple делистинг, 91%+ убытка (янв. 2024)"}
 status: draft
 ---
 

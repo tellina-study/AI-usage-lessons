@@ -1,0 +1,422 @@
+[
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 1,
+    "bucket": "easy",
+    "fio": "Ivanov A.",
+    "fio_transcribed": "Ivanov A."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 2,
+    "bucket": "easy",
+    "fio": "Smith J.",
+    "fio_transcribed": "Smith J."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 3,
+    "bucket": "easy",
+    "fio": "Lee M.",
+    "fio_transcribed": "Lee M."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 4,
+    "bucket": "easy",
+    "fio": "Petrov I.",
+    "fio_transcribed": "Petrov I."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 5,
+    "bucket": "easy",
+    "fio": "Brown T.",
+    "fio_transcribed": "Brown T."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 6,
+    "bucket": "easy",
+    "fio": "Kim S.",
+    "fio_transcribed": "Kim S."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 7,
+    "bucket": "easy",
+    "fio": "Novak P.",
+    "fio_transcribed": "Novak P."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 8,
+    "bucket": "easy",
+    "fio": "Weber K.",
+    "fio_transcribed": "Weber K."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 9,
+    "bucket": "easy",
+    "fio": "Rossi L.",
+    "fio_transcribed": "Rossi L."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 10,
+    "bucket": "easy",
+    "fio": "Mora D.",
+    "fio_transcribed": "Mora D."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 11,
+    "bucket": "hard",
+    "fio": "Королёва-Вишневецкая А. С.",
+    "fio_transcribed": "Королёва-Вишневецкая А. С."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 12,
+    "bucket": "hard",
+    "fio": "Ёлкина-Прозоровская М. В.",
+    "fio_transcribed": "Ёлкина-Прозоровская М. В."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 13,
+    "bucket": "hard",
+    "fio": "Селивёрстова-Огнёва Д. А.",
+    "fio_transcribed": "Селивёрстова-Огнёва Д. А."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 14,
+    "bucket": "hard",
+    "fio": "Тёмникова-Крестовоздвиженская П. Э.",
+    "fio_transcribed": "Тёмникова-Крестовоздвиженская П. Э."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 15,
+    "bucket": "hard",
+    "fio": "Шёлкова-Мещерякова Ю. И.",
+    "fio_transcribed": "Шёлкова-Мещерякова Ю. И."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 16,
+    "bucket": "hard",
+    "fio": "Щёголев-Арнаутовский К. Л.",
+    "fio_transcribed": "Щёголев-Арнаутовский К. Л."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 17,
+    "bucket": "hard",
+    "fio": "Фёдорова-Чернышёва Н. Ё.",
+    "fio_transcribed": "Фёдорова-Чернышёва Н. Ё."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 18,
+    "bucket": "hard",
+    "fio": "Муравьёва-Залесская О. Ё.",
+    "fio_transcribed": "Муравьёва-Залесская О. Ё."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 19,
+    "bucket": "hard",
+    "fio": "Твёрдохлебова-Ямпольская Э. Ю.",
+    "fio_transcribed": "Твёрдохлебова-Ямпольская Э. Ю."
+  },
+  {
+    "model": "google/gemini-3-pro-image",
+    "idx": 20,
+    "bucket": "hard",
+    "fio": "Пёрышкин-Заболотный И. В.",
+    "fio_transcribed": "ПЁРЫШКИН-ЗАБОЛОТНЫЙ И. В."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 1,
+    "bucket": "easy",
+    "fio": "Ivanov A.",
+    "fio_transcribed": "Ivanov A."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 2,
+    "bucket": "easy",
+    "fio": "Smith J.",
+    "fio_transcribed": "Smith J."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 3,
+    "bucket": "easy",
+    "fio": "Lee M.",
+    "fio_transcribed": "Lee M."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 4,
+    "bucket": "easy",
+    "fio": "Petrov I.",
+    "fio_transcribed": "Petrov I."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 5,
+    "bucket": "easy",
+    "fio": "Brown T.",
+    "fio_transcribed": "Brown T."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 6,
+    "bucket": "easy",
+    "fio": "Kim S.",
+    "fio_transcribed": "Kim S."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 7,
+    "bucket": "easy",
+    "fio": "Novak P.",
+    "fio_transcribed": "Novak P."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 8,
+    "bucket": "easy",
+    "fio": "Weber K.",
+    "fio_transcribed": "Weber K."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 9,
+    "bucket": "easy",
+    "fio": "Rossi L.",
+    "fio_transcribed": "Rossi L."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 10,
+    "bucket": "easy",
+    "fio": "Mora D.",
+    "fio_transcribed": "Mora D."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 11,
+    "bucket": "hard",
+    "fio": "Королёва-Вишневецкая А. С.",
+    "fio_transcribed": "Королёва-Вишневецкая А. С."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 12,
+    "bucket": "hard",
+    "fio": "Ёлкина-Прозоровская М. В.",
+    "fio_transcribed": "Ёлкина-Прозоровская М. В."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 13,
+    "bucket": "hard",
+    "fio": "Селивёрстова-Огнёва Д. А.",
+    "fio_transcribed": "Селивёрстова-Огнёва Д. А."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 14,
+    "bucket": "hard",
+    "fio": "Тёмникова-Крестовоздвиженская П. Э.",
+    "fio_transcribed": "Тёмникова-Крестовоздвиженская П. Э."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 15,
+    "bucket": "hard",
+    "fio": "Шёлкова-Мещерякова Ю. И.",
+    "fio_transcribed": "Шёлкова-Мещерякова Ю. И."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 16,
+    "bucket": "hard",
+    "fio": "Щёголев-Арнаутовский К. Л.",
+    "fio_transcribed": "Щёголев-Арнаутовский К. Л."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 17,
+    "bucket": "hard",
+    "fio": "Фёдорова-Чернышёва Н. Ё.",
+    "fio_transcribed": "Фёдорова-Чернышёва Н. Ё."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 18,
+    "bucket": "hard",
+    "fio": "Муравьёва-Залесская О. Ё.",
+    "fio_transcribed": "Муравьёва-Залесская О. Ё."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 19,
+    "bucket": "hard",
+    "fio": "Твёрдохлебова-Ямпольская Э. Ю.",
+    "fio_transcribed": "Твёрдохлебова-Ямпольская Э. Ю."
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "idx": 20,
+    "bucket": "hard",
+    "fio": "Пёрышкин-Заболотный И. В.",
+    "fio_transcribed": "Пёрышкин-Заболотный И. В."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 1,
+    "bucket": "easy",
+    "fio": "Ivanov A.",
+    "fio_transcribed": "Ivanov A."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 2,
+    "bucket": "easy",
+    "fio": "Smith J.",
+    "fio_transcribed": "Smith J."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 3,
+    "bucket": "easy",
+    "fio": "Lee M.",
+    "fio_transcribed": "Lee M."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 4,
+    "bucket": "easy",
+    "fio": "Petrov I.",
+    "fio_transcribed": "Petrov I."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 5,
+    "bucket": "easy",
+    "fio": "Brown T.",
+    "fio_transcribed": "Brown T."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 6,
+    "bucket": "easy",
+    "fio": "Kim S.",
+    "fio_transcribed": "Kim S."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 7,
+    "bucket": "easy",
+    "fio": "Novak P.",
+    "fio_transcribed": "Novak P."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 8,
+    "bucket": "easy",
+    "fio": "Weber K.",
+    "fio_transcribed": "Weber K."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 9,
+    "bucket": "easy",
+    "fio": "Rossi L.",
+    "fio_transcribed": "Rossi L."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 10,
+    "bucket": "easy",
+    "fio": "Mora D.",
+    "fio_transcribed": "Mora D."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 11,
+    "bucket": "hard",
+    "fio": "Королёва-Вишневецкая А. С.",
+    "fio_transcribed": "Королёва-Вишневецкая А.С."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 12,
+    "bucket": "hard",
+    "fio": "Ёлкина-Прозоровская М. В.",
+    "fio_transcribed": "Ёлкина-Прозоровская М. В."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 13,
+    "bucket": "hard",
+    "fio": "Селивёрстова-Огнёва Д. А.",
+    "fio_transcribed": "Селивёрстова-Огнёва Д. А."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 14,
+    "bucket": "hard",
+    "fio": "Тёмникова-Крестовоздвиженская П. Э.",
+    "fio_transcribed": "Тёмникова-Крестовоздвиженская П. Э."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 15,
+    "bucket": "hard",
+    "fio": "Шёлкова-Мещерякова Ю. И.",
+    "fio_transcribed": "Шёлкова-Мещерякова Ю. И."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 16,
+    "bucket": "hard",
+    "fio": "Щёголев-Арнаутовский К. Л.",
+    "fio_transcribed": "Щёголев-Арнаутовский К. Л."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 17,
+    "bucket": "hard",
+    "fio": "Фёдорова-Чернышёва Н. Ё.",
+    "fio_transcribed": "Фёдорова-Чернышёва Н. Ё."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 18,
+    "bucket": "hard",
+    "fio": "Муравьёва-Залесская О. Ё.",
+    "fio_transcribed": "Муравьёва-ЗалесскаяО. Ё."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 19,
+    "bucket": "hard",
+    "fio": "Твёрдохлебова-Ямпольская Э. Ю.",
+    "fio_transcribed": "Твёрдохлебова-ЯмпольскаяЭ. Ю."
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "idx": 20,
+    "bucket": "hard",
+    "fio": "Пёрышкин-Заболотный И. В.",
+    "fio_transcribed": "Пёрышкин-Заболотный И. В."
+  }
+]

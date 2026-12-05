@@ -1,0 +1,72 @@
+{
+  "light-01": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single ceramic coffee mug on a plain white table, studio lighting, no people, no text, simple product photo",
+    "cost": 0.0672115,
+    "wall_s": 8.66,
+    "file": "raw/source/light-01.jpg"
+  },
+  "light-02": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single wooden dining chair standing against a plain light gray wall, soft even studio lighting, no people, no text, minimalist product photo",
+    "cost": 0.0672135,
+    "wall_s": 9.7,
+    "file": "raw/source/light-02.jpg"
+  },
+  "light-03": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single potted green leafy plant in a terracotta pot on a plain wooden table, soft daylight, no people, no text, simple still life photo",
+    "cost": 0.0672145,
+    "wall_s": 8.93,
+    "file": "raw/source/light-03.jpg"
+  },
+  "light-04": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single brown leather handbag standing on a plain white table, studio lighting, no people, no text, simple product photo",
+    "cost": 0.067212,
+    "wall_s": 9.65,
+    "file": "raw/source/light-04.jpg"
+  },
+  "light-05": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single bicycle helmet resting on a plain wooden shelf against a light wall, soft studio lighting, no people, no text, simple product photo",
+    "cost": 0.067214,
+    "wall_s": 9.68,
+    "file": "raw/source/light-05.jpg"
+  },
+  "hard-01": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized office worker (not a real person, generic illustrated face, no real identity), shown large head-and-shoulders in frame, standing in an office hallway, holding a small handwritten paper sign that reads exactly 'VYHOD 2' in bold black letters, sign and face both clearly visible and sharp, photographic style, no other text in the scene",
+    "cost": 0.0672395,
+    "wall_s": 10.24,
+    "file": "raw/source/hard-01.jpg"
+  },
+  "hard-02": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity) standing at a whiteboard, shown large in frame, with a coffee mug on a small table beside them; the whiteboard has neat handwritten black marker text reading exactly 'PLAN NA PYATNITSU', sharp and legible, photographic style",
+    "cost": 0.0672335,
+    "wall_s": 9.8,
+    "file": "raw/source/hard-02.jpg"
+  },
+  "hard-03": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity), shown large head-and-shoulders in frame, wearing a plain blue scarf around the neck and a lanyard name badge that reads exactly 'GRUPPA A' in clear bold letters, photographic style, no other text",
+    "cost": 0.067233,
+    "wall_s": 8.64,
+    "file": "raw/source/hard-03.jpg"
+  },
+  "hard-04": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity), shown large in frame, holding a small object in one hand near their chest, standing next to a wall poster with one large word printed on it reading exactly 'STOP' in bold red letters, both face and poster text sharp and legible, photographic style",
+    "cost": 0.067236,
+    "wall_s": 12.81,
+    "file": "raw/source/hard-04.jpg"
+  },
+  "hard-05": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity), shown large in frame, seated at a small table with a cup and a plate in front of them, a small table sign standing on the table that reads exactly 'STOL NO 5' in clear black letters, photographic style, no other text",
+    "cost": 0.067236,
+    "wall_s": 9.65,
+    "file": "raw/source/hard-05.jpg"
+  }
+}

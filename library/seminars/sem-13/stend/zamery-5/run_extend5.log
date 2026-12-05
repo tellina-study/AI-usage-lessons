@@ -1,0 +1,41 @@
+=== t1-reverse-gemini3pro === (текущий расход $0.0000)
+  wall_s=25.67 cost=0.139346 -> t1-reverse-gemini3pro.png
+=== t1-reverse-gemini31flash === (текущий расход $0.1393)
+  wall_s=11.52 cost=0.0677985 -> t1-reverse-gemini31flash.png
+=== t1-reverse-gpt54img2 === (текущий расход $0.2071)
+  wall_s=11.58 cost=0.013038 -> t1-reverse-gpt54img2.png
+=== t2-repro-gemini3pro === (текущий расход $0.2202)
+  wall_s=21.46 cost=0.139242 -> t2-repro-gemini3pro.png
+=== t2-repro-gemini31flash === (текущий расход $0.3594)
+  wall_s=9.81 cost=0.0678205 -> t2-repro-gemini31flash.png
+=== t2-repro-gpt54img2 === (текущий расход $0.4272)
+  wall_s=14.12 cost=0.017866 -> t2-repro-gpt54img2.png
+=== gen:distractor-a === (текущий расход $0.4451)
+  wall_s=10.66 cost=0.067225 -> distractor-a.png
+=== gen:distractor-b === (текущий расход $0.5123)
+  wall_s=12.07 cost=0.0672215 -> distractor-b.png
+=== gen:distractor-c === (текущий расход $0.5796)
+  wall_s=9.76 cost=0.067222 -> distractor-c.png
+=== gen:t4-emblem === (текущий расход $0.6468)
+  wall_s=8.56 cost=0.067227 -> t4-emblem.png
+=== t4-cover1-gemini3pro === (текущий расход $0.7140)
+  wall_s=19.67 cost=0.138072 -> t4-cover1-gemini3pro.png
+=== t4-cover1-gemini31flash === (текущий расход $0.8521)
+  wall_s=10.13 cost=0.067792 -> t4-cover1-gemini31flash.png
+=== t4-cover1-gpt54img2 === (текущий расход $0.9199)
+  wall_s=13.2 cost=0.017394 -> t4-cover1-gpt54img2.png
+=== t4-cover2-gemini3pro === (текущий расход $0.9373)
+  wall_s=19.7 cost=0.13835 -> t4-cover2-gemini3pro.png
+=== t4-cover2-gemini31flash === (текущий расход $1.0756)
+  wall_s=10.99 cost=0.0677895 -> t4-cover2-gemini31flash.png
+=== t4-cover2-gpt54img2 === (текущий расход $1.1434)
+  wall_s=11.1 cost=0.012838 -> t4-cover2-gpt54img2.png
+=== t4-cover3-gemini3pro === (текущий расход $1.1562)
+  wall_s=17.57 cost=0.138038 -> t4-cover3-gemini3pro.png
+=== t4-cover3-gemini31flash === (текущий расход $1.2943)
+  wall_s=9.88 cost=0.0677865 -> t4-cover3-gemini31flash.png
+=== t4-cover3-gpt54img2 === (текущий расход $1.3621)
+  wall_s=12.01 cost=0.017314 -> t4-cover3-gpt54img2.png
+
+Готово: 19 оплаченных вызовов, суммарный расход $1.3794 (потолок $2.2)
+/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/results_zamery5.json — полный лог; картинки — /home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/*.png, /home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/results/*.png

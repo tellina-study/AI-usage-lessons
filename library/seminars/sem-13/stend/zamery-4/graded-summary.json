@@ -1,0 +1,66 @@
+{
+  "('openai/gpt-4o-mini', 'ref', 'easy')": {
+    "broken_total": 10,
+    "broken_detected": 8,
+    "correct_total": 10,
+    "correct_false_alarm": 7,
+    "correct_false_alarm_date_only": 1,
+    "ambiguous": 0
+  },
+  "('openai/gpt-4o-mini', 'blind', 'easy')": {
+    "broken_total": 10,
+    "broken_detected": 10,
+    "correct_total": 10,
+    "correct_false_alarm": 9,
+    "correct_false_alarm_date_only": 8,
+    "ambiguous": 0
+  },
+  "('google/gemini-3-pro-image', 'ref', 'easy')": {
+    "broken_total": 10,
+    "broken_detected": 9,
+    "correct_total": 10,
+    "correct_false_alarm": 1,
+    "correct_false_alarm_date_only": 0,
+    "ambiguous": 0
+  },
+  "('google/gemini-3-pro-image', 'blind', 'easy')": {
+    "broken_total": 10,
+    "broken_detected": 10,
+    "correct_total": 10,
+    "correct_false_alarm": 5,
+    "correct_false_alarm_date_only": 4,
+    "ambiguous": 0
+  },
+  "('openai/gpt-4o-mini', 'ref', 'hard')": {
+    "broken_total": 10,
+    "broken_detected": 8,
+    "correct_total": 10,
+    "correct_false_alarm": 9,
+    "correct_false_alarm_date_only": 0,
+    "ambiguous": 0
+  },
+  "('openai/gpt-4o-mini', 'blind', 'hard')": {
+    "broken_total": 10,
+    "broken_detected": 7,
+    "correct_total": 10,
+    "correct_false_alarm": 5,
+    "correct_false_alarm_date_only": 2,
+    "ambiguous": 0
+  },
+  "('google/gemini-3-pro-image', 'ref', 'hard')": {
+    "broken_total": 10,
+    "broken_detected": 10,
+    "correct_total": 10,
+    "correct_false_alarm": 0,
+    "correct_false_alarm_date_only": 0,
+    "ambiguous": 0
+  },
+  "('google/gemini-3-pro-image', 'blind', 'hard')": {
+    "broken_total": 10,
+    "broken_detected": 8,
+    "correct_total": 10,
+    "correct_false_alarm": 1,
+    "correct_false_alarm_date_only": 1,
+    "ambiguous": 0
+  }
+}

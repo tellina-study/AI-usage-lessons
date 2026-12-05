@@ -1,0 +1,36 @@
+[
+  {
+    "pair": "e4",
+    "difficulty": "easy",
+    "variant": "broken",
+    "path": "raw/pair-e4-broken.png",
+    "judge": "openai/gpt-4o-mini",
+    "mode": "ref",
+    "rep": 2,
+    "attempt": 1,
+    "ok": true,
+    "content": "ВЕРДИКТ: ОШИБЫ ЕСТЬ  \nОбнаружены расхождения в строке с номером: буква \"С\" в \"Номер: СЕМ13-004\" отличается от эталона.",
+    "cost": 0.00280995,
+    "wall_s": 3.23,
+    "finish_reason": "stop",
+    "verdict": null,
+    "mentions_date": false
+  },
+  {
+    "pair": "h3",
+    "difficulty": "hard",
+    "variant": "correct",
+    "path": "raw/pair-h3-correct.png",
+    "judge": "openai/gpt-4o-mini",
+    "mode": "blind",
+    "rep": 1,
+    "attempt": 1,
+    "ok": true,
+    "content": "ВЕРДИКТ: ОШИБКИ НЕТ  \nТекст на сертификате оформлен корректно, все данные представлены правильно.",
+    "cost": 0.0055629,
+    "wall_s": 3.25,
+    "finish_reason": "stop",
+    "verdict": null,
+    "mentions_date": false
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "gemini3pro": {
+    "A": {
+      "truth": "DISTRACTOR-3",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-c.png"
+    },
+    "B": {
+      "truth": "DISTRACTOR-2",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-b.png"
+    },
+    "C": {
+      "truth": "REAL",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/results/t2-repro-gemini3pro.png"
+    },
+    "D": {
+      "truth": "DISTRACTOR-1",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-a.png"
+    }
+  },
+  "gemini31flash": {
+    "A": {
+      "truth": "REAL",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/results/t2-repro-gemini31flash.png"
+    },
+    "B": {
+      "truth": "DISTRACTOR-3",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-c.png"
+    },
+    "C": {
+      "truth": "DISTRACTOR-1",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-a.png"
+    },
+    "D": {
+      "truth": "DISTRACTOR-2",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-b.png"
+    }
+  },
+  "gpt54img2": {
+    "A": {
+      "truth": "DISTRACTOR-3",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-c.png"
+    },
+    "B": {
+      "truth": "DISTRACTOR-1",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-a.png"
+    },
+    "C": {
+      "truth": "DISTRACTOR-2",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/distractor-b.png"
+    },
+    "D": {
+      "truth": "REAL",
+      "source": "/home/harness/harness-projects/256/.worktrees/folder-288/session-7ff4216f-b49771be/library/seminars/sem-13/stend/zamery-5/raw/results/t2-repro-gpt54img2.png"
+    }
+  }
+}

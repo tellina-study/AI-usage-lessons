@@ -50,6 +50,15 @@ OWN_TOL = 4.0           # pt — на столько строка вправе �
                         # такая строка приходила ложным «РЕЖЕТ».
 
 
+def _own_text(sh):
+    """Текст, который фигура сама несёт в своём `text_frame` — `None` у фигур
+    без текста (линия, картинка, пустая коробка-подложка)."""
+    try:
+        return sh.text_frame.text if sh.has_text_frame else None
+    except (AttributeError, NotImplementedError):
+        return None
+
+
 def shapes_of(pptx_path, want=None):
     prs = Presentation(pptx_path)
     out = {}
@@ -67,7 +76,7 @@ def shapes_of(pptx_path, want=None):
                 solid = sh.fill.type == MSO_FILL.SOLID
             except (AttributeError, TypeError, NotImplementedError):
                 solid = False
-            rows.append((l, t, l + w, t + h, solid))
+            rows.append((l, t, l + w, t + h, solid, _own_text(sh)))
         out[i] = rows
     return out
 
@@ -82,7 +91,14 @@ def lines_of(page):
     return out
 
 
-def cuts(shape, line_bbox):
+_WS = re.compile(r"\s+")
+
+
+def _norm(s):
+    return _WS.sub(" ", s).strip()
+
+
+def cuts(shape, line_bbox, line_text=None):
     """Насколько фигура ПЕРЕСЕКАЕТ строку, не будучи её собственной рамкой.
 
     Признак владения — фигура НАЧИНАЕТСЯ не ниже строки и накрывает её по
@@ -92,8 +108,30 @@ def cuts(shape, line_bbox):
     содержит строку» владелец переставал опознаваться. Фигуру, которую ставят
     ПОД текст, от собственной рамки отличает именно верх: пилюли на пробе
     начинаются на 11 pt ниже верха строки, которую режут.
+
+    Второй, независимый от геометрии признак владения — ТЕКСТ (issue #358,
+    С13 n05): строка, которую LibreOffice реально нарисовал, — дословный
+    кусок текста САМОЙ этой фигуры (`sh.text_frame.text`), после переноса по
+    словам своим собственным шрифтом. Замерено на n05: заголовок-дивайдер
+    (`g_case_divider`) перенёсся у LibreOffice на «…документов с именами» /
+    «людей», а не на «…документов с» / «именами людей», как предсказывал
+    собственный перенос `metrics.wrap()` (разные шрифты — разный перенос,
+    см. `metrics.py` про K_LAYOUT/ARIAL_K) — первая строка превысила ширину
+    СОБСТВЕННОЙ рамки на 6,7 pt, что больше `OWN_TOL` (4.0, калиброван по
+    куда меньшим случаям — 1.3 pt и 2.1 pt). Раздвигать `OWN_TOL` до 6.7+ pt
+    вслепую опасно для всей остальной колоды (общий сборщик, не только С13):
+    эта проверка — главный сторож РЕАЛЬНЫХ чужих фигур поверх текста, и более
+    широкий допуск тем же движением прячет и настоящие такие случаи. Текстовое
+    владение — точнее: оно не зависит от того, НАСКОЛЬКО фигура процитировала
+    свою собственную строку мимо её же декларативной ширины, а прямо
+    сверяет, что это буквально ОДИН И ТОТ ЖЕ текст, а не чужой, который
+    наехал поверх. Проверено по всем уже собранным декам курса (sem-02…
+    sem-12, см. notes/mcp-limitations.md [#358-5]): настоящие «РЕЖЕТ»
+    остаются настоящими — там строка, на которую жалуется проверка, не
+    входит в текст фигуры, которая на неё «наступает».
     """
-    sl, st, sr, sb = shape[:4]
+    sl, st, sr, sb, *_rest = shape
+    shape_text = shape[5] if len(shape) > 5 else None
     lx0, ly0, lx1, ly1 = line_bbox
     ov_x = min(sr, lx1) - max(sl, lx0)
     ov_y = min(sb, ly1) - max(st, ly0)
@@ -101,6 +139,8 @@ def cuts(shape, line_bbox):
         return 0.0
     owns = (sl <= lx0 + OWN_TOL and sr >= lx1 - OWN_TOL
             and st <= ly0 + OWN_TOL)
+    if not owns and line_text and shape_text:
+        owns = _norm(line_text) in _norm(shape_text)
     return 0.0 if owns else ov_y
 
 
@@ -112,7 +152,7 @@ def spills(shape, line_bbox):
     печатается тёмным по белому за её краем. Для незалитой рамки это не дефект
     (её не видно), поэтому проверка ограничена заливкой.
     """
-    sl, st, sr, sb, solid = shape
+    sl, st, sr, sb, solid, *_rest = shape
     lx0, ly0, lx1, ly1 = line_bbox
     if not solid:
         return 0.0
@@ -203,7 +243,7 @@ def check(pptx_path, pdf_path, pages=None):
             continue
         for bbox, txt, _size in lines_of(doc[i]):
             for s in shapes:
-                ov = cuts(s, bbox)
+                ov = cuts(s, bbox, txt)
                 if ov:
                     msgs.append(f"РЕЖЕТ [стр. {i + 1}]: фигура (верх {s[1]:.1f} pt) "
                                 f"заходит на строку «{txt[:34]}» на {ov:.1f} pt")

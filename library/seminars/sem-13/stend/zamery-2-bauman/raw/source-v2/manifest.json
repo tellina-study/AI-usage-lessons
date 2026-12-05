@@ -1,0 +1,10 @@
+{
+  "bauman-01": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A university campus entrance scene in classic Russian technical-university architectural style: a tall historic academic building with a prominent clock tower topped by a slender spire, columned stone facade, in the background; a friendly fictional cartoon-stylized male student (not a real person, generic illustrated face, no real identity), wearing a plain backpack, shown large head-and-shoulders in frame in the foreground, standing on the entrance plaza; beside him, a rectangular metal entrance signboard mounted on a stone pedestal reads exactly 'ГЛАВНЫЙ УЧЕБНЫЙ КОРПУС' in bold black Cyrillic capital letters on a light background, sharp and legible; absolutely no university crest, no coat of arms, no emblem, no heraldic shield, no logos anywhere in the scene; photographic style, overcast daylight, no other text in the scene",
+    "cost": 0.0672865,
+    "wall_s": 10.81,
+    "file": "raw/source-v2/bauman-01.jpg",
+    "png_file": "raw/source-v2/bauman-01.png"
+  }
+}

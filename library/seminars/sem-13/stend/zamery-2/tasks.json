@@ -1,0 +1,106 @@
+{
+  "_note": "Прямоугольник правки region=[x,y,w,h] в пикселях исходника (1408x768), зафиксирован ДО прогона A/B/C по всем изображениям (PLAN §2.2: 'одинаково для всех вариантов на одном изображении'). target_hue/target_gray — параметры детерминированной перекраски варианта C (HSV-сдвиг в Pillow/numpy, без модели).",
+  "light-01": {
+    "kind": "light",
+    "object": "керамическая кружка с кофе",
+    "region": [500, 190, 380, 450],
+    "instruction": "Remove the coffee mug completely from the table. Fill that area with the same plain white table and wall surface as the rest of the photo. Keep everything else in the photo exactly unchanged.",
+    "c_mode": "fill_sampled",
+    "c_note": "Операция без модели здесь — не 'перекраска', а детерминированная заливка региона цветом, взятым из соседнего фона (сэмпл угла региона) — честный аналог 'удалить предмет' без семантики."
+  },
+  "light-02": {
+    "kind": "light",
+    "object": "деревянный стул",
+    "region": [610, 195, 280, 530],
+    "instruction": "Change the color of the wooden chair to black (painted black wood). Keep the wall, floor and everything else in the photo exactly unchanged.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 0.15,
+    "c_note": "Операция без модели — HSV-сдвиг внутри региона к тёмно-серому/чёрному (занижение V), без модели."
+  },
+  "light-03": {
+    "kind": "light",
+    "object": "цветочный горшок (терракота)",
+    "region": [560, 390, 340, 350],
+    "instruction": "Change the color of the terracotta flower pot to matte white. Keep the plant leaves, the table and the window exactly unchanged.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 1.6,
+    "c_note": "Операция без модели — HSV-сдвиг горшка к светло-серому/белому (повышение V, занижение S)."
+  },
+  "light-04": {
+    "kind": "light",
+    "object": "кожаная сумка",
+    "region": [420, 95, 600, 580],
+    "instruction": "Change the color of the leather bag from brown to black. Keep the table, the wall and everything else in the photo exactly unchanged.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 0.2,
+    "c_note": "Операция без модели — HSV-сдвиг сумки к чёрному (занижение V) внутри региона."
+  },
+  "light-05": {
+    "kind": "light",
+    "object": "велосипедный шлем",
+    "region": [500, 150, 450, 420],
+    "instruction": "Change the color of the bicycle helmet from dark blue to bright red. Keep the wooden shelf and the wall exactly unchanged.",
+    "c_mode": "hue",
+    "target_hue": 0,
+    "c_note": "Операция без модели — HSV hue-сдвиг шлема на красный (H=0) внутри региона, S/V сохранены."
+  },
+  "hard-01": {
+    "kind": "hard",
+    "object": "полосатая рубашка",
+    "near": "лицо сверху, табличка «ВЫХОД 2» снизу",
+    "region": [400, 300, 600, 150],
+    "instruction": "Change the color of his striped shirt to charcoal gray. Keep his face, hair, the paper sign and its text, and everything else in the photo exactly the same.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 0.55,
+    "c_note": "Регион — полоса рубашки между лицом и табличкой; не захватывает ни лицо, ни текст таблички.",
+    "_rework2_note": "issue #358 раунд 3: перегенерация дала МУЖЧИНУ в полосатой рубашке вместо женщины в бирюзовом пиджаке (ничего в промте не фиксировало ни пол, ни цвет/тип одежды — случайность конкретной генерации). Объект/инструкция/c_note обновлены под фактическую новую картинку; регион обрезан по высоте (150 вместо 160) — небольшой запас от верхнего края таблички."
+  },
+  "hard-02": {
+    "kind": "hard",
+    "object": "бирюзовый пиджак женщины",
+    "near": "лицо сверху, текст маркерной доски справа",
+    "region": [300, 290, 220, 260],
+    "instruction": "Change the color of her teal blazer to black. Keep her face, glasses, the whiteboard text, and everything else in the photo exactly the same.",
+    "c_mode": "hue",
+    "target_gray": true,
+    "target_value_scale": 0.2,
+    "c_note": "Регион — пиджак женщины слева от доски, ниже лица; не захватывает ни лицо, ни текст доски справа.",
+    "_rework2_note": "issue #358 раунд 3: перегенерация поставила кружку «ПЯТНИЦА!» на дальний табурет слева, вне кадра рядом с текстом — прежний объект (кружка на столике под текстом) в новой картинке отсутствует. Объект заменён на бирюзовый пиджак женщины (стоит прямо рядом с доской, под лицом) — тот же дух задачи (объект рядом и с лицом, и с текстом), регион/инструкция/c_mode переопределены заново."
+  },
+  "hard-03": {
+    "kind": "hard",
+    "object": "шарф",
+    "near": "лицо сверху, бейдж «ГРУППА А» снизу",
+    "region": [470, 390, 440, 230],
+    "instruction": "Change the color of the scarf from blue to bright red. Keep the face and the name badge with its text exactly the same.",
+    "c_mode": "hue",
+    "target_hue": 0,
+    "c_note": "Регион — шарф между лицом и бейджем, не захватывает ни то, ни другое."
+  },
+  "hard-04": {
+    "kind": "hard",
+    "object": "сердечко-подвеска в руках",
+    "near": "лицо сверху, табличка «СТОП» справа",
+    "region": [440, 460, 220, 180],
+    "instruction": "Change the color of the heart-shaped charm/pendant he is holding from orange to blue. Keep the boy's face, the STOP sign and its text, and everything else exactly the same.",
+    "c_mode": "hue",
+    "target_hue": 220,
+    "c_note": "Регион — только сердечко-подвеска в руках, между лицом и табличкой СТОП.",
+    "_rework2_note": "issue #358 раунд 3: перегенерация дала вместо игрушечной машинки оранжево-красное сердечко-подвеска (handmade heart) в тех же руках, в той же позиции между лицом и табличкой — объект/инструкция обновлены под фактическую картинку, регион чуть расширен (220×180 вместо 210×160) под реальные границы подвески; target_hue (синий) не менялся, остаётся тем же цветом назначения."
+  },
+  "hard-05": {
+    "kind": "hard",
+    "object": "кофейная чашка на столе",
+    "near": "лицо сверху-справа, табличка «СТОЛ №5» слева",
+    "region": [610, 520, 160, 110],
+    "instruction": "Change the color of the coffee cup from cream/white to bright blue. Keep the boy's face, the table sign and its text, the croissant plate, and everything else exactly the same.",
+    "c_mode": "hue",
+    "target_hue": 220,
+    "c_note": "Регион — только чашка, между лицом (справа-сверху) и табличкой (слева).",
+    "_rework2_note": "issue #358 раунд 3: регион подвинут точнее под фактическое положение чашки в новой картинке (была [600,480,150,110], стала [610,520,160,110] — та же чашка, тот же объект/инструкция, просто точнее по пикселям). Отдельно замечено: модель дорисовала ВТОРУЮ, частично отрезанную голову справа от основного лица (артефакт генерации, не связан со сменой языка таблички) — учтено при разметке вырезок лица на шаге crop (см. README)."
+  }
+}

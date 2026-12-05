@@ -1,0 +1,32 @@
+[
+  {
+    "model": "google/gemini-3-pro-image",
+    "attempt": 1,
+    "ok": true,
+    "path": "raw/manifest-google_gemini-3-pro-image.png",
+    "n_bytes": 1444598,
+    "header": "data:image/png;base64",
+    "cost": 0.138044,
+    "wall_s": 17.3
+  },
+  {
+    "model": "google/gemini-3.1-flash-image",
+    "attempt": 1,
+    "ok": true,
+    "path": "raw/manifest-google_gemini-3.1-flash-image.png",
+    "n_bytes": 1441040,
+    "header": "data:image/png;base64",
+    "cost": 0.06722,
+    "wall_s": 7.79
+  },
+  {
+    "model": "openai/gpt-5.4-image-2",
+    "attempt": 1,
+    "ok": true,
+    "path": "raw/manifest-openai_gpt-5.4-image-2.png",
+    "n_bytes": 853878,
+    "header": "data:image/png;base64",
+    "cost": 0.22539,
+    "wall_s": 86.73
+  }
+]

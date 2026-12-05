@@ -1,0 +1,82 @@
+{
+  "light-01": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single ceramic coffee mug on a plain white table, studio lighting, no people, no text, simple product photo",
+    "cost": 0.0672115,
+    "wall_s": 9.8,
+    "file": "raw/source-v2/light-01.jpg",
+    "png_file": "raw/source-v2/light-01.png"
+  },
+  "light-02": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single wooden dining chair standing against a plain light gray wall, soft even studio lighting, no people, no text, minimalist product photo",
+    "cost": 0.0672135,
+    "wall_s": 8.65,
+    "file": "raw/source-v2/light-02.jpg",
+    "png_file": "raw/source-v2/light-02.png"
+  },
+  "light-03": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single potted green leafy plant in a terracotta pot on a plain wooden table, soft daylight, no people, no text, simple still life photo",
+    "cost": 0.0672145,
+    "wall_s": 9.81,
+    "file": "raw/source-v2/light-03.jpg",
+    "png_file": "raw/source-v2/light-03.png"
+  },
+  "light-04": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single brown leather handbag standing on a plain white table, studio lighting, no people, no text, simple product photo",
+    "cost": 0.067212,
+    "wall_s": 8.56,
+    "file": "raw/source-v2/light-04.jpg",
+    "png_file": "raw/source-v2/light-04.png"
+  },
+  "light-05": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A single bicycle helmet resting on a plain wooden shelf against a light wall, soft studio lighting, no people, no text, simple product photo",
+    "cost": 0.067214,
+    "wall_s": 9.71,
+    "file": "raw/source-v2/light-05.jpg",
+    "png_file": "raw/source-v2/light-05.png"
+  },
+  "hard-01": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized office worker (not a real person, generic illustrated face, no real identity), shown large head-and-shoulders in frame, standing in an office hallway, holding a small handwritten paper sign that reads exactly 'ВЫХОД 2' in bold black Cyrillic letters, sign and face both clearly visible and sharp, photographic style, no other text in the scene",
+    "cost": 0.067242,
+    "wall_s": 17.01,
+    "file": "raw/source-v2/hard-01.jpg",
+    "png_file": "raw/source-v2/hard-01.png"
+  },
+  "hard-02": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity) standing at a whiteboard, shown large in frame, with a coffee mug on a small table beside them; the whiteboard has neat handwritten black marker text reading exactly 'ПЛАН НА ПЯТНИЦУ' in Cyrillic letters, sharp and legible, photographic style",
+    "cost": 0.0672385,
+    "wall_s": 9.63,
+    "file": "raw/source-v2/hard-02.jpg",
+    "png_file": "raw/source-v2/hard-02.png"
+  },
+  "hard-03": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity), shown large head-and-shoulders in frame, wearing a plain blue scarf around the neck and a lanyard name badge that reads exactly 'ГРУППА А' in clear bold Cyrillic letters, photographic style, no other text",
+    "cost": 0.067235,
+    "wall_s": 9.85,
+    "file": "raw/source-v2/hard-03.jpg",
+    "png_file": "raw/source-v2/hard-03.png"
+  },
+  "hard-04": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity), shown large in frame, holding a small object in one hand near their chest, standing next to a wall poster with one large word printed on it reading exactly 'СТОП' in bold red Cyrillic letters, both face and poster text sharp and legible, photographic style",
+    "cost": 0.067238,
+    "wall_s": 10.7,
+    "file": "raw/source-v2/hard-04.jpg",
+    "png_file": "raw/source-v2/hard-04.png"
+  },
+  "hard-05": {
+    "model": "google/gemini-3.1-flash-image",
+    "prompt": "A friendly fictional cartoon-stylized person (not a real person, generic illustrated face, no real identity), shown large in frame, seated at a small table with a cup and a plate in front of them, a small table sign standing on the table that reads exactly 'СТОЛ №5' in clear black Cyrillic letters, photographic style, no other text",
+    "cost": 0.067237,
+    "wall_s": 12.84,
+    "file": "raw/source-v2/hard-05.jpg",
+    "png_file": "raw/source-v2/hard-05.png"
+  }
+}

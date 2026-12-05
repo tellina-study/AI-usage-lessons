@@ -2,7 +2,7 @@
 lecture: 13
 title: "AI в логистике и транспорте"
 module: 3
-duration_min: 75
+duration_min: 90
 learning_outcomes: [LO1, LO2, LO7]
 audience: "студенты-инженеры 3 курса (универсальная, не отраслевые специалисты)"
 status: planning

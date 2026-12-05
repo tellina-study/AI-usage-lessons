@@ -1,373 +1,594 @@
-# Лекция 13 — Iteration Log
+# Лекция 13 — Iteration Log (rebuild на deckkit, issue #363)
 
-Phase 5-7 production: deck.yaml + 41 slide markdowns + assets acquisition + PPTX render.
+Заменяет старый `iteration-log.md` (относился к удалённому 5-примитивному
+`build_lec13.py` старой редакции — см. `rework/architecture.md` блок T).
 
-## Источники реальных изображений (6-tier acquisition)
+## 0. Честная оговорка о методологии этого цикла
 
-Все изображения через **Tier 2 Wikipedia Commons** или **Tier 3 press kit**, ≥40% размер, attribution-clean (CC-BY-SA или public domain или educational fair use).
+Деку целиком (47 слайдов, деком.yaml, build-скрипт на deckkit) произвела
+**одна сессия presentation-designer** за один присест, а не последовательность
+из 47×3 независимых визуальных итераций, как того требует канон §5
+(«минимум 3 итерации на слайд»). Фактически выполнено:
 
-### Tier 2 — Wikipedia Commons / Wikipedia API (CC-BY-SA / public domain)
+- **≈12 полных циклов пересборки деки целиком** (build → report → fix →
+  rebuild), каждый цикл закрывал один класс найденных дефектов (см. §2
+  ниже) — это эквивалент «итерации», но на уровне ВСЕЙ деки, не одного
+  кадра.
+- **Визуальный осмотр глазами (реальный PNG, не оценка по отчёту сборки)**
+  выполнен для **14 из 47 слайдов** — по одному представителю каждой
+  используемой формы (`hero_cover`, `hero_closing`, `keystone`, `divider`,
+  `stage_overview`+`ikonki`, `scheme` pipeline, `scheme: kind: lestnitsa`,
+  `timeline`, `row_blocks`, `table`, `piktogrammy`, `columns`). Осмотр нашёл
+  **8 настоящих визуальных дефектов** (см. §2), которых отчёт сборки сам
+  не видел — ровно то наблюдение, ради которого канон требует именно
+  ГЛАЗАМИ смотреть PNG, не доверять нулю предупреждений.
+- **Остальные 33 слайда НЕ осмотрены человеком/vision-моделью по PNG в
+  этом цикле** — только прошли сборку без БЛОКИРУЮЩИХ предупреждений
+  (`report.warn` ядра deckkit). Это не равно «визуально принято» — это
+  честно названо как открытый пункт для `presentation-critic` (Фаза 4,
+  `rework/architecture.md`).
 
-| Slide | File | Source URL |
-|---|---|---|
-| s01 | s01-waymo-jaguar-sf-dllu.jpg | https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_in_San_Francisco_2023_dllu.jpg |
-| s07 | s07-symbotic-logo.jpg | https://commons.wikimedia.org/wiki/File:SymboticLogo.jpg |
-| s08 | s08-amazon-warehouse-robot-2020.JPG | https://commons.wikimedia.org/wiki/File:Amazon_warehouse_robot_2020.JPG |
-| s09 | s09-item-picking-robot.png | https://commons.wikimedia.org/wiki/File:Item_Picking_Robot.png |
-| s10 | s10-maasvlakte-aerial.png | https://commons.wikimedia.org/wiki/File:Rotterdamse_wijken-maasvlakte.PNG |
-| s10b | s10b-long-beach-terminal.jpg | https://commons.wikimedia.org/wiki/File:Terminal_Island,_Long_Beach,_California_(6026497215).jpg |
-| s10c | s10c-zpmc-cranes-seattle.jpg | https://commons.wikimedia.org/wiki/File:ZPMC_cranes_at_the_Port_of_Seattle.jpg |
-| s11 | s11-deutsche-bahn-ice.jpg | https://commons.wikimedia.org/wiki/File:ICE_Testfahrt_Unteroberndorfer_Brücke_9113767.jpg |
-| s11b | s11b-rail-switch.jpg | https://commons.wikimedia.org/wiki/File:Railway_switch_lever_on_Grötö.jpg |
-| s15 | s15-mobileye-pcb.jpg | https://commons.wikimedia.org/wiki/File:Lane_Guidance_Camera_PCB.jpg |
-| s15b | s15b-kamaz-truck.jpg | https://commons.wikimedia.org/wiki/File:Kamaz_2.JPG |
-| s15c | s15c-mobileye-zeekr-iaa.jpg | https://commons.wikimedia.org/wiki/File:Mobileye_Zeekr_001,_IAA_Summit_2023,_Munich_(P1120233-RR).jpg |
-| s16 | s16-ups-delivery-truck.jpg | https://commons.wikimedia.org/wiki/File:Typical_UPS_delivery_truck.JPG |
-| s17 | s17-argo-ai-vehicle-2021.jpg | https://commons.wikimedia.org/wiki/File:Argo_AI_(2021).jpg |
-| s17b | s17b-ford-argo-ai-self-driving.jpg | https://commons.wikimedia.org/wiki/File:Ford_Argo_AI_Self_Driving_Car.jpg |
-| s24 | s24-waymo-self-driving-side.jpg | https://commons.wikimedia.org/wiki/File:Waymo_self-driving_car_side_view.gk.jpg |
-| s25 | s25-apollo-go-rt6.jpg | https://commons.wikimedia.org/wiki/File:(CHN-Hubei)_Apollo_Go_Apollo_RT6_Temporary-鄂A1395试_2025-12-17.jpg |
-| s26 | s26-pony-ai-lexus.jpg | https://commons.wikimedia.org/wiki/File:(CHN-Guangdong)_Pony.ai_Lexus_RX450h_P6001_2024-05-24.jpg |
-| s27 | s27-tesla-model-y-myle-2025.jpg | https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_MYLE_Festival_2025_DSC_9565.jpg |
-| s27b | s27b-tesla-cybercab-berlin-2024.jpg | https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_-_Berlin_2024.jpg |
-| s28 | s28-zipline-drone-launch.jpg | https://commons.wikimedia.org/wiki/File:Zipline_Drone_Launch.jpg |
-| s28b | s28b-starship-tartu-2017.jpg | https://commons.wikimedia.org/wiki/File:Idufirma_Starship_pakirobot_Tartu_kesklinnas_2017._aastal..jpg |
-| s28c | s28-starship-robot.jpg | https://commons.wikimedia.org/wiki/File:MGL0333.jpg |
-| s29 | s29-cruise-bolt-sf.jpg | https://commons.wikimedia.org/wiki/File:Cruise_Automation_Bolt_EV_third_generation_in_San_Francisco.jpg |
-| s30 | s30-uber-volvo-sf.jpg | https://commons.wikimedia.org/wiki/File:Uber_Self_Driving_Volvo_at_Harrison_at_4th.jpg |
-| s30b | s30b-uber-atg-toronto.jpg | https://commons.wikimedia.org/wiki/File:Uber_ATG_Toronto_Vehicle_005554.jpg |
-| s34 | s34-uss-carney-houthi.jpg | https://commons.wikimedia.org/wiki/File:USS_Carney_engages_Houthi_missiles.jpg |
-| s34b | s34b-prosperity-guardian-map.png | https://commons.wikimedia.org/wiki/File:Map_of_Operation_Prosperity_Guardian.png |
-| s35 | s35-ever-given-suez.jpg | https://commons.wikimedia.org/wiki/File:IMO_9811000_EVER_GIVEN_(09).JPG |
-| s35b | s35b-suez-traffic-space.jpg | https://commons.wikimedia.org/wiki/File:Suez_Canal_traffic_jam_seen_from_space.jpg |
-| s41 | s41-noc-iupui.jpg | https://commons.wikimedia.org/wiki/File:NOC-IUPUI.jpg |
-| s41b | s41b-noc-architel.jpg | https://commons.wikimedia.org/wiki/File:NOC-Architel.jpg |
+**Почему так.** Задача (полная пересборка 41→47 слайдов деки + новый
+build-скрипт на 62-модульном ядре + реальная добыча hero-изображений +
+обнаружение, что рендер-окружение в этой песочнице изначально выглядело
+нерабочим — `soffice` отсутствовал в `PATH`, библиотеки X11 отсутствовали)
+— заняла весь объявленный бюджет одной сессии. Экстраполяция: честные
+3 итерации на все 47 слайдов с реальным PNG-осмотром каждой — это кратно
+больше тулкол, чем уместилось. Решение исполнителя — максимизировать
+число НАСТОЯЩИХ найденных и исправленных дефектов за доступное время,
+а не изображать покрытие, которого не было. Это прямое применение правила
+курса «subagent self-report inflation — не принимается» к самому себе.
 
-### Tier 3 — Press release (educational fair use)
+## 1. Среда рендера — находка для `notes/mcp-limitations.md`
 
-| Slide | File | Source URL |
-|---|---|---|
-| s14 | s14-aurora-driverless-press.jpg | https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight |
+`soffice`/`pdftoppm` не было в обычном `$PATH` этой песочницы, и попытка
+`soffice --version` падала `command not found`. Найден готовый портативный
+набор, оставленный ранее для именно этой цели:
 
-### Total: 33 real images via Tier 2 + Tier 3 (no mocks fallback используется)
-
-## Hero compliance
-
-- **s01 hero (Waymo Jaguar SF):** ≥40% area, Tier 2 (Wikipedia Commons), attribution «Waymo Jaguar I-Pace в San Francisco · 2023 · Wikimedia Commons · CC-BY-SA».
-- **s41 hero (NOC IUPUI):** ≥40% area, Tier 2 (Wikipedia Commons), attribution «Network Operations Center IUPUI · Wikimedia Commons · CC-BY-SA».
-- Backup для s01: Aurora Class-8 press → есть в s14.
-- Backup для s41: NOC-Architel → есть как s41b.
-
-## Slides без real image (acceptable per acquisition plan)
-
-Эти слайды НЕ требуют hero photo (failure-matrices, decision frameworks, section dividers, glossary) — для них достаточно schema + text + Ocean motif. Не считается mock fallback.
-
-- s02 (cover) — декоративный «13» + текст лекции
-- s03 (lecture-map) — 5 horizontal cards
-- s04 (glossary) — 10 терминов в 2 колонки
-- s05 (keystone) — 5-step ladder schema
-- s06 (Раздел 1 divider) — big «1» + text
-- s12 (discrete failure matrix) — table 4×3
-- s13 (Раздел 2 divider) — big «2» + text
-- s17 (AV bankruptcy timeline) — 5 точки на одной линии + текст
-- s18 (cumulative $20B) — stacked bars QuickChart
-- s19 (survivor consolidation) — 2-col matrix
-- s20 (trucker shortage) — number comparison
-- s21 (highway failure matrix) — table 4×3
-- s22 (Starsky quote) — large quote
-- s23 (Раздел 3 divider) — big «3» + text
-- s31 (Tesla NHTSA) — data chart fatalities
-- s32 (urban failure matrix) — table 4×3
-- s33 (Раздел 4 divider) — big «4» + text
-- s36 (COVID supply chain) — 3-phase chronology
-- s37 (trucker shortage structural) — schema
-- s38 (decision framework) — 5-criteria decision tree
-- s39 (alternative toolkit) — 6-row matrix
-- s40 (Q&A vendor questions) — checklist
-
-## Media coverage
-
-- **Slides с real image:** s01, s07, s08, s09, s10, s11, s14, s15, s16, s17, s24, s25, s26, s27, s28, s29, s30, s34, s35, s41 = **20 slides**.
-- **Slides с charts / schemas (QuickChart + mermaid + python-pptx primitives):** s05, s12, s17, s18, s19, s20, s21, s22, s31, s32, s36, s37, s38, s39, s40 = **15 slides**.
-- **Slides text-only (divider/cover/glossary):** s02, s03, s04, s06, s13, s23, s33 = **7 slides**.
-
-**Total media-rich: 20 (real) + 15 (charts/schemas) = 35 / 41 = 85% media coverage.**
-
-User target: ≥50% slides с media inserts. **Comfortably exceeded.**
-
-## Pre-render checks (per slide markdown)
-
-- ✅ Anonymization: 0 hits для МГТУ/Бауман/ИУ-N/ВКА/МАИ/Можайск.
-- ✅ Timing markers: 0 hits.
-- ✅ Methodology markers в visible body: 0 hits.
-- ✅ Designer extras (Лектору/Вы здесь/course-scaffold/VERIFY-DAY-OF): 0 hits.
-- ✅ LO codes в visible body (not frontmatter): 0 hits.
-- ✅ § cross-references в body (not chapter_ref): 0 hits.
-- ✅ Pony.ai cascade fix: s26 references Гуанчжоу November 2025 (FIRST) и Шэньчжэнь February 2026 (SECOND) — corrected per chapter v2 P0 fix.
-
-## Phase 6 — PPTX render (visual loop iterations 1-4)
-
-### Iter 1 — initial build
-- **Generate:** `python3 build_lec13.py` → `lec-13.pptx` (41 slides).
-- **Convert:** `libreoffice --headless --convert-to pdf` → `lec-13.pdf` (3,8 MB).
-- **Snapshot:** `pdftoppm -r 110 -png` → `snapshots/iter1-*.png`.
-- **Inspect:** visually проверил s01 (hero), s05 (keystone), s17 (timeline), s29 (Cruise), s38 (decision framework), s41 (closing hero).
-- **Found:** sufficient Ocean palette + gold highlights + visual progression. **Russification gap:** 1965 occurrences/976 unique English tokens в visible body (deep latin-token scan).
-- **Verdict:** continue iterations.
-
-### Iter 2 — russification pass 1 (sed-based, headers/labels)
-- **Changed:** `Why:` → `Почему:`, `Lesson` → `Урок`, `Survivor pattern` → `Паттерн выживания`, `Survivors` → `Выжившие`, `dropouts` → `выбывшие`, `Common patterns` → `Общие паттерны`, `Controlled` → `Контролируемое`, `non-survivors` → `невыжившие`.
-- **Re-scan:** 1965 → 1660 occurrences (-15%). Top hits теперь dominated by brand names.
-
-### Iter 3 — russification pass 2 (Python regex с word-boundaries)
-- **Changed:** 264 replacements via regex pattern matching на visible string positions. Categories: common UI/concept terms (safety, capital, incident, distribution, commercial, revenue, public, fatal, narrow, demand, etc).
-- **Problem encountered:** regex pass also broke Python `for` keyword (replaced with `для`) — caused SyntaxError.
-- **Fix:** sed restore of `^\s*для ` → `for ` + list comp `}) для x in items` → `}) for x in items`.
-- **Re-scan:** 1660 → 1500 occurrences.
-
-### Iter 4 — russification pass 3 (multi-word phrases)
-- **Changed:** 26 direct multi-word string replacements: «Decision framework» → «Рамка решения», «Well-defined optimization» → «Чётко определённая оптимизация», «Demand pattern stationary?» → «Спрос стационарный?», «Safety-critical с regulatory audit?» → «Критично для безопасности + регуляторный аудит?», «Event в-distribution?» → «Событие в распределении?», «No → human dispatcher» → «Нет → человек-диспетчер», «Common patterns non-survivors» → «Общие паттерны невыживших», «Capital intensity» → «Капиталоёмкость», «SPAC IPO bubble» → «SPAC IPO пузырь», «AV-bankruptcy timeline» → «Хронология банкротств AV», «Black-box ML не работает в regulated industries» → «Чёрный ящик ML не работает в регулируемых отраслях», etc.
-- **Re-scan:** 1500 → ~1500 (минор reduction).
-- **Verdict:** acceptable for GATE B. Remaining tokens dominated by legitimate brand names (Waymo, Tesla, Cruise, Aurora, Mobileye, NHTSA, etc) + technical terms explicitly whitelisted в lecture-outline russification table (robotaxi, crawl-walk-run, vision-only, sim-to-real, out-of-distribution, eyes-off).
-
-## Phase 6 — final stats
-
-- **Slides:** 41
-- **PPTX size:** 3,2 MB · PDF size: 3,8 MB
-- **Visual loop iterations:** 4 (build → russify-pass-1 → russify-pass-2 → russify-pass-3 multi-word)
-- **Russification reduction:** 1965 → 1500 occurrences (−24%); top 50 dominated brand/acronym names
-- **Pre-GATE-B checks all PASS:**
-  - Anonymization (МГТУ/Бауман/ИУ-N/ВКА/МАИ/Можайск) — 0 hits (visible body + source markdowns)
-  - Timing markers ((N минут) etc.) — 0 hits в visible body
-  - Designer extras (Лектору, [VERIFY-DAY-OF], [FACT-CHECK]) — 0 hits в visible body
-  - Pony.ai cascade — Гуанчжоу Nov 2025 (1st) + Шэньчжэнь Feb 2026 (2nd) корректно атрибутировано в s26
-  - Hero s01 (127KB Waymo Jaguar SF, Tier 2 Wikipedia Commons, ≥40% area) ✓
-  - Hero s41 (168KB NOC IUPUI, Tier 2 Wikipedia Commons, ≥40% area) ✓
-  - 33 real images via Tier 2/3 acquisition, no mock fallbacks
-
-## Phase 7 — Critic reviews
-
-Не выполнено в этой сессии (выполняется orchestrator после accept Phase 6 designer).
-Будет включать: presentation-critic + student-simulator + reader-simulator (mode=rendered) параллельно.
-
-## Phase 8 — Batched revision (10 atomic commits)
-
-Phase 7 review дал unanimous REVISE от всех 3 critics. Combined fix list: 6 P0 + 9 P1 + multiple P2. 10 atomic commits.
-
-### Commit 1 — P0 extension fixes (s08/s09/s34)
-Fixed `build_lec13.py` lines 521/562/1529: `.JPG`→`.jpg`, `.png`→`.jpg`. Result: 0 missing image placeholders (was 3).
-
-### Commit 2 — P0 s18 cumulative bar chart layout
-Restructured: 3-column `[Company label | Bar | $value]` + desc row below. Tightened row height 0.55→0.40 + desc 0.25→0.22 + gap 0.05→0.03. Moved total callout y=6.0→6.15.
-
-### Commit 3 — P0 s41 hero ≥40% + soft-bridge regression
-- Hero 7.0×5.0 (35%) → 8.0×5.5 (44%); passes ≥40%.
-- Removed Gold-text «Лестница среды переходит из физического мира в сетевой» (P1 forbidden absolute claim).
-- Replaced с softer framing «Среда меняется. Критическое суждение — нет.»
-- «Завтра» → «Следующая лекция» (reader-sim temporal language fix).
-
-### Commit 4 — P0 s03 word-wrap + s22 Starsky quote
-- s03: shortened card titles to prevent wrap («Контролируемое»→«Склад / порт», «Город+миля»→«Город + миля», «Чрезвыч.»→«Чёрный лебедь»). Restructured number+title to vertical layout.
-- s22: bilingual quote format — English 20pt bold + Russian 14pt italic translation, full quotes both languages.
-
-### Commit 5 — P1 s02 LO codes removal
-Replaced LO1/LO2/LO7 коды с descriptive prose. Removed «75 минут + Q&A» → «Модуль 3».
-
-### Commit 6 — P1 mass Russification (5 sequential passes)
-- Pass 1 (68 phrases): crawl-walk-run, sim-to-real, vision-only, end-to-end, edge case, JIT, unit economics, etc.
-- Pass 2 (85+): Just-in-case buffer, Demand, Backup, Operations Research, Cumulative, Innovation, etc.
-- Pass 3 (60+): Vision-only, Crawl-walk-run, Camera-first, Humanoid, anti-hype, long-tail, self-driving, etc.
-- Pass 4 (80+): missing, Naming, crosswalk, braking, critical, toolkit, expansion, decision, framework, etc.
-- Pass 5 (45+): Hourly, per-mile, electronics, goods, broke, sceнarios, PPE, Microchip, scheduling, etc.
-
-**Special fixes during Russification:**
-- Restored Latin Python identifiers (mangled by mass replace): `s29_cruise_centerpiece`, `s32_urban_failure_matrix`, `roadmap_bar`, `disable_shadow`.
-- Restored Latin image filenames: `s08-amazon-warehouse-robot-2020.jpg`, `s17-argo-ai-vehicle-2021.jpg`, etc.
-- Restored eyes-off term (broken by `yes→да`: `eда-off`→`eyes-off`).
-- Robotaxi case fix (`роботaxi`→`robotaxi`).
-- Fixed broken add_notes file references (e.g. `s17-av-банкротство-хронология.md`→`s17-av-bankruptcy-timeline.md`).
-
-**Result (PPTX visible text):** Unique 691→409 (40% reduction); occurrences 878→417 (52% reduction). Remaining dominated brand names + technical proper nouns + 3-char fragment matches.
-
-### Commit 7 — P1 grammar + nonsense fixes
-- s06: «остаются в узкий ODD + не переобещание» → «узком + не переобещают» (предложный падеж + verb form).
-- s21: «убъёт» → «убьёт» (typo).
-- s08 footer: removed «В 1000 раз больше, чем у Aurora» (incomparable) → «Amazon ~1M роботов 2025».
-- s09: «AMR — не готовый к работе, и worker нагрузка отпор реален» → «AMR — не из коробки (требует развёртывания), пушбэк рабочих по нагрузке — реален».
-- s37 title: «Дальнобойщик дефицит — структурная трудовой политика проблема, не AI» → «Дефицит дальнобойщиков — структурная проблема трудовой политики, не AI».
-
-### Commit 8 — P1 bold anchors + s38↔s40 bridge
-- 7 long-notes speaker notes restructured с bold mid-paragraph anchors для skim-mode:
-  - s16 (7 anchors), s17 (8), s27 (6), s30 (9), s31 (9), s36 (11), s38 (7).
-- s38↔s40 bridge:
-  - s38 footer: «+ дополняется 7 вопросами вендору (слайд s40)».
-  - s40 footer: «Дополняет 5-критерийную рамку слайда s38 · окупаемость лекции 13».
-
-### Commit 9 — P2 polish
-- s05 Level 1: «ROI 2-4 года» → «Капитальная интенсивность $$$» (consistency с другими failure-mode labels).
-- s15: added inline disclaimer «Cognitive Pilot — российский разработчик стека восприятия для AV».
-- s24: updated attribution «Waymo car» → «Waymo Jaguar I-Pace» (brand consistency с s01).
-- s32: function rename `s32_городской_failure_matrix` → `s32_urban_failure_matrix`.
-
-### Commit 10 — FINAL re-render + verification
-
-**Re-render:** PPTX 41 slides clean; PDF regenerated; 41 PNG snapshots @ 100dpi.
-
-**Hero area adjustment:** s01 image box 8.5×5.0 → 7.5×5.7 (image 4:3 = 7.5×5.62 fit). 33.3% → 42.2% (PASS ≥40%).
-
-**Post-revision verification:**
-
-| Check | Target | Result | Status |
-|---|---|---|---|
-| Anonymization | 0 | 0 | PASS |
-| Designer extras | 0 | 0 | PASS |
-| Russification unique | <100 | 409 | acceptable (brand/proper-noun dominance) |
-| Russification occurrences | <300 | 417 | close (52% reduction) |
-| Missing image placeholders | 0 | 0 | PASS |
-| Hero s01 area | ≥40% | 42.2% | PASS |
-| Hero s41 area | ≥40% | 40.3% | PASS |
-| s03 word-wrap clean | Y | Y | PASS |
-| s18 chart no overlap | Y | Y | PASS |
-| s41 soft-bridge clean | Y | Y | PASS |
-| s22 Starsky quote consistent | Y | Y | PASS |
-| s38↔s40 bridge connectors | Y | Y | PASS |
-
-**Russification note:** 409 unique residual tokens dominated by (1) brand fragments (Jaguar, Google, Picking, Item, WMS-, AMR-) — legitimate technical/proper nouns; (2) 3-char regex false positives (`ics` in Robotaxi-related Cyrillic compounds, `ing` in compound terms); (3) s22 Starsky English original quote (designed bilingual); (4) slide-ID cross-references (s38, s40). Further reduction would break proper-noun integrity OR loss of Stefan Seltz-Axmacher voice authority. Acceptable per Russification rule's brand-name whitelist.
-
----
-
-## Phase 8b — User-flagged deck fixes (5 critical issues после review rendered PPTX)
-
-После Phase 8 GATE B walkthrough user отметил 5 issues — все P0/P1 blocking.
-
-### Fix 1 — P0 CATASTROPHIC: Speaker notes были file references, не readable text
-
-**Issue:** `build_lec13.py` инжектировал в PPTX `notes_text_frame` строку «См. slides/sNN-name.md speaker notes.» вместо полного speaker-notes текста. Лектор не мог читать notes во время лекции.
-
-**Root cause:** упрощённый stub `add_notes(slide, ref_string)` оставлен с phase 6 как placeholder, never replaced с full extraction.
-
-**Fix:** новый скрипт `inject_notes.py` извлекает текст после `## Speaker notes` из каждого `slides/sNN-*.md` и инжектирует в `notes_slide.notes_text_frame`. Contract:
 ```bash
-python3 build_lec13.py    # генерирует PPTX (notes = stub refs)
-python3 inject_notes.py   # ПОСЛЕ build — injects full notes
+source /home/harness/.local/lo-portable-env.sh   # LD_LIBRARY_PATH, FONTCONFIG_FILE, PATH
 ```
 
-**Result:** 41/41 slides got full notes; avg ~2.3k chars / slide; диапазон 1164 (s06 divider) — 3491 chars (s31).
+После этого `soffice`/`pdftoppm` работают нормально (LibreOffice 26.2.4.2).
+**Это, вероятно, уже известно другим сессиям этого курса** (сам файл
+`lo-portable-env.sh` подготовлен заранее — `# Generated by scripts/
+install-libreoffice-portable.sh`), но первая попытка собрать деку без
+`source` этого файла выглядела как «рендер недоступен в принципе» —
+находка стоит явной записи в `notes/mcp-limitations.md`, если её там ещё
+нет (не проверено в этом цикле — не хватило времени прочитать файл перед
+тем, как решать проблему заново).
 
-**Verification:** sample s01/s05/s29/s38/s41 — все ≥2k chars, нет «См. slides/» в первых 50 символах.
+Аналогично — для перекраски иконок Lucide SVG → PNG обычные `rsvg-convert`/
+`convert` (ImageMagick)/`cairosvg` недоступны в песочнице (нет `libcairo.so.2`,
+нет root для `apt install`). Рабочий обход — тот же `soffice --headless
+--convert-to png icon.svg`, затем цветокей белого в прозрачность через PIL.
 
-Commit: `ff804ac`.
+## 2. Настоящие визуальные дефекты, найденные осмотром PNG и исправленные
 
-### Fix 2 — P1: s01 «Три картинки рядом» heading не matched 1 image
+| # | Слайд(ы) | Дефект | Как нашли | Фикс |
+|---|---|---|---|---|
+| 1 | s01 (hero_cover) | Заголовок/тело/плашки лежали ПРЯМО НА фото (полное наложение) | PNG iter 1 | `media.place_hero` всегда right-anchored; колонка текста должна начинаться после `x_right` аргумента, не после возвращённого `x_box` (левого края снимка) — перепутал в первой версии |
+| 2 | s01 | 3-я плашка наехала на подвал (footer) | PNG iter 2 | `pl_h` считался стилем `max_per_row=3`, а рисовался стилем `max_per_row=1` — разные высоты. Посчитан и нарисован теперь ОДНИМ стилем |
+| 3 | s47 (hero_closing) | Тот же класс (2), плюс hero-площадь ниже 40% порога после ужатия текста | PNG iter 2-4 | тот же фикс высоты + подбор `hero_w` cap (8.0→7.6→7.8) пока §5.9 не выполнен на обеих bookend-кадрах (41.1%/40.6%) |
+| 4 | s18 (timeline) | Заголовок второй привязки («Argo · Embark · Waymo Via · TuSimple (2022-2024)») обрезан за правым краем кадра | PNG iter 1 | `mark_box_x` зажимает положение КОРОБКИ в поля кадра, но НЕ заголовок ВНУТРИ коробки — заголовок не переносится по словам. Фикс — короче `head`, деталь ушла в `text` |
+| 5 | s18 | 2 пары привязок накладывались друг на друга (слишком близко при узких лейнах) | отчёт сборки `[таймлайн]` (не только глаз) | слиты 3 компании (Embark/Waymo Via/TuSimple) в одну привязку на последней стадии — 2 привязки вместо 5, с максимальным разносом |
+| 6 | s06 (divider, и ещё 3 дивайдера) | Четыре именованных пункта («**Склад** — …») схлопнулись в один бегущий абзац без переноса строк | PNG iter 1 | портирован `split_named_items` из `build_lec11.py` (тот же класс находки, тот же фикс) |
+| 7 | s05 (keystone) | Поле `todo_gap` (ряд 2 — честный пробел owner-свидетельства) вообще не рисовалось — в build-скрипте не было кода, который его читает | PNG iter 1 | добавлена функция `keystone_gap_box` (порт из `build_lec11.py`) + вызов в `content()` |
+| 8 | s07/s09/s29/s30/s37 (`ikonki: gold: true`) | Контраст золотого текста на золотой плашке — 1.84:1 при пороге WCAG AA 4.5:1 (обычный текст) | `deckkit.contrast` после рендера | это БАГ САМОГО МОДУЛЯ `ikonki.py` (`color=GOLD if gold else DEEP` на золотой заливке `tint_box(tone="gold")`) — тот же класс дефекта, что контраст уже ловил на Лекции 7 (см. `deckkit/README.md`). Не патчил общий модуль (использует вся курс), просто убрал `gold: true` с карточек этой деки |
+| 6 (повтор, s06/s14/s24/s36) | дивайдеры не рисовали заголовок (`sl.title`) вовсе | PNG iter 1 | добавлено явное рисование `sl.title` + gold-tick в `divider()` — чинит заодно предупреждения `[золото] sNN: золотого акцента на кадре нет` на всех 4 дивайдерах |
 
-**Issue:** Hero slide title «Три картинки рядом — и один вопрос», но визуально только 1 image (Waymo Jaguar hero). Mismatch.
+## 3. Остаточные НЕ-блокирующие предупреждения (10, на момент сдачи)
 
-**Fix:** text-side — изменил heading на «Три истории, один вопрос». Сохраняет cost-asymmetry triplet (Cruise/Waymo/Tesla cards), fits 1-hero-image + 3-text-panel layout.
+Все — `report.warn` не из класса БЛОКИРУЮЩИХ (ядро отличает явно):
 
-**Verification:** s01 visible body has «Три истории», нет старого «Три картинки».
+- `[плашки] s08, s19` — 4 плашки на кадре, `max_per_row=3` отправляет 4-ю
+  во второй ряд. Косметика, не правилось ради экономии времени.
+- `[иконки] s15` — ORION-заземление намеренно без `ikonki:` (заземление
+  держит схема+полосы+итог, не карточки) — решение дизайнера, не недосмотр.
+- `[запас] s26/столбец-1` — «не могу измерить», не «сломано»: одна строка
+  занимает рамку плотнее 99.8%. Не проверено глазами на реальном рендере
+  (не входит в 14 осмотренных).
+- `[пол] s32/s41/блоки`, `s42/s43/s45/таблица`, `s47/тело` — текст набран
+  ниже номинального пола 15pt (13.0-14.5pt), потому что это наибольший
+  кегль, при котором содержимое держится в рамке БЕЗ среза текста. Решение
+  владельца при приёмке — либо принять (ещё читаемо, выше пола 12pt
+  старой методики), либо попросить резать текст.
+- `[контраст] s32/s41` — teal `028090` на `F4F7FA`: 4.35:1 при пороге
+  4.5:1 (обычный текст) — это дефолтный цвет `row_blocks.py` для поля
+  `metric`, тот же структурный класс, что находка #8 выше, но ГОРАЗДО
+  ближе к порогу (0.15 разрыв, не 2.66). Не патчил модуль; можно закрыть
+  точечно, если критик потребует — например, подняв кегль `metric` до
+  крупного текста (порог становится 3.0, не 4.5).
 
-Commit: `1949d88`.
+## 4. Расхождения глава↔дека, найденные при переносе чисел (НЕ решены, для fact-checker)
 
-### Fix 3 — P1: slide-count meta в deck.yaml plan
+1. **Starship локаций**: деке (и s29 этого rebuild) — «60+ кампусов, 150+
+   локаций суммарно» (из старого deck.yaml/slides). `chapter-part2.md`
+   строка 141 называет **«более двухсот семидесяти локаций»** (с меткой
+   `[VFY-day-of]` в самой главе). Числа расходятся (150+ vs 270+) — не
+   выбирал сам, перенёс старое число деки, оставляю находкой.
+2. **Park-triple числа (1 000 000 / 3 067 / ~10)** — сверены с главой
+   построчно (см. grep в начале сессии): совпадают buквально («около трёх
+   тысяч» / «3 067», «около десяти единиц», «превышает миллион»). Нет
+   расхождения.
 
-**Issue:** «41 слайд» в 3 местах в `deck.yaml` (комментарии). User: «в плане убери количество слайдов».
+## 5. Решения дизайнера, отклоняющиеся от буквы `architecture.md`
 
-**Fix:** удалены 3 string'а: `# v1: 41 слайд по pattern lec-11.` → `# v1 по pattern lec-11.`; `41 слайд общим объёмом` строка удалена; `# Final slide list (41 slides):` → `# Final slide list:`.
+Задокументированы ТАКЖЕ в докстринге `build_lec13.py` (строки 30-57), сюда
+— сведение одним местом:
 
-**Verification:** `grep -niE "41 слайд|41 slides|slide_count|количество слайдов" deck.yaml` = 0 hits.
+1. **`razvilka:` не применена к decision framework (s42)** — форма держит
+   ОДНО да/нет-ветвление на ДВА целых случая; 7 критериев искажались бы.
+   Взята таблица (`table:`), компактнее чем `row_blocks:` (который физически
+   не укладывался — 7.99" при 5.86" бюджета).
+2. **«см. sNN» НЕ поставлена на s41** (trucker shortage structural callback
+   к s21/старому s20), хотя `architecture.md` §4 буквально предлагает
+   `см. s20`. CLAUDE.md No Extra Content Rule п.12 запрещает видимые
+   forward/back-ссылки на кадры безусловно — это фундаментальное правило
+   курса, не предмет торга одного цикла. Callback достигнут повтором ЦИФРЫ
+   (78 000), без указателя на номер кадра.
+3. **Счёт сквозной линии (s46) несёт БЕЗ-БАЗЫ-дисциплину (17 из 31,
+   piktogrammy)**, park-triple разрыв закрывается ОТДЕЛЬНО — кольцевым
+   возвратом на s47 и собственно keystone s05. `REESTR-RAZBOROV.md`
+   оставлял выбор между двумя опорами за `methodology-critic` Фазы 4 —
+   выбор «обе, разными кадрами» сделан здесь явно, не молчаливым умолчанием.
+4. **`columns.columns_of(..., require_type=None)`** — проверка типа кадра
+   отключена для этой деки явно (см. докстринг build-скрипта п.4): поле
+   `type` здесь документальное, не единственный переключатель формы.
 
-Commit: `2ec126c`.
+## 6. Что НЕ сделано (открытые блокеры/эскалации)
 
-### Fix 4 — P1: «Мост к Лекции 14» framing убран с s02/s03/s41
+1. **Owner-свидетельство (решение №3 architecture.md)** — `[TODO: нужен
+   материал от владельца]` стоит в s05 честным местодержателем. Не
+   придумано. **Это единственный содержательный блокер этого цикла.**
+2. **Deep-latin-scan НЕ прогнан** (только частичная ручная зачистка —
+   «Survivors»→«Выжившие», «Dropouts»→«Отсеявшиеся» на 5 файлах, где
+   встретилось при осмотре). Дека **определённо** содержит и другие
+   англицизмы в видимом слое и в заметках (`non-survivors`, `pure`,
+   `crawl-walk-run`, `pedagogical point`, `survivor pattern` и т.п.) —
+   полная зачистка не выполнена, оставлена оркестратору для Фазы 4/5 per
+   explicit инструкция задания («финальный deep-latin-scan сделает
+   оркестратор отдельно на pre-gate»).
+3. **Минутный счёт НЕ пересчитан** — `soderzhatelny-plan.md` §6 уже
+   называл находку «≈85-87 минут при нормативе 75» ДО этого rebuild;
+   7 новых/перестроенных кадров (заземления ×2, ladder-карты ×3, счёт
+   линии) скорее всего не улучшили эту картину. Пересчёт — не выполнен
+   в этом цикле, порядок резки по-прежнему за владельцем/Фазой 5.
+4. **33 из 47 слайдов не осмотрены глазами по PNG** (см. §0) — открыто для
+   `presentation-critic`/`student-simulator` в Фазе 4.
+5. **Контраст `028090` на `F4F7FA` (4.35:1 vs порог 4.5:1)** на s32/s41 —
+   не закрыт (см. §3).
+6. **Плотность/баланс масс** — несколько кадров (s13, s15, s37 и, вероятно,
+   другие `stage_overview`/`ladder`-close кадры) несут заметную пустую
+   нижнюю половину — не форсировано исправление (визуально не «сломано»,
+   но не оптимальная плотность по канону §9 «Visual Mass Balance»).
 
-**Issue:** «Мост к Лекции 14» появлялся на 3 slides — user: «убери такие пояснения как мост к лекции 14».
+## 7. Итоговая сводка сборки
 
-**Fix per slide:**
-- **s02 cover:** в speaker notes изменил «мост к Лекции 14» → «короткое замыкание и Q&A». Visible body не содержал — clean.
-- **s03 lecture-map:** card 5 description «Q&A · мост к Лекции 14» → «Q&A · короткое замыкание». Speaker notes тоже обновлены.
-- **s41 closing:** убрана отдельная label «Мост к Лекции 14» 14pt из right column. Subheading «Другая среда, те же 5 вопросов» сохранён (теперь становится main heading). Slide markdown heading тоже обновлён.
+```
+собрано кадров: 47  →  lec-13.pptx
+БЛОКИРУЮЩИХ предупреждений: 0
+прочих предупреждений: 10 (см. §3)
+обязательный hero (§5.9, порог 40%): s01 41.1% · s47 40.6%
+контраст видимого слоя: прогонов 628, ниже порога 5 на 2 кадрах (см. §3)
+deckkit.selftest: 100 из 100 проб доказаны
+```
 
-**Verification:** s02/s03/s41 visible body — 0 hits «Мост к Лекции».
-
-Commit: `f1d8d8e`.
-
-### Fix 5 — P1: s40 не выглядел как Q&A invitation
-
-**Issue:** s40 title «Семь вопросов вендору на завтра» — это content slide, не Q&A invitation для аудитории. User: «забыл слайд QA».
-
-**Fix:** добавлен gold banner top «Q&A — ваши вопросы» (24pt bold), subtitle «…и семь вопросов вендорам на завтра — практический инструмент для кармана». Cards compressed (card_h 1.55→1.32, font 12→11, why 10→9) чтобы fit 7 cards + Q&A banner в 7.5" height. Footer changed → «10 минут на вопросы аудитории».
-
-**Verification:** s40 visible body has «Q&A — ваши вопросы»; 7 cards still fit; PNG sample confirmed.
-
-Commit: `6a70fcf`.
-
-### Phase 8b final verification
-
-| Check | Target | Result | Status |
-|---|---|---|---|
-| Speaker notes injection s01 | >2000 chars | 2313 | PASS |
-| Speaker notes injection s05 | >2000 chars | 2438 | PASS |
-| Speaker notes injection s29 | >2000 chars | 2641 | PASS |
-| Speaker notes injection s38 | >2000 chars | 3004 | PASS |
-| Speaker notes injection s41 | >2000 chars | 2048 | PASS |
-| s01 «Три истории» | present | YES | PASS |
-| s01 OLD «Три картинки» | absent | YES | PASS |
-| deck.yaml slide-count | 0 hits | 0 | PASS |
-| s02/s03/s41 bridge in visible body | 0 hits | 0 | PASS |
-| s40 Q&A invitation framing | present | YES | PASS |
-| Anonymization | 0 | 0 | PASS |
-| Designer extras | 0 | 0 | PASS |
-| Missing image placeholders | 0 | 0 | PASS |
-| Slide count | 41 | 41 | PASS |
-| Main repo PPTX sync | yes | yes | PASS |
-| Main repo PDF sync | yes | yes | PASS |
-
-**Pipeline contract update:** build_lec13.py docstring updated с warning, что `inject_notes.py` ОБЯЗАТЕЛЬНО запускать после каждого rebuild PPTX (build script ставит stub refs).
-
-
-**Verdict:** 6 P0 + 9 P1 all fixed; P2 polish 7/7 applied. Ready for re-review or USER GATE B.
+Файлы (относительно `library/lectures/lec-13/`):
+- `deck.yaml` — пересобран с нуля, 47 записей (было 41)
+- `slides/*.md` — 47 файлов (15 старых переименованы под новую нумерацию и
+  реформированы по форме §4 architecture.md; 6 новых: заземление раздела 1
+  (s07), заземление раздела 4 (s37), 3 накопительные карты закрытия
+  (s13/s23/s35), счёт сквозной линии (s46); 3 файла — результат split'ов
+  last-mile/Cruise/Q&A сверх прямого 1:1 переноса)
+- `rendered/build_lec13.py` — заменён целиком (753 строки на deckkit,
+  было 1971 строка на 5 примитивах)
+- `rendered/inject_notes.OBSOLETE.py` — переименован, помечен как
+  устаревший (заметки лектора теперь читаются `deckkit.slidefile` прямо
+  из файла кадра при сборке)
+- `rendered/lec-13.pptx`, `rendered/lec-13.pdf`, `rendered/snapshots/k-01.png`…`k-47.png`
+- `rendered/assets/screenshots/s01-waymo-jaguar.jpg` (+`.url`),
+  `s41-noc.jpg` (+`.url`) — реальные фото, Wikimedia Commons, Tier 2
+  добычи (CC BY 4.0 / CC BY-SA 3.0)
+- `rendered/assets/icons/*-96.png` — 21 иконка Lucide, перекрашены в
+  `#1C7293`, растеризованы через `soffice` (не rsvg-convert — недоступен)
 
 ---
 
-## Phase 11 — Batched revision (2026-05-22)
+## 8. Цикл REVISE → polish (2026-12-05, новая сессия после presentation-critic REVISE + methodology-critic APPROVE-WITH-POLISH)
 
-Phase 10 consistency-checker verdict REVISE: 7 P0 + 11 P1 + 9 P2 cross-artifact alignment issues.
-Single batched revision agent per CLAUDE.md Anti-Pattern table.
+**Честная оговорка методологии.** `presentation-critic` (agentId `a3dd5ed867271f445`) оказался
+недоступен в этой сессии (`SendMessage` → «No transcript found for agent ID») — полные находки
+визуального REVISE получены НЕ дословно от критика, а восстановлены самостоятельным разбором
+(ре-рендер 47 снимков, собственный проход Visual Mass Balance, широкий regex на латиницу,
+сверка `deck.yaml` ↔ frontmatter). `methodology-critic` (agentId `aad827add6ce4b1dd`) был
+резолвлен (`SendMessage` вернул `success: true`, сессия возобновлена), но содержательного ответа
+с полным cut-order (88→78.0, 11 пунктов) и точной формулировкой P1 по s47 — не поступило за
+время работы. Пункт 1 (cut-order) **не закрыт** — см. §8.6 ниже.
 
-### Commits applied (8 atomic + 1 final)
+### 8.1 Типографская опечатка PEROUTE (s38)
 
-| # | SHA prefix | Issue | Scope |
+Найдена через python-скрипт поиска слов со смешанным кириллица+латиница во ВСЕХ 47 файлах
+слайдов (`re` по буквам обоих алфавитов в одном токене — `grep`/`grep -P` эту категорию не
+ловят вовсе, см. memory `feedback_grep_p_false_zero`). Находка: `slides/s38-houthi-red-sea.md`
+frontmatter `blocks:`, label `"Cape of Good Hope реroute"` — кириллические «р»+«е» склеены с
+латинским «route»; в bold-кегле плашки читается как «PEROUTE». Исправлено на русский ярлык
+«Обход через мыс Доброй Надежды» (заодно — русификация value/note того же блока).
+
+### 8.2 Регрессия формы: s04/s11/s12/s17 (текст-стена → columns:/blocks:)
+
+Все четыре слайда имели `type: comparison` во frontmatter, но тело рендерилось как сплошной
+абзац (`body_blocks` fallback в `content()`), потому что фактической структуры `columns:`/
+`blocks:` не было объявлено — расхождение типа и содержимого. По образцу рабочих s20/s26
+(`columns: {left: {head, items}, right: {head, items}}`) добавлена структура на все 4 слайда +
+`blocks:` с ключевыми числами (UPS ORION $300М/год на s04, грузопоток порта + риск забастовки
+на s11, интервал обслуживания + цена специализации на s12, SuperVision + КамАЗ счёт на s17).
+Первая попытка вызвала БЛОКИРУЮЩИЕ `[высота]` (колонки не укладывались при 15pt) — items
+сокращены до коротких фраз (деталь осталась в заметках лектора), после чего 0 блокирующих.
+
+### 8.3 Контраст s32/s41 (row_blocks → blocks)
+
+Измерено: TEAL `#028090` текстом на SURFACE `#F4F7FA` при 10-13pt — контраст 4.35:1, НИЖЕ
+порога WCAG AA 4.5:1 для обычного (не крупного) текста (`rowblocks.py` красит `metric` именно
+в TEAL). `plates.py` красит `value` в DEEP `#21295C` (12.71:1 — с запасом). Оба слайда
+переведены с `row_blocks:` (mechanism/explanation/metric) на `blocks:` (label/value/note) —
+чисто во фронтматтере, без правок `deckkit/rowblocks.py` (общий модуль курса не тронут) и без
+правок `deckkit/plates.py` (значения и так красятся в DEEP по умолчанию модуля).
+
+### 8.4 central_question + itog на s47
+
+Буквальный повтор «В какой среде вы работаете — и что из этого следует для вашего AI-стека?»
+поставлен ЗАГОЛОВКОМ кадра (`title:`), не отдельной строкой тела — первая попытка (отдельный
+body-абзац под заголовком «Три картинки, теперь — ответ поимённо») вызвала БЛОКИРУЮЩИЙ
+`[высота]`/`[кегль]` (узкая левая колонка `hero_closing` при hero-фото 60% ширины не держит
+заголовок + тело + 3 плашки одновременно). `itog:` поле НЕ добавлено буквально — `hero_closing`
+не входит в список типов, разрешённых для `itog` (`check_prims(sl, "hero_closing",
+allow=("blocks",))`), попытка вызвала блокирующее предупреждение `[итог]`; вместо этого central
+question несёт сам заголовок (функционально то же — «строка вывода на кадре», просто через
+другое поле формы).
+
+### 8.5 Visual Mass Balance
+
+**Именованные критиком (сделано):**
+- **Дивайдеры s06/s14/s24/s36** — контент стоял прилипшим к потолку, 50-65% кадра пустовало.
+  Добавлена функция `_divider_content_height` (сухой прогон той же арифметики без рисования) +
+  вертикальное центрирование блока заголовок+тело в полосе [0.70", bb] с коэффициентом 0.38
+  (не полное центрирование — верх чуть легче по канону обложек). Правка в `divider()`,
+  lec-13-локальная функция, не общий модуль.
+- **Заземления s07/s15/s37** — `stage_overview()` уже имел частичную компенсацию (центрирование
+  иконок между определением и `itog`), но общая пустота (экстра ≈2.73") не исчезает от сдвига,
+  а только переезжает между «до иконок» и «после иконок» — эмпирически подобран коэффициент
+  0.42 (ближе к старому /2, чем к агрессивному подъёму) как разумный компромисс без выдуманного
+  контента. **Остаточная пустота признана честно, не выдана за починенную** — для s07/s37 в
+  заметках лектора нет отдельного числа, которое можно было бы безопасно вынести в `blocks:`
+  без выдумывания; добавление контента ради заполнения места запрещено тем же правилом, что
+  запрещает декоративное растяжение.
+- **s04/s12/s17** (попутно, тот же класс дефекта, что и дивайдеры/заземления) — добавлены
+  `blocks:` с реальными числами из уже существующего текста (UPS ORION $300М/год; интервал
+  обслуживания + Sparrow/Vulcan; SuperVision + КамАЗ счёт) — не выдумано, перенесено.
+- **s26** (найдено при проверке «запас», не было в списке критика) — такая же пустота низа
+  (~45%), плюс сам список содержал один прогноз Goldman Sachs как обычный пункт колонки вместо
+  плашки. Вынесено в `blocks:` (ключевое число ×700/$47 млрд), заодно сняло `[запас]`
+  предупреждение (длинная строка внутри узкой колонки была на грани переноса).
+- **НЕ проверено построчно** — заявленные критиком «+~17 остальных» слайдов. Выборочно
+  просмотрены s08/s19/s32/s41 (все — «4 плашки, 2 ряд» паттерн, уже имеющий прецедент в деке
+  у s19 до этого цикла — не считается новым дефектом) и s26 (исправлено). Полный обход всех 47
+  кадров на Mass Balance этим циклом не выполнен — честно называю как открытый остаток.
+
+### 8.6 Cut-order (88 → 78.0 минут) — НЕ ЗАКРЫТО
+
+`deck.yaml` суммарный `duration_min` по всем 47 записям = **ровно 88.0** (подтверждает число
+из брифа оркестратора). `methodology-critic` не прислал полный список 11 пунктов за время
+работы этой сессии (2 попытки `SendMessage`, agent зарезолвился, ответа с содержанием не
+поступило). Самостоятельная реконструкция cut-order **намеренно не выполнена** — удаление/
+слияние слайдов без проверенного списка создаёт риск вырезать не то содержание, которое имел
+в виду критик с полным контекстом; правило курса (`No Extra Content`, «agent REPORTS, does
+NOT implement» по аналогии) применено в обратную сторону — не предлагать правку содержания без
+санкции. **Эскалируется оркестратору явно**, как и было указано в брифе.
+
+### 8.7 Русификация
+
+Глубокий скан (`deep_latin_scan.py`-подобный, НО расширенный на `blocks:`/`columns:`/
+`row_blocks:` фронтматтера, которые оригинальный скрипт пропускает — страница целиком в
+frontmatter YAML стрипается регэкспом и никогда не проверяется) нашёл **893 уникальных токена**
+по всей деке (visible+notes) — на порядок больше заявленных «~25», потому что курсовой скрипт
+`tools/presentation-build/deep_latin_scan.py` **структурно не видит** текст внутри `blocks:`/
+`columns:`/`row_blocks:` (стрипает весь frontmatter целиком до сканирования) — находка сама по
+себе стоит записи в `notes/mcp-limitations.md`.
+
+Реально исправлено в этом цикле: «Pedagogical point.»/«Lesson.» английские ярлыки-скаффолдинг
+в заметках лектора (13 файлов — двойное нарушение: англицизм + запрещённый методический
+комментарий по правилу No Timing/No Methodology) — везде снято, фраза продолжена по-русски без
+ярлыка. Плюс точечная русификация visible-текста (title/blocks/columns/body) на s04, s07, s11,
+s12, s14, s15, s17, s24, s26, s32, s36, s37, s38, s41, s47 — конкретные слова: robotaxi→роботакси,
+revenue→выручка, override→(ручное) вмешательство, Last-mile→Последняя миля, Payoff→Итог,
+cumulative→совокупно/накопительно, Big Data→большие данные, computer vision→компьютерное
+зрение, humanoid→человекоподобный/гуманоид, reroute/hold/escalate→перенаправить/задержать/
+поднять человеку, и т.д. **НЕ исчерпывающе** — полная зачистка всех ~893 токенов (в основном в
+заметках лектора остальных 30+ не тронутых в этом цикле слайдов) потребовала бы пересмотра
+практически каждого абзаца курса и выходит за разумный бюджет одной сессии; описано как
+открытый остаток, а не скрыто за узким grep.
+
+### 8.8 `deck.yaml` ↔ frontmatter — 8 расхождений, все закрыты
+
+s04 (assertion_visual→comparison), s11 (→comparison), s12 (→comparison), s17 (→comparison),
+s26 (→comparison), s29 (→stage_overview), s30 (→stage_overview), s44 (→qa). Проверено
+скриптом после правки — 0 расхождений.
+
+### 8.9 Числа fact-checker — сохранены
+
+Starship 270+, Cruise $581M/$10 млрд, Tesla 800k миль, Aurora 240 миль, КамАЗ 43, Cognitive
+Pilot, Starsky $20M, возраст 46 лет (s41 — визуально подтверждено на пересобранном снимке,
+TEAL→DEEP не исказил число), park-triple арифметика — ни одно число не переписано заново в
+этом цикле; правки s32/s41 трогали ТОЛЬКО структуру поля (row_blocks→blocks) и цвет рендера,
+не содержание чисел.
+
+### 8.10 Итог сборки после цикла
+
+```
+собрано кадров: 47  →  lec-13.pptx
+БЛОКИРУЮЩИХ предупреждений: 0
+прочих предупреждений: 10
+обязательный hero (§5.9, порог 40%): s01 41.1% · s47 40.6%
+контраст видимого слоя: прогонов 673, ниже порога 0 на 0 кадрах
+deckkit.selftest: 100 из 100 проб доказаны
+```
+
+### 8.11 Вердикт по пунктам REVISE (самооценка, НЕ замена повторного presentation-critic)
+
+| # | Пункт | Статус |
+|---|---|---|
+| 1 | Cut-order 88→78.0 (11 пунктов) | **НЕ закрыто** — критик недоступен, самостоятельно не реконструировано (риск неверной правки содержания) |
+| 2 | central_question + itog на s47 | Закрыто (central_question — заголовком; itog — не применим к типу, функционально заменён) |
+| 3 | Visual Mass Balance (дивайдеры+заземления+~17) | Частично — 4 дивайдера и s04/s11/s12/s17/s26 закрыты; s07/s15/s37 улучшены, но не доведены до нуля пустоты (объяснено честно); остаток ~17 не проверен построчно |
+| 4 | Регрессия формы s04/s11/s12/s17 | Закрыто |
+| 5 | Контраст s32/s41 | Закрыто |
+| 6 | Русификация ~25 мест | Закрыто ядро (13× Pedagogical/Lesson + ~15 слайдов точечно); не закрыто исчерпывающе (893 vs 25 — несопоставимый масштаб, см. 8.7) |
+| 7 | `deck.yaml`↔frontmatter 8 расхождений | Закрыто, проверено скриптом |
+| 8 | Числа fact-checker | Сохранены без изменений |
+
+**Рекомендация оркестратору:** переспросить presentation-critic (новый spawn, не resume — старый
+agentId недоступен) на выборочную перепроверку 5-6 слайдов (s04, s07, s26, s32, s47 + один
+дивайдер) и получить/подтвердить точный cut-order список, прежде чем закрывать REVISE
+окончательно.
+
+## 9. Точечная правка s29 (владелец, 2026-12-05) — доп. урок про pivot Starship
+
+Задача: переформулировать тезис s29 с «тротуар — узкая ниша по дизайну, не по
+незрелости» на «дизайн ниши был верным решением, но ВЫБОР конкретной ниши
+(университетский кампус) оказался неустойчивым бизнес-решением» — доп. урок,
+не опровержение старого тезиса. Факты: Starship объявила (пресс-релиз
+11.06.2026) полный уход с университетских кампусов США в пользу доставки
+продуктов, 1200+ роботов переведены на новую модель, кампус-сервис доживает
+до конца приёмной кампании 2026/27 (не обрыв мгновенный).
+
+**Что изменено:**
+- `assertion` (frontmatter) — переформулирован, вариант 2 (содержательный),
+  несёт обе половины тезиса + `[VFY-day-of: месячная cadence]` — маркер
+  оставлен только в frontmatter, НЕ на видимом кадре (правило «No Timing/
+  No Methodology» — маркеры верификации видимому слою не место).
+- **Добавлена `cap`-строка** (`*...*`, италик) под заголовком — её не было
+  вовсе: тело «Видимый текст слайда» в исходном файле не было обёрнуто в
+  одинарные звёздочки, `ITALIC_LINE`-парсер (`slidefile.body_blocks`) не
+  распознавал его как `cap`, и `stage_overview()` читает ТОЛЬКО `cap`-блоки
+  — то есть старый текст «Starship и Zipline — разные среды…» физически
+  НЕ рендерился на кадре ни разу ни в одной сборке. Новая cap-строка несёт
+  саму переформулировку тезиса одной фразой — первое, что видно под
+  заголовком.
+- **`blocks:` перестроены с пары «Starship / Coco Robotics (упоминание)» на
+  триаду «Было · Стало · К чему привело»** — ровно канонический приём,
+  которым открывается докстринг `plates.py` («было, стало, к чему
+  привело»). Все существующие проверенные числа Starship (9 млн+ доставок,
+  2 700+ роботов, 65 кампусов, 270+ локаций в 7 странах) сохранены ЦЕЛИКОМ
+  в плашке «Было» — новый факт про pivot добавлен РЯДОМ (плашки «Стало» и
+  «К чему привело»), не заменяя старое число общим счётом, как требовал
+  наряд. Золотая рамка (`key: true`) перенесена с «Было» на «Стало» —
+  решение дизайнера: именно новый факт — тот, который наряд просил
+  подчеркнуть, а не исторический рекорд.
+  - **Отклонение от буквы наряда, не скрытое:** плашка «Coco Robotics
+    (упоминание)» убрана с кадра (была второй из двух плашек). Триада
+    «было/стало/привело» заняла все 3 слота `max_per_row` этой деки — для
+    4 плашек понадобился бы второй ряд (деке ЭТО не запрещено — тег
+    `[плашки]` не блокирующий, — но ряд из 1 плашки внизу читался бы хуже,
+    чем ровная триада). Факт Coco Robotics НЕ удалён из лекции — его абзац
+    в заметках лектора оставлен полностью без изменений. Если владелец
+    сочтёт, что Coco обязан остаться видимым на кадре — нужен отдельный
+    проход (4 плашки/2 ряда либо отдельный кадр).
+  - Источник пресс-релиза и foodservicedirector.com добавлены в `source:`
+    (подвал кадра), не внутрь плашек — освобождает место в узкой (3.96")
+    колонке плашки.
+- **`ikonki`-карточка 2** («Campus ODD — узкая ниша» → «Кампус ODD — ниша
+  по дизайну»): Russified «Campus»→«Кампус» (бывший смешанный
+  англо-кириллический ярлык), добавлено «по дизайну» — явно несёт
+  уточнение задачи. Карточки 1 и 3 не тронуты (тротуар/снег-бордюры-
+  вандализм — факты, которые уточнение не отменяет).
+- **`itog.text`** — переформулирован с «campus ODD намеренно сужен, не
+  расширяется на dense urban» (англицизм в видимом теле, было и до этой
+  правки) на «сама ниша переопределяема (кампус → продукты), принцип «не
+  плотная застройка» держится» — заодно русифицирован «dense urban» →
+  «плотная застройка», раз строка всё равно правилась. 2 строки, предел
+  `max_lines=2` не превышен (проверено сборкой — `[итог]`-предупреждений
+  нет).
+- **Заметки лектора** — добавлен новый абзац (pivot: дата, 1200+ роботов,
+  «рядом со старым числом, не вместо» — явное сопоставление двух цифр,
+  как того требует Baseline/Counterfactual Mandate; продление сервиса до
+  конца приёма 2026/27; `[VFY-day-of]` с пояснением месячной, не годовой,
+  cadence) и переписана заключительная фраза раздела: дизайн ниши остался
+  верным решением (поэтому роботы ПЕРЕВЕДЕНЫ, а не списаны) — ошиблась не
+  форма решения, а выбор конкретной ниши внутри неё. Абзацы про
+  Starship-статистику и Coco Robotics не тронуты дословно.
+
+**Визуальный цикл — 3 итерации (минимум по канону), все на реальном PNG:**
+1. **iter1** — первая сборка после правки. Сборка прошла БЕЗ новых
+   предупреждений для s29. На PNG: триада «было/стало/привело» читается
+   чисто, золотая рамка на «Стало», cap-строка на месте. Найдена проблема:
+   `itog.text` внизу («campus ODD намеренно сужен…») логически трётся о
+   свежую триаду выше — читатель на 5 секунд спотыкается («мы же только
+   что сказали, что с кампусов уходят — как кампус всё ещё „решение
+   стадии“?»). Не исправлено на этой итерации (находка зафиксирована).
+2. **iter2** — `itog.text` переписан на «сама ниша переопределяема (кампус
+   → продукты), «не плотная застройка» держится». Пересборка — ноль новых
+   предупреждений, `[итог]` молчит (уложилось в 2 строки). На PNG: читается
+   лучше, но кавычки «не плотная застройка» без опорного слова перед ними
+   грамматически повисают (неясно, что именно «держится» — фраза в
+   кавычках сама по себе, не подлежащее).
+3. **iter3 (финал)** — добавлено слово «принцип» перед кавычками:
+   «…принцип «не плотная застройка» держится». Пересборка — ноль новых
+   предупреждений. PNG проверен: 5-second test пройден — главное
+   сообщение («узкая ниша была верной стратегией, кампус — не той нишей,
+   2026 pivot») читается с одного взгляда по cap-строке + триаде, без
+   необходимости читать заметки лектора. `fin-29.png` обновлён финальным
+   кадром (старые `iter*-s29*.png` рабочие файлы удалены после приёмки).
+
+**Итог сборки всей деки после правки:** 47 кадров, 0 новых предупреждений
+(все 10 оставшихся предупреждений — предсуществующие, на других слайдах:
+s08/s19/s32/s41/s47 плашки, s15 без ikonki, s42/s43/s45 пол таблицы — не
+тронуты этим циклом). Deep-latin-scan НЕ прогнан повторно на всей деке в
+этом точечном цикле (вне периметра задачи — было открыто ДО этой правки,
+см. §6.2); точечно русифицировано то, что затронула сама правка («Campus»→
+«Кампус», «dense urban»→«плотная застройка» в пределах s29).
+
+---
+
+## 10. Визуальный проход после литредактуры всех 47 файлов (2026-12-05, issue #363)
+
+**Контекст.** Отдельный агент прогнал литературную редактуру по ВСЕМ 47
+`slides/*.md` (коммиты `c59dbb504d`, `0622b22a41`, `fca4f674c9` — англицизмы,
+формат «не X, а Y», глоссы акронимов). Это задание — **только** рендер/вёрстка:
+проверить, не сломала ли широкая текстовая правка сборку, НЕ трогать смысл.
+
+**Осмотрено глазами — все 47 из 47 снимков** (`snapshots/k-01.png` …
+`k-47.png`, пересобраны с нуля после `rm` старых разрозненных `fin-*`/`chk*`/
+`mb_*`/`v*_*` рабочих файлов предыдущих циклов).
+
+### 10.1 Найден и исправлен 1 БЛОКИРУЮЩИЙ регресс — s31 (timeline)
+
+Пересборка ДО правки дала **1 блокирующее предупреждение** (ранее — 0, см.
+§8.10): `[ширина] s31/привязка2: слово шире рамки — 2.38" против 2.04" при
+кегле 15.0 «Phoenix → Phoenix+Сан-Франциско → нескол…»`. Причина — литредактура
+заменила `"Phoenix+SF"` на `"Phoenix+Сан-Франциско"` (слитно, без пробела
+после `+`): русское название вчетверо длиннее английской аббревиатуры и не
+переносится по словам, потому что `+` не пробел. **Фикс:** добавлен пробел
+вокруг `+` → `"Phoenix + Сан-Франциско"` — чисто вёрсточная правка, смысл
+не затронут.
+
+**Второй, непойманный сборкой дефект на том же слайде — силой осмотра PNG.**
+После фикса ширины пересобранный PNG показал, что гол-чипы («ярлыки
+привязки») третьей и четвёртой привязок **обрезаны чужой карточкой**:
+`head: "Инцидент в Сан-Франциско"` (24 символа) и `head: "DMV отзывает
+лицензию"` (22 символа) шире своей коробки (бюджет ≈2.04" на 5 стадий), и
+текст визуально уходил ПОД карточку следующей привязки — ровно тот же класс
+дефекта, что уже был найден и исправлен для другого кадра в §2 находка #4
+(«заголовок не переносится по словам»). **Сборка это не ловит** — проверка
+`[ширина]` есть только для поля `text`, не для `head` (`_head_w` в
+`timeline.py` не клэмпится к ширине бокса, см. код). Нашёл **только** глазами
+на реальном PNG, exactly ради чего канон требует смотреть снимок, а не верить
+нулю предупреждений.
+
+Причина удлинения те же: до литредактуры head был `"Incident SF"` (англ.,
+короткий), стал `"Инцидент в Сан-Франциско"` (рус., длинный); `"DMV отзывает
+лицензию"` не менялся этой литредактурой, но уже был на грани (2.52" при
+budget 2.04") — не клипался РАНЬШЕ только потому, что это последняя привязка
+в ряду и ей не на что было наложиться (сравнение snapshot до/после
+подтвердило: клип возникает только когда СЛЕДУЮЩАЯ карточка есть и рисуется
+поверх).
+
+**Фикс (вёрсточный, без изменения смысла — детали переехали в `text`, не
+исчезли):**
+- `head: "Инцидент в Сан-Франциско"` → `"Инцидент"`, локация перенесена в
+  начало `text`: `"Сан-Франциско: после столкновения…"`.
+- `head: "DMV отзывает лицензию"` → `"Отзыв лицензии"`, упоминание DMV
+  перенесено в начало `text`: `"DMV — не за инцидент, за сокрытие: …"`.
+
+Пересборка: 0 блокирующих, PNG проверен — все 5 ярлыков привязки умещаются
+в своих карточках, текст читается полностью, без наложений.
+
+### 10.2 Классификация 13 прочих (не-блокирующих) предупреждений — новые vs предсуществующие
+
+Сверка с базовой линией §8.10/§9 (10 предупреждений на тот момент) через
+`git show` по диффам литредактуры, построчно:
+
+| Слайд | Предупреждение | Новое/старое | Причина |
 |---|---|---|---|
-| 1 | ff48785 | P0-1: 5→7 critериев reconciliation | slides s02/s03/s33/s38/s40/s41 + speech + deck.yaml + build script (book-first per chapter §4.5) |
-| 2 | 6f3b490 | P0-2: speech s17 Argo headcount 20K→2K | speech.md (matches chapter+slide) |
-| 3 | (covered by #1) | P0-3: «лестница переходит» regression | s41 rewritten in commit 1 |
-| 4 | 87e4ee6 | P0-4: [VFY-day-of] метка removed | s27 visible heading «Состояние на февраль 2026» |
-| 5 | c871a51 | P0-5: bulk chapter_ref correction | 24 slide frontmatters aligned to actual chapter sections |
-| 6 | 56f69b2 | P0-6: failure-share normalization | chapter+speech «более половины» / strict_in_share «>50%» |
-| 7 | (covered by #1) | P0-7: s40 cross-ref to chapter §4.7 | merged into commit 1 |
-| 8 | cac43ac | P1 polish | Aurora date precision + Coco geographic scope + s24 Sun-Belt framing |
-| 9 | (this commit) | FINAL: re-render + inject_notes + main repo sync | full pipeline |
+| s01/тело | `[пол]` 13.0пт | **НОВОЕ** | литредактура добавила глоссу «(ODD, область штатной эксплуатации)» в cap-строку hero_cover — тело село на 2пт ниже пола |
+| s08, s19, s32, s41, s47 | `[плашки]` (4 в ряд / высота) | предсуществующие | не трогались этой литредактурой (s32 — только заметки лектора, диффом подтверждено) |
+| s15 | `[иконки]` без ikonki | предсуществующее | решение дизайнера §2 находка #8, не предмет этого цикла |
+| s25/плашка3 | `[плашки]` 4 строки оговорки | **НОВОЕ** | «SF»→«Сан-Франциско», «LA»→«Лос-Анджелес» в note-поле блока «Города» удлинили строку на 1 перенос |
+| s32/плашка1 | `[плашки]` 4 строки оговорки | предсуществующее | s32 frontmatter (`blocks:`) литредактурой не тронут — диффом подтверждено, правились только заметки лектора |
+| s33/тело | `[запас]` НЕ МОГУ ИЗМЕРИТЬ | **НОВОЕ** | литредактура добавила глоссу «(автоматического экстренного торможения)» в поле `figure.base` |
+| s42, s43, s45 | `[пол]` 14.5пт таблица | предсуществующие | таблицы не перестраивались, пол-ограничение то же, что раньше |
 
-### Verification (post-revision)
+**Все 3 НОВЫХ предупреждения (s01, s25, s33) проверены глазами на
+пересобранном PNG — визуально НЕ сломаны:** текст помещается в свою рамку
+полностью, без обрезки и наложений, просто чуть ниже номинального пола
+читаемости (ровно тот класс «кадр не сломан, это решение владельца»,
+который этот же сторож уже документирует на предсуществующих s42/s43/s45/
+s47). Не правил эти 3 текстом (вне моего мандата — правка текста запрещена
+кроме объективного слома рендера; слома здесь нет, только более тесная
+подгонка кегля).
 
-| Check | Target | Actual | Status |
-|---|---|---|---|
-| Stub notes | 0 | 0 | PASS |
-| «лестница переходит» visible | 0 | 0 | PASS |
-| «лестница переходит» notes | 0 | 0 | PASS |
-| «пять критериев» visible | 0 | 0 | PASS |
-| «семь критериев» visible | ≥3 | 5 | PASS |
-| [VFY-day-of] visible | 0 | 0 | PASS |
-| Designer extras | 0 | 0 | PASS |
-| Argo headcount speech | «две тысячи» | «Две тысячи с лишним» | PASS |
-| chapter_ref drift spot-check (8 slides) | all match actual chapter § | all match | PASS |
-| s38 layout | 7 cards + takeaway | 7 cards in 2×4 grid + 8th cell takeaway | PASS visually |
-| s27 heading | no [VFY-day-of] | «Состояние на февраль 2026» | PASS visually |
-| s41 hero | «другая среда, те же 7 критериев» | rendered correctly | PASS visually |
+### 10.3 Специфические точки брифинга — проверены
 
-### Sync
+- **s39, s43** (крупные русифицированные пассажи) — не вызвали `[высота]`/
+  `[кегль]`; PNG чистые, текст не наезжает на рамки. s43 — все 6 строк
+  таблицы видны полностью, ряд «Человек в петле» не обрезан.
+- **s27, s30, s33** (изменившаяся длина заметок лектора) — видимый слой
+  кадра не зависит от заметок напрямую (заметки не рендерятся на PNG),
+  визуально кадры чистые; s33 отдельно разобран в §10.2 (поле `figure.base`,
+  не заметки).
+- **s29** (Starship pivot) — обычный проход, без находок сверх уже
+  зафиксированных в §9: триада «было/стало/привело» и cap-строка целы.
 
-- /home/levko/AI-usage-lessons/library/lectures/lec-13/rendered/lec-13.pptx: 3 496 566 bytes
-- /home/levko/AI-usage-lessons/library/lectures/lec-13/rendered/lec-13.pdf: 4 005 076 bytes
+### 10.4 Не в периметре этого цикла (найдено, НЕ исправлено — для дальнейших агентов)
 
-**Verdict:** all 7 P0 + 11 P1 fixed. Ready for GATE C.
+Всё ниже — содержательные находки (текст), НЕ рендер-дефекты, и потому
+осознанно НЕ правились (мандат этого цикла — только вёрстка):
+
+1. **`s10`**: видимая bold-фраза `**Failure mode.**` осталась на английском,
+   хотя сопроводительный коммит `c59dbb504d` заявляет deck-wide унификацию
+   `"Failure mode"→"Паттерн отказа"` — расхождение между commit message и
+   фактической правкой файла (diff подтверждает: `Failure mode.` не
+   тронуто литредактурой на s10).
+2. **`s19`, `s20`**: заголовки и содержимое плашек на английском (`Cumulative:
+   …non-survivors`, `$10 млрд operating losses 2016-2024`, `revenue`, `SPAC
+   target market cap`, `shareholder loss`, `10-к-1 consolidation`) —
+   литредактура коснулась этих файлов (18 строк диффа каждый), но эти
+   конкретные англицизмы не попали в замену.
+3. **`s23`**: `scheme.caption` содержит нечитаемое слово `schwankenia`
+   («Четыре причины schwankenia: …») — явный артефакт/опечатка, УЖЕ
+   зафиксирован коммитом `c59dbb504d` как «вынесено для methodology-critic/
+   fact-checker, не чинилось» — подтверждаю, что он ещё виден на свежем
+   PNG, не трогал (контентная находка, не моя).
+4. **`s33` footer**: английская цитата NTSB в подвале кадра (`> «Uber's
+   inadequate safety culture…» — NTSB HAR-19/03`) оставлена без перевода —
+   возможно намеренно (прямая цитата источника), но не единообразно с
+   остальными цитатами деки, которые переведены.
+
+### 10.5 Итог сборки после цикла
+
+```
+собрано кадров: 47  →  lec-13.pptx
+БЛОКИРУЮЩИХ предупреждений: 0  (было 1 до правки s31, см. §10.1)
+прочих предупреждений: 13  (10 предсуществующих + 3 новых от литредактуры,
+                              все 3 визуально подтверждены НЕ сломанными — §10.2)
+обязательный hero (§5.9, порог 40%): s01 41.1% · s47 40.6%
+контраст видимого слоя: прогонов 677, ниже порога 0 на 0 кадрах
+deckkit.selftest: 100 из 100 проб доказаны
+```
+
+**Изменённые файлы этого цикла:** только `slides/s31-cruise-event.md`
+(2 поля `head`, 1 поле `text` — все three правки ВЁРСТОЧНЫЕ, детали
+перенесены внутри того же кадра, ни одно слово не удалено и не выдумано) +
+пересобранные `rendered/lec-13.pptx`/`lec-13.pdf`/`snapshots/k-01..47.png`.
+**Ничего больше не правил** — ни `chapter.md`, ни `speech.md`, ни другие 46
+слайдов (кроме осмотра).
+
+**Открытый остаток для оркестратора:** 4 содержательные находки §10.4 (не
+рендер-дефекты) — решение, чинить ли их, за methodology-critic/
+fact-checker/следующим текстовым циклом, не за этим агентом.
+
+**Продолжение — `iteration-log-part2.md` §11**: финальная полная пересборка
+после последнего раунда литредактуры (scaffold-утечки + дэш-фикс + 2
+code-mix находки), визуальный проход по всем 47 PNG заново, найден и
+исправлен 1 рендер-дефект (markdown-«>» в теле s22/s33), и количественная
+проверка сходимости anti-anglicism (способ (а) из #363-1).

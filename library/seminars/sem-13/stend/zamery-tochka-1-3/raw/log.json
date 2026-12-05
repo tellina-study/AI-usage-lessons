@@ -1,0 +1,101 @@
+{
+  "easy-google_gemini-3-pro-image": {
+    "model": "google/gemini-3-pro-image",
+    "case": "light",
+    "cost": 0.138276,
+    "wall_s": 17.22,
+    "ok": true,
+    "path": "raw/renders/easy-google_gemini-3-pro-image.png",
+    "n_bytes": 1728825
+  },
+  "easy-google_gemini-31-flash-image": {
+    "model": "google/gemini-3.1-flash-image",
+    "case": "light",
+    "cost": 0.067239,
+    "wall_s": 9.1,
+    "ok": true,
+    "path": "raw/renders/easy-google_gemini-31-flash-image.png",
+    "n_bytes": 1600992
+  },
+  "easy-openai_gpt-54-image-2": {
+    "model": "openai/gpt-5.4-image-2",
+    "case": "light",
+    "cost": 0.227285,
+    "wall_s": 91.37,
+    "ok": true,
+    "path": "raw/renders/easy-openai_gpt-54-image-2.png",
+    "n_bytes": 1431963
+  },
+  "hard-google_gemini-3-pro-image-run1": {
+    "model": "google/gemini-3-pro-image",
+    "case": "hard",
+    "cost": 0.137102,
+    "wall_s": 17.07,
+    "ok": true,
+    "path": "raw/renders/hard-google_gemini-3-pro-image-run1.png",
+    "n_bytes": 1554356
+  },
+  "hard-google_gemini-31-flash-image-run1": {
+    "model": "google/gemini-3.1-flash-image",
+    "case": "hard",
+    "cost": 0.0672635,
+    "wall_s": 11.97,
+    "ok": true,
+    "path": "raw/renders/hard-google_gemini-31-flash-image-run1.png",
+    "n_bytes": 1563349
+  },
+  "hard-openai_gpt-54-image-2-run1": {
+    "model": "openai/gpt-5.4-image-2",
+    "case": "hard",
+    "cost": 0.228817,
+    "wall_s": 91.12,
+    "ok": true,
+    "path": "raw/renders/hard-openai_gpt-54-image-2-run1.png",
+    "n_bytes": 1562860
+  },
+  "hard-google_gemini-3-pro-image-run2": {
+    "model": "google/gemini-3-pro-image",
+    "case": "hard",
+    "cost": 0.137642,
+    "wall_s": 18.31,
+    "ok": true,
+    "path": "raw/renders/hard-google_gemini-3-pro-image-run2.png",
+    "n_bytes": 1610340
+  },
+  "hard-google_gemini-31-flash-image-run2": {
+    "model": "google/gemini-3.1-flash-image",
+    "case": "hard",
+    "cost": 0.0672635,
+    "wall_s": 8.74,
+    "ok": true,
+    "path": "raw/renders/hard-google_gemini-31-flash-image-run2.png",
+    "n_bytes": 1622582
+  },
+  "hard-openai_gpt-54-image-2-run2": {
+    "model": "openai/gpt-5.4-image-2",
+    "case": "hard",
+    "cost": 0.228633,
+    "wall_s": 94.13,
+    "ok": true,
+    "path": "raw/renders/hard-openai_gpt-54-image-2-run2.png",
+    "n_bytes": 1466611
+  },
+  "hard-google_gemini-3-pro-image-run3": {
+    "model": "google/gemini-3-pro-image",
+    "case": "hard",
+    "cost": 0.13679,
+    "wall_s": 16.04,
+    "ok": true,
+    "path": "raw/renders/hard-google_gemini-3-pro-image-run3.png",
+    "n_bytes": 1456673
+  },
+  "hard-google_gemini-31-flash-image-run3": {
+    "model": "google/gemini-3.1-flash-image",
+    "case": "hard",
+    "cost": 0.0672635,
+    "wall_s": 8.68,
+    "ok": true,
+    "path": "raw/renders/hard-google_gemini-31-flash-image-run3.png",
+    "n_bytes": 1726176
+  }
+}

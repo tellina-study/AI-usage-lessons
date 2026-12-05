@@ -1,0 +1,19 @@
+=== light-gemini3pro === (уже есть, пропуск)
+=== light-gemini31flash === (уже есть, пропуск)
+=== light-gpt54img2 === (уже есть, пропуск)
+=== hard-gemini3pro-r1 === (уже есть, пропуск)
+=== hard-gemini31flash-r1 === (уже есть, пропуск)
+=== hard-gpt54img2-r1 === (уже есть, пропуск)
+=== hard-gemini3pro-r2 === (уже есть, пропуск)
+=== hard-gemini31flash-r2 === (текущий расход $0.5927)
+  wall_s=8.6 cost=0.067325 -> hard-gemini31flash-r2.png
+=== hard-gpt54img2-r2 === (текущий расход $0.6601)
+  wall_s=21.34 cost=0.021716 -> hard-gpt54img2-r2.png
+=== hard-gemini3pro-r3 === (текущий расход $0.6818)
+  wall_s=19.16 cost=0.137336 -> hard-gemini3pro-r3.png
+=== hard-gemini31flash-r3 === (текущий расход $0.8191)
+  wall_s=9.68 cost=0.067325 -> hard-gemini31flash-r3.png
+=== hard-gpt54img2-r3 === (текущий расход $0.8864)
+  wall_s=18.22 cost=0.021716 -> hard-gpt54img2-r3.png
+
+Итого потрачено: $0.9082

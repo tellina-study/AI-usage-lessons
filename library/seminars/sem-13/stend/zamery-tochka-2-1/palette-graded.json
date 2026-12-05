@@ -1,0 +1,100 @@
+{
+  "v1-gemini31flash-kiberbez": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8889,
+    "frac_neutral": 0.0811,
+    "frac_drift": 0.0301,
+    "held_palette": true
+  },
+  "v1-gemini31flash-ohrana-truda": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8674,
+    "frac_neutral": 0.0545,
+    "frac_drift": 0.0781,
+    "held_palette": true
+  },
+  "v1-gemini31flash-python": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8021,
+    "frac_neutral": 0.0456,
+    "frac_drift": 0.1523,
+    "held_palette": false
+  },
+  "v1-gemini31flash-statistika": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8663,
+    "frac_neutral": 0.0504,
+    "frac_drift": 0.0833,
+    "held_palette": true
+  },
+  "v1-gemini31flash-vystupleniya": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8113,
+    "frac_neutral": 0.1392,
+    "frac_drift": 0.0495,
+    "held_palette": true
+  },
+  "v1-gemini3pro-kiberbez": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8005,
+    "frac_neutral": 0.1021,
+    "frac_drift": 0.0974,
+    "held_palette": true
+  },
+  "v1-gemini3pro-ohrana-truda": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8378,
+    "frac_neutral": 0.097,
+    "frac_drift": 0.0652,
+    "held_palette": true
+  },
+  "v1-gemini3pro-python": {
+    "n_pixels": 16384,
+    "frac_palette": 0.6618,
+    "frac_neutral": 0.2852,
+    "frac_drift": 0.053,
+    "held_palette": true
+  },
+  "v1-gemini3pro-statistika": {
+    "n_pixels": 16384,
+    "frac_palette": 0.7772,
+    "frac_neutral": 0.1245,
+    "frac_drift": 0.0983,
+    "held_palette": true
+  },
+  "v1-gemini3pro-vystupleniya": {
+    "n_pixels": 16384,
+    "frac_palette": 0.7945,
+    "frac_neutral": 0.1495,
+    "frac_drift": 0.056,
+    "held_palette": true
+  },
+  "v1-gpt54img2-kiberbez": {
+    "n_pixels": 16384,
+    "frac_palette": 0.7989,
+    "frac_neutral": 0.1422,
+    "frac_drift": 0.059,
+    "held_palette": true
+  },
+  "v1-gpt54img2-python": {
+    "n_pixels": 16384,
+    "frac_palette": 0.8137,
+    "frac_neutral": 0.1169,
+    "frac_drift": 0.0694,
+    "held_palette": true
+  },
+  "v1-gpt54img2-statistika": {
+    "n_pixels": 16384,
+    "frac_palette": 0.7715,
+    "frac_neutral": 0.149,
+    "frac_drift": 0.0795,
+    "held_palette": true
+  },
+  "v1-gpt54img2-vystupleniya": {
+    "n_pixels": 16384,
+    "frac_palette": 0.6891,
+    "frac_neutral": 0.2565,
+    "frac_drift": 0.0544,
+    "held_palette": true
+  }
+}

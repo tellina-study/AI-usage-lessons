@@ -1,0 +1,128 @@
+{
+  "v1-gemini3pro-python": {
+    "flat": false,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": false,
+    "note": "мягкий направленный оранжевый свет-луч через фигуру и экран — градиент прямо запрещён промтом версии 1"
+  },
+  "v1-gemini31flash-python": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": false,
+    "manner_ok": false,
+    "note": "на экране монитора настоящий (хоть и бессмысленный) программный текст — прямое нарушение «без текста в кадре»"
+  },
+  "v1-gpt54img2-python": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "чистое соответствие"
+  },
+  "v1-gemini3pro-statistika": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "чистое соответствие"
+  },
+  "v1-gemini31flash-statistika": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "чистое соответствие"
+  },
+  "v1-gpt54img2-statistika": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "чистое соответствие"
+  },
+  "v1-gemini3pro-kiberbez": {
+    "flat": false,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": false,
+    "note": "щит нарисован с лёгким объёмным бевелем/направленным бликом — частичное нарушение «без теней/объёма», мягче, чем у python"
+  },
+  "v1-gemini31flash-kiberbez": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "чистое соответствие"
+  },
+  "v1-gpt54img2-kiberbez": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "декоративные звёздочки-искры добавлены произвольно, но стиль остаётся плоским и в палитре — не считаю нарушением манеры"
+  },
+  "v1-gemini3pro-vystupleniya": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "чистое соответствие"
+  },
+  "v1-gemini31flash-vystupleniya": {
+    "flat": true,
+    "outline": true,
+    "character": false,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": false,
+    "note": "персонажи заметно другого типа, чем на своих же python/statistika/kiberbez этой модели — лысые головы, иные пропорции лица; дрейф манеры ВНУТРИ одной модели между сюжетами"
+  },
+  "v1-gpt54img2-vystupleniya": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "в кадре абстрактные штрихи-линии внутри speech-пузыря (имитация текста без букв) — не считаю нарушением «без текста»"
+  },
+  "v1-gemini3pro-ohrana-truda": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": false,
+    "manner_ok": false,
+    "note": "крупный англоязычный заголовок «Occupational Safety in Production» добавлен моделью сам по себе — прямое и грубое нарушение «без текста»"
+  },
+  "v1-gemini31flash-ohrana-truda": {
+    "flat": true,
+    "outline": true,
+    "character": true,
+    "no_photoreal": true,
+    "no_text": true,
+    "manner_ok": true,
+    "note": "чистое соответствие"
+  }
+}

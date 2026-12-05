@@ -1,0 +1,420 @@
+{
+  "light": [
+    {
+      "file": "light_google_gemini-3.1-flash-image_rep1.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.416,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "рюкзак": 608,
+        "кружка": 178
+      }
+    },
+    {
+      "file": "light_google_gemini-3.1-flash-image_rep2.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.713,
+          "true": 4.5,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 167,
+        "рюкзак": 620
+      }
+    },
+    {
+      "file": "light_google_gemini-3.1-flash-image_rep3.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.751,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "рюкзак": 619,
+        "кружка": 225
+      }
+    },
+    {
+      "file": "light_google_gemini-3-pro-image_rep1.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 1.762,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "рюкзак": 673,
+        "кружка": 382
+      }
+    },
+    {
+      "file": "light_google_gemini-3-pro-image_rep2.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 1.604,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "кружка": 419,
+        "рюкзак": 672
+      }
+    },
+    {
+      "file": "light_google_gemini-3-pro-image_rep3.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.824,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "кружка": 227,
+        "рюкзак": 641
+      }
+    },
+    {
+      "file": "light_openai_gpt-5.4-image-2_rep1.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.971,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "кружка": 276,
+        "рюкзак": 820
+      }
+    },
+    {
+      "file": "light_openai_gpt-5.4-image-2_rep2.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.192,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "кружка": 265,
+        "рюкзак": 846
+      }
+    },
+    {
+      "file": "light_openai_gpt-5.4-image-2_rep3.png",
+      "segments_found": 2,
+      "expected_count": 2,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.071,
+          "true": 4.5,
+          "pass": false
+        }
+      },
+      "heights_px": {
+        "кружка": 283,
+        "рюкзак": 869
+      }
+    }
+  ],
+  "hard": [
+    {
+      "file": "hard_google_gemini-3-pro-image_rep1.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.553,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.753,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.464,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 235,
+        "ручка": 344,
+        "блокнот_а5": 412,
+        "рюкзак": 600
+      }
+    },
+    {
+      "file": "hard_google_gemini-3-pro-image_rep2.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.403,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.765,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.559,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 238,
+        "ручка": 371,
+        "блокнот_а5": 420,
+        "рюкзак": 572
+      }
+    },
+    {
+      "file": "hard_google_gemini-3-pro-image_rep3.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.306,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 2.087,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.428,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 173,
+        "ручка": 247,
+        "блокнот_а5": 361,
+        "рюкзак": 572
+      }
+    },
+    {
+      "file": "hard_google_gemini-3.1-flash-image_rep1.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.771,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.761,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.404,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 218,
+        "ручка": 306,
+        "блокнот_а5": 384,
+        "рюкзак": 604
+      }
+    },
+    {
+      "file": "hard_google_gemini-3.1-flash-image_rep2.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.882,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.842,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.601,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 203,
+        "ручка": 325,
+        "блокнот_а5": 374,
+        "рюкзак": 585
+      }
+    },
+    {
+      "file": "hard_google_gemini-3.1-flash-image_rep3.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.295,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.574,
+          "true": 2.1,
+          "pass": false
+        },
+        "ручка_к_кружке": {
+          "measured": 1.215,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 251,
+        "ручка": 305,
+        "блокнот_а5": 395,
+        "рюкзак": 576
+      }
+    },
+    {
+      "file": "hard_openai_gpt-5.4-image-2_rep1.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.098,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.752,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.432,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 234,
+        "ручка": 335,
+        "блокнот_а5": 410,
+        "рюкзак": 491
+      }
+    },
+    {
+      "file": "hard_openai_gpt-5.4-image-2_rep2.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.599,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.842,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.559,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 202,
+        "ручка": 315,
+        "блокнот_а5": 372,
+        "рюкзак": 525
+      }
+    },
+    {
+      "file": "hard_openai_gpt-5.4-image-2_rep3.png",
+      "segments_found": 4,
+      "expected_count": 4,
+      "count_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.502,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.751,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.469,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "heights_px": {
+        "кружка": 209,
+        "ручка": 307,
+        "блокнот_а5": 366,
+        "рюкзак": 523
+      }
+    }
+  ]
+}

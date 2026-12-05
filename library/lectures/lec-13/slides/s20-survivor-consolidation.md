@@ -1,7 +1,7 @@
 ---
 id: s20
 type: comparison
-title: "Выжившие против отсеявшихся: 10-к-1 consolidation"
+title: "Выжившие против отсеявшихся: 10-к-1 консолидация"
 source: "Синтез по компаниям раздела"
 assertion: "Из 30+ серьёзных AV-стартапов 2015-2020 выжили 3-4: Waymo, Aurora, Mobileye (eyes-off L3), Apollo Go в Китае."
 learning_goal: "Survivor pattern + сравнение dropouts vs survivors — единственный носитель «10:1» в деке"

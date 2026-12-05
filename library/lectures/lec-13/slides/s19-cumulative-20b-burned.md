@@ -1,15 +1,15 @@
 ---
 id: s19
 type: assertion_visual
-title: "Cumulative: свыше $20 миллиардов сожжено на non-survivors"
+title: "Cumulative: свыше $20 миллиардов сожжено на не выживших"
 source: "Синтез по компаниям раздела (CNBC, TechCrunch, SEC 13D)"
-assertion: "Более 20 миллиардов долларов сожжено только на non-survivors autonomous trucking + robotaxi 2017-2024."
+assertion: "Более 20 миллиардов долларов сожжено только на не выживших в autonomous trucking + robotaxi 2017-2024."
 learning_goal: "Cumulative damage chart + контраст с Lec-11 95% pilot purgatory"
 learning_outcomes: [LO2]
 chapter_ref: "§2.6.6 — Суммарный масштаб ущерба"
 failure_bucket: strict_in
 blocks:
-  - {label: "Cruise (GM)", value: "$10 млрд", note: "operating losses 2016-2024; <$0,5 млрд revenue", key: true}
+  - {label: "Cruise (GM)", value: "$10 млрд", note: "операционные убытки 2016-2024; <$0,5 млрд выручка", key: true}
   - {label: "Argo AI", value: "$7 млрд", note: "Ford $5 млрд + VW $2,6 млрд, 5 лет"}
   - {label: "TuSimple", value: "$1 млрд+", note: "+ IPO proceeds; 91%+ shareholder loss"}
   - {label: "Embark Trucks", value: "$0,3 млрд", note: "SPAC target market cap $5,16 млрд"}

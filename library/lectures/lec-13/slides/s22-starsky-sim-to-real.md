@@ -19,8 +19,9 @@ status: draft
 
 ## Видимый текст слайда
 
-> «Supervised machine learning doesn't live up to the hype. Sim-to-real has very real limits.»
+> «Обучение с учителем не оправдывает ожиданий. Sim-to-real имеет реальные пределы.»
 > — Стефан Зельц-Аксмахер, основатель и генеральный директор Starsky Robotics, март 2020
+> (оригинал: «Supervised machine learning doesn't live up to the hype. Sim-to-real has very real limits.»)
 
 ## Заметки лектора
 

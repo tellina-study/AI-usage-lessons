@@ -9,7 +9,7 @@ learning_outcomes: [LO1, LO7]
 chapter_ref: "§0.2 — Десять аббревиатур"
 status: draft
 blocks:
-  - {label: "Самая дорогая аббревиатура вечера", value: "UPS ORION ≈$300М/год", note: "экономия от задач маршрутизации TSP/VRP — раздел 2", key: true}
+  - {label: "Самая дорогая аббревиатура вечера", value: "UPS ORION ≈$300 млн/год", note: "экономия от задач маршрутизации TSP/VRP — раздел 2", key: true}
 columns:
   left:
     head: "Автономия и среда"

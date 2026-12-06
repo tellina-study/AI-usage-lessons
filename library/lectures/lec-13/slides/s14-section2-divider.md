@@ -7,7 +7,7 @@ assertion: "Раздел 2. Магистраль. Цена ошибки — гр
 learning_goal: "Section break + эскалация цены ошибки, шаг 2"
 learning_outcomes: [LO1]
 chapter_ref: "§2 — Уровень 2. Полуструктурированная магистраль"
-media: assets/screenshots/s16-aurora-sensor-module.jpg
+media: assets/screenshots/s14-i45-houston-freeway.jpg
 status: draft
 ---
 

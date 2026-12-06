@@ -2,7 +2,7 @@
 id: s17
 type: comparison
 title: "Mobileye + КамАЗ: L3 «глаза вне дороги» и российский магистральный пилот"
-source: "[Mobileye press](https://mobileye.com/news); [КамАЗ press](https://kamaz.ru)"
+source: "[Mobileye: Chauffeur на Polestar 4](https://www.mobileye.com/news/polestar-selects-mobileye-to-bring-autonomous-technology-to-polestar-4/); [1,2 млн машин с SuperVision](https://www.mobileye.com/news/mobileye-growth-pipeline-fueled-with-supervision-and-future-av-wins/); [КамАЗ на М-11 «Нева»](https://kamaz.ru/press/releases/kamaz_zapustil_magistralnye_tyagachi_na_trasse_m_11_neva_v_bespilotnom_rezhime/)"
 assertion: "Mobileye Chauffeur уровня L3 «глаза вне дороги» на премиальных европейских моделях. КамАЗ-54901 + Cognitive Pilot на М-11: 43 единицы 2024 (КамАЗ+СберАвтоТех суммарно), план 100 на 2025."
 learning_goal: "L3 «глаза вне дороги» + российский контекст магистральных перевозок"
 learning_outcomes: [LO1]

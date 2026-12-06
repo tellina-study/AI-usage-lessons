@@ -2,7 +2,7 @@
 id: s12
 type: comparison
 title: "Рельсы зрелы, гуманоиды — миф: границы уровня 1"
-source: "[KONUX press](https://konux.com); [Deutsche Bahn press](https://www.deutschebahn.com/en/presse)"
+source: "[KONUX: тендер Deutsche Bahn на цифровизацию стрелок](https://www.konux.com/konux-wins-deutsche-bahn-tender-for-the-digitalization-of-switches/); [Deutsche Bahn: рамочный договор, 15 млн €, 2020](https://www.deutschebahn.com/resource/blob/6868306/00d5be4699441637ae4c19129e28ef99/Download-Smarte-Weichen-Rahmenvertrag-data.pdf)"
 assertion: "KONUX + Deutsche Bahn: прогностическое обслуживание стрелок зрело. Человекоподобные роботы и «склад без людей» — пока миф."
 learning_goal: "Прогностическое обслуживание на рельсах + три границы уровня 1 (хайп человекоподобных роботов, капитальная интенсивность, безлюдный склад)"
 learning_outcomes: [LO1, LO2]

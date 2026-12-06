@@ -2,7 +2,7 @@
 id: s09
 type: assertion_visual
 title: "Amazon Robotics: от одного зрения к тактильному сенсору"
-source: "[Amazon press, июнь-июль 2025](https://aboutamazon.com)"
+source: "[Amazon: миллионный робот и модель DeepFleet, 30.06.2025](https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model); [Amazon: Vulcan — первый робот с осязанием](https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch)"
 media: assets/screenshots/s09-amazon-vulcan-stow-2025.jpg
 assertion: "Amazon: более миллиона роботов на обработке заказов. Sparrow → Vulcan: путь от одного зрения к тактильному сенсору за три года."
 learning_goal: "Sparrow / Sequoia / Proteus / Vulcan + урок мульти-модального сенсорного стека"

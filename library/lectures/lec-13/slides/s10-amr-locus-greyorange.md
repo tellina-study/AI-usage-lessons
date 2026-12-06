@@ -2,7 +2,7 @@
 id: s10
 type: assertion_visual
 title: "AMR-стек: Locus, GreyOrange, Geek+"
-source: "[Материалы для прессы Locus Robotics](https://locusrobotics.com)"
+source: "[Locus Robotics: рубеж 5 млрд отборов, 24.04.2025](https://locusrobotics.com/news/5-billion-picks/)"
 assertion: "Locus Robotics: более 5 миллиардов операций отбора. Но робот не работает «из коробки», и рост нагрузки на работника — реальный риск."
 learning_goal: "AMR + рост нагрузки на работника (отсылка к Toyota Jidoka)"
 learning_outcomes: [LO1, LO2]

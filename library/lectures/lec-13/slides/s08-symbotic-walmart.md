@@ -2,7 +2,7 @@
 id: s08
 type: case_study
 title: "Symbotic + Walmart: 400 центров ускоренного получения и доставки (АПД), бэклог $5+ млрд"
-source: "[Symbotic / Walmart, пресс-релиз январь 2025](https://www.sec.gov/Archives/edgar/data/1837240/000119312525007370/d916752dex991.htm); отчёт 10-Q в Комиссию по ценным бумагам и биржам США (SEC) за 4-й квартал 2025 финансового года"
+source: "[Symbotic / Walmart, январь 2025](https://www.sec.gov/Archives/edgar/data/1837240/000119312525007370/d916752dex991.htm); [отчёт 10-K в Комиссию по ценным бумагам и биржам США (SEC) за 2025 финансовый год](https://www.sec.gov/Archives/edgar/data/0001837240/000183724025000278/sym-20250927.htm)"
 assertion: "Symbotic + Walmart: 400 центров ускоренной доставки, более 5 миллиардов долларов бэклога — канонический пример складской автоматизации, где цена классической обработки заказов не раскрыта"
 learning_goal: "Уровень 1.1: warehouse как самая контролируемая среда + capital intensity границы"
 learning_outcomes: [LO1]

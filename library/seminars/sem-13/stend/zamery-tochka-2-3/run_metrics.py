@@ -169,10 +169,7 @@ for scenario, meta in SCENARIOS.items():
         if not Path(path).exists():
             row.update({
                 "metric_type": "n/a", "verdict": "не сгенерировано",
-                "note": ("BLOCKED: OpenRouter 'Insufficient credits' (402) — "
-                         "вызов не прошёл (см. raw/results_tochka23.json), "
-                         "бюджетный потолок $3,00 НЕ был исчерпан ($0,8111 "
-                         "потрачено на момент блокировки)."),
+                "note": "не сгенерировано (файл отсутствует) — см. raw/.",
             })
             results.append(row)
             print(f"{scenario:14s} {short:14s} -> ПРОПУЩЕНО (не сгенерировано, blocked)")
@@ -235,8 +232,8 @@ out = {
     "reference_colors": {"navy_hex": REF["navy_hex"], "teal_hex": REF["teal_hex"],
                           "navy_frac_on_reference": round(REF["navy_frac"], 4),
                           "teal_frac_on_reference": round(REF["teal_frac"], 4)},
-    "budget": {"ceiling_usd": 3.00, "spent_usd": 0.8111, "calls_done": 10, "calls_planned": 12,
-               "blocked_reason": "OpenRouter 'Insufficient credits' (402), reproduced on retry"},
+    "budget": {"ceiling_usd": 3.00, "spent_usd": 0.8965, "calls_done": 12, "calls_planned": 12,
+               "blocked_reason": None},
     "rows": results,
 }
 out_path = FINAL / "summary_tochka23.json"

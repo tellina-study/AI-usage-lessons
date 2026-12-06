@@ -250,6 +250,58 @@ _obyortki(ladder, LADDER, ladder.ladder_h, ladder.check_ladder,
 MEDIA_SEEN = {}
 PHOTOS_SEEN = {}
 
+# ─── РЕЕСТР БЛОКОВ ВИДИМОГО ТЕЛА ────────────────────────────────────
+# `sid` → множество НОМЕРОВ блоков раздела «## Видимый текст слайда»,
+# которые раскладка действительно НАРИСОВАЛА. Тот же договор и то же место
+# сторожа (в `build`, не в раскладке), что у трёх реестров снимка выше, и
+# заведён он той же ценой: блок тела, объявленный в файле кадра, мог не
+# дойти до экрана, и об этом не говорило НИЧЕГО.
+#
+# ЧТО ЗАМЕРЕНО (круг #363). `stage_overview` читала тело одной строкой —
+# `caps = [t for k, t in body_blocks(sl) if k == "cap"]` — и рисовала из
+# неё ТОЛЬКО `caps[0]`. Всякий блок вида `para`, `bullet`, `head`, а равно
+# второй и третий `cap`, исчезал без фигуры на экране и без строки в
+# отчёте. Живой случай: s15 объявляет 170 знаков («Три вопроса поставщику
+# ИИ-маршрутизации…») единственным блоком вида `para` — курсивом строка не
+# набрана, значит это не `cap`, — и на собранной деке этой фразы нет ни на
+# одном из 48 кадров. Независимый замер по всей деке (перехват рисующих
+# примитивов ядра в памяти, сверка нарисованного с `body_blocks`): блок
+# потерян ровно один из 66, и это он. Предупреждений сборки — ноль.
+#
+# ОТМЕТКА СТАВИТСЯ ТАМ, ГДЕ ТЕКСТ НАРИСОВАН, а не там, где посчитан. Это
+# не придирка: `content` меряет прогоны тела ВЫШЕ столбцов (`tail_runs`,
+# ради резерва высоты) и может затем их не нарисовать — «места не
+# осталось». Отметка по измерению соврала бы ровно про тот случай, ради
+# которого реестр и заведён.
+#
+# Тег `[тело]` НЕ блокирующий: перечень `report.BLOCKING` живёт в ядре
+# `deckkit/report.py`, а ядро этим кругом не правится (решение по курсу).
+# Сторож поэтому говорит среди прочих — там же, где три сторожа снимка.
+BODY_SEEN = {}
+# Блоки, про которые раскладка ОТКАЗАЛА ВСЛУХ И ЧИСЛОМ («формы выше
+# оставили 0,09" при нужных 0,65"»). Второй реестр, а не флаг в первом, —
+# та же развилка «ставлен / назван», что у снимка: нарисованный блок и
+# честно отказанный блок — разные исходы, и сторож деки обязан молчать на
+# обоих. Молчит он только про ТРЕТИЙ: ни фигуры, ни отказа.
+BODY_NAMED = {}
+
+
+def _body_add(reg, sl, idx):
+    n = len(slidefile.body_blocks(sl))
+    cur = reg.setdefault(sl.sid, set())
+    cur.update(range(n) if idx is None
+               else ({idx} if isinstance(idx, int) else set(idx)))
+
+
+def body_mark(sl, idx=None):
+    """Отметить блок(и) тела как ДОШЕДШИЕ ДО КАДРА. `idx=None` — все."""
+    _body_add(BODY_SEEN, sl, idx)
+
+
+def body_named(sl, idx=None):
+    """Отметить блок(и) тела как ОТКАЗАННЫЕ ВСЛУХ, по месту и числом."""
+    _body_add(BODY_NAMED, sl, idx)
+
 
 def media_of(sl):
     """`media:` кадра — тем же `resolve_media`, но С ЗАПИСЬЮ В РЕЕСТР.
@@ -408,10 +460,24 @@ def footer(s, sl):
                     tag=f"{sl.sid}/подвал", quiet=True)
 
 
-def body_runs(sl, sizes=None):
+def body_runs(sl, sizes=None, skip=()):
+    """Прогоны всего видимого тела кадра одним списком.
+
+    `skip` — номера блоков, которые раскладка берёт отдельной надписью и
+    в общее тело класть не должна (`stage_overview` так берёт первый
+    `cap` строкой-определением). НОМЕРА, не виды: иначе «пропустить
+    первый `cap`» снимало бы и второй.
+
+    Номера блоков, попавшие в прогоны, остаются в `sl._cache` — их читает
+    `body_mark` у места РИСОВАНИЯ, чтобы реестр `BODY_SEEN` отмечал
+    нарисованное, а не посчитанное."""
     sizes = sizes or {}
-    runs, first = [], True
-    for kind, t in slidefile.body_blocks(sl):
+    skip = set(skip)
+    runs, first, taken = [], True, []
+    for i, (kind, t) in enumerate(slidefile.body_blocks(sl)):
+        if i in skip:
+            continue
+        taken.append(i)
         sz = sizes.get(kind, 15.0)
         if not first:
             runs.append({"text": "", "size": sz, "newpara": True,
@@ -423,6 +489,7 @@ def body_runs(sl, sizes=None):
             if kind == "head":
                 r["bold"] = True
             runs.append(r)
+    sl._cache["body_runs_idx"] = taken
     return runs
 
 
@@ -477,6 +544,7 @@ def cover(p, sl, root):
     if runs:
         prims.text_runs(s, MX, ty, FULL_W, bb - ty, runs, ls=1.26,
                         tag=f"{sl.sid}/обложка")
+        body_mark(sl)
     gy = max(0.40, ty - 0.42)
     prims.rect(s, MX, gy, 1.60, 0.07, GOLD, count="акцент")
     report.GOLD_SEEN.add(sl.sid)
@@ -544,6 +612,7 @@ def hero_cover(p, sl, root):
         bh = min(avail, metrics.runs_h(body_runs_, col_w, 1.24))
         prims.text_runs(s, col_x, y, col_w, bh, body_runs_, ls=1.24,
                         tag=f"{sl.sid}/тело")
+        body_mark(sl, sl._cache.get("body_runs_idx", ()))
         y += bh + GAP
     if pl:
         if pl_h > bb - y + 0.02:
@@ -590,6 +659,7 @@ def hero_closing(p, sl, root):
         th = min(avail, metrics.runs_h(body_runs_, col_w, 1.22))
         prims.text_runs(s, MX, y, col_w, th, body_runs_, ls=1.22,
                         tag=f"{sl.sid}/тело")
+        body_mark(sl, sl._cache.get("body_runs_idx", ()))
         y += th + GAP
     if pl:
         if pl_h > bb - y + 0.02:
@@ -721,7 +791,7 @@ def divider(p, sl, root):
         gold_tick(s, sl.sid, body_x, y)
         y += 0.14
     blocks_left = len(slidefile.body_blocks(sl))
-    for kind, t in slidefile.body_blocks(sl):
+    for bi, (kind, t) in enumerate(slidefile.body_blocks(sl)):
         blocks_left -= 1
         if kind == "head":
             sz = metrics.fit_size(t, body_w, 1.05, hi=30.0, lo=20.0,
@@ -730,6 +800,7 @@ def divider(p, sl, root):
             h = metrics.est_h(t, sz, body_w, 1.10, True)
             prims.text_box(s, body_x, y, body_w, h, t, size=sz, bold=True,
                            color=DEEP, ls=1.10, tag=f"{sl.sid}/дивайдер-имя")
+            body_mark(sl, bi)
             content_bottom = y + h
             y = content_bottom + 0.04
             y += 0.10
@@ -749,12 +820,14 @@ def divider(p, sl, root):
             h = min(avail, metrics.runs_h(runs, body_w, 1.20))
             prims.text_runs(s, body_x, y, body_w, h + 0.04, runs, ls=1.20,
                             tag=f"{sl.sid}/дивайдер-тело", quiet=True)
+            body_mark(sl, bi)
             content_bottom = y + h
             y = content_bottom + 0.06
         if content_bottom > bb - 0.2:
             report.warn(f"[высота] {sl.sid}/дивайдер: текст дошёл до "
                         f"подвала — {content_bottom:.2f}\" при пределе "
                         f"{bb:.2f}\"")
+            body_named(sl, range(bi + 1, len(slidefile.body_blocks(sl))))
             break
     if img_box:
         media.draw_media(s, sl.sid, img, *img_box)
@@ -784,15 +857,74 @@ def qa(p, sl, root):
         bh = metrics.runs_h(body, FULL_W, 1.3)
         prims.text_runs(s, MX, y, FULL_W, bh, body, ls=1.3,
                         align=PP_ALIGN.CENTER, tag=f"{sl.sid}/qa-тело")
+        body_mark(sl, sl._cache.get("body_runs_idx", ()))
     footer(s, sl)
     return s
 
 
 def stage_overview(p, sl, root):
+    """`stage_overview` — кадр с СУХОЙ ПРОБОЙ перед рисованием.
+
+    Зачем проба. Высота тела резервируется в `low_h` до того, как
+    посчитана коробка снимка (иначе тело некуда положить), и резерв этот
+    снимок УМЕНЬШАЕТ — замер s15: 12,0% → 8,0% площади листа. Пока тело
+    в освобождённое место встаёт, это честная плата содержания за
+    иллюстрацию, в точности как отмена полосы фото ради столбцов в
+    `content` («сопоставление важнее картинки»). А вот когда тело не
+    встаёт и там, кадр платит снимком НИ ЗА ЧТО — и ровно этого проба не
+    даёт случиться: она гоняет настоящую раскладку на выбрасываемой деке,
+    смотрит, дошло ли тело, и если нет — снимает резерв.
+
+    Приём и его цена названы в ядре: `report.snapshot`/`restore` заведены
+    под такую же пробу Лекции 7 (`fit_media`) — её предупреждения и
+    счётчики примитивов не предупреждения деки. Реестры тела и снимка
+    возвращаются здесь по той же причине."""
+    st = report.snapshot()
+    saved = (dict(BODY_SEEN), dict(BODY_NAMED), dict(MEDIA_SEEN), sl.tick_y)
+    try:
+        _s, tail_fits = _stage_overview(prims.new_deck(), sl, root, True)
+    finally:
+        report.restore(st)
+        BODY_SEEN.clear(); BODY_SEEN.update(saved[0])
+        BODY_NAMED.clear(); BODY_NAMED.update(saved[1])
+        MEDIA_SEEN.clear(); MEDIA_SEEN.update(saved[2])
+        sl.tick_y = saved[3]
+    # Не влезло с резервом — не влезет и без него (места там только
+    # меньше), поэтому второго круга проб не нужно: отказ прозвучит
+    # числом, а снимок останется своего полного размера.
+    s, _fits = _stage_overview(p, sl, root, tail_fits)
+    return s
+
+
+def _stage_overview(p, sl, root, reserve_tail):
     """`stage_overview` — s07/s15/s29/s30/s37. Заголовок · строка-
-    определение · схема (если есть) · иконко-карточки · золотая полоса
-    решения стадии. Собственная раскладка, порядок строгий (канон
-    `stroenie-i-povestvovanie.md` §3)."""
+    определение · схема (если есть) · иконко-карточки · полоса плашек ·
+    ОСТАЛЬНОЕ ТЕЛО · золотая полоса решения стадии. Собственная
+    раскладка, порядок строгий (канон `stroenie-i-povestvovanie.md` §3).
+
+    ТЕЛО, КРОМЕ СТРОКИ-ОПРЕДЕЛЕНИЯ, РИСУЕТСЯ — и до круга #363 не
+    рисовалось. Раскладка читала тело одной строкой, `caps[0]`, то есть
+    брала первый блок вида `cap` и роняла все остальные молча (замер:
+    s15, 170 знаков вида `para`, нет ни на одном кадре собранной деки,
+    предупреждений ноль). Теперь первый `cap` по-прежнему идёт
+    строкой-определением сразу под заголовком — этого требует канон §3, —
+    а всё остальное тело идёт ПОСЛЕ плашек и ПЕРЕД золотой полосой
+    решения, на ПОЛНУЮ ширину листа. Оба решения с ценой:
+
+    * порядок «формы → плашки → тело → итог» — ровно тот, что у
+      `content`, главной раскладки деки; тело там тоже стоит последним
+      перед `itog`. Два разных порядка в одной деке зал читает как две
+      разные деки;
+    * полная ширина, а не колонка рядом со снимком, — дешевле по высоте
+      втрое. Замер того же s15: 170 знаков просят 0,97" в колонке 7,59"
+      и 0,65" на полных 12,23". Высота на этом кадре — тот самый ресурс,
+      которого не хватает.
+
+    Высота тела входит в `low_h` НАРАВНЕ с плашками и решением стадии,
+    то есть резервируется ДО того, как считается коробка снимка. Поэтому
+    теснота приходит не потерей текста, а уменьшением снимка — и дальше
+    по той же дороге, что всегда: доля снимка падает ниже
+    `MEDIA_MIN_SHARE`, и `side_single_refusal` отказывает числом."""
     s = prims.blank(p)
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
     check_prims(sl, "stage_overview",
@@ -802,11 +934,25 @@ def stage_overview(p, sl, root):
     it = itog.itog_of(sl, st=ITOG)
     it_h = itog.itog_h(it, FULL_W, ITOG) if it else 0.0
     pl_h = plates.plates_h(pl, FULL_W, PLATES) if pl else 0.0
-    # НИЗ кадра — полоса плашек и золотая полоса решения стадии — остаётся
-    # на полную ширину (та же причина, что в `content`: длинные value/note
-    # в суженную колонку не укладываются), поэтому его высота считается
-    # ПЕРВОЙ и задаёт потолок снимку.
-    low_h = pl_h + (GAP if pl else 0.0) + it_h + (GAP if it else 0.0)
+    # Строка-определение — ПЕРВЫЙ блок вида `cap`, и номер её блока нужен
+    # дальше дважды: чтобы не положить её в общее тело второй раз и чтобы
+    # отметить её в реестре `BODY_SEEN` отдельно от тела.
+    blocks = slidefile.body_blocks(sl)
+    cap_i = next((i for i, (k, _t) in enumerate(blocks) if k == "cap"), None)
+    tail = body_runs(sl, {"head": 18.0, "cap": 15.0, "bullet": 15.0,
+                          "para": 15.0},
+                     skip=() if cap_i is None else (cap_i,))
+    tail_idx = tuple(sl._cache.get("body_runs_idx", ())) if tail else ()
+    tail_w = FULL_W - 0.08
+    tail_h = metrics.runs_h(tail, tail_w, 1.26) if tail else 0.0
+    # НИЗ кадра — полоса плашек, остальное тело и золотая полоса решения
+    # стадии — остаётся на полную ширину (та же причина, что в `content`:
+    # длинные value/note в суженную колонку не укладываются), поэтому его
+    # высота считается ПЕРВОЙ и задаёт потолок снимку.
+    tail_res = tail_h if (tail and reserve_tail) else 0.0
+    low_h = (pl_h + (GAP if pl else 0.0)
+             + tail_res + (GAP if tail and reserve_tail else 0.0)
+             + it_h + (GAP if it else 0.0))
     col_w, img_box, img_bot = FULL_W, None, 0.0
     img = media_of(sl)
     if img:
@@ -848,11 +994,12 @@ def stage_overview(p, sl, root):
                         f"вместо нужных 0.6\"+")
             MEDIA_SEEN[sl.sid] = "назван"
     y = heading(s, sl, width=col_w)
-    caps = [t for k, t in slidefile.body_blocks(sl) if k == "cap"]
-    if caps:
-        ch = metrics.est_h(caps[0], 16.0, col_w, 1.22, italic=True)
-        prims.text_box(s, MX, y, col_w, ch, caps[0], size=16.0, italic=True,
+    if cap_i is not None:
+        cap_t = blocks[cap_i][1]
+        ch = metrics.est_h(cap_t, 16.0, col_w, 1.22, italic=True)
+        prims.text_box(s, MX, y, col_w, ch, cap_t, size=16.0, italic=True,
                        color=LIGHT, ls=1.22, tag=f"{sl.sid}/определение")
+        body_mark(sl, cap_i)
         y += ch + GAP
     sch = scheme.scheme_of(sl, SCHEME)
     if sch:
@@ -862,7 +1009,8 @@ def stage_overview(p, sl, root):
     if ik:
         ik_h = ikonki.ikonki_h(ik, col_w)
         avail = bb - y - (it_h + GAP if it else 0) - (
-            (pl_h + GAP) if pl else 0)
+            (pl_h + GAP) if pl else 0) - (
+            tail_res + GAP if tail and reserve_tail else 0)
         if ik_h > avail + 0.02:
             report.warn(
                 f"[иконки] {sl.sid}: карточки просят {ik_h:.2f}\" при "
@@ -887,6 +1035,32 @@ def stage_overview(p, sl, root):
     if pl:
         pst = plates.DEFAULT if False else PLATES
         y += plates.draw_plates(s, sl.sid, pl, MX, y, FULL_W, pst) + GAP
+    tail_drawn = not tail
+    if tail:
+        # Когда резерв стоит, место под тело есть по построению. Отказ
+        # ниже — для двух других случаев: формы выше попросили БОЛЬШЕ,
+        # чем им оставлено (тогда они уже сказали это своим тегом), и
+        # резерв снят сухой пробой. Без отказа тело уехало бы под
+        # золотую полосу решения стадии.
+        avail_tail = (bb - y) - (it_h + GAP if it else 0.0)
+        if avail_tail + 0.02 < tail_h:
+            report.warn(
+                f"[тело] {sl.sid}: тело кадра не рисуется — формы выше "
+                f"оставили {avail_tail:.2f}\" при нужных {tail_h:.2f}\" "
+                f"({sum(len(t) for i, (_k, t) in enumerate(blocks) if i in tail_idx)} "
+                f"знаков на полной ширине {tail_w:.2f}\"); освободить надо "
+                f"{tail_h - avail_tail:.2f}\"")
+            body_named(sl, tail_idx)
+        else:
+            metrics.fit_runs(tail, tail_w, avail_tail, ls=1.26,
+                             tag=f"{sl.sid}/тело", proj_base=BODY_PT)
+            floor.check_runs(tail, f"{sl.sid}/тело")
+            h_tail = min(avail_tail, metrics.runs_h(tail, tail_w, 1.26))
+            prims.text_runs(s, MX + 0.04, y, tail_w, h_tail, tail, ls=1.26,
+                            tag=f"{sl.sid}/тело")
+            body_mark(sl, tail_idx)
+            tail_drawn = True
+            y += h_tail + GAP
     if it:
         itog.check_itog(sl.sid, it, FULL_W, ITOG)
         iy = max(y, bb - it_h)
@@ -900,7 +1074,7 @@ def stage_overview(p, sl, root):
         MEDIA_SEEN[sl.sid] = "ставлен"
     gold_tick(s, sl.sid, MX, sl.tick_y or (TITLE_Y + 0.98))
     footer(s, sl)
-    return s
+    return s, tail_drawn
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -1622,6 +1796,7 @@ def content(p, sl, root):
             h = metrics.runs_h(runs, body_w_top - 0.08, 1.20)
             prims.text_runs(s, MX + 0.04, y, body_w_top - 0.08, h, runs,
                             ls=1.20, tag=f"{sl.sid}/тело-вступление")
+            body_mark(sl, sl._cache.get("body_runs_idx", ()))
             y += h + 0.12
             body_drawn = True
 
@@ -1649,6 +1824,11 @@ def content(p, sl, root):
     # второй вызов `body_runs` удвоил бы предупреждения разметки.
     tail_runs = (body_runs(sl, {"head": 18.0, "cap": 15.0, "bullet": 15.0,
                                 "para": 15.0}) if not body_drawn else None)
+    # Номера блоков СНИМАЮТСЯ ЗДЕСЬ, у вызова, а не читаются из кэша у
+    # места рисования: между вызовом и рисованием лежит вся раскладка
+    # столбцов, и второй вызов `body_runs`, появившись там однажды,
+    # перебил бы номера молча.
+    tail_idx = tuple(sl._cache.get("body_runs_idx", ())) if tail_runs else ()
     # Резерв тела: его измеренная высота на ПОЛНОЙ ширине (тело рисуется
     # под снимком, а не рядом с ним, поэтому ширина у него полная), но не
     # меньше 0,36" — ниже 0,35" сторож тела даёт блокирующее `[высота]`.
@@ -1882,10 +2062,12 @@ def content(p, sl, root):
                 h_text = min(avail, metrics.runs_h(runs, body_w - 0.08, 1.26))
                 prims.text_runs(s, MX + 0.04, y, body_w - 0.08, h_text,
                                 runs, ls=1.26, tag=f"{sl.sid}/тело")
+                body_mark(sl, tail_idx)
                 y += h_text + GAP
             else:
                 report.warn(f"[высота] {sl.sid}/тело: места не осталось "
                             f"({avail:.2f}\")")
+                body_named(sl, tail_idx)
 
     if draw_img:
         media.draw_media(s, sl.sid, img, *draw_img)
@@ -2022,6 +2204,8 @@ def build(slides_dir, out, *, root=None, only=None):
     MEDIA_SEEN.clear()
     MEDIA2_SEEN.clear()
     PHOTOS_SEEN.clear()
+    BODY_SEEN.clear()
+    BODY_NAMED.clear()
     n, sids = 0, []
     for f in slidefile.slide_files(slides_dir, only):
         sl = slidefile.read_slide(f)
@@ -2080,6 +2264,23 @@ def build(slides_dir, out, *, root=None, only=None):
                         f"`assertion_visual`/`comparison`/`case_study`/"
                         f"`keystone`), и `stage_overview` с "
                         f"`section_divider` в их число НЕ входят")
+        # Блок видимого тела объявлен в файле кадра, а на экран не попал.
+        # Сторож стоит ЗДЕСЬ, а не в раскладке, по той же причине, что и
+        # три сторожа снимка рядом: молчит не какая-то одна раскладка, а
+        # всякая, которая про этот вид блока просто не знает. Разбор
+        # замера — у реестра `BODY_SEEN`.
+        said = BODY_SEEN.get(sl.sid, set()) | BODY_NAMED.get(sl.sid, set())
+        lost = [(i, k, t) for i, (k, t)
+                in enumerate(slidefile.body_blocks(sl)) if i not in said]
+        if lost:
+            what = "; ".join(
+                f"блок {i} вида `{k}`, {len(t)} знаков: «{t[:60].strip()}…»"
+                for i, k, t in lost)
+            report.warn(
+                f"[тело] {sl.sid}: раскладка `{kind}` не нарисовала "
+                f"{len(lost)} из {len(slidefile.body_blocks(sl))} блоков "
+                f"раздела «Видимый текст слайда» и не отказала по месту "
+                f"числом — {what}")
         if sl.meta.get("media_2") and sl.sid not in MEDIA2_SEEN:
             report.warn(f"[кадр] {sl.sid}: `media_2` объявлен, а раскладка "
                         f"`{kind}` его не берёт — второй снимок не "

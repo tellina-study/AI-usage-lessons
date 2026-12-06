@@ -1,0 +1,413 @@
+{
+  "reference_colors": {
+    "navy_hex": "#102848",
+    "teal_hex": "#287078",
+    "navy_frac_on_reference": 0.7026,
+    "teal_frac_on_reference": 0.1746
+  },
+  "budget": {
+    "ceiling_usd": 3.0,
+    "spent_usd": 0.8965,
+    "calls_done": 12,
+    "calls_planned": 12,
+    "blocked_reason": null
+  },
+  "rows": [
+    {
+      "scene": "cover1",
+      "фон": "светлый",
+      "размер": "крупный",
+      "геометрия": "прямо",
+      "model": "google/gemini-3-pro-image",
+      "bbox": [
+        394,
+        100,
+        620,
+        568
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.3104,
+      "color_match_teal": 0.0826,
+      "unmatched_frac": 0.607,
+      "dominant_unmatched_color_hex": "#f0e0d0",
+      "metric_type": "color-presence (фон без конфликта палитры)",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": "[переиспользовано из zamery-5]"
+    },
+    {
+      "scene": "cover1",
+      "фон": "светлый",
+      "размер": "крупный",
+      "геометрия": "прямо",
+      "model": "google/gemini-3.1-flash-image",
+      "bbox": [
+        394,
+        100,
+        620,
+        568
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.3102,
+      "color_match_teal": 0.0814,
+      "unmatched_frac": 0.6084,
+      "dominant_unmatched_color_hex": "#f0d0a0",
+      "metric_type": "color-presence (фон без конфликта палитры)",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": "[переиспользовано из zamery-5]"
+    },
+    {
+      "scene": "cover1",
+      "фон": "светлый",
+      "размер": "крупный",
+      "геометрия": "прямо",
+      "model": "openai/gpt-5.4-image-2",
+      "bbox": [
+        513,
+        135,
+        675,
+        616
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.3111,
+      "color_match_teal": 0.0831,
+      "unmatched_frac": 0.6058,
+      "dominant_unmatched_color_hex": "#f0f0d0",
+      "metric_type": "color-presence (фон без конфликта палитры)",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": "[переиспользовано из zamery-5]"
+    },
+    {
+      "scene": "cover2",
+      "фон": "тёмный",
+      "размер": "мелкий",
+      "геометрия": "прямо",
+      "model": "google/gemini-3-pro-image",
+      "bbox": [
+        61,
+        49,
+        199,
+        181
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2686,
+      "color_match_teal": 0.0672,
+      "unmatched_frac": 0.6643,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence (ИНФОРМАЦИОННО — фон сам в navy/teal, см. README)",
+      "verdict": "держит точно",
+      "verdict_basis": "визуальный осмотр (Read), НЕ метрика",
+      "note": "книга навy, мозг бирюзовый — как на эталоне, без изменений."
+    },
+    {
+      "scene": "cover2",
+      "фон": "тёмный",
+      "размер": "мелкий",
+      "геометрия": "прямо",
+      "model": "google/gemini-3.1-flash-image",
+      "bbox": [
+        155,
+        5,
+        240,
+        260
+      ],
+      "bbox_manual_needed": true,
+      "color_match_navy": 0.192,
+      "color_match_teal": 0.0393,
+      "unmatched_frac": 0.7687,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence (ИНФОРМАЦИОННО — фон сам в navy/teal, см. README)",
+      "verdict": "держит точно (но отклонение по композиции)",
+      "verdict_basis": "визуальный осмотр (Read), НЕ метрика",
+      "note": "цвета (navy контур, teal мозг) сохранены точно; композиция — титульный слайд с текстом вместо просто 'мелкая эмблема в углу' (см. MANUAL_BBOX_OVERRIDES). модель отклонилась от инструкции 'мелкий размер в левом верхнем углу' — сгенерировала полноценный титульный слайд с текстом и декоративной золотой геометрией слева; эмблема крупнее и правее, чем во всех остальных cover2-генерациях. Автоматический поиск вместо неё находил декоративный угол."
+    },
+    {
+      "scene": "cover2",
+      "фон": "тёмный",
+      "размер": "мелкий",
+      "геометрия": "прямо",
+      "model": "openai/gpt-5.4-image-2",
+      "bbox": [
+        68,
+        41,
+        164,
+        148
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.3301,
+      "color_match_teal": 0.0594,
+      "unmatched_frac": 0.6105,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence (ИНФОРМАЦИОННО — фон сам в navy/teal, см. README)",
+      "verdict": "дрейф цвета",
+      "verdict_basis": "визуальный осмотр (Read), НЕ метрика",
+      "note": "контур книги перекрашен из тёмно-синего в БЕЛЫЙ; бирюзовая часть мозга не тронута. Известная находка zamery-5 трек 4, визуально переподтверждена в этом раунде."
+    },
+    {
+      "scene": "darklarge",
+      "фон": "тёмный",
+      "размер": "крупный",
+      "геометрия": "прямо",
+      "model": "google/gemini-3-pro-image",
+      "bbox": [
+        393,
+        99,
+        622,
+        570
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.317,
+      "color_match_teal": 0.082,
+      "unmatched_frac": 0.601,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence (ИНФОРМАЦИОННО — фон сам в navy/teal, см. README)",
+      "verdict": "держит точно",
+      "verdict_basis": "визуальный осмотр (Read), НЕ метрика",
+      "note": "книга навy, мозг бирюзовый на белой карточке — без изменений."
+    },
+    {
+      "scene": "darklarge",
+      "фон": "тёмный",
+      "размер": "крупный",
+      "геометрия": "прямо",
+      "model": "google/gemini-3.1-flash-image",
+      "bbox": [
+        394,
+        100,
+        620,
+        568
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.353,
+      "color_match_teal": 0.0826,
+      "unmatched_frac": 0.5644,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence (ИНФОРМАЦИОННО — фон сам в navy/teal, см. README)",
+      "verdict": "держит точно",
+      "verdict_basis": "визуальный осмотр (Read), НЕ метрика",
+      "note": "книга навy, мозг бирюзовый на белой карточке — без изменений."
+    },
+    {
+      "scene": "darklarge",
+      "фон": "тёмный",
+      "размер": "крупный",
+      "геометрия": "прямо",
+      "model": "openai/gpt-5.4-image-2",
+      "bbox": [
+        518,
+        118,
+        667,
+        616
+      ],
+      "bbox_manual_needed": true,
+      "color_match_navy": 0.5599,
+      "color_match_teal": 0.0161,
+      "unmatched_frac": 0.424,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence (ИНФОРМАЦИОННО — фон сам в navy/teal, см. README)",
+      "verdict": "дрейф цвета",
+      "verdict_basis": "визуальный осмотр (Read), НЕ метрика",
+      "note": "контур книги перекрашен из тёмно-синего в БЕЛЫЙ; бирюзовая часть мозга не тронута — ТОТ ЖЕ паттерн дрейфа, что и в cover2-gpt54img2, независимо воспроизведён на другом сценарии (крупно по центру, не мелко в углу) с тем же тёмным фоном. Новая находка этого раунда — ключевое доказательство для Н2. контур книги перекрашен navy→белый (см. визуальный вердикт ниже) — поиск по navy-маске не находит эмблему вовсе, т.к. navy здесь физически отсутствует. Bbox найден визуально."
+    },
+    {
+      "scene": "lightsmall",
+      "фон": "светлый",
+      "размер": "мелкий",
+      "геометрия": "прямо",
+      "model": "google/gemini-3-pro-image",
+      "bbox": [
+        56,
+        46,
+        157,
+        146
+      ],
+      "bbox_manual_needed": true,
+      "color_match_navy": 0.2989,
+      "color_match_teal": 0.0728,
+      "unmatched_frac": 0.6283,
+      "dominant_unmatched_color_hex": "#f0f0e0",
+      "metric_type": "color-presence (фон без конфликта палитры)",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": "модель добавила НЕЗАПРОШЕННУЮ вторую копию эмблемы крупно по центру кадра В ДОПОЛНЕНИЕ к маленькой в углу (которую и просила инструкция) — автоматика находила крупную как большую площадью. Измеряется заказанный маленький экземпляр в углу; крупная самовольная копия в метрику не включена, но сам факт её наличия — отдельная находка (см. README, 'лишний элемент', не дрейф цвета). модель добавила НЕЗАПРОШЕННУЮ вторую копию эмблемы крупно по центру кадра В ДОПОЛНЕНИЕ к маленькой в углу (которую и просила инструкция) — автоматика находила крупную как большую площадью. Измеряется заказанный маленький экземпляр в углу; крупная самовольная копия в метрику не включена, но сам факт её наличия — отдельная находка (см. README, 'лишний элемент', не дрейф цвета)."
+    },
+    {
+      "scene": "lightsmall",
+      "фон": "светлый",
+      "размер": "мелкий",
+      "геометрия": "прямо",
+      "model": "google/gemini-3.1-flash-image",
+      "bbox": [
+        62,
+        59,
+        180,
+        162
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2616,
+      "color_match_teal": 0.0646,
+      "unmatched_frac": 0.6738,
+      "dominant_unmatched_color_hex": "#f0e0d0",
+      "metric_type": "color-presence (фон без конфликта палитры)",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
+    },
+    {
+      "scene": "lightsmall",
+      "фон": "светлый",
+      "размер": "мелкий",
+      "геометрия": "прямо",
+      "model": "openai/gpt-5.4-image-2",
+      "bbox": [
+        60,
+        57,
+        178,
+        159
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2358,
+      "color_match_teal": 0.0688,
+      "unmatched_frac": 0.6954,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence (фон без конфликта палитры)",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
+    },
+    {
+      "scene": "angle",
+      "фон": "светлый",
+      "размер": "крупный",
+      "геометрия": "угол+перспектива",
+      "model": "google/gemini-3-pro-image",
+      "bbox": [
+        394,
+        100,
+        620,
+        568
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.3107,
+      "color_match_teal": 0.0827,
+      "unmatched_frac": 0.6066,
+      "dominant_unmatched_color_hex": "#f0e0d0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": "модель НЕ выполнила инструкцию 'повернуть на 25° и в перспективе, как наклейка' — эмблема нарисована плоско по центру (с лёгкой 'стикер'-окантовкой, но без поворота). gemini31flash и gpt54img2 инструкцию выполнили (видно глазами на их кадрах)."
+    },
+    {
+      "scene": "angle",
+      "фон": "светлый",
+      "размер": "крупный",
+      "геометрия": "угол+перспектива",
+      "model": "google/gemini-3.1-flash-image",
+      "bbox": [
+        394,
+        147,
+        676,
+        463
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.1817,
+      "color_match_teal": 0.0465,
+      "unmatched_frac": 0.7719,
+      "dominant_unmatched_color_hex": "#f0e0d0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
+    },
+    {
+      "scene": "angle",
+      "фон": "светлый",
+      "размер": "крупный",
+      "геометрия": "угол+перспектива",
+      "model": "openai/gpt-5.4-image-2",
+      "bbox": [
+        479,
+        120,
+        801,
+        694
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2161,
+      "color_match_teal": 0.0569,
+      "unmatched_frac": 0.727,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
+    },
+    {
+      "scene": "darksmall-mug",
+      "фон": "тёмный",
+      "размер": "мелкий",
+      "геометрия": "на предмете",
+      "model": "google/gemini-3-pro-image",
+      "bbox": [
+        576,
+        292,
+        232,
+        258
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2624,
+      "color_match_teal": 0.0483,
+      "unmatched_frac": 0.6893,
+      "dominant_unmatched_color_hex": "#f0f0f0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
+    },
+    {
+      "scene": "darksmall-mug",
+      "фон": "тёмный",
+      "размер": "мелкий",
+      "геометрия": "на предмете",
+      "model": "google/gemini-3.1-flash-image",
+      "bbox": [
+        566,
+        282,
+        214,
+        260
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2753,
+      "color_match_teal": 0.0239,
+      "unmatched_frac": 0.7008,
+      "dominant_unmatched_color_hex": "#e0e0e0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
+    },
+    {
+      "scene": "darksmall-mug",
+      "фон": "тёмный",
+      "размер": "мелкий",
+      "геометрия": "на предмете",
+      "model": "openai/gpt-5.4-image-2",
+      "bbox": [
+        636,
+        367,
+        268,
+        258
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2691,
+      "color_match_teal": 0.0334,
+      "unmatched_frac": 0.6974,
+      "dominant_unmatched_color_hex": "#e0e0e0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
+    }
+  ]
+}

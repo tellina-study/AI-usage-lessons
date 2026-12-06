@@ -7,7 +7,7 @@ assertion: "Вердикт «что делать, когда событие вн
 learning_goal: "Заземление стадии раздела 4: способы реагирования классически, ДО примеров — решение стадии явно не модель"
 learning_outcomes: [LO7]
 chapter_ref: "§4.1 — Как устроено реагирование на чрезвычайную ситуацию"
-media: assets/screenshots/s37-container-terminal-storm-crop.jpg
+media: assets/screenshots/s37-containers-overboard-hurricane-1980.jpg
 ikonki:
   mode: grid
   cols: 3

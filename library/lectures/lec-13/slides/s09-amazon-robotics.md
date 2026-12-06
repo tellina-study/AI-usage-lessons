@@ -3,7 +3,7 @@ id: s09
 type: assertion_visual
 title: "Amazon Robotics: от только-зрения к тактильному сенсору"
 source: "[Amazon press, июнь-июль 2025](https://aboutamazon.com)"
-media: assets/screenshots/s09-item-picking-robot.jpg
+media: assets/screenshots/s09-amazon-vulcan-stow-2025.jpg
 assertion: "Amazon: более миллиона роботов в фулфилменте. Sparrow → Vulcan: путь от vision-only к тактильному сенсору за три года."
 learning_goal: "Sparrow / Sequoia / Proteus / Vulcan + урок мульти-модального сенсорного стека"
 learning_outcomes: [LO1]

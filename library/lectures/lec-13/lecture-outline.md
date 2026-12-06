@@ -25,7 +25,7 @@ references_count_target: 90
 ## Topics Covered
 
 - **Robotaxi коммерциализация 2025-2026** — Waymo, Apollo Go, Pony.ai, Tesla Robotaxi Austin, Cruise exit.
-- **Robotruck — survivor consolidation** — Aurora первая commercial L4 (Dallas-Houston май 2025), банкротства Argo / Embark / TuSimple / Waymo Via / Starsky ($20B+ сожжено).
+- **Robotruck — survivor consolidation** — Aurora первая commercial L4 (Dallas-Houston май 2025), банкротства Argo / Embark / TuSimple / Starsky и заморозка Waymo Via ($20B+ сожжено).
 - **Складская роботизация** — Symbotic + Walmart 400 APD, Amazon Sparrow / Sequoia / Proteus / Vulcan, Locus AMR, port automation.
 - **Последняя миля** — Starship campus, Coco LA `[НЕ на видимом слое деки — см. § «Не вошло в деку» ниже]`, Zipline Africa medical, Nuro pivot 2024.
 - **ML-маршрутизация и dynamic pricing** — UPS ORION (OR, не RL), surge pricing Uber.
@@ -155,7 +155,7 @@ references_count_target: 90
   - **Argo AI (Oct 2022).** $7B сгорело за 5 лет; Ford $2,7B impairment.
   - **Embark Trucks (Mar 2023).** 16 месяцев от $5B SPAC IPO до банкротства.
   - **TuSimple (Jan 2024).** Delisting; assets transferred to Chinese AIGC; 91%+ shareholder loss.
-  - **Waymo Via (2023).** Alphabet закрыла trucking arm — даже бесконечный capital не нашёл profitable model.
+  - **Waymo Via (июль 2023).** Alphabet **заморозил** направление, а не закрыл: [блог Waymo 26.07.2023](https://waymo.com/blog/2023/07/doubling-down-on-waymo-one/) говорит «push back the timeline» по коммерческим и операционным усилиям и по большей части технической разработки, при продолжении работы с Daimler Truck North America и сохранённой оценке «significant future commercial opportunity». Слов shut / wind down / exit / discontinue на странице нет ни одного (единственное «close» — в «a closer look» подвала). Урок от этого только сильнее: деньги у Alphabet не кончились — он посчитал экономику одной беспилотной фуры при своей структуре затрат и перестал её разрабатывать (решение владельца Р-13/1).
   - **Starsky Robotics (Mar 2020).** Первая волна жертв; Stefan Seltz-Axmacher essay о sim-to-real gap.
   - **Cumulative:** **>$20 миллиардов сожжено** на AV-trucking + robotaxi non-survivors 2017-2024.
   - **Lesson:** AV survivor consolidation (10:1+) — что Waymo / Aurora / Mobileye выжили = exception, не правило.

@@ -3,6 +3,7 @@ id: s27
 type: assertion_visual
 title: "Pony.ai: первая положительная юнит-экономика"
 source: "Pony.ai SEC 6-K filing"
+media: assets/screenshots/s27-pony-ai-shenzhen-street.jpg
 assertion: "Pony.ai Гуанчжоу ноябрь 2025: первая положительная юнит-экономика на машину. Шэньчжэнь февраль 2026: второй город. Не «общая прибыль», а признак выхода из режима венчурного жжения."
 learning_goal: "Pony.ai unit profit — правильная атрибуция (Гуанчжоу первый, Шэньчжэнь второй)"
 learning_outcomes: [LO2]

@@ -34,7 +34,8 @@ deck:
   plan: library/lectures/lec-13/rework/architecture.md
   keystone_axis: "Измеренная тройка парков (1 000 000 складских роботов / 20+ Aurora, III кв. 2026 / 3 791 Waymo, подача NHTSA май 2026) — разброс на 5 порядков, объяснённый структурированностью среды, не датой выхода технологии"
 
-# Final slide list (47 слайдов; было 41, +6 — см. architecture.md §4 «итог по счёту issue»):
+# Final slide list (48 слайдов; было 41, +6 по architecture.md §4, +1 — s28a, разделение
+# перегруженного s28 на кейс и знаменатель; порядок даёт `slidefile.order_key`: s28 → s28a → s29):
 #
 # Section 0 — Открытие + keystone (s01-s05):
 #   s01 — hero hook: Waymo Jaguar I-Pace (real photo, Wikimedia CC BY 4.0) + 3 временные карточки
@@ -73,7 +74,8 @@ deck:
 #   s25 — Waymo survivor (расширенное вступление: zone-dispatch/fixed-route классически)
 #   s26 — China robotaxi (Apollo Go/Pony.ai/WeRide)
 #   s27 — Pony.ai unit economics
-#   s28 — Tesla Robotaxi Austin (+ знаменатель Waymo на том же кадре)
+#   s28 — Tesla Robotaxi Austin (устройство только-зрение + ловушка «парк обогнал Waymo»)
+#   s28a — NEW четыре разные мили: подмена знаменателя (SPLIT s28, issue #363 доп. круг)
 #   s29 — Last-mile: Starship (SPLIT, решение владельца №2)
 #   s30 — Last-mile: Zipline (SPLIT, решение владельца №2)
 #   s31 — Cruise: событие (SPLIT #1)
@@ -127,7 +129,8 @@ slides:
   - {id: s25, file: slides/s25-waymo-survivor.md, type: assertion_visual, duration_min: 3, section: 3}
   - {id: s26, file: slides/s26-china-robotaxi.md, type: comparison, duration_min: 2, section: 3}
   - {id: s27, file: slides/s27-pony-ai-unit-economics.md, type: assertion_visual, duration_min: 2, section: 3}
-  - {id: s28, file: slides/s28-tesla-robotaxi-austin.md, type: assertion_visual, duration_min: 2.5, section: 3, failure_bucket: strict_in}
+  - {id: s28, file: slides/s28-tesla-robotaxi-austin.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
+  - {id: s28a, file: slides/s28a-chetyre-mili-znamenatel.md, type: assertion_visual, duration_min: 1.5, section: 3, failure_bucket: strict_in}
   - {id: s29, file: slides/s29-last-mile-starship.md, type: stage_overview, duration_min: 1.8, section: 3}
   - {id: s30, file: slides/s30-last-mile-zipline.md, type: stage_overview, duration_min: 1.5, section: 3}
   - {id: s31, file: slides/s31-cruise-event.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}

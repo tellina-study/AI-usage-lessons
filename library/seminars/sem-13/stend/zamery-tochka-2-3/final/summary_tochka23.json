@@ -7,10 +7,10 @@
   },
   "budget": {
     "ceiling_usd": 3.0,
-    "spent_usd": 0.8111,
-    "calls_done": 10,
+    "spent_usd": 0.8965,
+    "calls_done": 12,
     "calls_planned": 12,
-    "blocked_reason": "OpenRouter 'Insufficient credits' (402), reproduced on retry"
+    "blocked_reason": null
   },
   "rows": [
     {
@@ -371,9 +371,21 @@
       "размер": "мелкий",
       "геометрия": "на предмете",
       "model": "google/gemini-3.1-flash-image",
-      "metric_type": "n/a",
-      "verdict": "не сгенерировано",
-      "note": "BLOCKED: OpenRouter 'Insufficient credits' (402) — вызов не прошёл (см. raw/results_tochka23.json), бюджетный потолок $3,00 НЕ был исчерпан ($0,8111 потрачено на момент блокировки)."
+      "bbox": [
+        566,
+        282,
+        214,
+        260
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2753,
+      "color_match_teal": 0.0239,
+      "unmatched_frac": 0.7008,
+      "dominant_unmatched_color_hex": "#e0e0e0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
     },
     {
       "scene": "darksmall-mug",
@@ -381,9 +393,21 @@
       "размер": "мелкий",
       "геометрия": "на предмете",
       "model": "openai/gpt-5.4-image-2",
-      "metric_type": "n/a",
-      "verdict": "не сгенерировано",
-      "note": "BLOCKED: OpenRouter 'Insufficient credits' (402) — вызов не прошёл (см. raw/results_tochka23.json), бюджетный потолок $3,00 НЕ был исчерпан ($0,8111 потрачено на момент блокировки)."
+      "bbox": [
+        636,
+        367,
+        268,
+        258
+      ],
+      "bbox_manual_needed": false,
+      "color_match_navy": 0.2691,
+      "color_match_teal": 0.0334,
+      "unmatched_frac": 0.6974,
+      "dominant_unmatched_color_hex": "#e0e0e0",
+      "metric_type": "color-presence",
+      "verdict_basis": "метрика (color_presence) + визуальная сверка",
+      "verdict": "держит точно",
+      "note": ""
     }
   ]
 }

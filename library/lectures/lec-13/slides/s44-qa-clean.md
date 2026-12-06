@@ -4,7 +4,7 @@ type: qa
 title: "Вопросы"
 source: "—"
 assertion: "Вопросы"
-learning_goal: "Чистый Q&A — SPLIT #1 (решение владельца: разделить Q&A и чеклист)"
+learning_goal: "Чистый кадр вопросов (решение владельца: разделить вопросы и карманный чеклист)"
 learning_outcomes: []
 chapter_ref: "§5.1 — Q&A"
 status: draft

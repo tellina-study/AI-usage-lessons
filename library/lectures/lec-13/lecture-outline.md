@@ -5,9 +5,10 @@ module: 3
 duration_min: 90
 learning_outcomes: [LO1, LO2, LO7]
 audience: "студенты-инженеры 3 курса (универсальная, не отраслевые специалисты)"
-status: planning
-version: 1
+status: produced
+version: 2
 created: 2026-05-21
+updated: 2026-12-06
 issue: 135
 branch: issue-135-lec-13-logistics
 keystone_axis: "Лестница структурированности среды — 5 уровней от controlled warehouse к exception black-swan"
@@ -51,11 +52,11 @@ references_count_target: 90
 
 ## Materials
 
-- **Slides:** `library/lectures/lec-13/rendered/lec-13.{pptx,pdf}` (планируется после Phase 7).
-- **Diagrams:** `library/lectures/lec-13/assets/diagrams/keystone-environment-ladder.drawio` + sub-section diagrams (планируется Phase 2-5).
+- **Slides:** `library/lectures/lec-13/rendered/lec-13.{pptx,pdf}` — собраны, **48 кадров**. Источник — `library/lectures/lec-13/slides/*.md` (порядок по именам файлов, есть `s28a`) + `deck.yaml` как метаданные; сборщик — `rendered/build_lec13.py` на `tools/presentation-build/deckkit`. Снимки кадров — `rendered/snapshots/k-01…k-48.png`.
+- **Diagrams:** отдельных `.drawio` у этой лекции нет (каталога `assets/diagrams/` не существует). Схемы, лестница, плашки и пиктограммы рисуются формами `deckkit` прямо в сборке — правятся в файле кадра, не в графическом редакторе.
 - **Hero images:** Waymo Jaguar (s01) + telecom NOC (s47) через 6-tier acquisition (см. research file 06).
-- **Speech:** `library/lectures/lec-13/speech.md` (~5k слов, после Phase 9).
-- **Chapter:** `library/lectures/lec-13/chapter.md` (≥30k слов per § Chapter Depth Baseline для L4+).
+- **Speech:** `library/lectures/lec-13/speech.md` — написана, **≈10 000 слов** (на 90-минутный слот). EN-трек — `speech.en.md`.
+- **Chapter:** `library/lectures/lec-13/chapter.md` + `chapter-part2.md` + `chapter-part3.md` — **≈41,5k слов** (порог § Chapter Depth Baseline для L4+ ≥30k взят с запасом).
 
 ## Learning Objectives
 
@@ -105,7 +106,7 @@ references_count_target: 90
 
 - **Anti-hype/границы-оговорка на уровень:**
   - Уровень 1: **humanoid роботы (Optimus, Figure, UBTech) = research/pilot stage** на 2026, не production; **«lights-out warehouse»** = миф для broad SKU.
-  - Уровень 2: **«AV решит trucker shortage»** — math не работает (78K дефицит vs ~10 Aurora trucks); **end-to-end DNN без HD-map** — research-stage, не production-safe для L4.
+  - Уровень 2: **«AV решит trucker shortage»** — ложная рамка, но ловушка в том, что на числах вендора умножение СХОДИТСЯ (87% дефицита): возражать надо измеренным пробегом (500 000 миль Aurora = 0,006% дефицита; 20+ машин при цели 200), подменой предмета и недостающей базой (дефицит = 4,1% пробега тягачей США) — см. §2.5; **end-to-end DNN без HD-map** — research-stage, не production-safe для L4.
   - Уровень 3: **«vision-only достаточно»** (Tesla) — **statistically not proven** vs Waymo HD-map + LiDAR; **«robotaxi прибылен»** — Waymo сама не profitable per-trip publicly; Cruise сожгла $10B.
   - Уровень 4: **«drones заменят trucks в city»** — acoustic + FAA = multi-decade timeline; **«last-mile robots profitable»** — profitability не доказана publicly.
   - Уровень 5: **«black-swan можно ML-предсказать»** — false (по определению out-of-distribution); **«AI заменит exception teams»** — false (нет accountability + reasoning).
@@ -118,12 +119,12 @@ references_count_target: 90
 
 ## Outline
 
-### Раздел 0 — Вход. Лестница среды (5 минут)
+### Раздел 0 — Вход. Лестница среды (9 минут)
 
 - **§0.1.** Hook — три картинки рядом:
   - Cruise GM exit December 2024: **$10 миллиардов → 0**.
-  - Waymo март 2026: **500 000 поездок/неделю**.
-  - Tesla Robotaxi Austin: **14 ДТП за 8 месяцев**.
+  - Waymo март 2026: **500 000 поездок/неделю** (и 220,6 млн миль без водителя на ту же дату).
+  - Tesla на ту же дату: **1,7 млн платных миль** роботакси. Довод строится на пробеге — пара «14 ДТП / 1,7 млн миль» снята с кадра как делимая (решение владельца 06.12.2026).
   - Вопрос: «Почему Waymo выжила, Cruise разорилась, а Tesla только начинает? Дело не в технологии — дело в среде».
 - **§0.2. Keystone slide** (`s05`) — измеренная тройка парков как вопрос вечера: два ряда по три (плашки парков + снимки сред) + строка вывода. Полная лестница 5 уровней здесь НЕ раскрывается, она собирается по разделам 1-4 (см. § «Несущая ось → keystone» выше).
 - **§0.3.** Десять аббревиатур, без которых дальше не пройти: SAE J3016 (Society of Automotive Engineers — taxonomy уровней автономии), ODD (Operational Design Domain), AMR (Autonomous Mobile Robot), AV (Autonomous Vehicle), OR (Operations Research), HD-map (High-Definition map), SGO (NHTSA Standing General Order), EOQ (Economic Order Quantity), TSP/VRP (Travelling Salesman / Vehicle Routing Problem), HITL/HOOL/HOTL (Human-In/On/Off-The-Loop). Sync с chapter §0.2 как book-first source of truth.
@@ -131,9 +132,9 @@ references_count_target: 90
 
 **Cross-link к chapter §0.**
 
-### Раздел 1 — Controlled environment (15 минут)
+### Раздел 1 — Controlled environment (13,5 минут)
 
-- **§1.1.** Warehouse: Symbotic + Walmart 400 APD (Jan 2025, $5B backlog). Amazon Sparrow / Sequoia / Proteus / Vulcan (~750K роботов).
+- **§1.1.** Warehouse: Symbotic + Walmart 400 APD (Jan 2025, $5B backlog). Amazon Sparrow / Sequoia / Proteus / Vulcan (**1 000 000+ роботов** в сети обработки заказов, заявлено июнь-июль 2025).
 - **§1.2.** AMR (Autonomous Mobile Robots): Locus Robotics 5B+ picks, GreyOrange, Geek+. **Worker workload pushback** — union concerns UK + US.
 - **§1.3.** Port automation: ABB, Konecranes, ZPMC. Maasvlakte II Rotterdam, Long Beach LBCT, Yangshan Shanghai. **ILA-strikes 2024 — labor pushback в US ports**.
 - **§1.4.** Rail PdM: KONUX (Deutsche Bahn).
@@ -144,11 +145,11 @@ references_count_target: 90
 
 **Cross-link к chapter §1; tools-per-level slide.**
 
-### Раздел 2 — Semi-structured highway (15 минут)
+### Раздел 2 — Semi-structured highway (20 минут)
 
 - **§2.1.** Aurora Innovation — **первая commercial driverless trucking US** Dallas-Houston (май 2025). Crawl-walk-run подход. Расширение Fort Worth-El Paso, Phoenix.
 - **§2.2.** Mobileye Chauffeur L3 eyes-off — Polestar 4, premium European OEMs (launches к концу 2025).
-- **§2.3.** КамАЗ-54901 + Cognitive Pilot stack на М-11 «Нева» (67 единиц 2024, 100 запланировано 2025), расширение М-12 + ЦКАД.
+- **§2.3.** КамАЗ-54901 + Cognitive Pilot stack на М-11 «Нева» (**43 единицы по итогам 2024** — КамАЗ + СберАвтоТех суммарно, из них ≈10 в коммерческой эксплуатации; план 100 на 2025), расширение М-12 + ЦКАД.
 - **§2.4.** UPS ORION — **canonical OR success** (100M миль/год, $300-400M savings/год). **Pedagogical:** это **OR + heuristics**, не deep learning, не RL.
 - **§2.5. Failure deep-dive (10 минут — главный failure-bucket контент).**
   - **Argo AI (Oct 2022).** $7B сгорело за 5 лет; Ford $2,7B impairment.
@@ -158,22 +159,23 @@ references_count_target: 90
   - **Starsky Robotics (Mar 2020).** Первая волна жертв; Stefan Seltz-Axmacher essay о sim-to-real gap.
   - **Cumulative:** **>$20 миллиардов сожжено** на AV-trucking + robotaxi non-survivors 2017-2024.
   - **Lesson:** AV survivor consolidation (10:1+) — что Waymo / Aurora / Mobileye выжили = exception, не правило.
-  - **«AV решит trucker shortage» — false framing.** ATA 78K дефицит; Aurora 10 машин; math не работает.
+  - **«AV решит trucker shortage» — false framing, но НЕ через «math не работает».** Наоборот: на числах вендора счёт сходится на **87%** (цель Aurora 30 000 машин × 225 000 миль = 6,75 млрд против дефицита 7,8 млрд миль/год) — возражать этим умножением нельзя. Три опоры вместо него: **(1) измеренное против обещанного** — весь пожизненный беспилотный пробег Aurora >500 000 миль на сентябрь 2026 = **0,006%** дефицита; парк 10 машин (дек. 2025) → **20+** (конец III кв. 2026) при цели 200, перенесённой на конец февраля 2027; **(2) подмена предмета** — дефицит падал от спада грузооборота: 81 258 (пик 2021) → **78 000 (2022)** → 60 000 и меньше (2023), «стало лучше по совершенно неправильным причинам» (Боб Костелло, ATA); **(3) недостающая база** — 7,8 млрд миль = **4,1%** всего годового пробега седельных тягачей США (192,5 млрд миль, FHWA).
 
 **Cross-link к chapter §2; AV-bankruptcy timeline slide; tools-per-level slide.**
 
-### Раздел 3 — Urban robotaxi + last-mile (15 минут)
+### Раздел 3 — Urban robotaxi + last-mile (25 минут)
 
 - **§3.1. Robotaxi survivors.**
-  - **Waymo:** 500K rides/неделю март 2026; 3 067 машин 5-го поколения; 14M cumulative 2025; 10+ городов. HD-map + LiDAR + remote ops + formal safety case.
+  - **Waymo:** 500K rides/неделю март 2026 (рост ×10 за 19 мес); **3 791 машина** — подача в NHTSA 06.05.2026 (3 067 — та же форма за декабрь 2025, годится как точка сравнения, но не как «сколько сейчас»); накопленный пробег без водителя 220,6 млн миль (март 2026) → 271,3 млн rider-only (по июнь 2026); **15 метрополий + 6 аэропортов**. HD-map + LiDAR + remote ops + formal safety case.
   - **Apollo Go (Baidu):** 240M km globally; 17M+ orders; 22 cities (октябрь 2025).
-  - **Pony.ai + WeRide:** позитивный operating profit per machine в Shenzhen (Feb 2025); +761% YoY revenue.
+  - **Pony.ai:** первая положительная операционная прибыль на машину — **Гуанчжоу, ноябрь 2025**; Шэньчжэнь — второй город, **февраль 2026** (≈338 юаней чистого дохода в день на машину, ≈23 заказа/день). Это выход из режима венчурного жжения денег, а не прибыльность компании целиком.
+  - **WeRide:** выручка роботакси за III кв. 2025 — 35,3 млн юаней, **+761% год к году** (база крошечная — читать с ней).
 - **§3.2. Tesla Robotaxi Austin** — текущая разработка.
   - Старт 22 июня 2025; ~10 машин с safety monitor; vision-only без LiDAR без HD-map.
-  - **14 ДТП в Austin к Feb 2026; 700K paid miles cumulative.**
+  - **Инциденты по подачам в NHTSA: 9 → 14 → 15** (июль-ноябрь 2025 · подача 17.02.2026 · подача 16.03.2026). **Пробег по отчётам Tesla: 0,61 → 1,7 → 3,1 млн миль** (конец 2025 · конец I кв. 2026 · 22.01-18.10.2026 — третья единица счёта, не продолжение той же).
   - **Comparison:** sample size слишком мал для conclusion «safer than Waymo»; **не доказано**.
 - **§3.3. Last-mile.**
-  - **Starship:** 9M+ доставок, 60+ campus US, 150+ локаций.
+  - **Starship:** было (2014-2026) — 9 млн+ доставок, **2 700+ роботов, 65 кампусов, 270+ локаций в 7 странах**. Стало: **04.06.2026 объявлен уход с кампусов США** — 1 200+ роботов переведены на доставку продуктов из магазинов; кампусный сервис доживает до конца учебного года 2026/27. Урок кадра: дизайн узкой ниши верен, а конкретная ниша (кампус) оказалась не той.
   - **Coco Robotics:** 1 000+ роботов LA, 500K+ доставок, цель 10K. `[НЕ на видимом слое деки — остаётся в заметках лектора s29 и в главе; см. § «Не вошло в деку» ниже]`
   - **Zipline:** 100M миль (март 2025), 2M доставок (январь 2026), 22M доз вакцин Африка, $7,6B valuation.
   - **Nuro pivot 2024:** exit B2C delivery → licensing autonomous-stack OEM.
@@ -181,20 +183,20 @@ references_count_target: 90
   - **Cruise GM exit (December 2024) — centerpiece.** $10B → 0 за 8 лет. October 2023 dragging incident → DMV suspension → mass layoffs → final shutdown.
   - **Uber Tempe 2018 (Elaine Herzberg).** First AV-pedestrian fatality. Uber отключил factory AEB; backup driver watching TV; system detected 5,6s до удара но failed to classify pedestrian вне crosswalk.
   - **Tesla Autopilot fatalities.** NHTSA SGO: 65 reported, 54 verified; EA22002 — 13 fatal crashes с foreseeable misuse; 2024 SGO data о reduced-visibility crashes; новое investigation 2025 о ~2,9M Tesla vehicles.
-  - **Tesla Austin 14 crashes** — текущая stat (без demonization, statistical sample).
+  - **Tesla Austin: 15 инцидентов** по последней подаче (16.03.2026; было 14 по подаче 17.02.2026) — текущая stat, без demonization, statistical sample.
   - **«Drones заменят trucks в city»** — acoustic + FAA = multi-decade; Zipline urban US — pilots only.
 
 **Cross-link к chapter §3; Cruise timeline slide; tools-per-level slide.**
 
 **Не вошло в деку (задача не снята, помечена).** **Coco Robotics** (1 000+ роботов LA, 500K+ доставок, цель 10K) на видимом слое деки отсутствует: уровень 4 представлен двумя кадрами — Starship (`s29`, тротуар) и Zipline (`s30`, воздух). Причина зафиксирована в двух местах, и она не «кейс отвергнут»: по содержательному плану (`rework/soderzhatelny-plan.md` §5) Coco с самого начала шёл **упоминанием рядом со Starship**, без своего кадра — решение владельца №2 касалось пары Starship/Zipline, не всех четырёх игроков last-mile; а при пересборке `s29` плашка «Coco Robotics (упоминание)» была снята с кадра, потому что триада плашек «было · стало · к чему привело» заняла все три слота ряда (`rendered/iteration-log.md`, разбор `s29`). Абзац про Coco **остался целиком в заметках лектора `s29`**, кейс живёт в главе (`chapter.md` §уровень 4, `chapter-part2.md` разбор) и в речи (`speech.md`). Если Coco нужен на видимом слое — это отдельный проход (4 плашки в два ряда либо свой кадр), а не правка этого плана.
 
-### Раздел 4 — Где AI не работает + decision framework (15 минут)
+### Раздел 4 — Где AI не работает + decision framework (16 минут)
 
 - **§4.1. Black-swan failures — где ML слепо по определению.**
-  - **Houthi Red Sea 2024.** 90% drop в container shipping за 2 месяца (Dec 2023 → Feb 2024). +30% transit time через Cape of Good Hope. ML demand forecast полностью out-of-distribution.
-  - **Suez Ever Given 2021.** 6 дней блокировки; 12% world trade; $9,6B held up; **AI не имела роли — physics + pilotage**.
+  - **Houthi Red Sea 2024.** 90% drop в container shipping за 2 месяца (Dec 2023 → Feb 2024, разведка Минобороны США). Рядом — второе измерение с ДРУГОЙ базой: весь груз Суэцкого канала 4,0 → 1,7 млн т в сутки, −57,5% (МВФ, PortWatch); это два разных счёта, а не одно число. +30% transit time через Cape of Good Hope (10-14 суток сверх рейса Азия — Европа; вместимость мирового флота −9%). ML demand forecast полностью out-of-distribution.
+  - **Suez Ever Given 2021.** 6 дней блокировки (23-29 марта); 12% world trade; суточный поток грузов через канал ≈$9,6 млрд — это **стоимость груза в потоке, не потери** ($5,1 млрд на запад + $4,5 млрд на восток, Lloyd's List; «≈$10 млрд в день» у Bloomberg — та же оценка округлённо, не третье число). **AI не имела роли — physics + pilotage**.
   - **COVID 2020.** Supply chain meltdown; just-in-time + ML demand forecast = fragile system; human exception management спасла.
-  - **Trucker shortage 78K (ATA 2024).** AV не решит на горизонте 2030: math не работает.
+  - **Trucker shortage: 78 000 по ATA за 2022** (пик 81 258 в 2021, в 2023 — 60 000 и меньше). AV не решит на горизонте 2030, но довод — не «умножение не сходится» (оно сходится), а три опоры из §2.5: измеренное против обещанного, подмена предмета, недостающая база (4,1% пробега тягачей США).
 - **§4.2. Decision framework — «AI или не AI в logistics».** 7 критериев (как на кадре `s42`; §5.1 ниже считает те же семь):
   1. **Среда controlled?** Yes → AI applicable (warehouse, port). No → continue.
   2. **Задача well-defined optimization (TSP, VRP, scheduling)?** Yes → **OR (Gurobi, CPLEX, OR-Tools) лучше RL/ML**. UPS ORION = canonical proof.
@@ -214,7 +216,7 @@ references_count_target: 90
 
 **Cross-link к chapter §4; black-swan timeline slide; decision-framework slide.**
 
-### Раздел 5 — Замыкание + мост к Лекции 14 (10 минут)
+### Раздел 5 — Замыкание + мост к Лекции 14 (6 минут)
 
 - **§5.1. Семь критериев «когда AI плохая идея в logistics» — финальный recap.**
 - **§5.2. Карьерный угол.** Logistics + transport AI engineer в РФ: где работа? КамАЗ + Cognitive Pilot + Сбер + Wildberries + Деловые Линии + Yandex SDG (non-Russia split). Универсальные технические университеты + профильные кафедры в области инфокоммуникаций / транспортных систем + военно-космические академии (готовят инженеров с пересекающимися навыками — см. lec-09).
@@ -248,7 +250,7 @@ references_count_target: 90
 - **Demand pattern stationary + few external signals** → **EOQ + safety stock classical formulas лучше ML overkill**.
 - **Black-swan event (geopolitical, pandemic, port-strike)** → **human dispatcher + scenario planning**; ML по определению out-of-distribution.
 - **Physical infrastructure problem (Suez channel width, port crane capacity)** → **engineering, не AI** (Ever Given 2021 — AI не помогала).
-- **Labor shortage at scale (78K trucker deficit)** → **policy + training + visa**, не AV-deployments (math не работает).
+- **Labor shortage at scale (78 000 по ATA за 2022; 4,1% годового пробега седельных тягачей США)** → **policy + training + visa + parking + оплата**, не AV-deployments — ни один пункт не покупается у поставщика стека.
 - **Safety-critical с regulatory audit (aviation control, pharma cold-chain)** → **rule-based + human-in-loop required**.
 - **Drone delivery в dense urban US** → **acoustic + FAA = blocked**; medical Africa (Zipline) — единственный proven mass-deployment.
 
@@ -267,28 +269,26 @@ references_count_target: 90
 
 ### Бюджет (слова / слайды / минуты) на этот блок ≥30%
 
-**Chapter (target ≥30k слов для L4+):**
-- §1 failure-content: ~1 500 слов (humanoid hype, capital intensity, lights-out myth) = **~5%**
-- §2 failure-deep-dive: ~5 500 слов (Argo + Embark + TuSimple + Waymo Via + Starsky + survivor analysis) = **~18%**
-- §3 failure-deep-dive: ~4 500 слов (Cruise centerpiece + Uber Tempe + Tesla Autopilot + Tesla Austin) = **~15%**
-- §4 entire section на failure + decision framework + alternatives = ~6 500 слов = **~22%**
-- **Total failure/judgement strict-in: ~18 000 / 30 000 = 60%** — comfortably > 30%.
+Ниже — **замер по собранным артефактам**, а не планная оценка: кадры и минуты посчитаны по
+полю `failure_bucket: strict_in` в `deck.yaml`, доля главы — по её собственному
+`strict_in_self_estimate` во фронтматтере `chapter.md`.
 
-**Slides (target ~40 слайдов):**
-- §1 failure slides: 1-2 (humanoid hype) = **~4%**
-- §2 failure slides: 5-6 (AV-bankruptcy timeline + Argo / Embark / TuSimple deep-dive + cumulative $20B chart) = **~14%**
-- §3 failure slides: 5-6 (Cruise timeline + Uber Tempe + Tesla NHTSA fatalities + Tesla Austin comparison) = **~14%**
-- §4 entire section failure: 5-6 slides (Houthi timeline + Suez Ever Given + decision-framework + alternatives table) = **~14%**
-- **Total failure/judgement slides: 16-20 / 40 = 40-50%** — comfortably > 30%.
+**Chapter (≈41,5k слов в 3 частях, порог ≥30k для L4+ взят с запасом):**
+- Корпус повествования — 35 468 слов (фронтматтер, оглавления, список целей и библиография исключены как аппарат).
+- In-bucket — 17 152 слова: границы уровня 1 · ORION как альтернатива ML · серия банкротств · ложная рамка дефицита · Cruise · Uber Tempe · 54 фатальности Tesla · чёрный лебедь · Суэц · хрупкость точно-в-срок · семь критериев · альтернативный инструментарий · счёт сквозной линии · урок инженерного смирения.
+- **Итог: 48,4% по классификации автора, нижняя граница 44,2%** (снятием трёх самых спорных членов числителя) — с запасом > 30%. Partial считается out (Решение #78).
 
-**Speech (target ~5k слов, 75 минут):**
-- §1 failure: ~3 минуты = **4%**
-- §2 failure: ~10 минут = **13%**
-- §3 failure: ~10 минут = **13%**
-- §4 entire failure + decision: ~13 минут = **17%**
-- **Total failure/judgement minutes: ~36 / 75 = 48%** — comfortably > 30%.
+**Slides (48 кадров):**
+- Раздел 0: 2 кадра = **4%** · Раздел 1: 4 = **8%** · Раздел 2: 7 = **15%** · Раздел 3: 7 = **15%** · Раздел 4: 6 = **13%** · Раздел 5: 1 = **2%**
+- **Итог: 27 из 48 кадров = 56%** — с запасом > 30%, и доля не сосредоточена в одном разделе.
 
-**Counter-check (mandatory):** холистически (chapter+slides+speech) ≥30%, distributed evenly через §2, §3, §4 (не concentrated в одном артефакте). **PASS.**
+**Минуты (слот 90; сумма `duration_min` по deck.yaml — 89,3):**
+- Раздел 0: 5 из 9 мин · Раздел 1: 7,5 из 13,5 · Раздел 2: 15 из 20 · Раздел 3: 14 из 24,8 · Раздел 4: 14 из 16 · Раздел 5: 1,5 из 6
+- **Итог: 57 из 89,3 мин = 64%** — с запасом > 30%.
+
+**Counter-check (mandatory):** холистически доля видна в каждом из трёх артефактов отдельно
+(глава 44-48% слов, дека 56% кадров, 64% минут) и распределена по разделам 1-4, а не
+сосредоточена в одном. **PASS.**
 
 ## Assessment
 
@@ -342,8 +342,8 @@ references_count_target: 90
 
 <!-- Каждая презентация курса ОБЯЗАНА иметь hero-иллюстрацию на первом + последнем слайде. Cost-of-omission lec-08: 6 min исправление, но owner заметил сразу. -->
 
-- **s01 (ice-breaker / cover): Waymo Jaguar I-Pace на улице SF / LA** — real photograph, ≥40% area, acquisition Tier 3 (Waymo press kit) → Tier 2 (Wikipedia Commons) fallback. Attribution «Waymo press kit, 2025». Foreshadow keystone (городская среда = chaotic уровень, и Waymo это **выживший**).
-- **s47 (closing / bridge): Telecom NOC (Network Operations Center) с AI overlay** — real photograph, ≥40% area, acquisition Tier 3 (Ericsson / Nokia / Huawei press) → Tier 2 (Wikipedia) → Tier 6 (Google stock) fallback. Attribution «Telecom NOC / Vendor press, 2025». Bridge к lec-14 (телеком, сетевая инфраструктура, кибербез).
+- **s01 (ice-breaker / cover): Waymo Jaguar I-Pace на улице SF / LA** — real photograph, ≥40% area, acquisition Tier 3 (Waymo press kit) → Tier 2 (Wikipedia Commons) fallback. Attribution по факту собранного кадра — «Wikimedia Commons, CC BY 4.0, автор dllu» (сработал заявленный здесь же Tier-2 fallback, не Tier 3). Foreshadow keystone (городская среда = chaotic уровень, и Waymo это **выживший**).
+- **s47 (closing / bridge): Telecom NOC (Network Operations Center) с AI overlay** — real photograph, ≥40% area, acquisition Tier 3 (Ericsson / Nokia / Huawei press) → Tier 2 (Wikipedia) → Tier 6 (Google stock) fallback. Attribution по факту собранного кадра — «Network Operations Center компании Batelco, Wikimedia Commons, CC BY-SA 3.0» (Tier 2, не Tier 3). Bridge к lec-14 (телеком, сетевая инфраструктура, кибербез).
 - **Backup:** s01 backup — Aurora Class-8 truck (Aurora press May 2025); s47 backup — human dispatcher control room (FedEx / UPS / Maersk press).
 - **НЕ подходит:** stock illustration с laptop+brain icon, generic «AI» visual, plain Ocean palette card, thank you slide на s47.
 

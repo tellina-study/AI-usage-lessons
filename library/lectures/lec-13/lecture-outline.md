@@ -26,7 +26,7 @@ references_count_target: 90
 - **Robotaxi коммерциализация 2025-2026** — Waymo, Apollo Go, Pony.ai, Tesla Robotaxi Austin, Cruise exit.
 - **Robotruck — survivor consolidation** — Aurora первая commercial L4 (Dallas-Houston май 2025), банкротства Argo / Embark / TuSimple / Waymo Via / Starsky ($20B+ сожжено).
 - **Складская роботизация** — Symbotic + Walmart 400 APD, Amazon Sparrow / Sequoia / Proteus / Vulcan, Locus AMR, port automation.
-- **Последняя миля** — Starship campus, Coco LA, Zipline Africa medical, Nuro pivot 2024.
+- **Последняя миля** — Starship campus, Coco LA `[НЕ на видимом слое деки — см. § «Не вошло в деку» ниже]`, Zipline Africa medical, Nuro pivot 2024.
 - **ML-маршрутизация и dynamic pricing** — UPS ORION (OR, не RL), surge pricing Uber.
 - **Black-swan failures** — Houthi Red Sea 2024 (90% drop), Suez Ever Given 2021 (12% world trade), COVID 2020 supply chain meltdown.
 - **Канонические AV-провалы** — Uber Tempe 2018 (Elaine Herzberg, first AV pedestrian fatality), Tesla Autopilot 54 verified fatalities NHTSA, Cruise GM exit December 2024 ($10B → 0).
@@ -53,7 +53,7 @@ references_count_target: 90
 
 - **Slides:** `library/lectures/lec-13/rendered/lec-13.{pptx,pdf}` (планируется после Phase 7).
 - **Diagrams:** `library/lectures/lec-13/assets/diagrams/keystone-environment-ladder.drawio` + sub-section diagrams (планируется Phase 2-5).
-- **Hero images:** Waymo Jaguar (s01) + telecom NOC (s39) через 6-tier acquisition (см. research file 06).
+- **Hero images:** Waymo Jaguar (s01) + telecom NOC (s47) через 6-tier acquisition (см. research file 06).
 - **Speech:** `library/lectures/lec-13/speech.md` (~5k слов, после Phase 9).
 - **Chapter:** `library/lectures/lec-13/chapter.md` (≥30k слов per § Chapter Depth Baseline для L4+).
 
@@ -71,14 +71,14 @@ references_count_target: 90
   - **Уровень 1 — Controlled** (warehouse, port terminal): AI mature, Symbotic / Amazon / ZPMC.
   - **Уровень 2 — Semi-structured highway** (Interstate / магистраль): AI emerging, Aurora / Mobileye / КамАЗ.
   - **Уровень 3 — Urban robotaxi** (city streets): AI emerging но fragile, Waymo выжил / Cruise обанкротилась.
-  - **Уровень 4 — City last-mile** (sidewalks, drones): AI struggling в narrow niches, Coco / Starship / Zipline (medical only).
+  - **Уровень 4 — City last-mile** (sidewalks, drones): AI struggling в narrow niches, Starship / Zipline (medical only) — оба своим кадром (`s29` / `s30`); Coco `[НЕ на видимом слое деки]`.
   - **Уровень 5 — Exception / black-swan**: AI fails by definition (out-of-distribution); human dispatcher + scenario planning.
 
 - **Keystone-слайд в Разделе 0 ДО первого погружения** (заголовок про саму ось, НЕ recap/защита подхода):
-  - **Slide title:** «Лестница среды: главный предиктор успеха AI в логистике».
-  - **Layout:** 5-step ladder слева направо, controlled → chaos. На каждом шаге — представитель AI + измеримый эффект + типичный failure mode.
-  - **Visual progression:** clean warehouse → highway → city streets → snowy sidewalk → storm at sea.
-  - **Below ladder:** «Сегодня мы пройдём эту лестницу. У каждого уровня свой AI-стек, свои failure modes, свои альтернативы».
+  - **Slide title (кадр `s05`):** «Три парка, разница в пятьдесят тысяч раз».
+  - **Layout:** два ряда по три, НЕ лестница целиком слева направо. Ряд 1 — три плашки измеренных парков: склад **1 000 000+ роботов** (Amazon Robotics, июнь-июль 2025) · магистраль **20+ грузовиков** (Aurora, III квартал 2026; цель 200 перенесена на конец февраля 2027) · город **3 791 машина** (Waymo, подача в NHTSA 06.05.2026). Ряд 2 — три снимка тех же сред: склад (геометрия размечена заранее) → магистраль (один согласованный маршрут) → город (сцена каждый раз новая).
+  - **Строка вывода:** «Три парка, разница в пятьдесят тысяч раз. Размер внедрения задаёт то, насколько структурирована среда, в которой технология работает».
+  - **Полная лестница на keystone не раскрывается** — тройка ставит вопрос вечера и оставляет разброс необъяснённым. Пять уровней закрашиваются по ходу разделов 1-4 на кадрах закрытия (`s13` — уровень 1, `s23` — уровень 2, `s35` — уровни 1-3 и уровень 4 врозь; у уровня 5 кадра закрытия нет — это поворот, не ступень), счёт сквозной линии собирается на `s46`, кольцевой возврат к тройке — на `s47`.
 
 - **Каждый раздел = мотивированный спуск/подъём по оси** (не «всплывает»):
   - §1 = уровень 1 (controlled).
@@ -93,7 +93,7 @@ references_count_target: 90
 - **Уровень 1 (controlled):** Symbotic (Walmart 400 APD), Amazon Sparrow / Sequoia / Proteus / Vulcan, Locus Robotics + GreyOrange + Geek+, ABB / Konecranes / ZPMC port.
 - **Уровень 2 (semi-structured highway):** Aurora Driver (Aurora Innovation), Mobileye Chauffeur (L3 eyes-off), КамАЗ-54901 + Cognitive Pilot stack, Plus.ai supervised.
 - **Уровень 3 (urban robotaxi):** Waymo (Alphabet), Apollo Go (Baidu), Pony.ai + WeRide (Китай), Tesla Robotaxi Austin.
-- **Уровень 4 (last-mile):** Starship Technologies, Coco Robotics, Zipline (medical Africa + commercial pilots US), Nuro (pivot 2024), Avride (Yandex SDG спин-аут).
+- **Уровень 4 (last-mile):** Starship Technologies (`s29`), Zipline (medical Africa + commercial pilots US — `s30`), Coco Robotics `[НЕ на видимом слое деки]`, Nuro (pivot 2024), Avride (Yandex SDG спин-аут).
 - **Уровень 5 (exception):** **НЕ-AI инструменты** — Human dispatchers (Maersk / FedEx / UPS exception teams), Scenario planning (Shell-style), OR (Gurobi, CPLEX, OR-Tools — UPS ORION example), classical formulas (EOQ, safety stock).
 
 - **Adoption-направление словами (растёт / стагнирует — БЕЗ точных volatile-долей на видимом слое):**
@@ -125,7 +125,7 @@ references_count_target: 90
   - Waymo март 2026: **500 000 поездок/неделю**.
   - Tesla Robotaxi Austin: **14 ДТП за 8 месяцев**.
   - Вопрос: «Почему Waymo выжила, Cruise разорилась, а Tesla только начинает? Дело не в технологии — дело в среде».
-- **§0.2. Keystone slide** — лестница 5 уровней «структурированность среды» (визуально + 1 пример на уровень).
+- **§0.2. Keystone slide** (`s05`) — измеренная тройка парков как вопрос вечера: два ряда по три (плашки парков + снимки сред) + строка вывода. Полная лестница 5 уровней здесь НЕ раскрывается, она собирается по разделам 1-4 (см. § «Несущая ось → keystone» выше).
 - **§0.3.** Десять аббревиатур, без которых дальше не пройти: SAE J3016 (Society of Automotive Engineers — taxonomy уровней автономии), ODD (Operational Design Domain), AMR (Autonomous Mobile Robot), AV (Autonomous Vehicle), OR (Operations Research), HD-map (High-Definition map), SGO (NHTSA Standing General Order), EOQ (Economic Order Quantity), TSP/VRP (Travelling Salesman / Vehicle Routing Problem), HITL/HOOL/HOTL (Human-In/On/Off-The-Loop). Sync с chapter §0.2 как book-first source of truth.
 - **§0.4. Roadmap.** Что покажу: §1 controlled (где AI работает легко), §2 highway (где first L4 commercial), §3 urban (где Cruise пала), §4 exception (где AI не работает в принципе).
 
@@ -174,7 +174,7 @@ references_count_target: 90
   - **Comparison:** sample size слишком мал для conclusion «safer than Waymo»; **не доказано**.
 - **§3.3. Last-mile.**
   - **Starship:** 9M+ доставок, 60+ campus US, 150+ локаций.
-  - **Coco Robotics:** 1 000+ роботов LA, 500K+ доставок, цель 10K.
+  - **Coco Robotics:** 1 000+ роботов LA, 500K+ доставок, цель 10K. `[НЕ на видимом слое деки — остаётся в заметках лектора s29 и в главе; см. § «Не вошло в деку» ниже]`
   - **Zipline:** 100M миль (март 2025), 2M доставок (январь 2026), 22M доз вакцин Африка, $7,6B valuation.
   - **Nuro pivot 2024:** exit B2C delivery → licensing autonomous-stack OEM.
 - **§3.4. Failure deep-dive (10 минут — bulk of urban-section failure-bucket).**
@@ -186,6 +186,8 @@ references_count_target: 90
 
 **Cross-link к chapter §3; Cruise timeline slide; tools-per-level slide.**
 
+**Не вошло в деку (задача не снята, помечена).** **Coco Robotics** (1 000+ роботов LA, 500K+ доставок, цель 10K) на видимом слое деки отсутствует: уровень 4 представлен двумя кадрами — Starship (`s29`, тротуар) и Zipline (`s30`, воздух). Причина зафиксирована в двух местах, и она не «кейс отвергнут»: по содержательному плану (`rework/soderzhatelny-plan.md` §5) Coco с самого начала шёл **упоминанием рядом со Starship**, без своего кадра — решение владельца №2 касалось пары Starship/Zipline, не всех четырёх игроков last-mile; а при пересборке `s29` плашка «Coco Robotics (упоминание)» была снята с кадра, потому что триада плашек «было · стало · к чему привело» заняла все три слота ряда (`rendered/iteration-log.md`, разбор `s29`). Абзац про Coco **остался целиком в заметках лектора `s29`**, кейс живёт в главе (`chapter.md` §уровень 4, `chapter-part2.md` разбор) и в речи (`speech.md`). Если Coco нужен на видимом слое — это отдельный проход (4 плашки в два ряда либо свой кадр), а не правка этого плана.
+
 ### Раздел 4 — Где AI не работает + decision framework (15 минут)
 
 - **§4.1. Black-swan failures — где ML слепо по определению.**
@@ -193,12 +195,14 @@ references_count_target: 90
   - **Suez Ever Given 2021.** 6 дней блокировки; 12% world trade; $9,6B held up; **AI не имела роли — physics + pilotage**.
   - **COVID 2020.** Supply chain meltdown; just-in-time + ML demand forecast = fragile system; human exception management спасла.
   - **Trucker shortage 78K (ATA 2024).** AV не решит на горизонте 2030: math не работает.
-- **§4.2. Decision framework — «AI или не AI в logistics».** 5 критериев:
+- **§4.2. Decision framework — «AI или не AI в logistics».** 7 критериев (как на кадре `s42`; §5.1 ниже считает те же семь):
   1. **Среда controlled?** Yes → AI applicable (warehouse, port). No → continue.
   2. **Задача well-defined optimization (TSP, VRP, scheduling)?** Yes → **OR (Gurobi, CPLEX, OR-Tools) лучше RL/ML**. UPS ORION = canonical proof.
   3. **Demand pattern stationary?** Yes → **EOQ + safety stock + ABC classical formulas лучше ML**. Audit: какой % SKU реально требует ML?
   4. **Safety-critical с regulatory audit?** Yes → **rule-based + human-in-loop required**; black-box ML не работает (FDA, FAA, IMO).
-  5. **Event в-distribution?** Yes → ML scoring. No → **human dispatcher + scenario planning**.
+  5. **Event в-distribution?** Yes → ML scoring. No → **human dispatcher + scenario planning**. Случай-учитель — хуситы.
+  6. **Послужной список 6+ месяцев в production?** No → **отказ (анти-хайп)**. Случай-учитель — Embark: SPAC-биржа без выручки.
+  7. **Базовая линия названа?** No → **отказ**. Случай-учитель — «AV решит trucker shortage» без ATA-базы и без парка Aurora рядом.
 - **§4.3. Альтернативные инструменты — toolkit для logistics-engineer.**
   - **OR:** Gurobi, CPLEX, Google OR-Tools.
   - **Classical inventory:** EOQ, safety stock, ABC analysis.
@@ -339,9 +343,9 @@ references_count_target: 90
 <!-- Каждая презентация курса ОБЯЗАНА иметь hero-иллюстрацию на первом + последнем слайде. Cost-of-omission lec-08: 6 min исправление, но owner заметил сразу. -->
 
 - **s01 (ice-breaker / cover): Waymo Jaguar I-Pace на улице SF / LA** — real photograph, ≥40% area, acquisition Tier 3 (Waymo press kit) → Tier 2 (Wikipedia Commons) fallback. Attribution «Waymo press kit, 2025». Foreshadow keystone (городская среда = chaotic уровень, и Waymo это **выживший**).
-- **s39 (closing / bridge): Telecom NOC (Network Operations Center) с AI overlay** — real photograph, ≥40% area, acquisition Tier 3 (Ericsson / Nokia / Huawei press) → Tier 2 (Wikipedia) → Tier 6 (Google stock) fallback. Attribution «Telecom NOC / Vendor press, 2025». Bridge к lec-14 (телеком, сетевая инфраструктура, кибербез).
-- **Backup:** s01 backup — Aurora Class-8 truck (Aurora press May 2025); s39 backup — human dispatcher control room (FedEx / UPS / Maersk press).
-- **НЕ подходит:** stock illustration с laptop+brain icon, generic «AI» visual, plain Ocean palette card, thank you slide на s39.
+- **s47 (closing / bridge): Telecom NOC (Network Operations Center) с AI overlay** — real photograph, ≥40% area, acquisition Tier 3 (Ericsson / Nokia / Huawei press) → Tier 2 (Wikipedia) → Tier 6 (Google stock) fallback. Attribution «Telecom NOC / Vendor press, 2025». Bridge к lec-14 (телеком, сетевая инфраструктура, кибербез).
+- **Backup:** s01 backup — Aurora Class-8 truck (Aurora press May 2025); s47 backup — human dispatcher control room (FedEx / UPS / Maersk press).
+- **НЕ подходит:** stock illustration с laptop+brain icon, generic «AI» visual, plain Ocean palette card, thank you slide на s47.
 
 ## 6-tier image acquisition (ENFORCED — memory rule `feedback_no_mock_fallbacks`)
 

@@ -87,7 +87,7 @@ Three pictures pose one question.
 
 [pause 2 seconds]
 
-If it were only about technology — all three use similar sensor stacks. If it were only about capital — Cruise had GM's ten billion, Waymo had Alphabet's practically infinite capital. If it were only about regulation — both operated in the same cities under the same DMV.
+If it were only about technology — Waymo's and Cruise's stacks were comparable, and that is one of the few pairs in this industry where the architecture is disclosed on both sides. If it were only about capital — Cruise had GM's ten billion, Waymo had Alphabet's practically infinite capital. If it were only about regulation — both operated in the same cities under the same DMV.
 
 It's about **the environment** and about the discipline of what we will today call the operational design domain — **ODD**. In what environment do you work — and what follows from that for your AI stack? This is the question I will keep returning to for the next hour and a half, and the answer will come together at the very end — by name, for each of the three pictures.
 
@@ -223,7 +223,11 @@ Amazon chose a different strategy — not buying from a vendor, but building in-
 
 Four main models. **Sparrow** — a picker with a vacuum grip and vision, 2022. **Sequoia** — mobile storage. **Proteus** — a fully autonomous mobile robot, working alongside people. **Vulcan** — the most interesting: a **tactile sensor** added to vision, 2024-2025.
 
-The lesson of Sparrow-to-Vulcan. Vision-only works for typical objects, but soft packaging and transparent bottles need tactile information. Over three years, Amazon took a disciplined path from "vision solves everything" to "we need a tactile sensor."
+The lesson of Sparrow-to-Vulcan. Vision-only works for typical objects, but soft packaging and transparent bottles need tactile information. Over three years, Amazon took a disciplined path from "vision solves everything" to "we need a tactile sensor." And notice what Vulcan can do: it identifies when an item won't yield to it, and asks a human partner to tag in. Coverage — roughly three quarters of all the types of items the company stores. A refusal the system declares itself is worth more, to an engineer, than a flattering success rate.
+
+And on the same day, 30 June 2025, together with the millionth robot, Amazon announced **DeepFleet**. This is a learned model that coordinates the movement of the entire fleet across the fulfillment network; the claimed effect is a 10% improvement in the fleet's travel time. Amazon itself describes it as an intelligent traffic management system for a city filled with cars.
+
+Let's stop here, because DeepFleet rearranges the verdict of this whole section. Before it, you could say this about the warehouse: the learned part here does recognition, while the control core — inventory accounting, bin addressing, work orders to the crew — stays classical. Fleet coordination is a decision about who goes where. And since 2025, a learned model makes it. So the warehouse has three tiers: recognition has been learned since the early twenties, fleet coordination became learned in twenty-five, execution runs on rules. And immediately, the check for a baseline: the 10% is a percentage of the same fleet's previous travel time; Amazon does not disclose the absolute minutes, so it cannot be verified from outside. We hold it as a vendor claim with a figure and without a denominator.
 
 And we can already compare the parks: a million Amazon robots against ten Aurora trucks — a hundred-thousandfold difference. Against three thousand Waymo vehicles — a hundredfold difference. Autonomy in the controlled environment is already massive. Autonomy on the road is still narrow.
 
@@ -265,7 +269,11 @@ This is an important lesson: technological readiness doesn't equal adoption. The
 
 ## s12 — KONUX rail + boundaries of level 1 · 2 min
 
-Closing out level one. **KONUX** — predictive maintenance of railway switches on Deutsche Bahn. Vibration and temperature sensors, ML predicts when a switch will need maintenance. A mature use case, but adoption is slow — the same pilot purgatory as lecture eleven: the technology works, adoption is limited by the customer's bureaucracy.
+Closing out level one. **KONUX** — predictive maintenance of railway switches on Deutsche Bahn. Here we have a rare case: the vendor disclosed which quantities it measures, and I'll name them, because the architecture shows through them. In the crossing (frog) area — acceleration and displacement. Under train load — vertical displacement, continuously; that's how voids and settlement are found. At the point machine and locking — electric current, pressure, vibration and weather. Separately, the wheel's trajectory through the frog is reconstructed. And the alerts are corrected for weather, temperature and train speed — specifically against false positives.
+
+The training volume is named too: over five hundred million recorded train traces across more than ten countries, thirteen models. The claim is that 90% of service-affecting defects are detected in advance. What is not named is which thirteen models these are. Quantities disclosed, volume disclosed, method closed.
+
+And the baseline on the other side, without which the gain reads inflated: Deutsche Bahn already runs its own diagnostics platform, DIANA, which monitors the point machines of twenty-eight thousand switches. KONUX arrives at an estate where classical diagnostics is already deployed, and the comparison has to be made against that. A mature use case, but adoption is slow — the same pilot purgatory as lecture eleven: the technology works, adoption is limited by the customer's bureaucracy.
 
 Now, three boundaries of level one.
 
@@ -287,7 +295,7 @@ But maturity doesn't mean an absence of boundaries. Four questions to keep in yo
 
 First boundary — capital intensity: tens of millions per center, billions per terminal. The level is only accessible to large players. Second — OEM lock-in: what's the exit strategy, what does migration cost ten years from now? Third — the lights-out myth: what percentage of SKUs is handled without a human? Fourth — the seasonal distribution shift: what's the error rate at peaks, who pays for retraining?
 
-The section's verdict: the environment is structured — AI works maturely, ROI is measurable. But capital needs are large, lock-in is real, and lights-out is a myth for a broad assortment.
+The section's verdict — stated by architecture. Recognition has been learned here since the early twenties: the SKU at Sparrow, the aisle at Proteus and Locus, frog wear at KONUX. Fleet coordination became learned in twenty-five — DeepFleet, 10% on the fleet's travel time. Execution runs on rules: inventory accounting, bin addressing, work orders to the crew, point machines. And on top of that architecture sit the four boundaries we have just listed: capital, OEM lock-in, lights-out as a myth for a broad assortment, and the seasonal shift.
 
 Next — section two, the highway, where environment structure is already weaker, and the cost of error is a whole truck's cargo, not pennies from a warehouse misplacement.
 
@@ -355,6 +363,12 @@ Alongside Aurora — two other highway programs.
 
 A different business model than Aurora's. Aurora — ten L4 trucks on one route. Mobileye — a million L3 passenger cars.
 
+And separately — the device Mobileye calls True Redundancy, because it explains what you are actually paying for in an architecture. The company built **two** development autonomous vehicles: one that drives on cameras alone, and one that drives on radar and lidar alone. In the production configuration they are combined: the camera channel is the backbone, the radar-lidar channel adds margin. Here is the difference from the industry's usual move. Usually the sensors complement each other — the camera senses some elements, the radar others, and that is fused into a single world model. At Mobileye, **each** channel is tasked with sensing all elements of the environment and building a full model on its own. Two channels — two independent full models.
+
+Why go to that trouble — the company answers with a number, and that is the most valuable part of its disclosure. With sensor fusion done before the world model is built, every software update requires, by its estimate, hundreds of millions of hours of data to validate. With two independent channels, tens of thousands of hours per channel suffice. A four-order gap, and both figures are stated by the same party in the same place, which makes them comparable. Shashua adds the second consequence: if one channel fails, the vehicle keeps driving, whereas a low-level fused system has to cease driving immediately.
+
+Remember the genre of that statement. An architectural decision is here priced in the hours of validation it drags behind it. The question for a vendor tomorrow sounds like this: how many hours of validation does one update of your software require, and why that many. That question is stronger than the question about the sensor list.
+
 **The Russian context.** The KamAZ-54901 with the Cognitive Pilot stack has operated on the M-11 "Neva" since June 2023. By the end of 2024 — forty-three units in total, about ten of them in commercial operation. The 2025 plan — a hundred units, expansion onto the M-12 and the TsKAD.
 
 The Russian model is a state pilot under an experimental legal regime. The M-11 is a specially designated highway. The Russian survivor pattern: not the most technically advanced, but crawl-walk-run, state support, no overpromise.
@@ -406,6 +420,8 @@ Of the thirty-plus — three or four survived. Who, and why?
 **Waymo** — Alphabet's patient capital, crawl-walk-run, Sun-Belt-only ODD. **Aurora** — one route, ten vehicles. **Mobileye** — doesn't do L4 robotaxi at all, a narrow bet, narrow survivability. **Apollo Go** — a Baidu subsidiary, patient capital, the Chinese market.
 
 What's common? First — a patient-capital parent, willing to wait ten to fifteen years; Argo didn't have one. Second — ODD discipline. Third — the absence of overpromise. Fourth — respect for the regulator.
+
+And here a caveat is needed, without which the wrong thing gets drawn from this count. There is **nothing on which** to compare the survivors' architecture with the architecture of those that washed out. Two disclosed it in detail — Waymo and Aurora. One partially — Apollo Go. Pony.ai and WeRide did not disclose. And for the two-plus dozen companies that shut down there is no disclosure at all. So the line "the sensors and the models were much alike, discipline made the difference" is a guess about the architecture of thirty companies. What is comparably disclosed for all of them is something else: behaviour. The pace of ODD expansion, the promises made to investors, relations with the regulator, the source of capital. That is what we compare on.
 
 Remember these four traits — this is the survivor pattern, the sole carrier of the **ten-to-one** ratio in this lecture, and we'll see the same pattern again in section three.
 
@@ -461,7 +477,7 @@ Four causes AV-trucking startups recurrently break on. First — capital intensi
 
 The survivors apply crawl-walk-run against all four causes.
 
-The section's verdict: the environment is semi-structured, discipline wins, not technology. The park at this level remains five orders of magnitude smaller than the warehouse's.
+The section's verdict — stated by architecture. At this level, what became learned is the recognition of the situation: what the object is, where it is, where it is going. Manoeuvre constraints, trajectory construction and vehicle control stayed classical. And alongside stands ORION, where there is no learned part at all — a hundred million miles saved a year. That is why discipline wins here: the architecture is still almost entirely classical, and there is something in it to check step by step. The park at this level remains five orders of magnitude smaller than the warehouse's.
 
 Next — section three, the city and the last mile, where the cost of error is no longer a truck's cargo, but a pedestrian's life.
 
@@ -491,7 +507,7 @@ Waymo's stack — full-sensor, no compromises: HD map, lidar, cameras, radar, re
 
 What Waymo doesn't publish — profitability per ride. Any skeptic assumes it's "still negative."
 
-Waymo's survivor pattern — crawl-walk-run, Alphabet's patient capital, a narrow ODD, no overpromise. This isn't algorithmic superiority. Cruise used a similar stack but violated ODD discipline and went bankrupt — more on that in a few slides.
+Waymo's survivor pattern — crawl-walk-run, Alphabet's patient capital, a narrow ODD, no overpromise. This isn't algorithmic superiority. Cruise had a comparable stack and went bankrupt, having broken ODD discipline — more on that in a few slides.
 
 [Transition to s26]
 
@@ -561,11 +577,27 @@ Level four of the environment ladder — the last mile. The sidewalk instead of 
 
 Classically this task was solved by a courier on foot or by bike — a person who resolves conflicts with pedestrians and curbs themselves.
 
-**Starship Technologies** — the dominant player: more than nine million autonomous deliveries, more than two thousand seven hundred robots, more than two hundred seventy locations across seven countries, sixty-five university campuses in the US. A campus is a bounded territory with known infrastructure; in a dense city the same model doesn't scale — snow, vandalism, handing off a package without a human is impossible.
+**Starship Technologies** — the dominant player. I take the numbers from its own release of 28 April 2026: more than **ten million** autonomous deliveries, a fleet of more than **three thousand** robots, around **300 locations in eight countries**, over **22 million autonomous kilometres** of accumulated operational data and approximately **200 million** road crossings. The current rate — over 125,000 crossings a day, roughly two a second, and the release says it plainly: fully autonomously, at Level 4, without active human supervision.
+
+And straight away, a small lesson on the same company's numbers, because it is about a habit. An earlier version of this lecture gave a different set: nine million deliveries, two thousand seven hundred robots, two hundred seventy locations, seven countries. Those numbers were **genuine** — that is the verbatim footer line of Starship's press releases. What was wrong was the **date**: that line is from January 2026, and I labelled it "by 2025." Compare for yourselves: in one quarter, nine million became ten, two thousand seven hundred became three thousand, two hundred seventy became three hundred, seven countries became eight. A correct number on someone else's date lies no better than a wrong one.
+
+And the denominator trap, which is easy to fall into right here. Three thousand robots and three hundred locations are the **entire global fleet**. Sixty-five campuses are the **US only**. You cannot put them in one sentence; that is exactly the mismatched-base sin we worked through on the four different mileages.
+
+A campus is a bounded territory with known infrastructure; in a dense city the same model doesn't scale — snow, vandalism, handing off a package without a human is impossible.
+
+Now the architecture, and here comes the surprise. Starship's own page lists the sensor suite verbatim: radars, ultrasonic sensors, neural networks and twelve cameras, including time-of-flight. **There is no lidar in that list. No satellite navigation. No HD map.** On the sidewalk, the environment rejected the very things urban robotaxi leans on. Instead of a map there is a "bubble of awareness" around the robot: it identifies a pedestrian, a cyclist, an animal, and either negotiates the obstacle or stops at a safe distance. Three more figures from the same page that set the architecture of the last mile on the sidewalk: the robot handles critical safety functions **locally, on-device, even if the internet connection drops**; over 99% of the journey runs without a human, while human remote assistants stay on standby; and the operating area is set by a radius — roughly two miles from the store.
 
 **Coco Robotics** alongside it — more than a thousand robots in Los Angeles, expanding to Dallas, Miami, Helsinki, Chicago.
 
-The stage's decision was delivery within a narrow pedestrian niche, not "a million drones across the city," as was promised in 2018-2020 — and that call was right. But the campus itself, as the choice of niche, didn't hold up: in June 2026 Starship announced its exit from US university campuses, shifting more than twelve hundred robots to grocery delivery; the service isn't ending abruptly — it runs through the end of the 2026/27 admissions cycle. The lesson — a niche gets reassessed throughout a product's whole life, not just once.
+The stage's decision was delivery within a narrow pedestrian niche, not "a million drones across the city," as was promised in 2018-2020 — and that call was right. But the campus itself, as the choice of niche, didn't hold up: in June 2026 Starship announced its exit from US university campuses, shifting more than twelve hundred robots to grocery delivery; the service isn't ending abruptly — it runs through the end of the 2026/27 admissions cycle.
+
+[pause]
+
+Now work out what it walked away from, using its own numbers. Four months before the decision, on 27 January, Starship published the results of the campus programme: almost **seven million orders** and nearly **eight million miles across US campuses since 2019**, with 1.5 million miles in 2025 alone, in rain, snow and freezing temperatures. Put the company total next to that: of ten million deliveries, roughly seven million were campus ones. The company gave up a programme that accounted for **seven tenths of its entire delivery history**.
+
+And in the same release — the users' verdict. A survey of five thousand students across sixty-five US campuses: **97%** said they "love" or "like" the robots. More than half said they study more effectively and skip fewer meals because of them.
+
+There is the lesson, and it is stronger than "a niche gets reassessed throughout a product's life." The programme worked technically, made up seven tenths of the company's history, and was liked by 97% of its users. It was shut down anyway — because the unit economics did not close: a fleet idle over the summer break, a finite number of campuses, one-off institutional contracts. And the grocery model has a measured baseline of its own: roughly 20% market penetration in Finland and a $3–4 advantage per delivery over a rider. Remember this case as the hardest kind of decision in the course: **shutting down a programme against which there is not one engineering objection and which users love, because its unit economics do not close.**
 
 [Transition to s30]
 
@@ -577,11 +609,21 @@ Level four is built differently in the air. Zipline is the most impressive last-
 
 Classically this was solved by motorbike on a bad road, with hours of delay. Zipline: a hundred million autonomous miles, two million commercial deliveries, **twenty-two million vaccine doses in Africa** cumulatively.
 
-Where it works — medical delivery in Africa: an emotional pull, a narrow ODD, regulatory openness. Failure physics are different than on the sidewalk: weather and battery, not a curb. The regulator is different too: FAA Part 107 tightly restricts flights over a US city, while African regulation is open to medical missions.
+Where it works — medical delivery in Africa: an emotional pull, a narrow ODD, regulatory openness. Failure physics differ from the sidewalk's: weather and battery in place of a curb.
+
+And the architecture here is disclosed in detail, and it differs in the very physical principle of measurement. Zipline's onboard perception uses ADS-B transponders that identify aircraft in the nearby airspace, plus an acoustic avoidance system: an array of small, lightweight microphones detects and avoids other aircraft up to two miles away in all directions, in the dark of night and in challenging weather. The method is time-aligned, beam-formed feeds from the microphone array, run through a deep learning model that estimates the probability that a given sound signature is another aircraft and tracks its motion. Alongside: more than 500 preflight safety checks and redundant flight-critical systems.
+
+Why microphones. The reason is given for each rejected option separately. Radars and camera arrays are bulky, heavy and expensive, and they offer zero awareness behind visual obstructions like hills and buildings. Cameras struggle to spot another drone at a distance and can be compromised by lighting or weather. Transponders rely on ground communications, and on the assumption that everyone else is playing by the rules. Sound travels past the hill, works in the dark, and does not depend on whether your neighbour switched his transponder on.
+
+Here is the conclusion I want you to take from this slide. The environment dictates the very physical principle of measurement. On the sidewalk it rejected lidar and the map. In the air it rejected the camera, the radar and the transponder as a sole foundation. Before arguing about models, ask: which physical quantity does this system actually measure.
+
+One caveat for honesty: the sources disagree on range. The company's own 2023 page says "up to two miles"; two engineering publications from 2022 say two kilometres. I quote the company's figure and leave the discrepancy unresolved.
+
+Now the regulator, and this is the place where the earlier version of this lecture was simply wrong. The requirement for visual observers on the ground did bind the industry — and it bound it for **more than a decade**: verbatim, for more than a decade even the most advanced long-range drone deliveries in the US required visual observers, stationed along the route, to watch the sky. But it was lifted **by name and with a date**: on **18 September 2023** the Federal Aviation Administration authorized Zipline to make commercial deliveries beyond visual line of sight without visual observers. The company holds a Part 135 air carrier certification and is approved to operate the longest-range drone delivery flights in the US. So a regulatory boundary is a quantity with a date, with the name of whoever received the clearance, and with its own evidence count: behind Zipline's decision stood tens of thousands of flight test encounters with aircraft.
 
 **Nuro — a pivot, not a continuation of the category.** Until 2024 — B2C delivery in the US, then an exit from that market and a pivot to licensing the stack to OEMs: the unit economics didn't pay off even for a well-funded startup.
 
-Urban US isn't blocked by the technology — it works in Africa. It's blocked by regulation. The stage's decision — a narrow medical air corridor, not "a million drones over the city."
+So let us state it precisely. Urban drone delivery in a dense American city had not become mass-scale by 2026, and there are two obstacles. The regulatory one — lifted by name, for individual operators, with a date. And the physical one: noise, vandalism, the last hundred feet up to a tenth-floor apartment. A regulatory boundary is not a permanent property of the environment. Ask about it the way you ask about any number: who is cleared, from what date, and on what grounds. The stage's decision — a narrow medical air corridor, not "a million drones over the city."
 
 [Transition to s31]
 
@@ -595,11 +637,19 @@ In 2016, GM bought Cruise — five hundred eighty-one million dollars at deal cl
 
 **On October 2, 2023**, in San Francisco, a pedestrian was crossing on a green light. A Lexus under human control — not Cruise — ran the red, hit her, and threw her under the Cruise robotaxi.
 
-Cruise registered the collision. But instead of stopping immediately, it performed an evasive maneuver — a parallel park to the curb — and dragged the victim about twenty feet.
+Now the part this case is here for, and I take the wording verbatim from the manufacturer's own report to the regulator — recall 23E-086, filed by Cruise on 7 November 2023.
+
+Inside the autonomous stack there is a **separate collision detection subsystem**, and the report states plainly what it is responsible for: detecting the collision and electing a post-collision response. It has three named inputs: which other road actors were involved, where the impact was — frontal or side — and the perceived severity. On those three inputs it chooses between two prescribed modes. Pull over out of traffic. Or stop and remain stationary.
 
 [pause]
 
-This was a technical failure: the Observe stack saw the pedestrian, but the Decide logic produced "pull over" — catastrophic specifically in the context of "a person under the vehicle." A failure of the second stage of the OODA loop from lecture nine.
+Both modes are classical, both are correct in their own circumstances, and their price is counted in one and the same quantity — what happens to the person under the vehicle. Pulling over with a person underneath means dragging them. Remaining stationary means leaving them in place. And the choice between those two outcomes is made by a subsystem that, in conversations about autonomous vehicles, nobody thinks of as making a decision at all.
+
+There turned out to be exactly **one** error, and it was in the description of the impact. Per the report: the AV biased rightward and braked aggressively but still made contact with the pedestrian. The stack characterized the collision as **lateral** — and, following that characterization, commanded the vehicle to pull over out of traffic, pulling the person forward instead of remaining stationary. It dragged her about twenty feet, roughly six metres. A failure of the Decide stage of the OODA loop from lecture nine.
+
+Three things are named in that report and lost in the retellings. First — the perimeter: 950 vehicles, estimated percentage with the defect exactly 100%, production dates October 2021 to October 2023. That is the behaviour of the whole line. Second — the counterfactual, stated by the manufacturer itself: "With the new update, the Cruise AV would have remained stationary during the October 2 incident." Third — what the report does **not** say: by what method the stack characterizes the impact, a learned model or a rule set, is not disclosed. We know the inputs, we know the output, the method between them is closed.
+
+And the baseline, without which the case sounds worse than it is. Closing its investigation, the regulator analysed Cruise's data: 2,759 reports, of which 1,113 involved a pedestrian conflict. Collisions with a pedestrian in that thousand-plus — five; with injury — three; fatal — zero. And the regulator's wording on all five: in each of the five pedestrian collision incidents the Cruise vehicle took avoiding action but was unable to avoid a collision. Read that as: perception and avoidance were working. What broke was the choice of response after the impact.
 
 **On October 24**, the DMV revoked the license. Importantly: not for the incident itself. Cruise provided partial video that cut off before the maneuver. This is the "misrepresentation" the DMV cited as the cause.
 
@@ -639,11 +689,23 @@ Survivor pattern versus Cruise pattern: Waymo does crawl-walk-run, Cruise did ra
 
 I'll start this slide not with the chronology, but with the number that decides everything.
 
-**Five point six seconds** — that's how long it took from the moment Uber's camera detected the pedestrian to impact. Perception worked. But the classifier failed: the object wasn't recognized as a pedestrian, because Elaine Herzberg was crossing with a bicycle outside a crosswalk — out-of-distribution for the training data.
+**Five point six seconds** — that's how long it took from the moment Uber's stack detected the person to impact. Detection worked. And the class "pedestrian" was **never assigned to her, not once** — that is the report's own wording, and it is stronger than any retelling about classes wavering. Verbatim: the system initially classified the pedestrian as a vehicle, and subsequently also as an unknown object and a bicyclist. And then, plainly: because the system never classified the pedestrian as such, and its design excluded tracking history for objects whose classification had changed, it was unable to correctly predict the pedestrian's path.
+
+That second half — about tracking history — matters just as much. Verbatim: if the perception process changed the classification of a detected object, it no longer considered the tracking history of that object when generating a new trajectory. So every change of class wiped the accumulated knowledge of the object's motion. Over five and a half seconds it never managed to accumulate any, because the class kept changing. Elaine Herzberg was crossing with a bicycle away from a crosswalk, and a pedestrian outside a crosswalk was something the system's design did not account for at all.
 
 And crucially — the factory automatic emergency braking on the Volvo XC90 had been disabled **deliberately**, to avoid conflicting interventions with Uber's own stack. So when Uber's stack failed the classification, the factory brake didn't fire either.
 
-Now — the facts around this number. On March 18, 2018, around ten at night, in Tempe, Arizona, Elaine Herzberg, forty-nine, was killed. Impact speed — about forty miles per hour. The backup driver was watching Hulu, not watching the road; in 2023 she pleaded guilty, three years of probation.
+Now — the facts around this number. On March 18, 2018, around ten at night, in Tempe, Arizona, Elaine Herzberg, forty-nine, was killed. The vehicle was travelling in the right lane at **45 miles per hour**, about 72 km/h, and had been in autonomous mode for roughly nineteen minutes. There was no crosswalk at that location. The backup driver was streaming a television show, not watching the road; in 2023 she pleaded guilty, three years of probation.
+
+And now the thing that was missing from this lecture entirely: **action suppression**. An emergency, in Uber's stack, was defined by a **number** — a situation requiring braking at a deceleration greater than 7 metres per second squared, that is 0.71 g, or a jerk greater than 5 metres per second cubed, to prevent a collision. Verbatim from the report: when the system detected an emergency situation, it initiated action suppression — a **one-second period during which the ADS would suppress braking** while it either verified the nature of the detected hazard and calculated an alternative path, or waited for the vehicle operator to take control. And the next sentence: **no alert was given to the operator when action suppression was initiated.**
+
+ATG stated the reason itself, and it is an engineering-sensible one: concerns about false alarms — the system identifying a hazard where none existed, which would make the vehicle engage in unnecessary extreme manoeuvres.
+
+Let's assemble the chronology. At 1.2 seconds before impact the system recognized the situation as an emergency and began suppression. At 0.2 seconds before impact suppression ended, the operator had not taken control, and the situation remained hazardous. And then the system — **by design** — sounded an auditory alert and began a gradual vehicle slowdown. The report states this separately: if a collision could not be avoided with the application of maximum allowed braking, the system was designed to send an auditory alert while simultaneously initiating gradual slowdown, and it **was not designed to apply maximum braking only to lessen the severity** of a collision.
+
+[pause]
+
+The lesson here is the **price of fighting false alarms**. The false-alarm threshold was set such that the system earned the right not to act for a second — and in doing so did not warn the one human it was, at that very moment, relying on. That trade is a routine engineering decision, and it is exactly what to ask a vendor about: how long is your system entitled not to act, and whom does it notify when it doesn't.
 
 NTSB's report states: deactivating the AEB increased the risks, and Uber's inadequate safety culture was named as a factor.
 
@@ -677,7 +739,7 @@ Closing out section three with a cumulative map. Three levels filled in: warehou
 
 Four lessons that sum up Cruise, Uber Tempe, and Tesla from this section. **ODD discipline is critical** — Cruise. **Driver monitoring is mandatory** — Tesla, thirteen crashes with foreseeable misuse. **Naming matters** — "Autopilot" invites over-reliance. **Hardware doesn't equal a platform** — Cruise, GE Predix, a recurring pattern.
 
-The section's verdict: ODD discipline decides survival, not the sensor stack — Cruise and Waymo used similar sensors but different discipline.
+The section's verdict — stated by architecture. **Two constructions** part ways here. The first: an HD map as the reference, plus the remote operator as a separate layer — Waymo, Cruise before its closure, Apollo Go, Pony.ai. The learned part does recognition, the decision is checked against the map, and in a hard spot a remote human steps in. The second: one network from pixel to steering — Tesla, and Wayve in research. No map, no explicit planner, and nothing to check the decision against except ODD discipline. And Cruise's separate post-collision subsystem showed a third side of the same question: decisions are also made by the parts of the stack nobody counts as "AI." The question for a vendor at this level sounds like this: what does your system check its decision against, and what happens when there is no reference?
 
 Next — section four, where the cost of error grows one last time: twelve percent of world trade, and where the tool is clearly no longer ML.
 

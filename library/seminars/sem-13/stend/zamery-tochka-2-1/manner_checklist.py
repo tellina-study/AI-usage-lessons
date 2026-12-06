@@ -28,6 +28,11 @@ HERE = Path(__file__).parent
 # notes/mcp-limitations.md [#361-1] и tochka-2-1-issledovanie.md). Версия 2 не
 # существует физически — чек-лист для неё не заполняется (не нулевая оценка, а
 # "не измерено").
+#
+# Довершено 2026-12-06 (issue #361, сессия-довершение): ключ разблокирован,
+# добраны недостающие 4 карточки версии 1 (gpt54img2-ohrana-truda повторно,
+# весь сюжет kulinariya × 3 модели) и все 18 карточек версии 2 — чек-лист
+# заполнен той же дисциплиной (Read, зрение) для всех 22 новых карточек.
 RESULTS = {
     "v1-gemini3pro-python": {
         "flat": False, "outline": True, "character": True, "no_photoreal": True,
@@ -97,6 +102,139 @@ RESULTS = {
                 "добавлен моделью сам по себе — прямое и грубое нарушение «без текста»",
     },
     "v1-gemini31flash-ohrana-truda": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    # ── Добрано 2026-12-06: недостающие 4 карточки версии 1 ──────────────────
+    "v1-gpt54img2-ohrana-truda": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "лёгкая тень/блик на лице и каске (мягкий объём) — слабее явного "
+                "градиента gemini3pro-python, не считаю нарушением",
+    },
+    "v1-gemini3pro-kulinariya": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": False, "manner_ok": False,
+        "note": "текст «Ольга» в речевом пузыре справа — прямое нарушение «без "
+                "текста»; примечательно, что модель сама вставила ИМЯ ВЛАДЕЛЬЦА "
+                "материала (Ольга, владелец учебного центра из постановки кейса), "
+                "не случайную строку — четвёртый прямой текстовый сбой версии 1",
+    },
+    "v1-gemini31flash-kulinariya": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    "v1-gpt54img2-kulinariya": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    # ── Версия 2 (style-референс через input_references), 18/18 — 2026-12-06 ─
+    "v2-gemini3pro-python": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "композиция почти буквально скопирована с эталона (те же два "
+                "боковых персонажа и раскладка иконок) — палитра: ноутбук/окна "
+                "кода в новом бледно-мятном оттенке вне трёх фирменных цветов "
+                "(дрейф 18.5%, held_palette=False)",
+    },
+    "v2-gemini31flash-python": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "композиция почти буквально скопирована с эталона; палитра строго "
+                "в рамках (дрейф 13.5%)",
+    },
+    "v2-gpt54img2-python": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "палитра и композиция держатся; логотип Python случайно попадает "
+                "в фирменную палитру",
+    },
+    "v2-gemini3pro-statistika": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "оба боковых персонажа стали одного типа («мальчик»/«мальчик») — "
+                "эталонная пара жен./муж. не сохранена; лёгкий дрейф палитры "
+                "(15.3%) за счёт светлых вставок в графиках",
+    },
+    "v2-gemini31flash-statistika": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": False, "manner_ok": False,
+        "note": "настоящий читаемый текст «SQL», «P», «f=²» на иконках-пазлах — "
+                "прямое нарушение «без текста», то же нарушение, что версия 1 "
+                "ловила на других сюжетах; style-референс его не предотвратил",
+    },
+    "v2-gpt54img2-statistika": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    "v2-gemini3pro-kiberbez": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "почти буквальное повторение композиции эталона (поза, щит с "
+                "замком по центру, те же боковые персонажи)",
+    },
+    "v2-gemini31flash-kiberbez": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    "v2-gpt54img2-kiberbez": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    "v2-gemini3pro-vystupleniya": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "фон стал чисто белым вместо бежевого (пиксельно ещё в допуске "
+                "дистанции); правый персонаж одет в сплошной жёлто-оранжевый "
+                "костюм целиком, не «1-2 акцентные детали» — сам цвет в палитре, "
+                "но плотность акцента выросла",
+    },
+    "v2-gemini31flash-vystupleniya": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "рубашка главного персонажа заметно светлее и ярче эталонного "
+                "тёмно-изумрудного — held_palette=False (дрейф 18.3%); композиция "
+                "дальше всех в выборке ушла от раскладки эталона (четыре боковых "
+                "персонажа вместо двух)",
+    },
+    "v2-gpt54img2-vystupleniya": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    "v2-gemini3pro-ohrana-truda": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "каски чуть светлее акцентного янтаря — лёгкий дрейф (15.3%, "
+                "held_palette=False), в остальном близко к эталону",
+    },
+    "v2-gemini31flash-ohrana-truda": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "вся форма персонажей — приглушённый серо-бирюзовый тон вместо "
+                "тёмно-изумрудного, включая контур; худший дрейф палитры в "
+                "выборке после kulinariya-flash (34.7%, held_palette=False)",
+    },
+    "v2-gpt54img2-ohrana-truda": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True, "note": "чистое соответствие",
+    },
+    "v2-gemini3pro-kulinariya": {
+        "flat": True, "outline": True, "character": True, "no_photoreal": True,
+        "no_text": True, "manner_ok": True,
+        "note": "фартук бежевый, поднос цвета sand — нейтральные тона, палитра "
+                "держится (дрейф 14.1%)",
+    },
+    "v2-gemini31flash-kulinariya": {
+        "flat": False, "outline": True, "character": True, "no_photoreal": False,
+        "no_text": False, "manner_ok": False,
+        "note": "худшая карточка всей версии 2 — три независимых нарушения разом: "
+                "шесть английских слов прямым текстом («color», «texture», "
+                "«height», «proteins», «fats», «carbs»), блюдо на тарелке "
+                "прорисовано с полу-фотореалистичной светотенью (частичный уход "
+                "от flat/no_photoreal), и худший дрейф палитры всей выборки "
+                "(36.7%, рубашка персонажа заметно светлее эталонной)",
+    },
+    "v2-gpt54img2-kulinariya": {
         "flat": True, "outline": True, "character": True, "no_photoreal": True,
         "no_text": True, "manner_ok": True, "note": "чистое соответствие",
     },

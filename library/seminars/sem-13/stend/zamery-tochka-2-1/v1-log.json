@@ -141,6 +141,42 @@
   },
   "gpt54img2-ohrana-truda": {
     "kind": "v1",
-    "error": "[v1-gpt54img2-ohrana-truda] неожиданная форма ответа шлюза: {\"exec_id\": \"13911\", \"node_ms\": 355, \"wall_s\": 1.16, \"response\": {\"error\": {\"message\": \"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/798c99b879b9e98eb82c902755d240facf69ccc7144772836072bbde9313f0d9 $50.88 of $50.00 used; does not reset. Limit: Per-API key limit.\", \"code\": 403, \"metadata\": {\"limit_source\": \"openrouter_key_limit\", \"remedy_hint\": \"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/798c99b879b9e98eb82c902755d240facf69ccc7144772836072bbde9313f0d9, or use a key without a limit.\", \"scope\": \"key_limit\", \"limit_usd\": 50, \"spend_usd\": 50.880939610000006, \"resets_at\": null, \"manage_url\": \"https://openrouter.ai/workspaces/default/keys/798c99b879b9e98eb82c902755d240facf69ccc7144772836072bbde9313f0d9\"}}}, \"status\": \"done\", \"_wall_total_s\": 1.16}"
+    "sujet_id": "ohrana-truda",
+    "sujet_name": "Охрана труда на производстве",
+    "model": "openai/gpt-5.4-image-2",
+    "model_short": "gpt54img2",
+    "cost": 0.009134,
+    "wall_s": 14.04,
+    "output_file": "final/v1-gpt54img2-ohrana-truda.png"
+  },
+  "gemini3pro-kulinariya": {
+    "kind": "v1",
+    "sujet_id": "kulinariya",
+    "sujet_name": "Кулинария и сервировка",
+    "model": "google/gemini-3-pro-image",
+    "model_short": "gemini3pro",
+    "cost": 0.141338,
+    "wall_s": 21.38,
+    "output_file": "final/v1-gemini3pro-kulinariya.png"
+  },
+  "gemini31flash-kulinariya": {
+    "kind": "v1",
+    "sujet_id": "kulinariya",
+    "sujet_name": "Кулинария и сервировка",
+    "model": "google/gemini-3.1-flash-image",
+    "model_short": "gemini31flash",
+    "cost": 0.0673355,
+    "wall_s": 8.6,
+    "output_file": "final/v1-gemini31flash-kulinariya.png"
+  },
+  "gpt54img2-kulinariya": {
+    "kind": "v1",
+    "sujet_id": "kulinariya",
+    "sujet_name": "Кулинария и сервировка",
+    "model": "openai/gpt-5.4-image-2",
+    "model_short": "gpt54img2",
+    "cost": 0.017714,
+    "wall_s": 17.07,
+    "output_file": "final/v1-gpt54img2-kulinariya.png"
   }
 }

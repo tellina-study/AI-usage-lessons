@@ -197,165 +197,166 @@ Waymo масштабируется медленно и методично, го�
 ### Регулятивные и государственные документы
 
 1. **NHTSA Standing General Order on Crash Reporting** (2021, обновлено 2024–2026). National Highway Traffic Safety Administration. Требование сообщать обо всех авариях с ADAS уровня L2+ и беспилотниками уровня L3+. https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting
-2. **NTSB Highway Accident Report HAR-19/03.** Uber Tempe 2018 fatal pedestrian crash investigation. National Transportation Safety Board. https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf
-3. **SAE J3016 (2021 edition).** «Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles.» SAE International.
-4. **FAA Part 107.** Small UAS (drone) commercial operations regulations. Federal Aviation Administration.
-5. **ICAO Annex 10.** International Civil Aviation Organization — Aeronautical Telecommunications regulatory framework.
-6. **IMO Maritime Autonomous Surface Ships (MASS) regulatory framework.** International Maritime Organization phased regulatory development for autonomous shipping, 2018–2026.
-7. **EU AI Act (2024).** European Union Regulation on Artificial Intelligence. High-risk category coverage AV applications.
+2. **NTSB Highway Accident Report HAR-19/03.** Расследование гибели пешехода под автомобилем Uber в Темпи, 2018 год. Национальный совет по безопасности на транспорте США. https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf
+3. **SAE J3016 (редакция 2021 года).** «Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles.» SAE International.
+4. **FAA Part 107.** Правила коммерческой эксплуатации малых беспилотных авиационных систем. Федеральное управление гражданской авиации США.
+5. **ICAO Annex 10.** Международная организация гражданской авиации — нормативная рамка авиационной электросвязи.
+6. **IMO Maritime Autonomous Surface Ships (MASS) regulatory framework.** Международная морская организация — поэтапная разработка норм для автономного судоходства, 2018–2026.
+7. **EU AI Act (2024).** Регламент Европейского союза об искусственном интеллекте. Беспилотный транспорт отнесён к категории высокого риска.
 8. **Экспериментальный правовой режим (ЭПР) Российской Федерации.** Постановление Правительства РФ о пилотной эксплуатации беспилотного транспорта на федеральных трассах.
-9. **NHTSA EA22002 investigation documents.** Engineering Analysis on Tesla Autopilot foreseeable misuse and Emergency Vehicle incidents. https://static.nhtsa.gov/odi/inv/2022/INCR-EA22002-14496.pdf
-10. **NHTSA PE21-020.** Preliminary Evaluation Tesla Autopilot stationary emergency vehicles (August 2021).
+9. **NHTSA EA22002 investigation documents.** Инженерный анализ предвидимого неправильного использования Tesla Autopilot и происшествий с автомобилями экстренных служб. https://static.nhtsa.gov/odi/inv/2022/INCR-EA22002-14496.pdf
+10. **NHTSA PE21-020.** Предварительная оценка: Tesla Autopilot и стоящие автомобили экстренных служб (август 2021 года).
 11. **Изъятия FMCSA** для пилотных проектов беспилотных грузоперевозок, 2017–2026 (Aurora, Embark, TuSimple, Plus.ai).
 12. **Регламенты California DMV по испытаниям и развёртыванию беспилотных автомобилей.** Разделы 38750-38755 California Vehicle Code.
-13. **California DMV Cruise suspension order** (October 24, 2023). Public regulatory document citing «misrepresentation».
-14. **BMVI L4-Verordnung** (Germany). Federal regulation for L4 vehicles on approved routes.
+13. **California DMV Cruise suspension order** (24 октября 2023 года). Публичный документ регулятора; основание — «misrepresentation», искажение сведений, представленных регулятору.
+14. **BMVI L4-Verordnung** (Германия). Федеральный норматив для машин уровня L4 на согласованных маршрутах.
 15. **Порядок одобрения KBA** (Германия). Федеральное управление автомобильного транспорта Германии — для Mercedes Drive Pilot и Mobileye Chauffeur.
 
-### SEC и регулятивные filings
+### Подачи в SEC и документы регуляторов
 
-16. **Cruise / GM impairment disclosure Q4 2024 10-K.** General Motors Form 10-K, Cruise segment financial reporting.
-17. **TuSimple SEC delisting filings (January-February 2024).** SEC EDGAR.
-18. **Embark Technology Mar 2023 bankruptcy filings.** US Bankruptcy Court filings; SEC closure documentation.
-19. **Ford Q3 2022 10-Q.** Argo AI impairment disclosure ($2.7B non-cash impairment).
-20. **Volkswagen Group annual report 2022.** Argo AI write-down disclosure.
-21. **Symbotic Inc. 10-K FY2024.** Symbotic Walmart contract details, financial reporting. SEC EDGAR.
-22. **Aurora Innovation Inc. 10-Q May 2025.** Driverless commercial launch disclosure, cash position. SEC EDGAR.
+16. **Cruise / GM impairment disclosure Q4 2024 10-K.** Форма 10-K General Motors, финансовая отчётность по сегменту Cruise.
+17. **Подачи TuSimple в SEC по делистингу (январь–февраль 2024 года).** SEC EDGAR.
+18. **Подачи Embark Technology о банкротстве, март 2023 года.** Материалы федерального суда США по делам о банкротстве; документы SEC о закрытии.
+19. **Ford Q3 2022 10-Q.** Раскрытие обесценения Argo AI (неденежное обесценение 2,7 млрд долларов).
+20. **Годовой отчёт Volkswagen Group за 2022 год.** Раскрытие списания Argo AI.
+21. **Symbotic Inc. 10-K FY2024.** Условия контракта Symbotic с Walmart, финансовая отчётность. SEC EDGAR.
+22. **Aurora Innovation Inc., форма 10-Q за май 2025 года.** Раскрытие коммерческого беспилотного запуска, денежная позиция. SEC EDGAR.
 23. **Pony.ai Holding Inc., подачи 6-K (2024–2026).** Раскрытие экономики одной машины: первая положительная операционная прибыль на машину в Гуанчжоу (ноябрь 2025 — **первый город**), затем повторение в Шэньчжэне (февраль 2026 — **второй город**, 338 юаней чистого дохода на машину в сутки). SEC EDGAR. См. также публикации CnEVPost, Gasgoo и ChinaEVHome о том, что первым городом был Гуанчжоу.
-24. **WeRide Inc. 6-K Q3 2025.** Robotaxi revenue 35.3M yuan growth +761% YoY. SEC EDGAR.
+24. **WeRide Inc. 6-K Q3 2025.** Выручка роботакси 35,3 млн юаней, рост +761% год к году. SEC EDGAR.
 25. **Mobileye Global Inc., отчёт 10-K за 2024 финансовый год.** Дочерняя компания Intel; показатели развёртывания SuperVision, план развития Chauffeur.
-26. **Tesla Inc. 10-Q quarterly filings (2024–2025).** Autopilot/FSD revenue, fleet metrics.
-27. **SEC TuSimple Schedule 13D** (November 2024). Asset transfer disclosure to Chinese entities. https://www.sec.gov/Archives/edgar/data/0001823593/000092189524002952/ex991to13d14283002_112724.pdf
-28. **Wayve Series C/D announcement disclosures** (May 2024, February 2026).
+26. **Tesla Inc., квартальные подачи 10-Q (2024–2025).** Выручка Autopilot/FSD, показатели парка.
+27. **SEC TuSimple Schedule 13D** (ноябрь 2024 года). Раскрытие передачи активов китайским структурам. https://www.sec.gov/Archives/edgar/data/0001823593/000092189524002952/ex991to13d14283002_112724.pdf
+28. **Объявления Wayve о раундах Series C и D** (май 2024, февраль 2026).
 
-### Корпоративные документы и press releases
+### Корпоративные документы и пресс-релизы
 
 29. **Waymo Safety Report 2025.** Ежегодное публичное формальное обоснование безопасности. https://waymo.com/safety/
-30. **Waymo geographic expansion press releases 2024–2026.** Austin, Atlanta, Miami, Dallas, Houston, San Antonio, Orlando launch announcements.
-31. **Aurora Innovation press release May 2025.** Dallas-Houston commercial driverless launch. https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight
-32. **Aurora Innovation crawl-walk-run technical white paper** (2024).
+30. **Пресс-релизы Waymo о географическом расширении, 2024–2026.** Объявления о запуске в Остине, Атланте, Майами, Далласе, Хьюстоне, Сан-Антонио и Орландо.
+31. **Пресс-релиз Aurora Innovation, май 2025 года.** Запуск коммерческих беспилотных грузоперевозок по маршруту Даллас–Хьюстон. https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight
+32. **Технический документ Aurora Innovation о подходе «ползти — идти — бежать»** (2024).
 33. **Объявление о Mobileye Chauffeur** (2024–2025) для Polestar 4 и премиальных европейских OEM.
-34. **Mobileye REM (Road Experience Management) white paper.** Crowdsourced HD-map methodology.
+34. **Технический документ Mobileye REM (Road Experience Management).** Методика построения карт высокой точности силами массового парка машин.
 35. **Документы Cruise о раскрытии инцидента, октябрь 2023 года.** Первое сообщение в California DMV (неполная видеозапись); затем полное раскрытие под давлением регулятора.
-36. **GM Mary Barra Cruise exit statement** (December 10–11, 2024). Corporate communication.
-37. **Apollo Go quarterly operating reports (Baidu).** 240M autonomous km global, 17M cumulative orders.
+36. **Заявление Мэри Барра (GM) о выходе из Cruise** (10–11 декабря 2024 года). Корпоративное сообщение.
+37. **Квартальные операционные отчёты Apollo Go (Baidu).** 240 млн автономных километров по миру, 17 млн кумулятивных заказов.
 38. **Пресс-релиз о развёртывании КамАЗ-54901 на М-11** (14 июня 2023 года, ПМЭФ).
-39. **Cognitive Pilot company materials.** Stack architecture, Agro Pilot heritage, M-11 commercial pilot.
+39. **Материалы компании Cognitive Pilot.** Архитектура стека, наследие Agro Pilot, коммерческий пилот на трассе М-11.
 40. **Отчётность Cognitive Pilot Agro (2024).** 590 000 тонн зерновых с >130 000 гектаров.
 41. **Раскрытие операционных показателей Pony.ai Robotaxi** — Гуанчжоу (ноябрь 2025 года, **первый город** с операционной прибылью на машину) и Шэньчжэнь (февраль 2026 года, **второй город**).
-42. **WeRide Nasdaq IPO prospectus** (2024).
-43. **Symbotic-Walmart contract expansion press** (January 2025). 400 APD multi-year, backlog +$5B.
-44. **Amazon Robotics fulfillment center metrics** (cumulative robots in network annual updates).
-45. **Locus Robotics 5B+ picks announcement** (2024).
-46. **ABB Marine cargo automation white papers.**
-47. **Konecranes container terminal automation case studies.**
-48. **ZPMC (Shanghai Zhenhua Heavy Industries) port automation customer references.**
-49. **KONUX Deutsche Bahn turnout monitoring case study.**
-50. **Starship Technologies milestones press releases** (9M+ deliveries, 2700+ robots, 270+ locations, 65+ universities).
+42. **Проспект IPO WeRide на Nasdaq** (2024).
+43. **Сообщения о расширении контракта Symbotic и Walmart** (январь 2025 года). Многолетний контракт на 400 центров ускоренной приёмки и отгрузки (APD), портфель заказов вырос на 5 млрд долларов.
+44. **Показатели центров выполнения заказов Amazon Robotics** (годовые обновления о накопленном числе роботов в сети).
+45. **Объявление Locus Robotics о более чем 5 млрд отборов товара** (2024).
+46. **Технические документы ABB Marine об автоматизации грузовых операций.**
+47. **Разборы случаев автоматизации контейнерных терминалов, Konecranes.**
+48. **Отзывы заказчиков ZPMC (Shanghai Zhenhua Heavy Industries) об автоматизации портов.**
+49. **Разбор случая: мониторинг стрелочных переводов KONUX для Deutsche Bahn.**
+50. **Пресс-релизы Starship Technologies о достигнутых рубежах** (более 9 млн доставок, более 2 700 роботов, более 270 локаций, более 65 университетов).
 51. **Данные о развёртывании Coco Robotics в Лос-Анджелесе** (более 1000 роботов, 500 тысяч доставок).
-52. **Zipline annual updates** (100M autonomous miles 2025, 2M commercial deliveries January 2026, $7.6B valuation).
-53. **Zipline-US State Department partnership press release** (November 2025).
-54. **Nuro pivot announcement 2024** (B2C to licensing).
-55. **Avride launch press releases** (Seoul, Austin food delivery partnerships; Nebius Group parent disclosure).
+52. **Годовые обновления Zipline** (100 млн автономных миль к 2025 году, 2 млн коммерческих доставок к январю 2026 года, оценка 7,6 млрд долларов).
+53. **Пресс-релиз о партнёрстве Zipline с Государственным департаментом США** (ноябрь 2025 года).
+54. **Объявление Nuro о развороте, 2024 год** (от доставки конечному покупателю к лицензированию стека).
+55. **Пресс-релизы Avride о запусках** (партнёрства по доставке еды в Сеуле и Остине; раскрытие материнской структуры Nebius Group).
+56. **Waymo — годовой итог 2025 года в блоге компании** (10 декабря 2025, «Delivering more for our riders in a year of incredible growth»). Прочитан напрямую: https://waymo.com/blog/2025/12/2025-year-in-review/ — в теле поста дословно «we served over 14 million trips so far in 2025 alone», то есть **снимок на 10 декабря**, а не итог года; итог компания дописала сноской к тому же тексту: «By the end of 2025, we more than tripled our annual volume to 15 million rides, surpassing 20 million lifetime rides to date» — **пятнадцать миллионов поездок за 2025 год и свыше двадцати миллионов за всю историю сервиса**. Там же: с весны 2025 года сервис перевалил за миллион полностью автономных поездок в месяц; 3,8 миллиона часов, проведённых пассажирами в салоне; более чем десятикратное снижение числа ДТП с тяжёлыми последствиями против человеческого водителя. Эта запись заменяет ошибочную ссылку первой редакции: число поездок Waymo было приписано записи [31] — пресс-релизу Aurora о беспилотных грузоперевозках Даллас–Хьюстон, который к роботакси Waymo отношения не имеет. **Урок тот же, что у записи [146]: у числа спрашивают не только величину, но и дату среза — снимок середины периода, прочитанный как итог периода, занижает его.**
 
-### Trade press и аналитика
+### Отраслевая пресса и аналитика
 
-57. **TechCrunch Argo AI shutdown coverage** (October 26, 2022). https://techcrunch.com/2022/10/26/ford-vw-backed-argo-ai-is-shutting-down/
-58. **CNBC «How Ford and VW's multibillion-dollar self-driving car project failed»** (March 22, 2023). https://www.cnbc.com/2023/03/22/how-ford-and-vws-multibillion-dollar-self-driving-car-project-failed.html
-59. **Crunchbase News on Embark closure** (March 2023). https://news.crunchbase.com/transportation/embark-trucks-closes-autonomous-vehicles/
-60. **TechCrunch Embark layoffs and liquidation** (March 3, 2023). https://techcrunch.com/2023/03/03/embark-trucks-lays-off-workers-explores-liquidation-of-self-driving-truck-assets/
-61. **Reuters TuSimple delisting coverage** (January 2024).
-62. **Bloomberg Cruise GM divest analysis** (December 2024).
-63. **Wall Street Journal Cruise dragging incident coverage** (October-November 2023).
-64. **New York Times Uber Tempe coverage** (March 2018, follow-up 2019–2020).
-65. **Financial Times Aurora commercial launch coverage** (May 2025).
-66. **CNBC GM Cruise shutdown** (December 15, 2024). https://www.cnbc.com/2024/12/15/end-of-gm-cruise-driverless-robotaxi.html
-67. **NPR — GM retreats from robotaxis** (December 11, 2024). https://www.npr.org/2024/12/11/g-s1-37700/gm-to-retreat-from-robotaxis-and-stop-funding-its-cruise-autonomous-vehicle-unit
-68. **Smart Cities Dive — GM shuts Cruise** (December 2024). https://www.smartcitiesdive.com/news/general-motors-shuts-cruise-robotaxi-unit-mary-barra/735205/
-69. **CNBC Tesla Robotaxi Austin coverage** (June 2025 launch + follow-ups).
-70. **National Today — 14 Tesla Robotaxi crashes** (February 2026). https://nationaltoday.com/us/tx/austin/news/2026/02/19/tesla-robotaxis-involved-in-14-crashes-in-austin-since-2025-launch/
-71. **Electrek Tesla FSD fatal crash NHTSA investigation** (October 2024). https://electrek.co/2024/10/18/fatal-tesla-crash-with-full-self-driving-supervised-triggers-nhtsa-investigation/
-72. **Wikipedia — List of Tesla Autopilot crashes** (continuously updated reference). https://en.wikipedia.org/wiki/List_of_Tesla_Autopilot_crashes
-73. **Wikipedia — Death of Elaine Herzberg** (Uber Tempe 2018 reference). https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg
-74. **Wikipedia — Tesla Robotaxi** (operational metrics, launch dates). https://en.wikipedia.org/wiki/Tesla_Robotaxi
-75. **Wikipedia — 2021 Suez Canal obstruction** (Ever Given incident reference). https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction
-76. **Atlas Institute — Red Sea shipping crisis 2024–2025** (Houthi attacks reference). https://atlasinstitute.org/the-red-sea-shipping-crisis-2024-2025-houthi-attacks-and-global-trade-disruption/
+57. **TechCrunch о закрытии Argo AI** (26 октября 2022 года). https://techcrunch.com/2022/10/26/ford-vw-backed-argo-ai-is-shutting-down/
+58. **CNBC «How Ford and VW's multibillion-dollar self-driving car project failed»** (22 марта 2023 года). https://www.cnbc.com/2023/03/22/how-ford-and-vws-multibillion-dollar-self-driving-car-project-failed.html
+59. **Crunchbase News о закрытии Embark** (март 2023 года). https://news.crunchbase.com/transportation/embark-trucks-closes-autonomous-vehicles/
+60. **TechCrunch об увольнениях и ликвидации активов Embark** (3 марта 2023 года). https://techcrunch.com/2023/03/03/embark-trucks-lays-off-workers-explores-liquidation-of-self-driving-truck-assets/
+61. **Reuters о делистинге TuSimple** (январь 2024 года).
+62. **Bloomberg: разбор выхода GM из Cruise** (декабрь 2024 года).
+63. **Wall Street Journal об инциденте с протаскиванием пострадавшей автомобилем Cruise** (октябрь–ноябрь 2023 года).
+64. **New York Times о происшествии Uber в Темпи** (март 2018 года, продолжение 2019–2020).
+65. **Financial Times о коммерческом запуске Aurora** (май 2025 года).
+66. **CNBC о закрытии Cruise компанией GM** (15 декабря 2024 года). https://www.cnbc.com/2024/12/15/end-of-gm-cruise-driverless-robotaxi.html
+67. **NPR: GM отступает от роботакси** (11 декабря 2024 года). https://www.npr.org/2024/12/11/g-s1-37700/gm-to-retreat-from-robotaxis-and-stop-funding-its-cruise-autonomous-vehicle-unit
+68. **Smart Cities Dive: GM закрывает подразделение Cruise** (декабрь 2024 года). https://www.smartcitiesdive.com/news/general-motors-shuts-cruise-robotaxi-unit-mary-barra/735205/
+69. **CNBC о Tesla Robotaxi в Остине** (запуск в июне 2025 года и последующие публикации).
+70. **National Today: четырнадцать ДТП Tesla Robotaxi** (февраль 2026 года). https://nationaltoday.com/us/tx/austin/news/2026/02/19/tesla-robotaxis-involved-in-14-crashes-in-austin-since-2025-launch/
+71. **Electrek: расследование NHTSA по смертельному ДТП с Tesla FSD** (октябрь 2024 года). https://electrek.co/2024/10/18/fatal-tesla-crash-with-full-self-driving-supervised-triggers-nhtsa-investigation/
+72. **Wikipedia — List of Tesla Autopilot crashes** (постоянно обновляемый справочный материал). https://en.wikipedia.org/wiki/List_of_Tesla_Autopilot_crashes
+73. **Wikipedia — Death of Elaine Herzberg** (справка по происшествию Uber в Темпи, 2018 год). https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg
+74. **Wikipedia — Tesla Robotaxi** (операционные показатели, даты запуска). https://en.wikipedia.org/wiki/Tesla_Robotaxi
+75. **Wikipedia — 2021 Suez Canal obstruction** (справка по инциденту с Ever Given). https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction
+76. **Atlas Institute — Red Sea shipping crisis 2024–2025** (справка по атакам хуситов на судоходство). https://atlasinstitute.org/the-red-sea-shipping-crisis-2024-2025-houthi-attacks-and-global-trade-disruption/
 77. **J.P. Morgan Insights — Red Sea shipping impacts.** https://www.jpmorgan.com/insights/global-research/supply-chain/red-sea-shipping
-78. **University of Gothenburg — Cost of the Suez Canal blockage analysis.** https://www.gu.se/en/news/the-cost-of-the-suez-canal-blockage
+78. **Гётеборгский университет — «The cost of the Suez Canal blockage»**, разбор издержек блокировки Суэцкого канала. https://www.gu.se/en/news/the-cost-of-the-suez-canal-blockage
 79. **Trucking Dive — «Truck driver shortage eases slightly in 2022»** (ATA MCE 2022, главный экономист ATA Боб Костелло). https://www.truckingdive.com/news/truck-driver-shortage-eases-slightly-in-2022-chief-economist-Bob-Costello-ATA-MCE-2022/634854/ — пик дефицита 81 258 в 2021 году, около 78 000 в 2022 году. **Прежняя ссылка этой главы на `trucking.org/news-insights/ata-releases-updated-driver-shortage-report-and-forecast` была ошибочной:** по этому адресу лежит пресс-релиз ATA от 23 июля 2019 года с другими числами (60 800 на конец 2018 года, 1,1 миллиона новых водителей за десятилетие), и ни одной из цифр, которые глава ему приписывала, там нет.
-80. **Goldman Sachs China robotaxi market report 2025.** Projected $47B by 2035.
+80. **Отчёт Goldman Sachs о китайском рынке роботакси, 2025 год.** Прогноз 47 млрд долларов к 2035 году.
 81. **McKinsey Future of Mobility 2025.**
 82. **McKinsey Supply Chain Resilience 2024.**
-83. **BCG transport AI report 2024.**
-84. **Deloitte autonomous vehicles industry analysis 2025.**
-85. **FreightWaves industry coverage of AV-trucking shutdowns 2023–2024.**
-86. **Transport Topics quarterly market reports.**
-87. **Robotics & Automation News — Starship milestones coverage.**
-88. **Drone Girl Zipline coverage.**
-89. **TechCrunch — Waymo growth coverage (2024–2026).**
-90. **Carbon Credits / eWeek — Waymo 2025 cumulative metrics.**
+83. **Отчёт BCG об ИИ в транспорте, 2024 год.**
+84. **Отраслевой разбор беспилотного транспорта, Deloitte, 2025 год.**
+85. **FreightWaves: отраслевые публикации о закрытиях в беспилотных грузоперевозках, 2023–2024.**
+86. **Transport Topics: квартальные обзоры рынка.**
+87. **Robotics & Automation News — публикации о рубежах Starship.**
+88. **The Drone Girl — публикации о Zipline.**
+89. **TechCrunch — публикации о росте Waymo (2024–2026).**
+90. **Carbon Credits / eWeek — кумулятивные показатели Waymo за 2025 год.**
 91. **ComNews — публикации о КамАЗ и Cognitive Pilot на М-11 «Нева».**
-92. **IEEE Spectrum — Cognitive Pilot Agro coverage.**
+92. **IEEE Spectrum — публикации о Cognitive Pilot Agro.**
 
 ### Академические источники и эссе
 
-93. **Bertsimas, D., Tsitsiklis, J. (1997).** «Introduction to Linear Optimization.» Athena Scientific. Базовый учебник по OR.
+93. **Bertsimas, D., Tsitsiklis, J. (1997).** «Introduction to Linear Optimization.» Athena Scientific. Базовый учебник по операционным исследованиям.
 94. **Bertsimas, D., Brown, D.B., Caramanis, C. (2011).** «Theory and Applications of Robust Optimization.» SIAM Review 53(3).
-95. **Dantzig, G.B. (1954).** «The Traveling-Salesman Problem.» Operations Research 2(4). Founding paper TSP.
-96. **Toth, P., Vigo, D. (eds.) (2014).** «Vehicle Routing: Problems, Methods, and Applications.» SIAM. VRP handbook reference.
+95. **Dantzig, G.B. (1954).** «The Traveling-Salesman Problem.» Operations Research 2(4). Основополагающая работа по задаче коммивояжёра.
+96. **Toth, P., Vigo, D. (eds.) (2014).** «Vehicle Routing: Problems, Methods, and Applications.» SIAM. Справочник по задаче маршрутизации транспорта.
 97. **Bellman, R. (1957).** «Dynamic Programming.» Princeton University Press. Основополагающий текст по динамическому программированию для задач логистики.
 98. **Russell, S., Norvig, P. (2021).** «Artificial Intelligence: A Modern Approach» (4-е издание). Pearson. Глава об обучении с подкреплением — опора для сравнения операционных исследований и обучения с подкреплением.
-99. **Sutton, R.S., Barto, A.G. (2018).** «Reinforcement Learning: An Introduction» (2nd ed.). MIT Press.
+99. **Sutton, R.S., Barto, A.G. (2018).** «Reinforcement Learning: An Introduction» (2-е издание). MIT Press. Базовый учебник по обучению с подкреплением.
 100. **Hopp, W.J., Spearman, M.L. (2000, с последующими изданиями).** «Factory Physics.» McGraw-Hill. Закон Литтла и теория очередей для планирования запасов и производства.
 101. **Stefan Seltz-Axmacher (март 2020).** «The end of Starsky Robotics.» Medium. https://medium.com/starsky-robotics-blog/the-end-of-starsky-robotics-acb8a6a8a5f5 — личное эссе основателя обанкротившегося стартапа беспилотных грузоперевозок. **Обязательное чтение для всякого инженера беспилотного транспорта.**
 102. **Anca Dragan — работы о взаимодействии беспилотника и человека** (исследования UC Berkeley, 2018–2024). Теоретико-игровые модели безопасности взаимодействия беспилотных автомобилей с машинами под управлением человека.
 103. **Chris Urmson — эссе основателя Aurora** (Medium, 2017–2024). Публичные размышления главы Aurora о том, куда идёт отрасль беспилотного транспорта.
 104. **Waymo Safety Methodologies — статья** (2020, обновлено). Методика формального обоснования безопасности.
 105. **Mobileye Responsibility-Sensitive Safety (RSS) — технический документ** (Shalev-Shwartz, Shashua, 2017). Математическая формализация понятия «безопасное вождение». https://www.mobileye.com/responsibility-sensitive-safety/
-106. **MIT Mobility of the Future report** (multi-year program reports).
-107. **Pierre Wack — Shell scenario planning methodology** (Harvard Business Review reprint articles, 1985).
-108. **PennLive / University of Pennsylvania — trucker real wage research** (2019).
+106. **MIT Mobility of the Future** (отчёты многолетней исследовательской программы).
+107. **Пьер Вак — методика сценарного планирования Shell** (перепечатки статей в Harvard Business Review, 1985).
+108. **PennLive / Пенсильванский университет — исследование реальных заработков дальнобойщиков** (2019).
 
-### Industry analyst reports
+### Отчёты отраслевых аналитиков
 
-109. **Frost & Sullivan AV market reports.**
-110. **ABI Research warehouse robotics analysis.**
-111. **Interact Analysis last-mile delivery reports.**
+109. **Frost & Sullivan — обзоры рынка беспилотного транспорта.**
+110. **ABI Research — разбор рынка складской робототехники.**
+111. **Interact Analysis — обзоры доставки последней мили.**
 112. **LogisticsIQ — оценка объёма рынка технологий для цепочек поставок.**
 113. **Gartner Hype Cycle Mobility 2025.**
-114. **Forrester transport AI 2024.**
+114. **Forrester — ИИ в транспорте, 2024 год.**
 115. **IDC — технологии для цепочек поставок, 2025.**
-116. **CB Insights AV startup tracking (2017–2026).**
-117. **PitchBook AV venture analysis.**
-118. **S&P Global automotive industry analysis (chip shortage impact).**
-119. **J.D. Power AV consumer studies.**
-120. **AAA Autonomous Vehicle public acceptance surveys.**
-121. **Insurance Institute for Highway Safety (IIHS) AV crash data analysis.**
+116. **CB Insights — отслеживание стартапов беспилотного транспорта (2017–2026).**
+117. **PitchBook — разбор венчурных сделок в беспилотном транспорте.**
+118. **S&P Global — разбор автомобильной отрасли (влияние дефицита микросхем).**
+119. **J.D. Power — потребительские исследования о беспилотном транспорте.**
+120. **AAA — опросы об общественном принятии беспилотного транспорта.**
+121. **Insurance Institute for Highway Safety (IIHS) — разбор данных о ДТП с беспилотниками.**
 122. **Center for Auto Safety — отчёты по Tesla Autopilot.**
-123. **Consumer Reports Tesla Autopilot testing methodology and findings (2021–2025).**
-124. **Statista last-mile cost percentage data 2018–2023.**
+123. **Consumer Reports — методика испытаний Tesla Autopilot и их результаты (2021–2025).**
+124. **Statista — данные о доле издержек последней мили, 2018–2023.**
 
-### Russian and CIS context references
+### Российский и постсоветский контекст
 
 125. **Материалы пресс-службы КамАЗ** (2023–2026). Развёртывание беспилотного КамАЗ-54901.
-126. **Cognitive Pilot annual reports** (2023–2025).
-127. **Yandex SDG 2024 split announcement** (sanctions-related entity restructuring).
-128. **Sberlogistics automation press releases.**
-129. **Wildberries automation case studies.**
-130. **Russian Association of Trucking Companies (RATC) driver shortage report 2024.**
-131. **Avride launch press materials** (post-Yandex spin-off, 2024).
+126. **Годовые отчёты Cognitive Pilot** (2023–2025).
+127. **Объявление о разделении Yandex SDG, 2024 год** (реструктуризация юридических лиц из-за санкций).
+128. **Пресс-релизы «СберЛогистики» об автоматизации.**
+129. **Разборы случаев автоматизации Wildberries.**
+130. **Russian Association of Trucking Companies (RATC) — отчёт о дефиците водителей, 2024 год.** `[VFY]` Русское название организации по этому адресу не подтверждено — проверить перед использованием числа в аудитории.
+131. **Пресс-материалы Avride о запуске** (после выделения из Yandex, 2024).
 132. **М-11 «Нева» и М-12 «Восток» — техническая документация Госкомпании «Автодор».**
 133. **ЭПР (экспериментальный правовой режим) — постановления Правительства РФ** для беспилотного транспорта.
 134. **Автостат — данные по российскому парку грузовых автомобилей** (2024).
 
-### Open-source toolchain references
+### Инструменты с открытым исходным кодом
 
-135. **Google OR-Tools documentation.** https://developers.google.com/optimization
-136. **Gurobi Optimizer documentation.** https://www.gurobi.com/documentation/
-137. **IBM CPLEX optimization studio.**
-138. **INFORMS Impact: O.R. & Analytics Success Stories — UPS ORION case study.** https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/Optimizing-Delivery-Routes
-139. **Apollo open-source autonomous driving platform** (Baidu). https://github.com/ApolloAuto/apollo
-140. **Autoware open-source autonomous driving platform** (Tier IV, Tokyo University).
+135. **Документация Google OR-Tools.** https://developers.google.com/optimization
+136. **Документация Gurobi Optimizer.** https://www.gurobi.com/documentation/
+137. **IBM ILOG CPLEX Optimization Studio** — коммерческий решатель задач математического программирования.
+138. **INFORMS Impact: O.R. & Analytics Success Stories** — разбор случая UPS ORION. https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/Optimizing-Delivery-Routes
+139. **Apollo — платформа автономного вождения с открытым исходным кодом** (Baidu). https://github.com/ApolloAuto/apollo
+140. **Autoware — платформа автономного вождения с открытым исходным кодом** (Tier IV, Токийский университет).
 
 ### Источники, добавленные при фактологической правке (декабрь 2026)
 
@@ -379,3 +380,4 @@ Waymo масштабируется медленно и методично, го�
 156. **Реестр автономных транспортных средств TxDMV (департамент транспортных средств штата Техас).** На 3 декабря 2026 года за Tesla зарегистрировано 1 958 машин: 1 224 Cybercab и 734 Model Y. Реестр фиксирует **разрешённую ёмкость в одном штате**, не работающий парк: машина на стоянке зарегистрирована так же, как возящая пассажиров. Хронология «обгона»: 10 ноября 2026 года — 1 302 у Tesla против 1 297 у Waymo; Waymo вернулась вперёд, добавив 24 машины; Tesla снова вышла вперёд 17 ноября, зарегистрировав партию из 200 Cybercab. Первый публичный снимок этого реестра в конце мая 2026 года показал у Tesla 42 машины. Своего парка Tesla не раскрывает.
 157. **Разведывательное управление Министерства обороны США — доклад «Yemen: Houthi Attacks Placing Pressure on International Trade»** (июнь 2024). Контейнерное судоходство через Красное море к середине февраля 2024 года упало примерно на 90% к уровню декабря 2023 года; измеряемая величина — проходы контейнеровозов, не тоннаж. Обход вокруг Африки: около 11 000 дополнительных морских миль, одна-две недели транзита и около 1 млн долларов топлива на рейс; военный риск в страховании дороже предвоенного примерно в одиннадцать раз. Маршруты сменили не менее 29 крупных энергетических и судоходных компаний, затронуты интересы 65 стран. Пересказ доклада с этими числами, прочитанный напрямую: https://datamarnews.com/noticias/defence-intelligence-agency-red-sea-container-shipping-down-by-90/ и https://www.portseurope.com/dia-report-about-the-red-sea-crisis/ — оба независимо называют базу «к декабрю 2023 года» и дату замера «середина февраля». Сам доклад: https://www.dia.mil/Portals/110/Images/News/Military_Powers_Publications/YEM_Houthi-Attacks-Pressuring-International-Trade.pdf
 158. **МВФ, платформа PortWatch — «Red Sea Attacks Disrupt Global Trade»** (7 марта 2024, авторы Kamali, Koepke, Sozzi, Verschuur). https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade — объём торговли через Суэцкий канал за первые два месяца 2024 года упал на 50% к тому же периоду годом ранее; через мыс Доброй Надежды вырос примерно на 74%; через Суэц в норме проходит около 15% мировой морской торговли по объёму; срок доставки вырос «на десять дней и более» в среднем. Абсолютные суточные значения того же ряда (примерно 4,0 млн метрических тонн в конце 2023 года против примерно 1,7 млн к началу 2024 года, −57,5%) прочитаны с графика PortWatch в разборе Atlas Institute [76]. **Две меры одного кризиса различаются базой:** −50% считано год к году, −57,5% — от предкризисного уровня конца 2023 года.
+159. **Starship Technologies — пресс-релиз «Starship Technologies Doubles Down on Grocery Delivery in EU and US Markets»** (4 июня 2026). Прочитан напрямую: https://www.starship.xyz/press/starship-technologies-doubles-down-on-grocery/ — дословно «will wind down its U.S. university campus operations» и «over 1,200 robots from the U.S. campuses’ fleet will be redeployed to support grocery retailers across Europe and the United States». Там же названа собственная база сравнения, на которой держится разворот: в Финляндии робот Starship выполняет примерно каждую пятую продуктовую доставку (около 20% рынка), а доставка продуктов роботом дешевле курьерской «на 3–4 доллара за доставку». Основатель и генеральный директор Ахти Хейнла о кампусах: «When we started in 2018, operating in closed, controlled environments was the right foundation» — то есть узкая контролируемая область эксплуатации названа верным основанием самой компанией, свернувшей её. Кампусный сервис доведён до конца приёмной кампании 2026/27 учебного года, не оборван. **Дата — 4 июня 2026 года:** 11 июня — дата пересказа в отраслевом издании Foodservice Director, и первая редакция главы ошибочно приписала эту дату самому пресс-релизу.

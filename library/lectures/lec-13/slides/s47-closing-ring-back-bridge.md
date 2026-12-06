@@ -3,7 +3,7 @@ id: s47
 type: hero_closing
 title: "В какой среде вы работаете — и что из этого следует?"
 source: "—"
-media: assets/screenshots/s41-noc.jpg
+media: assets/screenshots/s47-noc-batelco.jpg
 media_hero: true
 assertion: "Завтра — другая среда, своё устройство. Навык — тот же: критическое суждение по семи признакам."
 learning_goal: "Кольцевой возврат к s01 (ответ поимённо) + мост к Лекции 14 (telecom NOC)"

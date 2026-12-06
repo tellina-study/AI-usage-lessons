@@ -3,7 +3,7 @@ id: s11
 type: comparison
 title: "Порт: автоматизация упирается в трудовую политику"
 source: "Забастовки ILA — профсоюза портовых грузчиков США — 2024; оценка J.P. Morgan и Council on Foreign Relations"
-assertion: "Maasvlakte II, Long Beach LBCT, Yangshan — автоматизированы. Но забастовки ILA 2024: технология упирается в трудовую политику."
+assertion: "Maasvlakte II, Long Beach, Yangshan — автоматизированы. Но забастовки ILA 2024: технология упирается в трудовую политику."
 learning_goal: "ABB / Konecranes / ZPMC + ILA labor pushback"
 learning_outcomes: [LO1, LO2, LO7]
 chapter_ref: "§1.5 — Порт: ABB, Konecranes, ZPMC"
@@ -14,7 +14,7 @@ columns:
     head: "Автоматизировано: среда предсказуема, решение объясняется"
     items:
       - "Maasvlakte II (Роттердам) — тележки + стакинг-краны"
-      - "Long Beach LBCT (США) — полный автомат"
+      - "Long Beach (США) — полный автомат"
       - "ABB, Konecranes, ZPMC (≈70% рынка кранов)"
   right:
     head: "Что НЕ автоматизировано"

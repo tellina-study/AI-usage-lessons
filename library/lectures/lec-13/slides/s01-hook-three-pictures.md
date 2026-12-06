@@ -3,7 +3,7 @@ id: s01
 type: hero_cover
 title: "Три истории, один вопрос"
 source: "—"
-media: assets/screenshots/s01-waymo-jaguar.jpg
+media: assets/screenshots/s01-waymo-jaguar-sf-hero.jpg
 media_hero: true
 assertion: "Cruise сожгла 10 миллиардов. Waymo делает 500 000 поездок в неделю. Tesla накопила 14 ДТП за 8 месяцев. Исход решает среда, в которой система разворачивается, и дисциплина её объявленных границ."
 learning_goal: "Эмоциональный hook + центральный вопрос лекции"

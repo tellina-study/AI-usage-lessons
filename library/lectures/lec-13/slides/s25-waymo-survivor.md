@@ -2,7 +2,7 @@
 id: s25
 type: assertion_visual
 title: "Waymo — эталон выжившего среди роботакси"
-source: "Waymo press kit; подача в NHTSA 06.05.2026; waymo.com/safety/impact; звонок Alphabet 28.10.2026"
+source: "Waymo press kit; подача в NHTSA 06.05.2026; [страница воздействия Waymo](https://waymo.com/safety/impact); звонок Alphabet 28.10.2026"
 media: assets/screenshots/s25-waymo-second.jpg
 assertion: "Waymo 2026: 500 000 поездок в неделю, 3 791 машина, 15 метрополий и 6 аэропортов. HD-карта + лидар + удалённые операторы + формальное обоснование безопасности."
 learning_goal: "Расширенное вступление — классическая диспетчеризация такси — ДО Waymo как canonical survivor"

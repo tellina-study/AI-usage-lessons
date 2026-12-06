@@ -2,7 +2,7 @@
 id: s15
 type: stage_overview
 title: "UPS ORION: классика, поднятая до масштаба модели"
-source: "INFORMS (ups-orion case study); Supply Chain Dive"
+source: "[INFORMS (ups-orion case study)](https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/Optimizing-Delivery-Routes); Supply Chain Dive"
 assertion: "UPS ORION: ≈100 миллионов миль/год, $300-400 миллионов экономии/год. Это операционные исследования (OR), не глубокое обучение и не RL — заземление раздела 2."
 learning_goal: "Canonical OR success как заземление раздела — anti-hype fundamental, перенесённый на открытие раздела"
 learning_outcomes: [LO1, LO7]

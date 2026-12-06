@@ -2,7 +2,7 @@
 id: s39
 type: assertion_visual
 title: "Suez Ever Given 2021: AI не имела роли"
-source: "Wikipedia (2021 Suez Canal obstruction); CNBC ($400M/hour estimate)"
+source: "[Wikipedia (2021 Suez Canal obstruction)](https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction); CNBC ($400M/hour estimate)"
 assertion: "Suez Ever Given март 2021: 6 дней блокировки, 12 процентов мировой торговли, $9,6 миллиарда удержанных грузов. AI не имела роли — физика и лоцманство."
 learning_goal: "Ever Given case + AI не помогала + alternative is engineering"
 learning_outcomes: [LO2, LO7]

@@ -2,7 +2,7 @@
 id: s21
 type: assertion_visual
 title: "«AV решит дефицит дальнобойщиков» — ложная рамка"
-source: "Aurora — День аналитика 23.09.2026 и письма акционерам; ATA / Trucking Dive (Боб Костелло); FHWA Highway Statistics 2024, Table VM-1"
+source: "Aurora — День аналитика 23.09.2026 и письма акционерам; ATA / Trucking Dive, Боб Костелло — [MCE 2022](https://www.truckingdive.com/news/truck-driver-shortage-eases-slightly-in-2022-chief-economist-Bob-Costello-ATA-MCE-2022/634854/), [MCE 2024](https://www.truckingdive.com/news/ata-mce-2024-driver-shortage-chief-economist-bob-costello/729792/); FHWA Highway Statistics 2024, Table VM-1"
 assertion: "Возражение «счёт не сходится» неверно — на числах вендора счёт сходится на 87%. Возражать надо тремя другими способами: измеренное против обещанного, подмена предмета, недостающая база."
 learning_goal: "«AV решит дефицит дальнобойщиков» — разбор ложной рамки через три опоры, ни одна из которых не зависит от доверия к прогнозу вендора"
 learning_outcomes: [LO2]

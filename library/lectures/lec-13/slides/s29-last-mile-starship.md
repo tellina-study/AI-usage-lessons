@@ -2,7 +2,7 @@
 id: s29
 type: stage_overview
 title: "Уровень 4: Starship — последняя миля по тротуару"
-source: "Starship press kit (starship.xyz); Starship press release 11.06.2026 (уход с кампусов США); foodservicedirector.com; Robotics News"
+source: "[Starship press kit](https://starship.xyz); Starship press release 11.06.2026 (уход с кампусов США); [Foodservice Director](https://foodservicedirector.com); Robotics News"
 assertion: "Узкая пешеходная ниша — верная стратегия last-mile (Starship: 9 млн+ доставок, 2 700+ роботов, 270+ локаций в 7 странах). Но университетский кампус оказался НЕ ТОЙ узкой нишей: 11.06.2026 компания объявила уход с кампусов США в пользу доставки продуктов, переведя 1200+ роботов на новую модель [VFY-day-of: месячная cadence пресс-релиза, не годовая]."
 learning_goal: "Уровень 4 — полноценное заземление last-mile на тротуаре (решение владельца №2: Starship врозь от Zipline); доп. урок (владелец, 2026-12-05): дизайн ниши ≠ выбор конкретной ниши"
 learning_outcomes: [LO1, LO2]

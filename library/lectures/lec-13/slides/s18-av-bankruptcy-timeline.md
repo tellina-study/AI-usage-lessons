@@ -2,7 +2,7 @@
 id: s18
 type: assertion_visual
 title: "Беспилотные грузоперевозки: пять банкротств за четыре года"
-source: "CNBC (Argo); TechCrunch (Embark); SEC 13D (TuSimple)"
+source: "[CNBC (Argo)](https://www.cnbc.com/2023/03/22/how-ford-and-vws-multibillion-dollar-self-driving-car-project-failed.html); [TechCrunch (Embark)](https://techcrunch.com/2023/03/03/embark-trucks-lays-off-workers-explores-liquidation-of-self-driving-truck-assets/); [SEC 13D (TuSimple)](https://www.sec.gov/Archives/edgar/data/0001823593/000092189524002952/ex991to13d14283002_112724.pdf)"
 assertion: "За 4 года: Starsky 2020, Argo Oct 2022, Embark Mar 2023, Waymo Via 2023, TuSimple Jan 2024. Серия катастроф для AV-trucking."
 learning_goal: "AV-bankruptcy timeline — 5 точек на одной линии"
 learning_outcomes: [LO2]

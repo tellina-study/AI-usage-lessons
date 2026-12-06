@@ -2,7 +2,7 @@
 id: s31
 type: assertion_visual
 title: "Cruise: событие — от инцидента до отзыва лицензии"
-source: "CNBC (Cruise exit); NPR (GM retreats)"
+source: "[CNBC (Cruise exit)](https://www.cnbc.com/2024/12/15/end-of-gm-cruise-driverless-robotaxi.html); [NPR (GM retreats)](https://www.npr.org/2024/12/11/g-s1-37700/gm-to-retreat-from-robotaxis-and-stop-funding-its-cruise-autonomous-vehicle-unit)"
 assertion: "2 октября 2023, Сан-Франциско: Cruise robotaxi протянул пострадавшую пешеходку ≈20 футов вместо остановки. 24 октября — DMV отзывает лицензию не за инцидент, а за coverup."
 learning_goal: "Cruise SPLIT #1 — кадр-событие (timeline.py), framing «centerpiece раздела» снят"
 learning_outcomes: [LO2, LO7]

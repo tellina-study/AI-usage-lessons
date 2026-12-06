@@ -2,7 +2,7 @@
 id: s34
 type: assertion_visual
 title: "Tesla Autopilot: 54 подтверждённых смерти NHTSA"
-source: "NHTSA EA22002; Wikipedia (Tesla Autopilot crashes)"
+source: "[NHTSA EA22002](https://static.nhtsa.gov/odi/inv/2022/INCR-EA22002-14496.pdf); [Wikipedia (Tesla Autopilot crashes)](https://en.wikipedia.org/wiki/List_of_Tesla_Autopilot_crashes)"
 assertion: "NHTSA SGO октябрь 2025: 65 сообщений, 54 подтверждённых смертельных случая. EA22002 идентифицировало 13 fatal crashes с foreseeable misuse."
 learning_goal: "Tesla Autopilot fatalities + naming-driven over-reliance lesson"
 learning_outcomes: [LO2, LO7]

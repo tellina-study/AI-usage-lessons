@@ -2,7 +2,7 @@
 id: s38
 type: assertion_visual
 title: "Хуситы в Красном море: ML слеп по определению"
-source: "Atlas Institute; J.P. Morgan (Red Sea impact estimate)"
+source: "[Atlas Institute](https://atlasinstitute.org/the-red-sea-shipping-crisis-2024-2025-houthi-attacks-and-global-trade-disruption/); [J.P. Morgan (Red Sea impact estimate)](https://www.jpmorgan.com/insights/global-research/supply-chain/red-sea-shipping)"
 assertion: "Хуситы, Красное море, конец 2023 года. За 2 месяца контейнерный трафик упал на 90 процентов. Это область, в которой ML слеп по определению."
 learning_goal: "Houthi crisis + Cape of Good Hope rerouting + ML out-of-distribution"
 learning_outcomes: [LO2, LO7]

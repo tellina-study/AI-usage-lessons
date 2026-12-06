@@ -2,7 +2,7 @@
 id: s41
 type: assertion_visual
 title: "Дефицит дальнобойщиков: структурная проблема, не технологическая"
-source: "ATA driver shortage report; Trucking Dive"
+source: "ATA driver shortage report; [Trucking Dive](https://www.truckingdive.com/news/truck-driver-shortage-eases-slightly-in-2022-chief-economist-Bob-Costello-ATA-MCE-2022/634854/)"
 assertion: "Дефицит дальнобойщиков в США — структурная проблема, не технологическая. Решается политикой, переподготовкой, визами и условиями труда — не AV-развёртываниями."
 learning_goal: "Структурная трудовая проблема НЕ решается автономным транспортом — та же цифра ATA, новые корневые причины и решения (не повтор содержания раздела 2)"
 learning_outcomes: [LO2, LO7]

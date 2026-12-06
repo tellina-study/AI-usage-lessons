@@ -2,7 +2,7 @@
 id: s33
 type: assertion_visual
 title: "Uber в Темпе, 2018: 5,6 секунды, которые решили всё"
-source: "NTSB HAR-19/03; Wikipedia (Elaine Herzberg)"
+source: "[NTSB HAR-19/03](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf); [Wikipedia (Elaine Herzberg)](https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg)"
 assertion: "18 марта 2018, Tempe, Arizona. Камера увидела пешехода за 5,6 секунды до удара — но классификатор не признал её пешеходом, а заводской AEB был отключён намеренно."
 learning_goal: "Слом ритма — начать с конца (число, не хронология), инверсия figure.py"
 learning_outcomes: [LO2, LO7]

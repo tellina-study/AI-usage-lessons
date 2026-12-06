@@ -2,7 +2,7 @@
 id: s22
 type: assertion_visual
 title: "Старски — первый, кто публично признал разрыв"
-source: "Seltz-Axmacher, Medium essay «The end of Starsky Robotics», март 2020"
+source: "[Seltz-Axmacher, Medium essay «The end of Starsky Robotics», март 2020](https://medium.com/starsky-robotics-blog/the-end-of-starsky-robotics-acb8a6a8a5f5)"
 assertion: "«Это не настоящий искусственный интеллект уровня C-3PO — это изощрённый инструмент сопоставления шаблонов» — Стефан Зельц-Аксмахер, март 2020."
 learning_goal: "Honest first-person post-mortem + утверждение о природе механизма"
 learning_outcomes: [LO2]

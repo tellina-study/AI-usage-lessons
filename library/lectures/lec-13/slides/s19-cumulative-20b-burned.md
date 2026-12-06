@@ -2,7 +2,7 @@
 id: s19
 type: assertion_visual
 title: "Совокупно: свыше $20 миллиардов сожжено на не выживших"
-source: "Синтез по компаниям раздела (CNBC, TechCrunch, SEC 13D)"
+source: "Синтез по компаниям раздела ([CNBC](https://www.cnbc.com/2023/03/22/how-ford-and-vws-multibillion-dollar-self-driving-car-project-failed.html), [TechCrunch](https://techcrunch.com/2023/03/03/embark-trucks-lays-off-workers-explores-liquidation-of-self-driving-truck-assets/), [SEC 13D](https://www.sec.gov/Archives/edgar/data/0001823593/000092189524002952/ex991to13d14283002_112724.pdf))"
 assertion: "Более 20 миллиардов долларов сожжено только на не выживших в autonomous trucking + robotaxi 2017-2024."
 learning_goal: "Cumulative damage chart + контраст с Lec-11 95% pilot purgatory"
 learning_outcomes: [LO2]

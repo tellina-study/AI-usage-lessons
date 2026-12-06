@@ -1,0 +1,168 @@
+{
+  "probe-gemini3pro": {
+    "kind": "probe",
+    "cost": 0.1364
+  },
+  "probe-gemini31flash": {
+    "kind": "probe",
+    "cost": 0.067208
+  },
+  "probe-gpt54img2": {
+    "kind": "probe",
+    "cost": 0.007038
+  },
+  "mascot-reference": {
+    "kind": "generate",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067276,
+    "wall_s": 7.76,
+    "output_file": "raw/mascot-reference.png"
+  },
+  "s1-cover-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13916,
+    "wall_s": 20.61,
+    "output_file": "raw/s1-cover-gemini3pro.png"
+  },
+  "s1-cover-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067806,
+    "wall_s": 10.29,
+    "output_file": "raw/s1-cover-gemini31flash.png"
+  },
+  "s1-cover-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.013126,
+    "wall_s": 10.56,
+    "output_file": "raw/s1-cover-gpt54img2.png"
+  },
+  "s2-newsletter-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13944,
+    "wall_s": 18.2,
+    "output_file": "raw/s2-newsletter-gemini3pro.png"
+  },
+  "s2-newsletter-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067801,
+    "wall_s": 10.28,
+    "output_file": "raw/s2-newsletter-gemini31flash.png"
+  },
+  "s2-newsletter-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.017538,
+    "wall_s": 13.82,
+    "output_file": "raw/s2-newsletter-gpt54img2.png"
+  },
+  "s3-sticker-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13856,
+    "wall_s": 17.35,
+    "output_file": "raw/s3-sticker-gemini3pro.png"
+  },
+  "s3-sticker-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067794,
+    "wall_s": 9.09,
+    "output_file": "raw/s3-sticker-gemini31flash.png"
+  },
+  "s3-sticker-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.012918,
+    "wall_s": 11.41,
+    "output_file": "raw/s3-sticker-gpt54img2.png"
+  },
+  "s4-presentation-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13867,
+    "wall_s": 18.87,
+    "output_file": "raw/s4-presentation-gemini3pro.png"
+  },
+  "s4-presentation-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0678065,
+    "wall_s": 10.16,
+    "output_file": "raw/s4-presentation-gemini31flash.png"
+  },
+  "s4-presentation-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.013142,
+    "wall_s": 9.09,
+    "output_file": "raw/s4-presentation-gpt54img2.png"
+  },
+  "s5-faq-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.138848,
+    "wall_s": 18.29,
+    "output_file": "raw/s5-faq-gemini3pro.png"
+  },
+  "s5-faq-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067809,
+    "wall_s": 8.23,
+    "output_file": "raw/s5-faq-gemini31flash.png"
+  },
+  "s5-faq-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.01319,
+    "wall_s": 12.41,
+    "output_file": "raw/s5-faq-gpt54img2.png"
+  },
+  "s6-merch-mug-gemini3pro": {
+    "kind": "edit",
+    "model": "google/gemini-3-pro-image",
+    "cost": 0.13895,
+    "wall_s": 18.27,
+    "output_file": "raw/s6-merch-mug-gemini3pro.png"
+  },
+  "s6-merch-mug-gemini31flash": {
+    "kind": "edit",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0678135,
+    "wall_s": 8.52,
+    "output_file": "raw/s6-merch-mug-gemini31flash.png"
+  },
+  "s6-merch-mug-gpt54img2": {
+    "kind": "edit",
+    "model": "openai/gpt-5.4-image-2",
+    "cost": 0.016262,
+    "wall_s": 12.74,
+    "output_file": "raw/s6-merch-mug-gpt54img2.png"
+  },
+  "distractor-a": {
+    "kind": "generate",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0672335,
+    "wall_s": 8.55,
+    "output_file": "raw/distractor-a.png"
+  },
+  "distractor-b": {
+    "kind": "generate",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.067234,
+    "wall_s": 8.53,
+    "output_file": "raw/distractor-b.png"
+  },
+  "distractor-c": {
+    "kind": "generate",
+    "model": "google/gemini-3.1-flash-image",
+    "cost": 0.0672385,
+    "wall_s": 8.51,
+    "output_file": "raw/distractor-c.png"
+  }
+}

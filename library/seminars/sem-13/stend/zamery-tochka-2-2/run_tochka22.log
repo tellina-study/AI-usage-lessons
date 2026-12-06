@@ -1,0 +1,47 @@
+=== gen:mascot-reference === (текущий расход $0.2106)
+  wall_s=7.76 cost=0.067276 -> mascot-reference.png
+=== s1-cover-gemini3pro === (текущий расход $0.2779)
+  wall_s=20.61 cost=0.13916 -> s1-cover-gemini3pro.png
+=== s1-cover-gemini31flash === (текущий расход $0.4171)
+  wall_s=10.29 cost=0.067806 -> s1-cover-gemini31flash.png
+=== s1-cover-gpt54img2 === (текущий расход $0.4849)
+  wall_s=10.56 cost=0.013126 -> s1-cover-gpt54img2.png
+=== s2-newsletter-gemini3pro === (текущий расход $0.4980)
+  wall_s=18.2 cost=0.13944 -> s2-newsletter-gemini3pro.png
+=== s2-newsletter-gemini31flash === (текущий расход $0.6375)
+  wall_s=10.28 cost=0.067801 -> s2-newsletter-gemini31flash.png
+=== s2-newsletter-gpt54img2 === (текущий расход $0.7053)
+  wall_s=13.82 cost=0.017538 -> s2-newsletter-gpt54img2.png
+=== s3-sticker-gemini3pro === (текущий расход $0.7228)
+  wall_s=17.35 cost=0.13856 -> s3-sticker-gemini3pro.png
+=== s3-sticker-gemini31flash === (текущий расход $0.8614)
+  wall_s=9.09 cost=0.067794 -> s3-sticker-gemini31flash.png
+=== s3-sticker-gpt54img2 === (текущий расход $0.9291)
+  wall_s=11.41 cost=0.012918 -> s3-sticker-gpt54img2.png
+=== s4-presentation-gemini3pro === (текущий расход $0.9421)
+  wall_s=18.87 cost=0.13867 -> s4-presentation-gemini3pro.png
+=== s4-presentation-gemini31flash === (текущий расход $1.0807)
+  wall_s=10.16 cost=0.0678065 -> s4-presentation-gemini31flash.png
+=== s4-presentation-gpt54img2 === (текущий расход $1.1485)
+  wall_s=9.09 cost=0.013142 -> s4-presentation-gpt54img2.png
+=== s5-faq-gemini3pro === (текущий расход $1.1617)
+  wall_s=18.29 cost=0.138848 -> s5-faq-gemini3pro.png
+=== s5-faq-gemini31flash === (текущий расход $1.3005)
+  wall_s=8.23 cost=0.067809 -> s5-faq-gemini31flash.png
+=== s5-faq-gpt54img2 === (текущий расход $1.3683)
+  wall_s=12.41 cost=0.01319 -> s5-faq-gpt54img2.png
+=== s6-merch-mug-gemini3pro === (текущий расход $1.3815)
+  wall_s=18.27 cost=0.13895 -> s6-merch-mug-gemini3pro.png
+=== s6-merch-mug-gemini31flash === (текущий расход $1.5205)
+  wall_s=8.52 cost=0.0678135 -> s6-merch-mug-gemini31flash.png
+=== s6-merch-mug-gpt54img2 === (текущий расход $1.5883)
+  wall_s=12.74 cost=0.016262 -> s6-merch-mug-gpt54img2.png
+=== gen:distractor-a === (текущий расход $1.6046)
+  wall_s=8.55 cost=0.0672335 -> distractor-a.png
+=== gen:distractor-b === (текущий расход $1.6718)
+  wall_s=8.53 cost=0.067234 -> distractor-b.png
+=== gen:distractor-c === (текущий расход $1.7390)
+  wall_s=8.51 cost=0.0672385 -> distractor-c.png
+
+Готово: 25 оплаченных вызовов (включая 3 probe), суммарный расход $1.8063 (потолок $2.2)
+/home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt22-issledovanie-df3380f0/library/seminars/sem-13/stend/zamery-tochka-2-2/raw/results_tochka22.json — полный лог; картинки — /home/harness/harness-control-data/accounts/256/claude-code-maxim-levko-1be11ee3/harness-projects/256/.worktrees/folder-288/sem13-pt22-issledovanie-df3380f0/library/seminars/sem-13/stend/zamery-tochka-2-2/raw/*.png

@@ -9,6 +9,13 @@ learning_outcomes: [LO1, LO7]
 chapter_ref: "§2.5 — UPS ORION: операционные исследования как альтернатива ML-маршрутизации"
 failure_bucket: strict_in
 media: assets/screenshots/s16-ups-delivery-truck.jpg
+ikonki:
+  mode: row
+  rows:
+    - items:
+        - {icon: "git-branch", text: "Точный метод: ветви и границы"}
+        - {icon: "map", text: "Эвристики: экономия и локальный поиск"}
+        - {icon: "settings", text: "Решатели Gurobi, CPLEX, OR-Tools"}
 scheme:
   arrows: true
   rows:

@@ -10,7 +10,7 @@ chapter_ref: "§3.8 — закрытие раздела 3"
 failure_bucket: strict_in
 scheme:
   kind: lestnitsa
-  direction: "вверх"
+  direction: "вниз"
   axis: "структурированность среды"
   caption: "Уровни 1-3 закрыты, уровень 4 (последняя миля) — узкая ниша намеренно, отмечен отдельно, не ступенью лестницы."
   rows:

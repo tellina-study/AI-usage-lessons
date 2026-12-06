@@ -1,6 +1,6 @@
 ---
 lecture: 13
-title: "AI в логистике и транспорте"
+title: "ИИ в логистике и транспорте"
 module: 3
 duration_min: 90
 learning_outcomes: [LO1, LO2, LO7]
@@ -19,7 +19,7 @@ estimated_chapter_words: 30000
 references_count_target: 90
 ---
 
-# Lecture 13: AI в логистике и транспорте
+# Лекция 13. ИИ в логистике и транспорте
 
 ## Topics Covered
 

@@ -107,7 +107,23 @@ FOOT_PT, FOOT_LS = 15.0, 1.12
 FOOT_GAP = 0.12
 MEDIA_W = 4.30
 MEDIA_H_CAP = 3.40
+# Точечный потолок высоты БОКОВОГО снимка на отдельный кадр — тот же приём,
+# что `build_lec11.MEDIA_H_CAP_OVERRIDE` (:165, там `s31`: тёмное мелкое
+# фото на умолчательном потолке 3,40" подняли до 5,2" точечно). Пуст: ни
+# одному кадру этой деки такой правки пока не требуется — слот заведён
+# ЗАРАНЕЕ, чтобы расстановщику фото не пришлось лезть в раскладку.
+MEDIA_H_CAP_OVERRIDE = {}
 COL_GAP = 0.34
+# Полоса 2-3 фото в ряд (`photos:`) — высота слота и точечные её правки,
+# `build_lec11` (:166 `PHOTO_STRIP_H_OVERRIDE`, там `s37` делит кадр с
+# `polosy:` и получает 1,1" вместо 1,85").
+PHOTO_STRIP_H = 1.85
+PHOTO_STRIP_H_OVERRIDE = {}
+# Слот снимка раздела на дивайдере — ФИКСИРОВАННЫЙ, не по остатку высоты:
+# `build_lec09.DIVIDER_IMG_W/H` (:159). Текст дивайдера короткий, подбирать
+# слот по остатку тут нечего.
+DIVIDER_IMG_W, DIVIDER_IMG_H = 4.60, 3.60
+DIVIDER_IMG_Y = 0.95
 GAP = 0.10
 HERO_TOP = 0.10
 BODY_PT = 15.0
@@ -174,6 +190,49 @@ def resolve_media(meta, sid):
             meta["media"] = str(p)
             break
     return media.media_path(meta, LEC_ROOT, "")
+
+
+def photos_of(sl):
+    """`photos: [{media, caption}]` — полоса 2-3 фото в ряд, у каждого своя
+    однострочная подпись-вывод под ним (`media.photo_strip`; ширину на
+    число фото делит само ядро). Разбор фронтматтера ЛОКАЛЬНЫЙ — порт
+    `build_lec11.content` (:1114-1122): ядро путей не разрешает, конвенция
+    пути у каждой деки своя, и разрешает её `resolve_media` выше.
+
+    Подпись здесь — часть формы (вывод под кадром, образец Л10 s20), а не
+    атрибуция источника: источники фотографий на слайде не подписывают
+    (решение О17/О18, см. `check_side_caption`)."""
+    raw = sl.meta.get("photos")
+    if not isinstance(raw, list) or not raw:
+        return None
+    out = []
+    for item in raw:
+        if isinstance(item, dict):
+            out.append({"media": resolve_media(
+                {"media": item.get("media")}, sl.sid),
+                "caption": str(item.get("caption") or "")})
+        else:
+            out.append({"media": resolve_media({"media": item}, sl.sid),
+                        "caption": ""})
+    if len(out) > 3:
+        report.warn(f"[кадр] {sl.sid}: в полосе {len(out)} фото — в ряд "
+                    f"читаются 2-3, дальше каждый кадр уходит в миниатюру")
+    return out
+
+
+def check_side_caption(sl):
+    """БОКОВОЙ (не-hero) снимок на кадре НЕ подписывается: «источники
+    фотографий на слайде не подписывать» — решение владельца О17/О18,
+    зафиксированное в docstring `build_lec09.footer` (:527). Атрибуция
+    такого снимка живёт в заметках лектора и в `.url` рядом с файлом.
+
+    Поле, объявленное автором и молча выброшенное сборкой, хуже отказа —
+    поэтому сторож называет его вслух. Тег `[кадр]` не блокирующий: это
+    замечание о лишнем поле, а не физический предел кадра."""
+    if str(sl.meta.get("media_caption") or "").strip():
+        report.warn(f"[кадр] {sl.sid}: `media_caption` при боковом снимке "
+                    f"не рисуется — источники фотографий на слайде не "
+                    f"подписывают (О17/О18); перенести в заметки и `.url`")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -488,6 +547,13 @@ def _divider_content_height(sl, bb, body_w):
 
 
 def divider(p, sl, root):
+    """Дивайдер раздела. Снимок раздела (`media:`; `media_hero` на
+    дивайдерах этой деки не объявляется) встаёт боковой колонкой справа в
+    ФИКСИРОВАННЫЙ слот `DIVIDER_IMG_W×H` на `DIVIDER_IMG_Y` — порт
+    `build_lec09.divider` (:698-705 раскладка, :734-735 рисование). Текст
+    дивайдера сужается на ширину коробки снимка, и сухой прогон высоты
+    (`_divider_content_height`) обязан считать УЖЕ СУЖЕННУЮ колонку —
+    иначе вертикальное центрирование меряет не ту ширину."""
     s = prims.blank(p)
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
     prims.rect(s, 0, 0, 0.17, SLIDE_H, MID, count="полоса")
@@ -495,9 +561,26 @@ def divider(p, sl, root):
     bb = body_bot(sl)
     body_x = MX + 0.22
     body_w = FULL_W - 0.22
-    content_bottom_dry = _divider_content_height(sl, bb, body_w)
-    slack = max(0.0, bb - content_bottom_dry)
-    y = 0.70 + slack * 0.38
+    img = resolve_media(sl.meta, sl.sid)
+    img_box = None
+    if img:
+        check_side_caption(sl)
+        mw, mh = media.media_box_size(media.img_ar(img, sl.sid),
+                                      DIVIDER_IMG_W, DIVIDER_IMG_H)
+        body_w = FULL_W - 0.22 - mw - COL_GAP
+        img_box = (body_x + body_w + COL_GAP, DIVIDER_IMG_Y, mw, mh)
+    if img_box:
+        # Рядом со снимком текст НЕ центрируется вертикально: центрирование
+        # заведено для дивайдера БЕЗ иллюстрации (пустые нижние 50-65%
+        # кадра — см. `_divider_content_height`), а рядом со снимком оно
+        # разводит две колонки по вертикали — верх текстовой пустует, пока
+        # фото уже началось (видно на первом же снимке k-06). Тот же пин,
+        # что у `build_lec09.divider`: текст от 1,05" при снимке от 0,95".
+        y = DIVIDER_IMG_Y + 0.10
+    else:
+        content_bottom_dry = _divider_content_height(sl, bb, body_w)
+        slack = max(0.0, bb - content_bottom_dry)
+        y = 0.70 + slack * 0.38
     if sl.title:
         sz = metrics.fit_size(sl.title, body_w, 1.05, hi=30.0, lo=20.0,
                               floor=16.0, bold=True, ls=1.10,
@@ -544,6 +627,8 @@ def divider(p, sl, root):
                         f"подвала — {content_bottom:.2f}\" при пределе "
                         f"{bb:.2f}\"")
             break
+    if img_box:
+        media.draw_media(s, sl.sid, img, *img_box)
     footer(s, sl)
     return s
 
@@ -582,26 +667,58 @@ def stage_overview(p, sl, root):
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
     check_prims(sl, "stage_overview",
                allow=("scheme", "ikonki", "itog", "blocks"))
-    y = heading(s, sl)
     bb = body_bot(sl)
+    pl = plates.plates_of(sl, PLATES)
+    it = itog.itog_of(sl, st=ITOG)
+    it_h = itog.itog_h(it, FULL_W, ITOG) if it else 0.0
+    pl_h = plates.plates_h(pl, FULL_W, PLATES) if pl else 0.0
+    # НИЗ кадра — полоса плашек и золотая полоса решения стадии — остаётся
+    # на полную ширину (та же причина, что в `content`: длинные value/note
+    # в суженную колонку не укладываются), поэтому его высота считается
+    # ПЕРВОЙ и задаёт потолок снимку.
+    low_h = pl_h + (GAP if pl else 0.0) + it_h + (GAP if it else 0.0)
+    col_w, img_box, img_bot = FULL_W, None, 0.0
+    img = resolve_media(sl.meta, sl.sid)
+    if img:
+        # Колонка снимка стоит от самого ЗАГОЛОВКА (`TITLE_Y`), а не от
+        # верха тела: тот же приём, что у `build_lec09.divider` — там
+        # снимок тоже начинается выше тела. Замер s29 (Starship): от верха
+        # тела снимку оставалось 1,01", от заголовка — 3,06", то есть
+        # разница между миниатюрой и настоящей иллюстрацией. Сужается при
+        # этом заголовок + строка-определение + схема + иконко-карточки
+        # (`ikonki_h` от ширины колонки НЕ зависит — замерено: 0,90" и на
+        # 12,23", и на 7,59").
+        check_side_caption(sl)
+        h_avail = bb - low_h - TITLE_Y
+        if h_avail >= 0.6:
+            mw, mh = media.media_box_size(
+                media.img_ar(img, sl.sid), sl.media_w or MEDIA_W,
+                min(MEDIA_H_CAP_OVERRIDE.get(sl.sid, MEDIA_H_CAP), h_avail))
+            col_w = FULL_W - mw - COL_GAP
+            img_box = (MX + col_w + COL_GAP, TITLE_Y, mw, mh)
+            img_bot = TITLE_Y + mh
+        else:
+            # Честный отказ вместо снимка поверх плашек — тот же договор,
+            # что у «места не осталось» в `content`.
+            report.warn(f"[кадр] {sl.sid}: фото не рисуется — низ кадра "
+                        f"(плашки + решение стадии) оставил {h_avail:.2f}\" "
+                        f"вместо нужных 0.6\"+")
+    y = heading(s, sl, width=col_w)
     caps = [t for k, t in slidefile.body_blocks(sl) if k == "cap"]
     if caps:
-        ch = metrics.est_h(caps[0], 16.0, FULL_W, 1.22, italic=True)
-        prims.text_box(s, MX, y, FULL_W, ch, caps[0], size=16.0, italic=True,
+        ch = metrics.est_h(caps[0], 16.0, col_w, 1.22, italic=True)
+        prims.text_box(s, MX, y, col_w, ch, caps[0], size=16.0, italic=True,
                        color=LIGHT, ls=1.22, tag=f"{sl.sid}/определение")
         y += ch + GAP
     sch = scheme.scheme_of(sl, SCHEME)
     if sch:
-        scheme.check_scheme(sl.sid, sch, FULL_W, SCHEME)
-        y += scheme.draw_scheme(s, sl.sid, sch, MX, y, FULL_W, SCHEME) + GAP
-    pl = plates.plates_of(sl, PLATES)
-    it = itog.itog_of(sl, st=ITOG)
-    it_h = itog.itog_h(it, FULL_W, ITOG) if it else 0.0
+        scheme.check_scheme(sl.sid, sch, col_w, SCHEME)
+        y += scheme.draw_scheme(s, sl.sid, sch, MX, y, col_w, SCHEME) + GAP
     ik = ikonki.ikonki_of(sl)
     if ik:
-        ik_h = ikonki.ikonki_h(ik, FULL_W)
+        ik_h = ikonki.ikonki_h(ik, col_w)
         avail = bb - y - (it_h + GAP if it else 0) - (
-            (plates.plates_h(pl, FULL_W, PLATES) + GAP) if pl else 0)
+            (pl_h + GAP) if pl else 0)
         if ik_h > avail + 0.02:
             report.warn(
                 f"[иконки] {sl.sid}: карточки просят {ik_h:.2f}\" при "
@@ -615,10 +732,14 @@ def stage_overview(p, sl, root):
             # эмпирически так читается как одна группа «определение + как»,
             # а не два далёких острова.
             y += extra * 0.42
-        ikonki.draw_ikonki(s, IKON_DIR, ik, MX, y, FULL_W, tag=sl.sid)
+        ikonki.draw_ikonki(s, IKON_DIR, ik, MX, y, col_w, tag=sl.sid)
         y += ik_h + GAP
     else:
         report.warn(f"[иконки] {sl.sid}: обзорный кадр стадии без `ikonki`")
+    # Низ кадра (полная ширина) обязан начаться ПОД снимком, иначе плашки
+    # лезут в его колонку. Коробка снимка посчитана так, что `img_bot`
+    # никогда не ниже `bb - low_h`, — плашкам места хватает по построению.
+    y = max(y, img_bot + GAP if img_box else y)
     if pl:
         pst = plates.DEFAULT if False else PLATES
         y += plates.draw_plates(s, sl.sid, pl, MX, y, FULL_W, pst) + GAP
@@ -630,6 +751,8 @@ def stage_overview(p, sl, root):
         report.GOLD_SEEN.add(sl.sid)
     else:
         report.warn(f"[итог] {sl.sid}: обзорный кадр стадии без `itog`")
+    if img_box:
+        media.draw_media(s, sl.sid, img, *img_box)
     gold_tick(s, sl.sid, MX, sl.tick_y or (TITLE_Y + 0.98))
     footer(s, sl)
     return s
@@ -654,7 +777,16 @@ def keystone_gap_box(s, sid, text, x, y, w):
 def content(p, sl, root):
     """Содержательный кадр: заголовок · плашки · число · схема · таймлайн
     · полосы · пиктограммы · иконки · столбцы/таблица · строчные блоки ·
-    тело · itog · подвал."""
+    тело · БОКОВОЙ СНИМОК · полоса фото · itog · подвал.
+
+    СНИМОК. `media_hero: true` — крупный кадр-свидетельство (сам снимок и
+    есть утверждение кадра, §5.9). Без него `media:` — боковая колонка
+    справа, `media_2:` — второй снимок стопкой под первым, `photos:` —
+    полоса 2-3 фото в ряд под телом. Боковая колонка считается ПОСЛЕ
+    тяжёлых форм: формы остаются на ПОЛНУЮ ширину кадра, сужается только
+    тело — причина названа в docstring `build_lec11.content` прямо
+    («разборы с длинными value/note не укладываются в суженную боковым
+    снимком колонку»), приём оттуда же (:1318-1360, :1459-1461)."""
     s = prims.blank(p)
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
     kind = str(sl.meta.get("type") or "assertion_visual")
@@ -664,7 +796,16 @@ def content(p, sl, root):
     bb = body_bot(sl)
     it = itog.itog_of(sl, st=ITOG) if is_content else None
     it_h = itog.itog_h(it, FULL_W, ITOG) if it else 0.0
-    bb2 = bb - it_h - (GAP if it else 0.0)
+    # `photos:` — полоса 2-3 фото в ряд, резервируется ПЕРВОЙ (до hero и
+    # до боковой колонки), тем же ходом, что `itog`, и стоит НАД ним:
+    # решение стадии ближе к подвалу, полоса фото выше. Порт
+    # `build_lec11.content` (:1105-1122).
+    photos = photos_of(sl) if is_content else None
+    strip_h = (PHOTO_STRIP_H_OVERRIDE.get(sl.sid, PHOTO_STRIP_H)
+               if photos else 0.0)
+    itog_y = bb - it_h
+    photo_strip_y = itog_y - strip_h - (GAP if photos and it else 0.0)
+    bb2 = photo_strip_y - (GAP if photos or it else 0.0)
 
     img = resolve_media(sl.meta, sl.sid)
     hero = img is not None and bool(sl.meta.get("media_hero"))
@@ -778,26 +919,75 @@ def content(p, sl, root):
         tables.draw_table(s, MX, y, tbl, size, body_w_top, tag)
         y += th + GAP
 
+    # ── БОКОВАЯ КОЛОННА СО СНИМКОМ (не-hero) ────────────────────────
+    # Считается здесь, а не наверху кадра: тяжёлые формы выше рисуются на
+    # `body_w_top` (полная ширина), снимок же сужает только ТЕЛО — приём
+    # `build_lec11.content` (:1318-1360), и причина названа в его
+    # docstring. Порядок ветвей оттуда же: пара снимков стопкой · один
+    # снимок · честный отказ, когда формы выше места не оставили.
+    body_w, draw_img, draw_img2 = body_w_top, None, None
+    img2 = (resolve_media({"media": sl.meta.get("media_2")}, sl.sid)
+            if not hero and img and sl.meta.get("media_2") else None)
+    h_cap = MEDIA_H_CAP_OVERRIDE.get(sl.sid, MEDIA_H_CAP)
+    if not hero and img:
+        check_side_caption(sl)
+    if not hero and img and img2 and (col_bot - y) >= 1.2:
+        # Два снимка стопкой друг над другом в ОДНОЙ боковой колонке
+        # (`build_lec11.content:1326-1334`): высота колонки делится
+        # пополам, ширина колонки — по более широкой из двух коробок,
+        # чтобы тело сужалось один раз на обе.
+        mw_slot = sl.media_w or MEDIA_W
+        half_h = min(h_cap, col_bot - y) / 2 - COL_GAP / 2
+        mw1, mh1 = media.media_box_size(media.img_ar(img, sl.sid),
+                                        mw_slot, half_h)
+        mw2, mh2 = media.media_box_size(media.img_ar(img2, sl.sid),
+                                        mw_slot, half_h)
+        mw_col = max(mw1, mw2)
+        body_w = body_w_top - mw_col - COL_GAP
+        draw_img = (MX + body_w + COL_GAP, y, mw1, mh1)
+        draw_img2 = (MX + body_w + COL_GAP, y + mh1 + COL_GAP, mw2, mh2)
+    elif not hero and img and (col_bot - y) >= 0.6:
+        mw, mh = media.media_box_size(media.img_ar(img, sl.sid),
+                                      sl.media_w or MEDIA_W,
+                                      min(h_cap, col_bot - y))
+        body_w = body_w_top - mw - COL_GAP
+        draw_img = (MX + body_w + COL_GAP, y, mw, mh)
+    elif not hero and img:
+        # Места под снимок не осталось — он НЕ рисуется вовсе, тем же
+        # договором, что «файла нет». Визуальный осмотр Л11 поймал на s32
+        # обратное поведение: путь считал коробку по ШИРИНЕ, игнорируя
+        # ушедшую в минус высоту, и кадр печатал фото ПОВЕРХ подвала.
+        report.warn(f"[кадр] {sl.sid}: фото не рисуется — формы выше "
+                    f"оставили {col_bot - y:.2f}\" вместо нужных 0.6\"+")
+
     if not body_drawn:
         runs = body_runs(sl, {"head": 18.0, "cap": 15.0, "bullet": 15.0,
                               "para": 15.0})
         if runs:
             avail = col_bot - y
             if avail > 0.35:
-                metrics.fit_runs(runs, body_w_top - 0.08, avail, ls=1.26,
+                metrics.fit_runs(runs, body_w - 0.08, avail, ls=1.26,
                                  tag=f"{sl.sid}/тело", proj_base=BODY_PT)
                 floor.check_runs(runs, f"{sl.sid}/тело")
-                h_text = min(avail, metrics.runs_h(runs, body_w_top - 0.08, 1.26))
-                prims.text_runs(s, MX + 0.04, y, body_w_top - 0.08, h_text,
+                h_text = min(avail, metrics.runs_h(runs, body_w - 0.08, 1.26))
+                prims.text_runs(s, MX + 0.04, y, body_w - 0.08, h_text,
                                 runs, ls=1.26, tag=f"{sl.sid}/тело")
                 y += h_text + GAP
             else:
                 report.warn(f"[высота] {sl.sid}/тело: места не осталось "
                             f"({avail:.2f}\")")
 
+    if draw_img:
+        media.draw_media(s, sl.sid, img, *draw_img)
+    if draw_img2:
+        media.draw_media(s, sl.sid, img2, *draw_img2)
+    if photos:
+        media.photo_strip(s, sl.sid, photos, MX, photo_strip_y, FULL_W,
+                          strip_h, tag=f"{sl.sid}/фото-полоса")
+
     if it:
         itog.check_itog(sl.sid, it, FULL_W, ITOG)
-        iy = bb - it_h
+        iy = itog_y
         itog.draw_itog(s, sl.sid, it, MX, iy, FULL_W, ITOG,
                        tag=f"{sl.sid}/итог")
         report.GOLD_SEEN.add(sl.sid)

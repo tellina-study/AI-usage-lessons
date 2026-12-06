@@ -78,10 +78,10 @@ LEC_ROOT = HERE.parent                                # .../lec-13
 REPO_ROOT = HERE.parents[3]                           # корень репозитория
 sys.path.insert(0, str(REPO_ROOT / "tools" / "presentation-build"))
 
-from deckkit import (axis, columns, figure, floor, ikonki, itog, ladder,  # noqa: E402
-                     markup, media, metrics, piktogrammy, plates, polosy,
-                     prims, report, rowblocks, scheme, slidefile, tables,
-                     timeline)
+from deckkit import (arhitektura, axis, columns, figure, floor,  # noqa: E402
+                     ikonki, itog, ladder, markup, media, metrics,
+                     piktogrammy, plates, polosy, prims, report, rowblocks,
+                     scheme, slidefile, tables, timeline)
 from deckkit import render as rnd                     # noqa: E402
 from deckkit.theme import (DEEP, GOLD, LIGHT, MID, SURFACE, TEAL,  # noqa: E402
                            WHITE, SLIDE_H, SLIDE_W)
@@ -214,6 +214,43 @@ PIKTO = piktogrammy.PiktoStyle(leg_txt_pt=15.0)
 
 AXIS = replace(axis.DEFAULT, lab_pt=15.0, unit_pt=15.0, cap_pt=15.0,
               end_pt=15.0)
+
+# `arhitektura:` — УСТРОЙСТВО (из чего состоит, что делает каждая часть,
+# где узкое место), в отличие от `scheme:`, которая утверждает ПОРЯДОК.
+# Ядро формы общее (`deckkit/arhitektura.py`), здесь только пол кегля этой
+# деки и `line_rows`: кегли по умолчанию у формы 12-13,5 пт, то есть под
+# пол 12 пт, а у этой деки пол 15 пт (решение владельца, issue #307).
+# `line_rows` 3→4: строки разбора этой деки длиннее образца («вход: лидар
+# и одометрия ставят машину на снятую заранее карту, точность ~10 см» —
+# 72 знака), и на полу 15 пт в бокс четверти кадра они в три строки не
+# ложатся. Потолок БЕЗОПАСЕН для коротких блоков: высота считается по
+# `min(line_rows, фактические_строки)`, то есть растёт только там, где
+# строке действительно нужна четвёртая.
+#
+# НИ ОДИН КАДР ЭТОЙ ДЕКИ ФОРМУ ПОКА НЕ БЕРЁТ — измеренный отказ, тот же
+# приём, что у `terms` ниже. Форма дорога по высоте: на образце Л09 (s22a)
+# она занимает около 45% кадра, и кадру, над которым уже стоит полоса
+# плашек, а под ним тело и боковой снимок, столько не остаётся. Замер на
+# двух самых легких телах деки, в самом сжатом виде, какой форма
+# допускает (разбор по 2 коротких строки в боксе):
+#
+#   s25 (Waymo, 3 бокса): форма 3,28" (боксы 2,06 + выноска 1,22) против
+#       0,89", которые занимал заменяемый ряд `scheme:`. Кадру НЕДОСТАЁТ
+#       1,81": плашки 1,62 + ряд классики 0,89 + форма 3,28 + тело 1,40
+#       кончаются на 8,84" при пределе тела 7,03". Без выноски
+#       (то есть без честной границы — ради которой форму и берут) кадр
+#       всё ещё коротит телу 0,60".
+#   s10 (AMR, 4 бокса): форма 2,67" даже БЕЗ выноски против 1,47" у
+#       заменяемого ряда — дороже на 1,21". Телу остаётся 0,79" из нужных
+#       1,72": сборка не падает, но тело уезжает на 10,5 пт при поле 15,0,
+#       то есть кадр становится хуже, чем был. С выноской недостача 2,15".
+#
+# Четырёх боксов хватает, чтобы внутренняя ширина упала до 2,40", и тогда
+# на полу 15 пт и шапка, и каждая строка разбора идут в две строки — вот
+# откуда высота. Освободить нужное даёт только снятие полосы плашек либо
+# тела, а это содержание кадра, не раскладка: решение владельца.
+ARH = arhitektura.ArhStyle(role_pt=15.0, head_lo=15.0, line_lo=15.0,
+                           line_hi=16.0, vyn_pt=15.0, line_rows=4)
 
 
 def _obyortki(mod, st, h_fn, c_fn, d_fn):
@@ -443,7 +480,9 @@ def check_prims(sl, kind, allow=()):
                     ("figure", "число"), ("itog", "итог"),
                     ("ikonki", "иконки"), ("row_blocks", "строчные-блоки"),
                     ("timeline", "таймлайн"), ("polosy", "полосы"),
-                    ("piktogrammy", "пиктограммы")):
+                    ("piktogrammy", "пиктограммы"),
+                    ("arhitektura", "архитектура"),
+                    ("map_cards", "карта"), ("terms", "термины")):
         if f in allow:
             continue
         if sl.meta.get(f):
@@ -903,6 +942,307 @@ def stage_overview(p, sl, root):
     return s
 
 
+# ════════════════════════════════════════════════════════════════════
+# `map_cards:` — карта лекции карточками
+# ════════════════════════════════════════════════════════════════════
+# Порт `build_lec11.lecture_map` (:904-972, образец — её s03, страница 3
+# `lec-11.pdf`). Форма даёт каждому разделу НАСТОЯЩУЮ карточку: фото
+# раздела + нумерованный заголовок + одна строка роли. Чем она лучше того,
+# что стояло здесь прежде: ряд иконочных чипов плюс пять строк прозы плюс
+# декоративное фото поезда — кадр про пять уровней среды, а немецкие
+# железные дороги на нём не доказывали ничего.
+#
+# ОТЛИЧИЯ ОТ ОБРАЗЦА, и каждое из-за пола кегля 15 пт этой деки. У Л11
+# термин набран 14 пт, роль — 12 пт курсивом: на полу 12 пт это законно, у
+# нас — два `[пол]` на каждую карточку. Поэтому кегли подняты до 16/15, а
+# сетка взята 4×1 вместо 3×2: четырём разделам этой лекции ряд даёт
+# карточку 2,90" (у Л11 ряд из шести давал 1,85" — именно поэтому там
+# сетка), и на 2,90" номер с термином отрасли в 16 пт держится.
+MAP_COLS, MAP_GAP = 4, 0.22
+# 2,35" на снимок при ширине карточки 2,90" — отношение сторон коробки
+# 1,23 против 1,33-1,50 у самих фотографий: `add_image_cover` режет их по
+# бокам, но мягко. Прежние 1,62" (отношение 1,79) резали меньше, зато
+# оставляли под карточками 1,2" пустоты — почти шестую часть листа.
+MAP_IMG_H = 2.62
+MAP_PAD = 0.09
+MAP_TERM_HI, MAP_TERM_LO, MAP_ROLE_PT = 16.0, 15.0, 15.0
+MAP_KEYS = {"n", "term", "role", "media"}
+
+
+def map_cards_of(sl):
+    """`map_cards: [{n, term, role, media}]` → список или None.
+
+    Перечень ключей закрытый, как у `arhitektura.ARH_KEYS`: ключ, который
+    молча выбрасывают, хуже отсутствующего — автор считает кадр
+    починенным, а на экране не изменилось ничего."""
+    raw = sl.meta.get("map_cards")
+    if raw is None:
+        return None
+    if not isinstance(raw, list) or not raw:
+        report.warn(f"[карта] {sl.sid}: `map_cards:` объявлен, но это не "
+                    f"непустой список ({type(raw).__name__}) — карточки не "
+                    f"рисуются")
+        return None
+    out = []
+    for i, c in enumerate(raw, 1):
+        if not isinstance(c, dict):
+            report.warn(f"[карта] {sl.sid}/карточка{i}: не словарь — "
+                        f"пропущена")
+            continue
+        extra = [k for k in c if k not in MAP_KEYS]
+        if extra:
+            report.warn(f"[карта] {sl.sid}/карточка{i}: ключи "
+                        f"{', '.join(sorted(extra))} ядро не читает — "
+                        f"доступны {', '.join(sorted(MAP_KEYS))}")
+        out.append({"n": str(c.get("n") or ""),
+                    "term": str(c.get("term") or ""),
+                    "role": str(c.get("role") or ""),
+                    "media": resolve_media({"media": c.get("media")},
+                                           f"{sl.sid}/карточка{i}")})
+    if len(out) > MAP_COLS:
+        report.warn(f"[карта] {sl.sid}: карточек {len(out)} — в ряд "
+                    f"встаёт {MAP_COLS}, остальные уходят во второй ряд и "
+                    f"забирают у кадра ещё одну высоту карточки")
+    return out or None
+
+
+def map_card_w(cards, w):
+    cols = min(MAP_COLS, max(1, len(cards)))
+    return (w - (cols - 1) * MAP_GAP) / cols
+
+
+def map_role_text(c):
+    """Строка роли карточки: номер раздела + сама роль.
+
+    НОМЕР СТОИТ ЗДЕСЬ, А НЕ В ЗАГОЛОВКЕ, и это правка по снимку, а не по
+    вкусу. У образца Л11 номер идёт в заголовке («1. Технический
+    контроль»), но там карточка шириной 3,9" в сетке 3×2. В ряду из
+    четырёх карточка даёт 2,66" внутри, и «2. Полуструктурированная» —
+    2,81" при 15 пт: номер оставался ОДИН на первой строке, заголовок
+    съезжал на третью, и высота всех четырёх карточек росла под самую
+    длинную. Номер в строке роли переноса не ломает и читается там
+    ровно так же."""
+    n, role = c["n"].strip(), c["role"].strip()
+    if n and role:
+        return f"раздел {n} · {role}"
+    return role or (f"раздел {n}" if n else "")
+
+
+def map_term_size(cards, w):
+    """Кегль заголовков — ОДИН на все карточки, наибольший, при котором
+    самое длинное слово ряда ещё держится в своей рамке.
+
+    Один на все, а не по карточке: разного кегля заголовки в ряду читаются
+    как разделы разного веса, а они равноправны (та же причина, что у
+    `arhitektura.head_size`). Пол 15 пт не пробивается — ниже него кадр
+    получает `[ширина]` и разорванное переносом слово, и это честнее, чем
+    молча набрать термин отрасли шрифтом, который с пятого ряда не
+    читается. Замер: «Полуструктурированная» просит 2,70" при 16 пт и
+    2,53" при 15 — а рамка карточки в ряду из четырёх даёт 2,65"."""
+    iw = map_card_w(cards, w) - 2 * MAP_PAD - 0.06
+    size = MAP_TERM_HI
+    while size > MAP_TERM_LO + 1e-9:
+        if all(metrics.longest_word_w(c["term"], size, bold=True) <= iw
+               for c in cards):
+            return size
+        size -= 0.5
+    return MAP_TERM_LO
+
+
+def map_cards_h(cards, w):
+    """Высота формы. Текстовая часть считается ПО СОДЕРЖИМОМУ, а не
+    константой: у Л11 она была фиксированной (1,55"), и на кегле 15 пт
+    этой деки роль из двух строк вылезала бы за рамку карточки молча."""
+    cw = map_card_w(cards, w)
+    iw = cw - 2 * MAP_PAD - 0.06
+    tpt = map_term_size(cards, w)
+    txt = 0.0
+    for c in cards:
+        h = metrics.est_h(c["term"], tpt, iw, 1.10, bold=True)
+        role = map_role_text(c)
+        if role:
+            h += 0.05 + metrics.est_h(role, MAP_ROLE_PT, iw, 1.16,
+                                      italic=True)
+        txt = max(txt, h)
+    rows = -(-len(cards) // MAP_COLS)
+    card_h = MAP_IMG_H + 0.10 + txt + 2 * MAP_PAD
+    return rows * card_h + (rows - 1) * MAP_GAP
+
+
+def draw_map_cards(s, sid, cards, x, y, w):
+    cw = map_card_w(cards, w)
+    iw = cw - 2 * MAP_PAD - 0.06
+    tpt = map_term_size(cards, w)
+    total = map_cards_h(cards, w)
+    rows = -(-len(cards) // MAP_COLS)
+    card_h = (total - (rows - 1) * MAP_GAP) / rows
+    for i, c in enumerate(cards):
+        col, row = i % MAP_COLS, i // MAP_COLS
+        cx = x + col * (cw + MAP_GAP)
+        cy = y + row * (card_h + MAP_GAP)
+        prims.ocean_box(s, cx, cy, cw, card_h)
+        tag = f"{sid}/карточка{i + 1}"
+        if c["media"]:
+            prims.add_image_cover(s, c["media"], cx + MAP_PAD, cy + MAP_PAD,
+                                  cw - 2 * MAP_PAD, MAP_IMG_H, tag=tag)
+        else:
+            # Пустая подложка вместо фото — честнее, чем съехавшая вверх
+            # карточка: ряд остаётся ровным, а отсутствие снимка видно.
+            prims.ocean_box(s, cx + MAP_PAD, cy + MAP_PAD,
+                            cw - 2 * MAP_PAD, MAP_IMG_H, fill=WHITE)
+        ty = cy + MAP_PAD + MAP_IMG_H + 0.10
+        term = c["term"]
+        th = metrics.est_h(term, tpt, iw, 1.10, bold=True)
+        metrics.check_width(term, tpt, iw, f"{tag}-термин", bold=True)
+        prims.text_box(s, cx + MAP_PAD + 0.03, ty, iw, th, term,
+                       size=tpt, bold=True, color=DEEP, ls=1.10,
+                       tag=f"{tag}-термин")
+        role = map_role_text(c)
+        if role:
+            rh = metrics.est_h(role, MAP_ROLE_PT, iw, 1.16, italic=True)
+            prims.text_box(s, cx + MAP_PAD + 0.03, ty + th + 0.05, iw, rh,
+                           role, size=MAP_ROLE_PT, italic=True,
+                           color=LIGHT, ls=1.16, tag=f"{tag}-роль")
+    return total
+
+
+# ════════════════════════════════════════════════════════════════════
+# `terms:` — термино-карточки словаря
+# ════════════════════════════════════════════════════════════════════
+# Порт `build_lec11.term_cards` (:976-1019, образец — её s04, страница 5
+# `lec-11.pdf`). Иконка + жирная шапка + определение в 2-4 строки. Чем она
+# лучше того, что стояло здесь прежде: `columns:` двумя вёдрами голых
+# буллитов, где девяти терминам из десяти доставалось по 4-7 слов
+# («ODD — область штатной эксплуатации»). Это РАСШИФРОВКА, а кадр заявляет
+# «без которых дальше не пройти», и дальше лекция пользуется не
+# расшифровкой, а определением.
+#
+# СТРОКИ ОПРЕДЕЛЕНИЯ — ОДНА ВЫСОТА НА ВСЕ КАРТОЧКИ, по той же причине, что
+# `arhitektura.box_h`: разной высоты карточки в сетке читаются как части
+# разного веса, а здесь они равноправные входы словаря.
+#
+# НИ ОДИН КАДР ЭТОЙ ДЕКИ ФОРМУ ПОКА НЕ БЕРЁТ, и это измеренный отказ, а не
+# недоделка — тот же приём, что у пустых `MEDIA_H_CAP_OVERRIDE` и
+# `PHOTO_STRIP_H_OVERRIDE` выше: рычаг заведён, применение ждёт решения
+# владельца. Замер по s04, единственному кадру-словарю деки (десять
+# аббревиатур):
+#
+#   шапка + 0 строк определения   форма просит 3,05"
+#   шапка + 1 строку              4,43"
+#   шапка + 2 строки              5,62"
+#   шапка + 3 строки              6,81"
+#
+#   свободно на кадре сейчас                            3,68"
+#   без строки-инструкции («Если хотя бы три...»)       4,43"
+#   без золотой плашки ORION                            5,11"
+#   без обоих                                           5,86"
+#
+# То есть форма не встаёт на s04 НИ В КАКОЙ конфигурации, пока на кадре
+# стоят плашка и строка-инструкции: даже шапка с ОДНОЙ строкой определения
+# просит 4,43" при 3,68". А влезает только шапка без определения — это и
+# есть нынешний `columns:`, то есть расшифровка, из-за которой правка
+# затевалась. Втиснуть её ужатым отступом (0,07" вместо 0,11") технически
+# можно, и это ровно «втиснутая форма»: 46 знаков определения в карточке,
+# текст в полутора миллиметрах от скругления рамки.
+TERM_COLS, TERM_GAP = 2, 0.17
+TERM_PAD = 0.11
+TERM_ICON = 0.38
+TERM_PT, TERM_DEF_PT = 16.0, 15.0
+TERM_LS = 1.14
+TERM_KEYS = {"icon", "term", "def"}
+
+
+def terms_of(sl):
+    raw = sl.meta.get("terms")
+    if raw is None:
+        return None
+    if not isinstance(raw, list) or not raw:
+        report.warn(f"[термины] {sl.sid}: `terms:` объявлен, но это не "
+                    f"непустой список ({type(raw).__name__}) — карточки "
+                    f"не рисуются")
+        return None
+    out = []
+    for i, it in enumerate(raw, 1):
+        if not isinstance(it, dict):
+            report.warn(f"[термины] {sl.sid}/термин{i}: не словарь — "
+                        f"пропущен")
+            continue
+        extra = [k for k in it if k not in TERM_KEYS]
+        if extra:
+            report.warn(f"[термины] {sl.sid}/термин{i}: ключи "
+                        f"{', '.join(sorted(extra))} ядро не читает — "
+                        f"доступны {', '.join(sorted(TERM_KEYS))}")
+        d = str(it.get("def") or "").strip()
+        if not d:
+            report.warn(f"[термины] {sl.sid}/термин{i}: шапка "
+                        f"«{str(it.get('term') or '')[:40]}» без "
+                        f"определения — это расшифровка, и для неё есть "
+                        f"`columns:`")
+        out.append({"icon": str(it.get("icon") or ""),
+                    "term": str(it.get("term") or ""), "def": d})
+    return out or None
+
+
+def terms_geom(items, w):
+    """(ширина карточки, внутренняя ширина текста, рядов)."""
+    cols = min(TERM_COLS, max(1, len(items)))
+    cw = (w - (cols - 1) * TERM_GAP) / cols
+    tw = max(0.4, cw - TERM_PAD - TERM_ICON - 0.10 - TERM_PAD)
+    return cw, tw, -(-len(items) // TERM_COLS)
+
+
+def terms_h(items, w):
+    _cw, tw, rows = terms_geom(items, w)
+    inner = 0.0
+    for it in items:
+        h = metrics.est_h(it["term"], TERM_PT, tw, TERM_LS, bold=True)
+        if it["def"]:
+            h += 0.04 + metrics.est_h(it["def"], TERM_DEF_PT, tw, TERM_LS)
+        inner = max(inner, h)
+    return rows * (inner + 2 * TERM_PAD) + (rows - 1) * TERM_GAP
+
+
+def draw_terms(s, sid, items, x, y, w, avail):
+    """Рисует сетку. `avail` — высота, которую кадр действительно отдал:
+    она же порог, на котором форма ОТКАЗЫВАЕТСЯ ужиматься молча."""
+    cw, tw, rows = terms_geom(items, w)
+    need = terms_h(items, w)
+    if need > avail + 0.02:
+        report.warn(f"[термины] {sid}: {len(items)} карточек просят "
+                    f"{need:.2f}\" при {avail:.2f}\" свободных — "
+                    f"определениям придётся сжаться ниже пола кегля; "
+                    f"освободить ≈{need - avail:.2f}\" либо сократить "
+                    f"определения")
+    total = min(need, avail)
+    row_h = (total - (rows - 1) * TERM_GAP) / rows
+    for i, it in enumerate(items):
+        col, row = i % TERM_COLS, i // TERM_COLS
+        cx = x + col * (cw + TERM_GAP)
+        cy = y + row * (row_h + TERM_GAP)
+        prims.tint_box(s, cx, cy, cw, row_h, tone="light")
+        tag = f"{sid}/термин{i + 1}"
+        has_icon = ikonki.draw_icon(s, IKON_DIR, it["icon"],
+                                    cx + TERM_PAD, cy + TERM_PAD,
+                                    TERM_ICON, tag=tag)
+        tx = cx + TERM_PAD + (TERM_ICON + 0.10 if has_icon else 0.04)
+        twi = max(0.4, cx + cw - TERM_PAD - tx)
+        runs = markup.inline_runs(it["term"], TERM_PT, DEEP)
+        for r in runs:
+            r["bold"] = True
+        if it["def"]:
+            piece = markup.inline_runs(it["def"], TERM_DEF_PT, DEEP)
+            piece[0]["newpara"] = True
+            piece[0]["space_before"] = 3
+            runs.extend(piece)
+        metrics.fit_runs(runs, twi, row_h - 2 * TERM_PAD, ls=TERM_LS,
+                         tag=tag, proj_base=TERM_DEF_PT)
+        floor.check_runs(runs, tag)
+        rh = min(row_h - 2 * TERM_PAD, metrics.runs_h(runs, twi, TERM_LS))
+        prims.text_runs(s, tx, cy + TERM_PAD, twi, rh, runs, ls=TERM_LS,
+                        tag=tag)
+    return total
+
+
 def keystone_gap_box(s, sid, text, x, y, w):
     """Полоса именованного пробела (`todo_gap:`) — s05, ряд 2 keystone:
     своё свидетельство владельца по логистике/транспорту (решение №3
@@ -1234,6 +1574,12 @@ def content(p, sl, root):
         scheme.check_scheme(sl.sid, sch, body_w_top, SCHEME)
         y += scheme.draw_scheme(s, sl.sid, sch, MX, y, body_w_top, SCHEME) + GAP
 
+    arh = arhitektura.arhitektura_of(sl, ARH) if is_content else None
+    if arh:
+        arhitektura.check_arhitektura(sl.sid, arh, body_w_top, ARH)
+        y += arhitektura.draw_arhitektura(s, sl.sid, arh, MX, y,
+                                          body_w_top, ARH) + GAP
+
     tml = timeline.timeline_of(sl) if is_content else None
     if tml:
         timeline.check_timeline(sl.sid, tml, body_w_top, TIMELINE)
@@ -1261,6 +1607,18 @@ def content(p, sl, root):
                         f"при {avail_ik:.2f}\" свободных")
         ikonki.draw_ikonki(s, IKON_DIR, ik, MX, y, body_w_top, tag=sl.sid)
         y += ik_h + GAP
+
+    mc = map_cards_of(sl) if is_content else None
+    if mc:
+        mc_h = map_cards_h(mc, body_w_top)
+        avail_mc = col_bot - y
+        if mc_h > avail_mc + 0.02:
+            report.warn(f"[карта] {sl.sid}: карточки просят {mc_h:.2f}\" "
+                        f"при {avail_mc:.2f}\" свободных")
+        draw_map_cards(s, sl.sid, mc, MX, y, body_w_top)
+        y += mc_h + GAP
+
+    tc = terms_of(sl) if is_content else None
 
     rb = rowblocks.row_blocks_of(sl) if is_content else None
     cols = columns.columns_of(sl, require_type=None) if is_content else None
@@ -1394,6 +1752,14 @@ def content(p, sl, root):
                         f"при {avail_tbl:.2f}\" свободных")
         tables.draw_table(s, MX, y, tbl, size, body_w_top, tag)
         y += th + GAP
+
+    if tc:
+        # Сетка словаря берёт ВСЮ оставшуюся высоту кадра (минус резерв
+        # тела): определение в 2-4 строки — это и есть содержание такого
+        # кадра, ужимать его в треть листа незачем. Поэтому форма стоит
+        # последней из тел, после плашек и перед телом.
+        avail_tc = col_bot - y - body_reserve
+        y += draw_terms(s, sl.sid, tc, MX, y, body_w_top, avail_tc) + GAP
 
     # ── БОКОВАЯ КОЛОННА СО СНИМКОМ (не-hero) ────────────────────────
     # Считается здесь, а не наверху кадра: тяжёлые формы выше рисуются на

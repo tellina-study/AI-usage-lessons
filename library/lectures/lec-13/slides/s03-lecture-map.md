@@ -3,7 +3,6 @@ id: s03
 type: assertion_visual
 title: "Маршрут лекции: пять уровней среды в четырёх разделах"
 source: "—"
-media: assets/screenshots/s11-deutsche-bahn-ice.jpg
 assertion: "Пять уровней лестницы среды — от контролируемого склада до чёрного лебедя — разложены по четырём разделам плюс замыкание"
 learning_goal: "Навигация по лекции: пять ступеней оси и их соответствие четырём разделам — закрывает расхождение «обещано пять, показано три»"
 learning_outcomes: [LO1]
@@ -17,18 +16,15 @@ ikonki:
     - {icon: "map-pin", text: "Уровень 3 · город"}
     - {icon: "footprints", text: "Уровень 4 · последняя миля"}
     - {icon: "cloud-lightning", text: "Уровень 5 · чёрный лебедь"}
+map_cards:
+  - {n: "1", term: "Контролируемая среда", role: "уровень 1", media: assets/screenshots/s06-warehouse-grid-bots.jpg}
+  - {n: "2", term: "Полуструктурированная магистраль", role: "уровень 2", media: assets/screenshots/s14-i45-houston-freeway.jpg}
+  - {n: "3", term: "Город и последняя миля", role: "уровни 3 и 4", media: assets/screenshots/s24-moscow-pedestrians-red-signal.jpg}
+  - {n: "4", term: "Чёрный лебедь и рамка решения", role: "уровень 5", media: assets/screenshots/s34-uss-carney-houthi.jpg}
 status: draft
 ---
 
 ## Видимый текст слайда
-
-**Раздел 1 — уровень 1.** Склад · порт · рельсы · накопительная карта раздела.
-
-**Раздел 2 — уровень 2.** ORION как заземление · Aurora · КамАЗ · банкротства беспилотных грузоперевозок.
-
-**Раздел 3 — уровни 3 и 4 вместе.** Waymo · Apollo Go · Pony.ai · Tesla Austin · Cruise · Uber Tempe · Starship · Zipline.
-
-**Раздел 4 — уровень 5.** Хуситы · Ever Given · COVID · дефицит водителей · 7 критериев · альтернативы.
 
 **Замыкание** — не ступень лестницы: счёт сквозной линии · Q&A · кольцевой возврат.
 

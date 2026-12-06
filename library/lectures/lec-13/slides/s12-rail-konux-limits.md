@@ -2,7 +2,7 @@
 id: s12
 type: comparison
 title: "Рельсы зрелы, гуманоиды — миф: границы уровня 1"
-source: "[KONUX press](https://konux.com); Deutsche Bahn press"
+source: "[KONUX press](https://konux.com); [Deutsche Bahn press](https://www.deutschebahn.com/en/presse)"
 assertion: "KONUX + Deutsche Bahn: прогностическое обслуживание стрелок зрело. Человекоподобные роботы и «склад без людей» — пока миф."
 learning_goal: "Прогностическое обслуживание на рельсах + три границы уровня 1 (хайп человекоподобных роботов, капитальная интенсивность, безлюдный склад)"
 learning_outcomes: [LO1, LO2]

@@ -2,7 +2,7 @@
 id: s26
 type: comparison
 title: "Роботакси Китая: Apollo Go + Pony.ai + WeRide"
-source: "[Apollo Go press](https://apollo.auto); SEC 6-K (Pony.ai)"
+source: "[Apollo Go press](https://apollo.auto); [SEC 6-K (Pony.ai)](https://www.sec.gov/Archives/edgar/data/0001969302/000110465925115594/tm2532036d1_6k.htm)"
 assertion: "Apollo Go: 240 миллионов километров, 17 миллионов заказов, 22 города (октябрь 2025). Pony.ai + WeRide — три крупных в Китае."
 learning_goal: "Роботакси Китая (Apollo Go / Pony.ai / WeRide)"
 learning_outcomes: [LO1]

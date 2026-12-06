@@ -2,7 +2,7 @@
 id: s16
 type: assertion_visual
 title: "Aurora: первая коммерческая беспилотная грузоперевозка"
-source: "Aurora press, май 2025; Electrek"
+source: "[Aurora press, май 2025](https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight); [Electrek](https://electrek.co/2025/05/24/humans-step-up-as-texas-steps-back-from-autonomous-trucking/)"
 assertion: "Aurora Innovation: 1 мая 2025 — первая в США коммерческая беспилотная грузоперевозка. Маршрут Даллас-Хьюстон, около 10 машин на старте, свыше 20 к концу III квартала 2026 — при собственной цели 200 к концу 2026, перенесённой на конец февраля."
 learning_goal: "Aurora как первый выживший на магистрали уровня L4 + подход «ползком-шагом-бегом» + устройство стека"
 learning_outcomes: [LO1]

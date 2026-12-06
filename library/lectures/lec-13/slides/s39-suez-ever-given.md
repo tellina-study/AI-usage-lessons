@@ -2,7 +2,7 @@
 id: s39
 type: assertion_visual
 title: "Suez Ever Given 2021: ИИ не играл роли"
-source: "[Wikipedia (2021 Suez Canal obstruction)](https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction); Lloyd's List через [Bloomberg, 25.03.2021](https://www.bloomberg.com/news/articles/2021-03-25/suez-snarl-seen-halting-9-6-billion-a-day-worth-of-ship-traffic) — ≈$9,6 млрд в сутки; CNBC — ≈$400 млн/час, то же число"
+source: "[Wikipedia (2021 Suez Canal obstruction)](https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction); Lloyd's List через [Bloomberg, 25.03.2021](https://www.bloomberg.com/news/articles/2021-03-25/suez-snarl-seen-halting-9-6-billion-a-day-worth-of-ship-traffic) — ≈$9,6 млрд в сутки; [CNBC](https://www.cnbc.com/2021/03/25/suez-canal-blockage-is-delaying-an-estimated-400-million-an-hour-in-goods.html) — ≈$400 млн/час, то же число"
 assertion: "Suez Ever Given март 2021: 6 дней блокировки, 12 процентов мировой торговли, суточный поток грузов через канал ≈$9,6 млрд. ИИ не играл роли — физика и лоцманство."
 learning_goal: "Случай Ever Given + ИИ не помогал + альтернатива — инженерная работа"
 learning_outcomes: [LO2, LO7]

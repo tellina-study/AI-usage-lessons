@@ -2,7 +2,7 @@
 id: s40
 type: assertion_visual
 title: "COVID 2020: точно-в-срок не работает на чёрном лебеде"
-source: "[FreightWaves: норма судов на рейде](https://www.freightwaves.com/news/only-8-ships-waiting-off-southern-california-but-41-off-savannah); S&P Global; индекс Random Lengths"
+source: "[FreightWaves: норма судов на рейде](https://www.freightwaves.com/news/only-8-ships-waiting-off-southern-california-but-41-off-savannah); [S&P Global](https://web.archive.org/web/20251211072122/https://www.spglobal.com/mobility/en/research-analysis/the-semiconductor-shortage-is-mostly-over-for-the-auto-industry.html); [индекс Random Lengths](https://www.fastmarkets.com/forest-products/wood-products/lumber-prices/)"
 assertion: "COVID 2020: глобальный обвал цепочек поставок. Точно-в-срок + прогноз спроса машинным обучением = хрупкая система. Человеческое управление исключениями спасло."
 learning_goal: "Обвал цепочек поставок 2020 года и хрупкость точно-в-срок, через форму хронологии трёх фаз"
 learning_outcomes: [LO2, LO7]

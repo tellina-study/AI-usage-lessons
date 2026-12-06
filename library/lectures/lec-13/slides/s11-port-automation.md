@@ -2,7 +2,7 @@
 id: s11
 type: comparison
 title: "Порт: автоматизация упирается в трудовую политику"
-source: "Забастовки ILA — профсоюза портовых грузчиков США — 2024; оценка J.P. Morgan и Council on Foreign Relations"
+source: "[Забастовки ILA — профсоюза портовых грузчиков США — 2024](https://en.wikipedia.org/wiki/2024_United_States_port_strike); оценка J.P. Morgan и Council on Foreign Relations"
 assertion: "Maasvlakte II, Long Beach, Yangshan — автоматизированы. Но забастовки ILA 2024: технология упирается в трудовую политику."
 learning_goal: "ABB / Konecranes / ZPMC + ILA labor pushback"
 learning_outcomes: [LO1, LO2, LO7]

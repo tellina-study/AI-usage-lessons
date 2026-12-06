@@ -2,7 +2,7 @@
 id: s05
 type: keystone
 title: "Три парка, разница в пятьдесят тысяч раз"
-source: "Amazon Robotics, пресс-релиз (июнь-июль 2025) · Waymo, подача в NHTSA (6 мая 2026) · [Aurora, III квартал 2026](https://ir.aurora.tech/_assets/_6affd6bba55930bbebbd543f8275a4f8/aurora/db/956/10062/shareholder_letter/26Q3_Shareholder_Letter.pdf)"
+source: "[Amazon Robotics, пресс-релиз (июнь-июль 2025)](https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model) · [Waymo, подача в NHTSA (6 мая 2026)](https://web.archive.org/web/20261126002034/https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting) · [Aurora, III квартал 2026](https://ir.aurora.tech/_assets/_6affd6bba55930bbebbd543f8275a4f8/aurora/db/956/10062/shareholder_letter/26Q3_Shareholder_Letter.pdf)"
 assertion: "Три парка одной эпохи ИИ — разброс на пять порядков. Разброс не объяснён здесь: вопрос вечера, не ответ."
 learning_goal: "Keystone-ось лекции: измеренная тройка парков как вопрос, не ответ — разброс раскрывается по ходу разделов 1-4"
 learning_outcomes: [LO1]

@@ -2,7 +2,7 @@
 id: s15
 type: stage_overview
 title: "UPS ORION: классика, поднятая до масштаба модели"
-source: "[INFORMS: разбор проекта UPS ORION, премия Эдельмана 2016](https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/Optimizing-Delivery-Routes); Supply Chain Dive"
+source: "[INFORMS: разбор проекта UPS ORION, премия Эдельмана 2016](https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/Optimizing-Delivery-Routes); [Supply Chain Dive](https://www.supplychaindive.com/news/ups-orion-route-planning-analytics-data-logistics/601673/)"
 assertion: "UPS ORION: ≈100 миллионов миль/год, $300-400 млн экономии/год. Это операционные исследования: целочисленное программирование и эвристики, без глубокого обучения и без обучения с подкреплением — заземление раздела 2."
 learning_goal: "Образцовый успех операционных исследований как заземление раздела — опора против хайпа, перенесённая на открытие раздела"
 learning_outcomes: [LO1, LO7]

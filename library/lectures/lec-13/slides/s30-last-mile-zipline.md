@@ -2,7 +2,7 @@
 id: s30
 type: stage_overview
 title: "Уровень 4: Zipline — последняя миля по воздуху"
-source: "Drone Girl; материалы для прессы Zipline"
+source: "[Drone Girl](https://www.thedronegirl.com/2025/03/14/zipline-100-million-miles/); [материалы для прессы Zipline](https://www.zipline.com/newsroom)"
 assertion: "Zipline: 100 миллионов автономных миль, медицинская доставка в Африке. Воздух над Руандой — другая физика отказа, другой профиль риска, чем тротуар."
 learning_goal: "Уровень 4 — Zipline врозь от Starship (решение владельца №2): воздух, медицинская миссия, другой регулятор"
 learning_outcomes: [LO1, LO2]

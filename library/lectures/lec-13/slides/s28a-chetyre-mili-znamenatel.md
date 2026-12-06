@@ -2,7 +2,7 @@
 id: s28a
 type: assertion_visual
 title: "Четыре разные мили: почему статистику Tesla и Waymo не сложить"
-source: "Tesla 8-K за II и III кв. 2026, отчёт о безопасности 21.10.2026; [страница воздействия Waymo](https://waymo.com/safety/impact); звонок Alphabet 28.10.2026"
+source: "[Tesla 8-K за II](https://www.sec.gov/Archives/edgar/data/0001318605/000162828026049213/tsla-20260722.htm) и [III кв. 2026](https://www.sec.gov/Archives/edgar/data/0001318605/000162828026066738/tsla-20261021.htm), отчёт о безопасности 21.10.2026; [страница воздействия Waymo](https://waymo.com/safety/impact); [звонок Alphabet 28.10.2026](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/goog-20261028.htm)"
 assertion: "Несравнимость Tesla и Waymo — в определении единицы, а не в размере выборки: четыре публикуемые «мили» не совпадают ни одна с другой, а кумулятивный ряд Tesla убывает, потому что сменилась подпись оси."
 learning_goal: "Подмена знаменателя: четыре несовпадающие единицы пробега, убывающий кумулятивный ряд, стократный разрыв как оценка порядка — и привычка проверять единицу по подписи к оси"
 learning_outcomes: [LO1, LO2]

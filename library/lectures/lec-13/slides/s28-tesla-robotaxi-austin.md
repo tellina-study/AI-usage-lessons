@@ -2,7 +2,7 @@
 id: s28
 type: assertion_visual
 title: "Tesla Robotaxi в Остине: одни камеры — и число 1 958, принятое за парк"
-source: "Bloomberg 17.02.2026; подачи в NHTSA; отчёт Tesla о безопасности 21.10.2026; реестр ТС TxDMV; [Electrek, 17.02.2026](https://electrek.co/2026/02/17/tesla-robotaxi-adds-5-more-crashes-austin-month-4x-worse-than-humans/)"
+source: "Bloomberg 17.02.2026; [подачи в NHTSA](https://web.archive.org/web/20261126002034/https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting); отчёт Tesla о безопасности 21.10.2026; реестр ТС TxDMV; [Electrek, 17.02.2026](https://electrek.co/2026/02/17/tesla-robotaxi-adds-5-more-crashes-austin-month-4x-worse-than-humans/)"
 assertion: "Tesla Robotaxi Austin: старт 22 июня 2025, вход — только кадры камер, одна сеть от пикселя до руля. Число 1 958, которым пресса объявила обгон Waymo, меряет разрешённую ёмкость одного штата; 3 791 у Waymo — парк по стране в подаче регулятору. Сравнение между ними не строится."
 learning_goal: "Tesla Austin current state без демонизации + устройство сквозного стека на одних камерах и разбор ловушки «парк Tesla обогнал Waymo»: у каждого числа назвать величину, территорию и дату"
 learning_outcomes: [LO1, LO2]

@@ -63,12 +63,15 @@ ORION перенесён на открытие раздела 2 как зазе�
   python3 build_lec13.py --selftest       — прогнать самопроверку ядра
 """
 import argparse
+import hashlib
 import re
 import sys
 from dataclasses import replace
 from pathlib import Path
 
+from pptx.enum.shapes import MSO_SHAPE_TYPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Emu
 
 HERE = Path(__file__).resolve().parent              # .../lec-13/rendered
 LEC_ROOT = HERE.parent                                # .../lec-13
@@ -228,6 +231,45 @@ _obyortki(ladder, LADDER, ladder.ladder_h, ladder.check_ladder,
          ladder.draw_ladder)
 
 
+# ─── РЕЕСТРЫ ОБЪЯВЛЕННЫХ ПОЛЕЙ СНИМКА ───────────────────────────────
+# `sid` → как путь кадра обошёлся с объявленным полем: "ставлен" — фигура
+# нарисована, "назван" — отказ сказан вслух по месту, числом. Кадра нет в
+# реестре вовсе ⇒ поле объявлено, а раскладка его не брала И не отказала —
+# ровно тот молчаливый случай, который хуже отказа (договор назван в
+# `check_side_caption`). Сторож один на все три реестра и стоит в `build`,
+# а не в раскладке: молчит не какая-то одна из них, а всякая, которая про
+# поле просто не знает.
+#
+# РЕЕСТРА ТРИ, А НЕ ОДИН, потому что молчат ТРИ РАЗНЫХ поля на РАЗНЫХ
+# путях, и отказ обязан называть, какое именно:
+#   MEDIA_SEEN   — `media:`   (`cover` и `qa` не зовут `media_of` вовсе:
+#                              объявишь им снимок — потеряешь молча)
+#   PHOTOS_SEEN  — `photos:`  (`stage_overview` и `divider` читают только
+#                              `media:` — полоса фото у них исчезала без
+#                              следа, замер круга #363)
+#   MEDIA2_SEEN  — `media_2:` (ниже, у стопки: умеет только `content`)
+MEDIA_SEEN = {}
+PHOTOS_SEEN = {}
+
+
+def media_of(sl):
+    """`media:` кадра — тем же `resolve_media`, но С ЗАПИСЬЮ В РЕЕСТР.
+
+    Один вход на все пять раскладок, которые снимок читают; `cover` и `qa`
+    его НЕ зовут, и именно поэтому объявленный у них `media:` ловится
+    сторожем `build`, а не исчезает.
+
+    Объявленный путь, которого нет на диске, помечается здесь «назван»:
+    `media.media_path` об этом уже отчитался числом и именем файла, второй
+    отказ о том же кадре был бы шумом, — а пустой реестр соврал бы
+    «раскладка поле не брала», хотя она его брала и честно не нашла."""
+    img = resolve_media(sl.meta, sl.sid)
+    m = str(sl.meta.get("media") or "").strip()
+    if m and m not in ("none", "None") and img is None:
+        MEDIA_SEEN[sl.sid] = "назван"
+    return img
+
+
 def resolve_media(meta, sid):
     """`media.media_path`, но пробует абсолютный путь по трём конвенциям
     (от корня репозитория, от `rendered/`, от `LEC_ROOT`) — тот же приём,
@@ -254,7 +296,17 @@ def photos_of(sl):
     атрибуция источника: источники фотографий на слайде не подписывают
     (решение О17/О18, см. `check_side_caption`)."""
     raw = sl.meta.get("photos")
+    if raw is None:
+        return None
     if not isinstance(raw, list) or not raw:
+        # Поле объявлено, а значение формы не держит. Прежде это был
+        # молчаливый `return None` — тот же дефект, что реестры выше
+        # закрывают: автор считает полосу поставленной, на экране нет
+        # ничего, в отчёте нет строки.
+        report.warn(f"[кадр] {sl.sid}: `photos:` объявлен, но это не "
+                    f"непустой список ({type(raw).__name__}) — полоса "
+                    f"фото не рисуется")
+        PHOTOS_SEEN[sl.sid] = "назван"
         return None
     out = []
     for item in raw:
@@ -445,7 +497,7 @@ def hero_cover(p, sl, root):
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
     check_prims(sl, "hero_cover", allow=("blocks",))
     bb = body_bot(sl)
-    img = resolve_media(sl.meta, sl.sid)
+    img = media_of(sl)
     pl = plates.plates_of(sl, PLATES)
     if img:
         ar = media.img_ar(img, sl.sid) or (16 / 9)
@@ -454,6 +506,7 @@ def hero_cover(p, sl, root):
         x_right = MX + hero_w
         _x_box, hero_bot = media.place_hero(s, sl.sid, sl.meta, img,
                                             x_right, HERO_TOP, bb, hero_w)
+        MEDIA_SEEN[sl.sid] = "ставлен"
         # `place_hero` ставит снимок ВПРИТЫК К ПРАВОМУ краю `x_right` (тот
         # же приём, что у `hero_closing`/Л11 — он всегда right-anchored);
         # здесь это нужный приём, чтобы снимок занял ЛЕВУЮ половину кадра
@@ -467,6 +520,7 @@ def hero_cover(p, sl, root):
     else:
         report.warn(f"[кадр] {sl.sid}: hero_cover без снимка — §5.9 не "
                     "может быть выполнен")
+        MEDIA_SEEN[sl.sid] = "назван"
         col_x, col_w = MX, FULL_W
     y = HERO_TOP + 0.10
     if sl.title:
@@ -508,7 +562,7 @@ def hero_closing(p, sl, root):
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
     check_prims(sl, "hero_closing", allow=("blocks",))
     bb = body_bot(sl)
-    img = resolve_media(sl.meta, sl.sid)
+    img = media_of(sl)
     pl = plates.plates_of(sl, PLATES)
     if img:
         ar = media.img_ar(img, sl.sid) or (16 / 9)
@@ -517,10 +571,12 @@ def hero_closing(p, sl, root):
         x_hero = SLIDE_W - MX - hero_w
         x_box, hero_bot = media.place_hero(s, sl.sid, sl.meta, img,
                                            SLIDE_W - MX, HERO_TOP, bb, hero_w)
+        MEDIA_SEEN[sl.sid] = "ставлен"
         col_w = x_hero - COL_GAP - MX
     else:
         report.warn(f"[кадр] {sl.sid}: hero_closing без снимка — §5.9 не "
                     "может быть выполнен")
+        MEDIA_SEEN[sl.sid] = "назван"
         col_w = FULL_W
     y = heading(s, sl, width=col_w)
     body_runs_ = body_runs(sl, {"head": 18.0, "bullet": 15.0, "para": 15.0})
@@ -619,7 +675,7 @@ def divider(p, sl, root):
     bb = body_bot(sl)
     body_x = MX + 0.22
     body_w = FULL_W - 0.22
-    img = resolve_media(sl.meta, sl.sid)
+    img = media_of(sl)
     img_box = None
     if img:
         check_side_caption(sl)
@@ -702,6 +758,7 @@ def divider(p, sl, root):
             break
     if img_box:
         media.draw_media(s, sl.sid, img, *img_box)
+        MEDIA_SEEN[sl.sid] = "ставлен"
     footer(s, sl)
     return s
 
@@ -751,7 +808,7 @@ def stage_overview(p, sl, root):
     # ПЕРВОЙ и задаёт потолок снимку.
     low_h = pl_h + (GAP if pl else 0.0) + it_h + (GAP if it else 0.0)
     col_w, img_box, img_bot = FULL_W, None, 0.0
-    img = resolve_media(sl.meta, sl.sid)
+    img = media_of(sl)
     if img:
         # Колонка снимка стоит от самого ЗАГОЛОВКА (`TITLE_Y`), а не от
         # верха тела: тот же приём, что у `build_lec09.divider` — там
@@ -764,18 +821,32 @@ def stage_overview(p, sl, root):
         check_side_caption(sl)
         h_avail = bb - low_h - TITLE_Y
         if h_avail >= 0.6:
-            mw, mh = media.media_box_size(
-                media.img_ar(img, sl.sid), sl.media_w or MEDIA_W,
-                min(MEDIA_H_CAP_OVERRIDE.get(sl.sid, MEDIA_H_CAP), h_avail))
-            col_w = FULL_W - mw - COL_GAP
-            img_box = (MX + col_w + COL_GAP, TITLE_Y, mw, mh)
-            img_bot = TITLE_Y + mh
+            # ПОРОГ ДОЛИ ЗДЕСЬ ТОТ ЖЕ, ЧТО У ОСТАЛЬНЫХ ДВУХ ПУТЕЙ. Высота
+            # колонки считается по остатку (`h_avail`), значит вырождение
+            # сюда приходит той же дорогой, что в `content`: низ кадра
+            # вырос — снимку досталась марка. Отказ тот же и теми же
+            # числами (`side_single_refusal`).
+            ar = media.img_ar(img, sl.sid)
+            w_slot = sl.media_w or MEDIA_W
+            cap = MEDIA_H_CAP_OVERRIDE.get(sl.sid, MEDIA_H_CAP)
+            col_h = min(cap, h_avail)
+            mw, mh = media.media_box_size(ar, w_slot, col_h)
+            share = media_share(mw, mh)
+            if share < MEDIA_MIN_SHARE:
+                side_single_refusal(sl.sid, mw, mh, share, ar, w_slot,
+                                    col_h, cap)
+                MEDIA_SEEN[sl.sid] = "назван"
+            else:
+                col_w = FULL_W - mw - COL_GAP
+                img_box = (MX + col_w + COL_GAP, TITLE_Y, mw, mh)
+                img_bot = TITLE_Y + mh
         else:
             # Честный отказ вместо снимка поверх плашек — тот же договор,
             # что у «места не осталось» в `content`.
             report.warn(f"[кадр] {sl.sid}: фото не рисуется — низ кадра "
                         f"(плашки + решение стадии) оставил {h_avail:.2f}\" "
                         f"вместо нужных 0.6\"+")
+            MEDIA_SEEN[sl.sid] = "назван"
     y = heading(s, sl, width=col_w)
     caps = [t for k, t in slidefile.body_blocks(sl) if k == "cap"]
     if caps:
@@ -826,6 +897,7 @@ def stage_overview(p, sl, root):
         report.warn(f"[итог] {sl.sid}: обзорный кадр стадии без `itog`")
     if img_box:
         media.draw_media(s, sl.sid, img, *img_box)
+        MEDIA_SEEN[sl.sid] = "ставлен"
     gold_tick(s, sl.sid, MX, sl.tick_y or (TITLE_Y + 0.98))
     footer(s, sl)
     return s
@@ -939,6 +1011,63 @@ def stack_min_col_h(ar, w_slot):
     else:
         ih = a_min / iw_max
     return 2 * (ih + MEDIA_PAD) + COL_GAP
+
+
+def single_min_col_h(ar, w_slot):
+    """То же, что `stack_min_col_h`, но для ОДИНОЧНОГО бокового снимка:
+    высота колонки, на которой он впервые берёт `MEDIA_MIN_SHARE`. Вся
+    разница в счёте — колонка здесь не делится пополам, поэтому и запас
+    `COL_GAP` между половинами не нужен.
+
+    Близнец, а не общий счёт с параметром «сколько половин»: два вызова с
+    разным делителем читаются хуже, чем две четырёхстрочные функции рядом,
+    — а порог и обратный счёт к `media.media_box_size` у них общие и взяты
+    из одного места (`MEDIA_MIN_SHARE`, `media_share`).
+
+    None — тот же смысл, что у близнеца: порог не берётся НИ НА КАКОЙ
+    высоте, снимок упирается в ШИРИНУ слота, и освобождать вертикаль
+    бессмысленно. Отказ обязан отличать эти два случая, иначе он советует
+    не то."""
+    a_min = MEDIA_MIN_SHARE * SLIDE_AREA
+    iw_max = max(0.01, w_slot - MEDIA_PAD)
+    if ar:
+        ih = (a_min / ar) ** 0.5
+        if ih * ar > iw_max:
+            return None
+    else:
+        ih = a_min / iw_max
+    return ih + MEDIA_PAD
+
+
+def side_single_refusal(sid, mw, mh, share, ar, w_slot, col_h, h_cap):
+    """Отказ одиночного БОКОВОГО снимка по порогу площади — ОДИН текст на
+    оба пути, которые этот снимок считают (`content` и `stage_overview`).
+
+    Называет не «нет места», а СКОЛЬКО ИМЕННО вертикали не хватает: тому,
+    кто расставляет фотографии, нужно именно это число — иначе отказ
+    читается как «сборка не умеет», а не как «кадр полон». Тот же договор
+    и тот же порядок слов, что у `plan_side_with_columns` и у отказа
+    стопки."""
+    need_h = single_min_col_h(ar, w_slot)
+    if need_h is None:
+        sovet = (f"вертикаль тут не поможет: снимок упирается в ШИРИНУ "
+                 f"слота {w_slot:.2f}\" — нужен слот шире (`media_w:`) "
+                 f"либо кадр-свидетельство (`media_hero:`)")
+    else:
+        sovet = f"снимку нужно {need_h:.2f}\" колонки"
+        if need_h > col_h + 0.005:
+            sovet += (f", а есть {col_h:.2f}\" — освободить "
+                      f"≈{need_h - col_h:.2f}\" вертикали (пункт-два "
+                      f"перечня либо плашку)")
+        if need_h > h_cap + 0.005:
+            sovet += (f"; это выше потолка бокового снимка {h_cap:.2f}\", "
+                      f"который поднимают точечно — "
+                      f"`MEDIA_H_CAP_OVERRIDE`")
+    report.warn(f"[кадр] {sid}: снимок не ставится — формы выше оставили "
+                f"колонке {col_h:.2f}\", коробка {mw:.2f}x{mh:.2f}\" это "
+                f"{share * 100:.2f}% площади кадра при пороге "
+                f"{MEDIA_MIN_SHARE * 100:.1f}%: это марка, а не "
+                f"фотография. {sovet}")
 
 
 def plan_side_with_columns(sl, cols, img, body_w_top, avail_cols, h_cap):
@@ -1073,10 +1202,11 @@ def content(p, sl, root):
     photo_strip_y = itog_y - strip_h - (GAP if photos and it else 0.0)
     bb2 = photo_strip_y - (GAP if photos or it else 0.0)
 
-    img = resolve_media(sl.meta, sl.sid)
+    img = media_of(sl)
     hero = img is not None and bool(sl.meta.get("media_hero"))
     col_bot, body_w_top = bb2, FULL_W
     if hero:
+        MEDIA_SEEN[sl.sid] = "ставлен"
         x_box, col_bot, _y_top = place_hero_centered(s, sl, img, bb2)
         body_w_top = x_box - COL_GAP - MX
         y = heading(s, sl, width=body_w_top)
@@ -1210,6 +1340,7 @@ def content(p, sl, root):
                         f"телом просят {need_full + body_reserve:.2f}\" "
                         f"высоты, а полоса оставила им {col_bot - y:.2f}\"; "
                         f"сопоставление важнее картинки")
+            PHOTOS_SEEN[sl.sid] = "назван"
             photos, strip_h = None, 0.0
             # Тот же счёт, каким считался `bb2` выше, но без полосы.
             col_bot = (bb - it_h) - (GAP if it else 0.0)
@@ -1237,6 +1368,8 @@ def content(p, sl, root):
             # которого правка и затевалась: проба s11/s12 — 0,61% и 0,67%
             # площади кадра, поставленные молча ПОСЛЕ честного отказа.
             img_placed = bool(img) and not hero
+            if img_placed:
+                MEDIA_SEEN[sl.sid] = "назван"
             body_w_cols = body_w_top
             # Потолок растёт до того, что столбцы просят сами: на полной
             # ширине кадра этой деки `need` ни разу не выходит за 2,80"
@@ -1359,11 +1492,28 @@ def content(p, sl, root):
     if stack:
         draw_img, draw_img2 = stack
     elif not hero and img and not img_placed and (col_bot - y) >= 0.6:
-        mw, mh = media.media_box_size(media.img_ar(img, sl.sid),
-                                      sl.media_w or MEDIA_W,
-                                      min(h_cap, col_bot - y))
-        body_w = body_w_top - mw - COL_GAP
-        draw_img = (MX + body_w + COL_GAP, y, mw, mh)
+        # ПОРОГ ПЛОЩАДИ И ЗДЕСЬ — третий и последний путь бокового
+        # снимка. Прежде он был единственным, который коробку считал, а
+        # долю НЕ проверял: рисовал молча что получилось. Замер круга
+        # #363 по собранной деке — шесть кадров с иллюстрацией размером с
+        # иконку, все шестеро пришли этой ветвью и все шестеро упираются в
+        # ВЫСОТУ: колонка здесь считается ПОСЛЕ тяжёлых форм и получает
+        # остаток (s38 — плашки съели 4,28" из 5,98" тела, снимку
+        # осталось 1,19" и 1,2% площади кадра). Порог один на три пути
+        # нарочно: снимок, которого не видно с пятого ряда, не становится
+        # видимым от того, какой ветвью его поставили.
+        ar = media.img_ar(img, sl.sid)
+        w_slot = sl.media_w or MEDIA_W
+        col_h = min(h_cap, col_bot - y)
+        mw, mh = media.media_box_size(ar, w_slot, col_h)
+        share = media_share(mw, mh)
+        if share < MEDIA_MIN_SHARE:
+            side_single_refusal(sl.sid, mw, mh, share, ar, w_slot, col_h,
+                                h_cap)
+            MEDIA_SEEN[sl.sid] = "назван"
+        else:
+            body_w = body_w_top - mw - COL_GAP
+            draw_img = (MX + body_w + COL_GAP, y, mw, mh)
     elif not hero and img and not img_placed:
         # Места под снимок не осталось — он НЕ рисуется вовсе, тем же
         # договором, что «файла нет». Визуальный осмотр Л11 поймал на s32
@@ -1371,6 +1521,7 @@ def content(p, sl, root):
         # ушедшую в минус высоту, и кадр печатал фото ПОВЕРХ подвала.
         report.warn(f"[кадр] {sl.sid}: фото не рисуется — формы выше "
                     f"оставили {col_bot - y:.2f}\" вместо нужных 0.6\"+")
+        MEDIA_SEEN[sl.sid] = "назван"
 
     if not body_drawn:
         runs = tail_runs
@@ -1390,12 +1541,14 @@ def content(p, sl, root):
 
     if draw_img:
         media.draw_media(s, sl.sid, img, *draw_img)
+        MEDIA_SEEN[sl.sid] = "ставлен"
     if draw_img2:
         media.draw_media(s, sl.sid, img2, *draw_img2)
         MEDIA2_SEEN[sl.sid] = "ставлен"
     if photos:
         media.photo_strip(s, sl.sid, photos, MX, photo_strip_y, FULL_W,
                           strip_h, tag=f"{sl.sid}/фото-полоса")
+        PHOTOS_SEEN[sl.sid] = "ставлен"
 
     if it:
         itog.check_itog(sl.sid, it, FULL_W, ITOG)
@@ -1406,6 +1559,104 @@ def content(p, sl, root):
     gold_tick(s, sl.sid, MX, sl.tick_y or (TITLE_Y + 0.98))
     footer(s, sl)
     return s
+
+
+# ════════════════════════════════════════════════════════════════════
+# доля иллюстрации кадра — замечание `[снимок]`
+# ════════════════════════════════════════════════════════════════════
+# PHOTO_MIN_SHARE — доля площади кадра под ИЛЛЮСТРАЦИЯМИ (все снимки
+# страницы, кроме иконок), ниже которой кадр получает непробивающее
+# замечание. Это НЕ второй `MEDIA_MIN_SHARE`: тот решает, ставить ли один
+# боковой снимок, и живёт внутри раскладки; этот смотрит на СОБРАННУЮ
+# страницу целиком и ловит то, что раскладке по отдельности показалось
+# допустимым.
+#
+# ОТКУДА 7,0%. Замер долей крупнейшей иллюстрации по собранным декам
+# курса: медиана 8,4% (Л13) · 10,2% (Л11) · 11,5% (Л09) · 33,4% (Л12).
+# Порог проверен НА ОПРОВЕРЖИМОСТЬ, а не подобран: на Л12 — единственной
+# деке курса, где ни одно фото не ниже 18%, то есть где покрытие принято
+# без оговорок, — 7,0% даёт РОВНО НОЛЬ срабатываний, а на Л13 говорит про
+# 15-16 кадров из 35 с иллюстрацией. Сторож, который молчит там, где
+# работа принята, и говорит там, где она сломана, меряет то, что нужно.
+PHOTO_MIN_SHARE = 0.070
+
+
+def _icon_blobs():
+    """Отпечатки файлов иконок. Иконка — не иллюстрация: она ярлык
+    смысла, её площадь к доказательности кадра не относится, и считать её
+    фотографией значило бы объявить здоровым кадр, где «снимок» — это
+    пять значков по 0,4 дюйма.
+
+    Отличаются именно отпечатком содержимого, а не размером фигуры: порог
+    по размеру соврал бы в обе стороны — крупная иконка прошла бы за
+    фотографию, а вырожденный снимок (ровно то, что ищем) за иконку."""
+    out = set()
+    for p in sorted(IKON_DIR.rglob("*")):
+        if p.is_file():
+            out.add(hashlib.sha1(p.read_bytes()).hexdigest())
+    return out
+
+
+def _photo_rects(sl, icons):
+    """Рамки НЕ-иконочных снимков страницы в дюймах, обрезанные гранью
+    листа. Порт счёта `media._pic_rects` — он приватный и иконок не
+    отделяет."""
+    out = []
+    for shp in sl.shapes:
+        if shp.shape_type != MSO_SHAPE_TYPE.PICTURE:
+            continue
+        if None in (shp.left, shp.top, shp.width, shp.height):
+            continue
+        try:
+            if hashlib.sha1(shp.image.blob).hexdigest() in icons:
+                continue
+        except Exception:                       # noqa: BLE001
+            pass
+        x0, y0 = max(0.0, Emu(shp.left).inches), max(0.0, Emu(shp.top).inches)
+        x1 = min(SLIDE_W, Emu(shp.left + shp.width).inches)
+        y1 = min(SLIDE_H, Emu(shp.top + shp.height).inches)
+        if x1 > x0 and y1 > y0:
+            out.append((x0, y0, x1, y1))
+    return out
+
+
+def check_photo_share(p, sids):
+    """`[снимок]`: иллюстрация кадра мельче `PHOTO_MIN_SHARE`.
+
+    Смотрит СОБРАННУЮ деку, а не фронтматтер и не самоотчёт раскладки —
+    тот же договор, что у `media.check_hero_order`: раскладка доложила,
+    что снимок поставлен, и была права; вопрос в том, ЧТО вышло на лист.
+
+    СЧЁТ ПО ОБЪЕДИНЕНИЮ ВСЕХ снимков страницы, а не по крупнейшему из них,
+    и это уточнение не косметическое. Полоса `photos:` ставит 2-3 кадра
+    МЕЛКИМИ по устройству формы, у каждого своя подпись-вывод, и
+    доказывают они вместе: по сумме s05 даёт 10,3%, s17 — 6,4%, s26 —
+    7,5%, по крупнейшему же все трое — 3,6-3,7%, то есть здоровая полоса
+    ложно шла бы в брак. Объединение, а не сумма площадей, — чтобы нахлёст
+    не считался дважды (та же причина, что в `media.union_area`).
+
+    Кадр БЕЗ иллюстрации вовсе не трогается: «иллюстрации тут нет» — это
+    другой разговор (плотность кадров по разделам, канон CLAUDE.md), и
+    вести его числом про долю площади нельзя.
+
+    Тег `[снимок]` НЕ блокирующий: кадр физически цел, и выбор между
+    «срезать текст» и «снять фотографию» — решение владельца, не
+    сборки."""
+    icons = _icon_blobs()
+    for sid, sl in zip(sids, p.slides):
+        rects = _photo_rects(sl, icons)
+        if not rects:
+            continue
+        share = media.union_area(rects) / (SLIDE_W * SLIDE_H)
+        if share >= PHOTO_MIN_SHARE:
+            continue
+        report.warn(
+            f"[снимок] {sid}: иллюстрация занимает {share * 100:.1f}% "
+            f"площади кадра при пороге {PHOTO_MIN_SHARE * 100:.1f}% "
+            f"({len(rects)} снимк(ов) на кадре) — с пятого ряда такая "
+            f"иллюстрация не свидетельствует. Освободить ей вертикаль "
+            f"(пункт перечня, плашку) либо снять её вовсе: картинку лучше "
+            f"не ставить, чем ставить слабую")
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -1420,15 +1671,37 @@ BUILDERS = {"cover": cover, "hero_cover": hero_cover,
 def build(slides_dir, out, *, root=None, only=None):
     root = root or slides_dir
     p = prims.new_deck()
+    MEDIA_SEEN.clear()
     MEDIA2_SEEN.clear()
-    n = 0
+    PHOTOS_SEEN.clear()
+    n, sids = 0, []
     for f in slidefile.slide_files(slides_dir, only):
         sl = slidefile.read_slide(f)
         if sl is None:
             continue
-        sl.media_w = None
+        # `media_w:` — ШИРИНА СЛОТА бокового снимка этого кадра, вместо
+        # умолчательной `MEDIA_W`. Прежде здесь стояло безусловное
+        # `sl.media_w = None`, то есть поле кадра не читалось НИКОГДА, —
+        # при том что все три отказа бокового снимка советуют «нужен слот
+        # шире (`media_w:`)». Совет, отсылающий к рычагу, которого нет, —
+        # хуже отсутствия совета: по нему правят фронтматтер и не
+        # понимают, почему на экране не изменилось ничего. Из двух выходов
+        # (убрать совет либо завести рычаг) взят второй: разводка слота
+        # уже протянута через все пути (`sl.media_w or MEDIA_W`), не
+        # хватало ровно этого чтения. Ни один кадр деки поля не
+        # объявляет, так что раскладка сегодня не двинулась — рычаг
+        # заведён для следующей правки, а не применён задним числом.
+        try:
+            raw_w = sl.meta.get("media_w")
+            sl.media_w = float(raw_w) if raw_w not in (None, "") else None
+        except (TypeError, ValueError):
+            report.warn(f"[кадр] {sl.sid}: `media_w: {sl.meta.get('media_w')!r}`"
+                        f" — не число, слот снимка остаётся умолчательным "
+                        f"{MEDIA_W:.2f}\"")
+            sl.media_w = None
         kind = str(sl.meta.get("type") or "assertion_visual").strip()
         s = BUILDERS.get(kind, content)(p, sl, root)
+        sids.append(sl.sid)
         markup.notes_with_links(s, sl.notes)
         if sl.sid not in report.GOLD_SEEN:
             report.warn(f"[золото] {sl.sid}: золотого акцента на кадре нет")
@@ -1437,6 +1710,28 @@ def build(slides_dir, out, *, root=None, only=None):
         # потому что молчит не `content`, а всякий путь, который про
         # `media_2:` просто не знает — замер s29 (`stage_overview` читает
         # только `media:`): поле объявлено, фигуры нет, отчёт пуст.
+        # Те же два сторожа по тому же образцу, на `media:` и `photos:`.
+        # Четыре молчавших случая, которые они закрывают (замер круга
+        # #363): `cover` и `qa` не зовут `media_of` вовсе, а
+        # `stage_overview` и `divider` не читают `photos:` — объявленное
+        # поле исчезало без фигуры на экране и без строки в отчёте.
+        m = str(sl.meta.get("media") or "").strip()
+        if m and m not in ("none", "None") and sl.sid not in MEDIA_SEEN:
+            report.warn(f"[кадр] {sl.sid}: `media` объявлен, а раскладка "
+                        f"`{kind}` его не берёт — снимок не нарисован и не "
+                        f"отказан по месту. Боковой снимок умеют "
+                        f"`assertion_visual`/`comparison`/`case_study`/"
+                        f"`keystone`, снимок раздела — `section_divider`, "
+                        f"hero — `hero_cover`/`hero_closing`; здесь поле "
+                        f"либо лишнее, либо кадру нужна другая раскладка")
+        if sl.meta.get("photos") and sl.sid not in PHOTOS_SEEN:
+            report.warn(f"[кадр] {sl.sid}: `photos` объявлен, а раскладка "
+                        f"`{kind}` его не берёт — полоса фото не "
+                        f"нарисована и не отказана по месту. Полосу 2-3 "
+                        f"фото в ряд умеет только `content` (то есть "
+                        f"`assertion_visual`/`comparison`/`case_study`/"
+                        f"`keystone`), и `stage_overview` с "
+                        f"`section_divider` в их число НЕ входят")
         if sl.meta.get("media_2") and sl.sid not in MEDIA2_SEEN:
             report.warn(f"[кадр] {sl.sid}: `media_2` объявлен, а раскладка "
                         f"`{kind}` его не берёт — второй снимок не "
@@ -1447,6 +1742,10 @@ def build(slides_dir, out, *, root=None, only=None):
                         f"раскладка")
         n += 1
     metrics.font_gaps()
+    # Доля иллюстрации мерится ПО СОБРАННОЙ деке и ДО `p.save`: отчёт
+    # печатается сразу после `build`, и замечание, добытое после него,
+    # до глаз не доходит.
+    check_photo_share(p, sids)
     p.save(str(out))
     return n
 

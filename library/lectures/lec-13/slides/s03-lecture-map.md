@@ -3,6 +3,7 @@ id: s03
 type: assertion_visual
 title: "Маршрут лекции — пять разделов"
 source: "—"
+media: assets/screenshots/s11-deutsche-bahn-ice.jpg
 assertion: "Пять разделов: controlled → highway → urban → exception → замыкание"
 learning_goal: "Навигация по лекции — куда мы идём за 90 минут"
 learning_outcomes: [LO1]
@@ -23,7 +24,7 @@ status: draft
 
 **Контролируемое.** Склад · порт · рельсы · накопительная карта раздела.
 
-**Магистраль.** ORION как заземление · Aurora · КамАЗ · банкротства беспилотных грузоперевозок · sim-to-real.
+**Магистраль.** ORION как заземление · Aurora · КамАЗ · банкротства беспилотных грузоперевозок · перенос из симулятора в реальность.
 
 **Город + последняя миля.** Waymo · Apollo Go · Pony.ai · Tesla Austin · Cruise · Uber Tempe · Tesla NHTSA · Starship · Zipline.
 

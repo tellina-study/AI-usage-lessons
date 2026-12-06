@@ -32,7 +32,7 @@ deck:
   version: v2-deckkit-rebuild
   source: chapter v2 multi-part (status=draft, ~31k слов; chapter.md + chapter-part2.md + chapter-part3.md)
   plan: library/lectures/lec-13/rework/architecture.md
-  keystone_axis: "Измеренная тройка парков (1 000 000 складских роботов / ~10 Aurora / 3 067 Waymo) — разброс на 5 порядков, объяснённый структурированностью среды, не датой выхода технологии"
+  keystone_axis: "Измеренная тройка парков (1 000 000 складских роботов / 20+ Aurora, III кв. 2026 / 3 791 Waymo, подача NHTSA май 2026) — разброс на 5 порядков, объяснённый структурированностью среды, не датой выхода технологии"
 
 # Final slide list (47 слайдов; было 41, +6 — см. architecture.md §4 «итог по счёту issue»):
 #
@@ -65,7 +65,7 @@ deck:
 #   s20 — Survivor consolidation 10:1
 #   s21 — Trucker shortage false framing
 #   s22 — Starsky / Seltz-Axmacher quote
-#   s23 — NEW накопительная карта закрытия: уровни 1-2, парк ~10 Aurora (ЗАМЕНЯЕТ старый s21)
+#   s23 — NEW накопительная карта закрытия: уровни 1-2, парк 20+ Aurora (ЗАМЕНЯЕТ старый s21)
 #
 # Divider 3: s24
 #
@@ -80,7 +80,7 @@ deck:
 #   s32 — Cruise: цена (SPLIT #2)
 #   s33 — Uber Tempe 2018 (слом ритма — инверсия)
 #   s34 — Tesla Autopilot NHTSA
-#   s35 — NEW накопительная карта закрытия: уровни 1-3(+4), парк 3 067 Waymo (ЗАМЕНЯЕТ старый s32)
+#   s35 — NEW накопительная карта закрытия: уровни 1-3(+4), парк 3 791 Waymo (ЗАМЕНЯЕТ старый s32)
 #
 # Divider 4: s36
 #

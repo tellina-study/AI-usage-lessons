@@ -7,7 +7,7 @@ assertion: "KONUX + Deutsche Bahn: прогностическое обслужи
 learning_goal: "Rail PdM + границы уровня 1 (humanoid hype, capital intensity, lights-out)"
 learning_outcomes: [LO1, LO2]
 chapter_ref: "§1.6 + §1.7 — Железная дорога + Границы уровня 1"
-media: assets/screenshots/s12-konux-rail-sensor.jpg
+media: assets/screenshots/s12-rail-switch-point-machine.jpg
 failure_bucket: strict_in
 blocks:
   - {label: "Интервал обслуживания стрелок", value: "6 мес → 12-18 мес", note: "по графику → по техническому состоянию (на части стрелок — сокращение до 2-3 мес)", key: true}
@@ -19,12 +19,10 @@ columns:
       - "Вход — поток с датчиков на самом переводе"
       - "Выход — прогноз износа и окно обслуживания до отказа"
       - "Стрелки — самая частая причина задержек в сети"
-      - "Внедрение медленное — тот же затяжной пилот, что в Лекции 11"
   right:
     head: "Три границы уровня 1"
     items:
       - "Хайп о человекоподобных роботах — пока испытания"
-      - "Sparrow+Vulcan дешевле робота вдвое-втрое"
       - "«Склад без людей» — миф для широкого ассортимента"
       - "Сезонный сдвиг — классификатор чаще ошибается на пиках"
 status: draft

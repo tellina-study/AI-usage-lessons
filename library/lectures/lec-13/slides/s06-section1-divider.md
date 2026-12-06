@@ -3,6 +3,7 @@ id: s06
 type: section_divider
 title: "Раздел 1. Контролируемая среда"
 source: "—"
+media: assets/screenshots/s10b-long-beach-terminal.jpg
 assertion: "Раздел 1. Контролируемая среда: склад, порт, рельсы. Цена ошибки — копейки складской переукладки."
 learning_goal: "Section break + эскалация цены ошибки, шаг 1"
 learning_outcomes: [LO1]

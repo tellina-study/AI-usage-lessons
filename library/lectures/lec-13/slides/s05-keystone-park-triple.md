@@ -15,7 +15,7 @@ blocks:
 photos:
   - {media: "assets/screenshots/s08-amazon-warehouse-robot-2020.jpg", caption: "склад: геометрия размечена заранее"}
   - {media: "assets/screenshots/s05-aurora-profile.jpg", caption: "магистраль: один согласованный маршрут"}
-  - {media: "assets/screenshots/s24-waymo-self-driving-side.jpg", caption: "город: сцена каждый раз новая"}
+  - {media: "assets/screenshots/s05-waymo-ipace-westwood-la.jpg", caption: "город: сцена каждый раз новая"}
 todo_gap: "**Второй ряд пока пуст.** Материала от ведущего к этому моменту нет; если появится до лекции, встанет здесь."
 itog:
   yarlyk: "Строка вывода"

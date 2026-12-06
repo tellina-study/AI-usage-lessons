@@ -993,9 +993,11 @@ These seven questions complement the seven-criteria framework: the criteria tell
 
 The fifth and final section — let's count one more number together.
 
-**Twelve cases out of twenty-nine.** The registry of case studies is a by-name list of this lecture's cases, each checked for whether a second number for comparison is quoted alongside its main one. It holds twenty-nine cases with a measurable claim, and in twelve of them the main claim lacks a baseline in the same unit. Forty-one percent — and the other side of it matters exactly as much: seventeen cases did quote the baseline, so the requirement is satisfiable.
+**Nine cases out of twenty-seven.** The registry of case studies is a by-name list of this lecture's cases, each checked for whether a second number for comparison is quoted alongside its main one. It holds twenty-seven cases with a measurable claim about an effect, and in nine of them the main claim lacks a baseline in the same unit. Thirty-three percent, one in three — and the other side of it matters exactly as much: eighteen cases did quote the baseline, so the requirement is satisfiable.
 
-Examples from this very lecture. Symbotic — a backlog of more than five billion, but the cost of a comparable classical fulfillment center is never named. UPS ORION saves three to four hundred million a year, but the routing baseline before ORION was never disclosed.
+**And a second number, which I ask you to remember separately: three cases produced no effect figure at all.** Waymo Via — Alphabet never disclosed the sum. Nuro — "it didn't pay off," with no magnitude. Zipline — the frame carries the sensor's detection range, a property of the device rather than a result of using it. These three stand in neither the numerator nor the denominator: there is nothing to ask a baseline of. A missing baseline and a missing number are different faults, and the second is worse: the first you can argue with, the second leaves nothing to discuss.
+
+Examples from this very lecture. Symbotic — an order book of more than five billion, but the cost of a comparable classical fulfillment center is never named. UPS ORION saves three to four hundred million a year, but the routing baseline before ORION was never disclosed. Apollo Go — seventeen million rides across twenty-two cities, but what share of those cities' taxi trips that is goes unsaid.
 
 The absence of a baseline is a feature of the vendor-case genre, not a flaw of individual authors. And honestly: this lecture's own material went through the same count, and the finding doesn't spare its own cases.
 

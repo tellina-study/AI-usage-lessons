@@ -9,8 +9,8 @@ learning_outcomes: [LO1, LO2]
 chapter_ref: "§2.6 — закрытие раздела 2"
 failure_bucket: strict_in
 blocks:
-  - {label: "Случаев с числом в разделе 2", value: "12"}
-  - {label: "Из них эффект без базы", value: "4 из 12", key: true}
+  - {label: "Случаев с числом в разделе 2", value: "11"}
+  - {label: "Из них эффект без базы", value: "2 из 11", key: true}
 scheme:
   kind: lestnitsa
   direction: "вниз"

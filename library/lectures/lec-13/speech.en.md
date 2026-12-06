@@ -13,7 +13,7 @@ branch: issue-363-lec-13-deck-rebuild
 type: speech
 length_words_target: ~6.8k (matches RU visible body)
 derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, deck.yaml, slides/*]
-keystone_axis: "The measured park triple (1,000,000 warehouse robots / ~10 Aurora / 3,067 Waymo) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
+keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Aurora, Q3 2026 / 3,791 Waymo, NHTSA May 2026) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
 pacing_target: "~88.3 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
@@ -33,7 +33,7 @@ notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) 
 
 ### What to keep in mind
 
-The main idea is no longer "a five-level ladder, revealed all at once" but **a spread across three numbers that the lecture explains as it goes**: a million warehouse robots, about ten Aurora trucks, three thousand sixty-seven Waymo vehicles. The keystone (s05) does not reveal the ladder — it poses the question. The full ladder only comes together at the close of each section through a cumulative map (s13, s23, s35), converging at s46-s47.
+The main idea is no longer "a five-level ladder, revealed all at once" but **a spread across three numbers that the lecture explains as it goes**: a million warehouse robots, more than twenty Aurora trucks, three thousand seven hundred ninety-one Waymo vehicles. The keystone (s05) does not reveal the ladder — it poses the question. The full ladder only comes together at the close of each section through a cumulative map (s13, s23, s35), converging at s46-s47.
 
 The tone is "trust but verify." More than half the content is about failures. Cruise is now split across two slides (s31 the event, s32 the price) without the "centerpiece case" framing — it is no more important than Uber Tempe or the Houthis. Uber Tempe (s33) opens with the number 5.6 seconds, not with the chronology — a deliberate rhythm break. UPS ORION (s15) and the decision framework (s42) are the main anti-hype moments.
 
@@ -73,11 +73,11 @@ Three business-press headlines over eighteen months. Three pictures that are cha
 
 [center panel]
 
-**March 2026.** Waymo. Five hundred thousand paid rides per week. Three thousand sixty-seven vehicles. More than ten US cities. Over nineteen months — a tenfold growth. And yet the company does not publicly report profitability per ride.
+**2026.** Waymo. Five hundred thousand paid rides per week as of March. Three thousand seven hundred ninety-one vehicles — per the NHTSA disclosure of May 6, against three thousand sixty-seven on the same form for December 2025. Fifteen metropolitan areas and six airports by December. And yet the company does not publicly report profitability per ride. The "four thousand and more vehicles" that circulated in the press I will not quote: it is a retelling citing anonymous sources, and Waymo itself declined to comment.
 
 [right panel]
 
-**February 2026.** Tesla Robotaxi in Austin. Launched June 22, 2025. Fourteen crashes over eight months. About eight hundred thousand paid miles. The first public statistics for a vision-only stack, without lidar and without an HD map.
+**February 2026.** Tesla Robotaxi in Austin. Launched June 22, 2025. Fourteen crashes — that is the count as of the NHTSA disclosure of February 17, 2026, and I am not deriving a rate from it here: Tesla does not publish mileage as of that same date. Its mileage comes in its own units and on its own dates: six hundred ten thousand paid miles at the end of 2025, one million seven hundred thousand at the end of March 2026, three million one hundred thousand over the period from January 22 to October 18, 2026 — and that is already a third unit of account. The first public statistics for a vision-only stack, without lidar and without an HD map — a high-definition map.
 
 [pause, lower your voice]
 
@@ -153,17 +153,17 @@ Remember **ODD** and **OR** — the two key words of the lecture.
 
 ---
 
-## s05 — Keystone: three parks, a thousandfold difference · 2 min
+## s05 — Keystone: three parks, a fifty-thousandfold difference · 2 min
 
 Here are three numbers I'll start with, and I deliberately won't explain them right now.
 
 [pointing at the blocks]
 
-First — more than a million warehouse robots in the Amazon Robotics network, as of summer 2025. Second — about ten Aurora trucks on commercial routes, as of the end of 2025. Third — three thousand sixty-seven fifth-generation Waymo vehicles, per the NHTSA disclosure as of December 2025.
+First — more than a million warehouse robots in the Amazon Robotics network, summer 2025. Second — more than twenty driverless Aurora trucks, the third quarter of 2026. Third — three thousand seven hundred ninety-one Waymo vehicles, per the NHTSA disclosure of May 6, 2026.
 
 [pause]
 
-The same investment horizon, the same level of technology — and a five-order-of-magnitude spread in deployment scale. A million versus ten.
+The same investment horizon, the same level of technology — and a five-order-of-magnitude spread in deployment scale. A million versus twenty.
 
 I'm deliberately leaving this spread unexplained — the answer to it is tonight's question: in what environment do you work, and what follows from that for your AI stack. The full ladder will come together over sections one through four; we'll return to these numbers at the close.
 
@@ -171,7 +171,7 @@ I'm deliberately leaving this spread unexplained — the answer to it is tonight
 
 This is where the keystone's second row was supposed to go — my own personal testimony on logistics. I don't have one for this lecture's material, and I won't invent one just to make the slide symmetrical. You're seeing a gap, not a fabrication.
 
-The line to carry into the first section: three parks, a thousandfold difference. It's not about the technology's release date — it's about how structured the environment is.
+The line to carry into the first section: three parks, a fifty-thousandfold difference — a million warehouse robots against twenty Aurora trucks. It's not about the technology's release date — it's about how structured the environment is.
 
 [Transition to s06]
 
@@ -229,7 +229,7 @@ And on the same day, 30 June 2025, together with the millionth robot, Amazon ann
 
 Let's stop here, because DeepFleet rearranges the verdict of this whole section. Before it, you could say this about the warehouse: the learned part here does recognition, while the control core — inventory accounting, bin addressing, work orders to the crew — stays classical. Fleet coordination is a decision about who goes where. And since 2025, a learned model makes it. So the warehouse has three tiers: recognition has been learned since the early twenties, fleet coordination became learned in twenty-five, execution runs on rules. And immediately, the check for a baseline: the 10% is a percentage of the same fleet's previous travel time; Amazon does not disclose the absolute minutes, so it cannot be verified from outside. We hold it as a vendor claim with a figure and without a denominator.
 
-And we can already compare the parks: a million Amazon robots against ten Aurora trucks — a hundred-thousandfold difference. Against three thousand Waymo vehicles — a hundredfold difference. Autonomy in the controlled environment is already massive. Autonomy on the road is still narrow.
+And we can already compare the parks: a million Amazon robots against twenty-odd Aurora trucks — fifty thousand times more. Against three thousand seven hundred ninety-one Waymo vehicles — two hundred and sixty times more. Autonomy in the controlled environment is already massive. Autonomy on the road is still narrow.
 
 [Transition to s10]
 
@@ -341,7 +341,7 @@ UPS ORION isn't the only example — FedEx, Maersk, ZIM use the same class of me
 
 Aurora Innovation — the first company in the US to launch a fully driverless commercial freight run on the highway. May 1, 2025. The Dallas-Houston route, about two hundred forty miles of the I-45.
 
-The fleet by the end of 2025 — about ten vehicles. The PACCAR Peterbilt platform plus the Aurora Driver software stack. Expansion in 2026 — Fort Worth-El Paso, Phoenix.
+The fleet by the end of 2025 — about ten vehicles, more than twenty by the end of the third quarter of 2026. The PACCAR Peterbilt platform plus the Aurora Driver software stack. Expansion in 2026 — Fort Worth-El Paso, Phoenix.
 
 The main thing that sets Aurora apart from the ones that didn't survive — **crawl-walk-run**. Crawl — years of tests with a safety operator, 2018-2024. Walk — Dallas-Houston with an operator, 2023-2024. Run — the driverless commercial launch of May 2025 on a single route, worked out over years.
 
@@ -349,7 +349,11 @@ This is engineering discipline. Aurora doesn't promise "we'll replace X percent 
 
 [pause]
 
-Remember: **ten vehicles**. That's the second number from our triple. Everyone else promised thousands and didn't make it. Aurora promised ten and got there.
+Remember: **more than twenty vehicles**. That's the second number from our triple. Everyone else promised thousands and never arrived; Aurora promised ten and arrived.
+
+[slowly]
+
+Aurora's second promise, though, it did not keep, and that has to be said in the same breath — otherwise this turns into a sermon. In February 2026 it announced: we will exit 2026 with more than two hundred trucks. In the shareholder letter for the third quarter, dated October 28, more than twenty are built, and that same letter moves the two-hundred mark to the end of February. A slip of about six weeks, announced two months before its own deadline. Twenty at the end of September against two hundred by year-end admits that an eightfold rise in a single quarter will not happen. Remember the shape of this: both figures public, both from the same author, both in the same unit, eight months apart.
 
 [Transition to s17]
 
@@ -361,7 +365,7 @@ Alongside Aurora — two other highway programs.
 
 **Mobileye** — spun off from Intel in 2022, public on NASDAQ. **SuperVision** — a camera-only stack, about three hundred thousand consumer vehicles by 2025. **Chauffeur** — the next level, L3 eyes-off, on premium European models: Polestar 4, Audi Q6 e-tron, Volkswagen Touareg.
 
-A different business model than Aurora's. Aurora — ten L4 trucks on one route. Mobileye — a million L3 passenger cars.
+A different business model than Aurora's. Aurora — more than twenty L4 trucks on one route. Mobileye — a million L3 passenger cars.
 
 And separately — the device Mobileye calls True Redundancy, because it explains what you are actually paying for in an architecture. The company built **two** development autonomous vehicles: one that drives on cameras alone, and one that drives on radar and lidar alone. In the production configuration they are combined: the camera channel is the backbone, the radar-lidar channel adds margin. Here is the difference from the industry's usual move. Usually the sensors complement each other — the camera senses some elements, the radar others, and that is fused into a single world model. At Mobileye, **each** channel is tasked with sensing all elements of the environment and building a full model on its own. Two channels — two independent full models.
 
@@ -389,7 +393,7 @@ Now the heaviest part. Five points on one timeline.
 
 **March 2023 — Embark Trucks.** Sixteen months from a SPAC IPO with a target capitalization of five point one six billion, to bankruptcy. A canonical SPAC collapse.
 
-**2023 — Waymo Via.** Alphabet shut down its own freight division. If even Alphabet couldn't find a profitable model — a structural signal for the whole industry.
+**July 2023 — Waymo Via.** Alphabet announced a freeze and a substantial reduction of its own freight division, shifting the resources into robotaxi; in strict legal terms this is not a closure, but Waymo did stop the commercial development of autonomous freight. Alphabet did not run out of money — it worked out the economics of a single driverless truck under its own cost structure and stopped developing it. When the model fails to close for a holder of practically unlimited capital, that is a structural signal for the whole industry.
 
 **January 2024 — TuSimple.** Delisting from Nasdaq, transfer of assets to Chinese structures, more than ninety-one percent of shareholder value lost.
 
@@ -417,7 +421,7 @@ Of the thirty-plus serious AV startups of 2015-2020, three or four survived. Thi
 
 Of the thirty-plus — three or four survived. Who, and why?
 
-**Waymo** — Alphabet's patient capital, crawl-walk-run, Sun-Belt-only ODD. **Aurora** — one route, ten vehicles. **Mobileye** — doesn't do L4 robotaxi at all, a narrow bet, narrow survivability. **Apollo Go** — a Baidu subsidiary, patient capital, the Chinese market.
+**Waymo** — Alphabet's patient capital, crawl-walk-run, Sun-Belt-only ODD. **Aurora** — one route, more than twenty vehicles against the two hundred promised. **Mobileye** — doesn't do L4 robotaxi at all, a narrow bet, narrow survivability. **Apollo Go** — a Baidu subsidiary, patient capital, the Chinese market.
 
 What's common? First — a patient-capital parent, willing to wait ten to fifteen years; Argo didn't have one. Second — ODD discipline. Third — the absence of overpromise. Fourth — respect for the regulator.
 
@@ -431,19 +435,27 @@ Remember these four traits — this is the survivor pattern, the sole carrier of
 
 ## s21 — Trucker shortage false framing · 2 min
 
-You'll often hear the argument: "driverless trucks will solve the trucker shortage." Let's work through the arithmetic together.
+You'll often hear the argument: "driverless trucks will solve the trucker shortage." The framing is false — but I am going to catch you out on it right now, because the most obvious way of refuting it does not work.
 
-**The ATA figures.** The peak shortage — **seventy-eight thousand drivers in 2022**. About sixty thousand for 2023.
+The temptation runs like this: take the shortage the American Trucking Associations counts — seventy-eight thousand drivers in 2022 — take Aurora's fleet, divide, and show fractions of a percent. That is how the objection is phrased in nine reviews out of ten. And it is **wrong**.
 
-**Aurora's fleet on commercial routes** — about ten vehicles.
+[pause]
 
-[pause, slowly]
+Because the vendor counts in miles, not in vehicles. Aurora at its Analyst Day in September 2026: more than thirty thousand driverless trucks by 2030, utilisation above two hundred twenty-five thousand miles a year per truck. Multiply it out. **Six and three quarters billion miles a year.** And the annual shortage in miles — seventy-eight thousand drivers at a hundred thousand miles each — is seven point eight billion. The ratio is **eighty-seven percent**. The arithmetic closes. Any one of you will overturn the "the math doesn't work" objection in two minutes, and will be right to.
 
-Seventy-eight thousand shortage. Ten vehicles. **The math doesn't work.**
+[slowly]
 
-What actually works against the shortage? Recruiting policy, programs for foreign drivers, retraining, wages, working conditions.
+The objection has to be made in three other ways, and not one of them depends on whether you believe Aurora's forecast.
 
-**The lesson for the engineer.** When a vendor uses a macro argument like "we'll solve the labor shortage" — check the arithmetic. If the deployment doesn't scale to the size of the problem — that's marketing, not engineering.
+**First — measured against promised.** Aurora's entire lifetime driverless mileage as of September 2026 is five hundred thousand miles. That is the annual mileage of five truckers, and six thousandths of a percent of the shortage. Plus the trajectory we have just seen: twenty vehicles against the two hundred promised, the mark pushed to the end of February. The gap between measured and promised is thirteen thousandfold, and all of it sits in the forecast. What needs checking is not the multiplication — that is correct. What needs checking is **whose number was put into the factors**.
+
+**Second — the subject has been swapped.** The driver shortage is a problem of hiring, retention and pay. It fell because freight volumes fell: eighty-one thousand at the 2021 peak, seventy-eight thousand in 2022, sixty thousand and below in 2023. That association's own chief economist, Bob Costello, said it plainly: things "got better for all the wrong reasons." The decade hiring figure — almost one million two hundred thousand drivers — is predominantly replacement, and predominantly local short-haul work that a driverless tractor does not do at all.
+
+**Third — the missing baseline.** Seven point eight billion miles of shortage is four percent of the entire annual mileage of US combination trucks, which is a hundred ninety-two and a half billion. Without the denominator it is a national catastrophe. With the denominator it is four percent.
+
+What does work against the shortage: visa policy, training subsidies, truck parking, flexibility in hours-of-service rules, pay. None of those measures can be bought from a stack vendor.
+
+**The lesson for the engineer.** When you hear an absolute figure for a shortage, ask for the denominator first. Four percent and a catastrophe are the same number, presented with a baseline and without one.
 
 [Transition to s22]
 
@@ -471,7 +483,7 @@ When you read optimistic forecasts about autonomous driving — come back to thi
 
 ## s23 — Closing section 2: cumulative map · 1.5 min
 
-Closing out section two with a cumulative map. Level one closed at the last closing, park — a million. Level two closes now: the semi-structured highway, park — about **ten** Aurora trucks. A hundred-thousandfold difference from level one.
+Closing out section two with a cumulative map. Level one closed at the last closing, park — a million. Level two closes now: the semi-structured highway, park — more than **twenty** Aurora trucks against its own target of two hundred by year-end. A fifty-thousandfold difference from level one.
 
 Four causes AV-trucking startups recurrently break on. First — capital intensity without revenue: if revenue is less than five percent of burned capital, that's a flag. Second — regulatory uncertainty: how many crash reports, what's in the investigation pipeline? Third — SPAC collapse: a pre-revenue merger without five years of history — don't invest. Fourth — the sim-to-real gap: only simulation without public roads — a red flag.
 
@@ -499,7 +511,7 @@ Another step up. Pedestrians, cyclists, emergence. The cost of error — a pedes
 
 Before we look at Waymo itself — classical taxi and delivery dispatching. **Zone dispatch**: a taxi fleet distributes vehicles by zone, a dispatcher assigns the nearest one. **Fixed-route vans**: schedules and fixed stops — predictability instead of flexibility. **Courier networks**: a dispatcher plus radio. All three are not AI, just operational logistics. This is the classical foundation on which Waymo builds its stack.
 
-Waymo — the canonical robotaxi survivor. The numbers as of March 2026: five hundred thousand paid rides per week, **three thousand sixty-seven fifth-generation vehicles** — the third number of our triple — more than ten cities: Phoenix, San Francisco, Los Angeles, Austin, Atlanta, Miami, Dallas, Houston, San Antonio, Orlando. A tenfold growth over nineteen months.
+Waymo — the canonical robotaxi survivor. Five hundred thousand paid rides per week as of March 2026. The fleet — **three thousand seven hundred ninety-one vehicles** per the NHTSA disclosure of May 6, 2026, the third number of our triple. The geography as of December 2026 — fifteen metropolitan areas and six airports: Phoenix, San Francisco, Los Angeles, Austin, Atlanta, Miami, Dallas, Houston, San Antonio, Orlando and onward. A tenfold growth in rides over nineteen months. And the mileage we will need later: two hundred seventy-one point three million driverless miles through June 2026 by the company's own page, more than three hundred million fully autonomous miles as of October 28 in Pichai's words. Two different units — remember that, they pay off four slides from here.
 
 The choice of cities — a deliberate Sun-Belt ODD: no snow, no ice. This is an engineering decision about the boundaries of ODD, not chance.
 
@@ -551,19 +563,51 @@ The lesson. Always demand unit economics per vehicle. "Total revenue growth" is 
 
 ---
 
-## s28 — Tesla Robotaxi Austin · 2.5 min
+## s28 — Tesla Robotaxi Austin · 2 min
 
 Tesla Robotaxi — Elon Musk's philosophical bet on a vision-only stack, without lidar and without an HD map.
 
-June 22, 2025 — the start in Austin. About ten Model Y vehicles. By mid-2026 — about **eight hundred thousand paid miles**, **fourteen crashes** over eight months.
+June 22, 2025 — the start in Austin. About ten Model Y vehicles on launch day; Tesla discloses its own fleet neither then nor since.
 
-The main question — can this statistic be compared with Waymo? The answer — **no, methodologically it can't.**
+The architecture — by the same three questions we asked of Aurora and Waymo. **Input** — camera frames only. **Method** — one network from pixel to steering command. **Decision** — at the output of that network, and between input and output there is no intermediate layer: no list of objects with their velocities, no position on a map, no separate planner you could pull out and inspect. At Waymo the map is an independently surveyed reference you can check the stack's claims about a stretch of road against. Here there is nothing to check against.
 
-[slowly]
+[pause]
 
-Tesla's fleet in Austin is more than **three hundred times** smaller than Waymo's — about ten vehicles against three thousand sixty-seven. A correct comparison needs mileage on the same basis. Fourteen incidents over eight hundred thousand miles — a wide confidence interval. You can't categorically conclude "safer or less safe."
+That does not make the bet stupid. Without a map, expansion is substantially cheaper: a new city needs neither a street survey nor map upkeep every time a road is repaired. Three cities in ten months is exactly that advantage. And it has two prices: there is nothing to verify with, and a single sensing channel errs with no backup. At Waymo, sun blinds a camera and lidar and radar remain; here, blinding the camera blinds the whole stack.
 
-**The lesson** — anti-confirmation-bias. Crashes per million miles is the right metric; the absolute number is deceptive.
+Incidents per the NHTSA disclosures: nine over July–November 2025, **fourteen** by the February 2026 disclosure, fifteen by the next one. The only published rate is an estimate by the outlet Electrek dated February 17, 2026: **fourteen crashes over roughly 800 thousand paid miles**, which gives about **one crash per 57 thousand miles**. The denominator there is a journalist's extrapolation rather than a company disclosure: Tesla named about seven hundred thousand paid miles by November 2025, and the outlet extended the series to eight hundred thousand.
+
+And now the thing that matters most here — what that rate gets compared with, because the multiple depends entirely on the choice of baseline. Electrek itself takes its baseline from Tesla's own safety report: roughly **one minor crash per 229 thousand miles**. Fifty-seven against two hundred twenty-nine — **four times worse**, and that is the number the outlet put in its headline. Take the NHTSA baseline for police-reported crashes instead, roughly **one per 500 thousand miles**, and the same fraction now gives **nine times worse**. One and the same fraction, two legitimate baselines, and a headline that differs by more than a factor of two. Learn the move: when someone quotes you a multiple, ask not only for the numerator but for the baseline it was computed against.
+
+Two more caveats about the rate itself. All of that mileage was accumulated with a safety monitor in the cabin — what was measured is the performance of the pair "vehicle plus a human covering for it." The incident descriptions in the database are redacted as confidential business information, so "the car erred" cannot be separated from "the car was rear-ended"; at Waymo, Zoox and Aurora they are open.
+
+And a third panel — about the fleet, because this is the trap almost the entire press fell into. The argument "Tesla's fleet is three hundred times smaller, so it's too early to compare" — the one you will meet in most publications, and the one I would have made myself a year ago — is **wrong as of December 2026**. The number **one thousand nine hundred fifty-eight**, which circulates as Tesla's fleet, is the Texas autonomous vehicle registry: the permitted capacity of a single state, where a car sitting in a parking lot is registered exactly like one carrying passengers. On November 10 it held 1,302 for Tesla against 1,297 for Waymo — a margin of five vehicles that held for days; Waymo went back ahead by adding twenty-four, and Tesla went ahead again on November 17 with a batch of two hundred Cybercabs. The lead changes with one batch of registrations. Counted homogeneously, on that same registry, Tesla is **ahead** — "Tesla's fleet is smaller" cannot be said in any phrasing at all.
+
+And the excuse "the sample is too small" will have to be set aside as well: millions of miles are past the threshold at which injury-crash rates become distinguishable. The obstacle has moved, and it has become harder — this is it.
+
+[Transition to s28a]
+
+---
+
+## s28a — Four different miles · 1.5 min
+
+Tesla publishes mileage cumulatively, once a quarter. **Six hundred ten thousand** at the end of 2025, **one million seven hundred thousand** at the end of March 2026, more than **two million four hundred thousand** at the end of June, almost **two million** at the end of September.
+
+[pause]
+
+It decreases. A cumulative series, which by definition cannot decrease: the miles have been driven, and you cannot take them back.
+
+This is not a typo and not a data revision. In the second-quarter update the chart is labelled "cumulative **paid** robotaxi miles," with the axis running to two and a half million. In the third-quarter update the same chart, in the same place of the same deck, is labelled "cumulative **driverless** robotaxi miles," with the axis running to two million. A ride with a monitor in the cabin can be paid; a service run with no passenger and no revenue can be driverless. The company did not correct a number — it changed what it counts, and explained that in not one line.
+
+The table holds four different units, and no two of them coincide: Tesla's paid miles, Tesla's driverless miles, Waymo's driverless miles, Alphabet's fully autonomous miles. **The incomparability here is in the definition of the denominator, not in the size of the sample.** A reader who follows the chart in good faith sees two and four in one report and two in the next, and has every right to conclude he has been deceived. He has not been deceived — the unit of measurement was changed under his feet.
+
+The scale above the table shows the mileage gap: more than three hundred million fully autonomous miles against a little over three million — roughly a hundredfold, and for Tesla the most favourable of its own numbers has been used. But look at the unit label: this gap too has been computed across heterogeneous units. A hundred times is an estimate of the order of magnitude, not a ratio of two identically defined quantities.
+
+And Tesla publishes no monthly mileage in any of its units — so there is nothing to divide a rate for a particular month by: a quarterly cumulative yields only an average, and that average smooths over exactly the period the incidents fell into.
+
+The conclusion "it's too early to compare" rests on three pillars, and the fleet is not among them. Mileage — off the scale. Calendar time: Waymo has driven without a driver since 2020, Tesla's counter starts on January 22, 2026, less than a year, and rare events require a calendar. And units that do not coincide.
+
+**The lesson** — do not give in to confirmation bias. Crashes per million miles is the right metric; the absolute number is deceptive. And before you divide, check that the unit in the numerator and the unit in the denominator are the same one, and that it did not change inside the series. That is verified by the axis label, not by the text of the press release: the label gets changed quietly, while the press release is written in the words "growth continues."
 
 Tesla may turn out to be right in the long run. But for today the statistical evidence is insufficient, and the engineer must keep the question open.
 
@@ -727,6 +771,10 @@ The 2024 expansion — crashes in reduced visibility, sun glare, parked emergenc
 
 Four lessons. **Naming matters** — "Autopilot" invites overtrust, when in reality it's L2 ADAS. **Driver monitoring is mandatory.** **Edge cases in perception** — distribution shift in real-world conditions. **Vision-only without an HD map** is still a research stage for L4.
 
+And straight away — why I quote no rate here. There is no rate, and that is a property of the source: NHTSA's reporting order collects incidents but not the mileage you would have to divide them by, and Tesla does not publish Autopilot-engaged miles in a comparable breakdown. Sixty-five reports is a numerator without a denominator, and it has to be handled accordingly.
+
+The human baseline, if it gets quoted alongside, is about **one point three deaths per hundred million miles** per NHTSA data: one point two six for 2023, one point three three for 2022. Not "about one" and not "about two."
+
 **The lesson.** When Tesla publishes "Autopilot is safer than a driver" — check the denominator. Tesla compares a mile on Autopilot with human fatalities across all miles, not comparable highway miles. An apples-to-oranges comparison.
 
 [Transition to s35]
@@ -735,7 +783,7 @@ Four lessons. **Naming matters** — "Autopilot" invites overtrust, when in real
 
 ## s35 — Closing section 3: cumulative map · 1.5 min
 
-Closing out section three with a cumulative map. Three levels filled in: warehouse — park a million, highway — park about ten, city robotaxi — park **three thousand sixty-seven**. The fourth level, the last mile, I'm marking separately, not as a continuation of the ladder: it's a narrow niche by design, sidewalk and air with different failure physics.
+Closing out section three with a cumulative map. Three levels filled in: warehouse — park a million, highway — more than twenty Aurora trucks, city robotaxi — **three thousand seven hundred ninety-one** Waymo vehicles. The fourth level, the last mile, I'm marking separately, not as a continuation of the ladder: it's a narrow niche by design, sidewalk and air with different failure physics.
 
 Four lessons that sum up Cruise, Uber Tempe, and Tesla from this section. **ODD discipline is critical** — Cruise. **Driver monitoring is mandatory** — Tesla, thirteen crashes with foreseeable misuse. **Naming matters** — "Autopilot" invites over-reliance. **Hardware doesn't equal a platform** — Cruise, GE Predix, a recurring pattern.
 
@@ -837,15 +885,17 @@ What saved the day — human exception teams, manual rerouting, scenario plannin
 
 ## s41 — Trucker shortage: a structural problem · 1.5 min
 
-The same number we've already heard today — **seventy-eight thousand** drivers at the 2022 peak shortage — serves a different purpose here: not illustrating faulty AV math, but examining the real causes.
+The same number we've already heard today — **seventy-eight thousand** drivers of shortage in 2022 — serves a different purpose here: examining the real causes of the shortage.
 
-Four structural causes. An aging workforce — the average age is about forty-six. Pay structure — paid per mile, not per hour, the effective rate is often below minimum wage. Lifestyle — weeks away from home. The cost of CDL training — three to seven thousand dollars, the payoff isn't obvious.
+First, a correction to the figure itself. The peak was not in 2022: eighty-one thousand two hundred fifty-eight in 2021, seventy-eight thousand in 2022, sixty thousand or fewer in 2023. And it fell because freight volumes fell. The chief economist of that same trucking association, Bob Costello, put it this way: things "got better for all the wrong reasons."
+
+Four structural causes. An aging workforce — the average age is about forty-six. Pay structure — paid per mile, not per hour, the effective rate is often below minimum wage. Lifestyle — weeks away from home. The cost of CDL training — three to seven thousand dollars, the payoff isn't obvious. Hence the ATA's decade estimate: almost one million two hundred thousand drivers over ten years, and that is predominantly **replacement** of those leaving, not growth.
 
 **What works.** Policy, programs for foreign drivers, retraining, wages, working conditions.
 
-**What doesn't solve it.** AV deployments as of 2026 — Aurora, about ten vehicles. By the end of the decade — maybe a few thousand. But seventy-eight thousand — no.
+**Why AVs will not solve it — a short return to section two.** There we worked through three pillars and showed that the objection "the math doesn't work" is itself wrong: on the vendor's miles the arithmetic closes at eighty-seven percent. The three that do work are measured against promised (five hundred thousand miles of Aurora mileage over its entire history, against the six and three quarters billion a year promised), the swapped subject (the shortage falls with freight volumes, while hiring goes to the local work a tractor does not do) and the missing baseline (four percent of the entire mileage of US combination trucks). I am not going back over it here — here we are looking at the causes, and at what actually treats the shortage.
 
-**Lesson.** When a vendor uses a macro argument like "we'll solve the labor shortage" — check the arithmetic. The right answer is not to buy the AV stack, the right answer is policy-level measures.
+**Lesson.** When a vendor uses a macro argument like "we'll solve the labor shortage" — check the arithmetic. The right answer here is policy and regulatory measures, not the purchase of an AV stack.
 
 [Transition to s42]
 
@@ -943,13 +993,13 @@ These seven questions complement the seven-criteria framework: the criteria tell
 
 The fifth and final section — let's count one more number together.
 
-**Seventeen cases out of thirty-one.** This lecture's registry of case studies holds thirty-one cases with a measurable claim, and in seventeen of them at least one such claim lacks a baseline in the same unit.
+**Twelve cases out of twenty-nine.** The registry of case studies is a by-name list of this lecture's cases, each checked for whether a second number for comparison is quoted alongside its main one. It holds twenty-nine cases with a measurable claim, and in twelve of them the main claim lacks a baseline in the same unit. Forty-one percent — and the other side of it matters exactly as much: seventeen cases did quote the baseline, so the requirement is satisfiable.
 
 Examples from this very lecture. Symbotic — a backlog of more than five billion, but the cost of a comparable classical fulfillment center is never named. UPS ORION saves three to four hundred million a year, but the routing baseline before ORION was never disclosed.
 
 The absence of a baseline is a feature of the vendor-case genre, not a flaw of individual authors. And honestly: this lecture's own material went through the same count, and the finding doesn't spare its own cases.
 
-Next to this count — the one that opened the lecture: three parks, a thousandfold difference. The two lines converge on one formula: for every number, ask for the baseline, the denominator, and the currency it was counted in.
+Next to this count — the one that opened the lecture: three parks, a fifty-thousandfold difference. The two lines converge on one formula: for every number, ask for the baseline, the denominator, and the currency it was counted in.
 
 [Transition to s47]
 
@@ -961,17 +1011,17 @@ Next to this count — the one that opened the lecture: three parks, a thousandf
 
 Let's return to the three pictures we started with — the answer by name.
 
-**Cruise went bankrupt** — not because the technology was worse: it violated ODD discipline and transparency with the regulator. Ten billion dollars ended within weeks after the cover-up.
+**Cruise went bankrupt**: it violated ODD discipline and transparency with the regulator. Ten billion dollars ended within weeks after the cover-up.
 
 **Waymo survived** — crawl-walk-run, a narrow ODD, Alphabet's patient capital. Five hundred thousand rides a week is the result of discipline, not superiority.
 
-**Tesla Austin is only just beginning** — its fleet is three hundred times smaller than Waymo's. It's too early to draw conclusions.
+**Tesla Austin is only just beginning** — its mileage is two orders of magnitude smaller: a little over three million miles against more than three hundred million. It's too early to draw conclusions.
 
 [slowly]
 
-Recap: warehouse — a million; highway — ORION, about ten; city robotaxi — three thousand sixty-seven; last mile — Starship and Zipline apart; the emergency — ML blind by definition.
+Recap: warehouse — a million; highway — ORION, more than twenty against the two hundred promised; city robotaxi — three thousand seven hundred ninety-one; last mile — Starship and Zipline apart; the emergency — machine learning blind by definition.
 
-**In what environment do you work — and what follows from that for your AI stack?** The answer: not in the technology's release date, but in the structure of the environment.
+**In what environment do you work — and what follows from that for your AI stack?** The structure of the environment gives the answer.
 
 **The bridge to lecture fourteen.** Tomorrow — telecommunications, a different environment. The skill carries over: the seven AI/not-AI criteria work anywhere there's an environment, a task, demand, and a baseline.
 

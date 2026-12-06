@@ -2,7 +2,7 @@
 id: s05
 type: keystone
 title: "Три парка, разница в тысячи раз"
-source: "Amazon Robotics press (июнь-июль 2025) · Waymo NHTSA disclosure (декабрь 2025) · Aurora press (май 2025)"
+source: "Amazon Robotics, пресс-релиз (июнь-июль 2025) · Waymo, раскрытие данных NHTSA (декабрь 2025) · Aurora, пресс-релиз (май 2025)"
 assertion: "Три парка одной эпохи AI — разброс на пять порядков. Разброс не объяснён здесь: вопрос вечера, не ответ."
 learning_goal: "Keystone-ось лекции: измеренная тройка парков как вопрос, не ответ — разброс раскрывается по ходу разделов 1-4"
 learning_outcomes: [LO1]
@@ -11,7 +11,11 @@ failure_bucket: strict_in
 blocks:
   - {label: "Склад (уровень 1)", value: "1 000 000+ роботов", note: "Amazon Robotics, июнь-июль 2025", key: true}
   - {label: "Магистраль (уровень 2)", value: "≈10 грузовиков", note: "Aurora, коммерческие маршруты, конец 2025"}
-  - {label: "Город (уровень 3)", value: "3 067 машин", note: "Waymo, по NHTSA disclosure декабря 2025"}
+  - {label: "Город (уровень 3)", value: "3 067 машин", note: "Waymo, по раскрытию данных NHTSA, декабрь 2025"}
+photos:
+  - {media: "assets/screenshots/s08-amazon-warehouse-robot-2020.jpg", caption: "склад: геометрия размечена заранее"}
+  - {media: "assets/screenshots/s05-aurora-profile.jpg", caption: "магистраль: один согласованный маршрут"}
+  - {media: "assets/screenshots/s24-waymo-self-driving-side.jpg", caption: "город: сцена каждый раз новая"}
 todo_gap: "**Второй ряд пока пуст.** Материала от ведущего к этому моменту нет; если появится до лекции, встанет здесь."
 itog:
   yarlyk: "Строка вывода"
@@ -20,8 +24,6 @@ status: draft
 ---
 
 ## Видимый текст слайда
-
-Один и тот же горизонт инвестиций, один и тот же уровень технологии AI 2026 года — и разброс масштаба внедрения в пять порядков между самым большим и самым маленьким парком.
 
 ## Заметки лектора
 

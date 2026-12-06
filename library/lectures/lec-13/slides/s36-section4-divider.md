@@ -7,6 +7,7 @@ assertion: "Раздел 4. Чёрный лебедь и рамка решени
 learning_goal: "Section break + эскалация цены ошибки, финальный шаг"
 learning_outcomes: [LO7]
 chapter_ref: "§4 — Уровень 5. Чрезвычайная ситуация и фреймворк решения"
+media: assets/screenshots/s36-suez-sentinel-ru.jpg
 status: draft
 ---
 

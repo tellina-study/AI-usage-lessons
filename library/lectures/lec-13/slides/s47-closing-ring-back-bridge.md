@@ -1,7 +1,7 @@
 ---
 id: s47
 type: hero_closing
-title: "В какой среде вы работаете — и что из этого следует для вашего AI-стека?"
+title: "В какой среде вы работаете — и что из этого следует?"
 source: "—"
 media: assets/screenshots/s41-noc.jpg
 media_hero: true
@@ -10,13 +10,15 @@ learning_goal: "Кольцевой возврат к s01 (ответ поимё�
 learning_outcomes: [LO1, LO2]
 chapter_ref: "§5.5 — Мост к Лекции 14"
 blocks:
-  - {label: "Cruise", value: "разорилась", note: "оборудование как у Waymo; подвели дисциплина и доверие регулятора", key: true}
-  - {label: "Waymo", value: "выжила", note: "шаг за шагом, терпеливый капитал"}
-  - {label: "Tesla Austin", value: "только начинает", note: "пробег на 2 порядка меньше Waymo"}
+  - {label: "Cruise", value: "разорилась", note: "подвели дисциплина и регулятор"}
+  - {label: "Waymo", value: "выжила", note: "то же оборудование, своя дисциплина", key: true}
+  - {label: "Tesla Austin", value: "только начинает", note: "пробег на 2 порядка меньше"}
 status: draft
 ---
 
 ## Видимый текст слайда
+
+**Лекция 14** — связь и кибербезопасность. Вопрос тот же, лестница своя.
 
 ## Заметки лектора
 

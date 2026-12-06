@@ -295,7 +295,7 @@ But maturity doesn't mean an absence of boundaries. Four questions to keep in yo
 
 First boundary — capital intensity: tens of millions per center, billions per terminal. The level is only accessible to large players. Second — OEM lock-in: what's the exit strategy, what does migration cost ten years from now? Third — the lights-out myth: what percentage of SKUs is handled without a human? Fourth — the seasonal distribution shift: what's the error rate at peaks, who pays for retraining?
 
-The section's verdict — stated by architecture. Recognition has been learned here since the early twenties: the SKU at Sparrow, the aisle at Proteus and Locus, frog wear at KONUX. Fleet coordination became learned in twenty-five — DeepFleet, 10% on the fleet's travel time. Execution runs on rules: inventory accounting, bin addressing, work orders to the crew, point machines. And on top of that architecture sit the four boundaries we have just listed: capital, OEM lock-in, lights-out as a myth for a broad assortment, and the seasonal shift.
+The section's verdict — stated by architecture. Recognition has been learned here since the early twenties: the SKU at Sparrow, the aisle at Proteus and Locus, frog wear at KONUX. Fleet coordination became learned in twenty-five — DeepFleet: the fleet's travel time is 10% shorter, per the vendor's own claim. Execution runs on rules: inventory accounting, bin addressing, work orders to the crew, point machines. And on top of that architecture sit the four boundaries we have just listed: capital, OEM lock-in, lights-out as a myth for a broad assortment, and the seasonal shift.
 
 Next — section two, the highway, where environment structure is already weaker, and the cost of error is a whole truck's cargo, not pennies from a warehouse misplacement.
 
@@ -997,7 +997,7 @@ The fifth and final section — let's count one more number together.
 
 **And a second number, which I ask you to remember separately: three cases produced no effect figure at all.** Waymo Via — Alphabet never disclosed the sum. Nuro — "it didn't pay off," with no magnitude. Zipline — the frame carries the sensor's detection range, a property of the device rather than a result of using it. These three stand in neither the numerator nor the denominator: there is nothing to ask a baseline of. A missing baseline and a missing number are different faults, and the second is worse: the first you can argue with, the second leaves nothing to discuss.
 
-Examples from this very lecture. Symbotic — an order book of more than five billion, but the cost of a comparable classical fulfillment center is never named. UPS ORION saves three to four hundred million a year, but the routing baseline before ORION was never disclosed. Apollo Go — seventeen million rides across twenty-two cities, but what share of those cities' taxi trips that is goes unsaid.
+Examples from this very lecture. Symbotic — a backlog of more than five billion, but the cost of a comparable classical fulfillment center is never named. UPS ORION saves three to four hundred million a year, but the routing baseline before ORION was never disclosed. Apollo Go — seventeen million rides across twenty-two cities, but what share of those cities' taxi trips that is goes unsaid.
 
 The absence of a baseline is a feature of the vendor-case genre, not a flaw of individual authors. And honestly: this lecture's own material went through the same count, and the finding doesn't spare its own cases.
 

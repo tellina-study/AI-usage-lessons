@@ -1,0 +1,23 @@
+=== t23-darklarge-gemini3pro === (текущий расход $0.0000)
+  wall_s=18.61 cost=0.138802 -> t23-darklarge-gemini3pro.png
+=== t23-darklarge-gemini31flash === (текущий расход $0.1388)
+  wall_s=8.88 cost=0.0677945 -> t23-darklarge-gemini31flash.png
+=== t23-darklarge-gpt54img2 === (текущий расход $0.2066)
+  wall_s=14.31 cost=0.017434 -> t23-darklarge-gpt54img2.png
+=== t23-lightsmall-gemini3pro === (текущий расход $0.2240)
+  wall_s=17.52 cost=0.138808 -> t23-lightsmall-gemini3pro.png
+=== t23-lightsmall-gemini31flash === (текущий расход $0.3628)
+  wall_s=8.88 cost=0.067796 -> t23-lightsmall-gemini31flash.png
+=== t23-lightsmall-gpt54img2 === (текущий расход $0.4306)
+  wall_s=13.3 cost=0.017458 -> t23-lightsmall-gpt54img2.png
+=== t23-angle-gemini3pro === (текущий расход $0.4481)
+  wall_s=19.82 cost=0.139626 -> t23-angle-gemini3pro.png
+=== t23-angle-gemini31flash === (текущий расход $0.5877)
+  wall_s=12.07 cost=0.0678085 -> t23-angle-gemini31flash.png
+=== t23-angle-gpt54img2 === (текущий расход $0.6555)
+  wall_s=13.27 cost=0.017666 -> t23-angle-gpt54img2.png
+=== t23-darksmall-mug-gemini3pro === (текущий расход $0.6732)
+  wall_s=17.49 cost=0.13793 -> t23-darksmall-mug-gemini3pro.png
+=== t23-darksmall-mug-gemini31flash === (текущий расход $0.8111)
+  FAILED: [edit-t23-darksmall-mug-gemini31flash] неожиданная форма ответа шлюза: {"exec_id": "13989", "node_ms": 238, "wall_s": 1.21, "response": {"error": {"message": "Insufficient credits. Add more using https://openrouter.ai/settings/credits", "code": 402, "metadata": {"limit_source": "openrouter_credits", "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance."}}}, "status": "done", "_wall_total_s": 1.21}
+Остановлено на t23-darksmall-mug-gemini31flash: [edit-t23-darksmall-mug-gemini31flash] неожиданная форма ответа шлюза: {"exec_id": "13989", "node_ms": 238, "wall_s": 1.21, "response": {"error": {"message": "Insufficient credits. Add more using https://openrouter.ai/settings/credits", "code": 402, "metadata": {"limit_source": "openrouter_credits", "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance."}}}, "status": "done", "_wall_total_s": 1.21}

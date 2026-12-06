@@ -257,7 +257,7 @@ Port automation is the next category. Fully automated terminals exist: Maasvlakt
 
 The technology works. The container unloads automatically, rides a cart, and stacks automatically.
 
-But in October 2024 there was an ILA strike — the International Longshoremen's Association, about eighty-five thousand workers. The main demand — stop further automation of East Coast ports. The potential damage from a prolonged strike — up to five billion dollars a day.
+But in October 2024 the longshoremen's union went on strike — the ILA, the International Longshoremen's Association. I will give the headcount precisely, because it often gets inflated: union membership is about eighty-five thousand people, while the strike itself was carried out by more than forty-seven thousand workers across thirty-six ports. The main demand — stop further automation of East Coast ports. The potential damage from a prolonged strike — from three point eight to four and a half billion dollars a day; that is J.P. Morgan's estimate from late September 2024, and it is the highest of those published rather than an average. And the baseline straight away, otherwise the figure says nothing: three trillion dollars a year of trade passes through those ports — about eight point two billion a day. So the damage amounts to roughly half of a day's turnover. Remember this move: before arguing about a number, look at what it is being divided by.
 
 **The technology is ready. It's economically advantageous. But labor politics blocks it.**
 

@@ -8,7 +8,6 @@ learning_goal: "Cruise SPLIT #2 — кадр-цена (plates), framing «center
 learning_outcomes: [LO2, LO7]
 chapter_ref: "§3.6 — Cruise GM exit: цена"
 failure_bucket: strict_in
-media: assets/screenshots/s32-cruise-origin.jpg
 scheme:
   kind: shkala
   unit: "млрд долларов"

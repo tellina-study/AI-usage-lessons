@@ -4,7 +4,7 @@ type: assertion_visual
 title: "Amazon Robotics: от зрения к осязанию и к координации парка"
 source: "[Amazon: DeepFleet, 30.06.2025](https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model); [Amazon: Vulcan](https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch)"
 media: assets/screenshots/s09-amazon-vulcan-stow-2025.jpg
-assertion: "Amazon: более миллиона роботов на обработке заказов. Sparrow → Vulcan — путь от одного зрения к тактильному сенсору за три года. DeepFleet, 30.06.2025 — обучаемая координация всего парка, +10% ко времени перемещения."
+assertion: "Amazon: более миллиона роботов на обработке заказов. Sparrow → Vulcan — путь от одного зрения к тактильному сенсору за три года. DeepFleet, 30.06.2025 — обучаемая координация всего парка: время перемещения парка на 10% короче."
 learning_goal: "Sparrow / Sequoia / Proteus / Vulcan + урок мульти-модального сенсорного стека + DeepFleet как обучаемый слой на координации"
 learning_outcomes: [LO1]
 chapter_ref: "§1.3 — Amazon Robotics: ставка на внутренний стек"
@@ -15,7 +15,7 @@ scheme:
       steps:
         - "Вход: свои записи перемещения товара по складам"
         - "Метод: генеративная базовая модель"
-        - "Решение: согласует весь парк, +10% ко времени перемещения"
+        - "Решение: согласует весь парк, время перемещения короче на 10%"
 blocks:
   - {label: "Парк Amazon", value: "1 000 000+ роботов", note: "сеть обработки заказов по всему миру, заявлено июнь-июль 2025", key: true}
   - {label: "Парк Aurora", value: "свыше 20 грузовиков", note: "III квартал 2026 — в 50 000 раз меньше, другой уровень лестницы среды"}

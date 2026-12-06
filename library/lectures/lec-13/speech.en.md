@@ -17,15 +17,15 @@ keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Auror
 pacing_target: "~88.3 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
-slides_covered: [s01..s47]
-notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 47 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 3 splits (s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46). Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
+slides_covered: [s01..s28, s28a, s29..s47]
+notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 48 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 4 splits (s28/s28a, s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46). Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
 ---
 
 # Lecture 13. AI in Logistics and Transportation — Lecturer's Speech
 
 **Duration:** ~88.3 minutes by summing `duration_min` in `deck.yaml` — target slot 90 minutes (Lecture 7 precedent), no further cutting needed, buffer retained.
-**Slides:** 47 (38 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
-**Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (47 files).
+**Slides:** 48 (37 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
+**Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (48 files).
 
 ---
 

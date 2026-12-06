@@ -196,21 +196,21 @@ Waymo масштабируется медленно и методично, го�
 
 ### Регулятивные и государственные документы
 
-1. **NHTSA Standing General Order on Crash Reporting** (2021, обновлено 2024–2026). National Highway Traffic Safety Administration. Mandate сообщения о всех ADAS L2+ и AV L3+ авариях. https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting
+1. **NHTSA Standing General Order on Crash Reporting** (2021, обновлено 2024–2026). National Highway Traffic Safety Administration. Требование сообщать обо всех авариях с ADAS уровня L2+ и беспилотниками уровня L3+. https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting
 2. **NTSB Highway Accident Report HAR-19/03.** Uber Tempe 2018 fatal pedestrian crash investigation. National Transportation Safety Board. https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf
 3. **SAE J3016 (2021 edition).** «Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles.» SAE International.
 4. **FAA Part 107.** Small UAS (drone) commercial operations regulations. Federal Aviation Administration.
 5. **ICAO Annex 10.** International Civil Aviation Organization — Aeronautical Telecommunications regulatory framework.
 6. **IMO Maritime Autonomous Surface Ships (MASS) regulatory framework.** International Maritime Organization phased regulatory development for autonomous shipping, 2018–2026.
 7. **EU AI Act (2024).** European Union Regulation on Artificial Intelligence. High-risk category coverage AV applications.
-8. **Russian Federation ЭПР (Экспериментальный правовой режим).** Постановление Правительства РФ о пилотной эксплуатации беспилотного транспорта на федеральных трассах.
+8. **Экспериментальный правовой режим (ЭПР) Российской Федерации.** Постановление Правительства РФ о пилотной эксплуатации беспилотного транспорта на федеральных трассах.
 9. **NHTSA EA22002 investigation documents.** Engineering Analysis on Tesla Autopilot foreseeable misuse and Emergency Vehicle incidents. https://static.nhtsa.gov/odi/inv/2022/INCR-EA22002-14496.pdf
 10. **NHTSA PE21-020.** Preliminary Evaluation Tesla Autopilot stationary emergency vehicles (August 2021).
-11. **FMCSA exemptions** для AV-trucking pilots, 2017–2026 (Aurora, Embark, TuSimple, Plus.ai).
-12. **California DMV AV testing and развёртывание regulations.** Section 38750-38755 of California Vehicle Code.
+11. **Изъятия FMCSA** для пилотных проектов беспилотных грузоперевозок, 2017–2026 (Aurora, Embark, TuSimple, Plus.ai).
+12. **Регламенты California DMV по испытаниям и развёртыванию беспилотных автомобилей.** Разделы 38750-38755 California Vehicle Code.
 13. **California DMV Cruise suspension order** (October 24, 2023). Public regulatory document citing «misrepresentation».
 14. **BMVI L4-Verordnung** (Germany). Federal regulation for L4 vehicles on approved routes.
-15. **KBA approval framework** (Germany). Federal Motor Transport Authority for Mercedes Drive Pilot и Mobileye Chauffeur.
+15. **Порядок одобрения KBA** (Германия). Федеральное управление автомобильного транспорта Германии — для Mercedes Drive Pilot и Mobileye Chauffeur.
 
 ### SEC и регулятивные filings
 
@@ -221,28 +221,28 @@ Waymo масштабируется медленно и методично, го�
 20. **Volkswagen Group annual report 2022.** Argo AI write-down disclosure.
 21. **Symbotic Inc. 10-K FY2024.** Symbotic Walmart contract details, financial reporting. SEC EDGAR.
 22. **Aurora Innovation Inc. 10-Q May 2025.** Driverless commercial launch disclosure, cash position. SEC EDGAR.
-23. **Pony.ai Holding Inc. 6-K filings (2024–2026).** Unit economics disclosure: первый положительный per-machine operating profit в Гуанчжоу (ноябрь 2025 — **первый город**), затем повторение в Шэньчжэне (февраль 2026 — **второй город**, 338 RMB daily net income per vehicle). SEC EDGAR. См. также CnEVPost / Gasgoo / ChinaEVHome coverage о хронологии Guangzhou-first.
+23. **Pony.ai Holding Inc., подачи 6-K (2024–2026).** Раскрытие экономики одной машины: первая положительная операционная прибыль на машину в Гуанчжоу (ноябрь 2025 — **первый город**), затем повторение в Шэньчжэне (февраль 2026 — **второй город**, 338 юаней чистого дохода на машину в сутки). SEC EDGAR. См. также публикации CnEVPost, Gasgoo и ChinaEVHome о том, что первым городом был Гуанчжоу.
 24. **WeRide Inc. 6-K Q3 2025.** Robotaxi revenue 35.3M yuan growth +761% YoY. SEC EDGAR.
-25. **Mobileye Global Inc. 10-K FY2024.** Intel subsidiary, SuperVision развёртывание metrics, Chauffeur roadmap.
+25. **Mobileye Global Inc., отчёт 10-K за 2024 финансовый год.** Дочерняя компания Intel; показатели развёртывания SuperVision, план развития Chauffeur.
 26. **Tesla Inc. 10-Q quarterly filings (2024–2025).** Autopilot/FSD revenue, fleet metrics.
 27. **SEC TuSimple Schedule 13D** (November 2024). Asset transfer disclosure to Chinese entities. https://www.sec.gov/Archives/edgar/data/0001823593/000092189524002952/ex991to13d14283002_112724.pdf
 28. **Wayve Series C/D announcement disclosures** (May 2024, February 2026).
 
 ### Корпоративные документы и press releases
 
-29. **Waymo Safety Report 2025.** Annual public формальное обоснование безопасности document. https://waymo.com/safety/
+29. **Waymo Safety Report 2025.** Ежегодное публичное формальное обоснование безопасности. https://waymo.com/safety/
 30. **Waymo geographic expansion press releases 2024–2026.** Austin, Atlanta, Miami, Dallas, Houston, San Antonio, Orlando launch announcements.
-31. **Aurora Innovation press release May 2025.** Dallas-Houston commercial driverless launch.
+31. **Aurora Innovation press release May 2025.** Dallas-Houston commercial driverless launch. https://ir.aurora.tech/news-events/press-releases/detail/119/aurora-begins-commercial-driverless-trucking-in-texas-ushering-in-a-new-era-of-freight
 32. **Aurora Innovation crawl-walk-run technical white paper** (2024).
-33. **Mobileye Chauffeur announcement** (2024–2025) для Polestar 4 и премиальных европейских OEM.
+33. **Объявление о Mobileye Chauffeur** (2024–2025) для Polestar 4 и премиальных европейских OEM.
 34. **Mobileye REM (Road Experience Management) white paper.** Crowdsourced HD-map methodology.
-35. **Cruise October 2023 incident disclosure documents.** Initial communication к California DMV (partial footage); subsequent full disclosure under regulator pressure.
+35. **Документы Cruise о раскрытии инцидента, октябрь 2023 года.** Первое сообщение в California DMV (неполная видеозапись); затем полное раскрытие под давлением регулятора.
 36. **GM Mary Barra Cruise exit statement** (December 10–11, 2024). Corporate communication.
 37. **Apollo Go quarterly operating reports (Baidu).** 240M autonomous km global, 17M cumulative orders.
-38. **КамАЗ-54901 М-11 развёртывание press release** (June 14, 2023 ПМЭФ).
+38. **Пресс-релиз о развёртывании КамАЗ-54901 на М-11** (14 июня 2023 года, ПМЭФ).
 39. **Cognitive Pilot company materials.** Stack architecture, Agro Pilot heritage, M-11 commercial pilot.
-40. **Cognitive Pilot Agro reporting (2024).** 590 000 тонн зерновых с >130 000 гектаров.
-41. **Pony.ai Robotaxi operating disclosure** — Guangzhou (November 2025, **first city** с per-machine operating profit) + Shenzhen (February 2026, **second city**).
+40. **Отчётность Cognitive Pilot Agro (2024).** 590 000 тонн зерновых с >130 000 гектаров.
+41. **Раскрытие операционных показателей Pony.ai Robotaxi** — Гуанчжоу (ноябрь 2025 года, **первый город** с операционной прибылью на машину) и Шэньчжэнь (февраль 2026 года, **второй город**).
 42. **WeRide Nasdaq IPO prospectus** (2024).
 43. **Symbotic-Walmart contract expansion press** (January 2025). 400 APD multi-year, backlog +$5B.
 44. **Amazon Robotics fulfillment center metrics** (cumulative robots in network annual updates).
@@ -252,7 +252,7 @@ Waymo масштабируется медленно и методично, го�
 48. **ZPMC (Shanghai Zhenhua Heavy Industries) port automation customer references.**
 49. **KONUX Deutsche Bahn turnout monitoring case study.**
 50. **Starship Technologies milestones press releases** (9M+ deliveries, 2700+ robots, 270+ locations, 65+ universities).
-51. **Coco Robotics LA развёртывание data** (1000+ robots, 500K deliveries).
+51. **Данные о развёртывании Coco Robotics в Лос-Анджелесе** (более 1000 роботов, 500 тысяч доставок).
 52. **Zipline annual updates** (100M autonomous miles 2025, 2M commercial deliveries January 2026, $7.6B valuation).
 53. **Zipline-US State Department partnership press release** (November 2025).
 54. **Nuro pivot announcement 2024** (B2C to licensing).
@@ -294,7 +294,7 @@ Waymo масштабируется медленно и методично, го�
 88. **Drone Girl Zipline coverage.**
 89. **TechCrunch — Waymo growth coverage (2024–2026).**
 90. **Carbon Credits / eWeek — Waymo 2025 cumulative metrics.**
-91. **ComNews — КамАЗ + Cognitive Pilot M-11 «Нева» coverage.**
+91. **ComNews — публикации о КамАЗ и Cognitive Pilot на М-11 «Нева».**
 92. **IEEE Spectrum — Cognitive Pilot Agro coverage.**
 
 ### Академические источники и эссе
@@ -303,15 +303,15 @@ Waymo масштабируется медленно и методично, го�
 94. **Bertsimas, D., Brown, D.B., Caramanis, C. (2011).** «Theory and Applications of Robust Optimization.» SIAM Review 53(3).
 95. **Dantzig, G.B. (1954).** «The Traveling-Salesman Problem.» Operations Research 2(4). Founding paper TSP.
 96. **Toth, P., Vigo, D. (eds.) (2014).** «Vehicle Routing: Problems, Methods, and Applications.» SIAM. VRP handbook reference.
-97. **Bellman, R. (1957).** «Dynamic Programming.» Princeton University Press. Foundational text для DP applications в логистике.
-98. **Russell, S., Norvig, P. (2021).** «Artificial Intelligence: A Modern Approach» (4th ed.). Pearson. RL chapter reference для OR vs RL comparison.
+97. **Bellman, R. (1957).** «Dynamic Programming.» Princeton University Press. Основополагающий текст по динамическому программированию для задач логистики.
+98. **Russell, S., Norvig, P. (2021).** «Artificial Intelligence: A Modern Approach» (4-е издание). Pearson. Глава об обучении с подкреплением — опора для сравнения операционных исследований и обучения с подкреплением.
 99. **Sutton, R.S., Barto, A.G. (2018).** «Reinforcement Learning: An Introduction» (2nd ed.). MIT Press.
-100. **Hopp, W.J., Spearman, M.L. (2000, updated editions).** «Factory Physics.» McGraw-Hill. Little's Law, queueing theory для inventory + производство planning.
-101. **Stefan Seltz-Axmacher (March 2020).** «The end of Starsky Robotics.» Medium. https://medium.com/starsky-robotics-blog/the-end-of-starsky-robotics-acb8a6a8a5f5 — Personal essay основателя обанкротившегося AV-trucking startup. **Must-read for every AV-engineer.**
-102. **Anca Dragan papers on AV-human interaction** (UC Berkeley research, 2018–2024). Game-theoretic safety models для interaction between AV and human drivers.
-103. **Chris Urmson Aurora founder essays** (Medium, 2017–2024). Public reflections от Aurora CEO on AV industry direction.
-104. **Waymo Safety Methodologies paper** (2020, обновлено). Методика формального обоснования безопасности.
-105. **Mobileye Responsibility-Sensitive Safety (RSS) whitepaper** (Shalev-Shwartz, Shashua, 2017). Mathematical framework для defining «safe driving». https://www.mobileye.com/responsibility-sensitive-safety/
+100. **Hopp, W.J., Spearman, M.L. (2000, с последующими изданиями).** «Factory Physics.» McGraw-Hill. Закон Литтла и теория очередей для планирования запасов и производства.
+101. **Stefan Seltz-Axmacher (март 2020).** «The end of Starsky Robotics.» Medium. https://medium.com/starsky-robotics-blog/the-end-of-starsky-robotics-acb8a6a8a5f5 — личное эссе основателя обанкротившегося стартапа беспилотных грузоперевозок. **Обязательное чтение для всякого инженера беспилотного транспорта.**
+102. **Anca Dragan — работы о взаимодействии беспилотника и человека** (исследования UC Berkeley, 2018–2024). Теоретико-игровые модели безопасности взаимодействия беспилотных автомобилей с машинами под управлением человека.
+103. **Chris Urmson — эссе основателя Aurora** (Medium, 2017–2024). Публичные размышления главы Aurora о том, куда идёт отрасль беспилотного транспорта.
+104. **Waymo Safety Methodologies — статья** (2020, обновлено). Методика формального обоснования безопасности.
+105. **Mobileye Responsibility-Sensitive Safety (RSS) — технический документ** (Shalev-Shwartz, Shashua, 2017). Математическая формализация понятия «безопасное вождение». https://www.mobileye.com/responsibility-sensitive-safety/
 106. **MIT Mobility of the Future report** (multi-year program reports).
 107. **Pierre Wack — Shell scenario planning methodology** (Harvard Business Review reprint articles, 1985).
 108. **PennLive / University of Pennsylvania — trucker real wage research** (2019).
@@ -321,31 +321,31 @@ Waymo масштабируется медленно и методично, го�
 109. **Frost & Sullivan AV market reports.**
 110. **ABI Research warehouse robotics analysis.**
 111. **Interact Analysis last-mile delivery reports.**
-112. **LogisticsIQ цепочка поставок technology market sizing.**
+112. **LogisticsIQ — оценка объёма рынка технологий для цепочек поставок.**
 113. **Gartner Hype Cycle Mobility 2025.**
 114. **Forrester transport AI 2024.**
-115. **IDC цепочка поставок technology 2025.**
+115. **IDC — технологии для цепочек поставок, 2025.**
 116. **CB Insights AV startup tracking (2017–2026).**
 117. **PitchBook AV venture analysis.**
 118. **S&P Global automotive industry analysis (chip shortage impact).**
 119. **J.D. Power AV consumer studies.**
 120. **AAA Autonomous Vehicle public acceptance surveys.**
 121. **Insurance Institute for Highway Safety (IIHS) AV crash data analysis.**
-122. **Center for Auto Safety reports на Tesla Autopilot.**
+122. **Center for Auto Safety — отчёты по Tesla Autopilot.**
 123. **Consumer Reports Tesla Autopilot testing methodology and findings (2021–2025).**
 124. **Statista last-mile cost percentage data 2018–2023.**
 
 ### Russian and CIS context references
 
-125. **КамАЗ Press Service materials** (2023–2026). Autonomous КамАЗ-54901 развёртывание.
+125. **Материалы пресс-службы КамАЗ** (2023–2026). Развёртывание беспилотного КамАЗ-54901.
 126. **Cognitive Pilot annual reports** (2023–2025).
 127. **Yandex SDG 2024 split announcement** (sanctions-related entity restructuring).
 128. **Sberlogistics automation press releases.**
 129. **Wildberries automation case studies.**
 130. **Russian Association of Trucking Companies (RATC) driver shortage report 2024.**
 131. **Avride launch press materials** (post-Yandex spin-off, 2024).
-132. **М-11 «Нева» и М-12 «Восток» — Госкомпания «Автодор» technical documentation.**
-133. **ЭПР (Experimental Legal Regime) — постановления Правительства РФ** для беспилотного транспорта.
+132. **М-11 «Нева» и М-12 «Восток» — техническая документация Госкомпании «Автодор».**
+133. **ЭПР (экспериментальный правовой режим) — постановления Правительства РФ** для беспилотного транспорта.
 134. **Автостат — данные по российскому парку грузовых автомобилей** (2024).
 
 ### Open-source toolchain references

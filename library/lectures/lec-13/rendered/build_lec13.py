@@ -858,6 +858,49 @@ def columns_min_w(cols):
             + columns.GAP * (n - 1))
 
 
+# ─── РЕЕСТР ВТОРОГО СНИМКА ──────────────────────────────────────────
+# `sid` → как путь кадра обошёлся с объявленным `media_2:`: "ставлен" —
+# коробка нарисована, "назван" — отказ сказан вслух по месту, числом.
+# Кадра нет в реестре вовсе ⇒ поле объявлено, а путь его не брал И не
+# отказал: замер s29 — `stage_overview` читает только `media:`, и второй
+# снимок исчезал без следа, без единой строки в отчёте. Сторож в `build`
+# называет такой случай по тому же договору, что `check_side_caption`:
+# поле, объявленное автором и молча выброшенное сборкой, хуже отказа.
+MEDIA2_SEEN = {}
+
+
+def media_share(mw, mh):
+    """Доля площади кадра под САМИМ снимком коробки `mw x mh` — без рамки
+    мотива (`MEDIA_PAD` с каждой стороны).
+
+    Один счёт на ОБА пути, которые сторожат `MEDIA_MIN_SHARE`: снимок
+    рядом со столбцами (`plan_side_with_columns`) и стопка из двух
+    снимков в боковой колонке (`content`). Вторая копия этого счёта
+    разошлась бы с первой, и два пути снова стали бы вести себя
+    по-разному — ровно тот дефект, из-за которого порог и заводился."""
+    return (max(0.0, mw - MEDIA_PAD) * max(0.0, mh - MEDIA_PAD)) / SLIDE_AREA
+
+
+def stack_min_col_h(ar, w_slot):
+    """Высота БОКОВОЙ КОЛОНКИ, на которой половина стопки впервые берёт
+    порог `MEDIA_MIN_SHARE`. Обратный счёт к `media.media_box_size`:
+    колонка делится пополам (`half_h = H/2 - COL_GAP/2`), и порог берётся,
+    когда внутренняя высота половины доходит до `sqrt(A/ar)`.
+
+    None — порог не берётся НИ НА КАКОЙ высоте: снимок упирается в ШИРИНУ
+    слота, и освобождать вертикаль бессмысленно. Отказ обязан отличать
+    эти два случая, иначе он советует не то."""
+    a_min = MEDIA_MIN_SHARE * SLIDE_AREA
+    iw_max = max(0.01, w_slot - MEDIA_PAD)
+    if ar:
+        ih = (a_min / ar) ** 0.5
+        if ih * ar > iw_max:
+            return None
+    else:
+        ih = a_min / iw_max
+    return 2 * (ih + MEDIA_PAD) + COL_GAP
+
+
 def plan_side_with_columns(sl, cols, img, body_w_top, avail_cols, h_cap):
     """Колонка бокового снимка РЯДОМ со столбцами — считается ДО их
     раскладки. Возвращает `(ширина под столбцы, высота столбцов, mw, mh)`
@@ -912,8 +955,7 @@ def plan_side_with_columns(sl, cols, img, body_w_top, avail_cols, h_cap):
     last = None          # самая УЗКАЯ примерка, ещё взявшая порог площади
     while w_try >= 0.60:
         mw, mh = media.media_box_size(ar, w_try, h_slot)
-        share = (max(0.0, mw - MEDIA_PAD) * max(0.0, mh - MEDIA_PAD)
-                 / SLIDE_AREA)
+        share = media_share(mw, mh)
         if share < MEDIA_MIN_SHARE:
             break
         body_w = body_w_top - mw - COL_GAP
@@ -957,7 +999,9 @@ def content(p, sl, root):
 
     СНИМОК. `media_hero: true` — крупный кадр-свидетельство (сам снимок и
     есть утверждение кадра, §5.9). Без него `media:` — боковая колонка
-    справа, `media_2:` — второй снимок стопкой под первым, `photos:` —
+    справа, `media_2:` — второй снимок стопкой под первым (ТОЛЬКО если
+    обе половины берут порог площади `MEDIA_MIN_SHARE`; иначе отказ
+    числом, и первый снимок по обычному правилу одиночного), `photos:` —
     полоса 2-3 фото в ряд под телом. Боковая колонка считается ПОСЛЕ
     тяжёлых форм: формы остаются на ПОЛНУЮ ширину кадра, сужается только
     тело — причина названа в docstring `build_lec11.content` прямо
@@ -1102,8 +1146,13 @@ def content(p, sl, root):
                                                    body_w_top - 0.08, 1.26))
                     if tail_runs else 0.0)
     h_cap = MEDIA_H_CAP_OVERRIDE.get(sl.sid, MEDIA_H_CAP)
-    img2 = (resolve_media({"media": sl.meta.get("media_2")}, sl.sid)
-            if not hero and img and sl.meta.get("media_2") else None)
+    img2 = None
+    if not hero and img and sl.meta.get("media_2"):
+        img2 = resolve_media({"media": sl.meta.get("media_2")}, sl.sid)
+        if img2 is None:
+            # `media.media_path` уже сказал «файла нет» — второй раз о том
+            # же кадре не отчитываемся, но в реестр пишем: отказ НАЗВАН.
+            MEDIA2_SEEN[sl.sid] = "назван"
     if not hero and img:
         check_side_caption(sl)
 
@@ -1133,6 +1182,7 @@ def content(p, sl, root):
                             f"в одной боковой колонке кадра-"
                             f"противопоставления уходят в миниатюру; "
                             f"рисуется только первый снимок")
+                MEDIA2_SEEN[sl.sid] = "назван"
                 img2 = None
             side_cols = plan_side_with_columns(
                 sl, cols, img, body_w_top, col_bot - y - body_reserve,
@@ -1183,21 +1233,91 @@ def content(p, sl, root):
     # раскладки формы, а не после. `img_placed` — снимок уже поставлен там,
     # и второй раз его считать нечем и незачем.
     body_w = body_w_top
-    if not hero and img and not img_placed and img2 and (col_bot - y) >= 1.2:
+    stack = None
+    if not hero and img and not img_placed and img2:
         # Два снимка стопкой друг над другом в ОДНОЙ боковой колонке
         # (`build_lec11.content:1326-1334`): высота колонки делится
         # пополам, ширина колонки — по более широкой из двух коробок,
         # чтобы тело сужалось один раз на обе.
+        #
+        # ПОРОГ ПЛОЩАДИ ЗДЕСЬ ТОТ ЖЕ, ЧТО У СНИМКА РЯДОМ СО СТОЛБЦАМИ —
+        # `MEDIA_MIN_SHARE`, тем же `media_share`. Второго числа «для
+        # стопки» нет сознательно, и замер говорит почему: стопка
+        # вырождается НЕ слабее одиночного снимка, а сильнее — s08 дал две
+        # коробки по 0,47x0,32" (0,15% кадра каждая), s16 — 0,59x0,33" и
+        # 0,33x0,33" (0,19% и 0,11%), и обе пары рисовались молча, при
+        # здоровой полосе боковых снимков этой деки 7,8-12,4%. Снимок,
+        # который не видно с пятого ряда, не становится видимым от того,
+        # что у него есть сосед сверху, — так что послабление стопке было
+        # бы послаблением ровно там, где вырождение глубже всего.
+        #
+        # ЦЕНА ПОРОГА НАЗВАНА ЧЕСТНО: на умолчательном потолке бокового
+        # снимка 3,40" стопка не берёт его никогда — двум половинам нужно
+        # ≈4,2" колонки (`stack_min_col_h`, замер s08: 4,20"). Значит
+        # стопка живёт только на кадре, которому потолок поднят точечно
+        # через `MEDIA_H_CAP_OVERRIDE`, и отказ говорит это числом вместо
+        # того, чтобы ставить две марки.
         mw_slot = sl.media_w or MEDIA_W
-        half_h = min(h_cap, col_bot - y) / 2 - COL_GAP / 2
-        mw1, mh1 = media.media_box_size(media.img_ar(img, sl.sid),
-                                        mw_slot, half_h)
-        mw2, mh2 = media.media_box_size(media.img_ar(img2, sl.sid),
-                                        mw_slot, half_h)
-        mw_col = max(mw1, mw2)
-        body_w = body_w_top - mw_col - COL_GAP
-        draw_img = (MX + body_w + COL_GAP, y, mw1, mh1)
-        draw_img2 = (MX + body_w + COL_GAP, y + mh1 + COL_GAP, mw2, mh2)
+        col_h = min(h_cap, max(0.0, col_bot - y))
+        half_h = col_h / 2 - COL_GAP / 2
+        ar1, ar2 = media.img_ar(img, sl.sid), media.img_ar(img2, sl.sid)
+        fit = None
+        if col_h >= 1.2 and half_h > MEDIA_PAD + 0.05:
+            # Коробки считаются ТОЛЬКО когда половине досталось больше
+            # рамки мотива: на отрицательной внутренней высоте
+            # `media_box_size` возвращает коробку по ширине, и отказ
+            # напечатал бы крупное число там, где места нет вовсе.
+            mw1, mh1 = media.media_box_size(ar1, mw_slot, half_h)
+            mw2, mh2 = media.media_box_size(ar2, mw_slot, half_h)
+            fit = (mw1, mh1, media_share(mw1, mh1),
+                   mw2, mh2, media_share(mw2, mh2))
+        if fit and min(fit[2], fit[5]) >= MEDIA_MIN_SHARE:
+            mw1, mh1, _sh1, mw2, mh2, _sh2 = fit
+            mw_col = max(mw1, mw2)
+            body_w = body_w_top - mw_col - COL_GAP
+            stack = ((MX + body_w + COL_GAP, y, mw1, mh1),
+                     (MX + body_w + COL_GAP, y + mh1 + COL_GAP, mw2, mh2))
+        else:
+            # Отказ. Он называет, ЧТО получилось и ЧТО освободить, —
+            # тому, кто расставляет фотографии, нужны именно эти числа,
+            # иначе отказ читается как «сборка не умеет».
+            if fit:
+                mw1, mh1, sh1, mw2, mh2, sh2 = fit
+                chem = (f"стопка делит боковую колонку пополам и даёт "
+                        f"коробки {mw1:.2f}x{mh1:.2f}\" и "
+                        f"{mw2:.2f}x{mh2:.2f}\" ({sh1 * 100:.2f}% и "
+                        f"{sh2 * 100:.2f}% площади кадра при пороге "
+                        f"{MEDIA_MIN_SHARE * 100:.1f}%) — это марки, а не "
+                        f"фотографии")
+            else:
+                chem = (f"формы выше оставили боковой колонке "
+                        f"{col_h:.2f}\", на половину стопки это "
+                        f"{max(0.0, half_h):.2f}\" при рамке мотива "
+                        f"{MEDIA_PAD:.2f}\" — коробку не из чего делать")
+            need = [stack_min_col_h(a, mw_slot) for a in (ar1, ar2)]
+            if None in need:
+                sovet = (f"вертикаль тут не поможет: снимок упирается в "
+                         f"ШИРИНУ слота {mw_slot:.2f}\" — нужен слот шире "
+                         f"(`media_w:`) либо кадр-свидетельство "
+                         f"(`media_hero:`)")
+            else:
+                need_h = max(need)
+                sovet = f"обеим половинам нужно {need_h:.2f}\" колонки"
+                if need_h > col_h + 0.005:
+                    sovet += (f", а есть {col_h:.2f}\" — освободить "
+                              f"≈{need_h - col_h:.2f}\" вертикали "
+                              f"(пункт-два перечня либо плашку)")
+                if need_h > h_cap + 0.005:
+                    sovet += (f"; это выше потолка бокового снимка "
+                              f"{h_cap:.2f}\", который поднимают точечно "
+                              f"— `MEDIA_H_CAP_OVERRIDE`")
+            report.warn(f"[кадр] {sl.sid}: `media_2` не ставится — {chem}. "
+                        f"{sovet}. Пока же рисуется только первый снимок "
+                        f"— тем же правилом, что без `media_2`")
+            MEDIA2_SEEN[sl.sid] = "назван"
+            img2 = None
+    if stack:
+        draw_img, draw_img2 = stack
     elif not hero and img and not img_placed and (col_bot - y) >= 0.6:
         mw, mh = media.media_box_size(media.img_ar(img, sl.sid),
                                       sl.media_w or MEDIA_W,
@@ -1232,6 +1352,7 @@ def content(p, sl, root):
         media.draw_media(s, sl.sid, img, *draw_img)
     if draw_img2:
         media.draw_media(s, sl.sid, img2, *draw_img2)
+        MEDIA2_SEEN[sl.sid] = "ставлен"
     if photos:
         media.photo_strip(s, sl.sid, photos, MX, photo_strip_y, FULL_W,
                           strip_h, tag=f"{sl.sid}/фото-полоса")
@@ -1259,6 +1380,7 @@ BUILDERS = {"cover": cover, "hero_cover": hero_cover,
 def build(slides_dir, out, *, root=None, only=None):
     root = root or slides_dir
     p = prims.new_deck()
+    MEDIA2_SEEN.clear()
     n = 0
     for f in slidefile.slide_files(slides_dir, only):
         sl = slidefile.read_slide(f)
@@ -1270,6 +1392,19 @@ def build(slides_dir, out, *, root=None, only=None):
         markup.notes_with_links(s, sl.notes)
         if sl.sid not in report.GOLD_SEEN:
             report.warn(f"[золото] {sl.sid}: золотого акцента на кадре нет")
+        # Второй снимок объявлен, а в реестре кадра нет: раскладка его не
+        # брала и не отказала. Сторож стоит ЗДЕСЬ, а не в одной раскладке,
+        # потому что молчит не `content`, а всякий путь, который про
+        # `media_2:` просто не знает — замер s29 (`stage_overview` читает
+        # только `media:`): поле объявлено, фигуры нет, отчёт пуст.
+        if sl.meta.get("media_2") and sl.sid not in MEDIA2_SEEN:
+            report.warn(f"[кадр] {sl.sid}: `media_2` объявлен, а раскладка "
+                        f"`{kind}` его не берёт — второй снимок не "
+                        f"нарисован и не отказан по месту. Стопку из двух "
+                        f"снимков в боковой колонке умеет только "
+                        f"`content`, и только без `media_hero:`; здесь "
+                        f"поле либо лишнее, либо кадру нужна другая "
+                        f"раскладка")
         n += 1
     metrics.font_gaps()
     p.save(str(out))

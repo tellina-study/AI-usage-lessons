@@ -361,9 +361,11 @@ def dashed_box(sl, x, y, w, h, *, fill=SURFACE, stroke=GOLD_DARK, stroke_pt=1.6,
     return shp
 
 
-def gradient_rect(sl, x, y, w, h, stops):
+def gradient_rect(sl, x, y, w, h, stops, *, ang=2700000):
     """Градиентная заливка. DEEP→MID→LIGHT на дивайдерах — приём Семинара 4:
-    плоский тёмный фон делает все дивайдеры одинаковыми."""
+    плоский тёмный фон делает все дивайдеры одинаковыми. Остановка может быть
+    `(pos, color)` (непрозрачная) или `(pos, color, alpha)` (alpha — проценты
+    0-100, 100 по умолчанию) — для feather-перехода к полупрозрачности."""
     shp = sl.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     shp.line.fill.background()
     _no_shadow(shp)
@@ -374,12 +376,17 @@ def gradient_rect(sl, x, y, w, h, stops):
     grad = etree.SubElement(sppr, NS + "gradFill")
     grad.set("rotWithShape", "1")
     gs_lst = etree.SubElement(grad, NS + "gsLst")
-    for pos, color in stops:
+    for stop in stops:
+        pos, color = stop[0], stop[1]
+        alpha = stop[2] if len(stop) > 2 else 100
         gs = etree.SubElement(gs_lst, NS + "gs")
         gs.set("pos", str(int(pos)))
-        etree.SubElement(gs, NS + "srgbClr").set("val", "%02X%02X%02X" % (color[0], color[1], color[2]))
+        clr = etree.SubElement(gs, NS + "srgbClr")
+        clr.set("val", "%02X%02X%02X" % (color[0], color[1], color[2]))
+        if alpha < 100:
+            etree.SubElement(clr, NS + "alpha").set("val", str(int(alpha * 1000)))
     lin = etree.SubElement(grad, NS + "lin")
-    lin.set("ang", "2700000")
+    lin.set("ang", str(ang))
     lin.set("scaled", "1")
     return shp
 

@@ -14,16 +14,16 @@ type: speech
 length_words_target: ~6.8k (matches RU visible body)
 derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, chapter-part4.md, chapter-part5.md, deck.yaml, slides/*]
 keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Aurora, Q3 2026 / 3,791 Waymo, NHTSA May 2026) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
-pacing_target: "~88.3 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
+pacing_target: "97.8 minutes by summing the `· N min` labels across 52 speech sections (the former 88.3 was counted over 48 slides; the 2026-12-08 round added s29a, s30a, s38a and s12a — the last at 2.5 min). NOTE: summing `deck.yaml` yields 95.3, because its s12a entry carries no duration_min — the 2.5-min discrepancy is known and is to be fixed in deck.yaml, not here. Fitting the 90-minute slot (Lecture 7 precedent) is NOT confirmed. Independent measurement 2026-12-08: 14,551 words of spoken text against a 95.3-min sum = 152.7 words/min versus the course norm of 95–110; with the s12a section that is ≈15,055 words over 97.8 min. A comfortable 97.8 minutes holds 9,291–10,758 words, i.e. an overrun of 1.40–1.62×. The decision to cut content rests with the course owner; nothing was cut in this round. presentation-designer's cut-order is cancelled (measured on the RU text; EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
-slides_covered: [s01..s28, s28a, s29, s29a, s30, s30a, s31..s38, s38a, s39..s47]  # s12a NOT covered: it has no speech section of its own yet — see notes
-notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 52 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 4 splits (s28/s28a, s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46); extra round 2026-12-08 — four sheets: s12a (BELAZ, speech section NOT yet written), s29a, s30a, s38a. Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
+slides_covered: [s01..s12, s12a, s13..s28, s28a, s29, s29a, s30, s30a, s31..s38, s38a, s39..s47]  # all 52 deck slides covered
+notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 52 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 4 splits (s28/s28a, s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46); extra round 2026-12-08 — four sheets: s12a (BELAZ, speech section written 2026-12-08, 2.5 min), s29a, s30a, s38a. Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
 ---
 
 # Lecture 13. AI in Logistics and Transportation — Lecturer's Speech
 
-**Duration:** ~88.3 minutes by summing `duration_min` in `deck.yaml` — target slot 90 minutes (Lecture 7 precedent), no further cutting needed, buffer retained.
+**Duration:** 97.8 minutes by summing the section labels (52 slides) — target slot 90 minutes (Lecture 7 precedent). The slot is already exceeded on the label sum alone, and by the spoken-pace measurement the overrun is 1.40–1.62× (see `pacing_target`). The decision to cut rests with the course owner.
 **Slides:** 52 (41 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
 **Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (52 files).
 
@@ -282,6 +282,26 @@ Now, three boundaries of level one.
 **Second. Capital intensity.** Tens of millions per installation.
 
 **Third. The "lights-out warehouse" myth.** A fully unstaffed warehouse for a broad assortment is a myth. A real broad-SKU warehouse needs a human for edge cases.
+
+[Transition to s12a]
+
+---
+
+## s12a — The quarry: robotic overburden haulage at the Izykhsky open-pit mine · 2.5 min
+
+The rails showed a mature learned layer in the section's most regulated environment. Now we move onto still more closed territory — an open-pit mine — and the finding here comes out with the opposite sign.
+
+Before the case, let us separate two machines whose designations differ by one character. **BELAZ-7513R**, with a Latin R, is a robotic mining haul truck, one hundred thirty to one hundred thirty-six tonnes, a separate series in the factory catalogue. **BELAZ-7513Р**, with a Cyrillic Р, is a liquefied-natural-gas machine, the same one hundred thirty tonnes, with a driver in the cab; fifteen of those ship to the Kuzbass. The trade press transliterated the Cyrillic Р by its look, as a Latin letter, and the resulting designation travelled through reprints as one machine. So the fifteen Kuzbass trucks do not enter a discussion of autonomy. You can tell them apart only by checking the character's code point — a cheap trick, and it pays off.
+
+The stage is called overburden haulage: an excavator in the face strips the rock above the coal seam, and the truck hauls it to the dump. The route is one kilometre three hundred fifty metres, the design speed limit forty-eight kilometres per hour, and no outsiders on the territory. One classical mode here, more than a century old: a driver in the cab, reading the situation with his eyes.
+
+At the Izykhsky open-pit mine in Khakassia two such trucks have been working since twenty twenty-one, fleet numbers one hundred twenty and one hundred twenty-one. And here is the heart of the case. In the summer of twenty twenty-five the robotic section's service engineer said, word for word: the robots are incapable of learning, artificial-intelligence technology has not been built into them, and that is a requirement of industrial safety. Every step of the robot must be described and predictable. A fully specified machine was chosen here deliberately — it can be verified. The regulator demands every step be predictable, and a trained model, whose decision is explained by sample statistics, cannot meet that demand. Four years of development ran through programmers: passing oncoming traffic, crossing intersections, responding to traffic lights — someone wrote every skill by hand.
+
+The hardware, meanwhile, is named in detail: lidars, radars, cameras, high-precision navigation, three onboard computers. The class of method is disclosed in no source — not the model architecture, not what is learned and what runs on rules, not the size of the training set. Remember it that way, without filling the gap by analogy.
+
+The effect has been checked independently exactly once. The paper by Pascoe and co-authors, twenty twenty-two, examined nine hundred ninety-eight safety incidents at a single iron-ore open-pit mine in Western Australia, where autonomous and manual haul trucks worked on the same site: nine hundred sixty-eight incidents per million hours driven for the trucks with drivers, against eight hundred sixty-six for the driverless ones — minus ten and a half percent. Harm to the driver, the most frequent category in the manual operation, all but disappeared in the autonomous one: three cases against one hundred thirty-six. The human was taken out of harm's way, and that is measured. The most frequent incident for an autonomous machine is drifting out of its own assigned lane — forty-four percent of all cases. And the mandatory caveat: the site is Australian, the machines are Komatsu and Caterpillar. Attributing these numbers to BELAZ would mean committing precisely the error for which we have been taking vendors apart all evening.
+
+The conclusion is short. Sixteen years of work produced two working machines — the same two that started at the neighbouring mine. A controlled environment removes almost everything that makes the highway hard, and creates no fleet by itself: the regulator forbids the learned part here, and there is no buyer for a third machine. **A necessary condition, and an insufficient one.**
 
 [Transition to s13]
 

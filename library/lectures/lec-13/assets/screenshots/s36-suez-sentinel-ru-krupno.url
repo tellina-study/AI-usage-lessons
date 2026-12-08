@@ -101,3 +101,25 @@ https://upload.wikimedia.org/wikipedia/commons/c/c7/Suez_Canal_traffic_jam_seen_
 # сборка: PIL/Pillow + scipy.ndimage, рецепт полностью задан пунктами 1-3
 # выше и кеглями здесь. Прежние файлы s36-suez-sentinel-ru.jpg и
 # s35b-suez-traffic-space.jpg оставлены рядом без изменений.
+
+# ═══ ПРОВЕРКА И ПЕРЕИМЕНОВАНИЕ (2026-12-08, круг #363) ═══
+# Файл назывался «s36-suez-sentinel-ru-krupno.jpg.url» — с расширением
+# снимка внутри имени, вразрез с остальными 60 записями папки, которые
+# зовутся по имени снимка БЕЗ расширения. Сплошной замер покрытия из-за
+# этого числил снимок как «без провенанса». Переименовано в
+# «s36-suez-sentinel-ru-krupno.url»; содержимое не менялось, только имя.
+#
+# ПРОИСХОЖДЕНИЕ ПЕРЕПРОВЕРЕНО ЗАНОВО (Commons API, prop=imageinfo):
+#   страница Викисклада существует —
+#   https://commons.wikimedia.org/wiki/File:Suez_Canal_traffic_jam_seen_from_space.jpg
+#   оригинал 1920x1141 (это и есть максимум, как и записано выше),
+#   автор: European Space Agency,
+#   категории несут CC-BY-SA-3.0-IGO и «Attribution Copernicus»,
+#   съёмка помечена 2021-03-26.
+#   Страница самой ЕКА, на которую ссылается поле Credit Викисклада
+#   (её в прежней записи не было, дописываем):
+#   https://www.esa.int/ESA_Multimedia/Images/2021/03/Suez_Canal_traffic_jam_seen_from_space
+#   Описание Викисклада: судно Ever Given, застрявшее в Суэцком канале,
+#   снято аппаратами Copernicus Sentinel-1.
+#   Размер файла в репозитории — 1480x1134, ровно как описано в пункте 3
+#   рецепта выше. Запись верна.

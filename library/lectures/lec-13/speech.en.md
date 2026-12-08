@@ -45,7 +45,7 @@ The tone is "trust but verify." More than half the content is about failures. Cr
 - Aurora press: `https://aurora.tech/news/` — route status and fleet size.
 - KamAZ press: `https://kamaz.ru/press/` — unit count on the M-11, expansion onto the M-12.
 - Tesla Robotaxi tracker: `https://nationaltoday.com/us/tx/austin/news/` — crash count and miles driven.
-- Read slides 1, 5, 15, 18, 31-32, 38, 42 aloud with a stopwatch.
+- Read slides 1, 5, 15, 16, 18, 31-32, 38, 38a, 42 aloud with a stopwatch — s16 and s38a grew in this revision.
 
 ### 30 minutes before
 
@@ -54,7 +54,7 @@ Projector. Presentation in presenter mode. Bottle of water. Phone on silent.
 ### If something goes wrong
 
 - Data has changed — say so verbally, don't argue with the slide.
-- Projector fails — printed key slides (1, 5, 15, 31-32, 38, 42).
+- Projector fails — printed key slides (1, 5, 15, 31-32, 38, 38a, 42). The UNCTAD map from s38a must be printed in colour: in black and white the arc around Africa is indistinguishable from the Suez thread, and the slide loses its point.
 - Q&A drifts into marketing — gently steer back: "let's look at this from the engineering side."
 
 ---
@@ -307,7 +307,9 @@ Next — section two, the highway, where environment structure is already weaker
 
 **Section two of five.** The semi-structured highway.
 
-A step up the ladder. Weather, speed, emergent situations. The cost of error — a whole truck's cargo. Here the startup story is brutal.
+A step up the ladder. Weather, speed, unexpected situations. The cost of error — a whole truck's cargo. Here the startup story is brutal.
+
+The grid I lay every case of this section onto — five stages of the stack: sensors, perception of the situation, prediction of other road users' behaviour, manoeuvre planning, vehicle control. Keep those five names to hand: when someone talks about a driverless failure, usually one of the five is what failed, and it matters which.
 
 [Transition to s15]
 
@@ -341,7 +343,23 @@ UPS ORION isn't the only example — FedEx, Maersk, ZIM use the same class of me
 
 Aurora Innovation — the first company in the US to launch a fully driverless commercial freight run on the highway. May 1, 2025. The Dallas-Houston route, about two hundred forty miles of the I-45.
 
-The fleet by the end of 2025 — about ten vehicles, more than twenty by the end of the third quarter of 2026. The PACCAR Peterbilt platform plus the Aurora Driver software stack. Expansion in 2026 — Fort Worth-El Paso, Phoenix.
+The fleet: ten driverless vehicles in December 2025; in early 2026 — a quote from the shareholder letter — "we strategically reduced that fleet"; more than twenty by the end of the third quarter of 2026. The step backward in the middle of that trajectory the company named itself, and it is a telling detail of the crawl-walk-run approach. The platform — a Class 8 PACCAR Peterbilt tractor plus the Aurora Driver software stack. The expansion of the second half of 2025 — the Fort Worth-El Paso route; night driving and rain were validated separately there, both modes having been outside the operational design domain at the May launch.
+
+Now the architecture — along those same five stages, and one question at each: where exactly does the company say this?
+
+The input — a lidar of its own design named FirstLight, about a billion dollars invested. It is a frequency-modulated continuous-wave lidar. A pulsed lidar answers one question: where is the object. This one answers two at once — where, and at what speed — because a point's velocity is read straight off the Doppler shift, in a single measurement, with no post-processing. Here is why that matters on the highway: at a cruising sixty-five miles an hour, which is twenty-nine metres per second, knowing where an object is will not do. You need to know whether that trailer is crawling along the shoulder or pulling into your lane, and the whole difference between the two is one velocity measurement.
+
+Perception Aurora describes by a family of methods, and the network class it names nowhere: "deep learning and sensor fusion to see the world in full 3D and at long range" — that is the 2025 safety report. The data is brought together before recognition; the company calls this early sensor fusion. And the size of the training set the engineering team stated plainly: tens of thousands of miles. Remember that order of magnitude. Millions of miles at Aurora mean mileage, and of two different kinds: as of September 2026 the company places side by side more than five hundred thousand driverless miles and more than six million commercial ones, because runs with an operator in the cab count toward the commercial figure.
+
+Prediction of other road users' behaviour is the only layer whose model class is named in a document the company is legally answerable for. The Q1 2023 shareholder letter, filed with the Securities and Exchange Commission, lists among its own developments "a graph neural network as generative AI that models the behaviour of other road users." Across the whole body of its filings that is a single occurrence: in the 2025 annual report — fifty-one thousand words — the words "transformer" and "convolutional" do not appear once.
+
+Planning is the most fully disclosed layer, and it is disclosed in an engineering blog: "we fuse machine learning with formal rules to get a robust motion planner." The hard part is written as invariants — rules the model cannot get around; the one invariant named is this: the vehicle must stop at a red light. Between the invariants the system learns to drive by watching the company's experienced drivers. The whole construction Aurora names itself — Verifiable AI.
+
+Control. Here nothing is disclosed. The entire layer is described by one act of execution: "this includes adjusting steering, acceleration and braking to hold the planned trajectory." The controller family is named neither in the safety report, nor in the annual report, nor in the technical posts. The honest answer to "what is in there" is: unknown. And here is the shape I want you to carry away from this slide: disclosure tapers toward the executive end of the stack.
+
+[pause]
+
+And a separate case — on how to read a vendor's numbers. The Aurora Driver page carries the headline "34 second advantage" and the gloss: the lidar sees a thousand metres ahead, and for a truck at highway speed that equals more than thirty-four seconds of planning horizon. Divide a thousand metres by twenty-nine metres per second — you get the same thirty-four. What that number measures is sighting range converted into time to contact: it is a measure of the sensor. It does not measure the depth of trajectory optimisation — a planner can compute over any horizon regardless of how far the lidar sees. Aurora publishes its planning horizon nowhere. Of every number, ask what exactly it measures.
 
 The main thing that sets Aurora apart from the ones that didn't survive — **crawl-walk-run**. Crawl — years of tests with a safety operator, 2018-2024. Walk — Dallas-Houston with an operator, 2023-2024. Run — the driverless commercial launch of May 2025 on a single route, worked out over years.
 
@@ -351,9 +369,11 @@ This is engineering discipline. Aurora doesn't promise "we'll replace X percent 
 
 Remember: **more than twenty vehicles**. That's the second number from our triple. Everyone else promised thousands and never arrived; Aurora promised ten and arrived.
 
+And the baseline, without which twenty vehicles say nothing. The entire annual mileage of US tractor-trailers is one hundred ninety-two point five billion miles: three and a half million vehicles at fifty-five thousand miles a year, per Federal Highway Administration statistics. Aurora publishes its driverless mileage cumulatively only: more than two hundred fifty thousand miles by January 2026, more than five hundred thousand by September. The increment between those cuts is on the order of three hundred seventy-five thousand miles annualised, and that is our estimate from two dated cuts — the company publishes no annual figure. The share: zero point zero zero zero one nine percent of the industry's annual mileage. By fleet the same share needs no estimate at all: twenty-odd vehicles out of three and a half million — zero point zero zero zero five seven percent, six vehicles per million. This is the first commercial operation of its kind. A fleet that size does not yet make a revolution in freight.
+
 [slowly]
 
-Aurora's second promise, though, it did not keep, and that has to be said in the same breath — otherwise this turns into a sermon. In February 2026 it announced: we will exit 2026 with more than two hundred trucks. In the shareholder letter for the third quarter, dated October 28, more than twenty are built, and that same letter moves the two-hundred mark to the end of February. A slip of about six weeks, announced two months before its own deadline. Twenty at the end of September against two hundred by year-end admits that an eightfold rise in a single quarter will not happen. Remember the shape of this: both figures public, both from the same author, both in the same unit, eight months apart.
+Aurora's second promise, though, it did not keep, and that has to be said in the same breath — otherwise this turns into a sermon. In February 2026 it announced: we will exit 2026 with more than two hundred trucks. In the shareholder letter for the third quarter, dated October 28, more than twenty are built, and that same letter moves the two-hundred mark to the end of February 2027. A slip of about six weeks, announced two months before its own deadline. Twenty at the end of September against two hundred by year-end admits that an eightfold rise in a single quarter will not happen. Remember the shape of this: both figures public, both from the same author, both in the same unit, eight months apart.
 
 [Transition to s17]
 
@@ -447,7 +467,7 @@ Because the vendor counts in miles, not in vehicles. Aurora at its Analyst Day i
 
 The objection has to be made in three other ways, and not one of them depends on whether you believe Aurora's forecast.
 
-**First — measured against promised.** The promise is stated in miles per year, so the measured side has to be counted per year too. Aurora publishes its driverless mileage only as a cumulative total: two hundred and fifty thousand miles by January 2026, five hundred thousand by September. Two hundred and fifty thousand over eight months comes to roughly **three hundred and seventy-five thousand miles a year**. That is the annual mileage of fewer than four truckers, and **five thousandths of a percent** of the shortage. The company publishes no annual figure anywhere — this is our own estimate from two dated snapshots. Plus the trajectory we have just seen: twenty vehicles against the two hundred promised, the mark pushed to the end of February. The gap between the measured rate and the promised one is **eighteen thousandfold**, and all of it sits in the forecast. What needs checking is not the multiplication — that is correct. What needs checking is **whose number was put into the factors**.
+**First — measured against promised.** The promise is stated in miles per year, so the measured side has to be counted per year too. Aurora publishes its driverless mileage only as a cumulative total: two hundred and fifty thousand miles by January 2026, five hundred thousand by September. Two hundred and fifty thousand over eight months comes to roughly **three hundred and seventy-five thousand miles a year**. That is the annual mileage of fewer than four truckers, and **five thousandths of a percent** of the shortage. The company publishes no annual figure anywhere — this is our own estimate from two dated snapshots. Plus the trajectory we have just seen: twenty vehicles against the two hundred promised, the mark pushed to the end of February 2027. The gap between the measured rate and the promised one is **eighteen thousandfold**, and all of it sits in the forecast. What needs checking is not the multiplication — that is correct. What needs checking is **whose number was put into the factors**.
 
 **Second — the subject has been swapped.** The driver shortage is a problem of hiring, retention and pay. It fell because freight volumes fell: eighty-one thousand at the 2021 peak, seventy-eight thousand in 2022, sixty thousand and below in 2023. That association's own chief economist, Bob Costello, said it plainly: things "got better for all the wrong reasons." The decade hiring figure — almost one million two hundred thousand drivers — is predominantly replacement, and predominantly local short-haul work that a driverless tractor does not do at all.
 
@@ -483,13 +503,13 @@ When you read optimistic forecasts about autonomous driving — come back to thi
 
 ## s23 — Closing section 2: cumulative map · 1.5 min
 
-Closing out section two with a cumulative map. Level one closed at the last closing, park — a million. Level two closes now: the semi-structured highway, park — more than **twenty** Aurora trucks against its own target of two hundred by year-end. A fifty-thousandfold difference from level one.
+Closing out section two with a cumulative map. Level one closed at the last closing, fleet — a million. Level two closes now: the semi-structured highway, fleet — more than **twenty** Aurora trucks against its own target of two hundred by year-end. The target was missed: the same shareholder letter that announced twenty moved the two-hundred mark to the end of February 2027 — a slip of about six weeks, announced two months before its own deadline. A fifty-thousandfold difference from level one.
 
 Four causes AV-trucking startups recurrently break on. First — capital intensity without revenue: if revenue is less than five percent of burned capital, that's a flag. Second — regulatory uncertainty: how many crash reports, what's in the investigation pipeline? Third — SPAC collapse: a pre-revenue merger without five years of history — don't invest. Fourth — the sim-to-real gap: only simulation without public roads — a red flag.
 
 The survivors apply crawl-walk-run against all four causes.
 
-The section's verdict — stated by architecture. At this level, what became learned is the recognition of the situation: what the object is, where it is, where it is going. Manoeuvre constraints, trajectory construction and vehicle control stayed classical. And alongside stands ORION, where there is no learned part at all — a hundred million miles saved a year. That is why discipline wins here: the architecture is still almost entirely classical, and there is something in it to check step by step. The park at this level remains five orders of magnitude smaller than the warehouse's.
+The section's verdict — stated by architecture, and by what about that architecture has been disclosed. The learned part here has taken perception whole and reached further — as far as choosing the manoeuvre. At Aurora it finds and tracks road users of known categories, explains sensor returns nobody assigned a class to and computes an avoidance score over them; other road users' behaviour is modelled by a graph neural network; candidate behaviours of its own are proposed by the planner, and a learned ranker sorts them by a score taken from the driving of the company's experienced drivers. What stayed classical is the constraining frame — the hard rules Aurora calls invariants, between which the model is allowed to learn; the whole construction it calls Verifiable AI. And the layer that actually drives the vehicle is not disclosed at all: the controller family is named nowhere. Hence the shape of the verdict: disclosure tapers toward the executive end of the stack, and in filings the company is legally answerable for, one single term survives of the entire architecture. And alongside stands ORION, where there is no learned part at all — a hundred million miles saved a year. Hence the correct reading of "discipline wins": around the learned part there is a hard, checkable frame, and that frame is what to ask a vendor about — what bounds the permissible action, who verifies that bound, and what in the stack is not disclosed at all. The fleet at this level meanwhile remains five orders of magnitude smaller than the warehouse's, and its own growth plan is not being met even at that scale.
 
 Next — section three, the city and the last mile, where the cost of error is no longer a truck's cargo, but a pedestrian's life.
 
@@ -515,7 +535,9 @@ Waymo — the canonical robotaxi survivor. Five hundred thousand paid rides per 
 
 The choice of cities — a deliberate Sun-Belt ODD: no snow, no ice. This is an engineering decision about the boundaries of ODD, not chance.
 
-Waymo's stack — full-sensor, no compromises: HD map, lidar, cameras, radar, remote operators — not driving, but assistance in edge cases. And a formal safety case — a regulatorily auditable document.
+Waymo's stack — full-sensor, no compromises: lidar, cameras, radar, a high-definition map, remote operators — they work through hard cases and do not drive the vehicle directly. And a formal safety case — a document auditable by the regulator.
+
+As for what works inside, the company spoke at length in December 2025, and that description rearranges the familiar conclusion. At its core is the Waymo Foundation Model in two parts: a sensor fusion encoder for fast reactions and a driving vision-language model for semantically hard situations. Both feed the World Decoder, and it predicts other road users' behaviour, builds the trajectory for its own vehicle — and generates the high-definition map itself. Dwell on that last item: the map here works in both directions, it is both an input and an output of the model; the company calls it a strong prior and places it alongside the sensors. So the familiar reading — "the map is prepared in advance, the model only recognises" — is already wrong here. And on top of the generative model sits a separate, rigorous onboard verification layer that verifies the generated trajectories. That is what stayed classical — the verification.
 
 What Waymo doesn't publish — profitability per ride. Any skeptic assumes it's "still negative."
 
@@ -751,9 +773,13 @@ Let's assemble the chronology. At 1.2 seconds before impact the system recognize
 
 The lesson here is the **price of fighting false alarms**. The false-alarm threshold was set such that the system earned the right not to act for a second — and in doing so did not warn the one human it was, at that very moment, relying on. That trade is a routine engineering decision, and it is exactly what to ask a vendor about: how long is your system entitled not to act, and whom does it notify when it doesn't.
 
+And the subtlest layer of this case — what is not in it. The class of the model that failed to assign the person a class is named nowhere in the investigation materials. And saying "Uber concealed the software side" is not available to us: that is stronger than what is confirmed. Something else is confirmed, and it sits in document 38 of that same docket — Uber ATG's letter to the investigator. The company permitted twelve documents into the public record: the driver's examination, the curb-weight calculation, the tyre-replacement work order, the employment contract, the sensor recalibration schedule. Not one about the software side, and the grounds are named in the letter itself: these documents were deemed confidential by virtue of their commercially sensitive content. Hold the difference in your hands: "we did not find it" and "there is a letter in the docket by which it was withheld" are claims of different strength, and we demand the second of a vendor exactly as we present it ourselves.
+
+And where that gap moved eight years later. In Tempe an unidentified object was given the class "other" and handled as irrelevant to the trajectory. The industry answers this with a dedicated perception layer: at Aurora it is called the Remainder Explainer, and it is built on the assumption that a training set will never cover the world. So an unidentified sensor return there must be explained as a physical body and given a learned avoidance score. The 2018 failure and the 2026 answer share one question: what does the system do with what is not in its vocabulary?
+
 NTSB's report states: deactivating the AEB increased the risks, and Uber's inadequate safety culture was named as a factor.
 
-Four lessons. ODD is critical. Never disable factory safety systems. A safety operator's attention is unreliable — people lose vigilance within ten to fifteen minutes. Safety culture matters more than algorithms.
+The lesson of this case — three points. First: the operational design domain is critical — a pedestrian outside a crosswalk was a rare category in the training data, and that is a classic distribution shift. Second: a safety driver's attention in the monotonous role of backstop is unreliable; this is the automation paradox — the better the autonomy works, the less attentive the human. Third: disabling factory safety systems for the sake of a "clean evaluation of the driverless stack" is an anti-pattern — the factory brake must remain a protective layer. The four lessons that sum up the whole section I will gather at its closing.
 
 This case became the foundation for the NHTSA Standing General Order on Crash Reporting.
 
@@ -769,7 +795,9 @@ Tesla Autopilot — the largest-scale safety story in AVs. By October 2025 — i
 
 The 2024 expansion — crashes in reduced visibility, sun glare, parked emergency vehicles. A new 2025 investigation — covering roughly two million nine hundred thousand Teslas.
 
-Four lessons. **Naming matters** — "Autopilot" invites overtrust, when in reality it's L2 ADAS. **Driver monitoring is mandatory.** **Edge cases in perception** — distribution shift in real-world conditions. **Vision-only without an HD map** is still a research stage for L4.
+The lesson of this case — three points. **Naming matters**: "Autopilot" and "Full Self-Driving" invite overtrust, when what we have is a level-2 assistant demanding attention one hundred percent of the time. For contrast: Mobileye's level-3 product is called "Highway Pilot" — a name that honestly bounds the domain of applicability. **Driver monitoring at level 2 is mandatory**, and it means a real check of engagement: a camera pointed at the face is not enough for that. **Edge cases in perception** — sun glare, stationary emergency vehicles, reduced visibility — a distribution shift that is hard to catch in training.
+
+And one more thing that follows from this case: a camera-only stack without a detailed map remains research for level 4. At Waymo that path is proven by mileage; at Tesla, at comparable mileage, it is not yet.
 
 And straight away — why I quote no rate here. There is no rate, and that is a property of the source: NHTSA's reporting order collects incidents but not the mileage you would have to divide them by, and Tesla does not publish Autopilot-engaged miles in a comparable breakdown. Sixty-five reports is a numerator without a denominator, and it has to be handled accordingly.
 
@@ -783,11 +811,11 @@ The human baseline, if it gets quoted alongside, is about **one point three deat
 
 ## s35 — Closing section 3: cumulative map · 1.5 min
 
-Closing out section three with a cumulative map. Three levels filled in: warehouse — park a million, highway — more than twenty Aurora trucks, city robotaxi — **three thousand seven hundred ninety-one** Waymo vehicles. The fourth level, the last mile, I'm marking separately, not as a continuation of the ladder: it's a narrow niche by design, sidewalk and air with different failure physics.
+Closing out section three with a cumulative map. Three levels filled in: warehouse — fleet a million, highway — more than twenty Aurora trucks, city robotaxi — **three thousand seven hundred ninety-one** Waymo vehicles. The fourth level, the last mile, I'm marking separately, not as a continuation of the ladder: it's a narrow niche by design, sidewalk and air with different failure physics.
 
-Four lessons that sum up Cruise, Uber Tempe, and Tesla from this section. **ODD discipline is critical** — Cruise. **Driver monitoring is mandatory** — Tesla, thirteen crashes with foreseeable misuse. **Naming matters** — "Autopilot" invites over-reliance. **Hardware doesn't equal a platform** — Cruise, GE Predix, a recurring pattern.
+Four lessons — and in this lecture they are spoken once, here, because they sum up the whole section: Cruise, Uber in Tempe, and Tesla. **ODD discipline is critical** — Cruise. **Driver monitoring is mandatory** — Tesla, thirteen crashes with foreseeable misuse. **Naming matters** — "Autopilot" invites over-reliance. **Hardware doesn't equal a platform** — Cruise, GE Predix, a recurring pattern.
 
-The section's verdict — stated by architecture. **Two constructions** part ways here. The first: an HD map as the reference, plus the remote operator as a separate layer — Waymo, Cruise before its closure, Apollo Go, Pony.ai. The learned part does recognition, the decision is checked against the map, and in a hard spot a remote human steps in. The second: one network from pixel to steering — Tesla, and Wayve in research. No map, no explicit planner, and nothing to check the decision against except ODD discipline. And Cruise's separate post-collision subsystem showed a third side of the same question: decisions are also made by the parts of the stack nobody counts as "AI." The question for a vendor at this level sounds like this: what does your system check its decision against, and what happens when there is no reference?
+The section's verdict — stated by architecture. **Two constructions** part ways here. The first is the one the survivor runs on: a learned core plus classical verification. By Waymo's own December 2025 description, the World Decoder predicts road users' behaviour, builds its own vehicle's trajectory and generates the high-definition map itself. So the map works in both directions — it is both an input and an output of the model; the company calls it a strong prior and places it alongside the sensors. What stayed classical is the layer above the core: a separate, rigorous onboard verification layer verifies the generated trajectory, and the core does not reach control until that verification passes. The remote operator sits there too, as a standing layer. And the caveat without which the verdict is inexact: Waymo calls its own architecture neither "end-to-end" nor "modular" — by its own formulation the construction yields advantages over both approaches at once. We do not label it with either. The second construction is one learned network from pixel to steering: Tesla, Wayve in research. No map, no explicit planner, and nothing to check the decision against except the declared operational design domain. In the first construction verification is built in twice — the map and a separate verifying layer; in the second one remains, and there ODD discipline becomes what is left of checkability. And Cruise's separate post-collision subsystem showed a third side of the same question: decisions are also made by the parts of the stack nobody counts as "AI." The question for a vendor at this level sounds like this: what does your system check its decision against, and what happens when there is no reference?
 
 Next — section four, where the cost of error grows one last time: twelve percent of world trade, and where the tool is clearly no longer ML.
 
@@ -825,9 +853,13 @@ The stage's decision — reroute, hold, escalate. Clearly not ML. The environmen
 
 The Houthis in the Red Sea — the canonical black swan for 2020s logistics.
 
-The Houthis began attacking container ships at the end of November 2023. **By February 2024, over two months, container traffic through the Red Sea fell by ninety percent.**
+The Houthis began attacking container ships at the end of November 2023. **By mid-February 2024 — over two and a half months — container shipping through the Red Sea had fallen by ninety percent from the December 2023 level.** That is the count of the US Defense Intelligence Agency, and what it measured was container-ship transits.
 
-The numbers. Daily transit — four million metric tons before the crisis, one point seven after. About fifteen percent of world maritime trade passed through the Red Sea, thirty percent of global container traffic. Rerouting around the Cape of Good Hope — plus thirty percent transit time. J.P. Morgan estimated a nine percent reduction in effective global container capacity.
+Alongside stands a second number, and it is about something else. The daily volume of transit trade through the **Suez Canal** — all cargo regardless of type, not container cargo alone — fell from four million metric tons at the end of 2023 to one million seven hundred thousand by the start of 2024. That is minus fifty-seven point five percent, and it was counted by the International Monetary Fund on its PortWatch platform.
+
+Let me say out loud why the two numbers stand apart. Ninety percent is about container ships in the Red Sea. Fifty-seven point five is about all cargo through the canal. Put into one line they look like a single measurement with a gloss, and then the gloss refutes the number itself: four against one point seven gives fifty-seven percent, and ninety does not come out of that pair. This is exactly the swapped denominator the whole lecture is built around, and I name it here on my own material deliberately.
+
+For scale — and the baseline here belongs to the **canal**: in normal times about fifteen percent of world maritime trade by volume and about thirty percent of world container trade pass through Suez. Rerouting around the Cape of Good Hope adds thirty percent to transit time; in days that is ten to fourteen days on top of the former voyage. Ships spend longer at sea, so they spend less time carrying new cargo: J.P. Morgan estimated a nine percent fall in the effective container capacity of the world fleet.
 
 **What happened technically.** Demand-forecasting models trained on 2018-2023 had no signal about the Houthi attacks at all. This isn't a poorly trained model — it's a complete distribution shift. The model learned on a distribution that ceased to exist.
 
@@ -841,6 +873,28 @@ Just-in-time chains broke. Companies with minimal inventory found themselves in 
 
 **The main pedagogical point.** ML is by definition blind to out-of-distribution events. This is a structural feature of any supervised ML. At level five, the right tools are human dispatchers, scenario planning, OR. Not ML.
 
+We have worked through the numbers and their baselines. Now let us look at how that relocation appeared in the ships themselves.
+
+[Transition to s38a]
+
+---
+
+## s38a — Map of container-ship transits · 1.5 min
+
+Before you is a map from the rapid assessment of the United Nations Conference on Trade and Development, February 2024. The traffic picture was built for it by Marine Benchmark from ship identification data: every large vessel continuously transmits its coordinates, course and speed, receivers ashore and on satellites collect that stream, and from it a track forms on the map. One class of ship is counted here — container ships of thirteen thousand five hundred twenty-foot-equivalent units and above. These are the largest liner vessels, the very ones that carry Asia to Europe.
+
+The upper panel — 1 December 2023: the attacks have already begun, the decision to leave the route has not yet been taken. The thread of tracks runs the familiar way — Gibraltar, the Mediterranean, the Suez Canal, the Red Sea and onward into the Indian Ocean. Around Africa, on that day, it is empty.
+
+The lower panel — 12 February 2024, two and a half months later. The Red Sea is almost clear. From Gibraltar, down along the western coast of Africa, runs a broad arc; it rounds the Cape of Good Hope and heads east. The Asia-Europe route has relocated entirely, and relocated fast. Both panels cover the same two months over which the fall was computed; their extent and scale are identical, and they are worth looking at only as a pair.
+
+[pause]
+
+And now the boundary of this picture, which matters more than the picture. Geography reads off it: the route did indeed relocate. The quantities by which that relocation is measured do not read off it at all. A track says where a ship went, and says nothing about when it will arrive or at what price it carries. A ship on the map is a point with a course; the schedule is not embedded in it; neither is the freight rate; not even the load is visible — the track is identical for a full hull and an empty one. So voyage time and freight rate are counted separately, each on its own baseline.
+
+That same boundary explains why this data stream saved not one forecasting system. Ship identification data comes in real time, carriers and analysts buy it, and every participant in the crisis duly received it. A model hooked to such a stream sees exactly what you see on the screen: where the ships are now. Where the ships should have been, it does not see. For that you need an expected picture, and that picture the model takes from a history in which the route around Africa does not exist. Tracking honestly drew the arc and said nothing about the schedule: the figure "thirty-eight to forty-two days" instead of the former twenty-eight did not follow from that arc in any way. People supplied it, once they had worked out what had happened.
+
+Hence the question worth putting to the vendor of any supply-chain monitoring system. Ask about the signal that was not in its history: does the system report the divergence between the observed and the expected, and whose desk exactly does that divergence land on? A beautiful real-time map and a working alert are different products, and in the shop window they look the same.
+
 [Transition to s39]
 
 ---
@@ -849,7 +903,7 @@ Just-in-time chains broke. Companies with minimal inventory found themselves in 
 
 Ever Given — the second canonical example. March 2021. A container ship the size of the Empire State Building **blocked the Suez Canal for six days**.
 
-**Twelve percent of world trade** passes through Suez. **Nine point six billion dollars of cargo** held up.
+**Twelve percent of world trade** passes through Suez. **Nine point six billion dollars of cargo a day** — that is the daily flow through the canal. It is not the total of the blockage: Lloyd's List added five point one billion westbound to four point five billion eastbound. The "four hundred million dollars an hour" you will meet in the press is **the same number** divided by twenty-four. It is no second independent estimate. Six days give roughly **fifty-eight billion dollars of delayed goods** — goods, not loss: nobody has publicly computed the actual loss on Ever Given.
 
 The main point. **AI had no role at all.**
 

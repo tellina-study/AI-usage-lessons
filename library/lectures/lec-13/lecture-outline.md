@@ -27,7 +27,7 @@ references_count_target: 90
 - **Robotaxi коммерциализация 2025-2026** — Waymo, Apollo Go, Pony.ai, Tesla Robotaxi Austin, Cruise exit.
 - **Robotruck — survivor consolidation** — Aurora первая commercial L4 (Dallas-Houston май 2025), банкротства Argo / Embark / TuSimple / Starsky и заморозка Waymo Via ($20B+ сожжено).
 - **Складская роботизация** — Symbotic + Walmart 400 APD, Amazon Sparrow / Sequoia / Proteus / Vulcan, Locus AMR, port automation.
-- **Последняя миля** — Starship campus, Coco LA `[НЕ на видимом слое деки — см. § «Не вошло в деку» ниже]`, Zipline Africa medical, Nuro pivot 2024.
+- **Последняя миля** — Starship campus, Coco LA `[упоминанием на видимом слое `s29a` — см. § «Coco Robotics — упоминанием, без своего кадра» ниже]`, Zipline Africa medical, Nuro pivot 2024.
 - **ML-маршрутизация и dynamic pricing** — UPS ORION (OR, не RL), surge pricing Uber.
 - **Black-swan failures** — Houthi Red Sea 2024 (90% drop), Suez Ever Given 2021 (12% world trade), COVID 2020 supply chain meltdown.
 - **Канонические AV-провалы** — Uber Tempe 2018 (Elaine Herzberg, first AV pedestrian fatality), Tesla Autopilot 54 verified fatalities NHTSA, Cruise GM exit December 2024 ($10B → 0).
@@ -72,7 +72,7 @@ references_count_target: 90
   - **Уровень 1 — Controlled** (warehouse, port terminal): AI mature, Symbotic / Amazon / ZPMC.
   - **Уровень 2 — Semi-structured highway** (Interstate / магистраль): AI emerging, Aurora / Mobileye / КамАЗ.
   - **Уровень 3 — Urban robotaxi** (city streets): AI emerging но fragile, Waymo выжил / Cruise обанкротилась.
-  - **Уровень 4 — City last-mile** (sidewalks, drones): AI struggling в narrow niches, Starship / Zipline (medical only) — оба своим кадром (`s29` / `s30`); Coco `[НЕ на видимом слое деки]`.
+  - **Уровень 4 — City last-mile** (sidewalks, drones): AI struggling в narrow niches, Starship и Zipline — каждый своим кадром (`s29` + `s29a` / `s30`), рядом ровер Яндекса (`s30a`); Coco `[упоминанием на `s29a`]`.
   - **Уровень 5 — Exception / black-swan**: AI fails by definition (out-of-distribution); human dispatcher + scenario planning.
 
 - **Keystone-слайд в Разделе 0 ДО первого погружения** (заголовок про саму ось, НЕ recap/защита подхода):
@@ -94,7 +94,7 @@ references_count_target: 90
 - **Уровень 1 (controlled):** Symbotic (Walmart 400 APD), Amazon Sparrow / Sequoia / Proteus / Vulcan, Locus Robotics + GreyOrange + Geek+, ABB / Konecranes / ZPMC port.
 - **Уровень 2 (semi-structured highway):** Aurora Driver (Aurora Innovation), Mobileye Chauffeur (L3 eyes-off), КамАЗ-54901 + Cognitive Pilot stack, Plus.ai supervised.
 - **Уровень 3 (urban robotaxi):** Waymo (Alphabet), Apollo Go (Baidu), Pony.ai + WeRide (Китай), Tesla Robotaxi Austin.
-- **Уровень 4 (last-mile):** Starship Technologies (`s29`), Zipline (medical Africa + commercial pilots US — `s30`), Coco Robotics `[НЕ на видимом слое деки]`, Nuro (pivot 2024), Avride (Yandex SDG спин-аут).
+- **Уровень 4 (last-mile):** Starship Technologies (`s29` + `s29a`), Zipline (medical Africa + commercial pilots US — `s30`), Avride / ровер Яндекса (`s30a`), Coco Robotics `[упоминанием на `s29a`]`, Nuro (pivot 2024).
 - **Уровень 5 (exception):** **НЕ-AI инструменты** — Human dispatchers (Maersk / FedEx / UPS exception teams), Scenario planning (Shell-style), OR (Gurobi, CPLEX, OR-Tools — UPS ORION example), classical formulas (EOQ, safety stock).
 
 - **Adoption-направление словами (растёт / стагнирует — БЕЗ точных volatile-долей на видимом слое):**
@@ -176,7 +176,7 @@ references_count_target: 90
   - **Comparison:** sample size слишком мал для conclusion «safer than Waymo»; **не доказано**.
 - **§3.3. Last-mile.**
   - **Starship:** было — подвальная строка «About», которую компания печатала без правки с 15.10.2025 по 27.01.2026: 9 млн+ доставок, **2 700+ роботов, 270+ локаций в 7 странах**. Это **мировой парк**, и срезом на дату строка не является (в релизе 11.12.2025 при тех же 9 млн+ стоит 8 стран). **65 кампусов — величина только по США**, в одну строку с мировым парком не складывается. Стало: **04.06.2026 объявлен уход с кампусов США** — 1 200+ роботов переведены на доставку продуктов из магазинов; кампусный сервис доживает до конца учебного года 2026/27. Урок кадра: дизайн узкой ниши верен, а конкретная ниша (кампус) оказалась не той.
-  - **Coco Robotics:** 1 000+ роботов LA, 500K+ доставок, цель 10K. `[НЕ на видимом слое деки — остаётся в заметках лектора s29 и в главе; см. § «Не вошло в деку» ниже]`
+  - **Coco Robotics:** 1 000+ роботов LA, 500K+ доставок, цель 10K. `[упоминанием на видимом слое `s29a`; полный абзац — в заметках лектора `s29a` и в главе; см. § «Coco Robotics — упоминанием, без своего кадра» ниже]`
   - **Zipline:** 100M миль (март 2025), 2M доставок (январь 2026), 22M доз вакцин Африка, $7,6B valuation.
   - **Nuro pivot 2024:** exit B2C delivery → licensing autonomous-stack OEM.
 - **§3.4. Failure deep-dive (10 минут — bulk of urban-section failure-bucket).**
@@ -188,7 +188,7 @@ references_count_target: 90
 
 **Cross-link к chapter §3; Cruise timeline slide; tools-per-level slide.**
 
-**Не вошло в деку (задача не снята, помечена).** **Coco Robotics** (1 000+ роботов LA, 500K+ доставок, цель 10K) на видимом слое деки отсутствует: уровень 4 представлен двумя кадрами — Starship (`s29`, тротуар) и Zipline (`s30`, воздух). Причина зафиксирована в двух местах, и она не «кейс отвергнут»: по содержательному плану (`rework/soderzhatelny-plan.md` §5) Coco с самого начала шёл **упоминанием рядом со Starship**, без своего кадра — решение владельца №2 касалось пары Starship/Zipline, не всех четырёх игроков last-mile; а при пересборке `s29` плашка «Coco Robotics (упоминание)» была снята с кадра, потому что триада плашек «было · стало · к чему привело» заняла все три слота ряда (`rendered/iteration-log.md`, разбор `s29`). Абзац про Coco **остался целиком в заметках лектора `s29`**, кейс живёт в главе (`chapter.md` §уровень 4, `chapter-part3.md` разбор) и в речи (`speech-part2.md`, раздел `s29`). Если Coco нужен на видимом слое — это отдельный проход (4 плашки в два ряда либо свой кадр), а не правка этого плана.
+**Coco Robotics — упоминанием, без своего кадра (решение владельца, выполнено).** **Coco Robotics** (1 000+ роботов LA, 500K+ доставок, цель 10K) **стоит на видимом слое деки** — кадром `s29a`, строкой «Рядом в той же нише. Coco Robotics: 1 000+ роботов в плотном городе, экономику доставки не раскрывала». Уровень 4 несут **четыре** кадра: Starship (`s29`, тротуар; `s29a`, парк и экономика), Zipline (`s30`, воздух) и ровер Яндекса (`s30a`, состав сенсоров по постановлению № 1247). Своего отдельного кадра Coco не получает, и это **записанное решение, остающееся в силе**: по содержательному плану (`rework/soderzhatelny-plan.md` §5) Coco с самого начала шёл **упоминанием рядом со Starship**, без своего кадра — решение владельца №2 касалось пары Starship/Zipline, не всех четырёх игроков last-mile. Именно в этом виде он и вышел на кадр: плашки «Coco Robotics (упоминание)» на `s29` нет (триада «было · стало · к чему привело» заняла все три слота ряда — `rendered/iteration-log.md`, разбор `s29`), упоминание несёт текстовая строка `s29a`. Полный абзац про Coco — **в заметках лектора `s29a`**, кейс живёт в главе (`chapter.md` §уровень 4, `chapter-part3.md` разбор) и в речи (`speech-part2.md` с зеркалом в `speech-part2.en.md`, раздел `s29a`).
 
 ### Раздел 4 — Где AI не работает + decision framework (16 минут)
 

@@ -219,9 +219,18 @@ def _cover_bg(sl, sid, title, *, tw, size, align=None):
         from PIL import Image
         iw, ih = Image.open(hero).size
         fh = K.W_IN * ih / iw
-        sl.shapes.add_picture(str(hero), Inches(0), Inches(K.H_IN - fh),
+        hero_y = K.H_IN - fh
+        sl.shapes.add_picture(str(hero), Inches(0), Inches(hero_y),
                               width=Inches(K.W_IN))
-        bottom = K.H_IN - fh - 0.2
+        # Смягчение стыка: hero-актив (переиспользованный кадр с иной
+        # палитрой) ложится на Ocean-градиент резкой границей без перехода
+        # (presentation-critic P1, Семинар 13 Фаза 6) — тонкая teal-полоса,
+        # гаснущая в прозрачность, размывает границу, не трогая сам актив.
+        feather_h = min(0.3, fh * 0.35)
+        K.gradient_rect(sl, 0, hero_y, K.W_IN, feather_h,
+                        [(0, (0x1C, 0x72, 0x93), 100), (100000, (0x1C, 0x72, 0x93), 0)],
+                        ang=5400000)
+        bottom = hero_y - 0.2
     return y, bottom
 
 

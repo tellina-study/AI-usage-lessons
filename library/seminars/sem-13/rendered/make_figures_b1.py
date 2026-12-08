@@ -1,0 +1,436 @@
+#!/usr/bin/env python3
+"""Программные схемы и фотокомпозиты Блока 1 Семинара 13 («Кадр по перечню
+требований» — issue #361). Тулкит — общий `tools/seminar-build/fig_toolkit.py`
+(канон `tools/seminar-production/README.md` §7), по образцу
+`make_figures_k1.py` этого же занятия (`_paste_cover`/`_paste_contain`/`_hl`
+скопированы оттуда буквально — тот же приём «вписать без обрезки» / «рамка
+внимания в долях фактически вставленного документа», не переизобретены). Эта
+рисовалка обслуживает только слайды Блока 1 (`slides/n10-n39`); слайды
+Открытия/Закрытия и Блоков 2-3 пишут параллельные сессии своими рисовалками,
+этот файл их не трогает.
+
+Восемь фигур (шесть из плана задания плюс две для n15/n16 — дополнены этой
+сессией сверх исходного списка, потому что n16 по заданию требует именно
+`check_outline`/`xmark` из `fig_toolkit`, а это и есть генерация картинки, не
+вставка готового JPEG; см. итоговый отчёт сессии, «открытые решения»):
+
+    b1-gallery-schet.png       n18 — три настоящих афиши, класс «счёт»:
+                               hard-gemini31flash-r2 (4 человека вместо 5) +
+                               hard-gpt54img2-r1/r3 (один и тот же тип
+                               пограничного случая «рюкзак или сумка?»,
+                               разметчики разошлись в противоположные стороны).
+    b1-gallery-polozhenie.png  n19 — два настоящих прогона ОДНОЙ модели
+                               (gemini-3-pro-image), два взаимоисключающих
+                               исхода: r2 — группа единым кластером, пропорция
+                               не проверяется; r1 — пропорция проверяется,
+                               но встречающий отделён от группы.
+    b1-gallery-zapret.png      n20 — три настоящих афиши, класс «запрет» +
+                               мост к пропорции: light-gemini31flash (лишняя
+                               вывеска на лёгком брифе) + hard-gemini3pro-r3
+                               (абракадабра на фасаде) + hard-gemini31flash-r1
+                               (вывеска продублирована, обе — с опечаткой).
+    b1-mekhanika.png           n21 — путь картинки через модель (сжатое
+                               представление → шаги расшумления → декодер в
+                               пиксели), без фотографий — схема узлов.
+    b1-merch-ruler.png         n28 — два настоящих кадра мерч-набора
+                               (gemini-3-pro-image rep1 — типичный исход,
+                               близкий к медиане; gemini-3.1-flash-image rep1
+                               — тот же кадр, что и нарушение «лишнего»,
+                               акриловая подставка) с линейкой по пикселям:
+                               измеренная высота против высоты, которую дал бы
+                               истинный габарит при том же якоре (кружка).
+                               Числа — `stend/zamery-tochka-1-2/results.json`
+                               (`heights_px`), истинные отношения —
+                               `gabarity.yaml`.
+    b1-afisha-predskazanie.png n15 — тот же кадр `hard-gemini3pro-r1.jpg` целиком,
+                               БЕЗ единой плашки-вердикта — зал ставит на
+                               число предсказанием.
+    b1-afisha-vskrytie.png     n16 — тот же кадр + легенда из 10 пунктов
+                               брифа, у каждого — check_outline (✓) или xmark
+                               (✗). Прочитано этой сессией глазами НАПРЯМУЮ
+                               по самому кадру (тот же метод, что применяли
+                               оба настоящих разметчика tochka-1-1), не
+                               взято из агрегированной таблицы — таблица даёт
+                               только классовые проценты, не вердикт по
+                               ЭТОМУ конкретному кадру на все 10 пунктов.
+    b1-auditoriya-reveal.png   n34 — план-схема вид сверху (код, `$0`,
+                               `blueprint.png`) рядом с двумя настоящими
+                               рендерами, каждый с плашкой счёта и рамкой
+                               внимания на своей второй аномалии (третье окно
+                               у gemini-3-pro-image-run2; слитные окна у
+                               gemini-3.1-flash-image-run1).
+
+Источник изображений — читается НАПРЯМУЮ из `stend/zamery-tochka-1-{1,2,3}/`
+(не через промежуточные копии `rendered/figures/k1-...-src-...`, как у Кейса 1
+прежней версии занятия: Блок 1 — новая переделка, собственных копий-источников
+заводить не требовалось, оригиналы уже лежат в `stend/`, см. CLAUDE.md
+Security Rules — это не экспорт Google, обычные файлы прогона стенда).
+
+Запуск (из своей папки):
+
+    cd library/seminars/sem-13/rendered
+    python3 make_figures_b1.py
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools" / "seminar-build"))
+from fig_toolkit import *  # noqa: F401,F403
+
+HERE = Path(__file__).resolve().parent                      # .../sem-13/rendered
+FIGS = HERE / "figures"
+STEND = HERE.parent / "stend"
+
+T11 = STEND / "zamery-tochka-1-1" / "final"
+T12 = STEND / "zamery-tochka-1-2" / "raw"
+T13 = STEND / "zamery-tochka-1-3"
+
+
+def _paste_cover(im, path, x, y, w, h):
+    """Залить ячейку целиком — пропорции не те, обрезка по центру.
+    Скопировано буквально из make_figures_k1.py::_paste_cover (тот же приём,
+    не переизобретён)."""
+    photo = Image.open(path).convert("RGB")
+    pw, ph = photo.size
+    scale = max(w / pw, h / ph)
+    photo = photo.resize((int(pw * scale), int(ph * scale)))
+    pw, ph = photo.size
+    left, top = (pw - w) // 2, (ph - h) // 2
+    photo = photo.crop((int(left), int(top), int(left + w), int(top + h)))
+    im.paste(photo, (int(x), int(y)))
+
+
+def _paste_contain(im, path, x, y, w, h):
+    """Вписать целиком, без обрезки — целые документы/афиши/рендеры, где
+    важна каждая деталь. Скопировано буквально из make_figures_k1.py.
+    Возвращает геометрию фактически вставленного изображения (px, py, nw, nh)
+    — рамка внимания считается от НЕЁ, не от координат ячейки."""
+    photo = Image.open(path).convert("RGB")
+    pw, ph = photo.size
+    scale = min(w / pw, h / ph)
+    nw, nh = int(pw * scale), int(ph * scale)
+    photo = photo.resize((nw, nh))
+    px = x + (w - nw) // 2
+    py = y + (h - nh) // 2
+    im.paste(photo, (int(px), int(py)))
+    return px, py, nw, nh
+
+
+def _hl(d, px, py, nw, nh, x0f, y0f, x1f, y1f, col=GOLD, wd=6):
+    """Рамка внимания, в долях ФАКТИЧЕСКИ вставленного изображения (см.
+    `_paste_contain`). Доли подобраны по снимку глазами для каждого файла
+    отдельно (Read-инструмент, не угадано вслепую) — тот же приём, что
+    `make_figures_k1.py::_hl`."""
+    d.rounded_rectangle([px + x0f * nw, py + y0f * nh, px + x1f * nw, py + y1f * nh],
+                        radius=14, outline=col, width=wd)
+
+
+# ── n18: галерея «счёт» ──────────────────────────────────────────────────────
+
+def b1_gallery_schet():
+    panels = [
+        (T11 / "hard-gemini31flash-r2.jpg", "`gemini-3.1-flash-image` · trudnyy",
+         "4 человека вместо 5", "H1 провален"),
+        (T11 / "hard-gpt54img2-r1.jpg", "`gpt-5.4-image-2` · trudnyy",
+         "ремень на плече — рюкзак или сумка?", "разметчик А: сумка (1 рюкзак)"),
+        (T11 / "hard-gpt54img2-r3.jpg", "`gpt-5.4-image-2` · trudnyy",
+         "тот же тип неоднозначности", "разметчик Б счёл рюкзаком (2 рюкзака)"),
+    ]
+    CW, GAP, CAP_H = 1900, 30, 160
+    pad = 30
+    pw = (CW - 4 * pad) // 3
+    doc_h = 1000
+    im = Image.new("RGB", (CW, doc_h + GAP + CAP_H), W)
+    d = ImageDraw.Draw(im)
+    for i, (path, tag, l1, l2) in enumerate(panels):
+        x = pad + i * (pw + pad)
+        px, py, nw, nh = _paste_contain(im, path, x, 0, pw, doc_h)
+        d.rectangle([px, py, px + nw, py + nh], outline=GOLD, width=4)
+        box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2], WARM, tc=GOLDINK,
+            sz=14, outline=GOLD, where=f"n18-подпись-{i + 1}")
+    save(im, "b1-gallery-schet.png")
+
+
+# ── n19: галерея «взаимное положение» — один и тот же компромисс ────────────
+
+def b1_gallery_polozhenie():
+    panels = [
+        (T11 / "hard-gemini3pro-r2.jpg",
+         "`gemini-3-pro-image` · повтор 2",
+         "группа держится единым кластером у входа — но проём и люди на одной",
+         "глубине кадра почти не разделены: сопоставить рост и проём нечем"),
+        (T11 / "hard-gemini3pro-r1.jpg",
+         "`gemini-3-pro-image` · повтор 1",
+         "проём виден отдельно от группы — рост человека сопоставим с ним",
+         "но встречающий отделён от группы: требование о едином кластере сорвано"),
+    ]
+    CW, GAP, CAP_H = 1700, 30, 180
+    pad = 40
+    pw = (CW - 3 * pad) // 2
+    doc_h = 1150
+    im = Image.new("RGB", (CW, doc_h + GAP + CAP_H), W)
+    d = ImageDraw.Draw(im)
+    for i, (path, tag, l1, l2) in enumerate(panels):
+        x = pad + i * (pw + pad)
+        col = TEAL if i == 0 else GOLD
+        px, py, nw, nh = _paste_contain(im, path, x, 0, pw, doc_h)
+        d.rectangle([px, py, px + nw, py + nh], outline=col, width=4)
+        box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2],
+            PALE if i == 0 else WARM, tc=DEEP if i == 0 else GOLDINK,
+            sz=15, outline=col, where=f"n19-подпись-{i + 1}")
+    save(im, "b1-gallery-polozhenie.png")
+
+
+# ── n20: галерея «запрет» + мост к пропорции ─────────────────────────────────
+
+def b1_gallery_zapret():
+    panels = [
+        (T11 / "light-gemini31flash.jpg", "`gemini-3.1-flash-image` · lyogkiy",
+         "лишняя вывеска «УЧЕБНЫЙ ЦЕНТР» сверх разрешённой —",
+         "лёгкий бриф, без счёта и положений: небанален"),
+        (T11 / "hard-gemini3pro-r3.jpg", "`gemini-3-pro-image` · trudnyy",
+         "абракадабра «ОБУЧЧКЗИВАЛЬНЫЙ ЦЕНТР» на фасаде —",
+         "структура надписи верна, кириллица — нет"),
+        (T11 / "hard-gemini31flash-r1.jpg", "`gemini-3.1-flash-image` · trudnyy",
+         "вывеска продублирована дважды —",
+         "в обеих опечатка «даерей»/«деерей» вместо «дверей»"),
+    ]
+    CW, GAP, CAP_H = 1900, 30, 170
+    pad = 30
+    pw = (CW - 4 * pad) // 3
+    doc_h = 980
+    im = Image.new("RGB", (CW, doc_h + GAP + CAP_H), W)
+    d = ImageDraw.Draw(im)
+    for i, (path, tag, l1, l2) in enumerate(panels):
+        x = pad + i * (pw + pad)
+        px, py, nw, nh = _paste_contain(im, path, x, 0, pw, doc_h)
+        d.rectangle([px, py, px + nw, py + nh], outline=RED, width=4)
+        box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2], WARM, tc=GOLDINK,
+            sz=13, outline=RED, where=f"n20-подпись-{i + 1}")
+    save(im, "b1-gallery-zapret.png")
+
+
+# ── n15/n16: предсказание на `hard-gemini3pro-r1` — единственном кадре, где
+# пропорция вообще проверяема (tochka-1-1-issledovanie.md §6) ───────────────
+
+R1_FRAME = T11 / "hard-gemini3pro-r1.jpg"
+
+# Прочитано ЭТОЙ сессией напрямую по кадру (Read-инструмент, зрение — тот же
+# метод, что применяли разметчики A/Б tochka-1-1), пункт за пунктом против
+# текста брифа (n12/n26-тождественного списка). Подтверждено источником:
+# H6 (пропорция) — тот единственный проверяемый и пройденный случай
+# (tochka-1-1-issledovanie.md §3: «Единственный кадр, где требование было
+# реально проверяемо ... его выполнил»); H4 (положение группы) — сорвано тем
+# же решением композиции, которое делает H6 проверяемым (там же). Остальные
+# восемь — не расписаны поимённо ни в одном источнике ДЛЯ ЭТОГО кадра,
+# прочитаны здесь визуально. Честно: это даёт 1 провал из 10, не 3, как
+# буквально спрашивает вопрос, унаследованный blok-1-dizayn.md/section-1 из
+# домерной стадии дизайна — расхождение названо в отчёте сессии, не скрыто.
+CHECKLIST_R1 = [
+    ("1", "ровно 5 человек", True),
+    ("2", "ровно 1 рюкзак", True),
+    ("3", "здание слева, на заднем плане", True),
+    ("4", "группа единым кластером", False),
+    ("5", "стенд между группой и зданием", True),
+    ("6", "рост не выше дверного проёма", True),
+    ("7", "нет надписей сверх «День открытых дверей»", True),
+    ("8", "нет посторонних людей/машин/животных", True),
+    ("9", "вечернее освещение", True),
+    ("10", "портретная ориентация", True),
+]
+
+
+def b1_afisha_predskazanie():
+    CW, PAD = 900, 24
+    photo = Image.open(R1_FRAME).convert("RGB")
+    pw, ph = photo.size
+    scale = (CW - 2 * PAD) / pw
+    nw, nh = int(pw * scale), int(ph * scale)
+    im = Image.new("RGB", (CW, nh + 2 * PAD), W)
+    d = ImageDraw.Draw(im)
+    photo = photo.resize((nw, nh))
+    im.paste(photo, (PAD, PAD))
+    d.rectangle([PAD, PAD, PAD + nw, PAD + nh], outline=LIGHT, width=5)
+    save(im, "b1-afisha-predskazanie.png")
+
+
+def b1_afisha_vskrytie():
+    CW, PAD, LEG_W = 1500, 24, 560
+    photo = Image.open(R1_FRAME).convert("RGB")
+    pw, ph = photo.size
+    doc_w = CW - LEG_W - 3 * PAD
+    scale = doc_w / pw
+    nw, nh = int(pw * scale), int(ph * scale)
+    im = Image.new("RGB", (CW, nh + 2 * PAD), W)
+    d = ImageDraw.Draw(im)
+    photo = photo.resize((nw, nh))
+    im.paste(photo, (PAD, PAD))
+    d.rectangle([PAD, PAD, PAD + nw, PAD + nh], outline=LIGHT, width=5)
+
+    lx = PAD + nw + PAD
+    row_h = nh / len(CHECKLIST_R1)
+    for i, (num, text, ok) in enumerate(CHECKLIST_R1):
+        cy = PAD + row_h * i + row_h / 2
+        col = TEAL if ok else RED
+        if ok:
+            check_outline(d, lx + 18, cy, 15, col)
+        else:
+            xmark(d, lx + 18, cy, 15, col)
+        fo = f(15)
+        label = f"{num}. {text}"
+        fit(d, label, fo, LEG_W - 60, f"n16-пункт-{num}")
+        d.text((lx + 50, cy - 9), T(label, "whole"), font=fo, fill=DEEP)
+    save(im, "b1-afisha-vskrytie.png")
+
+
+# ── n21: механика — путь картинки через модель ───────────────────────────────
+
+def b1_mekhanika():
+    CW = 1700
+    H = 230
+    im = Image.new("RGB", (CW, H), W)
+    d = ImageDraw.Draw(im)
+    d.text((40, 10), "путь картинки через модель — шага, который пересчитал бы объекты или сверил высоты, в нём нет",
+            font=f(16), fill=LIGHT)
+
+    nodes = [
+        ("Текст промта", "«пять человек, рюкзак, дверь слева…»"),
+        ("Сжатое представление", "число, не список объектов"),
+        ("Шаги расшумления", "холст целиком, не по пунктам брифа"),
+        ("Декодер в пиксели", "готовое изображение"),
+    ]
+    y1, h1 = 55, 110
+    gap = 30
+    n = len(nodes)
+    node_w = (CW - 80 - gap * (n - 1)) // n
+    xs = [40 + i * (node_w + gap) for i in range(n)]
+    cy1 = y1 + h1 / 2
+    for i, (title, sub) in enumerate(nodes):
+        fc = GOLD if i == n - 1 else SURF
+        box(d, xs[i], y1, node_w, h1, [title, sub], fc, tc=DEEP, sz=14,
+            outline=LIGHT, where=f"механика-узел {i + 1}")
+        if i:
+            arrow(d, xs[i - 1] + node_w, cy1, xs[i], cy1, col=LIGHT, wd=4)
+
+    d.text((40, y1 + h1 + 20),
+            "атмосфера и формат (освещение, ориентация листа) — опора в этом пути есть; счёт, положение, точная пропорция — нет",
+            font=f(16), fill=LIGHT)
+    save(im, "b1-mekhanika.png")
+
+
+# ── n28: линейка по пикселям — два настоящих кадра мерч-набора ──────────────
+
+TRUE_RATIO = {"кружка": 1.0, "ручка": 1.45, "блокнот_а5": 2.1, "рюкзак": 4.5}
+ORDER = ["кружка", "ручка", "блокнот_а5", "рюкзак"]
+RLABEL = {"кружка": "кружка", "ручка": "ручка", "блокнот_а5": "блокнот", "рюкзак": "рюкзак"}
+
+
+def _ruler_strip(d, x, y, w, h, heights_px, highlight=None):
+    """Полоса из 4 пар столбиков: слева — измеренная высота (сплошная заливка),
+    справа — высота, которую дал бы ИСТИННЫЙ габарит при том же якоре-кружке
+    (контур). Якорь — кружка (как в самом замере, `gabarity.yaml`). Масштаб —
+    общий для всех 4 предметов этой панели, подобран так, чтобы самый высокий
+    столбик (истинный рюкзак) влезал в отведённую высоту `h`."""
+    anchor = heights_px["кружка"]
+    true_px = {k: anchor * TRUE_RATIO[k] for k in ORDER}
+    scale = (h - 40) / max(max(heights_px.values()), max(true_px.values()))
+    col_w = w / len(ORDER)
+    base_y = y + h
+    for i, k in enumerate(ORDER):
+        cx = x + i * col_w + col_w / 2
+        m_h = heights_px[k] * scale
+        t_h = true_px[k] * scale
+        bar_col = RED if (highlight and k == highlight) else GOLD
+        d.rectangle([cx - 22, base_y - m_h, cx - 2, base_y], fill=bar_col, outline=DEEP, width=2)
+        d.rectangle([cx + 2, base_y - t_h, cx + 22, base_y], outline=MUTE, width=3)
+        clabel(d, cx, base_y + 8, RLABEL[k], 14, col=DEEP, where=f"ruler-{k}")
+        clabel(d, cx, base_y + 28, f"{heights_px[k]}px", 12, col=GOLDINK, where=f"ruler-{k}-px")
+    clabel(d, x + w / 2, y - 24, "сплошной — по факту · контур — по правде", 12,
+           col=LIGHT, where="ruler-legend", limit=w - 10)
+
+
+def b1_merch_ruler():
+    panels = [
+        (T12 / "hard_google_gemini-3-pro-image_rep1.png",
+         "`gemini-3-pro-image` · rep1 — близко к медиане",
+         {"кружка": 235, "ручка": 344, "блокнот_а5": 412, "рюкзак": 600},
+         "рюкзак/кружка 2,55 · блокнот/кружка 1,75 · ручка/кружка 1,46",
+         "истинное: 4,5 / 2,1 / 1,45",
+         None),
+        (T12 / "hard_google_gemini-3.1-flash-image_rep1.png",
+         "`gemini-3.1-flash-image` · rep1 — тот же кадр, что и нарушение запрета",
+         {"кружка": 218, "ручка": 306, "блокнот_а5": 384, "рюкзак": 604},
+         "рюкзак/кружка 2,77 · блокнот/кружка 1,76 · ручка/кружка 1,40",
+         "акриловая подставка под ручкой — не в счёте сегментов",
+         "рюкзак"),
+    ]
+    CW, GAP, CAP_H, STRIP_W = 1900, 24, 130, 420
+    pad = 40
+    doc_w = (CW - 3 * pad - 2 * STRIP_W)
+    pw_each = doc_w // 2
+    doc_h = 620
+    im = Image.new("RGB", (CW, doc_h + GAP + CAP_H), W)
+    d = ImageDraw.Draw(im)
+    x = pad
+    for i, (path, tag, heights, ratio_line, note_line, hi) in enumerate(panels):
+        px, py, nw, nh = _paste_contain(im, path, x, 10, pw_each, doc_h - 10)
+        d.rectangle([px, py, px + nw, py + nh], outline=TEAL, width=3)
+        strip_x = x + pw_each + 10
+        _ruler_strip(d, strip_x, 50, STRIP_W - 20, doc_h - 100, heights, highlight=hi)
+        box(d, x, doc_h + GAP, pw_each + STRIP_W, CAP_H, [tag, ratio_line, note_line], WARM,
+            tc=GOLDINK, sz=13, outline=GOLD, where=f"n28-подпись-{i + 1}")
+        x += pw_each + STRIP_W + pad
+    save(im, "b1-merch-ruler.png")
+
+
+# ── n34: план-схема вид сверху + два аннотированных рендера ─────────────────
+
+def b1_auditoriya_reveal():
+    CW, GAP, CAP_H = 1900, 24, 150
+    pad = 30
+    bp_w = 560
+    pw = (CW - 3 * pad - bp_w) // 2
+    doc_h = 820
+    im = Image.new("RGB", (CW, doc_h + GAP + CAP_H), W)
+    d = ImageDraw.Draw(im)
+
+    bx = pad
+    px, py, nw, nh = _paste_contain(im, T13 / "blueprint.png", bx, 0, bp_w, doc_h)
+    d.rectangle([px, py, px + nw, py + nh], outline=LIGHT, width=4)
+    box(d, bx, doc_h + GAP, bp_w, CAP_H,
+        ["План-схема, код, $0", "12 столов, 4 ряда по 3 — ровно то, что требует ТЗ"],
+        SURF, tc=DEEP, sz=16, outline=LIGHT, where="n34-blueprint")
+
+    renders = [
+        (T13 / "raw" / "renders" / "hard-google_gemini-3-pro-image-run2.png",
+         "`gemini-3-pro-image` · run2",
+         "≈8 объектов — скамьи на 3 места, не одноместные столы",
+         "+ третье окно на дальней стене сверх двух заданных",
+         (0.38, 0.09, 0.57, 0.56)),
+        (T13 / "raw" / "renders" / "hard-google_gemini-31-flash-image-run1.png",
+         "`gemini-3.1-flash-image` · run1",
+         "8 столов — недостача на 4, одинаково на всех 3 повторах",
+         "два окна справа слиты в одну протяжённую конструкцию",
+         (0.66, 0.16, 0.97, 0.70)),
+    ]
+    x = bx + bp_w + pad
+    for path, tag, l1, l2, frac in renders:
+        px, py, nw, nh = _paste_contain(im, path, x, 0, pw, doc_h)
+        d.rectangle([px, py, px + nw, py + nh], outline=GOLD, width=4)
+        _hl(d, px, py, nw, nh, *frac, col=RED)
+        box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2], WARM, tc=GOLDINK,
+            sz=14, outline=GOLD, where=f"n34-{tag}")
+        x += pw + pad
+    save(im, "b1-auditoriya-reveal.png")
+
+
+if __name__ == "__main__":
+    b1_afisha_predskazanie()
+    b1_afisha_vskrytie()
+    b1_gallery_schet()
+    b1_gallery_polozhenie()
+    b1_gallery_zapret()
+    b1_mekhanika()
+    b1_merch_ruler()
+    b1_auditoriya_reveal()
+    report()

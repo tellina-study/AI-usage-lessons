@@ -1,7 +1,7 @@
 ---
 id: s38
 type: assertion_visual
-title: "Хуситы в Красном море, 2023-2024: обход вокруг Африки"
+title: "Хуситы в Красном море, 2023-2024: два измерения с двумя базами"
 source: "[Разведка Минобороны США](https://www.dia.mil/Portals/110/Images/News/Military_Powers_Publications/YEM_Houthi-Attacks-Pressuring-International-Trade.pdf) · [МВФ PortWatch](https://www.imf.org/en/Blogs/Articles/2024/03/07/Red-Sea-Attacks-Disrupt-Global-Trade) · [J.P. Morgan](https://www.jpmorgan.com/insights/global-research/supply-chain/red-sea-shipping)"
 assertion: "Хуситы, Красное море, конец 2023 года. К середине февраля 2024 контейнерное судоходство через Красное море упало на 90 процентов от декабрьского уровня; весь груз через Суэцкий канал — на 57,5 процента от уровня конца 2023. Два разных измерения с двумя разными базами. Это область, в которой машинное обучение слепо по определению."
 learning_goal: "Кризис в Красном море + обход вокруг Африки + событие вне обучающего распределения"

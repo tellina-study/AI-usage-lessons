@@ -50,8 +50,11 @@ deck:
 # нет (`tools/seminar-build/make_deck_yaml.py` жёстко привязан к `library/seminars/sem-NN`
 # и к полям фронтматтера семинарских слайдов, которых у лекционных нет). Поля `type`/
 # `section`/`failure_bucket` сверены с фронтматтером файлов кадров, `duration_min` — с
-# метками `· N мин` в `speech.md`; у `s12a` длительности нет, потому что своего раздела
-# речи у него пока нет.
+# метками `· N мин` в `speech.md`. Пробел по `s12a` закрыт: своего раздела речи у кадра
+# не было, коммит `ca82053bae` его добавил (`· 2.5 мин` в `speech.md`, `· 2.5 min` в
+# `speech.en.md`), и длительность выставлена по этой метке. Длительность стоит у всех 52 записей,
+# сумма по ним — 97.8 мин, ровно как сумма меток речи (укладываемость в 90-минутный
+# слот этим не утверждается — см. `pacing_target` в `speech.md`).
 #
 # Раздел 0 — Открытие + keystone (s01-s05):
 #   s01 — hero-зацепка «Три истории, один вопрос»: Waymo Jaguar I-Pace (настоящий снимок,
@@ -158,7 +161,7 @@ slides:
   - {id: s10, file: slides/s10-amr-locus-greyorange.md, type: assertion_visual, duration_min: 2, section: 1, failure_bucket: strict_in}
   - {id: s11, file: slides/s11-port-automation.md, type: comparison, duration_min: 2, section: 1, failure_bucket: strict_in}
   - {id: s12, file: slides/s12-rail-konux-limits.md, type: comparison, duration_min: 2, section: 1, failure_bucket: strict_in}
-  - {id: s12a, file: slides/s12a-belaz-karier-izykh.md, type: assertion_visual, section: 1, failure_bucket: strict_in}  # duration_min не выставлен: своего раздела речи у s12a пока нет
+  - {id: s12a, file: slides/s12a-belaz-karier-izykh.md, type: assertion_visual, duration_min: 2.5, section: 1, failure_bucket: strict_in}  # 2.5 мин по метке раздела речи, добавленного коммитом ca82053bae (до него своего раздела речи у кадра не было и длительность стояла пустой)
   - {id: s13, file: slides/s13-ladder-section1-close.md, type: assertion_visual, duration_min: 1.5, section: 1, failure_bucket: strict_in}
   - {id: s14, file: slides/s14-section2-divider.md, type: section_divider, duration_min: 0.5, section: 2}
   - {id: s15, file: slides/s15-ups-orion-zazemlenie.md, type: stage_overview, duration_min: 3, section: 2, failure_bucket: strict_in}

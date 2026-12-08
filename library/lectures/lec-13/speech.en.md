@@ -17,7 +17,7 @@ keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Auror
 pacing_target: "~88.3 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
-slides_covered: [s01..s28, s28a, s29..s47]
+slides_covered: [s01..s28, s28a, s29, s29a, s30, s30a, s31..s47]
 notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 48 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 4 splits (s28/s28a, s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46). Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
 ---
 
@@ -481,7 +481,7 @@ What does work against the shortage: visa policy, training subsidies, truck park
 
 ---
 
-## s22 — Starsky sim-to-real · 1.5 min
+## s22 — Starsky Robotics: a first-person failure analysis · 1.5 min
 
 Before we move to the city — one quote.
 
@@ -489,11 +489,13 @@ March 2020. Stefan Seltz-Axmacher, founder of Starsky Robotics, writes the essay
 
 [slowly, as if reading]
 
-**"Supervised machine learning doesn't live up to the hype. The sim-to-real gap has very real limits."**
+**"Supervised machine learning doesn't live up to the hype. It isn't actual artificial intelligence akin to C-3PO, it's a sophisticated pattern-matching tool."**
 
 [pause]
 
-The first person in the industry to openly admit: ML doesn't do what was promised. Not a journalist — the founder and CEO of the company that shut down.
+I read it in full, because usually only the first half gets quoted. The claim is in the second half: supervised learning matches a new input against regularities found in labelled examples. It does not reason and it has no world model. While the inputs resemble the training ones it works beautifully; the moment an input falls outside the labelling, it returns the nearest similar answer. It cannot say "I don't know." In a warehouse that answer costs a restacked pallet; on a highway at twenty-nine metres per second it costs a crash.
+
+The one saying this is not a journalist — it is the founder and CEO of the company that shut down.
 
 When you read optimistic forecasts about autonomous driving — come back to this quote. Seltz-Axmacher wrote it in March 2020 and predicted everything that would happen to Argo, Embark, TuSimple in 2022-2024. This essay is required reading for every AV engineer.
 
@@ -639,31 +641,47 @@ Tesla may turn out to be right in the long run. But for today the statistical ev
 
 ## s29 — Level 4: Starship — the last mile on the sidewalk · 1.8 min
 
-Level four of the environment ladder — the last mile. The sidewalk instead of the roadway. I'm giving it its own full grounding, not a slide merged with aerial delivery — the sidewalk and the air are different environments with different failure physics.
+Level four of the environment ladder — the last mile. The sidewalk instead of the roadway. I'm giving it its own grounding: the sidewalk and the air have different failure physics.
 
-Classically this task was solved by a courier on foot or by bike — a person who resolves conflicts with pedestrians and curbs themselves.
+Classically this task was solved by a courier on foot or by bike — a person who resolves the conflict with a pedestrian, a curb and a staircase themselves, and who hands the parcel over in person.
 
-**Starship Technologies** — the dominant player. I take the numbers from its own release of 28 April 2026: more than **ten million** autonomous deliveries, a fleet of more than **three thousand** robots, around **300 locations in eight countries**, over **22 million autonomous kilometres** of accumulated operational data and approximately **200 million** road crossings. The current rate — over 125,000 crossings a day, roughly two a second, and the release says it plainly: fully autonomously, at Level 4, without active human supervision.
+Now the architecture, and here catch exactly what is **not** in it. **Starship Technologies**' own page lists the suite verbatim: radars, ultrasonic sensors, neural networks and twelve cameras, some of which measure distance by the time light takes to return. **There is no lidar in that list. No satellite navigation. No HD map.** On the sidewalk, the environment rejected the very things urban robotaxi leans on. Instead of a map there is a "bubble of awareness" around the robot: it identifies a pedestrian, a cyclist, an animal, and either negotiates the obstacle or stops at a safe distance.
 
-And straight away, a small lesson on the same company's numbers, because it is about a habit. An earlier version of this lecture gave a different set: nine million deliveries, two thousand seven hundred robots, two hundred seventy locations, seven countries. Those numbers were **genuine** — that is the verbatim footer line of Starship's press releases. What was wrong was the **date**: that line is from January 2026, and I labelled it "by 2025." Compare for yourselves: in one quarter, nine million became ten, two thousand seven hundred became three thousand, two hundred seventy became three hundred, seven countries became eight. A correct number on someone else's date lies no better than a wrong one.
+Failure behaviour is the thing to ask a vendor about first. Starship answers it plainly: the robot computes critical safety functions locally, on-device, including when the connection drops. **Over ninety-nine percent** of the journey runs without a human, while remote assistants stay on standby and join when called. Remember that pair — on-board autonomy when the channel is lost, plus a standby human on call. That is the architecture of the last mile on the sidewalk.
 
-And the denominator trap, which is easy to fall into right here. Three thousand robots and three hundred locations are the **entire global fleet**. Sixty-five campuses are the **US only**. You cannot put them in one sentence; that is exactly the mismatched-base sin we worked through on the four different mileages.
+Where this stack stalls is named, and the list is short. Snow and ice: the wheels lock where a crust sits under a loose layer. A high curb with no ramp. Vandalism — the robot has nothing to answer with. The last metres: the recipient takes the parcel out of the hatch themselves. And the operating area is set by a radius, **roughly two miles** from the store — beyond that the loop doesn't close on time and charge.
 
-A campus is a bounded territory with known infrastructure; in a dense city the same model doesn't scale — snow, vandalism, handing off a package without a human is impossible.
-
-Now the architecture, and here comes the surprise. Starship's own page lists the sensor suite verbatim: radars, ultrasonic sensors, neural networks and twelve cameras, including time-of-flight. **There is no lidar in that list. No satellite navigation. No HD map.** On the sidewalk, the environment rejected the very things urban robotaxi leans on. Instead of a map there is a "bubble of awareness" around the robot: it identifies a pedestrian, a cyclist, an animal, and either negotiates the obstacle or stops at a safe distance. Three more figures from the same page that set the architecture of the last mile on the sidewalk: the robot handles critical safety functions **locally, on-device, even if the internet connection drops**; over 99% of the journey runs without a human, while human remote assistants stay on standby; and the operating area is set by a radius — roughly two miles from the store.
-
-**Coco Robotics** alongside it — more than a thousand robots in Los Angeles, expanding to Dallas, Miami, Helsinki, Chicago.
-
-The stage's decision was delivery within a narrow pedestrian niche, not "a million drones across the city," as was promised in 2018-2020 — and that call was right. But the campus itself, as the choice of niche, didn't hold up: in June 2026 Starship announced its exit from US university campuses, shifting more than twelve hundred robots to grocery delivery; the service isn't ending abruptly — it runs through the end of the 2026/27 admissions cycle.
+About the dense city let me be precise, because the temptation to generalise here is strong. Sidewalk delivery scales where three conditions hold together: the law has granted the robot a status and priority at the crossing, the municipal service keeps the sidewalk passable, and someone takes on the last metres. Where even one condition fails, the robot stops at the curb. A campus is a place where all three hold at once — and on the next slide we'll see that this alone is not enough for durability.
 
 [pause]
 
-Now work out what it walked away from, using its own numbers. Four months before the decision, on 27 January, Starship published the results of the campus programme: almost **seven million orders** and nearly **eight million miles across US campuses since 2019**, with 1.5 million miles in 2025 alone, in rain, snow and freezing temperatures. Put the company total next to that: of ten million deliveries, roughly seven million were campus ones. The company gave up a programme that accounted for **seven tenths of its entire delivery history**.
+The stack is poorer than an urban robotaxi's, the environment forgives more, failure behaves honestly — **and the service is commercial all the same.** How commercial is visible only in the numbers: how many robots, how many deliveries, what one delivery costs against a rider. That is the count we'll lay out.
 
-And in the same release — the users' verdict. A survey of five thousand students across sixty-five US campuses: **97%** said they "love" or "like" the robots. More than half said they study more effectively and skip fewer meals because of them.
+[Transition to s29a]
 
-There is the lesson, and it is stronger than "a niche gets reassessed throughout a product's life." The programme worked technically, made up seven tenths of the company's history, and was liked by 97% of its users. It was shut down anyway — because the unit economics did not close: a fleet idle over the summer break, a finite number of campuses, one-off institutional contracts. And the grocery model has a measured baseline of its own: roughly 20% market penetration in Finland and a $3–4 advantage per delivery over a rider. Remember this case as the hardest kind of decision in the course: **shutting down a programme against which there is not one engineering objection and which users love, because its unit economics do not close.**
+---
+
+## s29a — Starship: the fleet, delivery economics and the exit from US campuses · 2 min
+
+The same robot without lidar — now in numbers.
+
+There are four of them, and I take them from the footer line of the release of **4 June 2026**: more than **ten million** deliveries, more than **three thousand** robots, **more than three hundred locations**, eight countries. Alongside, from the release of 28 April, the mileage: over twenty-two million autonomous kilometres and around two hundred million road crossings — roughly two crossings a second.
+
+A small lesson on the same company's numbers, and it is about a habit. An earlier version of this lecture gave a different set: nine million deliveries, two thousand seven hundred robots, two hundred seventy locations, seven countries. Those numbers were **genuine** — the verbatim footer line of the press releases. What was wrong was the **date**: that line is from January 2026, and it was labelled "by 2025." A correct number on someone else's date lies no better than a wrong one.
+
+And let me separate the denominators straight away, because they are the easiest thing to conflate. Three thousand robots and three hundred locations are the **entire global fleet, eight countries**. Almost seven million campus orders and twelve hundred transferred robots are the **US only**. A robot in Helsinki belongs to the global fleet and does not belong to the campus count. The same mismatched-base sin as in the four-mileages analysis.
+
+The economics here are named — a rare gift in our evening. In the June release the CEO says one robot delivery costs **three to four dollars less** than traditional courier fulfilment. Alongside it, a checkable share: in Finland roughly **twenty percent** penetration has been reached — every fifth grocery delivery in the country.
+
+Now the qualification that changes the picture of this stage. On 4 June the same company announced its exit from US university campuses in favour of grocery chains: more than **twelve hundred** robots were transferred — **forty percent of its entire fleet**. The campus service runs through the end of the 2026/27 admissions cycle.
+
+Work out what it gave up, using its own numbers. In the campus report of 27 January — almost **seven million orders** out of the company's nine-million-plus deliveries at the same date. Roughly seven tenths of its entire history. And it is not leaving on the back of a failure: **ninety-seven percent** of five thousand students surveyed said they love or like the robots.
+
+Remember this as the hardest kind of decision in the course: **shutting down a programme against which there is not one engineering objection and which users love, because its unit economics do not close.** The niche *design* remained the right decision — which is why the fleet could be redeployed. What let it down was the choice of the particular niche inside it, and the reasons are named: the seasonality of the academic year, with demand going to zero over the breaks; a finite number of campuses; one-off institutional contracts.
+
+And an honest measure of our own knowledge. Alongside, in the same niche, **Coco Robotics**: more than a thousand robots in a dense city, and the company has never publicly disclosed its per-delivery economics. So three to four dollars is Starship's number, and Starship's alone.
+
+**The stage's decision:** the narrow niche holds; the campus one was given up on 4 June — twelve hundred robots, forty percent of the fleet.
 
 [Transition to s30]
 
@@ -690,6 +708,28 @@ Now the regulator, and this is the place where the earlier version of this lectu
 **Nuro — a pivot, not a continuation of the category.** Until 2024 — B2C delivery in the US, then an exit from that market and a pivot to licensing the stack to OEMs: the unit economics didn't pay off even for a well-funded startup.
 
 So let us state it precisely. Urban drone delivery in a dense American city had not become mass-scale by 2026, and there are two obstacles. The regulatory one — lifted by name, for individual operators, with a date. And the physical one: noise, vandalism, the last hundred feet up to a tenth-floor apartment. A regulatory boundary is not a permanent property of the environment. Ask about it the way you ask about any number: who is cleared, from what date, and on what grounds. The stage's decision — a narrow medical air corridor, not "a million drones over the city."
+
+[Transition to s30a]
+
+---
+
+## s30a — The Yandex Rover: the minimum sensor suite was written by Decree No. 1247 · 2.5 min
+
+The third last-mile case puts the same axis at a new angle. This is the rare case where the technical configuration was set by the state itself.
+
+Compare it with the previous slide. Zipline presented its onboard perception to the aviation regulator and received a clearance by name, with a date. **Here the order is reversed.** Government Decree number one thousand two hundred forty-seven, of 26 September 2026, named the minimum suite itself and tied the right to operate to it — through an experimental legal regime running three years.
+
+Three requirements, each of them a figure. Clause eleven, sub-clause "a": a lidar and lidar-signal processing hardware scanning the surroundings **to a distance of no less than thirty metres**. The third-generation rover carries a sixty-four-beam lidar with a visibility range of up to thirty metres — exactly the boundary the regulator named. A red visual marker **no lower than one hundred centimetres** above the bottom of the wheels, plus cameras and a QR code on the body. And the speeds, clause twenty-two: **six kilometres per hour when crossing the roadway** at a crossing, ten on the sidewalk.
+
+And separately, something the rover did not have at all before. Clause twenty-one, sub-clause "g", extended the driver's duty to yield to a pedestrian "to rovers crossing the roadway at pedestrian crossings." Before this regime the rover did not legally exist: in March 2025 Moscow's Meshchansky Court overturned a three-hundred-thousand-rouble fine against Robodostavka, stating that a delivery robot is not a vehicle.
+
+The model here is named by class, which is also a rarity. On 18 May 2026 the company reported that the trajectory is built by a **neural network with a transformer architecture**, and that delivery runs on average **ten percent faster** than with the previous planner. Note the unit the gain is measured in — it is borrowed from the classical regime. The previous planner "preferred a conservative strategy: slow down and wait it out," and ten percent is the price of its caution.
+
+Now the money, and it has two named baselines. The annual upkeep of one rover is **two hundred ninety-five thousand roubles**. A human courier's pay in absolute roubles: **eight hundred seventy-eight thousand** a year in Moscow and St Petersburg, **five hundred seventy-four thousand** in a small town. Hence the range: against the capitals the rover is **sixty-six percent** cheaper, against a small town **forty-nine**. Buying the device itself, around ten thousand dollars, is not in that count — and I ask you to remember that together with the range.
+
+And the failure, without which the case is incomplete. On 1 September 2023 **Russian Post closed the project**: over two years, thirty-six rovers delivered more than eighteen thousand parcels, more than ninety-nine percent of them on time. Not a single parcel was damaged. No one named the reason for the closure — neither Russian Post nor Yandex. Remember this shape: technical success and the absence of an explanation are compatible.
+
+**The stage's decision:** the environment dictates the architecture — and the environment includes the law.
 
 [Transition to s31]
 
@@ -1075,7 +1115,7 @@ Let's return to the three pictures we started with — the answer by name.
 
 [slowly]
 
-Recap: warehouse — a million; highway — ORION, more than twenty against the two hundred promised; city robotaxi — three thousand seven hundred ninety-one; last mile — Starship and Zipline apart; the emergency — machine learning blind by definition.
+Recap: warehouse — a million; highway — ORION, more than twenty against the two hundred promised; city robotaxi — three thousand seven hundred ninety-one; last mile — Starship, Zipline and the Yandex rover apart; the emergency — machine learning blind by definition.
 
 **In what environment do you work — and what follows from that for your AI stack?** The structure of the environment gives the answer.
 

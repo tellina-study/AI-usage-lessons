@@ -12,7 +12,7 @@ issue: 363
 branch: issue-363-lec-13-deck-rebuild
 type: speech
 length_words_target: ~6.8k (фактически, см. visible body)
-derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, deck.yaml, slides/*]
+derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, chapter-part4.md, chapter-part5.md, deck.yaml, slides/*]
 keystone_axis: "Измеренная тройка парков (1 000 000 складских роботов / 20+ Aurora, III кв. 2026 / 3 791 Waymo, NHTSA май 2026) — разброс на пять порядков, объяснённый структурированностью среды, не датой выхода технологии"
 pacing_target: "~88.3 минут по сумме duration_min в deck.yaml v2 — укладывается в пересмотренный 90-минутный слот (прецедент Лекции 7) с запасом; cut-order presentation-designer отменён; конверсационный темп ≈70-85 слов/минуту на русском"
 strict_in_share: ">50% (failure-cases + критерии + альтернативы распределены по §1-§4)"

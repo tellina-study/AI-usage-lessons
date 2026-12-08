@@ -38,7 +38,7 @@ deck:
   language: ru
   status: draft
   version: v2-deckkit-rebuild
-  source: chapter v2 multi-part (status=draft, ≈35k слов на 2026-12-06 — глава правится этим же кругом, число проверять заново; chapter.md + chapter-part2.md + chapter-part3.md)
+  source: chapter v2 multi-part (status=draft, ≈35k слов на 2026-12-06 — глава правится этим же кругом, число проверять заново; chapter.md + chapter-part2.md + chapter-part3.md + chapter-part4.md + chapter-part5.md — разрез 3→5 от 08.12.2026)
   plan: library/lectures/lec-13/rework/architecture.md
   keystone_axis: "Измеренная тройка парков (1 000 000+ складских роботов, Amazon Robotics, июнь-июль 2025 / 20+ грузовиков Aurora, III квартал 2026 / 3 791 машина Waymo, подача в NHTSA 06.05.2026) — разброс на пять порядков, в пятьдесят тысяч раз. Размер внедрения задаёт то, насколько структурирована среда, в которой технология работает"
 

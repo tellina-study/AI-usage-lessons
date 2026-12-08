@@ -12,7 +12,7 @@ issue: 363
 branch: issue-363-lec-13-deck-rebuild
 type: speech
 length_words_target: ~6.8k (matches RU visible body)
-derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, deck.yaml, slides/*]
+derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, chapter-part4.md, chapter-part5.md, deck.yaml, slides/*]
 keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Aurora, Q3 2026 / 3,791 Waymo, NHTSA May 2026) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
 pacing_target: "~88.3 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"

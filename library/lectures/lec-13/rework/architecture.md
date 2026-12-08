@@ -20,7 +20,7 @@ ORION стоит внезапным слайдом) **и** технически�
 выручка», «состояние мозаичный», «Pilot чистилище»). Рендер **показывать нельзя** уже сейчас —
 это не вопрос полировки, а причина, по которой issue открыт как P0.
 
-Глава (`chapter.md`+part2+part3) прошла ревью без структурных претензий (AI-Failure ≥30% с
+Глава (`chapter.md`+part2…part5) прошла ревью без структурных претензий (AI-Failure ≥30% с
 запасом, baseline mandate прошёл выборку) — скоуп этого цикла: **дека целиком, глава точечно**.
 
 ## 1. Три решения владельца, зафиксированные в issue #363 (не пересматриваются)
@@ -189,7 +189,7 @@ keystone-реформу (TODO-маркер на месте owner testimony), 4 �
 deckkit, заменяющий `build_lec13.py`/`inject_notes.py`).
 
 **Предварительное условие:** park-triple числа (1 000 000 / 3 791 / 20+) и остальные измеримые
-claims в деке сверяются с `chapter.md`/`chapter-part2.md`/`chapter-part3.md` ДО сборки — book-
+claims в деке сверяются с `chapter.md`/`chapter-part2.md`/…/`chapter-part5.md` ДО сборки — book-
 first, дека не должна молча разойтись с главой (тот же урок, что Deloitte vs S&P Global у Л11
 Фазы 2).
 
@@ -203,7 +203,7 @@ first, дека не должна молча разойтись с главой 
 отдельный rework главы — глава прошла ревью без структурных претензий.
 
 **Как:** `book-editor`, точечный спавн, не полный проход.
-**Где:** `chapter.md`/`chapter-part2.md`/`chapter-part3.md`, только там, где термин реально
+**Где:** `chapter.md`/`chapter-part2.md`/…/`chapter-part5.md`, только там, где термин реально
 разошёлся.
 **Когда:** параллельно Фазе 2 (разные файлы, за исключением случая, когда presentation-designer
 сам находит разошедшийся термин — тогда сначала короткий спавн book-editor, потом слайд).
@@ -297,5 +297,5 @@ s05 — см. §3.1), baseline/counterfactual sample (park-triple числа, э
 - `tools/presentation-build/README.md` + `tools/metodika-podachi/` — каталог форм, приёмка.
 - `tools/lecture-production/stroenie-i-povestvovanie.md` — строение раздела, keystone, реестр.
 - `tools/editorial/README.md` + `_ekonomiya.md` — редактура, запрет «не X, а Y».
-- `library/lectures/lec-13/deck.yaml`, `lecture-outline.md`, `chapter.md`+part2+part3 (текущая
+- `library/lectures/lec-13/deck.yaml`, `lecture-outline.md`, `chapter.md`+part2…part5 (текущая
   редакция) — источник фактов для реформы (book-first, не выдумывать новых чисел).

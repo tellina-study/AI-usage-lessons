@@ -4,7 +4,7 @@ owner: оркестратор (сведение существующего ма�
 issue: 363
 branch: issue-363-lec-13-deck-rebuild
 date: 2026-12-05
-source_of_truth: ["lecture-outline.md", "deck.yaml", "chapter.md+part2+part3 (не read построчно в этом документе)"]
+source_of_truth: ["lecture-outline.md", "deck.yaml", "chapter.md+part2…part5 (не read построчно в этом документе)"]
 ---
 
 # Лекция 13 — содержательный план пересборки деки (сведение в формат `templates/lecture-outline.md`)

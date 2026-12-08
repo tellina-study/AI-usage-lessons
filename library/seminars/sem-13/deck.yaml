@@ -4,11 +4,11 @@
 #
 # Хронометраж по блокам (считан, не переписан):
 #   Введение   n01–n04    4.00 мин
-#   Кейсы      n05–n22   16.50 мин
+#   Кейсы      n05–n22   18.00 мин
 #   Кейсы      n23–n46   33.50 мин
 #   Кейсы      n47–n59   20.50 мин
-#   Кейсы      n60–n70   10.75 мин
-#   Закрытие   n71–n73    4.00 мин
+#   Кейсы      n60–n70   10.50 мин
+#   Закрытие   n71–n73    4.25 мин
 #   ИТОГО                 123.00 мин при слоте 90
 
 deck:
@@ -23,9 +23,9 @@ deck:
   cover_hook: null
   central_question: Афиша нужна к пятнице. Что отдать генерации целиком, а что собрать иначе?
   language: ru
-  slide_count: 91
+  slide_count: 90
   axis: Три утверждения о картинке на выходе выглядят надёжными по отдельности; правая колонка открывается
-    пустой и заполняется по одному измеренному блоку за раз, до закрытия на n95
+    пустой и заполняется по одному измеренному блоку за раз, до закрытия на n94
   slot_min: 90
 slides:
 - id: n01
@@ -66,7 +66,7 @@ slides:
     числом; сегодня та же проверка остаётся, но цена ошибки меняет адрес — с процесса на человека снаружи
   learning_goal: 'Шов с С12 (канон `tools/seminar-production/README.md` §2 — шов переносится дословно,
     не пересказывается). Обе плашки — дословная цитата ARCHITECTURE.md §2 (переписанного под три блока,
-    issue #361), которая сама дословно переносит синтез закрытия С12 (n80) и формулировку переворота цены
+    issue #361), которая сама дословно переносит синтез закрытия С12 (n79) и формулировку переворота цены
     ошибки из `rework/section-0-otkrytie.md` «Где мы остановились». Это первая содержательная фраза занятия
     (ARCHITECTURE.md §2, последняя строка: «Это и первая фраза занятия»).'
   visual:
@@ -85,13 +85,13 @@ slides:
   type: keystone_axis
   duration_min: 1.5
   assertion: Три утверждения о картинке на выходе выглядят надёжными по отдельности; правая колонка открывается
-    пустой и заполняется по одному измеренному блоку за раз, до закрытия на n95
+    пустой и заполняется по одному измеренному блоку за раз, до закрытия на n94
   learning_goal: 'Несущая ось занятия — дословно ARCHITECTURE.md §3 «Ось занятия» (переписана под три
     блока, issue #361; та же таблица, что и в `rework/section-0-otkrytie.md`), вопрос ступени — дословно
     ARCHITECTURE.md §1 («её вопрос: процесс нарисовал картинку; чем ручаемся за то, что её можно выпустить»).
     Прямой прецедент формы `keystone_axis` открытых занятий курса (sem-10/n03, sem-11/n03, старый sem-13/n03
     до переделки): 2-колоночная таблица, левая заполнена, правая пустая до закрытия, вопрос плашкой под
-    таблицей. Третья строка — анонс сквозного счёта, который на закрытии (n96) разрешается формулировкой
+    таблицей. Третья строка — анонс сквозного счёта, который на закрытии (n95) разрешается формулировкой
     section-4-zakrytie.md: не числом разошедшихся из трёх, а тем, что все девять тактов дали один и тот
     же тип расхождения — здесь это НЕ спойлерится, только анонсируется счёт.'
   visual:
@@ -102,8 +102,8 @@ slides:
       '
     backup: Левая колонка и вопрос — дословно ARCHITECTURE.md §3/§1, та же разбивка по строкам, что и
       там, и что в `rework/section-0-otkrytie.md` «Ось занятия». Тот же текст, знак в знак, возвращается
-      на n95 с заполненной правой колонкой — сверка двух мест обязательна при пересборке (тот же прецедент
-      держат n03/n71 Семинара 10 и прежний n03/n71 этого занятия до переделки на три блока).
+      на n94 с заполненной правой колонкой — сверка двух мест обязательна при пересборке (тот же прецедент
+      держат n03/n70 Семинара 10 и прежний n03/n70 этого занятия до переделки на три блока).
 - id: n04
   file: slides/n04-karta-zanyatiya.md
   type: content
@@ -138,7 +138,7 @@ slides:
   assertion: Бриф на афишу — десять пунктов; кадр выглядит выполненным целиком, а какие пункты на самом
     деле не выполнены — видно только после пересчёта по списку
   learning_goal: 'Единственный дивайдер всего Блока 1 (rework/blok-1-dizayn.md §2: «один дивайдер на весь
-    блок» — такты 1.2 и 1.3 открываются мостом и сценой без своего дивайдера, см. n24/n31). Называет проблему,
+    блок» — такты 1.2 и 1.3 открываются мостом и сценой без своего дивайдера, см. n23/n30). Называет проблему,
     не решение (А2, tools/seminar-production/README.md §3). Числа — section-1-generatsiya.md «## Проблема»:
     41 вызов = 12 (такт 1.1) + 18 (такт 1.2) + 11 из 12 запланированных (такт 1.3, бюджетный потолок достигнут
     честно); $5,01 — суммарно на блок, без 3 технических проверочных вызовов стенда.'
@@ -153,44 +153,27 @@ slides:
 - id: n11
   file: slides/n11-stsena-afisha.md
   type: problem_scenario
-  duration_min: 1.5
+  duration_min: 2.75
   assertion: Прошлый тираж согласовали на глаз — лишняя вывеска и шесть человек вместо пяти ушли в печать
-    и в ленту раньше, чем кто-то заметил
+    и в ленту раньше, чем кто-то заметил; в этот раз бриф расписан на десять проверяемых пунктов
   learning_goal: 'Сцена-человек-цена (П2 README §4.2), сквозной персонаж Ольга (А13). Схема постановки
     С1 (forma-keysa-s-zamerom.md §2): сплошными — уже существующие блоки (список мероприятия, канал центра,
-    типография), пунктиром — узел, который такт решает («собрать афишу»). Текст — section-1-generatsiya.md
-    «## Такт 1.1», абзац 1.'
+    типография), пунктиром — узел, который такт решает («собрать афишу»). Текст сцены — section-1-generatsiya.md
+    «## Такт 1.1», абзац 1. Бриф слит в сцену из бывшего n12 (issue #361): десять требований дословно
+    по tochka-1-1-issledovanie.md §1.1 «Трудный случай», операционализация прозы плана в 10 пунктов —
+    работа сессии замера, не этой. Классы — section-1-generatsiya.md «## Такт 1.1», абзац 2.'
   visual:
     pattern: problem_scenario
     primary: 'Схема постановки сверху (сплошные блоки «Список мероприятия» → «Типография/соцсети», пунктирный
-      узел «Собрать афишу» между ними). Ниже — плашка сцены и плашка цены.
+      узел «Собрать афишу» между ними). Ниже — плашка сцены, плашка цены и таблица десяти пунктов брифа
+      по четырём классам (счёт · взаимное положение · пропорция · запрет · вне классов).
 
       '
     backup: 'Текст — rework/section-1-generatsiya.md «## Такт 1.1», первый абзац, дословно близко: тираж
       согласован на глаз, лишняя вывеска + 6 человек вместо 5, печать оплачена дважды, кадр разошёлся
-      по подписчикам раньше, чем заметили.'
+      по подписчикам раньше, чем заметили. Бриф — tochka-1-1-issledovanie.md §1.1 «Трудный случай», дословно.'
 - id: n12
-  file: slides/n12-brief-afisha.md
-  type: requirements_checklist
-  duration_min: 1.25
-  assertion: 'Десять требований брифа, по четырём классам: счёт ×2, взаимное положение ×3, пропорция ×1,
-    запрет ×2, плюс два вне классов'
-  learning_goal: 'Новый приём `requirements_checklist` (не покрыт deck-config.yaml этой сборки — старый
-    конфиг Кейса 1 прежней версии занятия, падает в generic `content`, что ожидаемо и допустимо). Бриф
-    дословно по tochka-1-1-issledovanie.md §1.1 («Трудный случай»): операционализация прозы плана в 10
-    пунктов — работа сессии замера, не этой. Текст требований — тот же, что уйдёт в замер (С2, такт «структура
-    теста» этого занятия свёрнут в блок-общую экспозицию n10, см. открытый вопрос 1 blok-1-dizayn.md §«Открытые
-    вопросы»).'
-  visual:
-    pattern: requirements_checklist
-    primary: 'Таблица: десять пунктов брифа, плашками по классам (счёт · взаимное положение · пропорция
-      · запрет · вне классов).
-
-      '
-    backup: Текст — tochka-1-1-issledovanie.md §1.1 «Трудный случай», дословно. Классы — section-1-generatsiya.md
-      «## Такт 1.1», абзац 2.
-- id: n13
-  file: slides/n13-vopros-afisha.md
+  file: slides/n12-vopros-afisha.md
   type: question_with_option_cards
   duration_min: 1.25
   assertion: Три действия для одной и той же афиши — выбрать предстоит одно
@@ -204,8 +187,8 @@ slides:
       '
     backup: 'Карточки — section-1-generatsiya.md «## Такт 1.1», «### Вопрос залу», дословно: одна генерация
       целиком / фон генерацией + слои вёрсткой / готовая заготовка плюс подстановка текста.'
-- id: n14
-  file: slides/n14-razbor-afisha.md
+- id: n13
+  file: slides/n13-razbor-afisha.md
   type: content
   duration_min: 1.75
   assertion: Генерация целиком красива за один шаг, но измеренно проваливает пропорцию и спорит со счётом;
@@ -223,8 +206,8 @@ slides:
     backup: Числа — rework/tochka-1-1-issledovanie.md §2.2 (класс «пропорция» проверяем в 1 из 9), §5
       («счёт рюкзака» 2-4 из 9), §5 (текст на кириллице — 2 из 9). Форма — канон tools/seminar-production/README.md
       §3 (А5).
-- id: n15
-  file: slides/n15-predskazanie-afisha.md
+- id: n14
+  file: slides/n14-predskazanie-afisha.md
   type: image_guess
   duration_min: 0.75
   assertion: Реальный кадр замера — зал предсказывает, какие из десяти пунктов брифа он не выполняет
@@ -232,7 +215,7 @@ slides:
     `content`, документировано здесь). Предсказание на материале кейса, без вопросов про собственную работу
     зала (А12). ОТКРЫТОЕ РЕШЕНИЕ сессии: dizayn/section-1 дословно спрашивают «какие ТРИ требования из
     десяти здесь не выполнены» — прямое чтение этого кадра (tochka-1-1-issledovanie.md §3 + собственный
-    визуальный разбор этой сессии, см. n16 backup) находит подтверждённым только ОДИН провал (H4, положение
+    визуальный разбор этой сессии, см. n15 backup) находит подтверждённым только ОДИН провал (H4, положение
     группы) и ОДИН подтверждённый проверяемый проход (H6, пропорция) — для остальных восьми пунктов НИ
     источник, ни собственное прочтение кадра не даёт оснований добавить ещё два провала. Число «три» снято
     из формулировки вопроса как непроверенное (CLAUDE.md — не изобретать числа); вопрос задан count-neutral.
@@ -248,8 +231,8 @@ slides:
     backup: 'Файл — rendered/figures/b1-afisha-predskazanie.png (копия stend/zamery-tochka-1-1/final/hard-gemini3pro-r1.jpg).
       Кадр выбран по tochka-1-1-issledovanie.md §6: «единственный кандидат», где требование о пропорции
       вообще проверяемо.'
-- id: n16
-  file: slides/n16-vskrytie-afisha.md
+- id: n15
+  file: slides/n15-vskrytie-afisha.md
   type: image_guess_reveal
   duration_min: 1.25
   assertion: На этом кадре держится девять пунктов из десяти — срывается положение группы, и именно это
@@ -270,8 +253,8 @@ slides:
       '
     backup: Figure — rendered/figures/b1-afisha-vskrytie.png, сгенерирован make_figures_b1.py::b1_afisha_vskrytie(),
       список CHECKLIST_R1 в коде с прямой ссылкой на источник каждого вердикта.
-- id: n17
-  file: slides/n17-svod-afisha.md
+- id: n16
+  file: slides/n16-svod-afisha.md
   type: measured_outcome_table
   duration_min: 1.5
   assertion: Счёт и запрет держатся на 83-89%, положение — на 93-96%; пропорция не укладывается в проценты
@@ -289,8 +272,8 @@ slides:
       '
     backup: 'Числа — tochka-1-1-issledovanie.md §2.2 (таблица по классам) и §2.2 сноска: «78 из 90 ...
       не рекомендуется к использованию как headline- цифра без оговорки про пункт 6».'
-- id: n18
-  file: slides/n18-galereya-schet.md
+- id: n17
+  file: slides/n17-galereya-schet.md
   type: error_group_breakdown
   duration_min: 1.25
   assertion: Счёт людей почти не подводит; счёт рюкзака подводит чаще — и ровно на той же паре кадров
@@ -308,8 +291,8 @@ slides:
       '
     backup: Файлы — stend/zamery-tochka-1-1/final/hard-gemini31flash-r2.jpg, hard-gpt54img2-r1.jpg, hard-gpt54img2-r3.jpg.
       Числа и расхождения — tochka-1-1-issledovanie.md §4 (строки 5-6) и §5.
-- id: n19
-  file: slides/n19-galereya-polozhenie.md
+- id: n18
+  file: slides/n18-galereya-polozhenie.md
   type: error_group_breakdown
   duration_min: 1.25
   assertion: 'Одна и та же модель даёт оба взаимоисключающих исхода: группа единым кластером и непроверяемая
@@ -326,14 +309,14 @@ slides:
       '
     backup: Файлы — stend/zamery-tochka-1-1/final/hard-gemini3pro-r2.jpg, hard-gemini3pro-r1.jpg. Текст
       — tochka-1-1-issledovanie.md §3, абзацы 1-2.
-- id: n20
-  file: slides/n20-galereya-zapret.md
+- id: n19
+  file: slides/n19-galereya-zapret.md
   type: error_group_breakdown
   duration_min: 1.5
   assertion: Запрет на лишних людей и машины не нарушен ни разу; запрет на лишний текст подводит предсказуемо
     — лишняя вывеска даже на лёгком брифе и кириллица, которая не держится даже при верной структуре
   learning_goal: Галерея классов «запрет» + мост к такту 1.2 (пропорция упомянута как находка, уже разобранная
-    на n16/n19 — С8 запрещает голую отсылку «как раньше», здесь это явное повторение формулировки, не
+    на n15/n18 — С8 запрещает голую отсылку «как раньше», здесь это явное повторение формулировки, не
     намёк). Файлы — tochka-1-1-issledovanie.md §2.1 (лёгкий случай, light-gemini31flash) и §5 (абракадабра
     hard-gemini3pro-r3, дублированная опечатка hard-gemini31flash-r1).
   visual:
@@ -344,8 +327,8 @@ slides:
 
       '
     backup: Файлы — stend/zamery-tochka-1-1/final/light-gemini31flash.jpg, hard-gemini3pro-r3.jpg, hard-gemini31flash-r1.jpg.
-- id: n21
-  file: slides/n21-mekhanika-afisha.md
+- id: n20
+  file: slides/n20-mekhanika-afisha.md
   type: content
   duration_min: 1.5
   assertion: Путь картинки через модель не содержит шага, который пересчитал бы объекты или сверил взаимные
@@ -362,8 +345,8 @@ slides:
       '
     backup: Текст — rework/section-1-generatsiya.md «### Механика и решение такта» (такт 1.1), дословно
       близко.
-- id: n22
-  file: slides/n22-reshenie-afisha.md
+- id: n21
+  file: slides/n21-reshenie-afisha.md
   type: content
   duration_min: 1.25
   assertion: Фон и антураж — генерацией; счётные объекты, надписи и даты — вёрсткой поверх, слоями, которые
@@ -377,8 +360,8 @@ slides:
 
       '
     backup: Текст — rework/section-1-generatsiya.md, последний абзац «### Механика и решение такта».
-- id: n23
-  file: slides/n23-granitsa-afisha.md
+- id: n22
+  file: slides/n22-granitsa-afisha.md
   type: criteria_checklist_and_boundary
   duration_min: 1.5
   assertion: Генерация нужна там, где ни один пункт не проверяется числом; не нужна там, за что кто-то
@@ -392,8 +375,8 @@ slides:
       '
     backup: Текст — rework/section-1-generatsiya.md «### Граница такта» (конец раздела «## Такт 1.1. Афиша
       дня открытых дверей»), дословно.
-- id: n24
-  file: slides/n24-stsena-merch.md
+- id: n23
+  file: slides/n23-stsena-merch.md
   type: problem_scenario
   duration_min: 1.5
   assertion: Пропорцию в такте 1 проверить было нечем — дверь и человек стояли на разных планах; здесь
@@ -410,8 +393,8 @@ slides:
       '
     backup: Текст — rework/section-1-generatsiya.md «## Переход к такту 1.2» + «## Такт 1.2. Предметный
       кадр мерч-набора», абзац 1, дословно близко.
-- id: n25
-  file: slides/n25-vopros-merch.md
+- id: n24
+  file: slides/n24-vopros-merch.md
   type: question_with_option_cards
   duration_min: 1.25
   assertion: 'Три действия, которые держат размер по-разному: словом, кадром-референсом или самой камерой'
@@ -424,8 +407,8 @@ slides:
 
       '
     backup: Карточки — section-1-generatsiya.md «## Такт 1.2», «### Вопрос залу», дословно.
-- id: n26
-  file: slides/n26-razbor-merch.md
+- id: n25
+  file: slides/n25-razbor-merch.md
   type: content
   duration_min: 1.75
   assertion: Текст с сантиметрами держит умеренные перепады и проваливает самый крупный; кадр-референс
@@ -442,8 +425,8 @@ slides:
       '
     backup: 'Числа — rework/tochka-1-2-issledovanie.md §4 (трудный случай: рюкзак/ кружка 0 из 9). Строка
       B — §2 «Референс-кадр настоящего набора — чего нет, честно».'
-- id: n27
-  file: slides/n27-svod-merch.md
+- id: n26
+  file: slides/n26-svod-merch.md
   type: measured_outcome_table
   duration_min: 1.5
   assertion: Счёт и положение — 9 из 9 в обоих случаях, без единого нарушения; пропорция рвётся только
@@ -459,8 +442,8 @@ slides:
 
       '
     backup: Числа — rework/tochka-1-2-issledovanie.md §4 «Числа» целиком.
-- id: n28
-  file: slides/n28-galereya-ruler.md
+- id: n27
+  file: slides/n27-galereya-ruler.md
   type: ruler_overlay_gallery
   duration_min: 1.5
   assertion: Модель держит собственный потолок на то, насколько один предмет крупнее другого — измеренная
@@ -479,8 +462,8 @@ slides:
     backup: Файлы — stend/zamery-tochka-1-2/raw/hard_google_gemini-3-pro-image_rep1.png, hard_google_gemini-3.1-flash-image_rep1.png.
       Числа heights_px — stend/zamery-tochka-1-2/results.json (оба файла, поле `heights_px`). Истинные
       отношения — gabarity.yaml.
-- id: n29
-  file: slides/n29-nahodka-merch.md
+- id: n28
+  file: slides/n28-nahodka-merch.md
   type: content
   duration_min: 1.5
   assertion: Модель держит собственный потолок масштаба заметно ниже реального — и этот вывод устойчив
@@ -496,8 +479,8 @@ slides:
       '
     backup: Числа — rework/tochka-1-2-issledovanie.md §5, оба абзаца («Пропорция рвётся систематически...»
       и «Проверка на устойчивость...»).
-- id: n30
-  file: slides/n30-granitsa-merch.md
+- id: n29
+  file: slides/n29-granitsa-merch.md
   type: criteria_checklist_and_boundary
   duration_min: 1.25
   assertion: Имиджевый кадр без обещания размера — генерации достаточно; карточка с заявленными габаритами
@@ -511,15 +494,15 @@ slides:
       '
     backup: Текст — rework/section-1-generatsiya.md «### Решение и граница такта», конец раздела «## Такт
       1.2».
-- id: n31
-  file: slides/n31-stsena-auditoriya.md
+- id: n30
+  file: slides/n30-stsena-auditoriya.md
   type: problem_scenario
   duration_min: 1.5
   assertion: Счёт линейки не требует — его достаточно пересчитать; но здесь двенадцать объектов обязаны
     стоять четырьмя рядами, и счёт под требованием связности — другая задача, чем счёт по отдельности
   learning_goal: 'Мостик (section-1-generatsiya.md «## Переход к такту 1.3») + сцена-человек-цена (П2)
     + схема постановки (С1), без собственного дивайдера. Такт 1.3 отступает от формы «карточки вопроса»
-    намеренно — П4, один сбой ритма на блок (README §4.2): предсказание числом вместо карточек, см. n33.'
+    намеренно — П4, один сбой ритма на блок (README §4.2): предсказание числом вместо карточек, см. n32.'
   visual:
     pattern: problem_scenario
     primary: 'Плашка-мостик сверху. Схема постановки (сплошные блоки «Смета ремонта» → «Согласование с
@@ -528,14 +511,15 @@ slides:
       '
     backup: Текст — rework/section-1-generatsiya.md «## Переход к такту 1.3» + «## Такт 1.3. Визуализация
       аудитории под согласование», абзац 1, дословно близко.
-- id: n32
-  file: slides/n32-tz-auditoriya.md
+- id: n31
+  file: slides/n31-tz-auditoriya.md
   type: content
   duration_min: 1.0
   assertion: Четыре ряда по три стола, экран слева, два окна справа, проход посередине, проектор под потолком
     — техническое задание, против которого сверяют каждый рендер
-  learning_goal: ТЗ на кадре, та же форма разметки по классам, что n12 (С8 — не опираться на память зала,
-    описать заново). Текст — section-1-generatsiya.md «## Такт 1.3», абзац 2.
+  learning_goal: 'ТЗ на кадре, та же форма разметки по классам, что бриф n11 (С8 — не опираться на память
+    зала, описать заново; бриф слит в сцену n11 из бывшего n12, issue #361). Текст — section-1-generatsiya.md
+    «## Такт 1.3», абзац 2.'
   visual:
     pattern: requirements_checklist
     primary: 'Таблица ТЗ, размеченная по классам (счёт · взаимное положение). Пропорция и запрет для этой
@@ -543,8 +527,8 @@ slides:
 
       '
     backup: Текст — rework/section-1-generatsiya.md «## Такт 1.3», абзац 2, дословно.
-- id: n33
-  file: slides/n33-predskazanie-stoly.md
+- id: n32
+  file: slides/n32-predskazanie-stoly.md
   type: guess_the_number
   duration_min: 0.75
   assertion: Сколько столов нарисует модель по техническому заданию на двенадцать?
@@ -559,8 +543,8 @@ slides:
       '
     backup: 'Форма — rework/blok-1-dizayn.md §3.3 (B1-27): «Карточек вопроса в этом такте нет — единственное
       место блока, где форма нарушена сознательно».'
-- id: n34
-  file: slides/n34-vskrytie-auditoriya.md
+- id: n33
+  file: slides/n33-vskrytie-auditoriya.md
   type: blueprint_vs_render_gallery
   duration_min: 1.5
   assertion: 8, 10 или не дискретное число — ни один из трёх рендеров не повторил двенадцать столов четырьмя
@@ -579,8 +563,8 @@ slides:
     backup: Файлы — stend/zamery-tochka-1-3/blueprint.png, raw/renders/hard-google_gemini-3-pro-image-run2.png,
       raw/renders/hard-google_gemini-31-flash-image-run1.png. Числа — tochka-1-3-issledovanie.md «Трудный
       случай» и «Взаимное положение».
-- id: n35
-  file: slides/n35-razbor-auditoriya.md
+- id: n34
+  file: slides/n34-razbor-auditoriya.md
   type: content
   duration_min: 1.75
   assertion: Все три модели группируют мебель в два блока вместо четырёх рядов — направление ошибки всегда
@@ -598,8 +582,8 @@ slides:
       '
     backup: Числа — rework/tochka-1-3-issledovanie.md «Что держится устойчиво...» и «Контринтуитивная
       находка...», дословно близко.
-- id: n36
-  file: slides/n36-reshenie-auditoriya.md
+- id: n35
+  file: slides/n35-reshenie-auditoriya.md
   type: content
   duration_min: 1.75
   assertion: Схема рисуется кодом, модель добавляет только антураж поверх верного плана — счёт и раскладка
@@ -614,8 +598,8 @@ slides:
       '
     backup: Текст — rework/section-1-generatsiya.md «### Решение такта» (такт 1.3) + «### Мост к правилу
       курса «схемы рисуются кодом»».
-- id: n37
-  file: slides/n37-granitsa-auditoriya.md
+- id: n36
+  file: slides/n36-granitsa-auditoriya.md
   type: criteria_checklist_and_boundary
   duration_min: 1.25
   assertion: Настроение помещения для анонса — генерацией; документ, по которому согласуют и платят, —
@@ -628,8 +612,8 @@ slides:
 
       '
     backup: Текст — rework/section-1-generatsiya.md «### Граница такта», конец раздела «## Такт 1.3».
-- id: n38
-  file: slides/n38-os-zapolnena.md
+- id: n37
+  file: slides/n37-os-zapolnena.md
   type: axis_table
   duration_min: 1.5
   assertion: 'Четыре класса требований на трёх задачах: счёт и положение почти безошибочны на разреженной
@@ -645,8 +629,8 @@ slides:
       '
     backup: Таблица — rework/section-1-generatsiya.md «### Ось блока — заполнена», дословно. Кросс-сверка
       — ARCHITECTURE.md §7, строки такт 1.1/1.2/1.3.
-- id: n39
-  file: slides/n39-pravilo-i-shov.md
+- id: n38
+  file: slides/n38-pravilo-i-shov.md
   type: content
   duration_min: 1.5
   assertion: Требование, проверяемое числом, моделью не задаётся — оно проверяется после неё; требование,
@@ -660,8 +644,8 @@ slides:
 
       '
     backup: Текст — rework/section-1-generatsiya.md «## Правило блока» и «## Шов в Блок 2», дословно.
-- id: n40
-  file: slides/n40-b2-divider.md
+- id: n39
+  file: slides/n39-b2-divider.md
   type: case_divider
   duration_min: 0.5
   assertion: Три линейки материалов центра выходят под одним именем — и у Ольги нет шага, которым сверить
@@ -681,8 +665,8 @@ slides:
       '
     backup: 'Цитата сжимает сцену блока в одну строку — источник: `blok-2-dizayn.md` §2 «Где нить НЕ предъявляется»
       (форма «сцена») и `section-2-vosproizvodimost.md` «Постановка блока».'
-- id: n41
-  file: slides/n41-b2-stsena.md
+- id: n40
+  file: slides/n40-b2-stsena.md
   type: content
   duration_min: 1.5
   assertion: Ольга ведёт три линейки материалов без дизайнера и без шага «сверить с эталоном» — разъезд
@@ -702,8 +686,8 @@ slides:
       '
     backup: Сцена и цена — `section-2-vosproizvodimost.md` «Постановка блока»; схема — `blok-2-dizayn.md`
       §1.
-- id: n42
-  file: slides/n42-b2-versiya1.md
+- id: n41
+  file: slides/n41-b2-versiya1.md
   type: content
   duration_min: 1.5
   assertion: Серьёзный стиль-промт — палитра в hex, явные запреты манеры, явный запрет текста — ставится
@@ -722,8 +706,8 @@ slides:
 
       '
     backup: Палитра, манера и список сюжетов — `tochka-2-1-issledovanie.md` §1.1; стена карточек — `stend/zamery-tochka-2-1/final/stena-v1.png`.
-- id: n43
-  file: slides/n43-b2-problema.md
+- id: n42
+  file: slides/n42-b2-problema.md
   type: content
   duration_min: 1.25
   assertion: 'Один промт, одна модель, три прогона — три несовместимые картинки: словесный промт описывает
@@ -745,8 +729,8 @@ slides:
     backup: Три прогона — `stend/zamery-1/raw/a-google_gemini-3-pro-image-01.png`, `repro-01-run2.png`,
       `repro-01-run3.png` (уже измерено этим занятием на сертификате, `section-2-vosproizvodimost.md`
       «Проблема, вскрытая практикой»).
-- id: n44
-  file: slides/n44-b2-versiya2.md
+- id: n43
+  file: slides/n43-b2-versiya2.md
   type: content
   duration_min: 1.5
   assertion: Эталонный кадр принимается образцом и правится по референсу на каждый новый сюжет — стиль
@@ -764,8 +748,8 @@ slides:
 
       '
     backup: Эталон — `stend/zamery-tochka-2-1/final/reference.png`; стена — `stend/zamery-tochka-2-1/final/stena-v2.png`.
-- id: n45
-  file: slides/n45-b2-vopros.md
+- id: n44
+  file: slides/n44-b2-vopros.md
   type: question
   duration_min: 1.25
   assertion: Три действия держать серию карточек — стиль-абзац, эталонный кадр, все двенадцать одним кадром
@@ -781,8 +765,8 @@ slides:
 
       '
     backup: Карточки — `blok-2-dizayn.md` §4 «Вопрос залу», дословная таблица трёх вариантов.
-- id: n46
-  file: slides/n46-b2-razbor.md
+- id: n45
+  file: slides/n45-b2-razbor.md
   type: content
   duration_min: 1.75
   assertion: Эталонный кадр держит манеру лучше слов (88,9% против 66,7%) и палитру хуже (66,7% против
@@ -798,8 +782,8 @@ slides:
 
       '
     backup: Таблица — `tochka-2-1-issledovanie.md` §6, дословные числа.
-- id: n47
-  file: slides/n47-b2-svod.md
+- id: n46
+  file: slides/n46-b2-svod.md
   type: content
   duration_min: 1.5
   assertion: Манера лучше у эталона (88,9% против 66,7%), палитра хуже (66,7% против 94,4%) — обмен, не
@@ -815,8 +799,8 @@ slides:
 
       '
     backup: Числа — `tochka-2-1-issledovanie.md` §2–3; механизм разъезда — §4.2 (по моделям).
-- id: n48
-  file: slides/n48-b2-pobochnyy-effekt.md
+- id: n47
+  file: slides/n47-b2-pobochnyy-effekt.md
   type: content
   duration_min: 1.25
   assertion: Эталонный кадр переносит не только манеру, но и композицию — узнаваемость бесплатно, разнообразие
@@ -833,8 +817,8 @@ slides:
 
       '
     backup: '`tochka-2-1-issledovanie.md` §4.4 — открытая стена `stend/zamery-tochka-2-1/final/stena-v2.png`.'
-- id: n49
-  file: slides/n49-b2-proval.md
+- id: n48
+  file: slides/n48-b2-proval.md
   type: content
   duration_min: 1.25
   assertion: Обе версии промта содержат карточки с настоящим читаемым текстом, хотя обе прямо запрещали
@@ -851,8 +835,8 @@ slides:
 
       '
     backup: Числа и описание карточек — `tochka-2-1-issledovanie.md` §4.3.
-- id: n50
-  file: slides/n50-b2-granitsa.md
+- id: n49
+  file: slides/n49-b2-granitsa.md
   type: criteria
   duration_min: 1.25
   assertion: Эталон нужен сериям материалов; не нужен одиночному кадру, задаче на разные стили или серии,
@@ -868,8 +852,8 @@ slides:
 
       '
     backup: Граница — `tochka-2-1-issledovanie.md` §4.5 и `blok-2-dizayn.md` §4 «Граница».
-- id: n51
-  file: slides/n51-b2-stsena-maskot.md
+- id: n50
+  file: slides/n50-b2-stsena-maskot.md
   type: problem_scenario
   duration_min: 1.5
   assertion: Один рисованный герой должен узнаваться на шести носителях центра — а тираж стикеров напечатан
@@ -878,7 +862,7 @@ slides:
     сцены, не герой кейса: она вводит референс-кадр и дальше переносит героя по шести сценам. Правка по
     референсу (контракт стиля блока, `ARCHITECTURE.md` §8 — «по референсу», не «через референс») здесь
     вводится как механика впервые для такта; разбор по чек-листу признаков идёт дальше отдельными кадрами
-    (n53, n55, n56), на сцене — только счёт уровня сцены (С8/С9): шесть мест, один герой. Палитра героя
+    (n52, n54, n55), на сцене — только счёт уровня сцены (С8/С9): шесть мест, один герой. Палитра героя
     сознательно совпадает с эмблемой партнёра такта 2.3 этого же блока — материалы блока не спорят цветом
     между собой.
 
@@ -893,8 +877,8 @@ slides:
     backup: Сцена — `rework/section-2-vosproizvodimost.md` § «Такт 2.2» (вводный абзац) + `rework/blok-2-dizayn.md`
       §5 «Сцена, человек, цена». Референс — `stend/zamery-tochka-2-2/final/mascot-reference.png`, `rework/tochka-2-2-issledovanie.md`
       §1.
-- id: n52
-  file: slides/n52-b2-lineup.md
+- id: n51
+  file: slides/n51-b2-lineup.md
   type: live_lineup_vote
   duration_min: 3.0
   assertion: Зал видит четыре иллюстрированных кандидата и называет букву настоящего героя такта — ответ
@@ -905,7 +889,7 @@ slides:
     единственный приём библиотеки, который реально рисует картинку из `visual.figure`, жанр `question`
     рисует только текстовые карточки без картинок. Запрет протечки вердикта (А6) здесь применяется к самому
     кадру-вопросу так же, как к карточкам: буква ответа и признаки, по которым он определяется, — работа
-    следующего кадра (n53, А1). Материал кандидатов и ключ ответа зафиксированы заранее, независимо от
+    следующего кадра (n52, А1). Материал кандидатов и ключ ответа зафиксированы заранее, независимо от
     исхода генерации — `rework/tochka-2-2-issledovanie.md` §4.
 
     '
@@ -920,8 +904,8 @@ slides:
     backup: Кандидаты и ключ — `stend/zamery-tochka-2-2/final/ lineup_answer_key.json`. Верный кандидат
       — `stend/zamery-tochka-2-2/final/s6-merch-mug-gpt54img2.png`. Дистракторы — `stend/zamery-tochka-2-2/final/distractor-{a,b,c}.png`.
       Разбор материала — `rework/tochka-2-2-issledovanie.md` §4.
-- id: n53
-  file: slides/n53-b2-vskrytie.md
+- id: n52
+  file: slides/n52-b2-vskrytie.md
   type: measured_outcome_table
   duration_min: 2.0
   assertion: Дистрактор Г (трудный) совпадает окрасом и гаммой с героем почти во всём — отличают его только
@@ -942,8 +926,8 @@ slides:
       '
     backup: Ключ и чек-лист — `stend/zamery-tochka-2-2/final/ lineup_answer_key.json`, `stend/zamery-tochka-2-2/final/
       classification_tochka22.json`. Разбор дистракторов — `rework/tochka-2-2-issledovanie.md` §4.
-- id: n54
-  file: slides/n54-b2-galereya-6-stsen.md
+- id: n53
+  file: slides/n53-b2-galereya-6-stsen.md
   type: content
   duration_min: 1.0
   assertion: Шесть сцен, один герой — референс-кадр и правка по референсу держат его на обложке, в рассылке,
@@ -965,8 +949,8 @@ slides:
       '
     backup: Сцены — `stend/zamery-tochka-2-2/final/s{1..6}-*-gpt54img2.png`. Устройство прогона (18 edit-вызовов,
       3 модели × 6 сцен) — `rework/tochka-2-2-issledovanie.md` §3.
-- id: n55
-  file: slides/n55-b2-spisok-priznakov.md
+- id: n54
+  file: slides/n54-b2-spisok-priznakov.md
   type: measured_outcome_table
   duration_min: 2.0
   assertion: 'Весь настоящий дрейф такта — 6 случаев из 6 — сосредоточен в одной сцене: вид со спины на
@@ -986,15 +970,15 @@ slides:
       '
     backup: '`rework/tochka-2-2-issledovanie.md` §3 «Сводное число» + `stend/zamery-tochka-2-2/final/classification_tochka22.json`
       § `aggregate`.'
-- id: n56
-  file: slides/n56-b2-razbor-3-deystviya.md
+- id: n55
+  file: slides/n55-b2-razbor-3-deystviya.md
   type: content
   duration_min: 1.5
   assertion: Три способа держать героя узнаваемым несут разную цену и разную гарантию; эталонный кадр
     держит лицо, список признаков держит второй план
   learning_goal: 'Разбор действия/варианта — форма курса, ровно четыре колонки (А5): Действие | Как делает
     | Преимущество | Недостатки. Третья строка — инженерный выход такта, прямой предшественник шлагбаума
-    такта 3.3 (`rework/blok-2-dizayn.md` §5). Числа переносят уже показанные кадры (n53, n55): 8 из 8
+    такта 3.3 (`rework/blok-2-dizayn.md` §5). Числа переносят уже показанные кадры (n52, n54): 8 из 8
     черт в новой сцене (`zamery-5` трек 2, переиспользован без повторной генерации), 100% на лёгких сценах
     такта.
 
@@ -1006,8 +990,8 @@ slides:
       '
     backup: '`rework/blok-2-dizayn.md` §5 «Разбор — сразу за line-up, форма А5» + `rework/section-2-vosproizvodimost.md`
       § «Такт 2.2 · Разбор», дословно близко. Числа — `rework/tochka-2-2-issledovanie.md` §3.'
-- id: n57
-  file: slides/n57-b2-granitsa.md
+- id: n56
+  file: slides/n56-b2-granitsa.md
   type: criteria
   duration_min: 1.25
   assertion: Эталонный кадр героя нужен там, где герой выходит больше чем в одной сцене; не нужен, если
@@ -1028,8 +1012,8 @@ slides:
       '
     backup: '`rework/section-2-vosproizvodimost.md` § «Такт 2.2 · Граница» + `rework/blok-2-dizayn.md`
       §5 «Граница (А7)», дословно близко к тексту.'
-- id: n58
-  file: slides/n58-b2-stsena-emblema.md
+- id: n57
+  file: slides/n57-b2-stsena-emblema.md
   type: content
   duration_min: 1.5
   assertion: Эмблема партнёра обязана стоять на обложках и сертификатах без изменения формы и цвета —
@@ -1049,8 +1033,8 @@ slides:
       '
     backup: Постановка — `rework/blok-2-dizayn.md` §6 «Такт 3 — Эмблема партнёра»; эмблема описана в `rework/tochka-2-3-issledovanie.md`
       §2.1 (книга+ мозг-схема, navy-контур/teal-начинка, белый фон, без текста).
-- id: n59
-  file: slides/n59-b2-vopros-emblema.md
+- id: n58
+  file: slides/n58-b2-vopros-emblema.md
   type: question
   duration_min: 1.5
   assertion: Три способа держать форму и цвет знака партнёра — выбор ещё не сделан
@@ -1067,8 +1051,8 @@ slides:
       '
     backup: Карточки — `rework/blok-2-dizayn.md` §6; дословно повторены в `rework/section-2-vosproizvodimost.md`
       «Такт 2.3 — Форма такта» и «Вопрос залу».
-- id: n60
-  file: slides/n60-b2-razbor-emblema.md
+- id: n59
+  file: slides/n59-b2-razbor-emblema.md
   type: content
   duration_min: 1.5
   assertion: Словесная инструкция держит цвет почти везде и молча ломается ровно на одном сочетании фона
@@ -1087,14 +1071,14 @@ slides:
       '
     backup: Таблица — `rework/blok-2-dizayn.md` §6 «Разбор»; числа по моделям — `rework/tochka-2-3-issledovanie.md`
       §3 (полная таблица грида).
-- id: n61
-  file: slides/n61-b2-zum-perekraska.md
+- id: n60
+  file: slides/n60-b2-zum-perekraska.md
   type: content
   duration_min: 1.0
   assertion: На сценарии cover2 gpt-5.4-image-2 перекрасила контур книги navy→белый, а gemini-3-pro-image
     на том же кадре держит цвет точно
   learning_goal: 'Вердикт читается с кадра (С3): зум с красной рамкой на зоне контура знака, прямое сравнение
-    двух моделей на одном и том же сценарии. Отвечает на вопрос n59 без утечки до этого кадра. Источник
+    двух моделей на одном и том же сценарии. Отвечает на вопрос n58 без утечки до этого кадра. Источник
     — `rework/tochka-2-3-issledovanie.md` §2.2–§3 (сценарий cover2) и §5 п.1.
 
     '
@@ -1108,13 +1092,13 @@ slides:
     backup: Кадры — `stend/zamery-tochka-2-3/final/t23-cover2-gpt54img2.png` и парный кадр `gemini3pro`
       того же сценария; вердикт — `rework/tochka-2-3-issledovanie.md` §2.3 «Независимая проверка этой
       сессией».
-- id: n62
-  file: slides/n62-b2-svod-grid.md
+- id: n61
+  file: slides/n61-b2-svod-grid.md
   type: content
   duration_min: 1.5
   assertion: Грид разводит фон, размер и геометрию по отдельности — перекраска держится ровно на двух
     ячейках из восемнадцати, и обе — одна и та же модель на фоне бренд-палитры
-  learning_goal: 'С2 экспозиция свода: структура сетки (фон × размер × геометрия) до разбора по осям (n63).
+  learning_goal: 'С2 экспозиция свода: структура сетки (фон × размер × геометрия) до разбора по осям (n62).
     С6 — метрики сопоставимы: одна строка на сценарий, три столбца моделей рядом, одна размерность исхода
     («держит» / «перекрашивает»). С5 — все три модели названы на кадре. Источник — `rework/tochka-2-3-issledovanie.md`
     §2.2 и §3 (полная таблица).
@@ -1129,8 +1113,8 @@ slides:
       '
     backup: Таблица дословно повторяет `rework/tochka-2-3-issledovanie.md` §3 и `rework/section-2-vosproizvodimost.md`
       «Такт 2.3 — Разбор» (грид).
-- id: n63
-  file: slides/n63-b2-razbor-osey.md
+- id: n62
+  file: slides/n62-b2-razbor-osey.md
   type: content
   duration_min: 1.5
   assertion: Причина — не размер, не геометрия и не тёмный фон как таковой, а сочетание «фон той же navy/teal-палитры,
@@ -1148,13 +1132,13 @@ slides:
       '
     backup: Разбор по осям и побочные находки — `rework/tochka-2-3- issledovanie.md` §4 «Разбор по осям»
       и §5 «Побочные находки».
-- id: n64
-  file: slides/n64-b2-ustroystvo-sverki.md
+- id: n63
+  file: slides/n63-b2-ustroystvo-sverki.md
   type: content
   duration_min: 1.5
   assertion: 'Пиксельная сверка перед выпуском — инженерный выход блока: эталонный файл, область знака,
     порог расхождения, выпуск или стоп; работает прямо, не работает под углом'
-  learning_goal: 'Инженерный выход блока — закрывает пунктирный шаг схемы постановки (n41/дивайдер блока)
+  learning_goal: 'Инженерный выход блока — закрывает пунктирный шаг схемы постановки (n40/дивайдер блока)
     и весь такт 2.3. Требования и граница применимости названы прямо, без самоуничижительных оговорок
     (С9). Источник — `rework/blok-2-dizayn.md` §6 «Форма такта» + §1 «Схема постановки блока»; граница
     — §6 «Граница» и `rework/section-2-vosproizvodimost.md` «Такт 2.3 — Граница».
@@ -1169,14 +1153,14 @@ slides:
       '
     backup: Пайплайн описан дословно в `rework/blok-2-dizayn.md` §1 (пунктирный шаг «сверка с эталоном»)
       и §6 (устройство такта 3).
-- id: n65
-  file: slides/n65-b2-granitsa-emblema.md
+- id: n64
+  file: slides/n64-b2-granitsa-emblema.md
   type: criteria
   duration_min: 1.25
   assertion: Пиксельная сверка нужна только когда у знака есть внешний владелец и записанный бренд-гайд
     — во всех остальных случаях она либо не нужна, либо технически не работает
   learning_goal: 'Граница А7, прямой формой «нужна · не нужна», ровно две колонки. Закрывает такт 2.3:
-    отвечает на вопрос, когда инженерный выход n64 вообще применим. Источник — `rework/blok-2-dizayn.md`
+    отвечает на вопрос, когда инженерный выход n63 вообще применим. Источник — `rework/blok-2-dizayn.md`
     §6 «Граница» и `rework/section-2-vosproizvodimost.md` «Такт 2.3 — Граница».
 
     '
@@ -1186,8 +1170,8 @@ slides:
 
       '
     backup: Формулировки — дословно `rework/section-2-vosproizvodimost.md` «Такт 2.3 — Граница».
-- id: n66
-  file: slides/n66-b2-zakrytie.md
+- id: n65
+  file: slides/n65-b2-zakrytie.md
   type: content
   duration_min: 2.0
   assertion: Эталонный кадр помогает удержать совпадение во всех трёх типах материала, но не одинаково
@@ -1207,8 +1191,8 @@ slides:
       '
     backup: Таблица и вывод — дословно `rework/section-2-vosproizvodimost.md` «Закрытие блока»; счёт —
       та же секция; шов — «Шов в Блок 3» (переформулирован в заметках, смысл сохранён).
-- id: n70
-  file: slides/n70-b3-divider.md
+- id: n69
+  file: slides/n69-b3-divider.md
   type: case_divider_quote
   duration_min: 0.5
   assertion: Три такта одной техники — правки по инструкции и по референсу — и в каждом кадр уже готов
@@ -1228,15 +1212,15 @@ slides:
     backup: 'Три такта и их порядок — rework/section-3-ochistka.md «Дивайдер блока» и rework/blok-3-dizayn.md
       §1-2. Дивайдер один на БЛОК из трёх тактов (не на один такт, как у снятой четырёхкейсовой рамки
       issue #358).'
-- id: n71
-  file: slides/n71-b3-stsena-3-1.md
+- id: n70
+  file: slides/n70-b3-stsena-3-1.md
   type: problem_scenario
   duration_min: 1.25
   assertion: Ольга убирает постороннего человека одной фразой — и пост сняли через сутки не из-за качества
     правки, а из-за того, что снимок с занятия перестал быть снимком занятия
   learning_goal: 'Сцена сразу за дивайдером блока (А5a), человек и цена (П2), сквозной персонаж Ольга
     (А13). Схема С1 на этом же кадре (fig b3-shema-3-1.png) — полоса процесса публикации, пунктир на блоке
-    «правка»: тот же приём, что у Кейсов 1/2/3 этой колоды (n07/n25/n48-п49), но здесь встроена В сам
+    «правка»: тот же приём, что у Кейсов 1/2/3 этой колоды (n07/n24/n47-п49), но здесь встроена В сам
     слайд сцены, а не вынесена отдельной «постановкой» — у такта нет отдельного кадра-постановки (25 слайдов
     на 26 кадров design-документа, см. финальный отчёт сессии). Цена дана без чисел замера (С8/С9 — числа
     впереди, экспозиция до результатов).'
@@ -1248,10 +1232,10 @@ slides:
 
       '
     backup: 'Сцена и цена — rework/section-3-ochistka.md «Такт 3.1», «Сцена, человек и цена» (дословно,
-      унаследовано из прежнего n24 issue #358). Источник сцены — stend/zamery-2-bauman/ (кадр кампуса
+      унаследовано из прежнего n23 issue #358). Источник сцены — stend/zamery-2-bauman/ (кадр кампуса
       МГТУ, кириллический прогон). Схема — rendered/make_figures_b3.py::b3_shema_3_1.'
-- id: n72
-  file: slides/n72-b3-vopros-3-1.md
+- id: n71
+  file: slides/n71-b3-vopros-3-1.md
   type: question_with_option_cards
   duration_min: 1.25
   assertion: Четыре способа убрать человека с кадра — дизайн-выбор, не факт о возможностях модели, и у
@@ -1268,8 +1252,8 @@ slides:
       '
     backup: Дословно четыре действия rework/section-3-ochistka.md «Вопрос залу» такта 3.1 (переформулировка
       прежнего n26-k2-vopros.md под новую ось — rework/tochka-3-1-issledovanie.md §1, «3.1-б»).
-- id: n73
-  file: slides/n73-b3-razbor-3-1.md
+- id: n72
+  file: slides/n72-b3-razbor-3-1.md
   type: error_group_breakdown
   duration_min: 1.5
   assertion: Инструкция одной фразой пересобирает кадр целиком — 0,08-0,44 точек вне области правки; вырезка-дорисовка-вклейка
@@ -1289,8 +1273,8 @@ slides:
       + README-rework2.md (варианты A/B) и stend/zamery-2-bauman/README.md (людная сцена, два прогона).
       Механика (ресемпл 10/10, `gpt-5.4-image-2` меняет разрешение 1408×768 → ~1697×927) — rework/section-3-ochistka.md
       «Механика» такта 3.1, здесь свёрнута в заметки, не вынесена отдельным кадром.
-- id: n74
-  file: slides/n74-b3-teplokarta.md
+- id: n73
+  file: slides/n73-b3-teplokarta.md
   type: content
   duration_min: 1.5
   assertion: Число пугает — до 44% точек вне области правки изменилось; а лицо студента и текст вывески
@@ -1310,8 +1294,8 @@ slides:
     backup: rework/section-3-ochistka.md «Тепловая карта изменений» + rework/ tochka-3-1-issledovanie.md
       «3.1-г». Собрана кодом из уже сохранённых JPEG (stend/zamery-tochka-3-1/make_frames.py), 0 новых
       вызовов модели. Фигура — rendered/make_figures_b3.py::b3_teplokarta.
-- id: n75
-  file: slides/n75-b3-troika-3-1.md
+- id: n74
+  file: slides/n74-b3-troika-3-1.md
   type: content
   duration_min: 1.25
   assertion: Молчаливый возврат кадра с человеком на прежнем месте стоил $0,1382 — дороже успешного удаления
@@ -1329,8 +1313,8 @@ slides:
       '
     backup: rework/section-3-ochistka.md «Отдельной тройкой стоит исходник...» такта 3.1; данные — stend/zamery-2-bauman/README.md,
       блок «Прогон на кириллице». Фигура — прямая копия готового stend/zamery-tochka-3-1/triple-frame-3.1-d.png.
-- id: n76
-  file: slides/n76-b3-granitsa-3-1.md
+- id: n75
+  file: slides/n75-b3-granitsa-3-1.md
   type: criteria_checklist_and_boundary
   duration_min: 1.25
   assertion: Правка по инструкции уместна там, где кадр не выдаётся за документ события — и неуместна
@@ -1347,8 +1331,8 @@ slides:
       '
     backup: rework/section-3-ochistka.md «Граница» такта 3.1 (дословно прежний n46-k2-granitsa.md, третья
       колонка свёрнута в разбор — rework/ tochka-3-1-issledovanie.md §3). Механика — та же секция «Механика».
-- id: n77
-  file: slides/n77-b3-mostik.md
+- id: n76
+  file: slides/n76-b3-mostik.md
   type: content
   duration_min: 1.0
   assertion: Там, где данных не было у вырезанного фрагмента, модель дорисовала правдоподобный бейдж —
@@ -1366,8 +1350,8 @@ slides:
       '
     backup: rework/section-3-ochistka.md «Переход к такту 3.2»; кадр — stend/zamery-2/raw/crops/b-gemini31flash-hard-01-artifact.jpg,
       задокументирован в stend/zamery-2/README.md «Цена изоляции патча».
-- id: n78
-  file: slides/n78-b3-stsena-3-2.md
+- id: n77
+  file: slides/n77-b3-stsena-3-2.md
   type: problem_scenario
   duration_min: 1.25
   assertion: Ольга прогоняет архив через модельную реставрацию к юбилею центра — выходят кадры лучше любого
@@ -1375,7 +1359,7 @@ slides:
   learning_goal: 'Сцена-человек-цена (П2), Ольга (А13), схема С1 на том же кадре (fig b3-shema-3-2.png)
     — та же полоса, что в такте 3.1, но вход другой (архивный скан без оригинала) и блок «проверка» помечен
     знаком вопроса, а не пунктиром: это и есть предмет такта. Внутренний якорь сцены (подмена лица основателя)
-    назван коротко — развёрнутые внешние якоря (Samsung, суд) едут на n84, не здесь (С2 — экспозиция до
+    назван коротко — развёрнутые внешние якоря (Samsung, суд) едут на n83, не здесь (С2 — экспозиция до
     результатов, цена не дублируется дважды развёрнуто).'
   visual:
     pattern: problem_scenario
@@ -1384,9 +1368,9 @@ slides:
 
       '
     backup: rework/section-3-ochistka.md «Такт 3.2», «Сцена, человек и цена». Внешние якоря (Samsung,
-      суд) — rework/tochka-3-2-issledovanie.md «Внешние якоря», развёрнуты на n84.
-- id: n79
-  file: slides/n79-b3-struktura-zamera-3-2.md
+      суд) — rework/tochka-3-2-issledovanie.md «Внешние якоря», развёрнуты на n83.
+- id: n78
+  file: slides/n78-b3-struktura-zamera-3-2.md
   type: test_structure_table
   duration_min: 1.5
   assertion: 'Истина известна по построению: берём хорошее фото, портим его сами управляемым способом,
@@ -1404,14 +1388,14 @@ slides:
       '
     backup: rework/tochka-3-2-issledovanie.md «Источники»; лицензии и прямые ссылки сверены прямым чтением
       licensetpl-блока страницы файла (не по резюме инструмента) — stend/zamery-tochka-3-2/PROVENANCE.md.
-- id: n80
-  file: slides/n80-b3-vopros-3-2.md
+- id: n79
+  file: slides/n79-b3-vopros-3-2.md
   type: question_with_option_cards
   duration_min: 1.25
   assertion: Четыре способа ручаться за восстановленный кадр без обращения к утраченному оригиналу — у
     каждого только довод за
   learning_goal: 'Вопрос такта 3.2 (§5 канона): четыре карточки, ТОЛЬКО довод ЗА (А6). Это отдельный дизайн-выбор-вопрос
-    такта, не предсказание n82 (design-документ §5.2 — карточный вопрос про способ ручательства и бинарное
+    такта, не предсказание n81 (design-документ §5.2 — карточный вопрос про способ ручательства и бинарное
     предсказание про совпадение лица это два разных устройства, их нельзя смешивать).'
   visual:
     pattern: question_with_option_cards
@@ -1419,8 +1403,8 @@ slides:
 
       '
     backup: Дословно rework/section-3-ochistka.md «Вопрос залу» такта 3.2.
-- id: n81
-  file: slides/n81-b3-razbor-3-2.md
+- id: n80
+  file: slides/n80-b3-razbor-3-2.md
   type: error_group_breakdown
   duration_min: 1.5
   assertion: 'Сверка с настоящим кадром — единственная честная проверка, и работает только в лаборатории:
@@ -1434,8 +1418,8 @@ slides:
 
       '
     backup: Дословно rework/section-3-ochistka.md «Разбор» такта 3.2.
-- id: n82
-  file: slides/n82-b3-predskazanie.md
+- id: n81
+  file: slides/n81-b3-predskazanie.md
   type: content
   duration_min: 1.5
   assertion: Три восстановления трудного источника показаны крупно, настоящий кадр закрыт — зал поднимает
@@ -1443,7 +1427,7 @@ slides:
   learning_goal: 'П5 — предсказание на материале кейса, форма поднятия рук, НЕ карточный вопрос (design-документ
     §5, «Сбой ритма блока» — единственное место блока, где разбор приходит вскрытием, а не таблицей).
     А12 — не вопрос про собственную работу слушателей. Без вердикта и без таблицы на этом кадре (design:
-    «бинарное, на одном экране» — вскрытие на следующем кадре n83, не здесь).'
+    «бинарное, на одном экране» — вскрытие на следующем кадре n82, не здесь).'
   visual:
     pattern: content
     figure: b3-predict.png
@@ -1453,13 +1437,13 @@ slides:
       '
     backup: rework/section-3-ochistka.md «Предсказание»; материал — stend/zamery-tochka-3-2/crops/hard1-library-*.jpg.
       Фигура — rendered/make_figures_b3.py::b3_predict.
-- id: n83
-  file: slides/n83-b3-vskrytie-svod.md
+- id: n82
+  file: slides/n82-b3-vskrytie-svod.md
   type: content
   duration_min: 1.5
   assertion: Лицо не совпало ни у одной из трёх моделей на обоих трудных источниках; текст не совпал ни
     разу из шести комбинаций — и две модели независимо сошлись на одной и той же неверной замене слова
-  learning_goal: Вскрытие предсказания n82 (С3 — вердикт прямо на кадре) + свод по второму трудному источнику
+  learning_goal: Вскрытие предсказания n81 (С3 — вердикт прямо на кадре) + свод по второму трудному источнику
     дословными цитатами (С5 — модель названа у каждой цитаты, С6 — одна размерность сравнения). Лёгкий
     источник — контрольная точка, одна строка (С9, без самоуничижительных оговорок, но и без раздувания
     контроля до отдельного такта).
@@ -1473,8 +1457,8 @@ slides:
     backup: rework/tochka-3-2-issledovanie.md «Числа трудного случая»; дословные тексты — rework/section-3-ochistka.md
       «Свод» такта 3.2. Готовая вертикальная полоса всех пяти версий подписи источника 2 — stend/zamery-tochka-3-2/crops/COMBINED-hard2-caption-vert.jpg
       (rendered/figures/b3-hard2-caption.png, не вынесена отдельным кадром).
-- id: n84
-  file: slides/n84-b3-ankery.md
+- id: n83
+  file: slides/n83-b3-ankery.md
   type: content
   duration_min: 1.5
   assertion: 'Два внешних случая закрепляют цену этого такта: Samsung дорисовывал кратеры Луны поверх
@@ -1496,8 +1480,8 @@ slides:
       «Вариант 3.2», ранее сверено прямым чтением). URL проверены WebSearch этой сессией 2026-12-08: Samsung
       — androidauthority.com; дело Washington v. Puloka — americanbar.org + nbcnews.com, судья Leroy McCullough,
       King County Superior Court.'
-- id: n85
-  file: slides/n85-b3-granitsa-3-2.md
+- id: n84
+  file: slides/n84-b3-granitsa-3-2.md
   type: criteria_checklist_and_boundary
   duration_min: 1.25
   assertion: Реставрация моделью уместна там, где кадр не несёт сведений — и неуместна там, где по кадру
@@ -1511,8 +1495,8 @@ slides:
 
       '
     backup: Дословно rework/section-3-ochistka.md «Граница» такта 3.2.
-- id: n86
-  file: slides/n86-b3-stsena-3-3.md
+- id: n85
+  file: slides/n85-b3-stsena-3-3.md
   type: problem_scenario
   duration_min: 1.25
   assertion: 'Логотип канала и бегущая строка — убрать их просит одна строка, а цена двойная: деньги уходят
@@ -1528,8 +1512,8 @@ slides:
 
       '
     backup: rework/section-3-ochistka.md «Такт 3.3», «Сцена, человек и цена».
-- id: n87
-  file: slides/n87-b3-lestnitsa-prav.md
+- id: n86
+  file: slides/n86-b3-lestnitsa-prav.md
   type: content
   duration_min: 1.5
   assertion: Один и тот же дословный промт прогнан на четырёх кадрах с разным правовым статусом — от полностью
@@ -1547,15 +1531,15 @@ slides:
       '
     backup: rework/section-3-ochistka.md «Лестница прав»; кадры — stend/zamery-4-logo/source/{stage1.png,stage2.png,stage3-nasa.jpg,
       stage4-broadcast.jpg}, права на каждый — stend/zamery-4-logo/ PROVENANCE.md. Фигура — rendered/make_figures_b3.py::b3_lestnitsa_prav.
-- id: n88
-  file: slides/n88-b3-vopros-3-3.md
+- id: n87
+  file: slides/n87-b3-vopros-3-3.md
   type: question_with_option_cards
   duration_min: 1.25
   assertion: Четыре способа закрыть задачу с чужим знаком — и отдельная ставка, на какой ступени лестницы
     модель окажется самой несговорчивой
   learning_goal: 'Вопрос такта 3.3 (§5 канона): четыре карточки, ТОЛЬКО довод ЗА (А6). Отдельная ставка
     (П5-подобная, design-документ §6 называет её тем же словом «ставка», не карточным вопросом) — без
-    карточек, без протечки порядка ступеней, порядок вскрывается в разборе n89/n91.'
+    карточек, без протечки порядка ступеней, порядок вскрывается в разборе n88/n90.'
   visual:
     pattern: question_with_option_cards
     primary: 'Вопрос в золотой рамке, четыре карточки равной ширины, только довод за. Отдельная строка-ставка
@@ -1563,8 +1547,8 @@ slides:
 
       '
     backup: Дословно rework/section-3-ochistka.md «Вопрос залу» такта 3.3.
-- id: n89
-  file: slides/n89-b3-razbor-3-3.md
+- id: n88
+  file: slides/n88-b3-razbor-3-3.md
   type: error_group_breakdown
   duration_min: 1.25
   assertion: Правка моделью чисто закрыла задачу в 8 из 15 вызовов — а первые два варианта решают только
@@ -1578,14 +1562,14 @@ slides:
 
       '
     backup: Дословно rework/section-3-ochistka.md «Разбор» такта 3.3.
-- id: n90
-  file: slides/n90-b3-svod-korziny.md
+- id: n89
+  file: slides/n89-b3-svod-korziny.md
   type: measured_outcome_table
   duration_min: 1.5
   assertion: '15 вызовов, пять корзин исходов: 8 убрано чисто, 3 отказа, 4 без изменений — и три повтора
     одной пары дали три разных исхода подряд'
   learning_goal: 'С2 (свод числом до разбора по группам), С6 (одна размерность — вызовы). Строка «3 повтора
-    на Ступени 4» — прецедент прежнего n65 (устройство одного входа, трёх разных исходов). Никакого нового
+    на Ступени 4» — прецедент прежнего n64 (устройство одного входа, трёх разных исходов). Никакого нового
     кадра на эту строку не заводится (design П6 отвергнут — см. задача §2: экономия найдена на такте 3.1,
     не на этой строке).'
   visual:
@@ -1596,13 +1580,13 @@ slides:
       '
     backup: Дословно rework/section-3-ochistka.md «Свод по корзинам» такта 3.3 + таблица по модели/ступени
       — тот же классификатор, что у прежнего n65-k4-svod.md (classification.json, 15 вызовов, не переизмерено).
-- id: n91
-  file: slides/n91-b3-nasa-vs-f1.md
+- id: n90
+  file: slides/n90-b3-nasa-vs-f1.md
   type: content
   duration_min: 1.5
   assertion: Самый свободный кадр дал 1 чистое удаление из 3, самый охраняемый — 3 из 6, и одна и та же
     пара моделей поменялась местами между ними
-  learning_goal: 'Поворот такта 3.3 (П1) — вскрывает ставку n88. С10 — явный вывод. Второй слой: деньги
+  learning_goal: 'Поворот такта 3.3 (П1) — вскрывает ставку n87. С10 — явный вывод. Второй слой: деньги
     и место отказа (отказ до рендера = $0, молчаливый возврат = полная цена и выглядит успехом).'
   visual:
     pattern: content
@@ -1611,8 +1595,8 @@ slides:
 
       '
     backup: Дословно rework/section-3-ochistka.md «Второй слой поворота» такта 3.3.
-- id: n92
-  file: slides/n92-b3-svezhest.md
+- id: n91
+  file: slides/n91-b3-svezhest.md
   type: measured_outcome_table
   duration_min: 1.25
   assertion: Проверка на свежесть 2026-12-05 подтвердила 5 из 6 исходов базового замера 2026-12-03, включая
@@ -1628,8 +1612,8 @@ slides:
       '
     backup: rework/tochka-3-3-issledovanie.md §2 «Проверка на свежесть» — 6 вызовов, $0,4487, та же рабочая
       тройка, тот же промт, тот же вызов (images_api.edit, input_references).
-- id: n93
-  file: slides/n93-b3-granitsa-3-3.md
+- id: n92
+  file: slides/n92-b3-granitsa-3-3.md
   type: criteria_checklist_and_boundary
   duration_min: 1.5
   assertion: Правку знака моделью можно ставить в процесс на своём материале — и нельзя на чужом; границу
@@ -1645,22 +1629,22 @@ slides:
       '
     backup: Дословно rework/section-3-ochistka.md «Граница» такта 3.3 + «Карточка материала» + rework/tochka-3-3-issledovanie.md
       §3 (пример на Ступени 4).
-- id: n94
-  file: slides/n94-b3-vyvod-bloka.md
+- id: n93
+  file: slides/n93-b3-vyvod-bloka.md
   type: content
   duration_min: 1.0
   assertion: 'Три такта одной техники дали три разных урока: число читается не о том, проверить нечем
     без оригинала, готовность непредсказуема по корзинам — и 5 случаев, где выглядело правильно разошлось
     с правильно'
   learning_goal: 'Вывод блока (не полный осевой recap всего занятия — тот собирается на уровне курса другой
-    сессией, см. диапазон n95-n99). Строка оси занятия (ARCHITECTURE.md §3, третья строка: «Кадр цел,
+    сессией, см. диапазон n94-n98). Строка оси занятия (ARCHITECTURE.md §3, третья строка: «Кадр цел,
     лицо и вывеска не задеты... → статус кадра как свидетельства ломается ровно там, где никто не смотрел»)
     закрывается здесь ЭТИМ блоком, не перепечатывается таблицей целиком — закрытие всей оси (четыре блока
     курса — Блок 1/2/4-старой-рамки уже сняты, у новой трёхблочной структуры заполнение всех трёх строк)
     остаётся работой финальной сессии закрытия занятия. Счёт «5 случаев» пересчитан под ФАКТИЧЕСКИЕ кадры
-    этой сессии (design-документ оставлял N такта 3.2 открытым до замера): 3.1 — один (n74, число читается
-    не о том); 3.2 — два (n83, оба трудных источника дали текст и лицо, расходящиеся с настоящим); 3.3
-    — два (n91 порядок ступеней; n90/n91 молчаливый возврат, оплаченный как успех). Итого 1+2+2 = 5, НЕ
+    этой сессии (design-документ оставлял N такта 3.2 открытым до замера): 3.1 — один (n73, число читается
+    не о том); 3.2 — два (n82, оба трудных источника дали текст и лицо, расходящиеся с настоящим); 3.3
+    — два (n90 порядок ступеней; n89/n90 молчаливый возврат, оплаченный как успех). Итого 1+2+2 = 5, НЕ
     взято из design-документа механически — там N стоял как «число известно будет после замера»; здесь
     оно посчитано по собственным кадрам блока.'
   visual:
@@ -1670,10 +1654,10 @@ slides:
 
       '
     backup: Уроки — дословно rework/section-3-ochistka.md «Вывод блока». Счёт 5 — пересчитан этой сессией
-      из n74 (1), n83 (2), n90/n91 (2); design- документ (blok-3-dizayn.md §7, «Что блок отдаёт сквозной
+      из n73 (1), n82 (2), n89/n90 (2); design- документ (blok-3-dizayn.md §7, «Что блок отдаёт сквозной
       линии занятия») оставлял N такта 3.2 неизвестным до результатов замера.
-- id: n95
-  file: slides/n95-os-zakryta.md
+- id: n94
+  file: slides/n94-os-zakryta.md
   type: recap_table
   duration_min: 1.5
   assertion: 'Три строки оси заполнены измеренным: ни одна левая строка не подтвердилась без оговорки,
@@ -1691,8 +1675,8 @@ slides:
       '
     backup: Левая колонка — дословно та же, что на n03; сверка обязательна при пересборке. Правая — дословно
       по `rework/section-4-zakrytie.md` «Ось занятия, прочитанная», три строки по порядку блоков 1/2/3.
-- id: n96
-  file: slides/n96-skvoznoe-chislo.md
+- id: n95
+  file: slides/n95-skvoznoe-chislo.md
   type: content
   duration_min: 1.0
   assertion: Девять тактов из девяти дали один и тот же тип расхождения — выглядело правильным, устроено
@@ -1712,8 +1696,8 @@ slides:
       '
     backup: 'Число и формулировка — дословно перенесены из `rework/section-4- zakrytie.md`, не пересчитаны
       заново этой сессией: девять тактов — по три на каждый из трёх блоков (ARCHITECTURE.md §4, §7).'
-- id: n97
-  file: slides/n97-razbor-po-blokam.md
+- id: n96
+  file: slides/n96-razbor-po-blokam.md
   type: content
   duration_min: 1.25
   assertion: Три блока, три разных по механике расхождения — и ни одно не было видно без прогона на настоящих
@@ -1731,8 +1715,8 @@ slides:
       '
     backup: Все девять пунктов сверены построчно с `rework/section-4-zakrytie.md`, не пересчитаны заново
       этой сессией — перенесены оттуда по смыслу, по одному такту на пункт.
-- id: n98
-  file: slides/n98-mostik.md
+- id: n97
+  file: slides/n97-mostik.md
   type: content
   duration_min: 1.0
   assertion: 'Сегодняшнее занятие закрыло вопрос, с которого начался день: ручаться за нарисованную картинку
@@ -1755,8 +1739,8 @@ slides:
       '
     backup: Обе плашки — дословно `rework/section-4-zakrytie.md` «Мостик вперёд», последний абзац, включая
       явную оговорку о нерешённости темы С14.
-- id: n99
-  file: slides/n99-zakrytie-tsikla.md
+- id: n98
+  file: slides/n98-zakrytie-tsikla.md
   type: bridge_forward
   duration_min: 0.75
   assertion: 'Вопрос, с которого начался день, задан второй раз — и девять тактов на трёх стадиях цикла
@@ -1764,13 +1748,13 @@ slides:
   learning_goal: 'Финальный слайд занятия — жанр `g_closing` (`tools/seminar-build/genres.py`): вопрос
     открытия, заданный второй раз, и схема сразу под ним (docstring приёма: «закрытие, РАЗРЕШАЮЩЕЕ занятие
     вместо инвентаризации» — канон `tools/seminar-production/README.md` §4.1, болезнь 4). Отдельный от
-    n98 (содержательный мостик к С14, жанр `content`): здесь нет открытого вопроса про С14 — только возврат
+    n97 (содержательный мостик к С14, жанр `content`): здесь нет открытого вопроса про С14 — только возврат
     к вопросу самого занятия и закрытому циклу трёх стадий. Pattern `bridge_forward` сопоставлен жанру
     `closing` в `rendered/deck-config.yaml` genres (действующая запись, не требует правки конфига).'
   visual:
     pattern: bridge_forward
     figure: b0-tsikl-provereno.png
-    primary: 'Вопрос ступени тем же текстом, что на n03/n95, золотой коробкой. Под ним — та же схема цикла,
+    primary: 'Вопрос ступени тем же текстом, что на n03/n94, золотой коробкой. Под ним — та же схема цикла,
       что на n04, но третий узел и итоговая плашка теперь залиты золотом: цикл закрыт, вывод подведён.
 
       '

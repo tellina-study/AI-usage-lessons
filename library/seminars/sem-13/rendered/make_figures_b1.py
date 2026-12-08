@@ -129,11 +129,11 @@ def _hl(d, px, py, nw, nh, x0f, y0f, x1f, y1f, col=GOLD, wd=6):
 
 def b1_gallery_schet():
     panels = [
-        (T11 / "hard-gemini31flash-r2.jpg", "`gemini-3.1-flash-image` · trudnyy",
+        (T11 / "hard-gemini31flash-r2.jpg", "gemini-3.1-flash-image · trudnyy",
          "4 человека вместо 5", "H1 провален"),
-        (T11 / "hard-gpt54img2-r1.jpg", "`gpt-5.4-image-2` · trudnyy",
+        (T11 / "hard-gpt54img2-r1.jpg", "gpt-5.4-image-2 · trudnyy",
          "ремень на плече — рюкзак или сумка?", "разметчик А: сумка (1 рюкзак)"),
-        (T11 / "hard-gpt54img2-r3.jpg", "`gpt-5.4-image-2` · trudnyy",
+        (T11 / "hard-gpt54img2-r3.jpg", "gpt-5.4-image-2 · trudnyy",
          "тот же тип неоднозначности", "разметчик Б счёл рюкзаком (2 рюкзака)"),
     ]
     CW, GAP, CAP_H = 1900, 30, 160
@@ -156,11 +156,11 @@ def b1_gallery_schet():
 def b1_gallery_polozhenie():
     panels = [
         (T11 / "hard-gemini3pro-r2.jpg",
-         "`gemini-3-pro-image` · повтор 2",
+         "gemini-3-pro-image · повтор 2",
          "группа держится единым кластером у входа — но проём и люди на одной",
          "глубине кадра почти не разделены: сопоставить рост и проём нечем"),
         (T11 / "hard-gemini3pro-r1.jpg",
-         "`gemini-3-pro-image` · повтор 1",
+         "gemini-3-pro-image · повтор 1",
          "проём виден отдельно от группы — рост человека сопоставим с ним",
          "но встречающий отделён от группы: требование о едином кластере сорвано"),
     ]
@@ -185,13 +185,13 @@ def b1_gallery_polozhenie():
 
 def b1_gallery_zapret():
     panels = [
-        (T11 / "light-gemini31flash.jpg", "`gemini-3.1-flash-image` · lyogkiy",
+        (T11 / "light-gemini31flash.jpg", "gemini-3.1-flash-image · lyogkiy",
          "лишняя вывеска «УЧЕБНЫЙ ЦЕНТР» сверх разрешённой —",
          "лёгкий бриф, без счёта и положений: небанален"),
-        (T11 / "hard-gemini3pro-r3.jpg", "`gemini-3-pro-image` · trudnyy",
+        (T11 / "hard-gemini3pro-r3.jpg", "gemini-3-pro-image · trudnyy",
          "абракадабра «ОБУЧЧКЗИВАЛЬНЫЙ ЦЕНТР» на фасаде —",
          "структура надписи верна, кириллица — нет"),
-        (T11 / "hard-gemini31flash-r1.jpg", "`gemini-3.1-flash-image` · trudnyy",
+        (T11 / "hard-gemini31flash-r1.jpg", "gemini-3.1-flash-image · trudnyy",
          "вывеска продублирована дважды —",
          "в обеих опечатка «даерей»/«деерей» вместо «дверей»"),
     ]
@@ -352,13 +352,13 @@ def _ruler_strip(d, x, y, w, h, heights_px, highlight=None):
 def b1_merch_ruler():
     panels = [
         (T12 / "hard_google_gemini-3-pro-image_rep1.png",
-         "`gemini-3-pro-image` · rep1 — близко к медиане",
+         "gemini-3-pro-image · rep1 — близко к медиане",
          {"кружка": 235, "ручка": 344, "блокнот_а5": 412, "рюкзак": 600},
          "рюкзак/кружка 2,55 · блокнот/кружка 1,75 · ручка/кружка 1,46",
          "истинное: 4,5 / 2,1 / 1,45",
          None),
         (T12 / "hard_google_gemini-3.1-flash-image_rep1.png",
-         "`gemini-3.1-flash-image` · rep1 — тот же кадр, что и нарушение запрета",
+         "gemini-3.1-flash-image · rep1 — тот же кадр, что и нарушение запрета",
          {"кружка": 218, "ручка": 306, "блокнот_а5": 384, "рюкзак": 604},
          "рюкзак/кружка 2,77 · блокнот/кружка 1,76 · ручка/кружка 1,40",
          "акриловая подставка под ручкой — не в счёте сегментов",
@@ -403,12 +403,12 @@ def b1_auditoriya_reveal():
 
     renders = [
         (T13 / "raw" / "renders" / "hard-google_gemini-3-pro-image-run2.png",
-         "`gemini-3-pro-image` · run2",
+         "gemini-3-pro-image · run2",
          "≈8 объектов — скамьи на 3 места, не одноместные столы",
          "+ третье окно на дальней стене сверх двух заданных",
          (0.38, 0.09, 0.57, 0.56)),
         (T13 / "raw" / "renders" / "hard-google_gemini-31-flash-image-run1.png",
-         "`gemini-3.1-flash-image` · run1",
+         "gemini-3.1-flash-image · run1",
          "8 столов — недостача на 4, одинаково на всех 3 повторах",
          "два окна справа слиты в одну протяжённую конструкцию",
          (0.66, 0.16, 0.97, 0.70)),

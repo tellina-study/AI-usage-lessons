@@ -17,15 +17,15 @@ keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Auror
 pacing_target: "~88.3 minutes by summing duration_min in deck.yaml v2 — fits within the revised 90-minute slot (Lecture 7 precedent) with buffer; presentation-designer's cut-order is cancelled; conversational pace ≈70-85 words/minute in Russian (speech translated 1:1 from RU, EN delivery pace may differ)"
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
-slides_covered: [s01..s28, s28a, s29, s29a, s30, s30a, s31..s47]
-notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 48 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 4 splits (s28/s28a, s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46). Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
+slides_covered: [s01..s28, s28a, s29, s29a, s30, s30a, s31..s38, s38a, s39..s47]  # s12a NOT covered: it has no speech section of its own yet — see notes
+notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 52 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 4 splits (s28/s28a, s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46); extra round 2026-12-08 — four sheets: s12a (BELAZ, speech section NOT yet written), s29a, s30a, s38a. Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
 ---
 
 # Lecture 13. AI in Logistics and Transportation — Lecturer's Speech
 
 **Duration:** ~88.3 minutes by summing `duration_min` in `deck.yaml` — target slot 90 minutes (Lecture 7 precedent), no further cutting needed, buffer retained.
-**Slides:** 48 (37 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
-**Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (48 files).
+**Slides:** 52 (41 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
+**Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (52 files).
 
 ---
 
@@ -1087,9 +1087,9 @@ These seven questions complement the seven-criteria framework: the criteria tell
 
 The fifth and final section — let's count one more number together.
 
-**Nine cases out of twenty-seven.** The registry of case studies is a by-name list of this lecture's cases, each checked for whether a second number for comparison is quoted alongside its main one. It holds twenty-seven cases with a measurable claim about an effect, and in nine of them the main claim lacks a baseline in the same unit. Thirty-three percent, one in three — and the other side of it matters exactly as much: eighteen cases did quote the baseline, so the requirement is satisfiable.
+**Nine cases out of twenty-eight.** The registry of case studies is a by-name list of this lecture's cases, each checked for whether a second number for comparison is quoted alongside its main one. It holds twenty-eight cases with a measurable claim about an effect, and in nine of them the main claim lacks a baseline in the same unit. Thirty-two percent, almost one in three — and the other side of it matters exactly as much: nineteen cases did quote the baseline, so the requirement is satisfiable.
 
-**And a second number, which I ask you to remember separately: three cases produced no effect figure at all.** Waymo Via — Alphabet never disclosed the sum. Nuro — "it didn't pay off," with no magnitude. Zipline — the frame carries the sensor's detection range, a property of the device rather than a result of using it. These three stand in neither the numerator nor the denominator: there is nothing to ask a baseline of. A missing baseline and a missing number are different faults, and the second is worse: the first you can argue with, the second leaves nothing to discuss.
+**And a second number, which I ask you to remember separately: three cases produced no effect figure at all.** Waymo Via — Alphabet never disclosed the sum. Zipline — the frame carries the sensor's detection range, a property of the device rather than a result of using it. The Yandex Rover — what it leads with is lidar range, no less than thirty metres, and it was the regulator that set the figure: a condition of admission. These three stand in neither the numerator nor the denominator: there is nothing to ask a baseline of. A missing baseline and a missing number are different faults, and the second is worse: the first you can argue with, the second leaves nothing to discuss.
 
 Examples from this very lecture. Symbotic — a backlog of more than five billion, but the cost of a comparable classical fulfillment center is never named. UPS ORION saves three to four hundred million a year, but the routing baseline before ORION was never disclosed. Apollo Go — seventeen million rides across twenty-two cities, but what share of those cities' taxi trips that is goes unsaid.
 

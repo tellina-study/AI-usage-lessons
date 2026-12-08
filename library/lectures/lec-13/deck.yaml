@@ -18,7 +18,7 @@
 #     (решение владельца №2)
 #   Cruise — разбит на кадр-событие + кадр-цена
 #   Вопросы — разбиты на чистый кадр вопросов + карточку семи вопросов вендору
-#   Раздел 5 — счёт сквозной линии (piktogrammy, БЕЗ-БАЗЫ 12/29) + кольцевой возврат к s01
+#   Раздел 5 — счёт сквозной линии (piktogrammy, БЕЗ-БАЗЫ 9/28) + кольцевой возврат к s01
 #
 # [TODO: нужен материал от владельца] — второй ряд keystone (s05), своё свидетельство
 # владельца по логистике и транспорту. Решение №3 architecture.md — блокирующая внешняя
@@ -42,9 +42,16 @@ deck:
   plan: library/lectures/lec-13/rework/architecture.md
   keystone_axis: "Измеренная тройка парков (1 000 000+ складских роботов, Amazon Robotics, июнь-июль 2025 / 20+ грузовиков Aurora, III квартал 2026 / 3 791 машина Waymo, подача в NHTSA 06.05.2026) — разброс на пять порядков, в пятьдесят тысяч раз. Размер внедрения задаёт то, насколько структурирована среда, в которой технология работает"
 
-# Итоговый список кадров (48; было 41, +6 по architecture.md §4, +1 — s28a, разделение
-# перегруженного s28 на разбор и знаменатель; порядок даёт `slidefile.order_key`:
-# s28 → s28a → s29):
+# Итоговый список кадров (52; было 41, +6 по architecture.md §4, +1 — s28a, разделение
+# перегруженного s28 на разбор и знаменатель, +4 кругом 08.12.2026 — s12a, s29a, s30a,
+# s38a; порядок даёт `slidefile.order_key`: s28 → s28a → s29).
+#
+# СОБРАНО РУКАМИ по образцу соседних записей: генератора `deck.yaml` для ЛЕКЦИЙ в репозитории
+# нет (`tools/seminar-build/make_deck_yaml.py` жёстко привязан к `library/seminars/sem-NN`
+# и к полям фронтматтера семинарских слайдов, которых у лекционных нет). Поля `type`/
+# `section`/`failure_bucket` сверены с фронтматтером файлов кадров, `duration_min` — с
+# метками `· N мин` в `speech.md`; у `s12a` длительности нет, потому что своего раздела
+# речи у него пока нет.
 #
 # Раздел 0 — Открытие + keystone (s01-s05):
 #   s01 — hero-зацепка «Три истории, один вопрос»: Waymo Jaguar I-Pace (настоящий снимок,
@@ -57,7 +64,7 @@ deck:
 #
 # Дивайдер 1: s06 — Раздел 1. Контролируемая среда
 #
-# Раздел 1 — Контролируемая среда (s07-s13):
+# Раздел 1 — Контролируемая среда (s07-s13, включая s12a):
 #   s07 — НОВОЕ заземление: как решали склад и порт классически (маршрутизация WMS,
 #         штрихкод и RFID, конвейерная логика программируемых контроллеров) + решение стадии
 #   s08 — Symbotic + Walmart (case_study: цена/классика/модель/устройство)
@@ -66,6 +73,9 @@ deck:
 #   s10 — AMR-стек: Locus, GreyOrange, Geek+ и рост нагрузки на работника
 #   s11 — порт: автоматизация упирается в трудовую политику (забастовки ILA 2024)
 #   s12 — рельсы зрелы, гуманоиды — миф: границы уровня 1 (KONUX)
+#   s12a — НОВОЕ карьер: роботизированный вывоз вскрыши на разрезе «Изыхский»
+#          (БЕЛАЗ-7513R, борта 120 и 121; четвёртая граница уровня 1 — обучаемую часть
+#          запрещает промбезопасность)
 #   s13 — НОВОЕ закрытие раздела: уровень 1 закрашен, парк 1 000 000 (плашками, без
 #         лестницы; ЗАМЕНЯЕТ старый s12)
 #
@@ -89,7 +99,7 @@ deck:
 #
 # Дивайдер 3: s24 — Раздел 3. Город и последняя миля
 #
-# Раздел 3 — Город и последняя миля (s25-s35):
+# Раздел 3 — Город и последняя миля (s25-s35, включая s28a, s29a, s30a):
 #   s25 — Waymo как эталон выжившего (расширенное вступление: классическая диспетчеризация
 #         такси — зонная и по фиксированному маршруту)
 #   s26 — роботакси Китая: Apollo Go, Pony.ai, WeRide
@@ -98,7 +108,11 @@ deck:
 #         числа 1 958 (разрешённая ёмкость одного штата, принятая за парк)
 #   s28a — НОВОЕ четыре разные мили: подмена знаменателя (разделение s28, доп. круг #363)
 #   s29 — последняя миля: Starship по тротуару (разделение, решение владельца №2)
+#   s29a — НОВОЕ Starship: парк, экономика доставки и уход с кампусов США (второй кадр
+#          того же случая; дизайн ниши ≠ выбор конкретной ниши)
 #   s30 — последняя миля: Zipline по воздуху (разделение, решение владельца №2)
+#   s30a — НОВОЕ ровер Яндекса: минимальный состав сенсоров выписало постановление № 1247
+#          (третья ступень оси «среда диктует устройство» — среда включает в себя право)
 #   s31 — Cruise: событие (разделение №1)
 #   s32 — Cruise: цена — $10 млрд на $500 млн выручки (разделение №2; форма `shkala`,
 #         линейная, от нуля — логарифмические полосы сняты, см. rework/journal-resheniy.md, Р-6/1)
@@ -109,11 +123,13 @@ deck:
 #
 # Дивайдер 4: s36 — Раздел 4. Чёрный лебедь и рамка решения
 #
-# Раздел 4 — Чёрный лебедь и рамка решения (s37-s43):
+# Раздел 4 — Чёрный лебедь и рамка решения (s37-s43, включая s38a):
 #   s37 — НОВОЕ заземление: как реагировали на исключения классически (живой диспетчер
 #         с правом вмешательства, сценарное планирование, операционные исследования
 #         с ручной перекалибровкой) + решение стадии
 #   s38 — Хуситы в Красном море, 2023-2024: обход вокруг Африки
+#   s38a — НОВОЕ карта проходов контейнеровозов, 1 декабря 2023 и 12 февраля 2024
+#          (обход, предъявленный самими проходами судов; документальный снимок ЮНКТАД)
 #   s39 — Suez Ever Given, 2021: ИИ не играл роли
 #   s40 — COVID 2020: точно-в-срок на чёрном лебеде (хронология, 3 фазы)
 #   s41 — дефицит дальнобойщиков как структурная проблема (возврат к s21 ТЕМОЙ, без
@@ -125,7 +141,8 @@ deck:
 # Раздел 5 — Замыкание (s44-s47):
 #   s44 — вопросы, чистый кадр (разделение №1)
 #   s45 — карточка: семь вопросов вендору на завтра (разделение №2)
-#   s46 — НОВОЕ счёт сквозной линии (piktogrammy: БЕЗ-БАЗЫ 12 случаев из 29 по реестру)
+#   s46 — НОВОЕ счёт сквозной линии (piktogrammy: БЕЗ-БАЗЫ 9 случаев из 28 по реестру,
+#         addendum 08.12.2026; плюс 3 случая без величины эффекта)
 #   s47 — закрывающий hero: кольцевой возврат к s01 (ответ поимённо) + мост к Лекции 14
 
 slides:
@@ -141,6 +158,7 @@ slides:
   - {id: s10, file: slides/s10-amr-locus-greyorange.md, type: assertion_visual, duration_min: 2, section: 1, failure_bucket: strict_in}
   - {id: s11, file: slides/s11-port-automation.md, type: comparison, duration_min: 2, section: 1, failure_bucket: strict_in}
   - {id: s12, file: slides/s12-rail-konux-limits.md, type: comparison, duration_min: 2, section: 1, failure_bucket: strict_in}
+  - {id: s12a, file: slides/s12a-belaz-karier-izykh.md, type: assertion_visual, section: 1, failure_bucket: strict_in}  # duration_min не выставлен: своего раздела речи у s12a пока нет
   - {id: s13, file: slides/s13-ladder-section1-close.md, type: assertion_visual, duration_min: 1.5, section: 1, failure_bucket: strict_in}
   - {id: s14, file: slides/s14-section2-divider.md, type: section_divider, duration_min: 0.5, section: 2}
   - {id: s15, file: slides/s15-ups-orion-zazemlenie.md, type: stage_overview, duration_min: 3, section: 2, failure_bucket: strict_in}
@@ -159,7 +177,9 @@ slides:
   - {id: s28, file: slides/s28-tesla-robotaxi-austin.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
   - {id: s28a, file: slides/s28a-chetyre-mili-znamenatel.md, type: assertion_visual, duration_min: 1.5, section: 3, failure_bucket: strict_in}
   - {id: s29, file: slides/s29-last-mile-starship.md, type: stage_overview, duration_min: 1.8, section: 3}
+  - {id: s29a, file: slides/s29a-starship-park-ekonomika-kampusy.md, type: stage_overview, duration_min: 2, section: 3}
   - {id: s30, file: slides/s30-last-mile-zipline.md, type: stage_overview, duration_min: 1.5, section: 3}
+  - {id: s30a, file: slides/s30a-yandex-rover-reglament.md, type: assertion_visual, duration_min: 2.5, section: 3, failure_bucket: strict_in}
   - {id: s31, file: slides/s31-cruise-event.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
   - {id: s32, file: slides/s32-cruise-price.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
   - {id: s33, file: slides/s33-uber-tempe-2018.md, type: assertion_visual, duration_min: 2.5, section: 3, failure_bucket: strict_in}
@@ -168,6 +188,7 @@ slides:
   - {id: s36, file: slides/s36-section4-divider.md, type: section_divider, duration_min: 0.5, section: 4}
   - {id: s37, file: slides/s37-zazemlenie-black-swan.md, type: stage_overview, duration_min: 1.5, section: 4}
   - {id: s38, file: slides/s38-houthi-red-sea.md, type: assertion_visual, duration_min: 3, section: 4, failure_bucket: strict_in}
+  - {id: s38a, file: slides/s38a-krasnoye-more-karta-marshrutov.md, type: assertion_visual, duration_min: 1.5, section: 4, failure_bucket: strict_in}
   - {id: s39, file: slides/s39-suez-ever-given.md, type: assertion_visual, duration_min: 2, section: 4, failure_bucket: strict_in}
   - {id: s40, file: slides/s40-covid-supply-chain.md, type: assertion_visual, duration_min: 2, section: 4, failure_bucket: strict_in}
   - {id: s41, file: slides/s41-trucker-shortage-structural.md, type: assertion_visual, duration_min: 1.5, section: 4, failure_bucket: strict_in}

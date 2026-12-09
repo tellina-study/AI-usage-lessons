@@ -479,8 +479,17 @@ def check_pptx(pptx_path: Path, slides_dir: Path, lang="ru"):
 
     prs = Presentation(str(pptx_path))
     srcs = sorted(slides_dir.glob("n*.md"))
-    by_id = {p.stem[:3]: p for p in srcs if re.fullmatch(r"n\d\d", p.stem[:3])}
-    order = sorted(by_id)
+    # Весь числовой + буквенный хвост id, не первые 3 символа (issue #361, С13
+    # круг 4): усечение схлопывало n24/n24a/n24b (и n100..n105 — те же 3
+    # символа «n10») в один ключ, после первой потери позиционная сверка
+    # расходилась до конца колоды.
+    id_rx = re.compile(r"n\d+[a-z]?")
+    by_id = {}
+    for p in srcs:
+        m = id_rx.match(p.stem)
+        if m:
+            by_id[m.group(0)] = p
+    order = sorted(by_id, key=D.num)
     if len(prs.slides) != len(order):
         print(f"⚠ слайдов в деке {len(prs.slides)}, исходников {len(order)} — сверка слепая")
     worst = 0

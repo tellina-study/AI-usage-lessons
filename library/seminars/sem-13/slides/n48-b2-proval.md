@@ -10,11 +10,14 @@ learning_goal: >
   (`tochka-2-1-issledovanie.md` §4.3).
 visual:
   pattern: content
+  figure: b2-worst-card.png
   primary: >
-    Доли текстовых нарушений по версиям (3/18 и 2/18). Худшая карточка
-    замера — три провала разом.
+    Эталон рядом с худшей карточкой замера (`v2-gemini31flash-kulinariya`).
+    Доли текстовых нарушений по версиям (3/18 и 2/18) — плашками ниже;
+    худшая карточка — три провала разом.
   backup: >
     Числа и описание карточек — `tochka-2-1-issledovanie.md` §4.3.
+    `rendered/make_figures_blok2.py::worst_card`.
 ---
 
 # Текстовый запрет не держит ни одна версия

@@ -9,13 +9,17 @@ learning_goal: >
   §8, снятый вариант). Материал — `tochka-2-1-issledovanie.md` §1.2/§3.
 visual:
   pattern: content
-  figure: b2-stena-v2.png
+  figure: b2-stena-v2-s-etalonom.png
   primary: >
-    Эталонная карточка («Управление проектами»). Ниже — стена карточек
-    (эталон + 6 сюжетов × 3 модели): визуально консистентная серия.
+    Эталонная карточка («Управление проектами») — ОТДЕЛЬНОЙ панелью слева,
+    в рамке акцентного цвета. Справа — стена карточек (эталон + 6 сюжетов
+    × 3 модели), уже по ширине: визуально консистентная серия.
   backup: >
-    Эталон — `stend/zamery-tochka-2-1/final/reference.png`; стена —
+    Эталон — `stend/zamery-tochka-2-1/final/reference.png` (issue #361
+    прожарка владельца: эталон был виден только ВНУТРИ стены, неотличимый
+    от результатов — теперь показан отдельно); стена —
     `stend/zamery-tochka-2-1/final/stena-v2.png`.
+    `rendered/make_figures_blok2.py::stena_v2_s_etalonom`.
 ---
 
 # Версия 2: эталонный кадр

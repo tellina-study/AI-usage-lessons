@@ -8,6 +8,7 @@ learning_goal: "Карьер как усиление оси «контролир
 learning_outcomes: [LO1, LO2, LO7]
 chapter_ref: "§1.6a — Карьер: БЕЛАЗ-7513R и роботизированный вывоз вскрыши"
 failure_bucket: strict_in
+media: assets/screenshots/s12a-belaz-7513r-bort-120.jpg
 blocks:
   - {label: "Обучаемое в работающих машинах", value: "его нет", note: "требование промбезопасности", key: true}
   - {label: "Людей на две машины", value: "8–10 → 19", note: "9 на площадке, 10 удалённо"}

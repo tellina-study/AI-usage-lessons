@@ -39,6 +39,8 @@ visual:
 
 > Референс — антропоморфный лисёнок-следопыт «Лиска», флэт-вектор, тёмно-синий и бирюзовый. Та же гамма стоит у эмблемы партнёра дальше в этом блоке: материалы не спорят цветом между собой.
 
+> Точный текст промта, которым сгенерирован референс-кадр (на входе модели — именно это, по-английски): «Illustrated flat-style mascot character for an educational technology center, full body, 3/4 front view, standing pose, one paw raised in a friendly wave. A cute anthropomorphic fox cub: orange-red fur with a white chest and belly, large round dark brown eyes, short black nose, pointy ears with black tips, fluffy tail with a white tip, child-like proportions (big head, short legs). Wearing a dark navy vest with teal trim, a round teal badge shaped like an open book on the chest of the vest, a teal backpack on its back, round thin black-rimmed glasses. Flat vector illustration style, clean lines, no gradients, simple light background, no text, no photorealism, no real people.»
+
 > **Цена.** Стикерпак напечатан, а герой на части стикеров «похожий, но другой». Узнаваемость держится на деталях, а печать уже оплачена.
 
 ## Speaker notes

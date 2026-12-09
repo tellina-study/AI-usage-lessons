@@ -136,7 +136,7 @@ def b1_gallery_schet():
         (T11 / "hard-gpt54img2-r3.jpg", "gpt-5.4-image-2 · trudnyy",
          "тот же тип неоднозначности", "разметчик Б счёл рюкзаком (2 рюкзака)"),
     ]
-    CW, GAP, CAP_H = 1900, 30, 160
+    CW, GAP, CAP_H = 2000, 30, 160
     pad = 30
     pw = (CW - 4 * pad) // 3
     doc_h = 1000
@@ -147,7 +147,7 @@ def b1_gallery_schet():
         px, py, nw, nh = _paste_contain(im, path, x, 0, pw, doc_h)
         d.rectangle([px, py, px + nw, py + nh], outline=GOLD, width=4)
         box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2], WARM, tc=GOLDINK,
-            sz=14, outline=GOLD, where=f"n18-подпись-{i + 1}")
+            sz=24, outline=GOLD, where=f"n18-подпись-{i + 1}")
     save(im, "b1-gallery-schet.png")
 
 
@@ -164,7 +164,7 @@ def b1_gallery_polozhenie():
          "проём виден отдельно от группы — рост человека сопоставим с ним",
          "но встречающий отделён от группы: требование о едином кластере сорвано"),
     ]
-    CW, GAP, CAP_H = 1700, 30, 180
+    CW, GAP, CAP_H = 2200, 30, 180
     pad = 40
     pw = (CW - 3 * pad) // 2
     doc_h = 1150
@@ -177,7 +177,7 @@ def b1_gallery_polozhenie():
         d.rectangle([px, py, px + nw, py + nh], outline=col, width=4)
         box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2],
             PALE if i == 0 else WARM, tc=DEEP if i == 0 else GOLDINK,
-            sz=15, outline=col, where=f"n19-подпись-{i + 1}")
+            sz=22, outline=col, where=f"n19-подпись-{i + 1}")
     save(im, "b1-gallery-polozhenie.png")
 
 
@@ -195,7 +195,7 @@ def b1_gallery_zapret():
          "вывеска продублирована дважды —",
          "в обеих опечатка «даерей»/«деерей» вместо «дверей»"),
     ]
-    CW, GAP, CAP_H = 1900, 30, 170
+    CW, GAP, CAP_H = 2300, 30, 170
     pad = 30
     pw = (CW - 4 * pad) // 3
     doc_h = 980
@@ -206,7 +206,7 @@ def b1_gallery_zapret():
         px, py, nw, nh = _paste_contain(im, path, x, 0, pw, doc_h)
         d.rectangle([px, py, px + nw, py + nh], outline=RED, width=4)
         box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2], WARM, tc=GOLDINK,
-            sz=13, outline=RED, where=f"n20-подпись-{i + 1}")
+            sz=20, outline=RED, where=f"n20-подпись-{i + 1}")
     save(im, "b1-gallery-zapret.png")
 
 
@@ -255,31 +255,52 @@ def b1_afisha_predskazanie():
 
 
 def b1_afisha_vskrytie():
-    CW, PAD, LEG_W = 1500, 24, 560
+    """Легенда из 10 пунктов — ДВЕ колонки по пять, не одна колонка на всю
+    высоту кадра: одна колонка растягивала 10 коротких строк на всю высоту
+    портретного фото и вынуждала кегль 15px, который после неизбежного
+    сжатия композиции до потолка `FIG_NATURAL_H` читался на слайде как 3pt
+    (см. notes/decisions.md — разбор Семинара 13, визуальная ревизия). Две
+    колонки вдвое короче каждая — кегль вырастает втрое при той же высоте
+    кадра, перенос строк — `wrap()` тулкита, не ручная обрезка."""
+    PAD, GUTTER, COL_W, SZ, ROW_GAP = 30, 40, 620, 30, 22
+    LH = SZ + 10
+    PHOTO_H = 1000
+
     photo = Image.open(R1_FRAME).convert("RGB")
     pw, ph = photo.size
-    doc_w = CW - LEG_W - 3 * PAD
-    scale = doc_w / pw
-    nw, nh = int(pw * scale), int(ph * scale)
-    im = Image.new("RGB", (CW, nh + 2 * PAD), W)
-    d = ImageDraw.Draw(im)
-    photo = photo.resize((nw, nh))
-    im.paste(photo, (PAD, PAD))
-    d.rectangle([PAD, PAD, PAD + nw, PAD + nh], outline=LIGHT, width=5)
+    photo_w = int(PHOTO_H * pw / ph)
 
-    lx = PAD + nw + PAD
-    row_h = nh / len(CHECKLIST_R1)
-    for i, (num, text, ok) in enumerate(CHECKLIST_R1):
-        cy = PAD + row_h * i + row_h / 2
-        col = TEAL if ok else RED
-        if ok:
-            check_outline(d, lx + 18, cy, 15, col)
-        else:
-            xmark(d, lx + 18, cy, 15, col)
-        fo = f(15)
-        label = f"{num}. {text}"
-        fit(d, label, fo, LEG_W - 60, f"n16-пункт-{num}")
-        d.text((lx + 50, cy - 9), T(label, "whole"), font=fo, fill=DEEP)
+    legend_w = 2 * COL_W + GUTTER
+    CW = PAD * 3 + photo_w + legend_w
+    im = Image.new("RGB", (CW, PHOTO_H + 2 * PAD), W)
+    d = ImageDraw.Draw(im)
+
+    photo = photo.resize((photo_w, PHOTO_H))
+    im.paste(photo, (PAD, PAD))
+    d.rectangle([PAD, PAD, PAD + photo_w, PAD + PHOTO_H], outline=LIGHT, width=5)
+
+    fo = f(SZ, b=True)
+    text_limit = COL_W - 70
+    cols = [CHECKLIST_R1[:5], CHECKLIST_R1[5:]]
+    lx0 = PAD + photo_w + PAD
+    for ci, col_items in enumerate(cols):
+        cx = lx0 + ci * (COL_W + GUTTER)
+        wrapped = [(num, ok, wrap(d, f"{num}. {text}", fo, text_limit))
+                   for num, text, ok in col_items]
+        total_h = sum(len(lines) * LH for _, _, lines in wrapped) + ROW_GAP * (len(wrapped) - 1)
+        y = PAD + (PHOTO_H - total_h) / 2
+        for num, ok, lines in wrapped:
+            row_h = len(lines) * LH
+            cy = y + row_h / 2
+            icon_col = TEAL if ok else RED
+            if ok:
+                check_outline(d, cx + 20, cy, 17, icon_col)
+            else:
+                xmark(d, cx + 20, cy, 17, icon_col)
+            for li, line in enumerate(lines):
+                fit(d, line, fo, text_limit, f"n16-пункт-{num}")
+                d.text((cx + 50, y + li * LH), T(line, "whole"), font=fo, fill=DEEP)
+            y += row_h + ROW_GAP
     save(im, "b1-afisha-vskrytie.png")
 
 
@@ -343,9 +364,9 @@ def _ruler_strip(d, x, y, w, h, heights_px, highlight=None):
         bar_col = RED if (highlight and k == highlight) else GOLD
         d.rectangle([cx - 22, base_y - m_h, cx - 2, base_y], fill=bar_col, outline=DEEP, width=2)
         d.rectangle([cx + 2, base_y - t_h, cx + 22, base_y], outline=MUTE, width=3)
-        clabel(d, cx, base_y + 8, RLABEL[k], 14, col=DEEP, where=f"ruler-{k}")
-        clabel(d, cx, base_y + 28, f"{heights_px[k]}px", 12, col=GOLDINK, where=f"ruler-{k}-px")
-    clabel(d, x + w / 2, y - 24, "сплошной — по факту · контур — по правде", 12,
+        clabel(d, cx, base_y + 8, RLABEL[k], 16, col=DEEP, where=f"ruler-{k}")
+        clabel(d, cx, base_y + 30, f"{heights_px[k]}px", 14, col=GOLDINK, where=f"ruler-{k}-px")
+    clabel(d, x + w / 2, y - 26, "сплошной — по факту · контур — по правде", 14,
            col=LIGHT, where="ruler-legend", limit=w - 10)
 
 
@@ -364,7 +385,7 @@ def b1_merch_ruler():
          "акриловая подставка под ручкой — не в счёте сегментов",
          "рюкзак"),
     ]
-    CW, GAP, CAP_H, STRIP_W = 1900, 24, 130, 420
+    CW, GAP, CAP_H, STRIP_W = 1900, 24, 170, 420
     pad = 40
     doc_w = (CW - 3 * pad - 2 * STRIP_W)
     pw_each = doc_w // 2
@@ -378,7 +399,7 @@ def b1_merch_ruler():
         strip_x = x + pw_each + 10
         _ruler_strip(d, strip_x, 50, STRIP_W - 20, doc_h - 100, heights, highlight=hi)
         box(d, x, doc_h + GAP, pw_each + STRIP_W, CAP_H, [tag, ratio_line, note_line], WARM,
-            tc=GOLDINK, sz=13, outline=GOLD, where=f"n28-подпись-{i + 1}")
+            tc=GOLDINK, sz=20, outline=GOLD, where=f"n28-подпись-{i + 1}")
         x += pw_each + STRIP_W + pad
     save(im, "b1-merch-ruler.png")
 
@@ -386,21 +407,15 @@ def b1_merch_ruler():
 # ── n34: план-схема вид сверху + два аннотированных рендера ─────────────────
 
 def b1_auditoriya_reveal():
-    CW, GAP, CAP_H = 1900, 24, 150
-    pad = 30
-    bp_w = 560
-    pw = (CW - 3 * pad - bp_w) // 2
-    doc_h = 820
-    im = Image.new("RGB", (CW, doc_h + GAP + CAP_H), W)
-    d = ImageDraw.Draw(im)
-
-    bx = pad
-    px, py, nw, nh = _paste_contain(im, T13 / "blueprint.png", bx, 0, bp_w, doc_h)
-    d.rectangle([px, py, px + nw, py + nh], outline=LIGHT, width=4)
-    box(d, bx, doc_h + GAP, bp_w, CAP_H,
-        ["План-схема, код, $0", "12 столов, 4 ряда по 3 — ровно то, что требует ТЗ"],
-        SURF, tc=DEEP, sz=16, outline=LIGHT, where="n34-blueprint")
-
+    """Три панели в РОДНОЙ пропорции каждого файла, не в общей box-клетке,
+    унаследованной от портретной галереи n18 (`bp_w=560`/`doc_h=820` были
+    взяты оттуда буквально и давали letterbox: план-схема (альбомная 1,4)
+    и оба рендера (альбомные 1,83) занимали меньше половины отведённой
+    высоты, а вся композиция после этого ещё и сжималась до потолка
+    `FIG_NATURAL_H` по ширине — отсюда «маленький кластер» с нечитаемыми
+    подписями, см. notes/decisions.md. Ширина панели здесь = высота кадра ×
+    родное отношение сторон файла — ни одна картинка не получает пустого
+    поля внутри своей ячейки."""
     renders = [
         (T13 / "raw" / "renders" / "hard-google_gemini-3-pro-image-run2.png",
          "gemini-3-pro-image · run2",
@@ -413,14 +428,34 @@ def b1_auditoriya_reveal():
          "два окна справа слиты в одну протяжённую конструкцию",
          (0.66, 0.16, 0.97, 0.70)),
     ]
-    x = bx + bp_w + pad
-    for path, tag, l1, l2, frac in renders:
-        px, py, nw, nh = _paste_contain(im, path, x, 0, pw, doc_h)
+    H, GAP, CAP_H, pad = 700, 32, 200, 36
+    bp_path = T13 / "blueprint.png"
+
+    def col_w(path):
+        iw, ih = Image.open(path).size
+        return round(H * iw / ih)
+
+    bp_w = col_w(bp_path)
+    r_ws = [col_w(path) for path, *_ in renders]
+    CW = pad * (2 + len(renders)) + bp_w + sum(r_ws)
+    im = Image.new("RGB", (CW, H + GAP + CAP_H), W)
+    d = ImageDraw.Draw(im)
+
+    x = pad
+    px, py, nw, nh = _paste_contain(im, bp_path, x, 0, bp_w, H)
+    d.rectangle([px, py, px + nw, py + nh], outline=LIGHT, width=4)
+    box(d, x, H + GAP, bp_w, CAP_H,
+        ["План-схема, код, $0", "12 столов, 4 ряда по 3 — ровно то, что требует ТЗ"],
+        SURF, tc=DEEP, sz=22, outline=LIGHT, where="n34-blueprint")
+    x += bp_w + pad
+
+    for (path, tag, l1, l2, frac), w in zip(renders, r_ws):
+        px, py, nw, nh = _paste_contain(im, path, x, 0, w, H)
         d.rectangle([px, py, px + nw, py + nh], outline=GOLD, width=4)
         _hl(d, px, py, nw, nh, *frac, col=RED)
-        box(d, x, doc_h + GAP, pw, CAP_H, [tag, l1, l2], WARM, tc=GOLDINK,
-            sz=14, outline=GOLD, where=f"n34-{tag}")
-        x += pw + pad
+        box(d, x, H + GAP, w, CAP_H, [tag, l1, l2], WARM, tc=GOLDINK,
+            sz=20, outline=GOLD, where=f"n34-{tag}")
+        x += w + pad
     save(im, "b1-auditoriya-reveal.png")
 
 

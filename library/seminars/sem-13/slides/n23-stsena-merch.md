@@ -31,6 +31,8 @@ visual:
 
 > **Цена.** Карточка товара, собранная предыдущей попыткой, обещала покупателю один размер — на деле кружка пришла вдвое меньше, чем выглядела на фото. Возврат оформили, а в отзыве появилась фраза «на фото было не так».
 
+> **Бриф, отправленный в генерацию (трудный случай, дословно).** `Product photography for an online shop card, plain light background: a learning center's merch set — a coffee mug, a pen, an A5 notebook, and a backpack — exactly four objects, arranged in a single row from left to right in this exact order: mug, pen, notebook, backpack. All four objects must be shown at their real scale relative to each other. Brand colors: dark navy blue and teal. Nothing else in the frame — no extra objects, no other brand logos, no added text or captions.`
+
 ## Speaker notes
 
 Переход к этой задаче не декоративный — он прямо следует из того, чем закончился такт 1. Там пропорцию — требование «рост не выше дверного проёма» — оказалось почти нечем проверить: дверь и человек на девяти прогонах из десяти рисуются на разных планах глубины кадра, и перспектива делает сравнение их высот ненадёжным. Эта задача меняет само условие проверки: истинные размеры предметов здесь известны заранее, в сантиметрах, а не оцениваются на глаз по уже готовому изображению.

@@ -3,16 +3,22 @@ id: n78
 type: test_structure_table
 duration_min: 1.5
 assertion: "Истина известна по построению: берём хорошее фото, портим его сами управляемым способом, просим восстановить и сравниваем с тем, что было до порчи"
-learning_goal: "С2 (structure before results): три источника, три лицензии, параметры деградации — до единого числа результата. Источники фотографий на слайде — реальные гиперссылки (trebovaniya-k-soderzhaniyu-forma.md, правило курса: источник на слайде и каждый URL в заметках — настоящая гиперссылка), не декоративный текст. Порча нанесена своей рукой (своя программа, не моделью) — методологически отличается от измеренного пола zamery-2, где истина терялась обрезкой."
+learning_goal: "С2 (structure before results): три источника, три лицензии, параметры деградации — до единого числа результата. Источники фотографий на слайде — реальные гиперссылки (trebovaniya-k-soderzhaniyu-forma.md, правило курса: источник на слайде и каждый URL в заметках — настоящая гиперссылка), не декоративный текст. Порча нанесена своей рукой (своя программа, не моделью) — методологически отличается от измеренного пола zamery-2, где истина терялась обрезкой. Визуальная ревизия issue #361: слайд был голой таблицей источник/лицензия без единого кадра, хотя реальные фото лежат на стенде (stend/zamery-tochka-3-2/source,degraded) — добавлена фигура b3-istochniki-3-2.png, три источника чистое→испорченное своей рукой, настоящие кадры. Колонка «Что на кадре» снята из таблицы (содержание теперь видно на самой фигуре — дублирование текстом и фото излишне), полный текст описания остаётся в Speaker notes."
 visual:
   pattern: test_structure_table
+  figure: b3-istochniki-3-2.png
   primary: >
-    Таблица трёх источников с лицензиями на кадре. Плашка параметров
-    деградации (своя рука, не модель).
+    Фигура: три источника, у каждого чистое фото сверху и то же фото,
+    испорченное своей рукой, снизу — что именно на кадре, видно глазами.
+    Таблица источник/лицензия и плашка параметров деградации — рядом
+    текстом.
   backup: >
     rework/tochka-3-2-issledovanie.md «Источники»; лицензии и прямые ссылки
     сверены прямым чтением licensetpl-блока страницы файла (не по резюме
-    инструмента) — stend/zamery-tochka-3-2/PROVENANCE.md.
+    инструмента) — stend/zamery-tochka-3-2/PROVENANCE.md. Фигура —
+    rendered/make_figures_b3.py::b3_istochniki_32, реальные кадры
+    stend/zamery-tochka-3-2/source (чистое) и /degraded (испорченное
+    своей рукой, не моделью).
 ---
 
 # Замер: портим сами, восстанавливаем, сравниваем с тем, что было
@@ -23,13 +29,11 @@ visual:
 
 ## Visual
 
-| Источник | Что на кадре | Лицензия |
-|---|---|---|
-| лёгкий — портик и скульптурная группа МГТУ им. Н.Э. Баумана | архитектура, без людей в кадре | [Wikimedia Commons, `File:BMSTU_GZ_001.JPG`](https://commons.wikimedia.org/wiki/File:BMSTU_GZ_001.JPG) — CC BY 3.0, автор `EvilTeeth` |
-| трудный 1 — школьная библиотека, Юж. Австралия, 1940 | мелкое лицо школьницы + читаемая табличка на шкафу | [Wikimedia Commons, `File:Students Reading at Tables in School Library(GN08836).jpg`](https://commons.wikimedia.org/wiki/File:Students_Reading_at_Tables_in_School_Library(GN08836).jpg) — CC0 1.0 |
-| трудный 2 — групповой портрет, American College of Sofia, 1910 | лицо директора + типографская подпись | [Wikimedia Commons, `File:Principial_and_students.jpg`](https://commons.wikimedia.org/wiki/File:Principial_and_students.jpg) — CC0 1.0 |
-
-> **Порча нанесена своей рукой, не моделью:** уменьшение масштаба с последующим увеличением (главная причина безвозвратной потери), гауссов шум, царапины, залом (на трудных кадрах), пересжатие JPEG. Параметры зафиксированы до прогона реставрации.
+| Источник | Лицензия |
+|---|---|
+| лёгкий — портик и скульптурная группа МГТУ им. Н.Э. Баумана | [Wikimedia Commons, `File:BMSTU_GZ_001.JPG`](https://commons.wikimedia.org/wiki/File:BMSTU_GZ_001.JPG) — CC BY 3.0, автор `EvilTeeth` |
+| трудный 1 — школьная библиотека, Юж. Австралия, 1940 | [Wikimedia Commons, `File:Students Reading at Tables in School Library(GN08836).jpg`](https://commons.wikimedia.org/wiki/File:Students_Reading_at_Tables_in_School_Library%28GN08836%29.jpg) — CC0 1.0 |
+| трудный 2 — групповой портрет, American College of Sofia, 1910 | [Wikimedia Commons, `File:Principial_and_students.jpg`](https://commons.wikimedia.org/wiki/File:Principial_and_students.jpg) — CC0 1.0 |
 
 ## Speaker notes
 

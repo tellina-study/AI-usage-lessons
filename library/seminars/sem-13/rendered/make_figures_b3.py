@@ -43,6 +43,13 @@ issledovanie.md`).
     b3-reveal.png        n82 — та же раскладка, пятая колонка ОТКРЫТА.
     b3-hard2-caption.png n82 — копия готовой `COMBINED-hard2-caption-vert.jpg`
                          (пять версий подписи источника 2, одна под другой).
+    b3-istochniki-3-2.png n78 — три источника такта 3.2, каждый: чистое фото
+                         (`source/*.png`) → испорченное своей рукой
+                         (`degrade.py`, `degraded/*.jpg`) — реальные кадры
+                         стенда, визуальное доказательство фразы «истина
+                         известна по построению» (до этой правки слайд был
+                         голой таблицей источник/лицензия без единого кадра —
+                         находка владельца при визуальной ревизии issue #361).
     b3-lestnitsa-prav.png n86 — четыре исходных кадра лестницы прав в ряд,
                          подписанные тем, чьи права затронуты. Один и тот же
                          промт на всех — назван подписью над рядом.
@@ -253,6 +260,66 @@ def b3_troika_3_1():
     save(src, "b3-troika-3-1.png")
 
 
+# ── n78: три источника такта 3.2 — чистое фото → испорченное своей рукой ────
+
+_T32_SOURCES = [
+    ("easy-architecture", ["Лёгкий — портик МГТУ"],
+     "Wikimedia Commons, CC BY 3.0"),
+    ("hard1-library", ["Трудный 1 — школьная", "библиотека, 1940"],
+     "Wikimedia Commons, CC0 1.0"),
+    ("hard2-principal", ["Трудный 2 — колледж", "в Софии, 1910"],
+     "Wikimedia Commons, CC0 1.0"),
+]
+
+
+def b3_istochniki_32():
+    """n78 — визуальное доказательство фразы «истина известна по построению»:
+    три источника такта 3.2, у каждого настоящее чистое фото
+    (`stend/zamery-tochka-3-2/source/*.png`) рядом с тем же кадром,
+    испорченным САМОСТОЯТЕЛЬНО (`degrade.py`, `degraded/*.jpg`) — до единого
+    вызова модели. Реальные кадры стенда, не иллюстрация."""
+    cw, gap, margin = 560, 36, 40
+    label_w = 150
+    n = len(_T32_SOURCES)
+    row_h, row_gap = 196, 12
+    header_h = 78
+    cap_h = 74
+    W_PX = margin * 2 + label_w + cw * n + gap * (n - 1)
+    H_PX = header_h + row_h * 2 + row_gap + cap_h + margin
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 14,
+        ["Три источника — испорчены своей рукой, не моделью: истина известна по построению",
+         "уменьшение и возврат масштаба · шум · царапины · залом · пересжатие JPEG"],
+        WARM, tc=GOLDINK, sz=16, m=True, outline=GOLD, where="источники-б3-заголовок")
+
+    xs = [margin + label_w + i * (cw + gap) for i in range(n)]
+    y1 = header_h
+    y2 = y1 + row_h + row_gap
+    clabel(d, margin + label_w / 2, y1 + row_h / 2 - 10, "Чистое", 17,
+           col=DEEP, b=True, where="источники-б3-row1")
+    clabel(d, margin + label_w / 2, y2 + row_h / 2 - 20, "Испорчено", 17,
+           col=GOLDINK, b=True, where="источники-б3-row2a")
+    clabel(d, margin + label_w / 2, y2 + row_h / 2 + 4, "своей рукой", 15,
+           col=GOLDINK, where="источники-б3-row2b")
+
+    for i, (tag, title_lines, lic) in enumerate(_T32_SOURCES):
+        x = xs[i]
+        d.rectangle([x, y1, x + cw, y1 + row_h], fill=PALE)
+        _paste_contain(im, T32 / "source" / f"{tag}.png", x, y1, cw, row_h)
+        _frame(d, x, y1, cw, row_h, col=LIGHT)
+
+        d.rectangle([x, y2, x + cw, y2 + row_h], fill=PALE)
+        _paste_contain(im, T32 / "degraded" / f"{tag}.jpg", x, y2, cw, row_h)
+        _frame(d, x, y2, cw, row_h, col=GOLD)
+
+        _caption(d, x, y2 + row_h + 8, cw, cap_h, [*title_lines, lic], sz=13,
+                 where=f"источники-б3-подпись-{i}")
+
+    save(im, "b3-istochniki-3-2.png")
+
+
 # ── n82: готовая вертикальная полоса подписи источника 2 ────────────────────
 
 def b3_hard2_caption():
@@ -408,6 +475,7 @@ if __name__ == "__main__":
     b3_teplokarta()
     b3_troika_3_1()
     b3_mostik()
+    b3_istochniki_32()
     b3_predict()
     b3_reveal()
     b3_hard2_caption()

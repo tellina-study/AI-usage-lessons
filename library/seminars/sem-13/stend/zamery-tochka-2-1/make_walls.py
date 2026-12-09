@@ -26,15 +26,19 @@ def _font(size=16):
 
 
 def build_wall(prefix, out_name):
-    cols = list(scenes.MODELS.keys())
-    rows = scenes.TEST_IDS
+    # Сюжеты по столбцам (6), модели по строкам (3) — широкая раскладка, а не
+    # вытянутая башня: при 3 столбцах × 6 строк стена получается 864×1974
+    # (аспект 0,44), и на слайде деки её приходится ужимать в полоску.
+    # Перестановка не меняет содержание карточек — только геометрию компоновки.
+    cols = scenes.TEST_IDS
+    rows = list(scenes.MODELS.keys())
     W = len(cols) * (CELL + PAD) + PAD
     H = len(rows) * (CELL + LABEL_H + PAD) + PAD
     canvas = Image.new("RGB", (W, H), "#FFFFFF")
     draw = ImageDraw.Draw(canvas)
     font = _font(14)
-    for ri, sujet_id in enumerate(rows):
-        for ci, model_short in enumerate(cols):
+    for ri, model_short in enumerate(rows):
+        for ci, sujet_id in enumerate(cols):
             path = FINAL / f"{prefix}-{model_short}-{sujet_id}.png"
             x = PAD + ci * (CELL + PAD)
             y = PAD + ri * (CELL + LABEL_H + PAD)

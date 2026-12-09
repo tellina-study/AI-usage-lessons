@@ -385,7 +385,11 @@ def b1_merch_ruler():
          "акриловая подставка под ручкой — не в счёте сегментов",
          "рюкзак"),
     ]
-    CW, GAP, CAP_H, STRIP_W = 1900, 24, 170, 420
+    # CAP_H поднят с 170 на 220 (issue #361, прожарка §2 «Такт 1.2»): третья
+    # строка подписи стала четвёртой — добавлена отсылка к истине с n26, и
+    # полотну нужно на одну строку текста (sz=20 → lh=28px) больше места,
+    # не впритык, чтобы текст не налезал сам на себя.
+    CW, GAP, CAP_H, STRIP_W = 1900, 24, 220, 420
     pad = 40
     doc_w = (CW - 3 * pad - 2 * STRIP_W)
     pw_each = doc_w // 2
@@ -398,7 +402,12 @@ def b1_merch_ruler():
         d.rectangle([px, py, px + nw, py + nh], outline=TEAL, width=3)
         strip_x = x + pw_each + 10
         _ruler_strip(d, strip_x, 50, STRIP_W - 20, doc_h - 100, heights, highlight=hi)
-        box(d, x, doc_h + GAP, pw_each + STRIP_W, CAP_H, [tag, ratio_line, note_line], WARM,
+        # Четвёртая строка (issue #361): подписи сами по себе не называли, ПРОТИВ
+        # чего измерена высота — отсылка к истине с n26, той же каталожной
+        # спецификации набора, не только к числу отношения.
+        truth_line = "истина — из каталожной спецификации набора (слайд выше)"
+        box(d, x, doc_h + GAP, pw_each + STRIP_W, CAP_H,
+            [tag, ratio_line, note_line, truth_line], WARM,
             tc=GOLDINK, sz=20, outline=GOLD, where=f"n28-подпись-{i + 1}")
         x += pw_each + STRIP_W + pad
     save(im, "b1-merch-ruler.png")

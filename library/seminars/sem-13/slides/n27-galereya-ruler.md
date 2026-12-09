@@ -3,7 +3,7 @@ id: n27
 type: ruler_overlay_gallery
 duration_min: 1.5
 assertion: "Модель держит собственный потолок на то, насколько один предмет крупнее другого — измеренная высота рюкзака стабильно ниже того, что дала бы истинная пропорция при том же якоре"
-learning_goal: "Новый приём `ruler_overlay_gallery` (не покрыт deck-config.yaml — падает в generic `content`, документировано здесь). Числа — ИМЕННО из stend/zamery-tochka-1-2/results.json::heights_px для названных файлов (не оценены на глаз — прочитаны из JSON). gabarity.yaml — истинные отношения. Второй кадр — тот же файл, что нарушение запрета (акриловая подставка, tochka-1-2-issledovanie.md §5)."
+learning_goal: "Новый приём `ruler_overlay_gallery` (не покрыт deck-config.yaml — падает в generic `content`, документировано здесь). Числа — ИМЕННО из stend/zamery-tochka-1-2/results.json::heights_px для названных файлов (не оценены на глаз — прочитаны из JSON). gabarity.yaml — истинные отношения. Второй кадр — тот же файл, что нарушение запрета (акриловая подставка, tochka-1-2-issledovanie.md §5). Прожарка 2026-12-09 (issue #361, PLAN.md §2 «Такт 1.2»): обе подписи под кадрами получили четвёртую строку, явно отсылающую к плашке «Истина, против которой меряем» на n26 — числа отношений на этом экране без неё читались как взятые из воздуха."
 visual:
   pattern: ruler_overlay_gallery
   figure: b1-merch-ruler.png

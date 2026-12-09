@@ -5,17 +5,17 @@
 # Хронометраж по блокам (считан, не переписан):
 #   Введение   n01–n04    4.00 мин
 #   Кейсы      n05–n22   23.65 мин
-#   Кейсы      n23–n46   31.90 мин
+#   Кейсы      n23–n46   37.65 мин
 #   Кейсы      n47–n59   19.00 мин
 #   Кейсы      n60–n70   14.75 мин
 #   Закрытие   n71–n73    3.50 мин
-#   ИТОГО                 135.95 мин при слоте 90
+#   ИТОГО                 141.70 мин при слоте 90
 
 deck:
   seminar_number: 13
   title: 'Семинар 13 — картинка на выходе: генерация, изменение, выпуск'
   audience: 3 курс, 09.03.01 — практикующие инженеры, все пользуются ИИ-ассистентами
-  duration_min: 135.95
+  duration_min: 141.7
   format: слайды фасилитатора + открытые вопросы с карточками (вопрос ДО разбора) + схемы постановки задачи
     (сплошным — то, что уже собрано, пунктиром — то, что предстоит сделать; канон `tools/seminar-production/forma-keysa-s-zamerom.md`)
     + четыре измеренных замера на настоящих прогонах генерации/правки/затирания/ проверки изображений
@@ -23,7 +23,7 @@ deck:
   cover_hook: null
   central_question: Афиша нужна к пятнице. Что отдать генерации целиком, а что собрать иначе?
   language: ru
-  slide_count: 105
+  slide_count: 109
   axis: Три утверждения о картинке на выходе выглядят надёжными по отдельности; правая колонка открывается
     пустой и заполняется по одному измеренному блоку за раз, до закрытия на n101
   slot_min: 90
@@ -509,24 +509,77 @@ slides:
   file: slides/n24-galereya-ruler.md
   type: ruler_overlay_gallery
   duration_min: 1.5
-  assertion: Модель держит собственный потолок на то, насколько один предмет крупнее другого — измеренная
-    высота рюкзака стабильно ниже того, что дала бы истинная пропорция при том же якоре
-  learning_goal: 'Новый приём `ruler_overlay_gallery` (не покрыт deck-config.yaml — падает в generic `content`,
+  assertion: Во всех трёх повторах gemini-3-pro-image ручка и блокнот держат измеренное отношение у истинного
+    или вровень с ним; рюкзак не проходит допуск ни разу — отношение колеблется от 2,40 до 3,31 при истинных
+    4,5
+  learning_goal: 'Приём `ruler_overlay_gallery` (не покрыт deck-config.yaml — падает в generic `content`,
     документировано здесь). Числа — ИМЕННО из stend/zamery-tochka-1-2/results.json::heights_px для названных
-    файлов (не оценены на глаз — прочитаны из JSON). gabarity.yaml — истинные отношения. Второй кадр —
-    тот же файл, что нарушение запрета (акриловая подставка, tochka-1-2-issledovanie.md §5). Прожарка
-    2026-12-09 (issue #361, PLAN.md §2 «Такт 1.2»): обе подписи под кадрами получили четвёртую строку,
-    явно отсылающую к плашке «Истина, против которой меряем» на n23 — числа отношений на этом экране без
-    неё читались как взятые из воздуха.'
+    файлов, все три повтора rep1/rep2/rep3 gemini-3-pro-image (не оценены на глаз — прочитаны из JSON).
+    gabarity.yaml — истинные отношения. Второй круг владельца (issue #361): «в кейсе с пропорциями не
+    хватает разных примеров... докинь ещё» — экран раскрывает все три повтора одной модели вместо одной
+    пары кадров; gemini-3.1-flash-image и gpt-5.4-image-2 — на следующих двух экранах (n24a/n24b).'
   visual:
     pattern: ruler_overlay_gallery
-    figure: b1-merch-ruler.png
-    primary: 'Два настоящих кадра, рядом с каждым — полоса из 4 пар столбиков: сплошной — измеренная высота
-      по факту, контур — высота, которую дал бы истинный габарит при том же якоре (кружка).
+    figure: b1-merch-ruler-pro.png
+    primary: 'Три настоящих кадра — все три повтора gemini-3-pro-image на один и тот же бриф, рядом с
+      каждым — полоса из 4 пар столбиков: сплошной — измеренная высота по факту, контур — высота, которую
+      дал бы истинный габарит при том же якоре (кружка).
 
       '
-    backup: Файлы — stend/zamery-tochka-1-2/raw/hard_google_gemini-3-pro-image_rep1.png, hard_google_gemini-3.1-flash-image_rep1.png.
-      Числа heights_px — stend/zamery-tochka-1-2/results.json (оба файла, поле `heights_px`). Истинные
+    backup: Файлы — stend/zamery-tochka-1-2/raw/hard_google_gemini-3-pro-image_rep1.png, _rep2.png, _rep3.png.
+      Числа heights_px — stend/zamery-tochka-1-2/results.json (поле `heights_px`, те же три файла). Истинные
+      отношения — gabarity.yaml.
+- id: n24a
+  file: slides/n24a-galereya-ruler-flash.md
+  type: ruler_overlay_gallery
+  duration_min: 1.5
+  assertion: На rep1 измеренная высота ручки завышена необнаруженной сегментатором акриловой подставкой;
+    на rep2 ручка и блокнот держатся у истинного отношения; на rep3 допуск не проходит не только рюкзак
+    (2,29 против истинных 4,5), но впервые в трудном корпусе и блокнот (1,57 против нижней границы допуска
+    1,575)
+  learning_goal: 'Приём `ruler_overlay_gallery`, тот же, что на n24 (не покрыт deck-config.yaml, падает
+    в generic `content`). Числа — из stend/zamery-tochka-1-2/results.json::heights_px, все три повтора
+    rep1/rep2/rep3 gemini-3.1-flash-image. gabarity.yaml — истинные отношения. Второй круг владельца (issue
+    #361): «докинь ещё» — экран раскрывает все три повтора одной модели. Здесь, и только здесь, прямо
+    раскрыта находка акриловой подставки (README §«Расхождение, пойманное только глазами») и новый тип
+    расхождения на rep3 (блокнот тоже не прошёл допуск, не только рюкзак) — ни то, ни другое не форвард-ссылка,
+    оба видны прямо на этом экране.'
+  visual:
+    pattern: ruler_overlay_gallery
+    figure: b1-merch-ruler-flash.png
+    primary: 'Три настоящих кадра — все три повтора gemini-3.1-flash-image на один и тот же бриф, рядом
+      с каждым — полоса из 4 пар столбиков: сплошной — измеренная высота по факту, контур — высота, которую
+      дал бы истинный габарит при том же якоре (кружка). На rep1 и rep3 — красный столбик: предмет, у
+      которого на этом конкретном кадре найдено расхождение сверх обычного сжатия масштаба.
+
+      '
+    backup: Файлы — stend/zamery-tochka-1-2/raw/hard_google_gemini-3.1-flash-image_rep1.png, _rep2.png,
+      _rep3.png. Числа heights_px — stend/zamery-tochka-1-2/results.json (поле `heights_px`, те же три
+      файла). Истинные отношения — gabarity.yaml. Акриловая подставка — README §«Расхождение, пойманное
+      только глазами».
+- id: n24b
+  file: slides/n24b-galereya-ruler-gpt.md
+  type: ruler_overlay_gallery
+  duration_min: 1.25
+  assertion: На всех трёх повторах gpt-5.4-image-2 ручка и блокнот держатся у истинного отношения; рюкзак
+    не проходит допуск ни разу, а на rep1 даёт самое низкое отношение рюкзака во всём трудном корпусе
+    из девяти кадров — 2,10 против истинных 4,5
+  learning_goal: 'Приём `ruler_overlay_gallery`, тот же, что на n24/n24a (не покрыт deck-config.yaml,
+    падает в generic `content`). Числа — из stend/zamery-tochka-1-2/results.json::heights_px, все три
+    повтора rep1/rep2/rep3 openai/gpt-5.4-image-2. gabarity.yaml — истинные отношения. Второй круг владельца
+    (issue #361): «докинь ещё» — третий и последний из трёх экранов, закрывающих все 9 трудных кадров
+    корпуса без исключения.'
+  visual:
+    pattern: ruler_overlay_gallery
+    figure: b1-merch-ruler-gpt.png
+    primary: 'Три настоящих кадра — все три повтора gpt-5.4-image-2 на один и тот же бриф, рядом с каждым
+      — полоса из 4 пар столбиков: сплошной — измеренная высота по факту, контур — высота, которую дал
+      бы истинный габарит при том же якоре (кружка). На rep1 — красный столбик на рюкзаке: наименьшее
+      измеренное отношение рюкзака во всём трудном корпусе.
+
+      '
+    backup: Файлы — stend/zamery-tochka-1-2/raw/hard_openai_gpt-5.4-image-2_rep1.png, _rep2.png, _rep3.png.
+      Числа heights_px — stend/zamery-tochka-1-2/results.json (поле `heights_px`, те же три файла). Истинные
       отношения — gabarity.yaml.
 - id: n25
   file: slides/n25-nahodka-merch.md
@@ -638,22 +691,62 @@ slides:
   file: slides/n31-vskrytie-auditoriya.md
   type: blueprint_vs_render_gallery
   duration_min: 1.5
-  assertion: 8, 10 или не дискретное число — ни один из трёх рендеров не повторил двенадцать столов четырьмя
-    рядами; но привязку к стенам все три держат почти без ошибок
-  learning_goal: Новый приём `blueprint_vs_render_gallery` (не покрыт deck-config.yaml — падает в generic
-    `content`, документировано здесь). Числа — section-1-generatsiya.md «### Вскрытие» (такт 1.3) + tochka-1-3-issledovanie.md
-    «Трудный случай». Оба аномальных окна помечены на тех же панелях, что несут счёт (не отдельными кадрами)
-    — экономия по форме, не потеря содержания.
+  assertion: Все три повтора `gemini-3-pro-image` не читаются как дискретное число столов — рисуют скамьи
+    на три места вместо одноместных столов; позиционная аномалия (третье окно) — только на одном повторе
+    из трёх
+  learning_goal: 'Приём `blueprint_vs_render_gallery` (не покрыт deck-config.yaml — падает в generic `content`,
+    документировано на этом id). Числа — stend/zamery-tochka-1-3/README.md «Трудный случай» (строки gemini-3-pro-image)
+    + rework/tochka-1-3-issledovanie.md «Что держится устойчиво...». Показаны ВСЕ 3 повтора модели, не
+    1 из 3 (issue #361, третий круг: владелец — «если было 8 рендеров — покажи и разбери все»).'
   visual:
     pattern: blueprint_vs_render_gallery
-    figure: b1-auditoriya-reveal.png
-    primary: 'План-схема вид сверху (код, $0) рядом с двумя настоящими рендерами, у каждого — плашка счёта
-      и рамка внимания на второй аномалии того же кадра.
+    figure: b1-auditoriya-reveal-pro.png
+    primary: 'План-схема вид сверху (код, $0) рядом со всеми тремя повторами `gemini-3-pro-image` — у
+      каждого плашка счёта и фактов, рамка внимания только там, где есть настоящая позиционная аномалия
+      (run2).
 
       '
-    backup: Файлы — stend/zamery-tochka-1-3/blueprint.png, raw/renders/hard-google_gemini-3-pro-image-run2.png,
-      raw/renders/hard-google_gemini-31-flash-image-run1.png. Числа — tochka-1-3-issledovanie.md «Трудный
-      случай» и «Взаимное положение».
+    backup: Файлы — stend/zamery-tochka-1-3/blueprint.png, raw/renders/hard-google_gemini-3-pro-image-run{1,2,3}.png.
+      Числа — tochka-1-3-issledovanie.md «Что держится устойчиво и что расползается».
+- id: n31a
+  file: slides/n31a-vskrytie-auditoriya-flash.md
+  type: blueprint_vs_render_gallery
+  duration_min: 1.5
+  assertion: Все три повтора `gemini-3.1-flash-image` держат одно и то же число — восемь столов вместо
+    двенадцати — и лишь на одном повторе из трёх сливают окна справа в одну конструкцию
+  learning_goal: 'Та же форма, что на предыдущем экране (`blueprint_vs_render_gallery`) — второй из трёх
+    разборов «покажи и разбери все 8 рендеров» (issue #361, третий круг). Числа — stend/zamery-tochka-1-3/README.md
+    «Трудный случай» (строки gemini-3.1-flash-image) + tochka-1-3-issledovanie.md «Что держится устойчиво...».'
+  visual:
+    pattern: blueprint_vs_render_gallery
+    figure: b1-auditoriya-reveal-flash.png
+    primary: 'План-схема вид сверху (код, $0) рядом со всеми тремя повторами `gemini-3.1-flash-image`
+      — у каждого плашка счёта и фактов, рамка внимания только там, где есть настоящая позиционная аномалия
+      (run1).
+
+      '
+    backup: Файлы — stend/zamery-tochka-1-3/blueprint.png, raw/renders/hard-google_gemini-31-flash-image-run{1,2,3}.png.
+      Числа — tochka-1-3-issledovanie.md «Что держится устойчиво и что расползается».
+- id: n31b
+  file: slides/n31b-vskrytie-auditoriya-gpt.md
+  type: blueprint_vs_render_gallery
+  duration_min: 1.5
+  assertion: Оба выполненных повтора `gpt-5.4-image-2` держат одно и то же число — десять столов вместо
+    двенадцати — без единой позиционной аномалии; третий повтор физически не существует, бюджетный потолок
+    остановил вызов честно, до его начала
+  learning_goal: 'Та же форма, что на двух предыдущих экранах (`blueprint_vs_render_gallery`) — третий,
+    завершающий разбор «покажи и разбери все 8 рендеров» (issue #361, третий круг). Числа и факт про незавершённый
+    третий повтор — stend/zamery-tochka-1-3/README.md §«Деньги» + «Трудный случай» (строки gpt-5.4-image-2).'
+  visual:
+    pattern: blueprint_vs_render_gallery
+    figure: b1-auditoriya-reveal-gpt.png
+    primary: 'План-схема вид сверху (код, $0) рядом с ОБОИМИ выполненными повторами `gpt-5.4-image-2`
+      — третьей панели-рендера нет физически, не только на кадре. Без рамки внимания — у этой модели нет
+      позиционных аномалий.
+
+      '
+    backup: Файлы — stend/zamery-tochka-1-3/blueprint.png, raw/renders/hard-openai_gpt-54-image-2-run{1,2}.png.
+      Числа — README.md §«Деньги» (бюджетный потолок) + «Трудный случай».
 - id: n32
   file: slides/n32-razbor-auditoriya.md
   type: content

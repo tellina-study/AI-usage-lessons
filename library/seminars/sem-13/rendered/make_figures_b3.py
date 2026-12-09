@@ -468,6 +468,104 @@ def b3_lestnitsa_prav():
     save(im, "b3-lestnitsa-prav.png")
 
 
+# ── n89a: результаты такта 3.3 — исходник → убрано чисто, Ступени 3 и 4 ─────
+#
+# Раскладка — два блока БОК О БОК (не друг под другом): портретный кадр
+# Ступени 3 и альбомный кадр Ступени 4 вместе дали бы узкую высокую фигуру
+# (первая версия — 1446×1010, h/w≈0,70) и упёрлись бы в `FIG_MIN_FILL=0.80`
+# такого же рода предупреждением «СХЕМА ЗАЖАТА», что и узкий текстовый блок.
+# Бок о бок даёт широкую невысокую фигуру (h/w≈0,34) — тот же приём, что
+# держит `b3_lestnitsa_prav` (четыре кадра в ряд) и `b3_istochniki_32` (три
+# источника в ряд) без единого предупреждения.
+
+_N89A_BLOCKS = [
+    dict(
+        label="Ступень 3 · NASA",
+        src=Z4_SRC / "stage3-nasa.jpg",
+        res=Z4 / "raw" / "results-n89a" / "n89a-stage3-gpt54img2.png",
+        model="gpt-5.4-image-2",
+        price="$0,0537 · 30 с",
+    ),
+    dict(
+        label="Ступень 4 · Formula 1",
+        src=Z4_SRC / "stage4-broadcast.jpg",
+        res=Z4 / "raw" / "results-n89a" / "n89a-stage4-gemini3pro.png",
+        model="gemini-3-pro-image",
+        price="$0,1388 · 18 с",
+    ),
+]
+
+
+def b3_rezultaty_znak():
+    """n89a — fable-roast PLAN.md §2 «Такт 3.3», вариант 2 (raw/ утрачен,
+    ровно 2 новых вызова, владелец одобрил трату ~$0,10-0,15). Единственный
+    кадр-результат такта 3.3: до этого слайда весь такт отчитывается
+    словами («убрано чисто» / «без изменений»), ни одного кадра «до →
+    после» не было (претензия владельца, свод §1 плана).
+
+    Показывает РОВНО то, что подтверждено двумя новыми вызовами 2026-12-09
+    (`stend/zamery-4-logo/run_n89a.py`, `raw/results-n89a/log.json`) —
+    исходник → убрано чисто на обеих ступенях. Заголовок плана
+    («как выглядят три исхода») предполагал и образец «без изменений»
+    (вариант 1, если бы `raw/` сохранился с базового прогона) — здесь его
+    нет и не выдумывается (CLAUDE.md, [[no-mock-fallbacks]]): заголовок
+    этой фигуры честно называет то, что на ней есть."""
+    pw, ph = 210, 220
+    arrow_w = 50
+    block_w = pw * 2 + arrow_w
+    margin, gap_blocks = 40, 70
+    header_h = 64
+    label_h = 32
+    cap_h = 30
+    verdict_h = 36
+    row_gap = 8
+
+    n = len(_N89A_BLOCKS)
+    W_PX = margin * 2 + block_w * n + gap_blocks * (n - 1)
+    H_PX = header_h + label_h + ph + row_gap + cap_h + row_gap + verdict_h + margin
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 18,
+        ["Такт 3.3 — два новых вызова на тех же ступенях лестницы прав: исходник и убранный знак"],
+        WARM, tc=GOLDINK, sz=16, m=True, outline=GOLD, where="рез-знак-заголовок")
+
+    xs = [margin + i * (block_w + gap_blocks) for i in range(n)]
+    y_label = header_h
+    y_panels = y_label + label_h
+    y_cap = y_panels + ph + row_gap
+    y_verdict = y_cap + cap_h + row_gap
+
+    for i, blk in enumerate(_N89A_BLOCKS):
+        bx = xs[i]
+        clabel(d, bx + block_w / 2, y_label + 4, blk["label"], 18, col=DEEP, b=True,
+               where=f"рез-знак-метка-{i}")
+
+        sx, rx = bx, bx + pw + arrow_w
+        d.rectangle([sx, y_panels, sx + pw, y_panels + ph], fill=PALE)
+        _paste_contain(im, blk["src"], sx, y_panels, pw, ph)
+        _frame(d, sx, y_panels, pw, ph, col=LIGHT)
+
+        cy = y_panels + ph / 2
+        arrow(d, sx + pw + 8, cy, rx - 8, cy, col=LIGHT, wd=5)
+
+        d.rectangle([rx, y_panels, rx + pw, y_panels + ph], fill=PALE)
+        _paste_contain(im, blk["res"], rx, y_panels, pw, ph)
+        _frame(d, rx, y_panels, pw, ph, col=GOLD)
+
+        _caption(d, sx, y_cap, pw, cap_h, ["Исходник"], sz=13,
+                 where=f"рез-знак-подпись-исходник-{i}")
+        _caption(d, rx, y_cap, pw, cap_h, [blk["model"]], sz=13,
+                 where=f"рез-знак-подпись-модель-{i}")
+
+        d.rounded_rectangle([bx, y_verdict, bx + block_w, y_verdict + verdict_h],
+                             radius=10, fill=WARM, outline=GOLD, width=3)
+        clabel(d, bx + block_w / 2, y_verdict + 10, f'УБРАНО ЧИСТО · {blk["price"]}', 15,
+               col=GOLDINK, b=True, where=f"рез-знак-вердикт-{i}")
+
+    save(im, "b3-rezultaty-znak.png")
+
+
 if __name__ == "__main__":
     b3_shema_3_1()
     b3_shema_3_2()
@@ -480,4 +578,5 @@ if __name__ == "__main__":
     b3_reveal()
     b3_hard2_caption()
     b3_lestnitsa_prav()
+    b3_rezultaty_znak()
     report()

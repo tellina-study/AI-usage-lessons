@@ -144,6 +144,13 @@ genres:
   recap_table: axis_table
   criteria_checklist_and_boundary: criteria
   bridge_forward: closing
+  # Тактовый титул (issue #361, fable-roast PLAN.md §4) — лёгкий титул перед
+  # сценой каждого такта, кроме первого в блоке; новый приём
+  # `tools/seminar-build/genres.py::g_tact_divider`. Первый прецедент — n84a
+  # (такт 3.3, Блок 3). План называет шесть мест на всю деку
+  # (n22a/n29a/n49a/n56a/n76a/n84a) одной навигационной формой — следующие
+  # сессии переиспользуют ТО ЖЕ ИМЯ, не заводят своё.
+  tact_divider_quiet: tact_divider
 
 # Роль блока-цитаты ПО УМОЛЧАНИЮ для этого приёма. Запись нужна только там,
 # где умолчание (`formula`) неверно — прямой перенос прецедента sem-11/12

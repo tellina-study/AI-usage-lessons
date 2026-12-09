@@ -86,14 +86,13 @@ def make_heatmap_panel(model_short, model_full):
     draw_region_boxes(draw)
     n = new_metrics[f"a-{model_short}-bauman-01"]
     o = old_metrics[f"a-{model_short}-bauman-01"]
-    label = (
-        f"{model_full}\n"
-        f"вне области: {n['frac_changed_outside']:.2f} (кириллица) · "
-        f"{o['frac_changed_outside']:.2f} (транслит, др. прогон)\n"
-        f"внутри региона: {n['frac_changed_inside']:.2f}"
-    )
-    draw.rectangle([0, panel.height - 86, panel.width, panel.height], fill=(10, 14, 28))
-    draw.multiline_text((16, panel.height - 80), label, font=font(20), fill=(255, 255, 255), spacing=6)
+    # Подпись метрик внутри панели была нарисована ДО масштабирования в
+    # `make_combined_heatmap` (scale = 640 / w, где w — полноразмерная
+    # ширина фото, обычно 2000+px) — после масштабирования чёрная плашка с
+    # текстом превращалась в нечитаемое мелкое пятно (видно на рендере n73,
+    # slide s65). Числа всё равно продублированы таблицей на самом слайде
+    # n73, поэтому подпись внутри панели снята целиком — только тёмная база
+    # со стороны, обведённые регионы и красный слой различий.
     return panel, mask, n, o
 
 

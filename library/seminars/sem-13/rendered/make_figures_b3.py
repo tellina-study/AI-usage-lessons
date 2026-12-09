@@ -11,7 +11,8 @@ issue #361, Фаза 4, слайды n69-n93).
 переупаковывает их под новую ось, не переизмеряет — `rework/tochka-3-1-
 issledovanie.md`).
 
-Девять фигур:
+Фигуры (issue #361, roast-сессия 2026-12-09, раздел 3 PLAN.md — реставрация
+разложена с «8 слайдов / 3 картинки» на «1 слайд — 1 кадр», n76a..n82e):
 
     b3-shema-3-1.png     n70 — схема постановки такта 3.1 (С1): съёмка →
                          отбор кадра → [правка] (пунктир) → проверка → выпуск
@@ -28,7 +29,9 @@ issledovanie.md`).
     b3-teplokarta.png    n73 — тепловая карта изменений (три модели, сцена
                          МГТУ, уже собрана `zamery-tochka-3-1/make_frames.py`
                          без нового вызова) + врезка «вывеска до/после —
-                         идентична».
+                         идентична». Панели без внутренней подписи метрик
+                         (была нечитаема после масштабирования — починено в
+                         `make_frames.py`, числа и так дублирует таблица n73).
     b3-troika-3-1.png    n74 — копия готового `triple-frame-3.1-d.png`:
                          исходник / убран человек / молчаливый возврат.
     b3-mostik.png        n76 — мостик 3.1→3.2: кадр `zamery-2` варианта B,
@@ -36,20 +39,49 @@ issledovanie.md`).
                          фрагмент и модель дорисовала бейдж «Hello, I'm
                          [NAME]» — на одном и том же кадре видны обе таблички
                          (выдуманная поверх настоящей), подписаны.
+    (n76a — тактовый титул 3.1→3.2 рисуется ТЕКСТОМ, не фигурой этого
+     файла: `visual.pattern: takt_titul_tiho`, общий алиас с сессией
+     Блока 2 на рендер-код `case_divider` — см. deck-config.yaml genres:.)
+    b3-metodika-32.png   n78 — устройство замера такта 3.2, три шага (С2):
+                         берём чистое фото → портим сами управляемо →
+                         сравниваем с истиной. Заменяет снятую
+                         `b3_istochniki_32` (шесть миниатюр ~15% ширины,
+                         находка владельца при первой визуальной ревизии
+                         issue #361) — три источника теперь показаны КРУПНО,
+                         по одному на слайд, см. ниже.
+    b3-istochnik-hard1.png  n78a — источник 1 крупно: чистое фото
+                         `source/hard1-library.png` рядом с тем же кадром,
+                         испорченным своей рукой `degraded/hard1-library.jpg`.
+    b3-istochnik-hard2.png  n78b — источник 2 крупно, та же пара,
+                         `hard2-principal`.
+    b3-istochnik-easy.png   n78c — лёгкий источник крупно, та же пара,
+                         `easy-architecture`.
     b3-predict.png       n81 — предсказание такта 3.2: испорченное → три
-                         восстановления трудного источника 1 (школьная
-                         библиотека) — лицо и табличка, пятая колонка
-                         (настоящее) ЗАКРЫТА плейсхолдером «?».
-    b3-reveal.png        n82 — та же раскладка, пятая колонка ОТКРЫТА.
-    b3-hard2-caption.png n82 — копия готовой `COMBINED-hard2-caption-vert.jpg`
-                         (пять версий подписи источника 2, одна под другой).
-    b3-istochniki-3-2.png n78 — три источника такта 3.2, каждый: чистое фото
-                         (`source/*.png`) → испорченное своей рукой
-                         (`degrade.py`, `degraded/*.jpg`) — реальные кадры
-                         стенда, визуальное доказательство фразы «истина
-                         известна по построению» (до этой правки слайд был
-                         голой таблицей источник/лицензия без единого кадра —
-                         находка владельца при визуальной ревизии issue #361).
+                         восстановления ЛИЦА трудного источника 1 (школьная
+                         библиотека), пятая колонка (настоящее) ЗАКРЫТА
+                         плейсхолдером «?». Табличка снята со слайда
+                         предсказания — она вскрывается отдельным кадром
+                         n82b (см. ниже), не делит экран с лицом вдвое ýже.
+    b3-reveal-hard1-face.png  n82a — та же раскладка «Лицо», пятая колонка
+                         ОТКРЫТА.
+    b3-reveal-hard1-sign.png  n82b — вскрытие «Табличка» источника 1, своя
+                         раскладка, пятая колонка открыта.
+    b3-reveal-hard2-caption.png  n82c — подпись источника 2, пять версий:
+                         ВЕРТИКАЛЬНЫЙ стек (не горизонтальный ряд, как
+                         остальные вскрытия) — кроп подписи снят как узкая
+                         горизонтальная полоса (2892×126 px, ~23:1), и
+                         горизонтальный ряд из пяти колонок сжал бы текст до
+                         нечитаемых ~16 px; вертикальный стек во всю ширину
+                         слайда держит текст у физического потолка, который
+                         вообще даёт разрешение этого кропа (≈0,52″ в высоту
+                         на кадре). Собрана из отдельных файлов крапов, не из
+                         готового `COMBINED-hard2-caption-vert.jpg` (тот
+                         montage не используется этим файлом).
+    b3-reveal-hard2-face.png  n82d — вскрытие «Лицо» источника 2, своя
+                         раскладка.
+    b3-reveal-easy-detail.png n82e — контроль: лёгкий источник, деталь
+                         портика, своя раскладка (все три модели
+                         восстановили чисто).
     b3-lestnitsa-prav.png n86 — четыре исходных кадра лестницы прав в ряд,
                          подписанные тем, чьи права затронуты. Один и тот же
                          промт на всех — назван подписью над рядом.
@@ -208,6 +240,97 @@ def b3_shema_3_3():
     )
 
 
+# ── n78: устройство замера такта 3.2 — три шага ─────────────────────────────
+
+def b3_metodika_32():
+    """n78 — заменяет снятую `b3_istochniki_32` (шесть миниатюр ~15% ширины
+    каждая — находка владельца при первой визуальной ревизии issue #361,
+    теперь сама эта фигура устарела: три источника показаны КРУПНО по
+    одному на слайд, `b3_istochnik_hard1/hard2/easy` ниже). Здесь остаётся
+    устройство замера — три шага, тот же примитив `_process_chain`, что и
+    три схемы постановки такта (С2: structure before results)."""
+    _process_chain(
+        "b3-metodika-32.png",
+        "Истина известна по построению — три шага до числа результата",
+        [
+            (["Берём чистое фото"], "done"),
+            (["Портим сами", "управляемо"], "done"),
+            (["Сравниваем с истиной"], "done"),
+        ],
+        note="Восстановление — отдельный шаг между порчей и сравнением",
+    )
+
+
+# ── n78a/b/c: три источника КРУПНО — чистое фото / испорченное своей рукой ──
+
+def _istochnik_krupno(tag, lines, filename):
+    """Одна пара на весь слайд (не грид, как у снятой `b3_istochniki_32`):
+    чистое фото слева, испорченное своей рукой справа, во всю ширину —
+    композиция по образцу `b3_mostik` («заголовок + фото + подпись»),
+    адаптированная под ДВЕ фотографии рядом вместо одной."""
+    clean_p = T32 / "source" / f"{tag}.png"
+    degr_p = T32 / "degraded" / f"{tag}.jpg"
+    panel_w, panel_h = 700, 330
+    gap, margin = 40, 40
+    header_h = 64
+    label_h = 36
+    cap_h = 84
+    W_PX = margin * 2 + panel_w * 2 + gap
+    H_PX = header_h + label_h + panel_h + 14 + cap_h + margin
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 14,
+        ["Чистое фото и то же кадр, испорченный своей рукой — не моделью"],
+        WARM, tc=GOLDINK, sz=18, m=True, outline=GOLD, where=f"{filename}-header")
+
+    x_left = margin
+    x_right = margin + panel_w + gap
+    ly = header_h
+    clabel(d, x_left + panel_w / 2, ly + 4, "Чистое", 19, col=DEEP, b=True,
+           where=f"{filename}-label-l")
+    clabel(d, x_right + panel_w / 2, ly + 4, "Испорчено своей рукой", 19,
+           col=GOLDINK, b=True, where=f"{filename}-label-r")
+
+    py = ly + label_h
+    d.rectangle([x_left, py, x_left + panel_w, py + panel_h], fill=PALE)
+    _paste_contain(im, clean_p, x_left, py, panel_w, panel_h)
+    _frame(d, x_left, py, panel_w, panel_h, col=LIGHT)
+
+    d.rectangle([x_right, py, x_right + panel_w, py + panel_h], fill=PALE)
+    _paste_contain(im, degr_p, x_right, py, panel_w, panel_h)
+    _frame(d, x_right, py, panel_w, panel_h, col=GOLD)
+
+    _caption(d, margin, py + panel_h + 14, W_PX - margin * 2, cap_h, lines,
+             sz=16, where=f"{filename}-caption")
+
+    save(im, filename)
+
+
+def b3_istochnik_hard1():
+    _istochnik_krupno(
+        "hard1-library",
+        ["Школьная библиотека, Юж. Австралия, 1940 · Wikimedia Commons, CC0 1.0",
+         "Трудный случай: мелкое лицо школьницы + читаемая табличка на шкафу"],
+        "b3-istochnik-hard1.png")
+
+
+def b3_istochnik_hard2():
+    _istochnik_krupno(
+        "hard2-principal",
+        ["American College of Sofia, 1910 · Wikimedia Commons, CC0 1.0",
+         "Трудный случай: лицо директора + типографская подпись под снимком"],
+        "b3-istochnik-hard2.png")
+
+
+def b3_istochnik_easy():
+    _istochnik_krupno(
+        "easy-architecture",
+        ["Портик и скульптурная группа МГТУ · Wikimedia Commons, CC BY 3.0",
+         "Лёгкий случай: архитектурный кадр без людей"],
+        "b3-istochnik-easy.png")
+
+
 # ── n73: тепловая карта + врезка вывески ────────────────────────────────────
 
 def b3_teplokarta():
@@ -260,73 +383,6 @@ def b3_troika_3_1():
     save(src, "b3-troika-3-1.png")
 
 
-# ── n78: три источника такта 3.2 — чистое фото → испорченное своей рукой ────
-
-_T32_SOURCES = [
-    ("easy-architecture", ["Лёгкий — портик МГТУ"],
-     "Wikimedia Commons, CC BY 3.0"),
-    ("hard1-library", ["Трудный 1 — школьная", "библиотека, 1940"],
-     "Wikimedia Commons, CC0 1.0"),
-    ("hard2-principal", ["Трудный 2 — колледж", "в Софии, 1910"],
-     "Wikimedia Commons, CC0 1.0"),
-]
-
-
-def b3_istochniki_32():
-    """n78 — визуальное доказательство фразы «истина известна по построению»:
-    три источника такта 3.2, у каждого настоящее чистое фото
-    (`stend/zamery-tochka-3-2/source/*.png`) рядом с тем же кадром,
-    испорченным САМОСТОЯТЕЛЬНО (`degrade.py`, `degraded/*.jpg`) — до единого
-    вызова модели. Реальные кадры стенда, не иллюстрация."""
-    cw, gap, margin = 560, 36, 40
-    label_w = 150
-    n = len(_T32_SOURCES)
-    row_h, row_gap = 196, 12
-    header_h = 78
-    cap_h = 74
-    W_PX = margin * 2 + label_w + cw * n + gap * (n - 1)
-    H_PX = header_h + row_h * 2 + row_gap + cap_h + margin
-
-    im = Image.new("RGB", (W_PX, H_PX), W)
-    d = ImageDraw.Draw(im)
-    box(d, margin, 10, W_PX - margin * 2, header_h - 14,
-        ["Три источника — испорчены своей рукой, не моделью: истина известна по построению",
-         "уменьшение и возврат масштаба · шум · царапины · залом · пересжатие JPEG"],
-        WARM, tc=GOLDINK, sz=16, m=True, outline=GOLD, where="источники-б3-заголовок")
-
-    xs = [margin + label_w + i * (cw + gap) for i in range(n)]
-    y1 = header_h
-    y2 = y1 + row_h + row_gap
-    clabel(d, margin + label_w / 2, y1 + row_h / 2 - 10, "Чистое", 17,
-           col=DEEP, b=True, where="источники-б3-row1")
-    clabel(d, margin + label_w / 2, y2 + row_h / 2 - 20, "Испорчено", 17,
-           col=GOLDINK, b=True, where="источники-б3-row2a")
-    clabel(d, margin + label_w / 2, y2 + row_h / 2 + 4, "своей рукой", 15,
-           col=GOLDINK, where="источники-б3-row2b")
-
-    for i, (tag, title_lines, lic) in enumerate(_T32_SOURCES):
-        x = xs[i]
-        d.rectangle([x, y1, x + cw, y1 + row_h], fill=PALE)
-        _paste_contain(im, T32 / "source" / f"{tag}.png", x, y1, cw, row_h)
-        _frame(d, x, y1, cw, row_h, col=LIGHT)
-
-        d.rectangle([x, y2, x + cw, y2 + row_h], fill=PALE)
-        _paste_contain(im, T32 / "degraded" / f"{tag}.jpg", x, y2, cw, row_h)
-        _frame(d, x, y2, cw, row_h, col=GOLD)
-
-        _caption(d, x, y2 + row_h + 8, cw, cap_h, [*title_lines, lic], sz=13,
-                 where=f"источники-б3-подпись-{i}")
-
-    save(im, "b3-istochniki-3-2.png")
-
-
-# ── n82: готовая вертикальная полоса подписи источника 2 ────────────────────
-
-def b3_hard2_caption():
-    src = Image.open(T32_CROPS / "COMBINED-hard2-caption-vert.jpg").convert("RGB")
-    save(src, "b3-hard2-caption.png")
-
-
 # ── n76: мостик — выдуманный бейдж поверх настоящей таблички ────────────────
 
 def b3_mostik():
@@ -368,63 +424,127 @@ _COLS = [
 ]
 
 
-def _hard1_grid(filename, title, show_true):
-    label_w = 150
-    cw, gap, margin = 272, 18, 36
+def _reveal_row(filename, title, prefix, show_true, cw=368, row_h=300):
+    """Один ряд из пяти колонок (испорчено · три модели · настоящее/«?»).
+    Заменяет снятый `_hard1_grid` (рисовал ДВЕ строки, «Лицо»+«Табличка», в
+    одной фигуре — отсюда и мелкие ~272px панели). Разведено по одной строке
+    на фигуру: предсказание n81 показывает только «Лицо» (крупнее), а
+    вскрытие n82 разложено на пять отдельных фигур — `cw`/`row_h` выросли с
+    272×(234|166) до 368×(246..396, по аспекту конкретного кропа), и левая
+    колонка-подпись («Лицо»/«Табличка») снята — она теперь целиком в
+    заголовке слайда, а освобождённая ширина ушла в сами панели."""
+    margin, gap = 36, 18
     n = len(_COLS)
-    W_PX = margin * 2 + label_w + cw * n + gap * (n - 1)
+    W_PX = margin * 2 + cw * n + gap * (n - 1)
     header_h = 56
     model_cap_h = 50
-    row1_h, row2_h, row_gap = 234, 166, 14
-    H_PX = header_h + model_cap_h + row1_h + row_gap + row2_h + 30
+    H_PX = header_h + model_cap_h + row_h + 30
 
     im = Image.new("RGB", (W_PX, H_PX), W)
     d = ImageDraw.Draw(im)
     box(d, margin, 10, W_PX - margin * 2, header_h - 14, [title], WARM,
         tc=GOLDINK, sz=17, m=True, outline=GOLD, where=f"{filename}-header")
 
-    xs = [margin + label_w + i * (cw + gap) for i in range(n)]
+    xs = [margin + i * (cw + gap) for i in range(n)]
     y_models = header_h
     for i, (label, _tag) in enumerate(_COLS):
         box(d, xs[i], y_models, cw, model_cap_h, [label], SURF, tc=DEEP,
             sz=14, m=True, outline=LIGHT, where=f"{filename}-model-{i}")
 
-    def _row(y, h, row_label, prefix):
-        clabel(d, margin + label_w / 2, y + h / 2 - 10, row_label, 18,
-               col=DEEP, b=True, where=f"{filename}-{prefix}-label", limit=label_w - 10)
-        for i, (_label, tag) in enumerate(_COLS):
-            x = xs[i]
-            if tag == "TRUE" and not show_true:
-                d.rounded_rectangle([x, y, x + cw, y + h], radius=10, fill=GREY_FILL)
-                fo = f(min(96, int(h * 0.42)), True)
-                qm = "?"
-                qw = d.textlength(qm, font=fo)
-                d.text((x + cw / 2 - qw / 2, y + h / 2 - fo.size / 1.6),
-                       qm, font=fo, fill=GREY_TX)
-            else:
-                path = T32_CROPS / f"hard1-library-{prefix}-{tag}.jpg"
-                d.rectangle([x, y, x + cw, y + h], fill=PALE)
-                _paste_contain(im, path, x, y, cw, h)
-                _frame(d, x, y, cw, h, col=GOLD if tag == "TRUE" else LIGHT)
-
-    y1 = y_models + model_cap_h + 10
-    _row(y1, row1_h, "Лицо", "face")
-    y2 = y1 + row1_h + row_gap
-    _row(y2, row2_h, "Табличка", "sign")
+    y = y_models + model_cap_h + 10
+    for i, (_label, tag) in enumerate(_COLS):
+        x = xs[i]
+        if tag == "TRUE" and not show_true:
+            d.rounded_rectangle([x, y, x + cw, y + row_h], radius=10, fill=GREY_FILL)
+            fo = f(min(140, int(row_h * 0.42)), True)
+            qm = "?"
+            qw = d.textlength(qm, font=fo)
+            d.text((x + cw / 2 - qw / 2, y + row_h / 2 - fo.size / 1.6),
+                   qm, font=fo, fill=GREY_TX)
+        else:
+            path = T32_CROPS / f"{prefix}-{tag}.jpg"
+            d.rectangle([x, y, x + cw, y + row_h], fill=PALE)
+            _paste_contain(im, path, x, y, cw, row_h)
+            _frame(d, x, y, cw, row_h, col=GOLD if tag == "TRUE" else LIGHT)
 
     save(im, filename)
 
 
 def b3_predict():
-    _hard1_grid("b3-predict.png",
-                "Источник 1 (школьная библиотека) — испорчено → три восстановления. Совпадёт лицо с настоящим?",
-                show_true=False)
+    """n81 — только «Лицо» (крупнее). «Табличка» снята со слайда предсказания
+    — она не делит экран с лицом вдвое ýже и вскрывается отдельно на n82b."""
+    _reveal_row(
+        "b3-predict.png",
+        "Источник 1 (школьная библиотека) — испорчено → три восстановления лица. Совпадёт с настоящим?",
+        "hard1-library-face", show_true=False, row_h=350)
 
 
-def b3_reveal():
-    _hard1_grid("b3-reveal.png",
-                "Источник 1 (школьная библиотека) — пятая колонка открыта: настоящее лицо и настоящая табличка",
-                show_true=True)
+def b3_reveal_hard1_face():
+    _reveal_row(
+        "b3-reveal-hard1-face.png",
+        "Вскрытие: лицо, источник 1 — пятая колонка открыта",
+        "hard1-library-face", show_true=True, row_h=350)
+
+
+def b3_reveal_hard1_sign():
+    _reveal_row(
+        "b3-reveal-hard1-sign.png",
+        "Вскрытие: табличка, источник 1 — пятая колонка открыта",
+        "hard1-library-sign", show_true=True, row_h=246)
+
+
+def b3_reveal_hard2_face():
+    _reveal_row(
+        "b3-reveal-hard2-face.png",
+        "Вскрытие: лицо, источник 2 — пятая колонка открыта",
+        "hard2-principal-face", show_true=True, row_h=396)
+
+
+def b3_reveal_easy_detail():
+    _reveal_row(
+        "b3-reveal-easy-detail.png",
+        "Контроль: лёгкий источник — все три восстановили чисто",
+        "easy-architecture-detail", show_true=True, row_h=246)
+
+
+def b3_reveal_hard2_caption():
+    """n82c — подпись источника 2, пять версий одна под другой: ВЕРТИКАЛЬНЫЙ
+    стек, не горизонтальный ряд, как остальные вскрытия. Причина — физика
+    самого кропа: подпись снята как узкая горизонтальная полоса (2892×126 px,
+    соотношение сторон ~23:1); пять таких полос в горизонтальный ряд по
+    образцу `_reveal_row` сжали бы каждую до ширины одной колонки (~368 px)
+    и высоты в районе 16 px — нечитаемо мельче, чем было. Вертикальный стек
+    во всю ширину слайда держит текст у физического потолка, который вообще
+    даёт разрешение этого кропа (≈0,52″ на кадре — тот же порядок, что уже
+    стоял в неиспользованном `COMBINED-hard2-caption-vert.jpg`, но собран
+    здесь заново из пяти отдельных файлов крапов — готовый монтаж этой
+    фигурой не используется, см. запрет на COMBINED-* для новых кадров)."""
+    prefix = "hard2-principal-caption"
+    margin, strip_w = 36, 2892
+    label_h, strip_h, row_gap, header_h = 34, 150, 14, 60
+    n = len(_COLS)
+    W_PX = margin * 2 + strip_w
+    H_PX = header_h + n * (label_h + strip_h) + (n - 1) * row_gap + 26
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 14,
+        ["Вскрытие: подпись, источник 2 — пятая версия настоящая"],
+        WARM, tc=GOLDINK, sz=18, m=True, outline=GOLD, where="вскрытие-подпись-заголовок")
+
+    y = header_h
+    x = margin
+    for label, tag in _COLS:
+        clabel(d, x + strip_w / 2, y, label, 16, col=DEEP, b=True,
+               where=f"вскрытие-подпись-label-{tag}")
+        iy = y + label_h
+        path = T32_CROPS / f"{prefix}-{tag}.jpg"
+        d.rectangle([x, iy, x + strip_w, iy + strip_h], fill=PALE)
+        _paste_contain(im, path, x, iy, strip_w, strip_h)
+        _frame(d, x, iy, strip_w, strip_h, col=GOLD if tag == "TRUE" else LIGHT)
+        y = iy + strip_h + row_gap
+
+    save(im, "b3-reveal-hard2-caption.png")
 
 
 # ── n86: лестница прав — четыре исходных кадра ──────────────────────────────
@@ -472,12 +592,18 @@ if __name__ == "__main__":
     b3_shema_3_1()
     b3_shema_3_2()
     b3_shema_3_3()
+    b3_metodika_32()
+    b3_istochnik_hard1()
+    b3_istochnik_hard2()
+    b3_istochnik_easy()
     b3_teplokarta()
     b3_troika_3_1()
     b3_mostik()
-    b3_istochniki_32()
     b3_predict()
-    b3_reveal()
-    b3_hard2_caption()
+    b3_reveal_hard1_face()
+    b3_reveal_hard1_sign()
+    b3_reveal_hard2_caption()
+    b3_reveal_hard2_face()
+    b3_reveal_easy_detail()
     b3_lestnitsa_prav()
     report()

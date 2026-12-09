@@ -1083,6 +1083,23 @@ def divider_badge(sl, number, *, cx=1.02, cy=1.62, r=0.38):
              color=DEEP, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, rich=False)
 
 
+def tact_badge(sl, text, *, cx=1.3, cy=1.3, r=0.26):
+    """Маленький тиловый ярлык тактового титула (issue #361, fable-roast
+    PLAN.md §4) — лёгче `divider_badge`: другой размер и цвет (тил, не
+    золото), чтобы не читаться как значок уровня раздела, который зарезервирован
+    за `divider_badge` (см. его докстринг). `text` — произвольная строка
+    («3.3»), не счётчик по порядку слайда: такт внутри блока не пересчитывается
+    автоматически при перенумеровке курса."""
+    circ = sl.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - r), Inches(cy - r),
+                               Inches(2 * r), Inches(2 * r))
+    circ.fill.solid()
+    circ.fill.fore_color.rgb = TEAL
+    circ.line.fill.background()
+    _no_shadow(circ)
+    text_box(sl, cx - r, cy - r, 2 * r, 2 * r, text, size=15, bold=True,
+             color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, rich=False)
+
+
 def tag_plate(sl, x, y, text, *, w=6.2, stroke=GOLD, color=GOLD, size=11.5):
     """Плашка-ярлык дивайдера («1 кейс · 2 слоя провала · 5 форм обхода»).
 

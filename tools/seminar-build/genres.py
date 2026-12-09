@@ -201,6 +201,78 @@ def g_case_divider(sl, sid, title, blocks, pattern, assertion=""):
     K.slide_number_mark(sl, D.slide_number(sid), on_dark=True)
 
 
+# Текст маленького тилового значка тактового титула, ПО ID СЛАЙДА — не по
+# позиции в деке (см. докстринг `g_tact_divider`: такт внутри блока правит
+# человек, не счётчик). Дописывается в ТОМ ЖЕ круге, где заводится новый
+# тактовый титул (issue #361 §4 плана называет шесть мест — n22a/n29a/
+# n49a/n56a/n76a/n84a; здесь заведён первый).
+TACT_LABELS = {
+    "n84a": "3.3",
+}
+
+
+def g_tact_divider(sl, sid, title, blocks, pattern, assertion=""):
+    """Тактовый титул — лёгче дивайдера кейса (`g_case_divider`): без
+    номерного значка уровня раздела (`K.divider_badge` — зарезервирован,
+    см. его докстринг), без дорожки кейсов занятия, вдвое тише по кеглю.
+    Решение и форма — fable-roast `PLAN.md` §4 (issue #361): лёгкий титул
+    перед сценой каждого такта, кроме первого в блоке (тому дверь уже
+    открывает дивайдер блока). Термин такта крупно (ровно H1 сцены такта,
+    без переформулировки) + одна строка отличия от предыдущего такта,
+    курсивом, тише — источник строки это цитата существующего текста
+    деки (мостик/дивайдер блока), не новая формулировка с нуля.
+
+    Маленький тиловый кружок (`K.tact_badge`) несёт текст такта («3.3»)
+    статично — не счётчик по позиции слайда: при перенумеровке курса такт
+    внутри блока не плывёт автоматически, его правит человек в том же
+    круге, где меняется состав блока.
+
+    Первый прецедент — n84a (такт 3.3, Блок 3). План называет этот титул
+    одной навигационной формой на ВСЕ шесть мест блока (issue #361 §4,
+    п.4: «одинаковость шести титулов между собой — осознанная
+    навигационная форма») — следующие сессии переиспользуют этот же
+    `visual.pattern: tact_divider_quiet`, не заводят своё имя приёма."""
+    K.divider_bg(sl)
+    extra_parts = []
+    title_key = K.plain(title).lower().strip(" «».")
+    for kind, b in blocks:
+        if kind != "quote":
+            continue
+        for ln in b:
+            plain_ln = K.plain(ln).strip()
+            if not plain_ln:
+                continue
+            if plain_ln.lower().strip(" «».") == title_key:
+                continue
+            extra_parts.append(plain_ln)
+    extra = " ".join(extra_parts) if extra_parts else None
+    if extra:
+        m = ITALIC_LINE.match(extra)
+        if m:
+            extra = m.group(1).strip()
+    unseen(sid, pattern, blocks, {"quote"},
+           "на тактовом титуле рисуются только термин такта и строка отличия")
+
+    tw = 9.4
+    title_size = K.scaled(21, "head")
+    extra_size = K.scaled(13, "caption")
+    th = M.text_h(K.plain(title), title_size, tw, spacing=1.15, bold=True)
+    eh = (M.text_h(extra, extra_size, tw, spacing=1.3) + 0.2) if extra else 0.0
+    total = th + eh
+    y = 1.35 + max((4.5 - total) / 2, 0.0)
+    x = 1.68
+
+    K.tact_badge(sl, TACT_LABELS.get(sid, ""), cx=1.3, cy=y + th / 2)
+    K.text_box(sl, x, y, tw, th, title, size=title_size, bold=True, color=K.WHITE,
+               spacing=1.15)
+    y += th + 0.18
+    if extra:
+        K.text_box(sl, x, y, tw, eh, extra, size=extra_size, italic=True,
+                   color=K.ON_DARK_MUTE, spacing=1.3, rich=False)
+
+    K.slide_number_mark(sl, D.slide_number(sid), on_dark=True)
+
+
 def _cover_bg(sl, sid, title, *, tw, size, align=None):
     """Общее у обеих обложек: градиент DEEP→MID→LIGHT, заголовок, золотая
     полоса и hero-схема во всю ширину снизу, если она объявлена. Различие
@@ -538,6 +610,7 @@ def g_base_edge(sl, sid, title, blocks, pattern, assertion=""):
 GENRES = {
     "divider": g_divider,
     "case_divider": g_case_divider,
+    "tact_divider": g_tact_divider,
     "cover": g_cover,
     "cover_centered": g_cover_centered,
     "question": g_question,

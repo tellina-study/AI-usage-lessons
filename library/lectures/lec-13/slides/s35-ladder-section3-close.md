@@ -10,7 +10,7 @@ chapter_ref: "§3.8 — закрытие раздела 3"
 failure_bucket: strict_in
 blocks:
   - {label: "Случаев с числом в разделе 3", value: "10"}
-  - {label: "Из них эффект без базы", value: "3 из 10", key: true}
+  - {label: "Из них эффект без базы", value: "2 из 10", key: true}
 scheme:
   kind: lestnitsa
   direction: "вниз"

@@ -14,7 +14,7 @@ This is part 3 of the Lecture 13 speech, slides s31–s47 (18 sections), plus th
 
 ---
 
-## s31 — Cruise: the event · 2 min
+## s31 — Cruise: the event · 5.3 min
 
 The Cruise GM exit is the main case of section three, and we'll work through it in two slides: first the event itself, then its price. This isn't a "centerpiece case" more important than the others — the analysis is just longer than its two neighbors.
 
@@ -68,7 +68,7 @@ Survivor pattern versus Cruise pattern: Waymo does crawl-walk-run, Cruise did ra
 
 ---
 
-## s33 — Uber Tempe 2018: 5.6 seconds · 2.5 min
+## s33 — Uber Tempe 2018: 5.6 seconds · 9.2 min
 
 [quietly, seriously]
 
@@ -106,7 +106,7 @@ This case became the foundation for the NHTSA Standing General Order on Crash Re
 
 ---
 
-## s34 — Tesla Autopilot NHTSA · 2.5 min
+## s34 — Tesla Autopilot NHTSA · 3.3 min
 
 Tesla Autopilot — the largest-scale safety story in AVs. By October 2025 — in the NHTSA database, **sixty-five reports, fifty-four confirmed fatalities**.
 
@@ -128,7 +128,7 @@ The human baseline, if it gets quoted alongside, is about **one point three deat
 
 ---
 
-## s35 — Closing section 3: cumulative map · 1.5 min
+## s35 — Closing section 3: cumulative map · 3.7 min
 
 Closing out section three with a cumulative map. Three levels filled in: warehouse — fleet a million, highway — more than twenty Aurora trucks, city robotaxi — **three thousand seven hundred ninety-one** Waymo vehicles. The fourth level, the last mile, I'm marking separately, not as a continuation of the ladder: it's a narrow niche by design, sidewalk and air with different failure physics.
 
@@ -152,7 +152,7 @@ The topmost step. The cost of error — twelve percent of world trade. Here AI i
 
 ---
 
-## s37 — Grounding: how exceptions were handled classically · 1.5 min
+## s37 — Grounding: how exceptions were handled classically · 1.6 min
 
 Before we look at the Houthis, Ever Given, and COVID — let's work through the stage itself: what happens when an event falls outside anything any model was trained on.
 
@@ -168,7 +168,7 @@ The stage's decision — reroute, hold, escalate. Clearly not ML. The environmen
 
 ---
 
-## s38 — The Houthis in the Red Sea · 3 min
+## s38 — The Houthis in the Red Sea · 4.2 min
 
 The Houthis in the Red Sea — the canonical black swan for 2020s logistics.
 
@@ -198,7 +198,7 @@ We have worked through the numbers and their baselines. Now let us look at how t
 
 ---
 
-## s38a — Map of container-ship transits · 1.5 min
+## s38a — Map of container-ship transits · 4.5 min
 
 Before you is a map from the rapid assessment of the United Nations Conference on Trade and Development, February 2024. The traffic picture was built for it by Marine Benchmark from ship identification data: every large vessel continuously transmits its coordinates, course and speed, receivers ashore and on satellites collect that stream, and from it a track forms on the map. One class of ship is counted here — container ships of thirteen thousand five hundred twenty-foot-equivalent units and above. These are the largest liner vessels, the very ones that carry Asia to Europe.
 
@@ -256,7 +256,7 @@ What saved the day — human exception teams, manual rerouting, scenario plannin
 
 ---
 
-## s41 — Trucker shortage: a structural problem · 1.5 min
+## s41 — Trucker shortage: a structural problem · 2.9 min
 
 The same number we've already heard today — **seventy-eight thousand** drivers of shortage in 2022 — serves a different purpose here: examining the real causes of the shortage.
 
@@ -362,7 +362,7 @@ These seven questions complement the seven-criteria framework: the criteria tell
 
 ---
 
-## s46 — The throughline count · 1.5 min
+## s46 — The throughline count · 2.9 min
 
 The fifth and final section — let's count one more number together.
 
@@ -380,7 +380,7 @@ Next to this count — the one that opened the lecture: three parks, a fifty-tho
 
 ---
 
-## s47 — Closing: three pictures, the answer by name + bridge to Lecture 14 · 1.5 min
+## s47 — Closing: three pictures, the answer by name + bridge to Lecture 14 · 1.6 min
 
 [shift to a closing tone]
 

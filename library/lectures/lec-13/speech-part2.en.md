@@ -14,7 +14,7 @@ This is part 2 of the Lecture 13 speech, slides s17–s30a (17 sections). Back �
 
 ---
 
-## s17 — Mobileye + KamAZ · 2 min
+## s17 — Mobileye + KamAZ · 4 min
 
 Alongside Aurora — two other highway programs.
 
@@ -88,7 +88,7 @@ Remember these four traits — this is the survivor pattern, the sole carrier of
 
 ---
 
-## s21 — Trucker shortage false framing · 2 min
+## s21 — Trucker shortage false framing · 4.7 min
 
 You'll often hear the argument: "driverless trucks will solve the trucker shortage." The framing is false — but I am going to catch you out on it right now, because the most obvious way of refuting it does not work.
 
@@ -116,7 +116,7 @@ What does work against the shortage: visa policy, training subsidies, truck park
 
 ---
 
-## s22 — Starsky Robotics: a first-person failure analysis · 1.5 min
+## s22 — Starsky Robotics: a first-person failure analysis · 1.8 min
 
 Before we move to the city — one quote.
 
@@ -138,7 +138,7 @@ When you read optimistic forecasts about autonomous driving — come back to thi
 
 ---
 
-## s23 — Closing section 2: cumulative map · 1.5 min
+## s23 — Closing section 2: cumulative map · 3.7 min
 
 Closing out section two with a cumulative map. Level one closed at the last closing, fleet — a million. Level two closes now: the semi-structured highway, fleet — more than **twenty** Aurora trucks against its own target of two hundred by year-end. The target was missed: the same shareholder letter that announced twenty moved the two-hundred mark to the end of February 2027 — a slip of about six weeks, announced two months before its own deadline. A fifty-thousandfold difference from level one.
 
@@ -164,7 +164,7 @@ Another step up. Pedestrians, cyclists, emergence. The cost of error — a pedes
 
 ---
 
-## s25 — Waymo survivor · 3 min
+## s25 — Waymo survivor · 4.2 min
 
 Before we look at Waymo itself — classical taxi and delivery dispatching. **Zone dispatch**: a taxi fleet distributes vehicles by zone, a dispatcher assigns the nearest one. **Fixed-route vans**: schedules and fixed stops — predictability instead of flexibility. **Courier networks**: a dispatcher plus radio. All three are not AI, just operational logistics. This is the classical foundation on which Waymo builds its stack.
 
@@ -222,7 +222,7 @@ The lesson. Always demand unit economics per vehicle. "Total revenue growth" is 
 
 ---
 
-## s28 — Tesla Robotaxi Austin · 2 min
+## s28 — Tesla Robotaxi Austin · 6 min
 
 Tesla Robotaxi — Elon Musk's philosophical bet on a vision-only stack, without lidar and without an HD map.
 
@@ -248,7 +248,7 @@ And the excuse "the sample is too small" will have to be set aside as well: mill
 
 ---
 
-## s28a — Four different miles · 1.5 min
+## s28a — Four different miles · 4.4 min
 
 Tesla publishes mileage cumulatively, once a quarter. **Six hundred ten thousand** at the end of 2025, **one million seven hundred thousand** at the end of March 2026, more than **two million four hundred thousand** at the end of June, almost **two million** at the end of September.
 
@@ -274,7 +274,7 @@ Tesla may turn out to be right in the long run. But for today the statistical ev
 
 ---
 
-## s29 — Level 4: Starship — the last mile on the sidewalk · 1.8 min
+## s29 — Level 4: Starship — the last mile on the sidewalk · 3.7 min
 
 Level four of the environment ladder — the last mile. The sidewalk instead of the roadway. I'm giving it its own grounding: the sidewalk and the air have different failure physics.
 
@@ -296,7 +296,7 @@ The stack is poorer than an urban robotaxi's, the environment forgives more, fai
 
 ---
 
-## s29a — Starship: the fleet, delivery economics and the exit from US campuses · 2 min
+## s29a — Starship: the fleet, delivery economics and the exit from US campuses · 5.7 min
 
 The same robot without lidar — now in numbers.
 
@@ -322,7 +322,7 @@ And an honest measure of our own knowledge. Alongside, in the same niche, **Coco
 
 ---
 
-## s30 — Level 4: Zipline — the last mile in the air · 1.5 min
+## s30 — Level 4: Zipline — the last mile in the air · 5.8 min
 
 Level four is built differently in the air. Zipline is the most impressive last-mile story, but the environment and the regulator here are quite different from Starship's.
 
@@ -348,7 +348,7 @@ So let us state it precisely. Urban drone delivery in a dense American city had 
 
 ---
 
-## s30a — The Yandex Rover: the minimum sensor suite was written by Decree No. 1247 · 2.5 min
+## s30a — The Yandex Rover: the minimum sensor suite was written by Decree No. 1247 · 4.9 min
 
 The third last-mile case puts the same axis at a new angle. This is the rare case where the technical configuration was set by the state itself.
 

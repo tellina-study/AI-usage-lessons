@@ -2,7 +2,7 @@
 lecture: 13
 title: "AI in Logistics and Transportation"
 module: 3
-duration_min: 90
+duration_min: 161.3
 audience: "3rd-year engineering students (general, not domain specialists)"
 status: draft
 version: 2
@@ -14,7 +14,7 @@ type: speech
 length_words_target: ~6.8k (matches RU visible body)
 derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, chapter-part4.md, chapter-part5.md, deck.yaml, slides/*]
 keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Aurora, Q3 2026 / 3,791 Waymo, NHTSA May 2026) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
-pacing_target: "97.8 minutes by summing the `· N min` labels across 52 speech sections (the former 88.3 was counted over 48 slides; the 2026-12-08 round added s29a, s30a, s38a and s12a — the last at 2.5 min). Fitting the 90-minute slot (Lecture 7 precedent) is NOT confirmed. Independent measurement 2026-12-08: 14,551 words of spoken text against a 95.3-min sum = 152.7 words/min versus the course norm of 95–110; with the s12a section that is ≈15,055 words over 97.8 min. A comfortable 97.8 minutes holds 9,291–10,758 words, i.e. an overrun of 1.40–1.62×. The decision to cut content rests with the course owner; nothing was cut in this round. presentation-designer's cut-order is cancelled (measured on the RU text; EN delivery pace may differ)"
+pacing_target: "161.3 minutes — the sum of the `· N min` labels across the 52 speech sections, recounted on 2026-12-09 against the actual volume of the speech. Course owner decision: the slot was widened, the content was kept whole down to the word, and presentation-designer cut-order stays cancelled. The count comes from `rendered/pace13.py`, whose definition of a spoken word is pinned by a self-test. These labels mirror the RU ones under the course bilingual parity rule, and they were measured on the RU text: 14 153 spoken words, 87.7 words/min, 0 of 52 sections above the hard per-fragment ceiling of 95 words/min (`.claude/agents/speech-writer.md`). THE ENGLISH TEXT IS NOT MEASURED AGAINST ITS OWN VOLUME. The same material runs 17 183 spoken words in English — 21% longer in tokens. Against these mirrored labels English delivery comes out at 106.5 words/min overall, and 34 of the 52 sections break the 95 ceiling, the densest of them s29 at 123.0. English needs 183.1 minutes for its own volume, and 189.6 once every label is also held at the RU floor (a label never shortens). Budget an English delivery from those figures. The course target band of 70–80 words/min would demand more still."
 strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
 bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
 slides_covered: [s01..s12, s12a, s13..s28, s28a, s29, s29a, s30, s30a, s31..s38, s38a, s39..s47]  # all 52 deck slides covered
@@ -25,7 +25,7 @@ part_files: [speech.en.md, speech-part2.en.md, speech-part3.en.md]
 
 # Lecture 13. AI in Logistics and Transportation — Lecturer's Speech
 
-**Duration:** 97.8 minutes by summing the section labels (52 slides) — target slot 90 minutes (Lecture 7 precedent). The slot is already exceeded on the label sum alone, and by the spoken-pace measurement the overrun is 1.40–1.62× (see `pacing_target`). The decision to cut rests with the course owner.
+**Duration:** 161.3 minutes by summing the section labels (52 slides). The labels were recounted on 2026-12-09 from the hard ceiling of 95 words/min per fragment, measured on the RU text: 14 153 spoken words, 87.7 words/min, no section above the ceiling. The former 90-minute slot (Lecture 7 precedent) no longer applies — the course owner widened the slot to fit the actual volume of the speech, and the content was kept whole. These labels mirror the RU ones under the bilingual parity rule, while the English text itself carries 17 183 spoken words and runs 106.5 words/min against them; read `pacing_target` before delivering in English.
 **Slides:** 52 (41 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
 **Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (52 files).
 
@@ -41,7 +41,7 @@ The speech is split into three parts at section boundaries — the 600-line-per-
 | 2 | [`speech-part2.en.md`](speech-part2.en.md) | s17–s30a | 17 |
 | 3 | [`speech-part3.en.md`](speech-part3.en.md) | s31–s47 | 18 |
 
-The frontmatter, the lecturer's preparation and the label sum (97.8 min across 52 sections) describe the whole speech and stay in this part. The "After the Lecture (for the lecturer)" section closes part 3.
+The frontmatter, the lecturer's preparation and the label sum (161.3 min across 52 sections) describe the whole speech and stay in this part. The "After the Lecture (for the lecturer)" section closes part 3.
 
 ---
 
@@ -75,7 +75,7 @@ Projector. Presentation in presenter mode. Bottle of water. Phone on silent.
 
 ---
 
-## s01 — Hook · Three pictures side by side · 3 min
+## s01 — Hook · Three pictures side by side · 4.1 min
 
 Hello. Before we say the first word about AI in logistics — look here.
 
@@ -123,7 +123,7 @@ Before we look at companies — we'll work through the grounding: how each stage
 
 ---
 
-## s03 — Lecture route · 1 min
+## s03 — Lecture route · 1.4 min
 
 The route — five sections, each with its own grounding before the examples and a cumulative map at the close.
 
@@ -233,7 +233,7 @@ The main risk is capital intensity: tens of millions per center, small retailers
 
 ---
 
-## s09 — Amazon Robotics · 2 min
+## s09 — Amazon Robotics · 3.7 min
 
 Amazon chose a different strategy — not buying from a vendor, but building in-house. In June 2025, Amazon announced it had surpassed **one million robots** in its own network. That's the first number from today's triple.
 
@@ -267,7 +267,7 @@ And here's the first failure bucket of level one. Unions in the UK and the US in
 
 ---
 
-## s11 — Port automation · 2 min
+## s11 — Port automation · 2.3 min
 
 Port automation is the next category. Fully automated terminals exist: Maasvlakte II in Rotterdam, Long Beach LBCT, Yangshan in Shanghai. Vendors — ABB, Konecranes, ZPMC, with the latter holding about seventy percent of the STS-crane market.
 
@@ -283,7 +283,7 @@ This is an important lesson: technological readiness doesn't equal adoption. The
 
 ---
 
-## s12 — KONUX rail + boundaries of level 1 · 2 min
+## s12 — KONUX rail + boundaries of level 1 · 2.9 min
 
 Closing out level one. **KONUX** — predictive maintenance of railway switches on Deutsche Bahn. Here we have a rare case: the vendor disclosed which quantities it measures, and I'll name them, because the architecture shows through them. In the crossing (frog) area — acceleration and displacement. Under train load — vertical displacement, continuously; that's how voids and settlement are found. At the point machine and locking — electric current, pressure, vibration and weather. Separately, the wheel's trajectory through the frog is reconstructed. And the alerts are corrected for weather, temperature and train speed — specifically against false positives.
 
@@ -303,7 +303,7 @@ Now, three boundaries of level one.
 
 ---
 
-## s12a — The quarry: robotic overburden haulage at the Izykhsky open-pit mine · 2.5 min
+## s12a — The quarry: robotic overburden haulage at the Izykhsky open-pit mine · 5.2 min
 
 The rails showed a mature learned layer in the section's most regulated environment. Now we move onto still more closed territory — an open-pit mine — and the finding here comes out with the opposite sign.
 
@@ -323,7 +323,7 @@ The conclusion is short. Sixteen years of work produced two working machines —
 
 ---
 
-## s13 — Closing section 1: cumulative map · 1.5 min
+## s13 — Closing section 1: cumulative map · 2.1 min
 
 Closing out section one — we're putting together a short cumulative map. Level one of the environment ladder is closed: the most controlled part of the transport-and-logistics chain, and here AI in 2026 works most maturely. The level's representative — a park of more than **a million** warehouse robots.
 
@@ -339,7 +339,7 @@ Next — section two, the highway, where environment structure is already weaker
 
 ---
 
-## s14 — Section 2 divider · 0.5 min
+## s14 — Section 2 divider · 0.7 min
 
 **Section two of five.** The semi-structured highway.
 
@@ -375,7 +375,7 @@ UPS ORION isn't the only example — FedEx, Maersk, ZIM use the same class of me
 
 ---
 
-## s16 — Aurora Dallas-Houston · 2.5 min
+## s16 — Aurora Dallas-Houston · 10.3 min
 
 Aurora Innovation — the first company in the US to launch a fully driverless commercial freight run on the highway. May 1, 2025. The Dallas-Houston route, about two hundred forty miles of the I-45.
 

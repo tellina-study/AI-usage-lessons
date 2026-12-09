@@ -139,6 +139,7 @@ case_idx:
 genres:
   hero_cover: cover_centered
   case_divider_quote: case_divider
+  takt_titul_tiho: case_divider
   question_with_option_cards: question
   keystone_axis: axis_table
   recap_table: axis_table

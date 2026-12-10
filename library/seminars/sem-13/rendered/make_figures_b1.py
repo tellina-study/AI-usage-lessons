@@ -760,7 +760,7 @@ def b1_plan_kartinkoy():
 
     ws = [col_w(p) for p, *_ in panels]
     CW = pad * (len(panels) + 1) + sum(ws)
-    HH = PH + GAP + CAP_H + ZGAP + ZOOM_H + ZCAP
+    HH = PH + GAP + CAP_H + pad
     im = Image.new("RGB", (CW, HH), W)
     d = ImageDraw.Draw(im)
 
@@ -777,8 +777,20 @@ def b1_plan_kartinkoy():
             sz=20, outline=col, where=f"n33a-подпись-{tag}")
         x += w + pad
 
-    # нижняя полоса: та же утечка — ряд столов целиком и одна табличка крупно
-    zy = PH + GAP + CAP_H + ZGAP
+    save(im, "b1-plan-kartinkoy.png")
+
+
+def b1_plan_utechka():
+    """n33b — кроп утечки крупно: ряд столов целиком и одна табличка при
+    восьмикратном увеличении.
+
+    Была нижней полосой `b1_plan_kartinkoy`. Разведена по двум кадрам в
+    issue #361: на одном кадре вместе с дословной строкой промта и таблицей
+    трёх форм утечки композиция не помещалась в рабочее поле, а сама схема
+    сжималась до 42% ширины — псевдознак на табличке, ради которого кроп и
+    сделан, при таком сжатии перестаёт быть виден."""
+    pad, ZOOM_H, ZCAP = 36, 330, 104
+    CW = 2248
     inner = CW - 2 * pad
     big_w = int(inner * 0.70)
     tw = inner - big_w - 24
@@ -786,18 +798,21 @@ def b1_plan_kartinkoy():
     th = int(272 * th_scale)
     bh_pre = int(208 * big_w / 2250)
     row_h = max(bh_pre, th)
+    HH = pad + row_h + 14 + ZCAP - 20 + pad
+    im = Image.new("RGB", (CW, HH), W)
+    d = ImageDraw.Draw(im)
     bw, bh = _crop_scaled(im, T13P / "utechka-polosa-stolov.png",
-                          (0, 0, 2250, 208), pad, zy + (row_h - bh_pre) // 2,
+                          (0, 0, 2250, 208), pad, pad + (row_h - bh_pre) // 2,
                           big_w / 2250, outline=RED)
     _crop_scaled(im, T13P / "utechka-tablichka-levaya.png", (0, 0, 776, 272),
-                 pad + bw + 24, zy + (row_h - th) // 2, th_scale, outline=RED)
-    box(d, pad, zy + row_h + 14, inner, ZCAP - 20,
+                 pad + bw + 24, pad + (row_h - th) // 2, th_scale, outline=RED)
+    box(d, pad, pad + row_h + 14, inner, ZCAP - 20,
         ["Ряд столов целиком и одна табличка при восьмикратном увеличении: значок нечитаем — "
          "псевдотекст в форме цифры",
          "На прогонах с чистым планом и на двух других прогонах того же варианта табличек нет "
          "ни одной — они появились там, где план пронумерован"],
-        WARM, tc=GOLDINK, sz=19, outline=RED, where="n33a-кроп-утечки")
-    save(im, "b1-plan-kartinkoy.png")
+        WARM, tc=GOLDINK, sz=19, outline=RED, where="n33b-кроп-утечки")
+    save(im, "b1-plan-utechka.png")
 
 
 if __name__ == "__main__":
@@ -815,4 +830,5 @@ if __name__ == "__main__":
     b1_auditoriya_reveal_flash()
     b1_auditoriya_reveal_gpt()
     b1_plan_kartinkoy()
+    b1_plan_utechka()
     report()

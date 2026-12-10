@@ -742,15 +742,13 @@ def b3_priyom_3_1():
     pw, ph = 640, 349
     header_h, label_h, cap_h = 62, 36, 56
     plaque_h = 76
-    zw, zh = 420, 368
 
     W_PX = margin * 2 + pw * 2 + gap
     y_label = header_h
     y_panels = y_label + label_h
     y_cap = y_panels + ph + 8
     y_pl1 = y_cap + cap_h + 16
-    y_row2 = y_pl1 + plaque_h + 20
-    H_PX = y_row2 + zh + margin
+    H_PX = y_pl1 + plaque_h + margin
 
     im = Image.new("RGB", (W_PX, H_PX), W)
     d = ImageDraw.Draw(im)
@@ -786,36 +784,60 @@ def b3_priyom_3_1():
          "Гарантия по построению, не вероятность: вклеивает операция, модели вернули только кусок."],
         WARM, tc=GOLDINK, sz=17, outline=GOLD, where="приём31-гарантия")
 
+    save(im, "b3-priyom-3-1.png")
+
+
+def b3_priyom_3_1_tsena():
+    """n71b — вторая половина того же приёма: его ЦЕНА. Кроп выдумки внутри
+    вырезанного прямоугольника и счёт, на скольких кадрах она появилась.
+
+    Отделено от `b3_priyom_3_1` в issue #361: на одном кадре гарантия и цена
+    не помещались в рабочее поле, схема сжималась до 24% ширины и её
+    собственный текст переставал читаться со сцены. Половины разведены по
+    двум кадрам, обе теперь во всю ширину."""
+    zoom_p = Z2 / "raw" / "crops-v2" / "b-gemini31flash-hard-02-artifact.jpg"
+
+    margin, gap = 40, 28
+    header_h = 62
+    zw, zh = 420, 368
+    W_PX = margin * 2 + 640 * 2 + gap
+    y_row = header_h + 14
+    H_PX = y_row + zh + margin
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 18,
+        ["Чем платит приём: внутри вырезанного куска модель не видит остального кадра"],
+        WARM, tc=GOLDINK, sz=17, m=True, outline=GOLD, where="цена31-заголовок")
+
     zx = margin
-    d.rectangle([zx, y_row2, zx + zw, y_row2 + zh], fill=PALE)
-    _paste_contain(im, zoom_p, zx, y_row2, zw, zh)
-    _frame(d, zx, y_row2, zw, zh, col=RED)
+    d.rectangle([zx, y_row, zx + zw, y_row + zh], fill=PALE)
+    _paste_contain(im, zoom_p, zx, y_row, zw, zh)
+    _frame(d, zx, y_row, zw, zh, col=RED)
 
     tx = zx + zw + gap
     tw = W_PX - margin - tx
-    d.rounded_rectangle([tx, y_row2, tx + tw, y_row2 + zh], radius=12,
+    d.rounded_rectangle([tx, y_row, tx + tw, y_row + zh], radius=12,
                         fill=SURF, outline=RED, width=3)
-    clabel(d, tx + tw / 2, y_row2 + 22, "Цена приёма", 20, col=RED, b=True,
-           where="приём31-цена-заголовок", limit=tw - 40)
+    clabel(d, tx + tw / 2, y_row + 22, "Цена приёма", 20, col=RED, b=True,
+           where="цена31-заголовок-врезки", limit=tw - 40)
     lines = [
-        "Внутри вырезанного куска модель осталась без",
-        "остального кадра — и дорисовала в нём второго",
-        "человека и доску «Q3 Project Goals» с читаемым",
-        "текстом. Ни того, ни другого в снимке не было.",
+        "Внутри вырезанного куска модель осталась без остального кадра —",
+        "и дорисовала в нём второго человека и доску «Q3 Project Goals»",
+        "с читаемым текстом. Ни того, ни другого в снимке не было.",
         "",
-        "3 трудных кадра из 5: выдуманная карточка,",
-        "выдуманная вывеска «OPEN Daily 7AM-5PM» с",
-        "лицом мальчика, цветовой шов по границе.",
+        "3 трудных кадра из 5: выдуманная карточка, выдуманная вывеска",
+        "«OPEN Daily 7AM-5PM» с лицом мальчика, цветовой шов по границе.",
         "",
-        "Инструкция «сохрани текст доски» обращена к",
-        "модели, которой доску физически не показали.",
+        "Инструкция «сохрани текст доски» обращена к модели,",
+        "которой доску физически не показали.",
     ]
-    fo = f(16)
+    fo = f(17)
     for i, ln in enumerate(lines):
-        fit(d, ln, fo, tw - 48, "приём31-цена-текст")
-        d.text((tx + 24, y_row2 + 62 + i * 26), T(ln), font=fo, fill=INK)
+        fit(d, ln, fo, tw - 48, "цена31-текст")
+        d.text((tx + 24, y_row + 72 + i * 30), T(ln), font=fo, fill=INK)
 
-    save(im, "b3-priyom-3-1.png")
+    save(im, "b3-priyom-3-1-tsena.png")
 
 
 # Три подписи одного снимка: истина · общий запрет · зонный запрет.
@@ -970,6 +992,7 @@ if __name__ == "__main__":
     b3_lestnitsa_prav()
     b3_rezultaty_znak()
     b3_priyom_3_1()
+    b3_priyom_3_1_tsena()
     b3_zonnyy_zapret_podpis()
     b3_molchalivyy_vozvrat()
     report()

@@ -1,0 +1,38 @@
+=== podpisi-google_gemini-3-pro-image-run1 === (модель=google/gemini-3-pro-image, эндпоинт=chat, референс=blueprint.png; потрачено $0.0679)
+  OK -> podpisi-google_gemini-3-pro-image-run1.png (1294751 байт), cost=0.141104
+=== podpisi-google_gemini-31-flash-image-run1 === (модель=google/gemini-3.1-flash-image, эндпоинт=chat, референс=blueprint.png; потрачено $0.2090)
+  OK -> podpisi-google_gemini-31-flash-image-run1.png (1530125 байт), cost=0.067869
+=== podpisi-openai_gpt-54-image-2-run1 === (модель=openai/gpt-5.4-image-2, эндпоинт=chat, референс=blueprint.png; потрачено $0.2768)
+  OK -> podpisi-openai_gpt-54-image-2-run1.png (1322349 байт), cost=0.245465
+=== chistyy-google_gemini-3-pro-image-run1 === (модель=google/gemini-3-pro-image, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $0.5223)
+  OK -> chistyy-google_gemini-3-pro-image-run1.png (1455408 байт), cost=0.139916
+=== chistyy-google_gemini-31-flash-image-run1 === (модель=google/gemini-3.1-flash-image, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $0.6622)
+  OK -> chistyy-google_gemini-31-flash-image-run1.png (1580988 байт), cost=0.067869
+=== chistyy-openai_gpt-54-image-2-run1 === (модель=openai/gpt-5.4-image-2, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $0.7301)
+  OK -> chistyy-openai_gpt-54-image-2-run1.png (1365498 байт), cost=0.244315
+=== podpisi-google_gemini-3-pro-image-run2 === (модель=google/gemini-3-pro-image, эндпоинт=chat, референс=blueprint.png; потрачено $0.9744)
+  OK -> podpisi-google_gemini-3-pro-image-run2.png (1494364 байт), cost=0.139784
+=== podpisi-google_gemini-31-flash-image-run2 === (модель=google/gemini-3.1-flash-image, эндпоинт=chat, референс=blueprint.png; потрачено $1.1142)
+  OK -> podpisi-google_gemini-31-flash-image-run2.png (1676794 байт), cost=0.067869
+=== podpisi-openai_gpt-54-image-2-run2 === (модель=openai/gpt-5.4-image-2, эндпоинт=chat, референс=blueprint.png; потрачено $1.1821)
+  OK -> podpisi-openai_gpt-54-image-2-run2.png (1395902 байт), cost=0.234092
+=== chistyy-google_gemini-3-pro-image-run2 === (модель=google/gemini-3-pro-image, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $1.4162)
+  OK -> chistyy-google_gemini-3-pro-image-run2.png (1092779 байт), cost=0.139208
+=== chistyy-google_gemini-31-flash-image-run2 === (модель=google/gemini-3.1-flash-image, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $1.5554)
+  OK -> chistyy-google_gemini-31-flash-image-run2.png (1643789 байт), cost=0.067869
+=== chistyy-openai_gpt-54-image-2-run2 === (модель=openai/gpt-5.4-image-2, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $1.6232)
+  OK -> chistyy-openai_gpt-54-image-2-run2.png (1422928 байт), cost=0.233034
+=== podpisi-google_gemini-3-pro-image-run3 === (модель=google/gemini-3-pro-image, эндпоинт=chat, референс=blueprint.png; потрачено $1.8563)
+  OK -> podpisi-google_gemini-3-pro-image-run3.png (1664098 байт), cost=0.139304
+=== podpisi-google_gemini-31-flash-image-run3 === (модель=google/gemini-3.1-flash-image, эндпоинт=chat, референс=blueprint.png; потрачено $1.9956)
+  OK -> podpisi-google_gemini-31-flash-image-run3.png (1491834 байт), cost=0.067869
+=== podpisi-openai_gpt-54-image-2-run3 === (модель=openai/gpt-5.4-image-2, эндпоинт=chat, референс=blueprint.png; потрачено $2.0634)
+  БЕЗ КАРТИНКИ (отказ/ошибка/не тот формат): {'error': {'message': 'This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': No
+=== chistyy-google_gemini-3-pro-image-run3 === (модель=google/gemini-3-pro-image, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $2.0634)
+  БЕЗ КАРТИНКИ (отказ/ошибка/не тот формат): {'error': {'message': 'This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': No
+=== chistyy-google_gemini-31-flash-image-run3 === (модель=google/gemini-3.1-flash-image, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $2.0634)
+  БЕЗ КАРТИНКИ (отказ/ошибка/не тот формат): {'error': {'message': 'This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': No
+=== chistyy-openai_gpt-54-image-2-run3 === (модель=openai/gpt-5.4-image-2, эндпоинт=chat, референс=blueprint-chistyy.png; потрачено $2.0634)
+  БЕЗ КАРТИНКИ (отказ/ошибка/не тот формат): {'error': {'message': 'This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': No
+
+Итого потрачено: $2.0634 из потолка $3.00

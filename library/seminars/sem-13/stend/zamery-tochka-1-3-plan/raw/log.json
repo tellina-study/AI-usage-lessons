@@ -1,0 +1,304 @@
+{
+  "proba-chat-s-kartinkoy": {
+    "arm": "proba",
+    "variant": "podpisi",
+    "rep": 0,
+    "model": "google/gemini-3.1-flash-image",
+    "endpoint": "chat",
+    "cost": 0.067869,
+    "wall_s": 180.22,
+    "exec_id": 13997,
+    "ok": true,
+    "node_ms": 10338,
+    "podobrano_po_exec": true,
+    "primechanie": "вызов прошёл и оплачен; поллинг не забрал результат (доступы не доехали до питона), результат подобран из записи исполнения n8n",
+    "path": "raw/renders/proba-chat-s-kartinkoy.png",
+    "n_bytes": 1326878
+  },
+  "podpisi-google_gemini-3-pro-image-run1": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 1,
+    "model": "google/gemini-3-pro-image",
+    "endpoint": "chat",
+    "cost": 0.141104,
+    "wall_s": 20.9,
+    "exec_id": "13998",
+    "ok": true,
+    "path": "raw/renders/podpisi-google_gemini-3-pro-image-run1.png",
+    "n_bytes": 1294751
+  },
+  "podpisi-google_gemini-31-flash-image-run1": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 1,
+    "model": "google/gemini-3.1-flash-image",
+    "endpoint": "chat",
+    "cost": 0.067869,
+    "wall_s": 9.91,
+    "exec_id": "13999",
+    "ok": true,
+    "path": "raw/renders/podpisi-google_gemini-31-flash-image-run1.png",
+    "n_bytes": 1530125
+  },
+  "podpisi-openai_gpt-54-image-2-run1": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 1,
+    "model": "openai/gpt-5.4-image-2",
+    "endpoint": "chat",
+    "cost": 0.245465,
+    "wall_s": 98.75,
+    "exec_id": "14000",
+    "ok": true,
+    "path": "raw/renders/podpisi-openai_gpt-54-image-2-run1.png",
+    "n_bytes": 1322349
+  },
+  "chistyy-google_gemini-3-pro-image-run1": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 1,
+    "model": "google/gemini-3-pro-image",
+    "endpoint": "chat",
+    "cost": 0.139916,
+    "wall_s": 20.63,
+    "exec_id": "14001",
+    "ok": true,
+    "path": "raw/renders/chistyy-google_gemini-3-pro-image-run1.png",
+    "n_bytes": 1455408
+  },
+  "chistyy-google_gemini-31-flash-image-run1": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 1,
+    "model": "google/gemini-3.1-flash-image",
+    "endpoint": "chat",
+    "cost": 0.067869,
+    "wall_s": 10.94,
+    "exec_id": "14002",
+    "ok": true,
+    "path": "raw/renders/chistyy-google_gemini-31-flash-image-run1.png",
+    "n_bytes": 1580988
+  },
+  "chistyy-openai_gpt-54-image-2-run1": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 1,
+    "model": "openai/gpt-5.4-image-2",
+    "endpoint": "chat",
+    "cost": 0.244315,
+    "wall_s": 97.86,
+    "exec_id": "14003",
+    "ok": true,
+    "path": "raw/renders/chistyy-openai_gpt-54-image-2-run1.png",
+    "n_bytes": 1365498
+  },
+  "podpisi-google_gemini-3-pro-image-run2": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 2,
+    "model": "google/gemini-3-pro-image",
+    "endpoint": "chat",
+    "cost": 0.139784,
+    "wall_s": 20.39,
+    "exec_id": "14006",
+    "ok": true,
+    "path": "raw/renders/podpisi-google_gemini-3-pro-image-run2.png",
+    "n_bytes": 1494364
+  },
+  "podpisi-google_gemini-31-flash-image-run2": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 2,
+    "model": "google/gemini-3.1-flash-image",
+    "endpoint": "chat",
+    "cost": 0.067869,
+    "wall_s": 9.86,
+    "exec_id": "14008",
+    "ok": true,
+    "path": "raw/renders/podpisi-google_gemini-31-flash-image-run2.png",
+    "n_bytes": 1676794
+  },
+  "podpisi-openai_gpt-54-image-2-run2": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 2,
+    "model": "openai/gpt-5.4-image-2",
+    "endpoint": "chat",
+    "cost": 0.234092,
+    "wall_s": 99.41,
+    "exec_id": "14010",
+    "ok": true,
+    "path": "raw/renders/podpisi-openai_gpt-54-image-2-run2.png",
+    "n_bytes": 1395902
+  },
+  "chistyy-google_gemini-3-pro-image-run2": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 2,
+    "model": "google/gemini-3-pro-image",
+    "endpoint": "chat",
+    "cost": 0.139208,
+    "wall_s": 19.24,
+    "exec_id": "14023",
+    "ok": true,
+    "path": "raw/renders/chistyy-google_gemini-3-pro-image-run2.png",
+    "n_bytes": 1092779
+  },
+  "chistyy-google_gemini-31-flash-image-run2": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 2,
+    "model": "google/gemini-3.1-flash-image",
+    "endpoint": "chat",
+    "cost": 0.067869,
+    "wall_s": 9.91,
+    "exec_id": "14025",
+    "ok": true,
+    "path": "raw/renders/chistyy-google_gemini-31-flash-image-run2.png",
+    "n_bytes": 1643789
+  },
+  "chistyy-openai_gpt-54-image-2-run2": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 2,
+    "model": "openai/gpt-5.4-image-2",
+    "endpoint": "chat",
+    "cost": 0.233034,
+    "wall_s": 100.11,
+    "exec_id": "14028",
+    "ok": true,
+    "path": "raw/renders/chistyy-openai_gpt-54-image-2-run2.png",
+    "n_bytes": 1422928
+  },
+  "podpisi-google_gemini-3-pro-image-run3": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 3,
+    "model": "google/gemini-3-pro-image",
+    "endpoint": "chat",
+    "cost": 0.139304,
+    "wall_s": 25.05,
+    "exec_id": "14035",
+    "ok": true,
+    "path": "raw/renders/podpisi-google_gemini-3-pro-image-run3.png",
+    "n_bytes": 1664098
+  },
+  "podpisi-google_gemini-31-flash-image-run3": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 3,
+    "model": "google/gemini-3.1-flash-image",
+    "endpoint": "chat",
+    "cost": 0.067869,
+    "wall_s": 8.81,
+    "exec_id": "14039",
+    "ok": true,
+    "path": "raw/renders/podpisi-google_gemini-31-flash-image-run3.png",
+    "n_bytes": 1491834
+  },
+  "podpisi-openai_gpt-54-image-2-run3": {
+    "arm": "podpisi",
+    "variant": "podpisi",
+    "rep": 3,
+    "model": "openai/gpt-5.4-image-2",
+    "endpoint": "chat",
+    "cost": null,
+    "wall_s": 1.1,
+    "exec_id": "14042",
+    "ok": false,
+    "refusal_or_error": {
+      "error": {
+        "message": "This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits",
+        "code": 402,
+        "metadata": {
+          "limit_source": "openrouter_credits",
+          "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.",
+          "provider_name": null
+        }
+      },
+      "text_instead_of_image": "None"
+    }
+  },
+  "chistyy-google_gemini-3-pro-image-run3": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 3,
+    "model": "google/gemini-3-pro-image",
+    "endpoint": "chat",
+    "cost": null,
+    "wall_s": 1.12,
+    "exec_id": "14043",
+    "ok": false,
+    "refusal_or_error": {
+      "error": {
+        "message": "This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits",
+        "code": 402,
+        "metadata": {
+          "limit_source": "openrouter_credits",
+          "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.",
+          "provider_name": null,
+          "previous_errors": [
+            {
+              "code": 402,
+              "message": "This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits"
+            }
+          ]
+        }
+      },
+      "text_instead_of_image": "None"
+    }
+  },
+  "chistyy-google_gemini-31-flash-image-run3": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 3,
+    "model": "google/gemini-3.1-flash-image",
+    "endpoint": "chat",
+    "cost": null,
+    "wall_s": 1.15,
+    "exec_id": "14044",
+    "ok": false,
+    "refusal_or_error": {
+      "error": {
+        "message": "This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits",
+        "code": 402,
+        "metadata": {
+          "limit_source": "openrouter_credits",
+          "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.",
+          "provider_name": null,
+          "previous_errors": [
+            {
+              "code": 402,
+              "message": "This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits"
+            }
+          ]
+        }
+      },
+      "text_instead_of_image": "None"
+    }
+  },
+  "chistyy-openai_gpt-54-image-2-run3": {
+    "arm": "chistyy",
+    "variant": "chistyy",
+    "rep": 3,
+    "model": "openai/gpt-5.4-image-2",
+    "endpoint": "chat",
+    "cost": null,
+    "wall_s": 1.11,
+    "exec_id": "14046",
+    "ok": false,
+    "refusal_or_error": {
+      "error": {
+        "message": "This request requires at least $1.00 in balance for image or video output. To increase, visit https://openrouter.ai/settings/credits and add more credits",
+        "code": 402,
+        "metadata": {
+          "limit_source": "openrouter_credits",
+          "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.",
+          "provider_name": null
+        }
+      },
+      "text_instead_of_image": "None"
+    }
+  }
+}

@@ -240,7 +240,8 @@ def b1_gallery_zapret():
 R1_FRAME = T11 / "hard-gemini3pro-r1.jpg"
 
 # Прочитано ЭТОЙ сессией напрямую по кадру (Read-инструмент, зрение — тот же
-# метод, что применяли разметчики A/Б tochka-1-1), пункт за пунктом против
+# метод, что применяли разметчики А/Б tochka-1-1 — в стенде они названы
+# латиницей A/B, в видимом слое деки кириллицей А/Б, см. n11a), пункт за пунктом против
 # текста брифа (n12/n26-тождественного списка). Подтверждено источником:
 # H6 (пропорция) — тот единственный проверяемый и пройденный случай
 # (tochka-1-1-issledovanie.md §3: «Единственный кадр, где требование было
@@ -326,6 +327,44 @@ def b1_afisha_vskrytie():
                 d.text((cx + 50, y + li * LH), T(line, "whole"), font=fo, fill=DEEP)
             y += row_h + ROW_GAP
     save(im, "b1-afisha-vskrytie.png")
+
+
+# ── n11a: устройство замера такта 1.1 — три шага до первого числа ───────────
+
+def b1_struktura_zamera_11():
+    """Полоса из трёх шагов замера такта 1.1: текст брифа → вызовы → две
+    независимые разметки. Та же раскладка, что `make_figures_b3.py::
+    _process_chain` (box + arrow + плашка-подпись под полосой) — скопирована
+    сюда теми же примитивами `fig_toolkit`, а не импортирована: модуль Блока 3
+    при импорте открывает свои файлы стенда, которых этой рисовалке не нужно.
+
+    Числа — stend/zamery-tochka-1-1/README.md §«Корпус: 12 вызовов» и
+    §«Брифы». Результатов разметки на этой схеме нет ни одного (С2 —
+    структура теста идёт до исхода)."""
+    nodes = [
+        (["Текст брифа", "десять пунктов"]),
+        (["12 вызовов", "три модели, три повтора"]),
+        (["Две разметки", "порознь, кадр за кадром"]),
+    ]
+    bw, gap, margin, bh, gy = 450, 46, 40, 150, 92
+    CW = margin * 2 + bw * len(nodes) + gap * (len(nodes) - 1)
+    H = gy + bh + 76
+    im = Image.new("RGB", (CW, H), W)
+    d = ImageDraw.Draw(im)
+    d.text((40, 20), "устройство замера — от текста задания до двух разметок",
+           font=f(21), fill=LIGHT)
+    xs = [margin + i * (bw + gap) for i in range(len(nodes))]
+    cy = gy + bh / 2
+    for i, lines in enumerate(nodes):
+        box(d, xs[i], gy, bw, bh, lines, SURF, tc=DEEP, sz=23,
+            outline=LIGHT, where=f"n11a-шаг-{i + 1}")
+        if i < len(nodes) - 1:
+            arrow(d, xs[i] + bw, cy, xs[i + 1], cy, col=LIGHT, wd=5)
+    box(d, margin, gy + bh + 22, CW - margin * 2, 44,
+        ["Вердикт ставится на каждый пункт каждого кадра: девяносто вердиктов "
+         "на трудном брифе, девять на лёгком"],
+        WARM, tc=GOLDINK, sz=19, outline=GOLD, where="n11a-подпись")
+    save(im, "b1-struktura-zamera-11.png")
 
 
 # ── n21: механика — путь картинки через модель ───────────────────────────────
@@ -818,6 +857,7 @@ def b1_plan_utechka():
 if __name__ == "__main__":
     b1_afisha_predskazanie()
     b1_afisha_vskrytie()
+    b1_struktura_zamera_11()
     b1_gallery_schet()
     b1_gallery_polozhenie()
     b1_gallery_zapret()

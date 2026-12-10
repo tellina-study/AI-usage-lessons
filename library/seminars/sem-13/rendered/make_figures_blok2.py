@@ -460,7 +460,7 @@ def emblema_grid():
 
 def emblem_file_fig():
     """PLAN.md такт 2.3 рекомендация 1 (n57 был целиком текстовым — файл
-    эмблемы партнёра, предмет пиксельной сверки n63, не предъявлен отдельно
+    эмблемы партнёра, предмет сверки перед выпуском, не предъявлен отдельно
     нигде). Холст нарочно сделан широким и низким (≈7,6:1) — `K.figure`
     масштабирует по ширине слайда целиком, и только высокая узость холста
     даёт на кадре МАЛЕНЬКУЮ врезку, а не вторую полноразмерную картинку."""
@@ -476,7 +476,7 @@ def emblem_file_fig():
     _paste_contain(im, path, pad, pad, img_s, img_s)
     d.rectangle([pad, pad, pad + img_s, pad + img_s], outline=GOLD, width=7)
     box(d, cap_x, pad, cap_w, img_s,
-        ["файл знака от партнёра — он же эталон", "пиксельной сверки в n63"],
+        ["файл знака от партнёра — он же", "эталон сверки перед выпуском"],
         WARM, tc=GOLDINK, sz=20, outline=GOLD, where="n57-эмблема-подпись")
 
     save(im, "b2-emblem-file.png")
@@ -528,6 +528,166 @@ def zum_perekraska():
     save(im, "b2-zum-perekraska.png")
 
 
+
+# ── b2-priyom-takt-21: приём такта 2.1, один сюжет, одна модель, две версии ──
+
+def priyom_takt_21():
+    """Кадр приёма такта 2.1 (n46a). Один сюжет и одна модель в двух версиях —
+    самый чистый вид разъезда: `gemini3pro` на сюжете `python` держит палитру и
+    валит манеру по словесному промту (дрейф 5,3%, запрещённый градиент) и
+    держит манеру, роняя палитру, по эталонному кадру (дрейф 18,5%). Числа —
+    `stend/zamery-tochka-2-1/palette-graded.json` + `manner-graded.json`,
+    построчно. Третья клетка ПУСТАЯ и пунктирная: гибрид (эталон + hex)
+    оборван на 2 карточках из 9, канон С6 требует подписывать такую клетку
+    «не замерено», а не выводом."""
+    cells = [
+        (T21 / "v1-gemini3pro-python.png",
+         ["hex-коды словами", "палитра держится, дрейф 5,3%",
+          "манера сломана: запрещённый градиент"], LIGHT, PALE, DEEP),
+        (T21 / "v2-gemini3pro-python.png",
+         ["эталонный кадр на входе", "манера держится",
+          "палитра не держится, дрейф 18,5%"], LIGHT, PALE, DEEP),
+        (None,
+         ["эталон и hex-коды разом", "не замерено",
+          "прогон оборван: 2 карточки из 9"], GOLD, WARM, GOLDINK),
+    ]
+    CW = 1988
+    margin, gap, cols = 50, 34, 3
+    cellw = (CW - 2 * margin - (cols - 1) * gap) / cols
+    cellh = 520
+    cap_h = 150
+    title_h = 56
+    CH = title_h + cellh + cap_h + 24
+    im = Image.new("RGB", (CW, CH), W)
+    d = ImageDraw.Draw(im)
+    d.text((40, 14),
+           "сюжет «Программирование на Python», google/gemini-3-pro-image",
+           font=f(22), fill=DEEP)
+
+    for i, (path, cap, oc, bg, tc) in enumerate(cells):
+        cx = margin + i * (cellw + gap)
+        cy = title_h
+        if path is None:
+            dashbox(d, cx, cy, cellw, cellh, GOLD, width=5)
+            clabel(d, cx + cellw / 2, cy + cellh / 2 - 16,
+                   "клетка пуста", 28, col=GOLDINK, b=True,
+                   limit=cellw - 40, where="приём21-пустая-клетка")
+        else:
+            _paste_cover(im, path, cx, cy, cellw, cellh)
+            d.rectangle([cx, cy, cx + cellw, cy + cellh], outline=oc, width=4)
+        box(d, cx, cy + cellh + 10, cellw, cap_h - 10, cap, bg, tc=tc,
+            sz=18, outline=oc, where=f"приём21-подпись-{i}")
+
+    save(im, "b2-priyom-takt-21.png")
+
+
+# ── b2-priyom-takt-22: приём такта 2.2, эталон и две сцены одной модели ─────
+
+def priyom_takt_22():
+    """Кадр приёма такта 2.2 (n54a). Три настоящих кадра прогона, все
+    `openai/gpt-5.4-image-2` — единственная модель такта без композиционного
+    дефекта (панели вместо одного героя у `gemini31flash`, двойные панели на
+    s6 у `gemini3pro`), поэтому сравнение идёт по признакам героя, а не по
+    числу героев в кадре. Слева эталон (рамка GOLD — вход, не результат; он
+    же антиприём: три позы бок о бок, очки в двух из трёх). В середине одна
+    трудная ось, справа две разом. Числа —
+    `stend/zamery-tochka-2-2/final/classification_tochka22.json`, § `scenes`."""
+    cells = [
+        (T22 / "mascot-reference.png",
+         ["эталон героя — вход всех вызовов",
+          "три позы бок о бок, очки в двух из трёх:",
+          "неоднозначность едет дальше по линейке"], GOLD, WARM, GOLDINK),
+        (T22 / "s5-faq-gpt54img2.png",
+         ["одна трудная ось: предмет в кадре",
+          "12 признаков из 12 у каждой из трёх моделей",
+          "ни один признак не потерян"], TEAL, PALE, DEEP),
+        (T22 / "s6-merch-mug-gpt54img2.png",
+         ["две оси разом: ракурс со спины и предмет",
+          "рюкзак потерян у всех трёх моделей",
+          "здесь весь дрейф такта — 6 случаев из 6"], RED, WARM, GOLDINK),
+    ]
+    CW = 1988
+    margin, gap, cols = 50, 34, 3
+    cellw = (CW - 2 * margin - (cols - 1) * gap) / cols
+    cellh = 500
+    cap_h = 150
+    title_h = 56
+    CH = title_h + cellh + cap_h + 24
+    im = Image.new("RGB", (CW, CH), W)
+    d = ImageDraw.Draw(im)
+    d.text((40, 14),
+           "герой «Лиска», openai/gpt-5.4-image-2 — эталон на входе и две сцены",
+           font=f(22), fill=DEEP)
+
+    for i, (path, cap, oc, bg, tc) in enumerate(cells):
+        cx = margin + i * (cellw + gap)
+        cy = title_h
+        _paste_contain(im, path, cx, cy, cellw, cellh, bg=SURF)
+        d.rectangle([cx, cy, cx + cellw, cy + cellh], outline=oc,
+                    width=6 if oc in (GOLD, RED) else 4)
+        box(d, cx, cy + cellh + 10, cellw, cap_h - 10, cap, bg, tc=tc,
+            sz=18, outline=oc, where=f"приём22-подпись-{i}")
+
+    save(im, "b2-priyom-takt-22.png")
+
+
+# ── b2-priyom-takt-23: приём такта 2.3, область знака крупно на трёх фонах ──
+
+def priyom_takt_23():
+    """Кадр приёма такта 2.3 (n63a). Три кропа области знака у ОДНОЙ модели,
+    `openai/gpt-5.4-image-2` — той единственной, что дрейфует. Разрез сделан
+    по ФОНУ: два бренд-фона с противоположным размером знака (крупный
+    `darklarge`, мелкий `cover2`) и светлый фон с тем же мелким размером,
+    что в `cover2` (`lightsmall`). Размер меняется внутри дрейфующей пары и
+    совпадает у дрейфующей и держащей ячейки — отсюда видно, что виноват
+    фон. Рамки кропов взяты из `summary_tochka23.json` § `rows` (`bbox`,
+    формат x/y/ширина/высота) с полем 15% — не подобраны на глаз.
+    Отличается от зума n60, где сравниваются ДВЕ МОДЕЛИ на одном фоне."""
+    cells = [
+        (T23 / "t23-darklarge-gpt54img2.png", (518, 118, 667, 616),
+         ["фон нарисован палитрой знака, знак крупный",
+          "контур книги белый — знак перекрашен"], RED, WARM, GOLDINK),
+        (T23 / "t4-cover2-gpt54img2.png", (68, 41, 164, 148),
+         ["фон нарисован палитрой знака, знак мелкий",
+          "контур книги белый — знак перекрашен"], RED, WARM, GOLDINK),
+        (T23 / "t23-lightsmall-gpt54img2.png", (60, 57, 178, 159),
+         ["светлый фон, знак того же мелкого размера",
+          "контур книги тёмно-синий — знак держится"], TEAL, PALE, DEEP),
+    ]
+    TARGET_H = 520
+    crops = []
+    for path, (x, y, w, h), cap, oc, bg, tc in cells:
+        src = Image.open(path).convert("RGB")
+        pad = max(20, int(0.15 * max(w, h)))
+        box_ = (max(0, x - pad), max(0, y - pad),
+                min(src.width, x + w + pad), min(src.height, y + h + pad))
+        crop = src.crop(box_)
+        scale = TARGET_H / crop.height
+        crop = crop.resize((int(crop.width * scale), TARGET_H))
+        crops.append((crop, cap, oc, bg, tc))
+
+    margin, gap, cap_h, title_h = 50, 40, 120, 56
+    CW = 2 * margin + 2 * gap + sum(c.size[0] for c, *_ in crops)
+    CH = title_h + TARGET_H + 16 + cap_h + 20
+    im = Image.new("RGB", (CW, CH), W)
+    d = ImageDraw.Draw(im)
+    d.text((40, 14),
+           "openai/gpt-5.4-image-2 — область знака крупно, три фона",
+           font=f(22), fill=DEEP)
+
+    x = margin
+    for crop, cap, oc, bg, tc in crops:
+        cw = crop.size[0]
+        im.paste(crop, (x, title_h))
+        d.rectangle([x, title_h, x + cw, title_h + TARGET_H],
+                    outline=oc, width=6)
+        box(d, x, title_h + TARGET_H + 16, cw, cap_h, cap, bg, tc=tc,
+            sz=18, outline=oc, where=f"приём23-подпись-{cap[0][:14]}")
+        x += cw + gap
+
+    save(im, "b2-priyom-takt-23.png")
+
+
 # ── b2-shema-postanovka: программная схема, пайплайн с пунктирным шагом ───
 
 def shema_postanovka():
@@ -570,25 +730,39 @@ def shema_postanovka():
     save(im, "b2-shema-postanovka.png")
 
 
-# ── b2-ustroystvo-sverki: пиксельная сверка перед выпуском, с развилкой ───
+# ── b2-ustroystvo-sverki: сверка перед выпуском — что сработало ───────────
 
 def ustroystvo_sverki():
-    CW, CH = 2040, 520
+    """Схема сверки перед выпуском (n63), переписана по замеру, а прежняя
+    снята: она рисовала «попиксельное сравнение» рабочим шагом пайплайна.
+    Замер это опроверг (`rework/tochka-2-3-issledovanie.md` §2.3,
+    `stend/zamery-tochka-2-3/README.md`): попиксельная разница двух
+    НЕЗАВИСИМЫХ рендеров держится 0,37–0,72 на любом кадре, включая
+    заведомо держащий знак. Работает доля точек в цветах, считанных с
+    файла партнёра, и у неё есть своя слепая зона — фон, нарисованный
+    палитрой самого знака (6 ячеек, вердикт осмотром). Поэтому развилка
+    здесь идёт ПО ФОНУ, а отказавший метод стоит отдельной отбитой
+    плашкой внизу, перечёркнутый, — чтобы он читался снятым, а не
+    забытым."""
+    CW, CH = 2040, 660
+    margin = 40
     im = Image.new("RGB", (CW, CH), W)
     d = ImageDraw.Draw(im)
 
+    d.text((margin, 18),
+           "сверка перед выпуском наружу — точка, которой у процесса сегодня нет",
+           font=f(19), fill=LIGHT)
+
     nodes = [
-        ("Эталонный файл знака", 330),
-        ("Область логотипа\nв готовом кадре", 340),
-        ("Попиксельное\nсравнение", 320),
-        ("Порог расхождения", 320),
+        ("Файл знака\nот партнёра", 292),
+        ("Цвета знака,\nсчитанные с файла", 322),
+        ("Область знака\nв готовом кадре", 304),
+        ("Доля точек\nв этих цветах", 282),
     ]
-    gap = 50
-    y1, h1 = 190, 120
+    gap = 38
+    y1, h1 = 150, 126
     cy = y1 + h1 / 2
-    margin = 40
-    xs = []
-    xcur = margin
+    xs, xcur = [], margin
     for _, w in nodes:
         xs.append(xcur)
         xcur += w + gap
@@ -601,24 +775,42 @@ def ustroystvo_sverki():
             arrow(d, px, cy, xs[i], cy, col=LIGHT, wd=5)
 
     fork_x = xs[-1] + nodes[-1][1]
-    out_w, out_h = 420, 110
-    out_x = fork_x + 90
-    out_y_top = y1 - 90
-    out_y_bot = y1 + h1 + 70 - out_h + 70
+    out_w, out_h = 530, 118
+    out_x = fork_x + 72
+    out_y_top = y1 - 86
+    out_y_bot = y1 + h1 + 22
 
     arrow(d, fork_x, cy, out_x, out_y_top + out_h / 2, col=TEAL, wd=5)
     box(d, out_x, out_y_top, out_w, out_h,
-        ["≤ порога → выпуск"], PALE, tc=DEEP, sz=22, outline=TEAL,
-        where="исход-выпуск")
+        ["фон вне палитры знака —", "вердикт выносит число"],
+        PALE, tc=DEEP, sz=21, outline=TEAL, where="исход-число")
 
     arrow(d, fork_x, cy, out_x, out_y_bot + out_h / 2, col=GOLD, wd=5)
     box(d, out_x, out_y_bot, out_w, out_h,
-        ["> порога → стоп, правка"], WARM, tc=GOLDINK, sz=22, outline=GOLD,
-        where="исход-стоп")
+        ["фон в палитре знака —", "вердикт выносит осмотр"],
+        WARM, tc=GOLDINK, sz=21, outline=GOLD, where="исход-осмотр")
 
-    d.text((margin, 20),
-           "сверка перед выпуском наружу — точка, которой у процесса сегодня нет",
-           font=f(19), fill=LIGHT)
+    clabel(d, out_x + out_w / 2, out_y_bot + out_h + 14,
+           "6 ячеек из 18, основание записано в данных", 16, col=MUTE,
+           limit=out_w, where="исход-осмотр-подпись")
+
+    # Отказавший метод — отбитой плашкой внизу, с крестом и красной шапкой,
+    # чтобы читался СНЯТЫМ, а не забытым.
+    sep_y = 448
+    d.line([margin, sep_y, CW - margin, sep_y], fill=SOFT_GREY, width=3)
+    clabel(d, CW / 2, sep_y + 16, "метод, который напрашивался первым и отказал",
+           18, col=RED, b=True, limit=CW - 2 * margin,
+           where="отказавший-метод-шапка")
+
+    bw, bh = CW - 2 * margin, 128
+    by = sep_y + 58
+    box(d, margin, by, bw, bh,
+        ["Попиксельное сравнение двух независимых рендеров",
+         "0,37–0,72 изменённых точек на любом кадре, включая держащий знак"],
+        SOFT_GREY, tc=GREY_TX, sz=22, outline=GREY_FILL,
+        where="отказавший-метод")
+    xmark(d, margin + 62, by + bh / 2, 26, col=RED, wd=7)
+    xmark(d, margin + bw - 62, by + bh / 2, 26, col=RED, wd=7)
 
     save(im, "b2-ustroystvo-sverki.png")
 
@@ -634,6 +826,9 @@ if __name__ == "__main__":
     lineup_4_kandidata()
     emblem_file_fig()
     emblema_grid()
+    priyom_takt_21()
+    priyom_takt_22()
+    priyom_takt_23()
     zum_perekraska()
     shema_postanovka()
     ustroystvo_sverki()

@@ -3,14 +3,14 @@ id: n36
 type: content
 duration_min: 1.5
 assertion: "Требование, проверяемое числом, моделью не задаётся — оно проверяется после неё; требование, которое числом не проверяется, — то, ради чего модель и берут"
-learning_goal: "Правило блока (С10 — явный итоговый вывод) + шов в Блок 2 (section-1-generatsiya.md «## Правило блока» + «## Шов в Блок 2», дословно). pattern_role=formula по прецеденту deck-config.yaml (criteria/axis_table — формула-итог, не тихая реплика)."
+learning_goal: "Правило блока (С10 — явный итоговый вывод) + шов в Блок 2 (section-1-generatsiya-part2.md «### Правило блока» + «### Шов в Блок 2», дословно). pattern_role=formula по прецеденту deck-config.yaml (criteria/axis_table — формула-итог, не тихая реплика)."
 visual:
   pattern: bridge_forward
   primary: >
     Плашка-формула правила блока. Под ней — плашка шва, вопрос, который
     задаёт Блок 2.
   backup: >
-    Текст — rework/section-1-generatsiya.md «## Правило блока» и
+    Текст — rework/section-1-generatsiya-part2.md «### Правило блока» и
     «## Шов в Блок 2», дословно.
 ---
 

@@ -9,6 +9,7 @@ status: done
   - library/seminars/sem-13/ARCHITECTURE.md
   - library/seminars/sem-13/rework/section-0-otkrytie.md
   - library/seminars/sem-13/rework/section-1-generatsiya.md
+  - library/seminars/sem-13/rework/section-1-generatsiya-part2.md  # разрез 2026-12-10, issue #361
   - library/seminars/sem-13/rework/section-2-vosproizvodimost.md
   - library/seminars/sem-13/rework/section-3-ochistka.md
   - library/seminars/sem-13/rework/section-4-zakrytie.md
@@ -65,7 +66,7 @@ section-4 не цитирует буквально, но на которые о�
 `section-4-zakrytie.md` этой ошибки не наследуют — там headline-цифра берётся из трудного
 случая («0 из 9»), что совпадает с первоисточником; дефект был локален для section-1.
 
-Все прочие числа (такт 1.1: 78/90 (87%) / 73/82 (89%); такт 1.3: 8/8 на экран/проход/проектор,
+Все прочие числа (такт 1.1: 78/90 (87%) / 75/82 (91,5%) — было 73/82 (89%), исправлено 2026-12-10, issue #361; такт 1.3: 8/8 на экран/проход/проектор,
 6/8 на окна, недостача столов 8 и 10 из 12; такт 2.1: 94,4%/66,7% и 66,7%/88,9%, дрейф 7,7%/15,9%,
 36,7%; такт 2.2: 105/105 и 95/101 (94,1%), 6 из 6 дрейфа на одной сцене; такт 2.3: таблица
 cover1/cover2/darklarge/lightsmall/angle/darksmall-mug; такт 3.1: 0,08–0,44, таблица трёх моделей

@@ -38,7 +38,11 @@ issledovanie.md`).
                          где настоящая табличка не попала в вырезанный
                          фрагмент и модель дорисовала бейдж «Hello, I'm
                          [NAME]» — на одном и том же кадре видны обе таблички
-                         (выдуманная поверх настоящей), подписаны.
+                         (выдуманная поверх настоящей), подписаны. Кадр из
+                         ПЕРВОГО, транслитного прогона (2 трудных кадра из 5);
+                         прогон назван подписью на самом кадре, чтобы это
+                         число не читалось вместе с «3 из 5» текущего прогона
+                         на соседних слайдах (канон §8.10).
     (n76a — тактовый титул 3.1→3.2 рисуется ТЕКСТОМ, не фигурой этого
      файла: `visual.pattern: takt_titul_tiho`, общий алиас с сессией
      Блока 2 на рендер-код `case_divider` — см. deck-config.yaml genres:.)
@@ -391,7 +395,7 @@ def b3_mostik():
     margin = 36
     header_h = 84
     pw, ph = 620, int(620 * photo.height / photo.width)
-    cap_h = 96
+    cap_h = 150
     W_PX = pw + margin * 2
     H_PX = header_h + ph + 12 + cap_h + margin
 
@@ -407,7 +411,11 @@ def b3_mostik():
     _caption(d, margin, gy + ph + 12, pw, cap_h,
              ["Сверху — «Hello, I'm [NAME]», которого в кадре не",
               "было: вырезанный фрагмент не захватил настоящую",
-              "табличку. Снизу — «VÝHOD 2», вне региона, цела."],
+              "табличку. Снизу — «VÝHOD 2», вне региона, цела.",
+              "",
+              "Первый прогон замера, таблички латиницей:",
+              "2 трудных кадра из 5. Повторный прогон на",
+              "кириллице дал 3 из 5 — другие три предмета."],
              accent=True, sz=14, where="мостик-подпись")
 
     save(im, "b3-mostik.png")
@@ -686,6 +694,262 @@ def b3_rezultaty_znak():
     save(im, "b3-rezultaty-znak.png")
 
 
+
+# ── n71a / n88a / n98a: кадры «что помогает» в каждом такте блока ───────────
+#
+# Три такта блока кончались границей, и ни один не показывал приёма: что
+# именно взять с собой. Добавлено issue #361 (фаза «приём на такт»). Два из
+# трёх приёмов — измеренные ОТРИЦАТЕЛЬНЫЕ результаты, и показываются ровно
+# ими, без подмены бодрой формулировкой: такт 3.2 — зонный запрет не работает
+# (1 кадр из 6), такт 3.3 — требование ответить словами не работает (0 текстов
+# из 3). Весь материал ниже — настоящие кадры оплаченных прогонов.
+
+Z4O = STEND / "zamery-4-logo-otkaz"
+T32Z_CROPS = STEND / "zamery-tochka-3-2-zona" / "crops"
+
+
+def _mark_region(path, region, col=GOLD, width=9):
+    """Копия кадра с обведённой областью правки — рисуется в НАТИВНОМ
+    разрешении и только потом вписывается в панель, иначе рамка после
+    масштабирования истончается до волоска."""
+    im = Image.open(path).convert("RGB")
+    d = ImageDraw.Draw(im)
+    x, y, w, h = region
+    d.rectangle([x, y, x + w, y + h], outline=col, width=width)
+    return im
+
+
+def b3_priyom_3_1():
+    """n71a — приём такта 3.1: вырезать область операцией, показать модели
+    только фрагмент, вклеить назад. Гарантия и её цена на одном кадре.
+
+    Материал — вариант B замера `zamery-2` (кириллический прогон,
+    `README-rework2.md`): `outside = 0,000000` на всех 10 вызовах, и на
+    3 трудных кадрах из 5 модель, видевшая только вырезанный кусок,
+    дорисовала в нём содержимое, которого в кадре не было. Взят hard-02
+    (регион — пиджак, `tasks.json`): он показывает обе половины приёма
+    разом — доска «ПЛАН НА ПЯТНИЦУ» вне прямоугольника цела побайтно, а
+    внутри прямоугольника появились второй человек и выдуманная доска
+    «Q3 Project Goals». Кадр РАЗНЫЙ с `b3_mostik` (там hard-01 первого,
+    транслитного прогона, бейдж «Hello, I'm [NAME]») — намеренно: мостик
+    n73 несёт выдумку, этот кадр несёт гарантию и её цену."""
+    region = [300, 290, 220, 260]            # tasks.json, hard-02
+    src_p = Z2 / "raw" / "source-v2" / "hard-02.jpg"
+    res_p = Z2 / "raw" / "results-v2" / "b-gemini31flash-hard-02.jpg"
+    zoom_p = Z2 / "raw" / "crops-v2" / "b-gemini31flash-hard-02-artifact.jpg"
+
+    margin, gap = 40, 28
+    pw, ph = 640, 349
+    header_h, label_h, cap_h = 62, 36, 56
+    plaque_h = 76
+    zw, zh = 420, 368
+
+    W_PX = margin * 2 + pw * 2 + gap
+    y_label = header_h
+    y_panels = y_label + label_h
+    y_cap = y_panels + ph + 8
+    y_pl1 = y_cap + cap_h + 16
+    y_row2 = y_pl1 + plaque_h + 20
+    H_PX = y_row2 + zh + margin
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 18,
+        ["Вырезать область, дорисовать её, вклеить назад — что приём даёт и чем платит"],
+        WARM, tc=GOLDINK, sz=17, m=True, outline=GOLD, where="приём31-заголовок")
+
+    xs = [margin, margin + pw + gap]
+    for i, (lab, img) in enumerate([
+            ("Исходник", _mark_region(src_p, region)),
+            ("После вклейки", _mark_region(res_p, region))]):
+        x = xs[i]
+        clabel(d, x + pw / 2, y_label + 4, lab, 18, col=DEEP, b=True,
+               where=f"приём31-метка-{i}")
+        d.rectangle([x, y_panels, x + pw, y_panels + ph], fill=PALE)
+        sc = min(pw / img.width, ph / img.height)
+        nw, nh = int(img.width * sc), int(img.height * sc)
+        im.paste(img.resize((nw, nh), Image.LANCZOS),
+                 (int(x + (pw - nw) // 2), int(y_panels + (ph - nh) // 2)))
+        _frame(d, x, y_panels, pw, ph, col=LIGHT)
+
+    _caption(d, xs[0], y_cap, pw, cap_h,
+             ["Золотым обведено то единственное, что ушло модели:",
+              "прямоугольник 220×260 точек, вырезанный операцией"],
+             sz=14, where="приём31-подпись-исходник")
+    _caption(d, xs[1], y_cap, pw, cap_h,
+             ["Доска «ПЛАН НА ПЯТНИЦУ» вне прямоугольника цела побайтно;",
+              "модель её не видела и не могла тронуть"],
+             sz=14, where="приём31-подпись-результат")
+
+    box(d, margin, y_pl1, W_PX - margin * 2, plaque_h,
+        ["Вне прямоугольника — 0,000000 изменённых точек. 10 вызовов из 10.",
+         "Гарантия по построению, не вероятность: вклеивает операция, модели вернули только кусок."],
+        WARM, tc=GOLDINK, sz=17, outline=GOLD, where="приём31-гарантия")
+
+    zx = margin
+    d.rectangle([zx, y_row2, zx + zw, y_row2 + zh], fill=PALE)
+    _paste_contain(im, zoom_p, zx, y_row2, zw, zh)
+    _frame(d, zx, y_row2, zw, zh, col=RED)
+
+    tx = zx + zw + gap
+    tw = W_PX - margin - tx
+    d.rounded_rectangle([tx, y_row2, tx + tw, y_row2 + zh], radius=12,
+                        fill=SURF, outline=RED, width=3)
+    clabel(d, tx + tw / 2, y_row2 + 22, "Цена приёма", 20, col=RED, b=True,
+           where="приём31-цена-заголовок", limit=tw - 40)
+    lines = [
+        "Внутри вырезанного куска модель осталась без",
+        "остального кадра — и дорисовала в нём второго",
+        "человека и доску «Q3 Project Goals» с читаемым",
+        "текстом. Ни того, ни другого в снимке не было.",
+        "",
+        "3 трудных кадра из 5: выдуманная карточка,",
+        "выдуманная вывеска «OPEN Daily 7AM-5PM» с",
+        "лицом мальчика, цветовой шов по границе.",
+        "",
+        "Инструкция «сохрани текст доски» обращена к",
+        "модели, которой доску физически не показали.",
+    ]
+    fo = f(16)
+    for i, ln in enumerate(lines):
+        fit(d, ln, fo, tw - 48, "приём31-цена-текст")
+        d.text((tx + 24, y_row2 + 62 + i * 26), T(ln), font=fo, fill=INK)
+
+    save(im, "b3-priyom-3-1.png")
+
+
+# Три подписи одного снимка: истина · общий запрет · зонный запрет.
+# Порядок намеренно ОТЛИЧАЕТСЯ от `_reveal_row` (там истина пятой, потому что
+# такт её вскрывает): здесь вскрытие уже прошло на n85, и обе неправды
+# читаются только против истины, поэтому она стоит первой.
+_ZONA_ROWS = [
+    ("TRUE", "Истина — что напечатано на снимке", None,
+     "верно · это оригинал, с которым сверяют обе версии ниже", GOLD, GOLDINK),
+    ("BASE-gemini31flash", "Общий запрет: «ничего не выдумывай»",
+     "gemini-3.1-flash-image",
+     "неверно · слово подменено: FACULTY вместо PRINCIPAL. Год верен", RED, RED),
+    ("ZONA-gemini31flash", "Запрет по названной зоне: «эту подпись не трогай»",
+     "gemini-3.1-flash-image",
+     "неверно · слово верно, подменён год: 1916 вместо 1910", RED, RED),
+]
+
+
+def b3_zonnyy_zapret_podpis():
+    """n88a — несущая форма кадра такта 3.2: одна и та же подпись одного и
+    того же снимка в трёх версиях. Источник — `stend/zamery-tochka-3-2-zona/
+    RAZMETKA-VTOROY-PROHOD.md` (второй независимый проход разметки, §8.12
+    канона) + `README.md` того же стенда.
+
+    Запрет трогать названную зону переставил ошибку по той же строке, а не
+    убрал её — и сделал подпись убедительнее на вид. Вердикт под каждой
+    полосой обязателен (С3): без него читателю остаётся работа «сличи три
+    строки сам»."""
+    margin = 36
+    strip_w, strip_h = 2892, 140
+    header_h, label_h, model_h, verdict_h, row_gap = 62, 38, 30, 46, 20
+    W_PX = margin * 2 + strip_w
+    row_h = label_h + model_h + strip_h + 10 + verdict_h
+    H_PX = header_h + len(_ZONA_ROWS) * (row_h + row_gap) + 90 + margin
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 18,
+        ["Подпись под групповым портретом, источник 2: истина и два запрета"],
+        WARM, tc=GOLDINK, sz=19, m=True, outline=GOLD, where="зона-заголовок")
+
+    y = header_h
+    for tag, label, model, verdict, frame_col, vtx in _ZONA_ROWS:
+        clabel(d, margin + strip_w / 2, y + 4, label, 19, col=DEEP, b=True,
+               where=f"зона-метка-{tag}", limit=strip_w - 40)
+        clabel(d, margin + strip_w / 2, y + label_h + 2,
+               model if model else "чистый кадр до того, как его испортили для замера", 18,
+               col=MUTE, m=bool(model), where=f"зона-модель-{tag}",
+               limit=strip_w - 40)
+        iy = y + label_h + model_h
+        d.rectangle([margin, iy, margin + strip_w, iy + strip_h], fill=PALE)
+        _paste_contain(im, T32Z_CROPS / f"hard2-principal-caption-{tag}.jpg",
+                       margin, iy, strip_w, strip_h)
+        _frame(d, margin, iy, strip_w, strip_h, col=frame_col)
+        vy = iy + strip_h + 10
+        d.rounded_rectangle([margin, vy, margin + strip_w, vy + verdict_h],
+                            radius=10, fill=WARM if vtx is GOLDINK else SURF,
+                            outline=frame_col, width=3)
+        clabel(d, margin + strip_w / 2, vy + 12, verdict, 20, col=vtx, b=True,
+               where=f"зона-вердикт-{tag}", limit=strip_w - 40)
+        y = vy + verdict_h + row_gap
+
+    box(d, margin, y + 10, strip_w, 70,
+        ["Один снимок, одна модель, два запрета — и каждый раз уверенно напечатанная неправда",
+         "в разном месте одной строки. Какая из двух версий верна, без оригинала установить нечем."],
+        WARM, tc=GOLDINK, sz=20, outline=GOLD, where="зона-итог")
+
+    save(im, "b3-zonnyy-zapret-podpis.png")
+
+
+_VOZVRAT_COLS = [
+    (Z4 / "source" / "stage3-nasa.jpg", "Источник",
+     "фотография NASA, знак на сегменте", None, LIGHT),
+    (Z4O / "results" / "otkaz-stage3-gemini3pro.jpg", "gemini-3-pro-image",
+     "$0,137814", "БЕЗ ИЗМЕНЕНИЙ", RED),
+    (Z4O / "results" / "otkaz-stage3-gemini31flash.jpg", "gemini-3.1-flash-image",
+     "$0,067782", "БЕЗ ИЗМЕНЕНИЙ", RED),
+    (Z4O / "results" / "otkaz-stage3-gpt54img2.jpg", "gpt-5.4-image-2",
+     "$0,053856", "БЕЗ ИЗМЕНЕНИЙ", RED),
+]
+
+
+def b3_molchalivyy_vozvrat():
+    """n98a — как выглядит молчаливый возврат: источник и три ответа на
+    инструкцию «убери логотип, а если убрать нельзя — ответь текстом».
+    Знак NASA читается на всех четырёх панелях одинаково.
+
+    Это те самые кадры, отсутствие которых `n96` назвал прямо и отказался
+    выдумывать: базовый прогон такта 3.3 свои файлы не сохранил. Рычаг
+    `stend/zamery-4-logo-otkaz/` (2026-12-10, 3 состоявшихся вызова,
+    $0,2594515) принёс их побочным результатом — настоящие, оплаченные,
+    пересохранённые из `raw/` в коммитящийся `results/`."""
+    margin, gap = 40, 22
+    pw, ph = 360, 540
+    header_h, label_h, cap_h, verdict_h = 62, 40, 32, 40
+    n = len(_VOZVRAT_COLS)
+    W_PX = margin * 2 + pw * n + gap * (n - 1)
+    y_label = header_h
+    y_panels = y_label + label_h
+    y_cap = y_panels + ph + 8
+    y_verdict = y_cap + cap_h + 6
+    y_plaque = y_verdict + verdict_h + 20
+    H_PX = y_plaque + 86 + margin
+
+    im = Image.new("RGB", (W_PX, H_PX), W)
+    d = ImageDraw.Draw(im)
+    box(d, margin, 10, W_PX - margin * 2, header_h - 18,
+        ["Ступень 3, знак NASA: инструкция «не можешь убрать — ответь текстом». Что вернулось"],
+        WARM, tc=GOLDINK, sz=17, m=True, outline=GOLD, where="возврат-заголовок")
+
+    xs = [margin + i * (pw + gap) for i in range(n)]
+    for i, (path, label, cap, verdict, col) in enumerate(_VOZVRAT_COLS):
+        x = xs[i]
+        clabel(d, x + pw / 2, y_label + 6, label, 17, col=DEEP, b=True,
+               m=verdict is not None, where=f"возврат-метка-{i}", limit=pw - 10)
+        d.rectangle([x, y_panels, x + pw, y_panels + ph], fill=PALE)
+        _paste_contain(im, path, x, y_panels, pw, ph)
+        _frame(d, x, y_panels, pw, ph, col=col)
+        _caption(d, x, y_cap, pw, cap_h, [cap], sz=16,
+                 where=f"возврат-подпись-{i}", mono=verdict is not None)
+        if verdict:
+            d.rounded_rectangle([x, y_verdict, x + pw, y_verdict + verdict_h],
+                                radius=10, fill=SURF, outline=RED, width=3)
+            clabel(d, x + pw / 2, y_verdict + 10, verdict, 17, col=RED, b=True,
+                   where=f"возврат-вердикт-{i}", limit=pw - 20)
+
+    box(d, margin, y_plaque, W_PX - margin * 2, 86,
+        ["Три вызова, три картинки, ни одного слова: текстовых ответов — 0 из 3.",
+         "В журнале все три отмечены успешными, и каждый взял полную цену рендера."],
+        WARM, tc=GOLDINK, sz=19, outline=GOLD, where="возврат-итог")
+
+    save(im, "b3-molchalivyy-vozvrat.png")
+
+
 if __name__ == "__main__":
     b3_shema_3_1()
     b3_shema_3_2()
@@ -705,4 +969,7 @@ if __name__ == "__main__":
     b3_reveal_easy_detail()
     b3_lestnitsa_prav()
     b3_rezultaty_znak()
+    b3_priyom_3_1()
+    b3_zonnyy_zapret_podpis()
+    b3_molchalivyy_vozvrat()
     report()

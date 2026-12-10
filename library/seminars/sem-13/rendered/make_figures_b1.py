@@ -601,6 +601,205 @@ def b1_auditoriya_reveal_gpt():
     _auditoriya_group(renders, "b1-auditoriya-reveal-gpt.png")
 
 
+
+# ── n25a: подписи размеров, дорисованные моделью (рычаг «габариты числом») ──
+#
+# Источник кадров — `stend/zamery-tochka-1-2-sm/raw/` (рычаг, НЕ база
+# `zamery-tochka-1-2/raw/`, откуда берут кадры n24/n24a/n24b: там добавленной
+# строки с сантиметрами не было и подписей не появилось ни разу).
+# Координаты выносных линий — `stend/zamery-tochka-1-2-sm/README.md`
+# §«Подпись не совпадает с тем, что нарисовано»: pro rep3 — «10 cm» y 460–632,
+# «45 cm» y 171–632; flash rep2 — «10 cm» y 360–602, «45 cm» y 176–612.
+# Пара кропов внутри панели режется ОДНИМ И ТЕМ ЖЕ диапазоном y и кладётся в
+# ОДНОМ масштабе — поэтому длины двух линий на кадре сравнимы глазом без
+# счёта; колонка столбиков повторяет язык n24/n24a/n24b (сплошной — по факту,
+# контур — по правде), чтобы «какой линия была бы при 4,5×» читалось тем же
+# приёмом, что и на соседних экранах такта.
+
+T12SM = STEND / "zamery-tochka-1-2-sm" / "raw"
+
+
+def _crop_scaled(im, path, box, x, y, scale, outline=None):
+    """Вырезка из настоящего кадра, положенная в заданном масштабе.
+    Возвращает её геометрию (w, h) — рамка и подписи считаются от неё."""
+    src = Image.open(path).convert("RGB").crop(box)
+    w, h = int(src.width * scale), int(src.height * scale)
+    src = src.resize((w, h))
+    im.paste(src, (int(x), int(y)))
+    if outline:
+        d = ImageDraw.Draw(im)
+        d.rectangle([x, y, x + w, y + h], outline=outline, width=3)
+    return w, h
+
+
+def _podpis_strip(d, x, y, w, h, m10, m45):
+    """Три столбика: нарисованная линия «10 cm», нарисованная линия «45 cm» и
+    контур — длина, которую линия «45 cm» обязана была бы иметь, если бы
+    подписанное отношение 4,5 держалось на этом же кадре."""
+    true45 = m10 * 4.5
+    scale = (h - 46) / true45
+    col_w = w / 3
+    base_y = y + h
+    bars = [(m10, "10 cm", GOLD, True), (m45, "45 cm", RED, True),
+            (true45, "по 4,5×", MUTE, False)]
+    for i, (val, lab, col, solid) in enumerate(bars):
+        cx = x + i * col_w + col_w / 2
+        bh = val * scale
+        if solid:
+            d.rectangle([cx - 20, base_y - bh, cx + 20, base_y], fill=col,
+                        outline=DEEP, width=2)
+        else:
+            d.rectangle([cx - 20, base_y - bh, cx + 20, base_y], outline=col, width=3)
+        clabel(d, cx, base_y + 8, lab, 15, col=DEEP, where="podpis-bar", limit=col_w - 4)
+        clabel(d, cx, base_y + 28, f"{int(round(val))}px", 14, col=GOLDINK,
+               where="podpis-bar-px", limit=col_w - 4)
+    clabel(d, x + w / 2, y - 24, "нарисовано · по подписи", 14,
+           col=LIGHT, where="podpis-legend", limit=w - 6)
+
+
+def b1_merch_podpisi():
+    # (путь, модель и повтор, окно подписи «10 cm», окно подписи «45 cm»,
+    #  длина линии «10 cm» px, длина линии «45 cm» px, их отношение, 2 строки)
+    panels = [
+        (T12SM / "hard_sm_google_gemini-3-pro-image_rep3.png",
+         "gemini-3-pro-image · повтор 3",
+         (45, 505, 140, 585), (875, 375, 970, 455), 173, 462, "2,67",
+         "рюкзак/кружка на самом кадре — 3,07 при истинных 4,5",
+         "её собственные линии дают 2,67 — подписано 4,5"),
+        (T12SM / "hard_sm_google_gemini-3.1-flash-image_rep2.png",
+         "gemini-3.1-flash-image · повтор 2",
+         (52, 400, 114, 540), (948, 350, 1010, 490), 243, 437, "1,80",
+         "рюкзак/кружка на самом кадре — 1,95, худший из восьми",
+         "её собственные линии дают 1,80 — подписано 4,5"),
+    ]
+    PH, GAP, CAP_H, pad = 520, 26, 240, 40
+    FRAME_W, CROP_W, STRIP_W, inner, cgap = 760, 310, 300, 20, 16
+    panel_w = FRAME_W + inner + CROP_W + inner + STRIP_W
+    CW = pad * (len(panels) + 1) + panel_w * len(panels)
+    im = Image.new("RGB", (CW, PH + GAP + CAP_H), W)
+    d = ImageDraw.Draw(im)
+
+    x = pad
+    for (path, tag, b10, b45, m10, m45, ratio, l1, l2) in panels:
+        px, py, nw, nh = _paste_contain(im, path, x, 0, FRAME_W, PH)
+        d.rectangle([px, py, px + nw, py + nh], outline=TEAL, width=3)
+
+        # Вырезки самих подписей, увеличенные. Широкая подпись (горизонтальная)
+        # кладётся столбиком, узкая и высокая (повёрнутая на 90°) — рядом:
+        # иначе первая не увеличивается, а вторая не влезает по высоте.
+        cx0, cy0 = x + FRAME_W + inner, 44
+        avail_h = PH - cy0 - 26
+        w0, h0 = b10[2] - b10[0], b10[3] - b10[1]
+        stack = w0 >= h0
+        if stack:
+            sc = min(CROP_W / w0, (avail_h - cgap) / (h0 * 2))
+            cw, ch = _crop_scaled(im, path, b10, cx0, cy0, sc, outline=GOLD)
+            _crop_scaled(im, path, b45, cx0, cy0 + ch + cgap, sc, outline=RED)
+            used_h = ch * 2 + cgap
+        else:
+            sc = min((CROP_W - cgap) / (w0 * 2), avail_h / h0)
+            cw, ch = _crop_scaled(im, path, b10, cx0, cy0, sc, outline=GOLD)
+            _crop_scaled(im, path, b45, cx0 + cw + cgap, cy0, sc, outline=RED)
+            used_h = ch
+        clabel(d, cx0 + CROP_W / 2, cy0 - 36,
+               "подписи крупно — их дорисовала модель", 14, col=LIGHT,
+               where="podpisi-kropy", limit=CROP_W + 10)
+        clabel(d, cx0 + CROP_W / 2, cy0 + used_h + 10,
+               f"{m10} px против {m45} px — это {ratio}", 17, col=GOLDINK, b=True,
+               where="podpisi-kropy-chislo", limit=CROP_W + 10)
+
+        _podpis_strip(d, cx0 + CROP_W + inner, 54, STRIP_W, PH - 110, m10, m45)
+
+        box(d, x, PH + GAP, panel_w, CAP_H,
+            [tag, "подписи «10 cm» · «14.5 cm» · «21 cm» · «45 cm» — бриф их запрещал", l1, l2,
+             "столбики: сплошной — длина нарисованной линии, контур — какой она была бы при 4,5×"],
+            WARM, tc=GOLDINK, sz=20, outline=GOLD, where=f"n25a-подпись-{tag}")
+        x += panel_w + pad
+    save(im, "b1-merch-podpisi.png")
+
+
+# ── n33a: план картинкой на входе — референс и то, что из него вышло ────────
+#
+# Источник — `stend/zamery-tochka-1-3-plan/`: референс `../zamery-tochka-1-3/
+# blueprint.png` (вариант «с подписями», читается оттуда же, откуда его читал
+# сам прогон) и два настоящих рендера из `raw/renders/`. Третья форма утечки
+# (графика чистого плана на полях кадра у `chistyy × gemini-3-pro`) на фигуру
+# не вынесена — она стоит строкой таблицы на самом слайде; здесь показаны две,
+# которые читаются с кадра без пояснения.
+#
+# Нижняя полоса — готовые кропы второго прохода разметки
+# (`RAZMETKA-VTOROY-PROHOD.md`): полоса столов целиком и одна табличка при
+# восьмикратном увеличении. Нарисованных «под результат модели» объектов на
+# фигуре нет ни одного — всё это настоящие пиксели прогона.
+
+T13P = STEND / "zamery-tochka-1-3-plan"
+
+
+def b1_plan_kartinkoy():
+    panels = [
+        (T13 / "blueprint.png", "План, приложенный к запросу",
+         "12 столов, 4 ряда по 3, экран слева, 2 окна",
+         "номера 1–12, заголовок и подвал — на плане есть", None),
+        (T13P / "raw" / "renders" / "podpisi-google_gemini-3-pro-image-run1.png",
+         "gemini-3-pro-image · прогон 1",
+         "модель пересняла само задание — заголовок",
+         "и подвал кириллицей, в макете страницы",
+         [(0.05, 0.012, 0.70, 0.088), (0.05, 0.915, 0.56, 0.958)]),
+        (T13P / "raw" / "renders" / "podpisi-google_gemini-31-flash-image-run1.png",
+         "gemini-3.1-flash-image · прогон 1",
+         "на углу каждого стола — белая табличка",
+         "со значком: номера плана стали предметом",
+         [(0.03, 0.595, 0.98, 0.745)]),
+    ]
+    PH, GAP, CAP_H, pad, ZOOM_H = 500, 24, 190, 36, 200
+    ZGAP, ZCAP = 28, 104
+
+    def col_w(path):
+        iw, ih = Image.open(path).size
+        return round(PH * iw / ih)
+
+    ws = [col_w(p) for p, *_ in panels]
+    CW = pad * (len(panels) + 1) + sum(ws)
+    HH = PH + GAP + CAP_H + ZGAP + ZOOM_H + ZCAP
+    im = Image.new("RGB", (CW, HH), W)
+    d = ImageDraw.Draw(im)
+
+    x = pad
+    for (path, tag, l1, l2, boxes), w in zip(panels, ws):
+        px, py, nw, nh = _paste_contain(im, path, x, 0, w, PH)
+        col = LIGHT if boxes is None else GOLD
+        d.rectangle([px, py, px + nw, py + nh], outline=col, width=4)
+        for frac in (boxes or []):
+            _hl(d, px, py, nw, nh, *frac, col=RED, wd=5)
+        box(d, x, PH + GAP, w, CAP_H, [tag, l1, l2],
+            SURF if boxes is None else WARM,
+            tc=DEEP if boxes is None else GOLDINK,
+            sz=20, outline=col, where=f"n33a-подпись-{tag}")
+        x += w + pad
+
+    # нижняя полоса: та же утечка — ряд столов целиком и одна табличка крупно
+    zy = PH + GAP + CAP_H + ZGAP
+    inner = CW - 2 * pad
+    big_w = int(inner * 0.70)
+    tw = inner - big_w - 24
+    th_scale = min(tw / 776, ZOOM_H / 272)
+    th = int(272 * th_scale)
+    bh_pre = int(208 * big_w / 2250)
+    row_h = max(bh_pre, th)
+    bw, bh = _crop_scaled(im, T13P / "utechka-polosa-stolov.png",
+                          (0, 0, 2250, 208), pad, zy + (row_h - bh_pre) // 2,
+                          big_w / 2250, outline=RED)
+    _crop_scaled(im, T13P / "utechka-tablichka-levaya.png", (0, 0, 776, 272),
+                 pad + bw + 24, zy + (row_h - th) // 2, th_scale, outline=RED)
+    box(d, pad, zy + row_h + 14, inner, ZCAP - 20,
+        ["Ряд столов целиком и одна табличка при восьмикратном увеличении: значок нечитаем — "
+         "псевдотекст в форме цифры",
+         "На прогонах с чистым планом и на двух других прогонах того же варианта табличек нет "
+         "ни одной — они появились там, где план пронумерован"],
+        WARM, tc=GOLDINK, sz=19, outline=RED, where="n33a-кроп-утечки")
+    save(im, "b1-plan-kartinkoy.png")
+
+
 if __name__ == "__main__":
     b1_afisha_predskazanie()
     b1_afisha_vskrytie()
@@ -611,7 +810,9 @@ if __name__ == "__main__":
     b1_merch_ruler_pro()
     b1_merch_ruler_flash()
     b1_merch_ruler_gpt()
+    b1_merch_podpisi()
     b1_auditoriya_reveal_pro()
     b1_auditoriya_reveal_flash()
     b1_auditoriya_reveal_gpt()
+    b1_plan_kartinkoy()
     report()

@@ -1,0 +1,4 @@
+bee0b7c4dd81f3d0fad5dee2c38a8061  briefs.py
+368b34fa6eba257aecdce8653532401d  ruler.py
+6254d8c336e7f5f3a3b4b92166a00b9b  gabarity.yaml
+3c8be70687db6faf3b5070006993e727  harness_call.py

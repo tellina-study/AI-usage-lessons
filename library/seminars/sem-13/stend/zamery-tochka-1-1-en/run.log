@@ -1,0 +1,25 @@
+=== en-hard-gemini3pro-r1 === (текущий расход $0.0070)
+  wall_s=31.71 cost=0.139478 -> en-hard-gemini3pro-r1.jpg
+=== en-hard-gemini31flash-r1 === (текущий расход $0.1464)
+  wall_s=18.16 cost=0.0673085 -> en-hard-gemini31flash-r1.jpg
+=== en-hard-gpt54img2-r1 === (текущий расход $0.2138)
+  wall_s=38.02 cost=0.045452 -> en-hard-gpt54img2-r1.jpg
+=== en-hard-gemini3pro-r2 === (текущий расход $0.2592)
+  wall_s=25.56 cost=0.138782 -> en-hard-gemini3pro-r2.jpg
+=== en-hard-gemini31flash-r2 === (текущий расход $0.3980)
+=== en-hard-gemini3pro-r1 === (уже есть, пропуск)
+=== en-hard-gemini31flash-r1 === (уже есть, пропуск)
+=== en-hard-gpt54img2-r1 === (уже есть, пропуск)
+=== en-hard-gemini3pro-r2 === (уже есть, пропуск)
+=== en-hard-gemini31flash-r2 === (текущий расход $0.3980)
+  wall_s=20.21 cost=0.0673085 -> en-hard-gemini31flash-r2.jpg
+=== en-hard-gpt54img2-r2 === (текущий расход $0.4653)
+  wall_s=37.37 cost=0.042872 -> en-hard-gpt54img2-r2.jpg
+=== en-hard-gemini3pro-r3 === (текущий расход $0.5082)
+  wall_s=29.86 cost=0.13877 -> en-hard-gemini3pro-r3.jpg
+=== en-hard-gemini31flash-r3 === (текущий расход $0.6469)
+  wall_s=17.04 cost=0.0673085 -> en-hard-gemini31flash-r3.jpg
+=== en-hard-gpt54img2-r3 === (текущий расход $0.7142)
+  wall_s=48.33 cost=0.045452 -> en-hard-gpt54img2-r3.jpg
+
+Вызовов корпуса: 9 из 9. Расход с пробным вызовом: $0.7597

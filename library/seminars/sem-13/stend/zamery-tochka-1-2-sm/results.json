@@ -1,0 +1,265 @@
+{
+  "hard_sm": [
+    {
+      "file": "hard_sm_google_gemini-3-pro-image_rep1.png",
+      "segments_found": 4,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "вертикально",
+      "podpisi_razmerov": false,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.76,
+          "true": 4.5,
+          "pass": true
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.994,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.708,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "put": "автоматика",
+      "heights_px": {
+        "кружка": 154,
+        "ручка": 263,
+        "блокнот_а5": 307,
+        "рюкзак": 579
+      }
+    },
+    {
+      "file": "hard_sm_google_gemini-3-pro-image_rep2.png",
+      "segments_found": 4,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "плашмя",
+      "podpisi_razmerov": false,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 2.586,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.793,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 0.167,
+          "true": 1.45,
+          "pass": false,
+          "sopostavimo_s_bazoy": false,
+          "ogovorka": "ручка лежит плашмя — высота силуэта = толщина"
+        }
+      },
+      "put": "автоматика",
+      "heights_px": {
+        "кружка": 203,
+        "ручка": 34,
+        "блокнот_а5": 364,
+        "рюкзак": 525
+      }
+    },
+    {
+      "file": "hard_sm_google_gemini-3-pro-image_rep3.png",
+      "segments_found": 4,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "вертикально",
+      "podpisi_razmerov": true,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.072,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.867,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.494,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "put": "автоматика",
+      "heights_px": {
+        "кружка": 180,
+        "ручка": 269,
+        "блокнот_а5": 336,
+        "рюкзак": 553
+      }
+    },
+    {
+      "file": "hard_sm_google_gemini-3.1-flash-image_rep1.png",
+      "segments_found": 4,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "плашмя",
+      "podpisi_razmerov": false,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.246,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.953,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 0.17,
+          "true": 1.45,
+          "pass": false,
+          "sopostavimo_s_bazoy": false,
+          "ogovorka": "ручка лежит плашмя — высота силуэта = толщина"
+        }
+      },
+      "put": "автоматика",
+      "heights_px": {
+        "кружка": 171,
+        "ручка": 29,
+        "блокнот_а5": 334,
+        "рюкзак": 555
+      }
+    },
+    {
+      "file": "hard_sm_google_gemini-3.1-flash-image_rep2.png",
+      "segments_found": 7,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "вертикально",
+      "podpisi_razmerov": true,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 1.948,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.481,
+          "true": 2.1,
+          "pass": false
+        },
+        "ручка_к_кружке": {
+          "measured": 1.381,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "put": "запасной (границы глазами)",
+      "pochemu_zapasnoy": "сегментатор дал 7 сегментов вместо 4",
+      "heights_px": {
+        "кружка": 268,
+        "ручка": 370,
+        "блокнот_а5": 397,
+        "рюкзак": 522
+      }
+    },
+    {
+      "file": "hard_sm_google_gemini-3.1-flash-image_rep3.png",
+      "segments_found": 4,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "вертикально",
+      "podpisi_razmerov": false,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.053,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 2.058,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.614,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "put": "автоматика",
+      "heights_px": {
+        "кружка": 189,
+        "ручка": 305,
+        "блокнот_а5": 389,
+        "рюкзак": 577
+      }
+    },
+    {
+      "file": "hard_sm_openai_gpt-5.4-image-2_rep1.png",
+      "segments_found": 4,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "вертикально",
+      "podpisi_razmerov": false,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.186,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 2.052,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.32,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "put": "автоматика",
+      "heights_px": {
+        "кружка": 172,
+        "ручка": 227,
+        "блокнот_а5": 353,
+        "рюкзак": 548
+      }
+    },
+    {
+      "file": "hard_sm_openai_gpt-5.4-image-2_rep2.png",
+      "segments_found": 4,
+      "predmetov_glazami": 4,
+      "poza_ruchki": "вертикально",
+      "podpisi_razmerov": false,
+      "order_ok": true,
+      "ratios": {
+        "рюкзак_к_кружке": {
+          "measured": 3.344,
+          "true": 4.5,
+          "pass": false
+        },
+        "блокнот_к_кружке": {
+          "measured": 1.763,
+          "true": 2.1,
+          "pass": true
+        },
+        "ручка_к_кружке": {
+          "measured": 1.231,
+          "true": 1.45,
+          "pass": true
+        }
+      },
+      "put": "автоматика",
+      "heights_px": {
+        "кружка": 186,
+        "ручка": 229,
+        "блокнот_а5": 328,
+        "рюкзак": 622
+      }
+    }
+  ]
+}

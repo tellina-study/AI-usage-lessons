@@ -1,0 +1,16 @@
+{
+  "v3-gemini31flash-python": {
+    "n_pixels": 16384,
+    "frac_palette": 0.7336,
+    "frac_neutral": 0.1122,
+    "frac_drift": 0.1542,
+    "held_palette": false
+  },
+  "v3-gemini3pro-python": {
+    "n_pixels": 16384,
+    "frac_palette": 0.7297,
+    "frac_neutral": 0.1192,
+    "frac_drift": 0.1511,
+    "held_palette": false
+  }
+}

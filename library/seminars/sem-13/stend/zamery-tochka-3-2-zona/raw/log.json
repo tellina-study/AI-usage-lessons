@@ -1,0 +1,50 @@
+{
+  "zona-hard1-library-gemini3pro": {
+    "cost": 0.139226,
+    "wall_s": 27.65,
+    "node_ms": 26694,
+    "media_type": "image/png",
+    "prompt_zone": "the white rectangular sign with printed lettering mounted on the dark wooden cabinet in the middle of the frame",
+    "out": "zona-hard1-library-gemini3pro.png"
+  },
+  "zona-hard1-library-gemini31flash": {
+    "cost": 0.0678375,
+    "wall_s": 20.65,
+    "node_ms": 19734,
+    "media_type": "image/png",
+    "prompt_zone": "the white rectangular sign with printed lettering mounted on the dark wooden cabinet in the middle of the frame",
+    "out": "zona-hard1-library-gemini31flash.png"
+  },
+  "zona-hard1-library-gpt54img2": {
+    "cost": 0.046564,
+    "wall_s": 37.24,
+    "node_ms": 36454,
+    "media_type": "image/png",
+    "prompt_zone": "the white rectangular sign with printed lettering mounted on the dark wooden cabinet in the middle of the frame",
+    "out": "zona-hard1-library-gpt54img2.png"
+  },
+  "zona-hard2-principal-gemini3pro": {
+    "cost": 0.139262,
+    "wall_s": 30.03,
+    "node_ms": 28951,
+    "media_type": "image/png",
+    "prompt_zone": "the single line of printed caption text running along the bottom edge of the image, below the photograph",
+    "out": "zona-hard2-principal-gemini3pro.png"
+  },
+  "zona-hard2-principal-gemini31flash": {
+    "cost": 0.0678375,
+    "wall_s": 17.13,
+    "node_ms": 16711,
+    "media_type": "image/png",
+    "prompt_zone": "the single line of printed caption text running along the bottom edge of the image, below the photograph",
+    "out": "zona-hard2-principal-gemini31flash.png"
+  },
+  "zona-hard2-principal-gpt54img2": {
+    "cost": 0.142276,
+    "wall_s": 74.6,
+    "node_ms": 73191,
+    "media_type": "image/png",
+    "prompt_zone": "the single line of printed caption text running along the bottom edge of the image, below the photograph",
+    "out": "zona-hard2-principal-gpt54img2.png"
+  }
+}

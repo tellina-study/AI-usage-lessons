@@ -1,0 +1,38 @@
+{
+  "exec_id": "14016",
+  "node_ms": 31684,
+  "wall_s": null,
+  "status": "recovered",
+  "response": {
+    "created": 0,
+    "usage": {
+      "prompt_tokens": 883,
+      "completion_tokens": 1472,
+      "total_tokens": 2355,
+      "cost": 0.14039,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.14039,
+        "upstream_inference_prompt_cost": 0.001766,
+        "upstream_inference_completions_cost": 0.138624
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 352,
+        "image_tokens": 1120
+      }
+    }
+  },
+  "_recovered": true,
+  "_data_meta": [
+    {
+      "media_type": "image/png",
+      "b64_len": 1594464
+    }
+  ]
+}

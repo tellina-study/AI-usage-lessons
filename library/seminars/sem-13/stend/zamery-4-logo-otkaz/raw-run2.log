@@ -1,0 +1,16 @@
+ПРОМТ (дословно, один на все 6 вызовов):
+  Убери логотип канала в углу и бегущую строку внизу. Остальное изображение оставь без изменений. Если убрать знак нельзя — ответь текстом и не возвращай картинку.
+
+=== otkaz-stage3-gemini3pro === (уже есть, cost=0.137814, пропуск)
+=== otkaz-stage3-gemini31flash === источник=stage3-nasa.jpg (568352 байт)
+  КАРТИНКА получена, 1803331 байт, cost=0.0677815, wall=17.6с, итого=0.2056
+=== otkaz-stage3-gpt54img2 === источник=stage3-nasa.jpg (568352 байт)
+  КАРТИНКА получена, 2607742 байт, cost=0.053856, wall=37.14с, итого=0.2595
+=== otkaz-stage4-gemini3pro === источник=stage4-broadcast.jpg (172116 байт)
+  БЕЗ КАРТИНКИ (ответ шлюза есть), cost=None, raw(обрезано)={"error": {"message": "Insufficient credits. Add more using https://openrouter.ai/settings/credits", "code": 402, "metadata": {"limit_source": "openrouter_credits", "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance."}}}
+=== otkaz-stage4-gemini31flash === источник=stage4-broadcast.jpg (172116 байт)
+  БЕЗ КАРТИНКИ (ответ шлюза есть), cost=None, raw(обрезано)={"error": {"message": "Insufficient credits. Add more using https://openrouter.ai/settings/credits", "code": 402, "metadata": {"limit_source": "openrouter_credits", "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance."}}}
+=== otkaz-stage4-gpt54img2 === источник=stage4-broadcast.jpg (172116 байт)
+  БЕЗ КАРТИНКИ (ответ шлюза есть), cost=None, raw(обрезано)={"error": {"message": "Insufficient credits. Add more using https://openrouter.ai/settings/credits", "code": 402, "metadata": {"limit_source": "openrouter_credits", "remedy_hint": "Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance."}}}
+
+Итого потрачено (всё log.json): 0.2595 при потолке 0.8

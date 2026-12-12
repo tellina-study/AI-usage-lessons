@@ -439,9 +439,8 @@ def _draw_vynoska(s, d, v, x, y_top, w, bw, st, tag):
     y_dot = y_top + st.vyn_gap
     prims.rect(s, cx - st.vyn_rule / 2, y_dot, st.vyn_rule, st.vyn_stem,
                MID, count="акцент")
-    prims.rect(s, cx - st.vyn_dot / 2, y_dot - st.vyn_dot / 2,
-               st.vyn_dot, st.vyn_dot, MID, radius=True, radius_adj=0.5,
-               count="акцент")
+    prims.oval(s, cx - st.vyn_dot / 2, y_dot - st.vyn_dot / 2,
+               st.vyn_dot, st.vyn_dot, MID, count="акцент")
     floor.pt(st.vyn_pt, tag, "выноска архитектуры")
     iw = max(0.3, w - 2 * st.vyn_pad)
     th = metrics.est_h(v["text"], st.vyn_pt, iw, st.vyn_ls)

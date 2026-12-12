@@ -67,7 +67,7 @@ from dataclasses import dataclass
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
 from . import floor, markup, metrics, prims, report
-from .theme import DEEP, GOLD, LIGHT, MID, OUTLINE, SURFACE, TEAL
+from .theme import DEEP, GOLD, LIGHT, MID, OUTLINE, PAD_IN, SURFACE, TEAL
 
 NEEDS_ROWS = False          # таймлайн читает `stages`/`marks` либо `rows`
 
@@ -97,6 +97,10 @@ class TimelineStyle:
     stage_pt: float = 13.0
     stage_ls: float = 1.10
     stage_gap: float = 0.12      # просвет «подпись стадии → точка»
+    # ── раскладка подписей стадий (круг R5 пробы, та же правка, что Т-41
+    #    сделала у оси) ──────────────────────────────────────────────────
+    lab_gap: float = PAD_IN      # просвет между СОСЕДНИМИ подписями
+    lab_slack: float = 0.04      # запас рамки над её собственным текстом
     lead_h: float = 0.36         # длина выноски от точки до коробки
     lead_w: float = 0.032        # толщина выноски
     box_pad: float = 0.14
@@ -308,15 +312,61 @@ def stage_x(i, d, x, w, st=DEFAULT):
     return x + side + (w - 2 * side) * i / (n - 1)
 
 
+def _stage_lab_w(txt, st, cap):
+    """Ширина рамки подписи стадии — по САМОЙ ДЛИННОЙ ЕЁ СОБСТВЕННОЙ СТРОКЕ,
+    а не по доле ленты (круг R5 пробы).
+
+    ТА ЖЕ БОЛЕЗНЬ, ЧТО ЧИНИЛАСЬ У ОСИ ЗАПИСЬЮ Т-41, и здесь она была
+    спрятана ровнее. Подпись ставилась рамкой `sx − lane_w / 2` шириной в
+    целую дорожку, то есть РОВНО ВПРИТЫК к соседней: наезда нет, зазора
+    тоже нет — ноль. Наезда нет только потому, что стадии стоят
+    равноотстояще; стоило бы одной подписи быть чуть шире своей дорожки —
+    и она села бы на соседку молча, потому что `[высота]` этого не видит
+    (надпись не наезжает НИ НА ЧТО, она просто шире рамки).
+
+    Потолок — та же `lane_w`: одна подпись не вправе съесть всю ленту.
+    Высота дорожки (`stages_h`) считается по ЭТОЙ же ширине, одним местом
+    на меру и на рисование."""
+    need = max(metrics.text_w(ln, st.stage_pt, True)
+               for ln in (txt or "—").split("\n")) / 72.0
+    return min(cap, need + st.lab_slack)
+
+
+def place_stages(d, x, w, st=DEFAULT):
+    """РАСКЛАДКА ПОДПИСЕЙ СТАДИЙ: `{номер стадии: (левый край, ширина)}`.
+
+    Проход слева направо (каждая следующая начинается не раньше, чем
+    кончилась предыдущая плюс `lab_gap`), затем справа налево (упёрлись в
+    правый край — сдвигаемся обратно, сохраняя порядок), затем зажим к
+    кромкам ленты. Устройство — `axis._place`, не вторая его выдумка:
+    разница лишь в том, что у ленты одна дорожка, а не две, и подписи
+    всегда центрируются на своей точке, пока их не раздвинуло."""
+    n = len(d["stages"])
+    cap = lane_w(d, w, st)
+    ws = [_stage_lab_w(t, st, cap) for t in d["stages"]]
+    xs = [stage_x(i, d, x, w, st) for i in range(n)]
+    lx = [cx - ws[i] / 2 for i, cx in enumerate(xs)]
+    cur = x
+    for i in range(n):
+        lx[i] = max(lx[i], cur)
+        cur = lx[i] + ws[i] + st.lab_gap
+    cur = x + w
+    for i in range(n - 1, -1, -1):
+        lx[i] = min(lx[i], cur - ws[i])
+        cur = lx[i] - st.lab_gap
+    return {i: (max(lx[i], x), ws[i]) for i in range(n)}
+
+
 def stages_h(d, w, st=DEFAULT):
     """Высота дорожки подписей стадий — по тому, что в ней написано.
 
     Постоянным числом эта высота лгала бы в обе стороны (замер оси,
     `axis.lanes_h`): однострочная подпись оставляет пустоту, трёхстрочная
     молча лезет в заголовок кадра."""
-    lw = lane_w(d, w, st)
-    return max((metrics.est_h(t, st.stage_pt, lw, st.stage_ls, True)
-                for t in d["stages"] if t), default=st.stage_pt / 72.0)
+    place = place_stages(d, 0.0, w, st)
+    return max((metrics.est_h(t, st.stage_pt, place[i][1], st.stage_ls, True)
+                for i, t in enumerate(d["stages"]) if t),
+               default=st.stage_pt / 72.0)
 
 
 def line_cy(d, y, w, st=DEFAULT):
@@ -620,6 +670,7 @@ def draw_stadii(s, sid, d, x, y, w, st=DEFAULT, tag=None):
     tag = tag or sid
     lw = lane_w(d, w, st)
     up_h = stages_h(d, w, st)
+    place = place_stages(d, x, w, st)
     cy = line_cy(d, y, w, st)
     # Линия выходит за крайние точки на половину поля: путь не кончается
     # на последней названной стадии, и обрубленная по точкам линия
@@ -628,12 +679,13 @@ def draw_stadii(s, sid, d, x, y, w, st=DEFAULT, tag=None):
                LIGHT, count="линия")
     for i, t in enumerate(d["stages"]):
         sx = stage_x(i, d, x, w, st)
-        prims.rect(s, sx - st.dot_d / 2, cy - st.dot_d / 2, st.dot_d,
-                   st.dot_d, MID, radius=True, radius_adj=0.5, count="точка")
+        prims.oval(s, sx - st.dot_d / 2, cy - st.dot_d / 2, st.dot_d,
+                   st.dot_d, MID, count="точка")
         if not t:
             continue
         floor.pt(st.stage_pt, tag, "подпись стадии")
-        prims.text_box(s, sx - lw / 2, y, lw, up_h, t, size=st.stage_pt,
+        plx, plw = place[i]
+        prims.text_box(s, plx, y, plw, up_h, t, size=st.stage_pt,
                        bold=True, color=DEEP, align=PP_ALIGN.CENTER,
                        anchor=MSO_ANCHOR.BOTTOM, ls=st.stage_ls,
                        tag=f"{tag}/стадия{i + 1}")

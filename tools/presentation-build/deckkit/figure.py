@@ -81,6 +81,18 @@ class FigureStyle:
     note_italic: bool = True
     max_val_chars: int = 16      # дальше это не число, а фраза
     center: bool = True
+    # ── ПЕРЕВЁРНУТЫЙ КАДР ДО КРОМОК (круг R4 пробы) ──────────────────
+    # Владелец, круг R3: «ассиметричных паттернов так и не хватает, и
+    # вёрстка скучная». Замерено на собранном кадре r108: тёмная коробка
+    # величины занимала верхнюю половину листа (высота по содержимому),
+    # под ней оставалось 2,7" белого — то есть кадр-удар, вся работа
+    # которого в силе контраста, выходил слабее любой соседней плашки.
+    #
+    # `bleed` даёт ему то, ради чего `invert` и заведён: тёмная полоса
+    # ОТ КРОМКИ ДО КРОМКИ на всю высоту тела, прямые углы (скруглённый
+    # край у кромки листа читается как «коробочка у края», см. ту же
+    # оговорку у `media.draw_bleed`), величина посередине.
+    bleed: bool = False
     min_h: float = 1.70
 
 
@@ -186,17 +198,27 @@ def check_figure(sid, fig, w, st=DEFAULT):
             "База называет, ОТ ЧЕГО считается число")
 
 
-def draw_figure(s, sid, fig, x, y, w, st=DEFAULT, tag=None):
+def draw_figure(s, sid, fig, x, y, w, st=DEFAULT, tag=None, h_force=None):
     """Величина во весь кадр: число · золотая черта · единица · база ·
-    оговорка. Возвращает занятую высоту."""
+    оговорка. Возвращает занятую высоту.
+
+    `h_force` — высота полосы, назначенная кадром (см. `st.bleed`). Текст
+    при этом центрируется по ней вертикально; сама мера содержимого
+    (`figure_h`) не трогается, иначе раскладка кадра и рисование
+    разошлись бы."""
     tag = tag or sid
     iw = _iw(w, st)
-    h = figure_h(fig, w, st)
+    h_text = figure_h(fig, w, st)
+    h = max(h_text, h_force) if h_force else h_text
     dark = fig["invert"]
-    prims.ocean_box(s, x, y, w, h,
-                    fill=DEEP if dark else SURFACE,
-                    stroke=DEEP if dark else LIGHT,
-                    stroke_pt=1.5)
+    if st.bleed:
+        prims.rect(s, x, y, w, h, DEEP if dark else SURFACE, count="мотив")
+    else:
+        prims.ocean_box(s, x, y, w, h,
+                        fill=DEEP if dark else SURFACE,
+                        stroke=DEEP if dark else LIGHT,
+                        stroke_pt=1.5)
+    y += max(0.0, (h - h_text) / 2)
     align = PP_ALIGN.CENTER if st.center else PP_ALIGN.LEFT
     f = val_size(fig, w, st)
     floor.pt(f, tag, "величина кадра")

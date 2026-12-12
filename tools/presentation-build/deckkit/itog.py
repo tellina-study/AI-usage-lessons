@@ -47,7 +47,7 @@ from dataclasses import dataclass, replace
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
 from . import floor, markup, metrics, prims, report
-from .theme import DEEP, GOLD, LIGHT, SURFACE
+from .theme import DEEP, GOLD, LIGHT, PAD_IN, SURFACE
 
 # Ключи, которые форма ЧИТАЕТ. Всё прочее называется `[итог]`: молчащий ключ
 # хуже отсутствующего — порядный `arrows` на `s36` стоял, не читался, и
@@ -57,7 +57,16 @@ KEYS = {"yarlyk", "text"}
 
 @dataclass(frozen=True)
 class ItogStyle:
-    pad: float = 0.20            # поле внутри полосы
+    pad: float = PAD_IN          # поле внутри полосы, см. `theme.PAD_IN`
+    # ВЕРТИКАЛЬНЫЙ отступ НЕ сведён к `PAD_IN` нарочно, и это названо, а не
+    # умолчано. Находка владельца — про ЛЕВЫЕ ВЕРТИКАЛИ («границы не бьются
+    # на слайде»), то есть про горизонталь; вертикальный отступ ни одной
+    # вертикали не двигает. А поднять его с прежнего значения до 0,30"
+    # значит отнять у кадра высоту — замерено на этом же круге: сведение
+    # обоих отступов разом дало девять блокирующих `[высота]` на шестнадцати
+    # кадрах при замороженном содержании. Горизонталь сведена, вертикаль
+    # оставлена, обмен назван.
+    vpad: float = 0.16           # внутри полосы СВЕРХУ и СНИЗУ
     chip_pt: float = 14.0        # пол видимого слоя, см. `floor.py`
     chip_pad: float = 0.15       # поле внутри ярлыка, с каждой стороны
     chip_h: float = 0.36
@@ -144,7 +153,7 @@ def itog_h(d, w, st=DEFAULT):
     """Высота полосы — она же то, что полоса отнимает у тела кадра."""
     th = metrics.runs_h(_runs(d, st), text_w(d, w, st), st.text_ls)
     body = max(th, st.chip_h if d["yarlyk"] else 0.0)
-    return max(st.min_h, body + 2 * st.pad)
+    return max(st.min_h, body + 2 * st.vpad)
 
 
 def itog_y(bot, d, w, st=DEFAULT):

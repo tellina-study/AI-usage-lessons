@@ -1,26 +1,84 @@
-# Image source URLs and tier used (Phase 6 acquisition log)
-s01-nobel-2024.jpg | Tier 1 og:image | https://www.nobelprize.org/uploads/2024/10/fig_ke_24_4x3-1024x768.jpg
-s01-galactica.jpeg | Tier 3 press release | https://wp.technologyreview.com/wp-content/uploads/2022/11/spacebears4.jpeg
-s01-stockholm-hall.jpg | Tier 2 Wikimedia | upload.wikimedia.org/wikipedia/commons/.../Konserthuset_fasad_Stora_salen_collage_2017.jpg
-s08-sakana.png | Tier 1 og:image | https://sakana.ai/assets/home/sakana_rect.png
-s13-alphafold3-animation.gif | Tier 2 Wikimedia | upload.wikimedia.org/.../T1044-alphafold3-layey-by-layer.gif
-s13-baker-nobel.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../David_Baker_at_UW_in_2026_03.jpg
-s13-hassabis-nobel.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Demis_Hassabis_2024_Nobel.jpg
-s14-alphafold-ribbon.png | Tier 2 Wikimedia | upload.wikimedia.org/.../AlphaFold_2.png
-s15-boltz-github.png | Tier 1 og:image | opengraph.githubassets.com/.../jwohlwend/boltz
-s18-ecmwf.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Ecmwf.png
-s18-atmospheric-model.png | Tier 2 Wikimedia | upload.wikimedia.org/.../AtmosphericModelSchematic.png
-s19-imo-logo.png | Tier 2 Wikimedia | upload.wikimedia.org/.../IMO_logo.svg
-s21-tess.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../TESS_alone_high_res.jpg
-s21-kepler.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Kepler_Space_Telescope_spacecraft_model_2.png
-s22-allen-institute.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Allen_Institute_for_Brain_Science_Building_01.jpg
-s22-connectome.png | Tier 2 Wikimedia | upload.wikimedia.org/.../White_Matter_Connections_MRI.png
-s22-mouse-brain.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Mouse_brain.jpg
-s22-visual-cortex.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Brodmann_areas_17_18_19.png
-s23-blackholes.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Warped_Space_Time_Black_Holes.webm.jpg
-s23-ligo.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../LLO_Control_Room.jpg
-s24-protein-structure.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Protein-structure.png
-s34-catalysts.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Catalysts.JPG
-s37-yandex.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Yandex_main_office.jpg
-s37-sber.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Sbercity_May_2025.jpg
-nobel-medal.png | Tier 2 Wikipedia EN | upload.wikimedia.org/wikipedia/en/.../Nobel_Prize.png
+# Журнал происхождения изображений Лекции 14 (каталог lec-15/rendered/assets/images)
+# Формат строки: имя-файла | Ярус N тип | адрес
+# Ярусы добычи: 1 og:image/снимок страницы первоисточника · 2 Викисклад · 3 пресс-релиз организации
+#               4 кадр видео · 5 архивная копия (Wayback) · 6 поиск изображений
+# У каждого файла, добытого 2026-12-12, рядом лежит одноимённый .url с полной записью.
+# Пометка [СВЕРЕНО 2026-12-12] — адрес проверен прямым обращением в этот день.
+
+## Добыча 2026-12-12 (круг деки Лекции 14)
+
+alab-ustanovka.png | Ярус 1 og:image пресс-материала | https://www.popsci.com/wp-content/uploads/2023/04/28/XBD-202303-048-001-e1682704522722.png
+  # Пресс-фотография A-Lab, Marilyn Sargent / Berkeley Lab, архивный номер LBL XBD-202303-048-001.
+  # Та же фотография в перепечатке пресс-релиза LBL: https://mse.berkeley.edu/wp-content/uploads/2023/04/LBL-lab-1.jpeg
+alab-roboty-manipulyatory.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_(inorganic_chemistry_autonomous_laboratory).webp
+  # Extended Data статьи Nature 624, 86–91 (2023), CC BY 4.0.
+krio-em-mikroskop.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Titan_Krios_University_of_Leeds.jpg
+kristallizatsiya-belka-kaplya.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Lysozyme_Protein_Crystal_in_Hanging-Drop_Crystallization.jpg
+neurips-2025-prinyatye-stati.png | Ярус 1 снимок страницы первоисточника | https://neurips.cc/virtual/2025/papers.html
+  # Рендер живой страницы службой api.microlink.io; та же страница независимо скачана curl, содержимое совпало.
+otozvannaya-statya-figura.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:AI_generated_figure_published_in_a_Frontiers_journal.png
+  # Рисунок 1 отозванной статьи, DOI 10.3389/fcell.2023.1339390; изображение анатомически откровенно — см. .url.
+oblachnaya-laboratoriya.jpg | Ярус 3 сайт организации | https://ai-science-foundry.cmu.edu/about-ai-science-foundry
+  # Файл: .../cmu-ai-science-foundry-files/styles/large_hero_1920x1080/public/images/BioChemInnovationCloudLab 1 (1).png.webp
+rekonstruktsiya-zritelnoy-kory-myshi.jpg | Ярус 1 og:image | https://alleninstitute.org/brain-science/connectomics
+  # Файл: https://cdn.prod.website-files.com/69a0ca6ef8ecfacbc1d10ea2/69db9c2115fa642cf8ff17b0_minnie-black_optimized.jpg
+  # Сама реконструкция MICrONS (объём minnie65), Nature 640 (2025). Заменяет s22-* — там предмет чужой.
+
+## Записи, заведённые 2026-12-12 на файлы, лежавшие без них
+
+alphafold2-tochnost-i-ustroystvo-modeli.png | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/AlphaFold_2.png/960px-AlphaFold_2.png
+  # Прежнее имя s39-alphafold-db.png — лгало о предмете. Рисунок 1 статьи Nature 596, 583–589 (2021).
+  # ВНИМАНИЕ: байт в байт совпадает с s14-alphafold-ribbon.png (sha1 cb977e5b…) — в каталоге лежат две копии одного файла.
+nobel-medal-800.png | происхождение установлено расчётом: локальное увеличение nobel-medal.png в 1,6 раза (500x492 -> 800x787)
+  # Проверено: уменьшение обратно до 500x492 даёт среднее расхождение 1,15 по каналу. Самостоятельного источника нет.
+s13-alphafold3-frame.png | происхождение установлено расчётом: кадр 0 файла s13-alphafold3-animation.gif
+  # Проверено: расхождение с кадром 0 ровно 0,0; размер совпадает (496x360). Самостоятельного источника нет.
+
+## Майская добыча (запись заведена в фазе 6 майского круга)
+
+s01-nobel-2024.jpg | Ярус 1 og:image | https://www.nobelprize.org/uploads/2024/10/fig_ke_24_4x3-1024x768.jpg
+  # [СВЕРКА 2026-12-12 НЕ УДАЛАСЬ] nobelprize.org отдаёт 403 на любой запрос не из браузера. Адрес не опровергнут и не подтверждён.
+s01-galactica.jpeg | Ярус 3 пресс-релиз | https://wp.technologyreview.com/wp-content/uploads/2022/11/spacebears4.jpeg
+  # [СВЕРЕНО 2026-12-12] Адрес жив. ТОЧНЕЕ: файл в каталоге — обрезка 1200x600 того же оригинала (3000x1688),
+  # полный адрес https://wp.technologyreview.com/wp-content/uploads/2022/11/spacebears4.jpeg?w=1200&h=600&crop=1 — расхождение 0,0.
+s01-stockholm-hall.jpg | Ярус 2 Викисклад | upload.wikimedia.org/wikipedia/commons/.../Konserthuset_fasad_Stora_salen_collage_2017.jpg
+s08-sakana.png | Ярус 1 og:image | https://sakana.ai/assets/home/sakana_rect.png
+  # [СВЕРЕНО 2026-12-12] Адрес жив, отдаёт файл байт в байт тот же.
+s13-alphafold3-animation.gif | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/e/ee/T1044-alphafold3-layey-by-layer.gif
+  # [СВЕРЕНО 2026-12-12] Опознан на Викискладе по sha1 — совпадение точное.
+s13-baker-nobel.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../David_Baker_at_UW_in_2026_03.jpg
+s13-hassabis-nobel.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Demis_Hassabis_2024_Nobel.jpg
+s14-alphafold-ribbon.png | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/AlphaFold_2.png/960px-AlphaFold_2.png
+  # [СВЕРЕНО 2026-12-12] Источник подтверждён. РАСХОЖДЕНИЕ: имя файла обещает ленту структуры белка,
+  # а это рисунок 1 целиком (диаграмма точности + три наложения + схема модели). Имя не исправлено — не моя зона.
+s15-boltz-github.png | Ярус 1 og:image | https://opengraph.githubassets.com/1/jwohlwend/boltz
+  # [СВЕРЕНО 2026-12-12] Адрес жив, отдаёт то же изображение; различается только полоса счётчиков (звёзды/форки) — она меняется со временем.
+s18-ecmwf.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Ecmwf.png
+s18-atmospheric-model.png | Ярус 2 Викисклад | upload.wikimedia.org/.../AtmosphericModelSchematic.png
+s19-imo-logo.png | Ярус 2 Викисклад | upload.wikimedia.org/.../IMO_logo.svg
+s21-tess.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../TESS_alone_high_res.jpg
+s21-kepler.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Kepler_Space_Telescope_spacecraft_model_2.png
+s22-allen-institute.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Allen_Institute_for_Brain_Science_Building_01.jpg
+  # ПРЕДМЕТ ЧУЖОЙ: здание института, а не реконструкция коры. Замена — rekonstruktsiya-zritelnoy-kory-myshi.jpg.
+s22-connectome.png | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/.../White_Matter_Connections_Obtained_with_MRI_Tractography.png
+  # [СВЕРЕНО 2026-12-12] ИСПРАВЛЕНО: прежняя запись называла White_Matter_Connections_MRI.png — такого файла на Викискладе НЕТ.
+  # Настоящее имя опознано по sha1. ПРЕДМЕТ ЧУЖОЙ: проводящие пути мозга ЧЕЛОВЕКА по МРТ-трактографии.
+s22-mouse-brain.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Mouse_brain.jpg
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 — совпадение точное. Предмет: мозг мыши целиком, не реконструкция коры.
+s22-visual-cortex.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Brodmann_areas_17_18_19.png
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 — совпадение точное. ПРЕДМЕТ ЧУЖОЙ: поля Бродмана мозга ЧЕЛОВЕКА.
+s23-blackholes.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Warped_Space_Time_Black_Holes.webm.jpg
+s23-ligo.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../LLO_Control_Room.jpg
+s24-protein-structure.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Protein-structure.png
+s34-catalysts.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Catalysts.JPG
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 — совпадение точное.
+s37-yandex.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Yandex_main_office.jpg
+s37-sber.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Sbercity_May_2025.jpg
+nobel-medal.png | Ярус 2 Википедия (английская) | https://upload.wikimedia.org/wikipedia/en/e/ed/Nobel_Prize.png
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 на en.wikipedia — совпадение точное.
+  # ОГОВОРКА: файл лежит в разделе несвободных файлов английской Википедии (добросовестное использование), а не на Викискладе.
+
+## Не добыто
+
+крио-ЭМ сетка (сама сетка под съёмкой, атлас квадратов) — ни один из шести ярусов не дал настоящего снимка.
+  # Требование кадра s09 закрыто микроскопом (в задании «и/или»). Что пробовал — см. доклад круга.

@@ -4,7 +4,7 @@ type: case_study
 title: "Олимпиадные задачи под машинным судьёй — и переезд на человеческого"
 razdel: "Формальная верификация"
 timing_min: 2.5
-source: "[Hubert T. и др., Nature 651:607–613 (2026)](https://doi.org/10.1038/s41586-025-09833-y)"
+source: "[Hubert T. и др., Nature 651:607–613 (2025)](https://doi.org/10.1038/s41586-025-09833-y)"
 media: assets/images/s19-imo-logo.png
 media_caption: "Эмблема олимпиады"
 blocks:

@@ -1,0 +1,26 @@
+# Замер 4 (сборка выпуска: подкаст и аудиокнига) — что не идёт в git.
+# Правило стенда: скрипты (.py), числа (.json), отчёты (.md) — в git; кэши, веса,
+# промежуточный звук — нет. Исключение по заданию: zamery-4/vypusk/ (готовые выпуски)
+# остаётся в git — это то, что владелец хочет послушать.
+
+cache/
+raw/
+out/*.wav
+out/synth/
+out/*.mp3
+out/*.m4a
+out/*.m4b
+out/*.log
+logs/
+__pycache__/
+*.pyc
+*.onnx
+*.onnx.json
+
+# C2PA / AudioSeal рабочие файлы и бинарник c2patool (ставится при прогоне)
+out/c2patool/
+out/c2patool.tar.gz
+out/c2patool.zip
+out/*.txt
+out/*.err
+out/*.ffmetadata

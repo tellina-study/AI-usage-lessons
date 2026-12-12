@@ -3905,3 +3905,135 @@ md)` получает тот же срезанный `sid`, то есть кад
   (issue #358 — финализация С13), не тронуты.
 - **Ссылки:** issue #358 (2026-11-28), С13 n05, `library/seminars/sem-13/slides/n05-k1-divider.md`,
   `tools/seminar-build/check_tracks_pdf.py::cuts()`, `tools/seminar-build/genres.py::g_case_divider`.
+
+## [#383-1] `RUNorm.predict_anglicizms` падает `KeyError: 'token_type_ids'` на `transformers==4.57.6`
+
+**Когда поймано:** 12.12.2026, Замер 1 Фазы 0 Семинара 14 (нормализация корпуса RUNorm+RUAccent
+перед синтезом), 4-е предложение корпуса — первое с латиницей внутри кириллического текста
+(«Chinese Room Сёрла (Searle, 1980)»).
+
+**Что произошло.** `RUNorm.construct_prompt(..., angl_mode=True)` вызывает
+`predict_anglicizms()` на любом латинском токене, который сам по себе не число. Внутри
+функции: `data = self.angl_tokenizer(...); data.pop("token_type_ids")` — без default.
+Библиотека `runorm` (PyPI 1.1) написана под более старую версию `transformers`, где
+BPE/GPT2-based токенизатор всегда кладёт `token_type_ids` в выход. На установленной версии
+`transformers==4.57.6` токенизатор этот ключ не возвращает вовсе — `.pop()` без второго
+аргумента падает `KeyError`, а не молча пропускает поле. Это не версия числа/даты — первое
+предложение с латиницей в корпусе уже такое (`AI`, `Searle`).
+
+**Чем это опасно.** Ошибка возникает не на старте, а на конкретном предложении с латиницей —
+на коротких тестовых фразах без англицизмов (как в `stend-proverka.md` §5, где проверочная
+фраза была полностью русской) этот путь кода не исполняется вовсе, и ловушка не видна, пока
+корпус не содержит реальных смешанных кириллица+латиница предложений (ровно то, что проверяет
+группа 4 Замера 1).
+
+**Как работать.** Монкипатч в коде, который вызывает `RUNorm`, а не правка самого пакета (так
+фикс переживает переустановку `pip install --user` из риска `[#301-9]`):
+
+```python
+from runorm import RUNorm
+
+def _patched_predict_anglicizms(self, prompt):
+    data = self.angl_tokenizer("<pad><pad><pad>" + prompt, return_tensors="pt")
+    data.pop("token_type_ids", None)  # было: data.pop("token_type_ids") без default
+    data = {k: v.to(self.angl_model.device) for k, v in data.items()}
+    output_ids = self.angl_model.generate(**data, do_sample=False, max_new_tokens=128,
+                                           repetition_penalty=1.0)[0]
+    out = self.angl_tokenizer.decode(output_ids.tolist())
+    out = out.replace("<s>", "").replace("</s>", "").replace("<pad>", "").strip()
+    return self.kirillizator(out)
+
+RUNorm.predict_anglicizms = _patched_predict_anglicizms  # до normalizer.load()
+```
+
+- **Severity:** P1 для любого прогона RUNorm на русском тексте с латиницей внутри (ровно
+  задача Кейса 1 Семинара 14) — без патча нормализация падает на первом же таком предложении,
+  не на экзотике.
+- **Status:** обойдено монкипатчем, не исправлено вверх по течению (пакет не форкнут, issue
+  автору `runorm` не заведён — вне периметра этой сессии).
+- **Ссылки:** issue #383, `library/seminars/sem-14/stend/zamery-1/normalize.py`,
+  `huggingface.co/RUNorm` (PyPI `runorm==1.1`), `transformers==4.57.6`.
+
+## [#383-2] Отказ OpenRouter через шлюз n8n приходит как 200 с телом `{"error":{"code":402}}`, а не как ошибка HTTP
+
+**Когда поймано:** 12.12.2026, Замер 1 Фазы 0 Семинара 14 — прогон 400 вызовов
+`/api/v1/audio/speech` через форму `s10-raw-openrouter`. Из 400 вызовов успешных 124.
+
+**Что произошло.** На счёте OpenRouter кончились деньги посреди прогона. Провайдер ответил
+`{"error": {"message": "Insufficient credits...", "code": 402, "metadata":
+{"limit_source": "openrouter_credits"}}}` — но **узел `OpenRouter raw` в n8n считает такой
+ответ успешным выполнением**: статус execution остаётся рабочим, узел `Result` передаёт тело
+дальше, бинарного вложения просто нет. Скрипт, который берёт бинарник и смотрит поле `error`
+записи узла, получает `binary == {}` и `error == None` — то есть записывает отказ как
+`FAIL:None`, без причины.
+
+**Чем это опасно.** Отказ по деньгам выглядит ровно как «часть файлов почему-то не
+получилась»: прогон не падает, код возврата нормальный, журнал скрипта показывает провалы
+без диагноза. В нашем случае отказы шли подряд с 65-го номера корпуса, и это сначала
+читалось как свойство материала (длинный текст, нормализация), а не как кончившийся баланс.
+Ложная гипотеза о причине — дороже самого отказа.
+
+**Как работать.** Причину читать в самом execution, а не в теле ответа скрипту:
+`GET {N8N_API_URL}/executions/{id}?includeData=true` → `data.resultData.runData["OpenRouter
+raw"][0].data.main[0][0].json.error`. В прогонах, которые тратят деньги, проверять это поле
+на **каждом** вызове и останавливаться на первом `code: 402` — иначе остаток очереди
+отработает впустую (у нас так сгорели все 200 вызовов второй модели, `microsoft/mai-voice-2.1`,
+не получившей ни одного успешного рендера). Ограничитель расходов на стороне скрипта
+(`BUDGET_USD`) от этого не защищает: он считает предполагаемую цену, а не остаток на счёте.
+
+**Сопутствующее.** Остаток на счёте OpenRouter через API ключ n8n не читается — узнать его
+можно только из ответа провайдера на реальный вызов либо в кабинете OpenRouter. То есть
+«хватит ли денег на прогон» заранее не проверяется, проверяется только по факту.
+
+## [#383-3] `torchaudio.load()` требует `torchcodec`, `torchcodec` требует системных shared-библиотек FFmpeg, которых нет без root
+
+**Когда поймано:** 12.12.2026, Замер 1 Фазы 0 Семинара 14, попытка варианта В (клонирующая
+модель ESpeech-TTS-1 RL-V2 на F5-TTS) — первый вызов `preprocess_ref_audio_text()` упал.
+
+**Что произошло.** Установленный на стенде `torch==2.15.0+cpu` (CPU-колесо с
+`download.pytorch.org/whl/cpu`, поставлен для Silero в `research/stend-proverka.md`) идёт
+с версией `torchaudio`, у которой `torchaudio.load()` **не имеет** классического
+`soundfile`/`sox_io`-бэкенда — только через пакет `torchcodec`. Без `torchcodec` ошибка
+`ModuleNotFoundError`; с ним (поставлен `--index-url .../whl/cpu`, версия подобрана под
+тот же CPU-билд torch) — другая ошибка: `torchcodec`'s shared-библиотеки (`libtorchcodec_core4/
+5.so`) сами линкуются на **системные** `libavutil.so.56` / `libavcodec.so` / ... — то есть
+на shared-библиотеки FFmpeg, установленные через пакетный менеджер (`apt`), а не на
+статическую сборку ffmpeg, которая уже лежит в `stend/ffmpeg/` (статический бинарник не
+экспортирует `.so`). Без `root` (`sudo` на этом стенде заблокирован флагом
+`no_new_privileges`, см. `research/stend-proverka.md` §2) поставить системные shared-библиотеки
+FFmpeg нельзя.
+
+**Чем это опасно.** Ошибка возникает не на установке пакета (`pip install torchcodec`
+проходит без ошибок), а на первом реальном вызове `torchaudio.load()` — то есть по виду
+«всё поставилось», а функция, которую вызывает сторонний код (`f5_tts.infer.utils_infer`,
+строка 396), падает глубоко внутри чужой библиотеки.
+
+**Как работать.** Монкипатч `torchaudio.load` на чтение через `soundfile` (который использует
+`libsndfile`, а не FFmpeg, и уже стоит как зависимость `piper-tts`/`RUAccent`) — тот же формат
+возврата `(Tensor[channels, samples], sample_rate)`:
+
+```python
+import torch, soundfile as sf, torchaudio
+
+def patched_load(path, *a, **k):
+    data, sr = sf.read(path, dtype="float32", always_2d=True)
+    return torch.from_numpy(data.T), sr
+
+torchaudio.load = patched_load
+import f5_tts.infer.utils_infer as u
+u.torchaudio.load = patched_load  # заменить и в модуле, который уже импортировал ссылку
+```
+
+Патч нужно применять в обоих местах — глобальный `torchaudio.load` и `u.torchaudio.load`
+внутри уже импортированного модуля, потому что `from-import` в чужом коде мог сохранить
+собственную ссылку на функцию до патча.
+
+- **Severity:** P1 для любого кода на этом стенде, который вызывает `torchaudio.load()` на
+  обычный `.wav`/`.mp3` без собственного `soundfile`-пути — это неожиданно широкий класс
+  (F5-TTS, вероятно часть других пайплайнов клонирования голоса).
+- **Status:** обойдено монкипатчем в `library/seminars/sem-14/stend/zamery-1/run_clone.py`.
+  Отдельно для `pydub` (использует `AudioSegment.from_file`, внутри дёргает `ffmpeg`/`avconv`
+  через `PATH`) пришлось добавить статический `stend/ffmpeg/ffmpeg-7.0.2-amd64-static/` в
+  `PATH` явно — без этого `pydub` предупреждает «Couldn't find ffmpeg or avconv».
+- **Ссылки:** issue #383, `library/seminars/sem-14/stend/zamery-1/run_clone.py`,
+  `huggingface.co/ESpeech/ESpeech-TTS-1_RL-V2`, `torch==2.15.0+cpu`, `torchcodec==1.0.0`.

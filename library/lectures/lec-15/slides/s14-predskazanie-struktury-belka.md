@@ -3,7 +3,7 @@ id: s14
 type: case_study
 title: "Предсказание структуры белка против кристаллографии"
 razdel: "Моделирование"
-timing_min: 2.5
+timing_min: 2.0
 source: "[Jumper J. и др., Nature 596:583–589 (2021)](https://doi.org/10.1038/s41586-021-03819-2) · [База предсказанных структур, EMBL-EBI](https://alphafold.ebi.ac.uk/)"
 scheme:
   caption: "Обучено на базе опытных структур"

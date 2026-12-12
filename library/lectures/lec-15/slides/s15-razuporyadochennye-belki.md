@@ -3,7 +3,7 @@ id: s15
 type: case_study
 title: "Разупорядоченные белки: модель рисует порядок, которого нет"
 razdel: "Моделирование"
-timing_min: 1.5
+timing_min: 2.0
 source: "[Gopalan S., Narayanan S., arXiv 2510.15939 (2025)](https://arxiv.org/abs/2510.15939)"
 media: assets/images/razuporyadochennye-belki-ansambl.png
 media_caption: "Один белок, четыре формы из одного измерения"

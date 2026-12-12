@@ -95,3 +95,8 @@ library/seminars/*/rendered/sem-*-n*.pptx
 tools/presentation-build/out-*/
 tools/presentation-build/probe-out/
 library/seminars/sem-12/stend/zamery-B/corpus-cache/
+
+# Промежуточный вывод конвертации pptx→pdf (otrisovka.py). Производное,
+# пересобирается одной командой; в ветке жил как `lec-14-partial.pdf` и дал
+# ВТОРУЮ метку на один предмет — ровно то, на чём диспетчер остановил гейт.
+library/lectures/*/rendered/_pdf/

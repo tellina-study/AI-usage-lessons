@@ -66,6 +66,21 @@ YAML `#` открывает комментарий, и незакавыченн�
 прогоняет случаи с заранее известным ответом и при любом расхождении ОТКАЗЫВАЕТСЯ печатать
 долю и возвращает ненулевой код. Запускать самотест перед тем, как верить проценту.
 
+КОДЫ ВОЗВРАТА: 0 — порог взят; 1 — порог НЕ взят либо манифест не сошёлся с главой;
+2 — ОТКАЗ (на входе нет ни одной части главы, или нет манифеста): вердикт о доле не
+выносится и не печатается вовсе; 3 — самотест не прошёл.
+
+ОТКАЗ НА НЕВЕРНЫЙ ВХОД КУПЛЕН ЗАМЕРОМ (2026-12-12, круг #382). Манифест передали
+ПОЗИЦИОННЫМ аргументом вместо ключа `--manifest`. Программа не отказалась: прочитала сам
+манифест как «главу», не нашла в нём ни одного заголовка и напечатала уверенное
+«ПОРОГ 30%: НЕ взят (0,0%)» плюс 38 строк «НЕ НАЙДЕН в главе» на заголовки, стоящие в главе
+дословно. Чужой структурный дефект почти ушёл владельцу вместо своей ошибки вызова — поймали
+только грепом по «разъехавшимся» заголовкам, которые оказались на месте. Срабатывание было
+ложно-отрицательным и ГРОМКИМ; та же форма однажды даст ложно-положительное и ТИХОЕ, и его
+проверять грепом никто не пойдёт. Поэтому входу, в котором нет ни одного `chapter*.md`,
+программа отказывает — и отказ отличается от нулевой доли с одного взгляда: при отказе
+строки «ПОРОГ …%» нет вовсе.
+
 Записано по #382 (деливерабл: инструмент счёта доли strict-in).
 """
 import argparse, glob, importlib.util, os, re, sys
@@ -483,6 +498,52 @@ def _sluchai():
     ]
 
 
+def _sluchai_vkhoda():
+    """Случаи про ВХОД, а не про счёт: что программа обязана принять и чему отказать.
+
+    Заведены замером круга #382 (докстринг модуля): манифест, переданный позиционным
+    аргументом, был прочитан как глава и дал уверенный ноль. Поэтому первый случай —
+    ровно он.
+    """
+    return [
+        ('манифест подан позиционным аргументом — отказ и подсказка про --manifest',
+         'library/lectures/lec-15/strict-in-manifest.yaml', 'fayl', [],
+         {'ishod': 'otkaz', 'podskazka': True}),
+        ('файл не часть главы (speech.md) — отказ без подсказки про манифест',
+         'library/lectures/lec-15/speech.md', 'fayl', [],
+         {'ishod': 'otkaz', 'podskazka': False}),
+        ('каталог без частей главы — отказ',
+         'library/lectures/lec-15/slides', 'katalog', [],
+         {'ishod': 'otkaz', 'podskazka': False}),
+        ('пути нет вовсе — отказ, а не ноль',
+         'library/lectures/lec-99', 'net', [],
+         {'ishod': 'otkaz', 'podskazka': False}),
+        ('каталог главы — принят',
+         'library/lectures/lec-15', 'katalog', ['chapter.md', 'chapter-part2.md'],
+         {'ishod': 'ok'}),
+        ('одна часть главы файлом — принята',
+         'library/lectures/lec-15/chapter-part2.md', 'fayl', ['chapter-part2.md'],
+         {'ishod': 'ok'}),
+    ]
+
+
+def _verdikt_pechataetsya():
+    """Правильный вход доходит до строки вердикта.
+
+    Без этого случая предыдущие доказывали бы только слепоту: программа, отказывающая
+    всему, тоже «различает отказ и ноль».
+    """
+    import contextlib, io as _io
+    text = ('### §1 Разбор провала\n' + 'слово ' * 4 + '\n\n'
+            '### §2 Прочее\n' + 'слово ' * 6 + '\n')
+    o = schyot({'chapter.md': text},
+               normalizovat_bloki([{'zagolovok': '### §1 Разбор провала'}]))
+    buf = _io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        napechatat(o, POROG_PCT_DEFAULT)
+    return 'ПОРОГ' in buf.getvalue()
+
+
 def selftest():
     plohikh = 0
     sluchai = _sluchai()
@@ -502,20 +563,113 @@ def selftest():
             plohikh += 1
         print(f'{"ок  " if ok else "СБОЙ"} {name}: ожидалось {ozhid}, получено '
               f'{ {k: fakt[k] for k in ozhid} }')
+
+    sluchai_vkhoda = _sluchai_vkhoda()
+    for name, target, vid, imena, ozhid in sluchai_vkhoda:
+        ishod, stroki = razobrat_vkhod(target, vid, imena)
+        fakt = {'ishod': ishod}
+        if 'podskazka' in ozhid:
+            # Именно диагностика ТОЙ ошибки, а не общая строка «как звать правильно»
+            # (в ней ключ --manifest тоже упомянут — на этом самотест уже ловил себя).
+            fakt['podskazka'] = any('ПОХОЖЕ, МАНИФЕСТ ПЕРЕДАН' in st for st in stroki)
+        if ishod == 'otkaz':
+            # Отказ не имеет права выглядеть как ноль: ни слова «ПОРОГ», ни процента.
+            fakt['bez_verdikta'] = not any('ПОРОГ' in st or '%' in st for st in stroki)
+            ozhid = dict(ozhid, bez_verdikta=True)
+        ok = all(fakt[k] == v for k, v in ozhid.items())
+        plohikh += 0 if ok else 1
+        print(f'{"ок  " if ok else "СБОЙ"} вход: {name}: ожидалось {ozhid}, получено '
+              f'{ {k: fakt[k] for k in ozhid} }')
+
+    ok = _verdikt_pechataetsya()
+    plohikh += 0 if ok else 1
+    print(f'{"ок  " if ok else "СБОЙ"} вход: правильный вход — вердикт печатается: '
+          f"ожидалось {{'stroka_POROG': True}}, получено {{'stroka_POROG': {ok}}}")
+
+    vsego = len(sluchai) + len(sluchai_vkhoda) + 1
     if plohikh:
-        print(f'\nсамотест НЕ пройден: {plohikh} из {len(sluchai)}. '
+        print(f'\nсамотест НЕ пройден: {plohikh} из {vsego}. '
               f'Доля этим инструментом не считается, печатать её нельзя.')
         return 1
-    print(f'\nсамотест пройден: {len(sluchai)} из {len(sluchai)} — проверка умеет находить.')
+    print(f'\nсамотест пройден: {vsego} из {vsego} — проверка умеет находить, '
+          f'и неверному входу отказывает вместо нуля.')
     return 0
+
+
+# --- проверка входа ---------------------------------------------------------------------
+def imena_glavy_na_puti(target):
+    """(vid, имена_частей, пропущенные) — чем оказался путь и что на нём видно.
+
+    Единственное место, где программа трогает диск ради решения о входе; само решение
+    принимает `razobrat_vkhod`, которому факты передаются аргументами, — поэтому отказ
+    проверяется самотестом без диска.
+    """
+    if os.path.isfile(target):
+        imya = os.path.basename(target)
+        # Для ОДНОГО файла пропущенных не бывает: не часть главы — это сказано отказом,
+        # а строка «похож на главу, имя не разобралось» относится только к каталогу.
+        return 'fayl', ([imya] if part_of(imya) is not None else []), []
+    if not os.path.isdir(target):
+        return 'net', [], []
+    imena, propushcheno = [], []
+    for put in sorted(glob.glob(os.path.join(target, 'chapter*.md'))):
+        imya = os.path.basename(put)
+        (imena if part_of(imya) is not None else propushcheno).append(imya)
+    return 'katalog', imena, propushcheno
+
+
+def razobrat_vkhod(target, vid, imena):
+    """('ok', []) либо ('otkaz', строки_объяснения). Чистая функция.
+
+    `vid` — чем оказался путь ('fayl' / 'katalog' / 'net'), `imena` — части главы, которые
+    на нём нашлись. Нет ни одной — вердикт о доле НЕ выносится: см. замер в докстринге
+    модуля. Строки отказа намеренно не содержат ни слова «ПОРОГ», ни процента — отказ и
+    честный ноль должны различаться с одного взгляда.
+    """
+    if imena:
+        return 'ok', []
+    stroki = [f'НА ВХОДЕ: {target}']
+    if vid == 'net':
+        stroki.append('ЧЕГО НЕ НАШЛОСЬ: такого пути нет — ни файла, ни каталога.')
+    elif vid == 'fayl':
+        stroki.append('ЧЕГО НЕ НАШЛОСЬ: это один файл, и он не часть главы — '
+                      'имя не разбирается как chapter*.md.')
+    else:
+        stroki.append('ЧЕГО НЕ НАШЛОСЬ: это каталог, но в нём нет ни одной части главы '
+                      '(chapter*.md).')
+    imya_programmy = os.path.basename(__file__)
+    if re.search(r'\.ya?ml$', target, re.I):
+        stroki += ['',
+                   'ПОХОЖЕ, МАНИФЕСТ ПЕРЕДАН ПОЗИЦИОННЫМ АРГУМЕНТОМ; он передаётся ключом '
+                   '--manifest.',
+                   'Позиционный аргумент — это каталог главы либо один её файл:',
+                   f'  python3 tools/lecture-production/{imya_programmy} '
+                   f'library/lectures/lec-NN --manifest {target}']
+    else:
+        stroki += ['', 'КАК ЗВАТЬ ПРАВИЛЬНО:',
+                   f'  python3 tools/lecture-production/{imya_programmy} '
+                   f'<каталог главы или её файл> [--manifest путь]',
+                   f'  python3 tools/lecture-production/{imya_programmy} --selftest']
+    stroki += ['',
+               'ОТКАЗ: доля не считается и не печатается. Отказ — это НЕ нулевая доля: '
+               'вердикта о доле здесь нет вовсе.']
+    return 'otkaz', stroki
 
 
 # --- запуск -------------------------------------------------------------------------------
 def sobrat_fayly(target):
-    """({имя: текст} по частям, пропущенные_имена). Каталог главы либо отдельный файл."""
+    """({имя: текст} по частям, пропущенные_имена). Каталог главы либо отдельный файл.
+
+    Файл, чьё имя не разбирается в номер части, как глава НЕ читается: именно так манифест,
+    переданный позиционным аргументом, становился «главой без заголовков» (замер в
+    докстринге модуля).
+    """
     if os.path.isfile(target):
+        imya = os.path.basename(target)
+        if part_of(imya) is None:
+            return {}, [imya]
         with open(target, encoding='utf-8') as fh:
-            return {os.path.basename(target): fh.read()}, []
+            return {imya: fh.read()}, []
     puti = sorted(glob.glob(os.path.join(target, 'chapter*.md')))
     fayly, propushcheno = {}, []
     for p in puti:
@@ -555,6 +709,19 @@ def main():
     if selftest() != 0:
         return 3
     print()
+
+    # Вход проверяется ПЕРВЫМ — раньше манифеста и раньше любого счёта. Иначе путь,
+    # который главой не является (переданный позиционно манифест), доезжает до печати
+    # вердикта и даёт уверенный ноль: ровно замер круга #382.
+    vid, imena_chastey, propushcheno_pri_razbore = imena_glavy_na_puti(a.target)
+    ishod, stroki_otkaza = razobrat_vkhod(a.target, vid, imena_chastey)
+    if ishod == 'otkaz':
+        for st in stroki_otkaza:
+            print(st, file=sys.stderr)
+        if propushcheno_pri_razbore:
+            print(f'(файлы, похожие на главу, но с неразобранным именем: '
+                  f'{", ".join(propushcheno_pri_razbore)})', file=sys.stderr)
+        return 2
 
     manifest_put = a.manifest or nayti_manifest(a.target)
     if not manifest_put:

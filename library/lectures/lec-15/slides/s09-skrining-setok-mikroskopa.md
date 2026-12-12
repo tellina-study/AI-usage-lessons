@@ -6,7 +6,7 @@ razdel: "Управление лабораторией"
 timing_min: 3.0
 source: "[Cheng A. и др., IUCrJ 10:77–89 (2023)](https://doi.org/10.1107/S2052252522010624)"
 media: assets/images/krio-em-mikroskop-kadr.jpg
-media_caption: "Криоэлектронные микроскопы приборного зала — у такого прибора оператор и сидел"
+media_caption: "Криоэлектронный микроскоп"
 scheme:
   caption: "Обучено на размеченных снимках того же конвейера"
   arrows: true

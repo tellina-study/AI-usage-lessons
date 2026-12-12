@@ -29,9 +29,10 @@ from deckkit.theme import (DEEP, GOLD, LIGHT, MID, SURFACE, TEAL,  # noqa: E402
 from build_lec14_obshchee import (BODY_SEEN, FIGURE, FOOT_BOT,  # noqa: E402
                                   FULL_W, GAP, HERO_TOP, IKON_DIR,
                                   MEDIA_PAD, MEDIA_SEEN, MEDIA_W, MX,
-                                  PLATES, SLIDE_AREA, TICK_H, TITLE_Y,
+                                  PLATES, SCHEME, SLIDE_AREA, TICK_H,
+                                  TITLE_Y, FIGURE_TIGHT,
                                   body_bot, body_mark, body_runs,
-                                  check_prims, draw_cards, footer,
+                                  cards_h, check_prims, draw_cards, footer,
                                   gold_tick, heading, media_of, razvesti,
                                   terms_h, terms_of, draw_terms)
 
@@ -150,7 +151,14 @@ def divider(p, sl, root):
     prims.rect(s, x, y, 2.10, 0.08, GOLD, count="акцент")
     report.GOLD_SEEN.add(sl.sid)
     y += 0.08 + 0.34
-    taken = []
+
+    # ДВЕ ФАЗЫ, А НЕ ОДНА. Первая сборка клала строки подряд сверху, и
+    # остаток высоты копился ОДНИМ провалом внизу: замер снимков — 2,9"
+    # белого под последней строкой s07 и s12 при листе 7,5", то есть
+    # больше трети кадра. Это ровно верхнетяжёлый лист, который канон
+    # называет «похоже, забыли дописать». Здесь имена разборов сперва
+    # меряются, потом ставятся блоком по центру свободной высоты.
+    lines = []
     for i, (kind, t) in enumerate(slidefile.body_blocks(sl)):
         name, tail = split_named_items(t)
         runs = []
@@ -164,7 +172,12 @@ def divider(p, sl, root):
             runs = markup.inline_runs(t, 17.0, LIGHT)
             for r in runs:
                 r["italic"] = (kind == "cap")
-        h = metrics.runs_h(runs, w - 0.30, 1.22)
+        lines.append((i, runs, metrics.runs_h(runs, w - 0.30, 1.22)))
+
+    need = sum(h for _i, _r, h in lines) + 0.22 * max(0, len(lines) - 1)
+    y += max(0.0, (bb - y - need) / 2)
+    taken = []
+    for i, runs, h in lines:
         if y + h > bb:
             report.warn(f"[высота] {sl.sid}: строка {i} дивайдера не влезла")
             break
@@ -200,7 +213,7 @@ def stage_overview(p, sl, root):
 
     ik = ikonki.ikonki_of(sl)
     if ik:
-        parts.append(ikonki.ikonki_h(ik, FULL_W))
+        parts.append(cards_h(ik, FULL_W))
         draw.append(lambda y, _i=ik: draw_cards(
             s, sl.sid, _i, MX, y, FULL_W, f"{sl.sid}/способы"))
 
@@ -298,12 +311,12 @@ def content(p, sl, root):
 
     parts, draw = [], []
 
-    sch = scheme.scheme_of(sl)
+    sch = scheme.scheme_of(sl, SCHEME)
     if sch:
-        scheme.check_scheme(sl.sid, sch, body_w)
-        parts.append(scheme.scheme_h(sch, body_w))
+        scheme.check_scheme(sl.sid, sch, body_w, SCHEME)
+        parts.append(scheme.scheme_h(sch, body_w, SCHEME))
         draw.append(lambda y, _s=sch: scheme.draw_scheme(
-            s, sl.sid, _s, MX, y, body_w, tag=f"{sl.sid}/схема"))
+            s, sl.sid, _s, MX, y, body_w, SCHEME, tag=f"{sl.sid}/схема"))
 
     pl = plates.plates_of(sl, PLATES)
     if pl:
@@ -313,12 +326,13 @@ def content(p, sl, root):
                                tag=f"{sl.sid}/плашки"),
             report.GOLD_SEEN.add(sl.sid)))
 
-    fig = figure.figure_of(sl, FIGURE)
+    fst = FIGURE_TIGHT if pl else FIGURE
+    fig = figure.figure_of(sl, fst)
     if fig:
-        figure.check_figure(sl.sid, fig, body_w, FIGURE)
-        parts.append(figure.figure_h(fig, body_w, FIGURE))
-        draw.append(lambda y, _f=fig: (
-            figure.draw_figure(s, sl.sid, _f, MX, y, body_w, FIGURE,
+        figure.check_figure(sl.sid, fig, body_w, fst)
+        parts.append(figure.figure_h(fig, body_w, fst))
+        draw.append(lambda y, _f=fig, _st=fst: (
+            figure.draw_figure(s, sl.sid, _f, MX, y, body_w, _st,
                                tag=f"{sl.sid}/число"),
             report.GOLD_SEEN.add(sl.sid)))
 
@@ -332,7 +346,7 @@ def content(p, sl, root):
 
     ik = ikonki.ikonki_of(sl)
     if ik:
-        parts.append(ikonki.ikonki_h(ik, body_w))
+        parts.append(cards_h(ik, body_w))
         draw.append(lambda y, _i=ik: draw_cards(
             s, sl.sid, _i, MX, y, body_w, f"{sl.sid}/карточки"))
 

@@ -4,7 +4,7 @@ type: case_study
 title: "Поиск гравитационных волн против согласованной фильтрации"
 razdel: "Анализ данных"
 timing_min: 2.5
-source: "[Ashton G. и др., Phys. Rev. Lett. 136:011402 (2025)](https://arxiv.org/abs/2504.17587)"
+source: "[Ashton G. и др., Phys. Rev. Lett. 136:011402 (2026)](https://arxiv.org/abs/2504.17587)"
 media: assets/images/s23-ligo.jpg
 media_caption: "Пульт гравитационно-волновой обсерватории"
 blocks:

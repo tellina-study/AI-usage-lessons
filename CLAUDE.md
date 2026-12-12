@@ -260,7 +260,11 @@ Before presenting any USER GATE to user:
    - **Scaffold-фразы:** «Лектору» / «Вы здесь» / `[VERIFY-DAY-OF]` / `[FACT-CHECK]` / `LO[1-9][a-z]?` / `§[0-9]` / `→ s[0-9]+` / `(s[0-9][0-9])` / «точк* возврата» / «— в главе» / «в материалах лекции» / «это payoff» / «возвращаемся [0-9N]» / «не вводи* нов» / «course-scaffold»
    - **Timing-маркеры (ENFORCED Лекция 10):** `\b[0-9]+\s*мин(ут)?\b` (на section dividers / lecture-map / cover / Q&A — все 0); «Время раздел» / «Тайминг» / «Длительность»; «⏱» / «⏰»
    - **Методические комментарии (ENFORCED Лекция 10):** `(методическ|педагогическ)\s*\w+` / «На этом этапе студент» / «Здесь студент усваивает» / «Зачем это в Лекции» / «Этот раздел учит» / «главный методический пункт» / «методическая рамка/ценность/значимость» / «для инженера это означает» (если мета-комментарий, не утверждение из материала)
-   All 0 в visible body + speaker_notes (frontmatter exempt). См. [[no-timing-no-methodology-in-slides]].
+   All 0 в visible body + speaker_notes. **Корпус проверки — ТРИ слоя, не два (ENFORCED — Лекция 14, замер 12.12.2026):**
+   (1) **отрисовываемые значения frontmatter** — `title` / `blocks` (плашки) / `figure` / `itog` (полоса оси) / `source` — **В ОХВАТЕ**: это текст кадра, а не метаданные;
+   (2) **мета-ключи** (`id`, `type`, `razdel`, `timing_min`, `status`, `lo`, `layout`) — exempt;
+   (3) **YAML-комментарии `#`** — не отрисовываются никогда, **в охват не берутся**.
+   «Снять frontmatter целиком» — ОШИБКА: на деке Лекции 14 это оставило бы ~10% видимого слоя непроверенным, причём при зелёном положительном контроле (слова предмета нашлись в 54 файлах из 56 — за счёт заметок). «Взять frontmatter целиком» — тоже ошибка: дало 18 ложных «лесов» на чистой деке. См. [[no-timing-no-methodology-in-slides]].
 6. **Keystone-axis check (ENFORCED — Лекция 4 lesson):** несущая концептуальная ось лекции предъявлена **отдельным keystone-слайдом в Разделе 0 ДО первого погружения в неё**? Заголовок + 1-я строка — про саму ось, НЕ про устройство курса / защиту подхода / «мы не вводим нового». Если ось «всплывает» только в середине или это защитный recap — STOP, структурный gap (цена: Лекция 4 = ~5 циклов deck), не polish.
 7. **Lec-N-1 pattern compliance (для slides):** does Lec-N have lecture-map slide? section dividers для всех major sections? dedicated Q&A slide? roadmap-bar только на dividers + cover (не на каждом content slide)?
 8. **Artifacts в main repo (для GATE B):** `library/lectures/lec-NN/rendered/lec-NN.{pptx,pdf}` MUST exist в main repo path BEFORE opening GATE. If only в worktree → STOP, sync first.
@@ -328,7 +332,8 @@ If agent SEES opportunity for improvement → REPORT to orchestrator. NEVER impl
 
 ### Где timing/методология ВОЗМОЖНЫ (exempt):
 
-- **frontmatter** `.md` (`duration_min`, `timing_min`, `learning_outcomes`, `learning_goal` — это metadata для оркестрации)
+- **мета-ключи frontmatter** `.md` (`duration_min`, `timing_min`, `learning_outcomes`, `learning_goal`, `id`, `type`, `razdel`, `status` — это metadata для оркестрации).
+  **НЕ exempt — отрисовываемые ключи того же frontmatter** (`title` / `blocks` / `figure` / `itog` / `source`): это видимый текст кадра, и запрет действует на них полностью (замер Лекции 14, 12.12.2026)
 - **`deck.yaml`** `timing_min` / `chapter_ref` — metadata
 - **`speech.md`** Phase 9-11 — речь лектора может содержать методологический discourse
 - **plan files** / **critic reports** / **iteration-log.md** — planning artefacts

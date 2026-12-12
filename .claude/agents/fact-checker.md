@@ -64,13 +64,13 @@ description: Проверяет фактическую точность утве
    ```
 2. Read `catalog/manifests/lectures.yaml` для lecture mapping.
 3. Compare claims:
-   - «4 блока курса» vs реальные «3 модуля × 17 лекций».
+   - «4 блока курса» vs реальные «3 модуля × 17 лекций» (на 2026-12-12 — 16 лекций, Лекция 14 снята, issue #384).
    - «Лекция 6 покрывает X» vs actual lecture 6 topic.
    - Instructor name vs official.
    - Course duration / format.
 4. **If mismatch:** P0 «Curriculum hallucination — verify against Drive».
 
-**Counterexample (из Л1):** s27 (later s30) roadmap в chapter показывала «4 блока (Основы / Инструменты / Интеграция / Границы)» — реально 3 модуля × 17 лекций. User поймал в round 1 #20, не fact-checker.
+**Counterexample (из Л1):** s27 (later s30) roadmap в chapter показывала «4 блока (Основы / Инструменты / Интеграция / Границы)» — реально 3 модуля × 17 лекций (на 2026-12-12 — 16 лекций, Лекция 14 снята, issue #384). User поймал в round 1 #20, не fact-checker.
 
 ### 8. Direction-of-Claim Check (ENFORCED для trend statements)
 

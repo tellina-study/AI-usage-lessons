@@ -28,9 +28,11 @@ You are a wiki compiler agent. Your job is to ensure all knowledge sources are i
 | `library/papers/lecture-1/` | Downloaded PDFs | .pdf | ~15 |
 | `ontology/store.ttl` | Ontology instance data | .ttl | 1 |
 
-As lectures 2-17 are built, new directories will appear:
+As the remaining lecture **directories** `lec-02`…`lec-17` are built out, new directories will appear alongside them:
 - `notes/research/lecture-N/` — research files per lecture
 - `library/papers/lecture-N/` — papers per lecture
+
+`lec-02`…`lec-17` here are **directory names, not course lecture numbers** — the directories were never renamed when Lecture 14 was withdrawn and the numbering shifted (issue #384, 2026-12-12). So `lec-14` is no longer part of the course and now lives in `library/lectures/_archive/lec-14-telecom-cybersec`, and no `lec-16` directory was ever created: the course's 16 lectures sit in 16 directories whose names run up to `lec-17`.
 
 ---
 
@@ -155,7 +157,7 @@ Add missing instances to the ontology. Run Phase 1 steps first, then these.
 
 ### Step 2.1: Add Lecture Instances
 
-For each of the 17 lectures, add to ontology via onto_ingest or direct TTL:
+The course has **16 lectures**; `ontology/store.ttl` holds **17 `aiul:Lecture` nodes** — the 16 course lectures plus the retained node of the withdrawn telecom lecture, kept as the record of its withdrawal (issue #384). Add each to the ontology via onto_ingest or direct TTL:
 
 ```turtle
 aul:lec_01 a aul:Lecture ;
@@ -340,5 +342,5 @@ Print summary:
 
 Update "Current Phase" at the top of this file when:
 - Phase 1 -> 2: after ontology store.ttl is fixed AND Phase 1 verification passes
-- Phase 2 -> 3: after ontology has 17 lectures + covers triples + requirements
+- Phase 2 -> 3: after ontology has all lecture nodes + covers triples + requirements. Count to check: **16 lecture nodes of the course + 1 withdrawn node (telecom, issue #384) = 17 `aiul:Lecture` nodes total**. Do not read the 17 as a count of course lectures.
 - Phase 3 -> 4: after wiki/index.md and topic pages exist and are useful

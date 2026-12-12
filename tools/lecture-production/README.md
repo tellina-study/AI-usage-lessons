@@ -202,7 +202,7 @@ library/lectures/lec-NN/
 
 ### Owner waiver — реестр (только L1–L3, решение #82)
 
-Для вводных лекций **L1–L3** владелец может явным решением снять ≥30%. Waiver действует **только если записан в таблице ниже** со ссылкой на issue. `methodology-critic` для L1–L3 с записанным waiver: strict-in <30% → informational note «WAIVED», НЕ P0/REVISE. **L4–L17 — waiver недоступен.**
+Для вводных лекций **L1–L3** владелец может явным решением снять ≥30%. Waiver действует **только если записан в таблице ниже** со ссылкой на issue. `methodology-critic` для L1–L3 с записанным waiver: strict-in <30% → informational note «WAIVED», НЕ P0/REVISE. **L4–L16 — waiver недоступен.**
 
 | Лекция | Класс | Waiver | Issue | Дата |
 |---|---|---|---|---|
@@ -384,7 +384,7 @@ Explicit checklist (расширяет existing Pre-USER-GATE Walkthrough Rule �
 | `speech.md` | 4-6k слов (≈70-80 wpm × 75 мин) | Сliceful pacing, паузы, переходы |
 
 **Chapter Depth Baseline (ENFORCED — см. `CLAUDE.md` § «Chapter Depth Baseline»):**
-- L4–L17: **≥30 000 слов** mandatory, waiver недоступен; <28 500 слов → P0 BLOCKING REVISE (структурный gap, не polish; issue #128).
+- L4–L16: **≥30 000 слов** mandatory, waiver недоступен; <28 500 слов → P0 BLOCKING REVISE (структурный gap, не polish; issue #128). Верхняя граница L16, а не L17: Лекция 14 о телекоме снята из курса, нумерация сдвинулась, капстоун-лекция систематизации стала L16 — курс из 16 лекций (issue #384, 2026-12-12).
 - L1–L3: 8-12k acceptable; ≥30k если owner explicit instruction.
 - **Multi-part split mandatory при >600 строк per file** (CLAUDE.md «Document Size Limit»): `chapter.md` + `chapter-part2.md` + `chapter-part3.md`, cross-link через TOC.
 

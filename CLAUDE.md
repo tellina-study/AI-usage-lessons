@@ -108,7 +108,7 @@ Issues and tasks are tracked at: `https://github.com/orgs/tellina-study/projects
 - USER GATE A/B/C: pre-gate walkthrough включает failure-share check.
 - `tools/lecture-production/README.md` §3.6 + `templates/lecture-outline.md` содержат обязательный блок «Провалы, ограничения и альтернативы».
 
-**Owner waiver (только вводные L1–L3).** Для лекций **L1–L3** (introductory по curriculum-mapping) владелец курса может **явным документированным решением** снять требование strict-in ≥30%. Waiver обязан быть: (1) явным, не молчаливым; (2) записанным в реестре `tools/lecture-production/README.md` §3.6 со ссылкой на issue. Без записанного waiver правило применяется. Для **L4–L17 waiver недоступен** — strict-in ≥30% обязательно. Решение #82 (2026-05-15).
+**Owner waiver (только вводные L1–L3).** Для лекций **L1–L3** (introductory по curriculum-mapping) владелец курса может **явным документированным решением** снять требование strict-in ≥30%. Waiver обязан быть: (1) явным, не молчаливым; (2) записанным в реестре `tools/lecture-production/README.md` §3.6 со ссылкой на issue. Без записанного waiver правило применяется. Для **L4–L16 waiver недоступен** — strict-in ≥30% обязательно. Решение #82 (2026-05-15).
 
 **Почему ENFORCED:** инженер, умеющий только запускать ИИ, опасен; ценность специалиста — знать границы и отвергать неподходящие применения. Лекция без провалов учит доверию, а не суждению.
 
@@ -116,11 +116,11 @@ Issues and tasks are tracked at: `https://github.com/orgs/tellina-study/projects
 
 ## Chapter Depth Baseline (ENFORCED — фундаментальное)
 
-**Правило.** `library/lectures/lec-NN/chapter.md` для всех **L4–L17 лекций — минимум 30 000 слов** (target 30k ±5% = 28 500–31 500). Это **базовый референс**, не конспект 75-мин лекции; chapter — это **полный методический референс уровня академического textbook chapter**, source-of-truth для slides+speech derivation + Q&A backup + self-study deep-dive материал.
+**Правило.** `library/lectures/lec-NN/chapter.md` для всех **L4–L16 лекций — минимум 30 000 слов** (target 30k ±5% = 28 500–31 500). Это **базовый референс**, не конспект 75-мин лекции; chapter — это **полный методический референс уровня академического textbook chapter**, source-of-truth для slides+speech derivation + Q&A backup + self-study deep-dive материал.
 
 **Применимость:**
 - **L1–L3 (introductory):** owner waiver доступен (как для AI-Failure rule). Без записанного waiver — правило применяется. Реестр waivers в `tools/lecture-production/README.md` §3.6.
-- **L4–L17:** ≥30 000 слов **mandatory**, waiver недоступен.
+- **L4–L16:** ≥30 000 слов **mandatory**, waiver недоступен. (Было L4–L17; курс стал 16-лекционным после снятия Лекции 14 — телеком и кибербезопасность, issue #384, 2026-12-12.)
 
 **Multi-part split:** если chapter >600 строк, обязательное разбиение на части:
 - `chapter.md` — частина 1 + frontmatter с `parts: N`, `length_words: ~XXk`
@@ -394,7 +394,7 @@ If agent SEES opportunity for improvement → REPORT to orchestrator. NEVER impl
 
 **Источник:** владелец, разбирая фазу требований Лекции 6: «где во введении описание и заземление инженерных практик? что мы вообще тут делаем, как это было в лекции 5 — запиши этот паттерн».
 
-**Второй источник — чтение Лекции 6 студентам 2026-10-10.** Владелец сказал со сцены: «в базисе своём они будут такие, как сейчас начнём». Значит это шаблон на L7–L17, и уточнения ниже — про него, а не про одну лекцию. Разбор: `library/lectures/lec-06/post-delivery-analysis.md` §8–9 — **лежит на ветке `issue-223-lec-06-rework`, в `main` его пока нет (#238)**. Выдержки с номерами строк, доступные в `main`: `library/lectures/lec-07/rework/research/01-inheritance-lec06.md` §4 и `library/lectures/lec-07/rework/research/01-inheritance-lec06-part2.md` §5–6. Полная механика правил этого раздела с порогами — `tools/lecture-production/stroenie-i-povestvovanie.md`.
+**Второй источник — чтение Лекции 6 студентам 2026-10-10.** Владелец сказал со сцены: «в базисе своём они будут такие, как сейчас начнём». Значит это шаблон на L7–L16 (после снятия Лекции 14 капстоун стал L16, issue #384), и уточнения ниже — про него, а не про одну лекцию. Разбор: `library/lectures/lec-06/post-delivery-analysis.md` §8–9 — **лежит на ветке `issue-223-lec-06-rework`, в `main` его пока нет (#238)**. Выдержки с номерами строк, доступные в `main`: `library/lectures/lec-07/rework/research/01-inheritance-lec06.md` §4 и `library/lectures/lec-07/rework/research/01-inheritance-lec06-part2.md` §5–6. Полная механика правил этого раздела с порогами — `tools/lecture-production/stroenie-i-povestvovanie.md`.
 
 Раздел отраслевой лекции (фаза жизненного цикла) строится в этом порядке. Пропуск первого шага — структурный дефект, а не стилистика: без него студент не понимает, во что вмешивается ИИ.
 
@@ -567,7 +567,7 @@ When starting Lec-N production while Lec-(N-1) или Lec-(N+k) is still в acti
 
 **Применимость:**
 - **L1–L3 (introductory):** 8–12k acceptable; owner waiver доступен (аналогично AI-Failure rule).
-- **L4–L17:** ≥30k mandatory, **waiver недоступен**. <28 500 слов → **P0 BLOCKING REVISE** (структурный gap, не polish).
+- **L4–L16:** ≥30k mandatory, **waiver недоступен**. <28 500 слов → **P0 BLOCKING REVISE** (структурный gap, не polish).
 
 **Why ENFORCED:** chapter = source-of-truth + Q&A резерв преподавателя + источник derivation slides/speech. На 75-мин лекции реально проходится **30–40% содержания chapter'а** — остальное Q&A backup + self-study + источник derivation. 30k = textbook chapter depth, соответствует уровню expectation для серьёзного университетского курса.
 

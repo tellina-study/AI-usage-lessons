@@ -93,6 +93,47 @@ def formy_propisyu(n: int) -> list:
     return []
 
 
+# КОРНИ для поиска ПОЧТИ СОВПАДЕНИЙ — форм, которых нет в таблице падежей выше.
+# Заведены после переписи сторожей 12.12.2026: прогон печатал «живых вхождений 0» на строке
+# «Декабрь две тысячи двадцать третьего» — форма не находилась И не подавлялась, то есть была
+# невидима совсем. Это тот самый исход, который мы ловим весь круг: «не искал» печатается
+# как «нет». Теперь она попадает в третий блок и поднимает код возврата.
+KORNI_EDINIC = {1: "перв|одн", 2: "втор|дв", 3: "трет|тр", 4: "четвёрт|четверт|четыр",
+                5: "пят", 6: "шест", 7: "седьм|сем", 8: "восьм|вос", 9: "девят", 10: "десят"}
+KORNI_DESYATKOV = {20: "двадцат", 30: "тридцат", 40: "сорок", 50: "пятидесят|пятьдесят",
+                   60: "шестидесят|шестьдесят", 70: "семидесят|семьдесят",
+                   80: "восьмидесят|восемьдесят", 90: "девяност"}
+# Порядковые корни: по ним исход называется точнее — «год или дата, не количество».
+PORYADKOVYE = r"(перв|втор|трет|четвёрт|четверт|пят|шест|седьм|восьм|девят|десят|сот|тысячн)\w*"
+
+
+def pochti_sovpadeniya(stroki, n: int):
+    """Формы с теми же корнями, которых НЕТ в таблице падежей: называются, не молчат."""
+    des, ed = (n // 10) * 10, n % 10
+    if n in EDINICY or n in DESYATKI:
+        korni = [KORNI_EDINIC.get(n) or KORNI_DESYATKOV.get(n)]
+    elif des in KORNI_DESYATKOV and ed in KORNI_EDINIC:
+        korni = [KORNI_DESYATKOV[des] + r")\w*\s+(?:" + KORNI_EDINIC[ed]]
+    else:
+        return []
+    if not korni or korni[0] is None:
+        return []
+    izvestnye = {f.lower() for f in formy_propisyu(n)}
+    sh = re.compile(r"(?<![А-Яа-яЁё])(?:" + korni[0] + r")\w*", re.I)
+    out = []
+    for nomer, s in stroki:
+        for m in sh.finditer(s):
+            kusok = m.group().lower().replace("  ", " ")
+            if kusok in izvestnye:
+                continue                      # это точная форма, её берёт основной проход
+            if re.search(PORYADKOVYE + r"$", kusok):
+                prichina = "порядковая форма — год или дата, а не количество"
+            else:
+                prichina = "форма вне таблицы падежей — охват прохода её не покрывает"
+            out.append((nomer, s, m.start(), f"почти «{m.group()}»", prichina))
+    return out
+
+
 def opoznavatel(stroka: str, poz: int) -> bool:
     """Это не число в тексте, а опознаватель: `s23`, `§2.3.23`, `s23-divider`, доли вида 0,23."""
     levo = stroka[max(0, poz - 12):poz]
@@ -155,17 +196,18 @@ def projti_propisyu(stroki, n: int):
 
 
 def projti_fajly(fajly, n: int):
-    nashli, podavleno = [], []
+    nashli, podavleno, pochti = [], [], []
     for f in fajly:
         stroki = list(enumerate(f.read_text().split("\n"), 1))
         for sbor in (projti_cifroj, projti_propisyu):
             a, b = sbor(stroki, n)
             nashli += [(f,) + x for x in a]
             podavleno += [(f,) + x for x in b]
-    return nashli, podavleno
+        pochti += [(f,) + x for x in pochti_sovpadeniya(stroki, n)]
+    return nashli, podavleno, pochti
 
 
-def pechat(nashli, podavleno, n, formy, pokazat_podavlennoe):
+def pechat(nashli, podavleno, pochti, n, formy, pokazat_podavlennoe):
     print(f"ЧИСЛО: {n}")
     print(f"ФОРМЫ ПРОПИСЬЮ, КОТОРЫЕ ИСКАЛИСЬ ({len(formy)}): " + " · ".join(formy))
     print()
@@ -183,8 +225,16 @@ def pechat(nashli, podavleno, n, formy, pokazat_podavlennoe):
         print("  (адреса — с ключом --vse; подавленное СЧИТАЕТСЯ всегда: молчаливое "
               "подавление само производит ложный ноль)")
     print()
+    print(f"ПОЧТИ СОВПАДЕНИЯ — формы с теми же корнями вне таблицы падежей: {len(pochti)}")
+    for f, nomer, s, poz, kak, pochemu in sorted(pochti, key=lambda x: (x[0].name, x[1])):
+        print(f"  {f.parent.name}/{f.name}:{nomer} [{kak}] — {pochemu}")
+        print(f"      {s.strip()[:160]}")
+    if pochti:
+        print("  НОЛЬ ЖИВЫХ ПРИ НЕПУСТОМ ЭТОМ БЛОКЕ НОЛЁМ НЕ ЯВЛЯЕТСЯ: охват прохода неполон,")
+        print("  и это сказано кодом возврата 1, а не умолчанием.")
+    print()
     print("ЧЕГО ЭТА ПРОГРАММА НЕ ПРОВЕРЯЕТ:")
-    print("  · число, записанное формой, которой нет в таблице падежей выше;")
+    print("  · смысл почти-совпадения: что это за форма и про то ли она число — читает человек;")
     print("  · число, разнесённое по двум строкам переносом;")
     print("  · число, стоящее в собранном pptx, но не в файле кадра;")
     print("  · верность самого числа — только присутствие;")
@@ -194,6 +244,17 @@ def pechat(nashli, podavleno, n, formy, pokazat_podavlennoe):
 # ——— самопроверка: каждая проба различающая, то есть падает от своей ломки ———
 
 PROBY = [
+    ("ПОРЯДКОВЫЙ ГОД: «две тысячи двадцать третьего» — назван, а не невидим",
+     "Декабрь две тысячи двадцать третьего. Система получает задачу", 23, 0, 0, 1),
+    ("ПОРЯДКОВЫЙ ГОД в другом падеже: «двадцать третьем»",
+     "в двадцать третьем году работа вышла", 23, 0, 0, 1),
+    ("ТВОРИТЕЛЬНЫЙ вне таблицы: «двадцатью тремя» — назван формой вне охвата",
+     "подписано двадцатью тремя авторами", 23, 0, 0, 1),
+    ("точная форма идёт в ЖИВЫЕ, а не в почти-совпадения",
+     "в счёте двадцать три заявки", 23, 1, 0, 0),
+    ("родительный из таблицы — тоже живое, не почти",
+     "семь из двадцати трёх", 23, 1, 0, 0),
+    ("другое число порядковых не ловит", "Декабрь две тысячи двадцать третьего", 22, 0, 0, 0),
     ("живое вхождение цифрой", "в счёте 23 заявки", 23, 1, 0),
     ("живое вхождение прописью", "семь из двадцати трёх", 23, 1, 0),
     ("составляющая, не композиция", "23 заявки об успехе", 23, 1, 0),
@@ -221,21 +282,53 @@ PROBY = [
 ]
 
 
+
+# Пробы на ПРИЧИНУ почти-совпадения. Заведены после того, как ломка «отключить распознание
+# порядковой формы» не уронила ни одной пробы: счёт почти-совпадений причину не держит, и
+# сторож потерял бы различение «год» / «вне таблицы» молча. Ровно тот класс, ради которого
+# эти пробы и пишутся (§2.3.28: ломка, которая не ломает, ничего не доказывает).
+PROBY_PRICHIN = [
+    ("причина порядкового года названа годом, а не охватом",
+     "Декабрь две тысячи двадцать третьего", 23, "год или дата"),
+    ("причина творительного названа охватом, а не годом",
+     "подписано двадцатью тремя авторами", 23, "вне таблицы падежей"),
+]
+
+
 def samoproverka() -> int:
     plohih = 0
-    for imya, stroka, n, zhdem_zhivyh, zhdem_podavlennyh in PROBY:
+    imena = [pr[0] for pr in PROBY]
+    if len(imena) != len(set(imena)):
+        dubli = sorted({i for i in imena if imena.count(i) > 1})
+        print("ОТКАЗ: в списке проб дубли — " + " · ".join(dubli))
+        return 2
+    for proba in PROBY:
+        imya, stroka, n, zhdem_zhivyh, zhdem_podavlennyh = proba[:5]
+        zhdem_pochti = proba[5] if len(proba) > 5 else None
         stroki = [(1, stroka)]
         a1, b1 = projti_cifroj(stroki, n)
         a2, b2 = projti_propisyu(stroki, n)
+        pochti = pochti_sovpadeniya(stroki, n)
         zhivyh, podavlennyh = len(a1) + len(a2), len(b1) + len(b2)
         ok = zhivyh == zhdem_zhivyh and podavlennyh == zhdem_podavlennyh
+        if zhdem_pochti is not None and len(pochti) != zhdem_pochti:
+            ok = False
         if not ok:
             plohih += 1
             print(f"ПРОБА УПАЛА: {imya}")
             print(f"  строка: {stroka!r}  число: {n}")
             print(f"  живых: ждали {zhdem_zhivyh}, вышло {zhivyh}; "
-                  f"подавленных: ждали {zhdem_podavlennyh}, вышло {podavlennyh}")
-    print(f"проб: {len(PROBY)}, упало: {plohih}")
+                  f"подавленных: ждали {zhdem_podavlennyh}, вышло {podavlennyh}; "
+                  f"почти-совпадений: ждали {zhdem_pochti}, вышло {len(pochti)}")
+    for imya, stroka, n, zhdem_prichinu in PROBY_PRICHIN:
+        pochti = pochti_sovpadeniya([(1, stroka)], n)
+        prichiny = " | ".join(x[4] for x in pochti)
+        if zhdem_prichinu not in prichiny:
+            plohih += 1
+            print(f"ПРОБА УПАЛА: {imya}")
+            print(f"  строка: {stroka!r}")
+            print(f"  ждали причину со словами «{zhdem_prichinu}», вышло: «{prichiny}»")
+    print(f"проб: {len(PROBY) + len(PROBY_PRICHIN)}, упало: {plohih}")
     if plohih:
         return 2
     print("ВСЕ ПРОБЫ РАЗЛИЧАЮЩИЕ: каждая падает от своей ломки — проверено ломкой "
@@ -254,8 +347,10 @@ if __name__ == "__main__":
     if not fajly:
         print(f"ОТКАЗ: в {SLAJDY} нет файлов кадров", file=sys.stderr)
         sys.exit(2)
-    nashli, podavleno = projti_fajly(fajly, chislo)
-    pechat(nashli, podavleno, chislo, formy_propisyu(chislo), "--vse" in sys.argv)
+    nashli, podavleno, pochti = projti_fajly(fajly, chislo)
+    pechat(nashli, podavleno, pochti, chislo, formy_propisyu(chislo), "--vse" in sys.argv)
     print()
     print(f"ФАЙЛОВ ПРОЙДЕНО: {len(fajly)}")
-    sys.exit(1 if nashli else 0)
+    print("КОДЫ: 2 — найдено живое либо ОТКАЗ · 1 — живых нет, но охват неполон "
+          "(есть почти-совпадения) · 0 — живых нет И почти-совпадений нет.")
+    sys.exit(2 if nashli else (1 if pochti else 0))

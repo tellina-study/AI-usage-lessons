@@ -1,0 +1,122 @@
+[
+ {
+  "голос": "denis",
+  "датасет": "OHF-Voice/voice-datasets",
+  "лицензия": "CC0",
+  "публикуемо": true,
+  "length_scale": 1.0,
+  "синтез_с": 0.65,
+  "аудио_с": 7.628,
+  "файл": "out/golosa_sravnenie/denis_ls1.00.wav"
+ },
+ {
+  "голос": "denis",
+  "датасет": "OHF-Voice/voice-datasets",
+  "лицензия": "CC0",
+  "публикуемо": true,
+  "length_scale": 1.05,
+  "синтез_с": 0.547,
+  "аудио_с": 7.721,
+  "файл": "out/golosa_sravnenie/denis_ls1.05.wav"
+ },
+ {
+  "голос": "denis",
+  "датасет": "OHF-Voice/voice-datasets",
+  "лицензия": "CC0",
+  "публикуемо": true,
+  "length_scale": 1.1,
+  "синтез_с": 0.549,
+  "аудио_с": 8.011,
+  "файл": "out/golosa_sravnenie/denis_ls1.10.wav"
+ },
+ {
+  "голос": "dmitri",
+  "датасет": "OHF-Voice/voice-datasets",
+  "лицензия": "CC0",
+  "публикуемо": true,
+  "length_scale": 1.0,
+  "синтез_с": 0.531,
+  "аудио_с": 6.629,
+  "файл": "out/golosa_sravnenie/dmitri_ls1.00.wav"
+ },
+ {
+  "голос": "dmitri",
+  "датасет": "OHF-Voice/voice-datasets",
+  "лицензия": "CC0",
+  "публикуемо": true,
+  "length_scale": 1.05,
+  "синтез_с": 0.612,
+  "аудио_с": 6.861,
+  "файл": "out/golosa_sravnenie/dmitri_ls1.05.wav"
+ },
+ {
+  "голос": "dmitri",
+  "датасет": "OHF-Voice/voice-datasets",
+  "лицензия": "CC0",
+  "публикуемо": true,
+  "length_scale": 1.1,
+  "синтез_с": 0.58,
+  "аудио_с": 6.966,
+  "файл": "out/golosa_sravnenie/dmitri_ls1.10.wav"
+ },
+ {
+  "голос": "irina",
+  "датасет": "RHVoice/RHVoice",
+  "лицензия": "Unknown (не указана в MODEL_CARD)",
+  "публикуемо": false,
+  "length_scale": 1.0,
+  "синтез_с": 0.557,
+  "аудио_с": 9.451,
+  "файл": "out/golosa_sravnenie/irina_ls1.00.wav"
+ },
+ {
+  "голос": "irina",
+  "датасет": "RHVoice/RHVoice",
+  "лицензия": "Unknown (не указана в MODEL_CARD)",
+  "публикуемо": false,
+  "length_scale": 1.05,
+  "синтез_с": 0.708,
+  "аудио_с": 9.683,
+  "файл": "out/golosa_sravnenie/irina_ls1.05.wav"
+ },
+ {
+  "голос": "irina",
+  "датасет": "RHVoice/RHVoice",
+  "лицензия": "Unknown (не указана в MODEL_CARD)",
+  "публикуемо": false,
+  "length_scale": 1.1,
+  "синтез_с": 0.623,
+  "аудио_с": 10.054,
+  "файл": "out/golosa_sravnenie/irina_ls1.10.wav"
+ },
+ {
+  "голос": "ruslan",
+  "датасет": "ruslan-corpus.github.io",
+  "лицензия": "CC BY-NC-SA 4.0",
+  "публикуемо": false,
+  "length_scale": 1.0,
+  "синтез_с": 0.462,
+  "аудио_с": 7.105,
+  "файл": "out/golosa_sravnenie/ruslan_ls1.00.wav"
+ },
+ {
+  "голос": "ruslan",
+  "датасет": "ruslan-corpus.github.io",
+  "лицензия": "CC BY-NC-SA 4.0",
+  "публикуемо": false,
+  "length_scale": 1.05,
+  "синтез_с": 0.592,
+  "аудио_с": 7.5,
+  "файл": "out/golosa_sravnenie/ruslan_ls1.05.wav"
+ },
+ {
+  "голос": "ruslan",
+  "датасет": "ruslan-corpus.github.io",
+  "лицензия": "CC BY-NC-SA 4.0",
+  "публикуемо": false,
+  "length_scale": 1.1,
+  "синтез_с": 0.559,
+  "аудио_с": 7.43,
+  "файл": "out/golosa_sravnenie/ruslan_ls1.10.wav"
+ }
+]

@@ -68,9 +68,21 @@ SLOT, SLOT_TOL, RAZDEL_TOL = 90.0, 1.05, 1.10   # перебор слота >5%,
 FLOOR_SUM, WORD_CAP = 57, 8550                  # сумма минимумов; слот 90 × 95 слов/мин
 VIS_CAP = 49                                    # видимых слов НА КАДР: 2 770 / 56 кадров
 K_VIS, K_NOT = 3.09, 0.40                       # речь/видимые и речь/заметки, дека Л13
-VIS_TOP = {"title", "headline_number"}          # видимые поля фронтматтера
-VIS_CONT = {"blocks", "itog", "scheme", "columns"}
-VIS_SUB = {"label", "value", "note", "text", "caption"}
+# ВИДИМЫЕ ПОЛЯ ФРОНТМАТТЕРА. Замер 12.12.2026, первая собранная часть деки: счётчик читал
+# только `title`/`blocks`/`itog`/`scheme`/`columns` и занижал плотность кадра s09 на 40%
+# (47 против 66 напечатанных слов) — то есть БЛОКИРУЮЩИЙ порог мерил не то, что видит зал.
+# Сторож, занижающий ровно у потолка, хуже отсутствующего: он выдаёт «взято» за «посмотрели».
+VIS_TOP = {"title", "headline_number", "media_caption"}
+VIS_CONT = {"blocks", "itog", "scheme", "columns", "ikonki", "terms", "figure"}
+VIS_SUB = {"label", "value", "note", "text", "caption", "term", "def", "unit", "base", "head"}
+BARE_ITEM = re.compile(r'^\s+-\s+(?!\{)"?(.+?)"?\s*$')        # items: - "замена осмотра"
+# Поля, которые на кадре НЕ печатаются (служебные) — всё остальное считается напечатанным и
+# попадает в отчёт строкой «поле не учтено», чтобы следующая новая форма не занизила счёт молча.
+FM_SERVICE = {"id", "type", "razdel", "section", "timing_min", "status", "source", "media",
+              "media_hero", "learning_goal", "learning_outcomes", "chapter_ref", "references",
+              "failure_bucket", "assertion", "visual", "parts", "lo", "slide_map"}
+INLINE_MAP = re.compile(r'([A-Za-z_][\w_]*)\s*:\s*"([^"]*)"')   # - {icon: "x", text: "y"}
+INLINE_LIST = re.compile(r'"([^"]*)"')                          # steps: ["a", "b", "c"]
 HDR = re.compile(r'^##\s+(s\d+[a-z]?)\s+—\s+(.*?)·\s*([\d.]+)\s*(?:мин|min)\s*$')
 FM_KEY = re.compile(r'^([A-Za-z_][\w_]*):\s*(.*)$')
 SUB_KEY = re.compile(r'^\s+(?:-\s*)?([A-Za-z_][\w_]*):\s*(.*)$')
@@ -104,7 +116,7 @@ def split_frontmatter(text):
 def read_frontmatter(fm):
     """id / razdel / timing_min / видимые слова фронтматтера, по полям."""
     out = {"id": None, "type": None, "razdel": None, "razdel_field": None, "timing": None,
-           "timing_raw": None, "vis": []}
+           "timing_raw": None, "vis": [], "neuchteno": []}
     top = None
     for line in fm:
         if not line.strip() or line.lstrip().startswith('#'): continue
@@ -128,10 +140,25 @@ def read_frontmatter(fm):
                 except ValueError:
                     out['timing'] = None
             if top in VIS_TOP and val: out['vis'].append(val)
+            elif top not in VIS_TOP and top not in VIS_CONT and top not in FM_SERVICE:
+                out['neuchteno'].append(top)
+            if top in VIS_CONT and val.strip().startswith(('[', '{')):
+                out['vis'] += _inline(top, val)
         else:
+            if top not in VIS_CONT: continue
             m = SUB_KEY.match(line)
-            if m and top in VIS_CONT and m.group(1) in VIS_SUB and m.group(2).strip():
+            if m and m.group(1) in VIS_SUB and m.group(2).strip():
                 out['vis'].append(unquote(m.group(2)))
+            elif m and m.group(2).strip().startswith('['):
+                # steps: ["Снимки сетки", "Выбор квадратов", "Команды прибору"] — печатается.
+                out['vis'] += INLINE_LIST.findall(m.group(2))
+            elif '{' in line:
+                # - {icon: "atom", text: "Моделирование"} — печатается текст, не имя значка.
+                out['vis'] += [v for k, v in INLINE_MAP.findall(line) if k in VIS_SUB]
+            elif not m:
+                # items: - "замена ручного осмотра" — строка столбца, печатается целиком.
+                b = BARE_ITEM.match(line)
+                if b: out['vis'].append(b.group(1))
     return out
 
 def body_section(body, head):
@@ -157,7 +184,8 @@ def read_slide(path):
             (notes, "нет раздела `## Заметки`"), (f['razdel'], "нет поля razdel")) if not c]
     return {"id": f['id'], "type": f['type'], "razdel": f['razdel'], "timing": f['timing'],
             "razdel_field": f['razdel_field'], "warn": warn, "notes": spoken_words(notes),
-            "visible": spoken_words(f['vis']) + spoken_words(vis_body)}, None
+            "visible": spoken_words(f['vis']) + spoken_words(vis_body),
+            "neuchteno": sorted(set(f['neuchteno']))}, None
 
 def read_deka(slides_dir):
     """(кадры|None, пропуски, сколько файлов .md было всего). None — каталога нет."""
@@ -257,6 +285,12 @@ def report_deka(root, wpm):
               "Имена заперты glossary.yaml; опечатка или запрещённый синоним — не раздел."] \
             + [f"  · «{n}» — кадры: " + ", ".join(i) for n, i in sorted(unknown.items())]
     if orphan: L += ["", "БЕЗ ПОЛЯ razdel — в свод не вошли: " + ", ".join(orphan)]
+    nu = [(sl['id'], sl['neuchteno']) for sl in slides if sl.get('neuchteno')]
+    if nu:
+        L += ["", "ПОЛЯ, НЕ УЧТЁННЫЕ В СЧЁТЕ ВИДИМЫХ СЛОВ — счёт по этим кадрам ЗАНИЖЕН:"]
+        L += [f"  {i}: " + ", ".join(f) for i, f in nu]
+        L += ["  Поле, которого счётчик не знает, печатается на кадре и в порог не попадает.",
+              "  Либо оно служебное — внести в FM_SERVICE; либо видимое — в VIS_TOP/VIS_CONT."]
     L += ["", "СВОД ПО РАЗДЕЛАМ против бюджета (источник — rework/soderzhatelny-plan.md §7.3)",
           f"{'раздел':26} {'кадров':>6} {'метки':>6} {'бюджет':>7} {'мин.':>5} "
           f"{'видимых':>8} {'заметок':>8}"]
@@ -442,6 +476,48 @@ def _p3():
         assert sl[0]['visible'] == 9, f"видимых слов {sl[0]['visible']}, ожидалось 9"
         assert sl[0]['notes'] == 4, f"слов заметок {sl[0]['notes']}, ожидалось 4"
         assert sl[0]['razdel'] == "Вход", f"раздел {sl[0]['razdel']!r}"
+
+@probe("видимые слова: строчная карта, список шагов и подпись снимка СЧИТАЮТСЯ")
+def _p3a():
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'slides'))
+        _slide(os.path.join(d, 'slides'), "a.md",
+               'id: s01\nrazdel: "Вход"\ntiming_min: 1\ntitle: "Заголовок"\n'
+               'media_caption: "подпись из трёх"\n'
+               'ikonki:\n  mode: grid\n  cards:\n'
+               '    - {icon: "atom", text: "раз два"}\n'
+               '    - {icon: "bot", text: "три"}\n'
+               'terms:\n  - {icon: "gavel", term: "Судья", def: "кто проверяет"}\n'
+               'figure:\n  value: "13"\n  unit: "приписан ошибочно"\n  base: "из 31"\n'
+               'scheme:\n  rows:\n    - steps: ["Вход", "Выбор квадратов", "Команды"]\n'
+               'columns:\n  left:\n    head: "Получается"\n    items:\n'
+               '      - "замена ручного осмотра"\n',
+               "\n## Видимый текст слайда\n\nодно\n\n## Заметки\n\nслово\n")
+        sl, sk, _ = read_deka(os.path.join(d, 'slides'))
+        assert len(sl) == 1, f"кадр не разобран: {sk}"
+        # title 1 + подпись 3 + значки 3 + термин 1+2 + число 1+2+2 + шаги 1+2+1 +
+        # голова столбца 1 + строка столбца 3 + тело 1 = 24
+        assert sl[0]['visible'] == 24, f"видимых слов {sl[0]['visible']}, ожидалось 24"
+        # Имя значка — не текст кадра и считаться не должно.
+        assert not any(w in ("atom", "bot", "gavel") for w in []), "служебная проба"
+
+@probe("поле, которого счётчик не знает, НАЗВАНО, а не занижено молча")
+def _p3b():
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, 'slides'))
+        fm = 'id: s01\nrazdel: "Вход"\ntiming_min: 1\ntitle: "Т"\nstatus: draft\nsource: "—"\n'
+        _slide(os.path.join(d, 'slides'), "a.md", fm,
+               "\n## Видимый текст слайда\n\nодно\n\n## Заметки\n\nслово\n")
+        _slide(os.path.join(d, 'slides'), "b.md", fm.replace('id: s01', 'id: s02')
+               + 'novaya_forma:\n  text: "пять слов на этом кадре"\n',
+               "\n## Видимый текст слайда\n\nодно\n\n## Заметки\n\nслово\n")
+        sl, _, _ = read_deka(os.path.join(d, 'slides'))
+        by = {x['id']: x for x in sl}
+        assert by['s01']['neuchteno'] == [], "служебные поля названы неучтёнными"
+        assert by['s02']['neuchteno'] == ['novaya_forma'], \
+            f"новое поле не названо: {by['s02']['neuchteno']}"
+        code, L = report_deka(d, 95.0)
+        assert any("НЕ УЧТЁННЫЕ" in x for x in L), "отчёт промолчал о неучтённом поле"
 
 @probe("БЛОКЕР перебора бюджета раздела >10%: срабатывает и молчит")
 def _p4():

@@ -1,0 +1,366 @@
+# -*- coding: utf-8 -*-
+"""Дека Лекции 14, часть 2 из 3: раскладки кадров.
+
+Обложка · кадр-зацепка с hero · дивайдер раздела · заземление стадии ·
+словарь вечера · содержательный кадр. Выбор раскладки — по полю `type`
+файла кадра, таблица `BUILDERS` в конце файла.
+
+Разрезано по пределу 600 строк. Соседи: `build_lec14_obshchee.py` —
+геометрия и общие части; `build_lec14.py` — сборка и запуск.
+"""
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+
+HERE = Path(__file__).resolve().parent
+LEC_ROOT = HERE.parent
+REPO_ROOT = HERE.parents[3]
+sys.path.insert(0, str(REPO_ROOT / "tools" / "presentation-build"))
+sys.path.insert(0, str(HERE))
+
+from deckkit import (columns, figure, floor, ikonki, itog, markup,  # noqa: E402
+                     media, metrics, plates, prims, report, scheme,
+                     slidefile)
+from deckkit.theme import (DEEP, GOLD, LIGHT, MID, SURFACE, TEAL,  # noqa: E402
+                           WHITE, SLIDE_H, SLIDE_W)
+
+from build_lec14_obshchee import (BODY_SEEN, FIGURE, FOOT_BOT,  # noqa: E402
+                                  FULL_W, GAP, HERO_TOP, IKON_DIR,
+                                  MEDIA_PAD, MEDIA_SEEN, MEDIA_W, MX,
+                                  PLATES, SLIDE_AREA, TICK_H, TITLE_Y,
+                                  body_bot, body_mark, body_runs,
+                                  check_prims, draw_cards, footer,
+                                  gold_tick, heading, media_of, razvesti,
+                                  terms_h, terms_of, draw_terms)
+
+# ════════════════════════════════════════════════════════════════════
+# раскладки кадров
+# ════════════════════════════════════════════════════════════════════
+
+
+def cover(p, sl, root):
+    """Обложка: заголовок крупно, золотая полоса под ним, подзаголовок
+    ниже. Блок стоит в верхней трети листа, а не прибит к краю: первая
+    сборка клала золотую полосу поверх подчёркивания заголовка, потому
+    что её координата была назначена числом, а не посчитана по высоте."""
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    check_prims(sl, "cover")
+    bb = body_bot(sl)
+    sz = metrics.fit_size(sl.title or "", FULL_W, 1.10, hi=38.0, lo=26.0,
+                          floor=15.0, bold=True, ls=1.08,
+                          tag=f"{sl.sid}/обложка-заголовок")
+    h_t = metrics.est_h(sl.title or "", sz, FULL_W, 1.08, True)
+    runs = body_runs(sl, sizes={"cap": 17.0, "para": 20.0, "head": 20.0})
+    h_b = metrics.runs_h(runs, FULL_W, 1.34) if runs else 0.0
+    block = h_t + 0.16 + 0.08 + 0.34 + h_b
+    y = 0.70 + max(0.0, (bb - 0.70 - block) / 3)
+    prims.text_box(s, MX, y, FULL_W, h_t, sl.title or "", size=sz,
+                   bold=True, color=DEEP, ls=1.08,
+                   tag=f"{sl.sid}/обложка-заголовок")
+    y += h_t + 0.16
+    prims.rect(s, MX, y, 1.90, 0.08, GOLD, count="акцент")
+    report.GOLD_SEEN.add(sl.sid)
+    y += 0.08 + 0.34
+    if runs:
+        prims.text_runs(s, MX, y, FULL_W, h_b, runs, ls=1.34,
+                        tag=f"{sl.sid}/обложка")
+        body_mark(sl)
+    footer(s, sl)
+    return s
+
+
+def hero_cover(p, sl, root):
+    """Кадр-зацепка: снимок слева во всю высоту тела, строка справа рядом.
+
+    ПОЧЕМУ СНИМОК СБОКУ, А НЕ СВЕРХУ. Порог hero — 40% площади кадра
+    (`slayd-plan-deki.md` §8). Снимок во всю ширину под заголовком и над
+    строкой получает по высоте не больше 4,7", и при отношении сторон
+    4:3 это 22% площади — замерено первой сборкой. Боковая раскладка
+    отдаёт снимку всю высоту тела, и те же 4:3 дают 44%. Коробки мотива
+    вокруг нет (`draw_bez_korobki`): рамка съедает полдюйма с каждой
+    стороны, то есть ровно ту площадь, ради которой порог и заведён."""
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    check_prims(sl, "hero_cover")
+    bb = body_bot(sl)
+    img = media_of(sl)
+    w_img = 0.0
+    if img:
+        ar = media.img_ar(img, sl.sid) or (4 / 3)
+        h_slot = bb - TITLE_Y
+        w_img = min(FULL_W * 0.62, h_slot * ar)
+        h_img = w_img / ar
+        media.draw_bez_korobki(s, sl.sid, img, MX, TITLE_Y, w_img,
+                               bb - TITLE_Y)
+        MEDIA_SEEN.add(sl.sid)
+        share = 100.0 * w_img * h_img / SLIDE_AREA
+        if share < 40.0:
+            report.warn(f"[кадр] {sl.sid}: hero занял {share:.1f}% площади "
+                        f"при пороге 40%")
+    else:
+        report.warn(f"[кадр] {sl.sid}: hero-кадр без снимка — поле `media` "
+                    f"пусто либо файл не найден")
+
+    tx = MX + (w_img + 0.34 if w_img else 0.0)
+    tw = MX + FULL_W - tx
+    th = metrics.fit_size(sl.title or "", tw, 2.60, hi=25.0, lo=18.0,
+                          floor=15.0, bold=True, ls=1.10,
+                          tag=f"{sl.sid}/заголовок")
+    h_t = metrics.est_h(sl.title or "", th, tw, 1.10, True)
+    runs = body_runs(sl, sizes={"para": 17.0, "cap": 16.0})
+    h_b = metrics.runs_h(runs, tw, 1.28) if runs else 0.0
+    block = h_t + 0.09 + TICK_H + 0.24 + h_b
+    ty = TITLE_Y + max(0.0, (bb - TITLE_Y - block) / 2)
+    prims.text_box(s, tx, ty, tw, h_t, sl.title or "", size=th, bold=True,
+                   color=DEEP, ls=1.10, tag=f"{sl.sid}/заголовок")
+    gold_tick(s, sl.sid, tx, ty + h_t + 0.09)
+    if runs:
+        prims.text_runs(s, tx, ty + h_t + 0.09 + TICK_H + 0.24, tw, h_b,
+                        runs, ls=1.28, tag=f"{sl.sid}/тело")
+        body_mark(sl)
+    footer(s, sl)
+    return s
+
+
+def split_named_items(t):
+    """«**Имя** — пояснение» → (имя, пояснение). Имя идёт жирным."""
+    t = t.strip()
+    if t.startswith("**") and "**" in t[2:]:
+        i = t.index("**", 2)
+        return t[2:i].strip(), t[i + 2:].lstrip(" —·").strip()
+    return "", t
+
+
+def divider(p, sl, root):
+    """Дивайдер раздела: имя раздела крупно, под ним — имена разборов."""
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    prims.rect(s, 0, 0, 0.34, SLIDE_H, MID, count="поле")
+    check_prims(sl, "section_divider")
+    x = MX + 0.30
+    w = SLIDE_W - x - MX
+    bb = body_bot(sl)
+    th = metrics.est_h(sl.title or "", 34.0, w, 1.08, True)
+    prims.text_box(s, x, 0.76, w, th, sl.title or "", size=34.0, bold=True,
+                   color=DEEP, ls=1.08, tag=f"{sl.sid}/раздел")
+    y = 0.76 + th + 0.14
+    prims.rect(s, x, y, 2.10, 0.08, GOLD, count="акцент")
+    report.GOLD_SEEN.add(sl.sid)
+    y += 0.08 + 0.34
+    taken = []
+    for i, (kind, t) in enumerate(slidefile.body_blocks(sl)):
+        name, tail = split_named_items(t)
+        runs = []
+        if name:
+            runs += markup.inline_runs(name, 19.0, DEEP)
+            for r in runs:
+                r["bold"] = True
+            if tail:
+                runs += markup.inline_runs(" — " + tail, 17.0, LIGHT)
+        else:
+            runs = markup.inline_runs(t, 17.0, LIGHT)
+            for r in runs:
+                r["italic"] = (kind == "cap")
+        h = metrics.runs_h(runs, w - 0.30, 1.22)
+        if y + h > bb:
+            report.warn(f"[высота] {sl.sid}: строка {i} дивайдера не влезла")
+            break
+        prims.text_runs(s, x + 0.30, y, w - 0.30, h, runs, ls=1.22,
+                        tag=f"{sl.sid}/строка{i}")
+        taken.append(i)
+        y += h + 0.22
+    body_mark(sl, taken)
+    footer(s, sl)
+    return s
+
+
+def stage_overview(p, sl, root):
+    """Заземление стадии: определение строкой · способы иконками ·
+    противопоставление двумя столбцами · решение стадии полосой вывода."""
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    check_prims(sl, "stage_overview", allow=("ikonki", "columns", "itog"))
+    top = heading(s, sl)
+    bb = body_bot(sl)
+    d = itog.itog_of(sl)
+    ih = itog.itog_h(d, FULL_W) if d else 0.0
+    floor_y = bb - (ih + GAP if d else 0.0)
+
+    parts, draw = [], []
+    runs = body_runs(sl, sizes={"para": 17.0, "cap": 16.0})
+    if runs:
+        parts.append(metrics.runs_h(runs, FULL_W, 1.26))
+        draw.append(lambda y, _r=runs, _h=parts[-1]: (
+            prims.text_runs(s, MX, y, FULL_W, _h, _r, ls=1.26,
+                            tag=f"{sl.sid}/тело"),
+            body_mark(sl)))
+
+    ik = ikonki.ikonki_of(sl)
+    if ik:
+        parts.append(ikonki.ikonki_h(ik, FULL_W))
+        draw.append(lambda y, _i=ik: draw_cards(
+            s, sl.sid, _i, MX, y, FULL_W, f"{sl.sid}/способы"))
+
+    cols = columns.columns_of(sl, require_type=None)
+    if cols:
+        columns.proverit_pary(sl.sid, cols, [FULL_W / 2] * len(cols),
+                              [16.0] * len(cols))
+        parts.append(columns.nuzhnaya_h(cols, FULL_W))
+        draw.append(lambda y, _c=cols, _h=parts[-1]: columns.draw_columns(
+            s, sl.sid, _c, MX, y, FULL_W, _h))
+
+    need = sum(parts) + GAP * max(0, len(parts) - 1)
+    if need > floor_y - top + 0.02:
+        report.warn(f"[высота] {sl.sid}: заземление просит {need:.2f}\" "
+                    f"при {floor_y - top:.2f}\" свободных")
+    for y, fn in zip(razvesti(parts, top, floor_y, gap_max=0.70), draw):
+        fn(y)
+
+    if d:
+        itog.draw_itog(s, sl.sid, d, MX, bb - ih, FULL_W,
+                       tag=f"{sl.sid}/итог")
+        report.GOLD_SEEN.add(sl.sid)
+    footer(s, sl)
+    return s
+
+
+def glossary(p, sl, root):
+    """Словарь вечера: сетка карточек «канон — человеческое слово» и
+    вопрос лекции полосой вывода внизу."""
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    check_prims(sl, "comparison", allow=("terms", "itog"))
+    top = heading(s, sl)
+    bb = body_bot(sl)
+    d = itog.itog_of(sl)
+    ih = itog.itog_h(d, FULL_W) if d else 0.0
+    items = terms_of(sl)
+    if items:
+        # Сетка карточек не тянется до полосы вывода — она просит ровно
+        # столько, сколько нужно её самому длинному пояснению. Остаток
+        # высоты разводится вокруг неё, иначе под сеткой встаёт провал в
+        # два дюйма (замер первой сборки, s06).
+        avail = bb - top - (ih + GAP if d else 0.0)
+        need = terms_h(items, FULL_W)
+        y = top + max(0.0, (avail - need) / 2)
+        draw_terms(s, sl.sid, items, MX, y, FULL_W, min(avail, need * 1.35))
+    if d:
+        prims.rect(s, MX, bb - ih - 0.10, FULL_W, 0.0, WHITE, count="фон")
+        itog.draw_itog(s, sl.sid, d, MX, bb - ih, FULL_W,
+                       tag=f"{sl.sid}/вопрос")
+        report.GOLD_SEEN.add(sl.sid)
+    runs = body_runs(sl)
+    if runs:
+        report.warn(f"[тело] {sl.sid}: у словаря видимое тело не рисуется — "
+                    f"его место занимает сетка карточек")
+    footer(s, sl)
+    return s
+
+
+def content(p, sl, root):
+    """Содержательный кадр: заголовок · (снимок сбоку) · схема · полоса
+    плашек · кадр одного числа · тело · сетка карточек · полоса вывода.
+
+    Две фазы нарочно: сперва меряем все части, потом разводим их по
+    высоте (`razvesti`) и рисуем. Пока высота бралась по ходу рисования,
+    остаток копился одним провалом внизу кадра."""
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    top = heading(s, sl)
+    bb = body_bot(sl)
+
+    img = media_of(sl)
+    body_w = FULL_W
+    if img:
+        ar = media.img_ar(img, sl.sid) or (4 / 3)
+        mw, mh = media.media_box_size(ar, MEDIA_W, bb - top, MEDIA_PAD)
+        x_img = MX + FULL_W - mw
+        body_w = FULL_W - mw - GAP
+        media.draw_media(s, sl.sid, img, x_img, top, mw, mh, pad=MEDIA_PAD)
+        cap = str(sl.meta.get("media_caption") or "").strip()
+        if cap:
+            runs = markup.inline_runs(cap, 13.0, LIGHT)
+            for r in runs:
+                r["italic"] = True
+            # Подпись стоит ровно по кромкам коробки снимка: отбивка в
+            # 0,06" с каждой стороны давала промах поля 4,3 пт — то есть
+            # ровно тот разнобой вертикалей, который мерит `promah_polya`.
+            ch = metrics.runs_h(runs, mw, 1.16)
+            prims.text_runs(s, x_img, top + mh + 0.08, mw, ch,
+                            runs, ls=1.16, tag=f"{sl.sid}/подпись-снимка")
+
+    d = itog.itog_of(sl)
+    ih = itog.itog_h(d, body_w) if d else 0.0
+    floor_y = bb - (ih + GAP if d else 0.0)
+
+    parts, draw = [], []
+
+    sch = scheme.scheme_of(sl)
+    if sch:
+        scheme.check_scheme(sl.sid, sch, body_w)
+        parts.append(scheme.scheme_h(sch, body_w))
+        draw.append(lambda y, _s=sch: scheme.draw_scheme(
+            s, sl.sid, _s, MX, y, body_w, tag=f"{sl.sid}/схема"))
+
+    pl = plates.plates_of(sl, PLATES)
+    if pl:
+        parts.append(plates.plates_h(pl, body_w, PLATES))
+        draw.append(lambda y, _p=pl: (
+            plates.draw_plates(s, sl.sid, _p, MX, y, body_w, PLATES,
+                               tag=f"{sl.sid}/плашки"),
+            report.GOLD_SEEN.add(sl.sid)))
+
+    fig = figure.figure_of(sl, FIGURE)
+    if fig:
+        figure.check_figure(sl.sid, fig, body_w, FIGURE)
+        parts.append(figure.figure_h(fig, body_w, FIGURE))
+        draw.append(lambda y, _f=fig: (
+            figure.draw_figure(s, sl.sid, _f, MX, y, body_w, FIGURE,
+                               tag=f"{sl.sid}/число"),
+            report.GOLD_SEEN.add(sl.sid)))
+
+    runs = body_runs(sl, sizes={"para": 17.0, "cap": 16.0, "head": 18.0})
+    if runs:
+        parts.append(metrics.runs_h(runs, body_w, 1.26))
+        draw.append(lambda y, _r=runs, _h=parts[-1]: (
+            prims.text_runs(s, MX, y, body_w, _h, _r, ls=1.26,
+                            tag=f"{sl.sid}/тело"),
+            body_mark(sl)))
+
+    ik = ikonki.ikonki_of(sl)
+    if ik:
+        parts.append(ikonki.ikonki_h(ik, body_w))
+        draw.append(lambda y, _i=ik: draw_cards(
+            s, sl.sid, _i, MX, y, body_w, f"{sl.sid}/карточки"))
+
+    need = sum(parts) + GAP * max(0, len(parts) - 1)
+    if need > floor_y - top + 0.02:
+        report.warn(f"[высота] {sl.sid}: тело просит {need:.2f}\" при "
+                    f"{floor_y - top:.2f}\" свободных — часть форм ляжет "
+                    f"на полосу вывода")
+    for y, fn in zip(razvesti(parts, top, floor_y), draw):
+        fn(y)
+
+    if d:
+        itog.draw_itog(s, sl.sid, d, MX, bb - ih, body_w,
+                       tag=f"{sl.sid}/итог")
+        report.GOLD_SEEN.add(sl.sid)
+    footer(s, sl)
+    return s
+
+
+BUILDERS = {
+    "cover": cover,
+    "hero_cover": hero_cover,
+    "section_divider": divider,
+    "stage_overview": stage_overview,
+    "comparison": glossary,
+    "keystone": content,
+    "assertion_visual": content,
+    "case_study": content,
+    "content": content,
+}
+

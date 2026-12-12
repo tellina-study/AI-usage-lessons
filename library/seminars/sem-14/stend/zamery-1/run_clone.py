@@ -15,6 +15,7 @@
 """
 import json
 import os
+import signal
 import sys
 import time
 
@@ -33,8 +34,18 @@ REF_TEXT = open(os.path.join(HERE, "ref_voice", "denis_ref.txt"), encoding="utf-
 
 os.makedirs(OUTDIR, exist_ok=True)
 
-# 2 числа, 2 латиница, 2 омографы, 2 иностранные имена + 4 прочих (даты, §, аббревиатуры) = 12
-CLONE_NUMBERS = [71, 73, 86, 90, 14, 20, 1, 7, 43, 53, 57, 63]
+# Сокращено по правилу координатора (>10 мин на предложение -> резать и фиксировать):
+# 4 предложения, по одному из разных групп, не 12 и не 15.
+CLONE_NUMBERS = [71, 86, 14, 1]
+PER_SENTENCE_TIMEOUT_S = 600  # 10 минут — жёсткий предел, таймаут пишется результатом
+
+
+class SentenceTimeout(Exception):
+    pass
+
+
+def _alarm_handler(signum, frame):
+    raise SentenceTimeout(f"не дождались {PER_SENTENCE_TIMEOUT_S} с")
 
 
 def _patch_torchaudio_load():
@@ -157,13 +168,20 @@ def main():
                 continue
             out_path = os.path.join(OUTDIR, f"{n:03d}_{state}.wav")
             ta = time.time()
+            old_handler = signal.signal(signal.SIGALRM, _alarm_handler)
+            signal.alarm(PER_SENTENCE_TIMEOUT_S)
             try:
                 wave, sr = synth_fn(text)
                 sf.write(out_path, wave, sr)
                 audio_s = len(wave) / sr
                 err = None
+            except SentenceTimeout as e:
+                audio_s, err = 0.0, f"ТАЙМАУТ: {e}"
             except Exception as e:  # noqa: BLE001
                 audio_s, err = 0.0, str(e)
+            finally:
+                signal.alarm(0)
+                signal.signal(signal.SIGALRM, old_handler)
             tb = time.time()
             rec = {
                 "модель": model_name, "номер": n, "состояние": state,

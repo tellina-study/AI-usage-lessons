@@ -5,8 +5,16 @@
 #   library/normative/rpd-otraslevoe-primenenie-ai.md
 #   library/project/course-plan.md (+ course-plan-seminars.md)
 #
-# repo_dir совпадает с номером лекции РПД для всех произведённых лекций:
-# lec-01 -> Л1, lec-02 -> Л2, lec-03 -> Л3, lec-07 -> Л7.
+# repo_dir совпадает с номером лекции РПД только для лекций 1-13:
+# lec-01 -> Л1, lec-02 -> Л2, lec-03 -> Л3, lec-07 -> Л7, lec-13 -> Л13.
+# Для лекций 14 (папка lec-15) и 16 (папка lec-17) номер и имя папки РАСХОДЯТСЯ —
+# после снятия лекции о телекоммуникациях (issue #384, 2026-12-12) слот 14 отдан
+# лекции о научных исследованиях, нумерация остатка сдвинута (наука 15 -> 14,
+# нефтегаз 16 -> 15, систематизация 17 -> 16), а папки в этом круге НЕ переименованы.
+# Переименование папок — отдельным кругом: lec-15 после мержа PR #385, lec-17 кругом
+# переделки капстоуна. Снятая лекция сохранена фактом в блоке removed_from_course
+# в конце файла; её артефакты — в library/lectures/_archive/lec-14-telecom-cybersec.
+# Курс теперь состоит из 16 лекций при 17 семинарах.
 # repo_title_note у lec-02 — про формулировку названия (не про номер).
 # Остальные лекции — planned (папка ещё не создана).
 #
@@ -147,45 +155,55 @@ lectures:
     updated_at: "2026-05-22"
 
   - number: 14
-    title: "AI в телекоммуникациях, сетевой инфраструктуре и кибербезопасности"
-    module: 3
-    learning_outcomes: [LO1, LO2, LO3, LO7]
-    repo_dir: lec-14
-    status: produced
-    issue: 134
-    updated_at: "2026-05-22"
-    repo_title_note: "chapter v3.1 (4 parts, 34 425 слов) + slides v2.4 (39 slides, 51.3% media, hero s01 CrowdStrike BSOD LGA + s39 NOC IUPUI) + speech v2 (6 402 слов, ≤95 WPM all slides); keystone «Лестница автономии AI: Видит → Решает → Действует» с canonical refs Parasuraman&Sheridan / SAE J3016 / OODA / Endsley; failure-bucket strict-in ~50% chapter / ~62% slides / 80.3% speech holistic; cascade-of-changes pattern caught 2 inherited Anthropic постмортем «март→апрель 2026» drift в chapter §2 + chapter-part2 Q&A"
-
-  - number: 15
     title: "AI в научных исследованиях"
     module: 3
     learning_outcomes: [LO4, LO5, LO6, LO8]
     repo_dir: lec-15
+    number_note: "слот 14 после снятия телекома (issue 384); прежний номер 15; папка остаётся lec-15 — переименование отдельным кругом после мержа PR #385"
     status: produced
     issue: 143
     updated_at: "2026-05-27"
     repo_title_note: "chapter v2.4 multi-part (4 файла, 33 959 слов; Russification 485→0 deep rewrite + 4 P0 cascade Galactica 15/17 ноября + Palgrave UCL+Princeton + MICrONS >200k + МФТИ regression fix) + slides v2 (39 slides, ~77% media, hero s01 side-by-side Stockholm Konserthuset + MIT TR Galactica retraction + s39 AlphaFold ribbon composite) + speech v2.0 (5 543 narrative слов, ≤95 WPM all 39 slides, avg 78.6); keystone «Лестница научного цикла Hypothesis→Design→Experiment→Analyse→Write→Review» cyclical (vs lec-13/14 sequential); failure-bucket strict-in ~46% chapter holistic / 40-81% speech (measurement methodology varies); 3 applicable walked examples (WE-1 grant idea / WE-2 bibliography 4-step / WE-3 catalyst propylene oxidation 5-step) + WE-TESS transit search; cascade-of-changes caught 6 hallucinated arxiv IDs introduced by Phase 5/6 designer (TESS Cui→Huang/Jiang, Coscientist Nature 593→624, BLS 1976→2002, Boltz arxiv→biorxiv 2024.11.19, AlphaProof arxiv→Nature DOI, Sakana arxiv 2503→2504.08066) + s37 fabricated RU narrative (GigaChat/НТИ) re-render Phase 11; 11 anchors numbers convention lock canonical через 3 артефакта"
 
-  - number: 16
+  - number: 15
     title: "AI в нефтегазовой отрасли и добыче ресурсов"
     module: 3
     learning_outcomes: [LO1, LO2, LO3, LO7]
     repo_dir: null
+    number_note: "слот 15 после снятия телекома (issue 384); прежний номер 16; папки нет — лекция не произведена"
     status: planned
     updated_at: "2026-05-16"
 
-  - number: 17
+  - number: 16
     title: "Систематизация знаний и навыков"
     module: 3
     learning_outcomes: [LO1, LO2, LO3, LO4, LO5, LO6, LO7, LO8]
     repo_dir: lec-17
+    number_note: "слот 16 после снятия телекома (issue 384); прежний номер 17; папка остаётся lec-17 — переименование кругом переделки капстоуна"
     status: produced
     issue: 145
     updated_at: "2026-05-28"
     keystone_axis: "2D-плоскость: применимость ИИ (горизонталь) × лестница автономии L0→L5 (вертикаль); все 16 отраслей курса как точки"
+    pending_rework: "после снятия телекома отраслей в курсе 15, а артефакты капстоуна (глава, дека, речь, чит-шиты, сборщики) ещё несут «16 отраслей» — keystone_axis и artifacts описывают произведённое и в этом круге не правятся; переделка отдельным кругом, issue 384"
     artifacts:
       chapter: "library/lectures/lec-17/chapter.md (+ chapter-part2/3/3b/4.md, 5 parts, ~30.5k слов, v4)"
       slides: "library/lectures/lec-17/rendered/lec-17.pptx (37 slides, 85% media, 13 real case images) + lec-17.pdf"
       speech: "library/lectures/lec-17/speech.md (~6.4k слов body, 75 мин, v1.1)"
       cheatsheets: "library/lectures/lec-17/cheatsheets/ (3 A4 + 1 A1 master-poster + combined PDF)"
     capstone: true
+
+# Снятые из курса лекции. Артефакты не удалены — перенесены в library/lectures/_archive/
+# целиком (git mv), вместе с главой, декой, речью и ассетами.
+removed_from_course:
+  - number_was: 14
+    title: "AI в телекоммуникациях, сетевой инфраструктуре и кибербезопасности"
+    module: 3
+    learning_outcomes: [LO1, LO2, LO3, LO7]
+    archived_to: "library/lectures/_archive/lec-14-telecom-cybersec"
+    removed_at: "2026-12-12"
+    removed_by: "owner decision (max), issue 384"
+    issue: 384
+    production_issue: 134
+    precedent: "library/lectures/_archive/lec-05-finance-retail (issue 189)"
+    note: "Снята из курса решением владельца (issue #384, 2026-12-12). Артефакты не удалены, а перенесены в архив целиком. Слот 14 отдан лекции о научных исследованиях, нумерация остатка сдвинута (наука 15 -> 14, нефтегаз 16 -> 15, систематизация 17 -> 16), курс стал из 16 лекций при 17 семинарах."
+    repo_title_note: "chapter v3.1 (4 parts, 34 425 слов) + slides v2.4 (39 slides, 51.3% media, hero s01 CrowdStrike BSOD LGA + s39 NOC IUPUI) + speech v2 (6 402 слов, ≤95 WPM all slides); keystone «Лестница автономии AI: Видит → Решает → Действует» с canonical refs Parasuraman&Sheridan / SAE J3016 / OODA / Endsley; failure-bucket strict-in ~50% chapter / ~62% slides / 80.3% speech holistic; cascade-of-changes pattern caught 2 inherited Anthropic постмортем «март→апрель 2026» drift в chapter §2 + chapter-part2 Q&A"

@@ -110,8 +110,11 @@ def main():
             [sys.executable, "-m", "deckkit.selftest"],
             cwd=str(REPO_ROOT / "tools" / "presentation-build"))
 
-    # Пока в деке только s01–s11, файл ЧАСТИЧНЫЙ по имени: полная дека
-    # этим сборщиком ещё не собрана, и имя не должно об этом умалчивать.
+    # Имя файла говорит о ПОЛНОТЕ ДЕКИ, и 12.12.2026 оно устарело на 45 кадров:
+    # оговорка «пока в деке только s01–s11» стояла здесь, когда кадров стало 56,
+    # а `lec-14-partial.pptx` нёс все 56 страниц. То есть имя врало В СТОРОНУ
+    # ЗАНИЖЕНИЯ — и это не безобидно: проверяющий увидел «partial» и не открыл
+    # гейт, имея на руках полный файл.
     out = OUT if args.full else OUT_PARTIAL
 
     report.reset()
@@ -120,7 +123,13 @@ def main():
 
     from pptx import Presentation
     prs = Presentation(str(out))
-    media.check_hero_order(prs, partial=True)
+    # ФЛАГ `--full` ДОЛЖЕН УСИЛИВАТЬ ПРОВЕРКУ, А НЕ ТОЛЬКО МЕНЯТЬ ИМЯ ФАЙЛА.
+    # До 12.12.2026 здесь стояло `partial=True` жёстко, при любом флаге: то есть
+    # `--full` писал «окончательное» имя, а проверка порядка hero оставалась в
+    # ослабленной форме. Флаг, обещающий больше, чем делает, хуже отсутствующего
+    # флага: он выдаёт непроверенное за проверенное, и ровно под тем именем,
+    # которое читают как окончательное.
+    media.check_hero_order(prs, partial=not args.full)
     from deckkit import contrast
     rows = contrast.check(prs, tag=out.name)
     bad = [r for r in rows if r["ok"] is False]

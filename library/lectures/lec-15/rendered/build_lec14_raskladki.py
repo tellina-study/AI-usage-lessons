@@ -360,6 +360,22 @@ def content(p, sl, root):
         draw.append(lambda y, _i=ik: draw_cards(
             s, sl.sid, _i, MX, y, body_w, f"{sl.sid}/карточки"))
 
+    # ДВА СТОЛБЦА НА СОДЕРЖАТЕЛЬНОМ КАДРЕ. До 12.12.2026 `columns` рисовал
+    # только `stage_overview`, и поле, объявленное на содержательном кадре,
+    # молча не рисовалось: `content` не зовёт `check_prims`, то есть ни
+    # кадра, ни предупреждения. Форма нужна там, где противопоставление
+    # измерено В ИСТОЧНИКЕ и есть само утверждение кадра (s20a: модель
+    # выигрывает по одному показателю и проигрывает по другому). Перечень
+    # кейсов столбцами этим по-прежнему не оправдывается — это решение о
+    # содержании, а не об экономии места.
+    cols = columns.columns_of(sl, require_type=None)
+    if cols:
+        columns.proverit_pary(sl.sid, cols, [body_w / 2] * len(cols),
+                              [16.0] * len(cols))
+        parts.append(columns.nuzhnaya_h(cols, body_w))
+        draw.append(lambda y, _c=cols, _h=parts[-1]: columns.draw_columns(
+            s, sl.sid, _c, MX, y, body_w, _h))
+
     need = sum(parts) + GAP * max(0, len(parts) - 1)
     if need > floor_y - top + 0.02:
         report.warn(f"[высота] {sl.sid}: тело просит {need:.2f}\" при "

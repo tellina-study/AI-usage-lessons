@@ -102,7 +102,7 @@ precedent: "library/lectures/lec-13/rework/REESTR-RAZBOROV.md (на ветке i
 | 3 | Погода: ECMWF AIFS против IFS; Aurora | П | МОД | Experiment | (а) |
 | 4 | Boltz-1/2 и открытость AF3 | У | МОД | Experiment | (б) |
 | 5 | GNoME 2,2 млн → 380 тыс. | У | МОД/ФВО | Hypothesis | (б) |
-| 6 | TESS CNN против BLS | П | АНД | Analyse | (а) |
+| 6 | TESS CNN против BLS | П | АНД | Analyse | (а) *(имя ~~«TESS CNN»~~ снято 12.12.2026: лучший алгоритм — случайный лес; «AUC 0,89»/«0,78» — числа не из источников. Канон: `svezhest-B.md` §TESS)* |
 | 7 | LIGO ML против согласованной фильтрации | П | АНД | Analyse | (а) |
 | 8 | MICrONS 1 мм³ | У | АНД | Analyse | (б) |
 | 9 | AlphaProof + AlphaGeometry 2, IMO 2024 | П | ФВО | Hypothesis/Experiment | (а) |
@@ -193,7 +193,7 @@ precedent: "library/lectures/lec-13/rework/REESTR-RAZBOROV.md (на ветке i
   в сумме — гибрид: модель внутри классического контура. Адрес оси: **воспроизводимость**
   (открытые веса) + проверка (завтрашний день судит сам). Заявок две — см. счёт.
 
-### №6. TESS CNN против BLS — анализ данных, Analyse
+### №6. TESS CNN против BLS — анализ данных, Analyse *(имя ~~«TESS CNN»~~ снято 12.12.2026: лучший алгоритм — случайный лес; «AUC 0,89»/«0,78» — числа не из источников. Канон: `svezhest-B.md` §TESS)*
 
 - **Цена ошибок:** пропущенный транзит = потерянная планета; ложный кандидат = часы телескопа
   впустую.

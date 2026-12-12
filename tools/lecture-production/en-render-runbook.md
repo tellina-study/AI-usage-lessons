@@ -93,6 +93,6 @@ Cyrillic-scan result, any layout fixes, blockers.
 | lec-11 | build_lec11_part2.py | name says part2 — confirm full-deck entrypoint |
 | lec-12 | build_all.py | generic — confirm |
 | lec-13 | build_lec13.py | |
-| lec-15 | build_lec15_main.py | |
-| lec-17 | build_lec17.py | |
-| lec-14 | — | NO builder — EN deck deferred (separate issue) |
+| lec-15 | build_lec15_main.py | folder name only — this is now **Лекция 14** курса (issue #384) |
+| lec-17 | build_lec17.py | folder name only — this is now **Лекция 16** курса (issue #384) |
+| lec-14 | — | лекция снята из курса (issue #384), артефакты в `library/lectures/_archive/lec-14-telecom-cybersec` — EN-дек больше не нужен |

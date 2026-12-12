@@ -70,7 +70,11 @@ keep:
   - "Кросс-ссылки на другие ЛЕКЦИИ курса (не семинары)"
 
 # ── RU→EN МАППИНГ ФАЙЛОВ (для генератора) ────────────────────────────────────
-# EN выводится из RU по суффиксу. NN = zero-padded номер лекции (01..17; lec-16 нет).
+# EN выводится из RU по суффиксу. NN = zero-padded номер в ИМЕНИ ПАПКИ `lec-NN`,
+# а не номер лекции курса: папок `lec-14` и `lec-16` нет (`lec-14` уехала в
+# `library/lectures/_archive/lec-14-telecom-cybersec` после снятия лекции, issue #384;
+# `lec-16` не создавалась). Фактический набор: 01..13, 15, 17. Совпадение NN с номером
+# лекции держится только для 01..13: `lec-15` — это Лекция 14, `lec-17` — Лекция 16.
 naming:
   comments:    { ru: "speech.md",            en: "speech.en.md" }
   deck_pptx:   { ru: "rendered/lec-NN.pptx", en: "rendered/lec-NN-en.pptx" }
@@ -105,7 +109,8 @@ lectures:
   lec-02: { slug: how-llms-work,        status: published, order: 2 }
   lec-03: { slug: choosing-ai-approach, status: published, order: 3 }
   lec-04: { slug: ai-in-sdlc,           status: published, order: 4 }
-  # lec-05..17 — draft (остальное на паузе, issue #172)
+  # lec-05..17 — draft (остальное на паузе, issue #172); папки `lec-14` в этом
+  # диапазоне больше нет — лекция снята из курса (issue #384)
 
 # ── РЕШЕНИЯ ВЛАДЕЛЬЦА (2026-08-30) ───────────────────────────────────────────
 # - Домен: lessons.tellian.io ✓

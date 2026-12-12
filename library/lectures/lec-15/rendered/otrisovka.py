@@ -17,10 +17,11 @@ import sys
 import os
 
 HERE = pathlib.Path(__file__).resolve().parent
-SOFFICE = pathlib.Path.home() / ".local/libreoffice-portable/program/soffice"
+# ВНИМАНИЕ: HOME здесь — каталог аккаунта, а не /home/harness. Путь абсолютный намеренно:
+# первая редакция собрала его от Path.home() и честно отказала — отказ верный, константа нет.
+SOFFICE = pathlib.Path("/home/harness/.local/libreoffice-portable/program/soffice")
 # libXinerama.so.1, которой не хватает portable-сборке
-LIBS = pathlib.Path.home() / ("harness-control-data/accounts/256/claude-code-"
-                              "kulabulan-1a6d2839/.cache/page-shot-libs/x/usr/lib/x86_64-linux-gnu")
+LIBS = pathlib.Path.home() / ".cache/page-shot-libs/x/usr/lib/x86_64-linux-gnu"
 
 
 def otrisovat(pptx: pathlib.Path, snaps: pathlib.Path, dpi: int = 110) -> int:

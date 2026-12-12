@@ -35,6 +35,20 @@ producer-агента за вердикт. До этого файла инстр
   - снимаемые разделы («Источники», «Оглавление», «Changelog», «Глоссарий») — как и в
     count_chapter_words.py, они не содержание ни в числителе, ни в знаменателе.
 
+ЗАПАС ПО КАЖДОЙ ЧАСТИ — В СЛОВАХ, не только процентом: процент заставляет считать, слова
+говорят сразу. В строке части стоят два числа, и они разные. «запас N» — сколько слов
+strict-in часть может ПОТЕРЯТЬ, переразметив их в out, и ещё остаться на пороге (объём части
+при этом не меняется). «дописать N» — сколько слов НЕ-strict-in прозы можно ДОБАВИТЬ при том
+же strict-in. Край берётся тем же сравнением, которым печатается процент, а не округлением:
+округление на 0,2 слова печатает запас, при котором часть порога уже не держит. Запас меньше
+`ZAPAS_UZKO` (150 слов) помечен словом УЗКО; часть НИЖЕ порога вместо запаса получает недобор
+(сколько слов надо переразметить, чтобы порог взять).
+
+ЧЕГО ЗАПАС НЕ ЛОВИТ: он посчитан по ТЕКУЩЕЙ разметке манифеста и о её правде не говорит
+ничего — переклассификация одного блока меняет запас мгновенно и на сотни слов. И «потерять»
+здесь значит именно переразметить: ВЫРЕЗАННЫЙ текст уносит с собой и знаменатель, край там
+дальше, и это число здесь не считается.
+
 МАНИФЕСТ — `strict-in-manifest.yaml` рядом с главой (или путь ключом `--manifest`):
 
     porog_pct: 30            # необязательно, по умолчанию 30
@@ -107,6 +121,7 @@ HEADING = CW.HEADING
 FRONTMATTER = CW.FRONTMATTER
 
 POROG_PCT_DEFAULT = 30.0
+ZAPAS_UZKO = 150        # запас меньше этого печатается с пометкой УЗКО: там доля держится на волоске
 
 
 # --- манифест -----------------------------------------------------------------------------
@@ -354,20 +369,96 @@ def nedostayet(otchyot):
     return int(round(vnutri)), int(round(novogo))
 
 
+def derzhit(s, w, porog_pct):
+    """Держит ли часть порог. ЕДИНСТВЕННОЕ сравнение, которым решаются и метка, и запас.
+
+    Печать процента и счёт запаса обязаны расходиться ровно никогда, а расходятся они
+    именно на границе — там, где запас и читают. Поэтому сравнение здесь одно, и печать
+    метки «ниже порога» тоже идёт через него, а не через свою копию выражения.
+    """
+    return bool(w) and 100.0 * s / w >= porog_pct
+
+
+def zapas_chasti(s, w, porog_pct):
+    """(poteri, dopisat) — запас части В СЛОВАХ. None, если часть пуста или уже ниже порога.
+
+    `poteri` — сколько слов strict-in часть может ПОТЕРЯТЬ и ещё остаться на пороге:
+    наибольшее целое z, при котором `derzhit(s - z, w)`. Потеря считается ПЕРЕРАЗМЕТКОЙ:
+    объём части не меняется, блок уходит из числителя, оставаясь в знаменателе. Вырезанный
+    текст уносит и знаменатель — там край дальше, и это ДРУГОЕ число, здесь не считаемое.
+    `dopisat` — сколько слов НЕ-strict-in прозы можно ДОПИСАТЬ при том же strict-in:
+    наибольшее целое d, при котором `derzhit(s, w + d)`. `None` при пороге ≤0 (предела нет).
+
+    Формулы `z = s − p·w` и `d = s/p − w` дают дробное число, а решение принимает то же
+    сравнение, которым напечатан процент. Поэтому край доводится сравнением, а не
+    округлением: округление на 0,2 слова в любую сторону печатает запас, при котором часть
+    уже не держит порог, — а это ровно та тихая неправда, ради которой затевался инструмент.
+    """
+    if not derzhit(s, w, porog_pct):
+        return None
+    p = porog_pct / 100.0
+    z = max(0, int(s - p * w))
+    while z > 0 and not derzhit(s - z, w, porog_pct):
+        z -= 1
+    while z < s and derzhit(s - z - 1, w, porog_pct):
+        z += 1
+    if porog_pct <= 0:
+        return z, None                       # знаменатель можно растить без предела
+    d = max(0, int(s / p - w))
+    while d > 0 and not derzhit(s, w + d, porog_pct):
+        d -= 1
+    for _ in range(4):                       # край отстоит от int() не больше чем на слово
+        if not derzhit(s, w + d + 1, porog_pct):
+            break
+        d += 1
+    return z, d
+
+
+def nedobor_chasti(s, w, porog_pct):
+    """Сколько слов части надо ПЕРЕРАЗМЕТИТЬ в strict-in, чтобы взять порог.
+
+    Наименьшее целое n, при котором `derzhit(s + n, w)`; `None`, если порог уже взят или
+    часть пуста. Объём не меняется — это переразметка имеющегося текста, а не дописывание
+    нового разбора (дописывание растит и знаменатель, и число там больше: см. `nedostayet`).
+    """
+    if not w or derzhit(s, w, porog_pct):
+        return None
+    n = max(0, int(porog_pct / 100.0 * w - s))
+    while n < w - s and not derzhit(s + n, w, porog_pct):
+        n += 1
+    while n > 0 and derzhit(s + n - 1, w, porog_pct):
+        n -= 1
+    return n
+
+
 # --- печать -------------------------------------------------------------------------------
 def napechatat(otchyot, porog_pct):
     o = otchyot
     print(f'ВСЕГО СЛОВ: {o["vsego"]}   STRICT-IN: {o["strict"]}   ДОЛЯ: {o["pct"]:.1f}%\n')
 
     print('ПО ЧАСТЯМ (правило курса запрещает концентрацию доли в одном месте):')
+    print('  ЗАПАС — сколько слов strict-in часть может ПОТЕРЯТЬ (переразметив в out, объём тот же)')
+    print('  и ещё остаться на пороге. «дописать N» — сколько слов НЕ-strict-in прозы можно')
+    print(f'  добавить при том же strict-in. «УЗКО» — запас по потере меньше {ZAPAS_UZKO} слов.')
     for f in o['vsego_po_faylam']:
         v, s = o['vsego_po_faylam'][f], o['strict_po_faylam'][f]
         pct = 100.0 * s / v if v else 0.0
-        metka = '' if pct >= porog_pct else '   <-- ниже порога'
-        print(f'  {f:<24} всего {v:>6}   strict-in {s:>6}   {pct:>5.1f}%{metka}')
+        metka = '' if derzhit(s, v, porog_pct) else '   <-- ниже порога'
+        z = zapas_chasti(s, v, porog_pct)
+        if z is None:
+            nd = nedobor_chasti(s, v, porog_pct)
+            pro_zapas = 'запаса нет' if nd is None else f'запаса нет, недостаёт {nd}'
+        else:
+            poteri, dopisat = z
+            pro_zapas = f'запас {poteri}' + (f', дописать {dopisat}' if dopisat is not None
+                                             else ', дописать без предела')
+            if poteri < ZAPAS_UZKO:
+                pro_zapas += '   УЗКО'
+        print(f'  {f:<24} всего {v:>6}   strict-in {s:>6}   {pct:>5.1f}%   '
+              f'{pro_zapas}{metka}')
     nizhe = [f for f in o['vsego_po_faylam']
              if o['vsego_po_faylam'][f] and
-             100.0 * o['strict_po_faylam'][f] / o['vsego_po_faylam'][f] < porog_pct]
+             not derzhit(o['strict_po_faylam'][f], o['vsego_po_faylam'][f], porog_pct)]
     if nizhe:
         print(f'  РАСПРЕДЕЛЕНИЕ: частей ниже порога {len(nizhe)} из {len(o["vsego_po_faylam"])}'
               f' ({", ".join(nizhe)}) — долю надо разнести, а не держать в одном месте.')
@@ -527,6 +618,51 @@ def _sluchai_vkhoda():
     ]
 
 
+def _sluchai_zapasa():
+    """(имя, strict, всего, порог, ожидаемый_запас, ожидаемый_недобор) — запас части в словах.
+
+    Заведено указанием владельца процесса: «процент заставляет считать, слова говорят сразу».
+    Числа трёх случаев взяты из живой главы lec-15, чтобы случай был сличим с прогоном, а не
+    только сам с собой. Проверяется не только число: на КАЖДОМ случае самотест отдельно
+    сличает запас с тем же сравнением, которым печатается процент (отними запас — порог ещё
+    держится, отними на слово больше — падает). Сломай формулу — красным станет эта проверка,
+    даже если ожидаемое число подогнать.
+    """
+    return [
+        ('ровно на пороге: терять и дописывать нечего', 3, 10, 30.0, (0, 0), None),
+        ('порог 50%, ровно половина: запас 0', 5, 10, 50.0, (0, 0), None),
+        ('узкий запас: часть 2 живой главы, 31,0%', 2138, 6894, 30.0, (69, 232), None),
+        ('узкий запас: часть 5 живой главы, 31,3%', 2078, 6649, 30.0, (83, 277), None),
+        ('большой запас: часть 4 живой главы, 51,4%', 3934, 7647, 30.0, (1639, 5466), None),
+        ('ниже порога: запаса нет, назван недобор', 100, 1000, 30.0, None, 200),
+        ('пустая часть: ни запаса, ни недобора', 0, 0, 30.0, None, None),
+    ]
+
+
+def _zapas_pechataetsya():
+    """Запас доходит до СТРОКИ ЧАСТИ, и узкий помечен словом, а не только числом.
+
+    Без этого случая `zapas_chasti` могла бы считать верно и не печататься вовсе — тот же
+    класс, что `_verdikt_pechataetsya` ловит для вердикта. Берутся две части: одна с узким
+    запасом, одна с большим; обе ОБЯЗАНЫ показать запас, пометку носит только первая.
+    """
+    import contextlib, io as _io
+    uzkaya = ('### §1 Разбор провала\n' + 'слово ' * 31 + '\n\n'
+              '### §2 Прочее\n' + 'слово ' * 69 + '\n')          # 31 из 100 = 31%, запас 1
+    shirokaya = ('### §3 Разбор провала\n' + 'слово ' * 900 + '\n\n'
+                 '### §4 Прочее\n' + 'слово ' * 100 + '\n')      # 900 из 1000 = 90%, запас 600
+    o = schyot({'chapter.md': uzkaya, 'chapter-part2.md': shirokaya},
+               normalizovat_bloki([{'zagolovok': '### §1 Разбор провала'},
+                                   {'zagolovok': '### §3 Разбор провала'}]))
+    buf = _io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        napechatat(o, POROG_PCT_DEFAULT)
+    stroki = [st for st in buf.getvalue().split('\n') if 'всего' in st and 'strict-in' in st]
+    return (len(stroki) == 2
+            and all('запас' in st for st in stroki)          # запас назван у КАЖДОЙ части
+            and 'УЗКО' in stroki[0] and 'УЗКО' not in stroki[1])
+
+
 def _verdikt_pechataetsya():
     """Правильный вход доходит до строки вердикта.
 
@@ -564,6 +700,38 @@ def selftest():
         print(f'{"ок  " if ok else "СБОЙ"} {name}: ожидалось {ozhid}, получено '
               f'{ {k: fakt[k] for k in ozhid} }')
 
+    sluchai_zapasa = _sluchai_zapasa()
+    for name, s, w, porog, ozh_z, ozh_n in sluchai_zapasa:
+        z = zapas_chasti(s, w, porog)
+        n = nedobor_chasti(s, w, porog)
+        fakt = {'zapas': z, 'nedobor': n}
+        ozhid = {'zapas': ozh_z, 'nedobor': ozh_n}
+        # Арифметика запаса сличается с ТЕМ ЖЕ сравнением, которым печатается процент:
+        # отними запас — порог ещё держится, отними на слово больше — падает. Это и есть
+        # проверка на слом формулы: подогнать можно число, но не обе границы сразу.
+        if z is not None:
+            poteri, dopisat = z
+            fakt['kray_poteri'] = (derzhit(s - poteri, w, porog),
+                                   derzhit(s - poteri - 1, w, porog))
+            ozhid['kray_poteri'] = (True, False)
+            if dopisat is not None:
+                fakt['kray_dopisat'] = (derzhit(s, w + dopisat, porog),
+                                        derzhit(s, w + dopisat + 1, porog))
+                ozhid['kray_dopisat'] = (True, False)
+        if n is not None:
+            fakt['kray_nedobora'] = (derzhit(s + n, w, porog),
+                                     derzhit(s + n - 1, w, porog))
+            ozhid['kray_nedobora'] = (True, False)
+        ok = all(fakt[k] == v for k, v in ozhid.items())
+        plohikh += 0 if ok else 1
+        print(f'{"ок  " if ok else "СБОЙ"} запас: {name}: ожидалось {ozhid}, получено '
+              f'{ {k: fakt[k] for k in ozhid} }')
+
+    ok = _zapas_pechataetsya()
+    plohikh += 0 if ok else 1
+    print(f'{"ок  " if ok else "СБОЙ"} запас: запас напечатан у каждой части, узкий помечен: '
+          f"ожидалось {{'v_stroke_chasti': True}}, получено {{'v_stroke_chasti': {ok}}}")
+
     sluchai_vkhoda = _sluchai_vkhoda()
     for name, target, vid, imena, ozhid in sluchai_vkhoda:
         ishod, stroki = razobrat_vkhod(target, vid, imena)
@@ -573,8 +741,9 @@ def selftest():
             # (в ней ключ --manifest тоже упомянут — на этом самотест уже ловил себя).
             fakt['podskazka'] = any('ПОХОЖЕ, МАНИФЕСТ ПЕРЕДАН' in st for st in stroki)
         if ishod == 'otkaz':
-            # Отказ не имеет права выглядеть как ноль: ни слова «ПОРОГ», ни процента.
-            fakt['bez_verdikta'] = not any('ПОРОГ' in st or '%' in st for st in stroki)
+            # Отказ не имеет права выглядеть как ноль: ни «ПОРОГ», ни процента, ни запаса.
+            fakt['bez_verdikta'] = not any('ПОРОГ' in st or '%' in st or 'запас' in st.lower()
+                                           for st in stroki)
             ozhid = dict(ozhid, bez_verdikta=True)
         ok = all(fakt[k] == v for k, v in ozhid.items())
         plohikh += 0 if ok else 1
@@ -586,7 +755,7 @@ def selftest():
     print(f'{"ок  " if ok else "СБОЙ"} вход: правильный вход — вердикт печатается: '
           f"ожидалось {{'stroka_POROG': True}}, получено {{'stroka_POROG': {ok}}}")
 
-    vsego = len(sluchai) + len(sluchai_vkhoda) + 1
+    vsego = len(sluchai) + len(sluchai_zapasa) + len(sluchai_vkhoda) + 2
     if plohikh:
         print(f'\nсамотест НЕ пройден: {plohikh} из {vsego}. '
               f'Доля этим инструментом не считается, печатать её нельзя.')

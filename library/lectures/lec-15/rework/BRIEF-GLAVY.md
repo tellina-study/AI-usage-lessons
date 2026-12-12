@@ -4,7 +4,7 @@ issue: 382
 krug: производственный, фазы 1-4 (глава; дека и речь — следующие круги)
 date: 2026-12-12
 komu: book-editor
-source_of_truth: ["rework/architecture.md", "rework/soderzhatelny-plan.md", "rework/REESTR-RAZBOROV.md", "rework/povestvovanie-plan.md", "rework/karta-lec15.md", "rework/journal-resheniy.md"]
+source_of_truth: ["rework/architecture.md", "rework/soderzhatelny-plan.md", "rework/REESTR-RAZBOROV.md", "rework/povestvovanie-plan.md", "rework/karta-lec15.md", "rework/journal-resheniy.md", "rework/journal-resheniy-chast1.md"]
 ---
 
 # Бриф главы Лекции 14 «ИИ в научных исследованиях» — строение и рамки
@@ -12,7 +12,8 @@ source_of_truth: ["rework/architecture.md", "rework/soderzhatelny-plan.md", "rew
 ## 0. Что это и как этим пользоваться
 
 Это задание на главу. Оно **не содержит решений** — все решения уже приняты владельцем курса
-и записаны в журнале `rework/journal-resheniy.md` (записи Р-1…Р-18). Бриф их собирает в одно
+и записаны в журнале `rework/journal-resheniy.md` (записи Р-1…Р-18 — в части 1,
+`rework/journal-resheniy-chast1.md`). Бриф их собирает в одно
 место и переводит в требования к тексту.
 
 Две части:

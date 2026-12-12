@@ -139,7 +139,7 @@ scope: план переделки лекции о науке под слот 14
 
 methodology-critic **REVISE** (0 P0 / 7 P1 / 7 P2) · fact-checker **REVISE** (3 P0 / 4 P1 /
 10 P2) · reader-simulator text-only **APPROVE-WITH-POLISH** (0 / 2 / 7). Все P0/P1 закрыты
-правками v2; что исправлено и что оставлено с причиной — journal-resheniy.md Р-11/1; отчёты —
+правками v2; что исправлено и что оставлено с причиной — journal-resheniy-chast1.md Р-11/1; отчёты —
 `qa-reports/2026-12-12-plan-slot14/`. Поправка к тексту issue: майский инцидент — 6 новых P0,
 из них **3** выдуманных arxiv-ID (не 6) + неверный том Nature; в плане записано точно.
 

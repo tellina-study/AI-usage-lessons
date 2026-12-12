@@ -34,10 +34,37 @@
   - поле с замером доли (`strict_in_self_estimate`) — ИМЕНОВАННЫЕ проценты («глава — 40,5%»,
     «часть 2 31,1%») сверяются с прогоном `schyot_strict_in.py` по манифесту рядом с главой.
     Прочие проценты в поле (порог, оговорки) не сверяются — и это сказано в выводе.
+  - ОЖИДАЕМЫЙ СОСТАВ ПОЛЕЙ, НУМЕРОВАННЫХ ПО ЧАСТЯМ (добавлено 2026-12-12, замер ниже): из
+    `parts: N` следует, что у каждого такого семейства должны стоять ВСЕ N номеров. Поля
+    `strict_in_bloki_chasti_1`…`_N` при `parts: 5` — это пять полей, а не «сколько написали».
+    Отсутствующее печатается строкой С ИМЕНЕМ и с указанием, из чего ожидание выведено.
+    Номер больше `parts` — расхождение в другую сторону (поле части, которой нет). Самого
+    `parts` нет, а поля семейства есть — тоже расхождение: ожидание невыводимо, и сказать это
+    строкой обязательно, иначе отсутствующее поле неотличимо от правильно отсутствующего.
+
+ЗАМЕР, КОТОРЫМ КУПЛЕНА ПРОВЕРКА ОЖИДАЕМОГО СОСТАВА (2026-12-12, тот же круг #382). Сторож
+честно печатал «ПОЛЕЙ 25 · ПРОВЕРЕНО 5 · НЕ ПРОВЕРЕНО 20» и давал код 0 «расхождений нет» —
+при том что во фронтматтере главы 14 стоит `parts: 5` и ровно ОДНО поле семейства,
+`strict_in_bloki_chasti_1`. Полей частей 2–5 не существовало вовсе, у части 5 при этом шесть
+заявленных в долю блоков. Сторож молчал по той же причине, по какой молчит всякий сторож,
+отвечающий про прочтённое подмножество: нет поля — нечего сверять. Отсутствующее поле в список
+«не проверено» не попадало тоже — туда попадают имена, которые во фронтматтере ЕСТЬ.
 
 ПРИЗНАК «ЭТО СПИСОК ЗАГОЛОВКОВ» — ДВА ЯВНЫХ, НЕ НА ГЛАЗ: имя поля содержит `bloki`/`zagolovk`,
 ЛИБО каждый элемент списка начинается с номера раздела. Не подошло ни одно — поле идёт в «не
 проверено», а не считается чистым.
+
+ПРИЗНАК «ЭТО ПОЛЕ СЕМЕЙСТВА, НУМЕРОВАННОГО ПО ЧАСТЯМ» — тоже явный: в имени стоит
+`chast…`/`part…` и сразу за ним число (`strict_in_bloki_chasti_1`,
+`terminy_chasti_1_vne_zamka`). Шаблон семейства — имя с номером, заменённым на `{N}`. Число в
+имени — единственный признак; `parts`, `parts_files`, `length_words` семействами не считаются.
+
+ЧЕГО ЭТА ПРОВЕРКА НЕ ЛОВИТ: сторож видит отсутствие поля из ОЖИДАЕМОГО состава, но НЕ видит
+отсутствия поля, которого никто не объявил ожидаемым. Состав выводится только из `parts`, и
+только для семейств, привязанных номером к части: семейство, у которого во фронтматтере нет ни
+одного поля, в ожидание не попадает вовсе (ожидать нечего — шаблон неизвестен), и поле, не
+нумерованное по части (`glossary_zamok`, `slide_map`, любое будущее), отсутствуя, не заметно
+ничем. Ожидаемый состав по номерам частей — не весь ожидаемый состав фронтматтера.
 
 НЕСУЩЕЕ ТРЕБОВАНИЕ: ПОЛЕ, КОТОРОЕ ПРОГРАММА НЕ УМЕЕТ ПРОВЕРИТЬ, ПЕЧАТАЕТСЯ ОТДЕЛЬНЫМ СПИСКОМ
 «НЕ ПРОВЕРЕНО» — числом и поимённо. Молчание про непроверенное поле есть ровно тот дефект,
@@ -93,6 +120,13 @@ PCT_GLAVA = re.compile(r'глав[аы]\s*[—–-]?\s*(\d+[.,]\d+)\s*%')
 
 PROVERYAEMYE = ('parts', 'parts_files', 'length_words', 'strict_in_self_estimate')
 
+# Семейство полей, нумерованных по частям: `chast…`/`part…` и сразу за ним число.
+SEM_CHAST = re.compile(r'(?:chast|part)[a-z]*[_-]?(\d+)', re.I)
+
+ROD_NET_POLYA = 'ПОЛЯ ИЗ ОЖИДАЕМОГО СОСТАВА НЕТ ВОВСЕ'
+ROD_LISHNEE = 'ПОЛЕ НАЗВАНО ДЛЯ ЧАСТИ, КОТОРОЙ НЕТ'
+ROD_NEVYVODIM = 'ОЖИДАЕМЫЙ СОСТАВ НЕВЫВОДИМ (НЕТ `parts`)'
+
 
 # --- фронтматтер --------------------------------------------------------------------------
 def razobrat_frontmatter(text):
@@ -146,6 +180,88 @@ def _snyat(s):
     if len(s) >= 2 and s[0] == s[-1] and s[0] in '"\'':
         return s[1:-1]
     return s
+
+
+def semeystvo_po_chasti(imya):
+    """('шаблон с {N}', номер части) — если имя поля нумеровано по части; иначе None.
+
+    `strict_in_bloki_chasti_1` → ('strict_in_bloki_chasti_{N}', 1)
+    `terminy_chasti_1_vne_zamka` → ('terminy_chasti_{N}_vne_zamka', 1)
+    `parts` / `parts_files` / `length_words` → None (числа в имени нет).
+
+    Номер читается ИЗ ИМЕНИ, а не задан константой: про «5» программа ничего не знает, пять
+    берётся из `parts` того же фронтматтера.
+    """
+    m = SEM_CHAST.search(str(imya))
+    if not m:
+        return None
+    a, b = m.span(1)
+    return f'{imya[:a]}{{N}}{imya[b:]}', int(m.group(1))
+
+
+def sverit_sostav(polya):
+    """(описание состава, расхождения) — ожидаемый состав полей по частям против фактического.
+
+    Ожидание выводится ИЗ САМОГО фронтматтера: `parts: N` означает, что у каждого семейства,
+    нумерованного по частям, должны стоять все N номеров. Отсутствующее поле — расхождение, а
+    не «не проверено»: в «не проверено» попадают имена, которые во фронтматтере ЕСТЬ, и
+    отсутствующее не попало бы ни в один список вовсе (ровно замер в докстринге модуля).
+    """
+    semeystva = {}
+    for imya in polya:
+        r = semeystvo_po_chasti(imya)
+        if not r:
+            continue
+        shablon, nmr = r
+        semeystva.setdefault(shablon, {})[nmr] = imya
+    sostav = {'semeystva': {k: dict(sorted(v.items())) for k, v in sorted(semeystva.items())},
+              'parts': None, 'ozhidalos': 0, 'nashlos': 0, 'prichina': None}
+    rash = []
+
+    if not semeystva:
+        sostav['prichina'] = ('семейств полей, нумерованных по частям, во фронтматтере нет — '
+                              'ожидать нечего, состав не выводился')
+        return sostav, rash
+
+    nd = chisla(polya['parts']) if 'parts' in polya else []
+    if not nd:
+        imena = sorted(i for v in semeystva.values() for i in v.values())
+        sostav['nashlos'] = len(imena)
+        sostav['prichina'] = ('поля `parts` нет (или число из него не разобралось) — из чего '
+                              'выводить ожидаемый состав, неизвестно')
+        rash.append({'rod': ROD_NEVYVODIM, 'pole': 'parts', 'stroki': [
+            f'поля семейства во фронтматтере есть: {", ".join(imena)}',
+            'а поля `parts` нет (или число из него не разобралось): сколько номеров ожидать — '
+            'вывести не из чего',
+            'это расхождение, а не «не проверено»: без `parts` отсутствующее поле части '
+            'неотличимо от правильно отсутствующего',
+        ]})
+        return sostav, rash
+
+    n = nd[0]
+    sostav['parts'] = n
+    sostav['ozhidalos'] = n * len(semeystva)
+    for shablon, nayden in sostav['semeystva'].items():
+        for i in range(1, n + 1):
+            if i in nayden:
+                sostav['nashlos'] += 1
+                continue
+            imya = shablon.replace('{N}', str(i))
+            rash.append({'rod': ROD_NET_POLYA, 'pole': imya, 'stroki': [
+                f'ожидалось поле: {imya}',
+                f'ожидание выведено из `parts: {n}` — частей {n}, значит и полей {shablon} '
+                f'должно быть {n}; есть номера: '
+                f'{", ".join(str(k) for k in sorted(nayden)) or "ни одного"}',
+                'во фронтматтере этого поля нет вовсе — сверять нечего, и молчание про него '
+                'чистотой не является',
+            ]})
+        for i, imya in nayden.items():
+            if i < 1 or i > n:
+                rash.append({'rod': ROD_LISHNEE, 'pole': imya, 'stroki': [
+                    f'во фронтматтере: {imya} — поле части {i}',
+                    f'а частей по `parts`: {n} — поле названо для части, которой нет',
+                ]})
+    return sostav, rash
 
 
 def eto_spisok_zagolovkov(imya, znachenie):
@@ -349,9 +465,14 @@ def sverit(polya, zag_po_faylam, imena_na_diske,
 
         ne_proveryaem(imya, 'программа не умеет проверять это поле')
 
+    # Состав — про ОТСУТСТВУЮЩИЕ поля, поэтому он считается не в цикле по полям: цикл ходит
+    # только по тем именам, которые во фронтматтере есть, и отсутствующего не видит в принципе.
+    sostav, rash_sostav = sverit_sostav(polya)
+    rash.extend(rash_sostav)
+
     return {'raskhozhdeniya': rash, 'isxody': isxody,
             'proverennye': proverennye, 'ne_proverennye': ne_proverennye,
-            'polya_vsego': len(polya)}
+            'sostav': sostav, 'polya_vsego': len(polya)}
 
 
 # --- печать -------------------------------------------------------------------------------
@@ -364,6 +485,25 @@ def napechatat(o):
         print('    ни одного')
     for imya, prichina in o['ne_proverennye']:
         print(f'    {imya:<28} {prichina}')
+    print()
+
+    # Про ожидаемый состав печатается ВСЕГДА — в том числе когда его не выводили. Иначе
+    # молчание этой проверки читается как «состав сошёлся», а это разные утверждения.
+    s = o['sostav']
+    if s['prichina']:
+        print(f'ОЖИДАЕМЫЙ СОСТАВ ПОЛЕЙ ПО ЧАСТЯМ: НЕ ВЫВЕДЕН — {s["prichina"]}')
+    else:
+        print(f'ОЖИДАЕМЫЙ СОСТАВ ПОЛЕЙ ПО ЧАСТЯМ (выведен из `parts: {s["parts"]}`):   '
+              f'ОЖИДАЛОСЬ: {s["ozhidalos"]}   НАШЛОСЬ: {s["nashlos"]}   '
+              f'НЕ ХВАТАЕТ: {s["ozhidalos"] - s["nashlos"]}')
+    for shablon, nayden in s['semeystva'].items():
+        est = ', '.join(str(i) for i in sorted(nayden)) or 'ни одной'
+        net = ''
+        if s['parts']:
+            propushcheno = [str(i) for i in range(1, s['parts'] + 1) if i not in nayden]
+            net = (f'   НЕТ частей: {", ".join(propushcheno)}' if propushcheno
+                   else '   пропусков нет')
+        print(f'    {shablon:<32} есть части: {est}{net}')
     print()
 
     if o['isxody']:
@@ -408,33 +548,53 @@ def _zag(*stroki):
 ZAG_MARCO = _zag('1.4 MARCO: 74% против 90% — и что показала независимая перепроверка',
                  '1.5 Контроль качества снимков мозга в большом биобанке')
 
+DOSL = '1.4 MARCO: 74% против 90% — и что показала независимая перепроверка'
+PYAT_FAYLOV = ['chapter.md', 'chapter-part2.md', 'chapter-part3.md',
+               'chapter-part4.md', 'chapter-part5.md']
+TRI_FAYLA = ['chapter.md', 'chapter-part2.md', 'chapter-part3.md']
+
+# Живой случай главы 14 (папка lec-15) как он есть на 2026-12-12: parts 5, а полей семейства
+# по частям — два, и оба про часть 1. Заголовки взяты из того же фронтматтера дословно, чтобы
+# случай мерил СОСТАВ, а не сличение заголовков.
+BLOKI_LEC15_CHAST_1 = [
+    '1.3 Разрыв: «модель измерена» ещё не значит «эффект измерен»',
+    '1.6 Что показала независимая перепроверка MARCO',
+    '1.8 Облачная лаборатория: заявки об обученной модели здесь нет',
+    '1.9 Заявки поставщиков без измеренного внедрения',
+    '1.10 Пустота, названная числом',
+    '1.11 Узость находок и предсказание, которое не сбылось',
+]
+ZAG_LEC15 = _zag(*BLOKI_LEC15_CHAST_1)
+
 
 def _sluchai():
     return [
         ('заголовок из поля стоит в главе дословно',
-         {'strict_in_bloki_chasti_1':
+         {'parts': 1, 'strict_in_bloki_chasti_1':
           ['1.4 MARCO: 74% против 90% — и что показала независимая перепроверка']},
          ZAG_MARCO, ['chapter.md'], None, None, None,
          {'r': 0, 'ishod': 'doslovno'}),
 
         ('НАШ СЛУЧАЙ: номер тот же, текст заголовка разошёлся',
-         {'strict_in_bloki_chasti_1': ['1.4 Что показала независимая перепроверка MARCO']},
+         {'parts': 1,
+          'strict_in_bloki_chasti_1': ['1.4 Что показала независимая перепроверка MARCO']},
          ZAG_MARCO, ['chapter.md'], None, None, None,
          {'r': 1, 'ishod': 'nomer', 'rod': 'НОМЕР ТОТ ЖЕ, ТЕКСТ ЗАГОЛОВКА РАЗОШЁЛСЯ'}),
 
         ('заголовка нет вовсе — исход другого рода',
-         {'strict_in_bloki_chasti_1': ['9.9 Раздела с таким именем в главе нет']},
+         {'parts': 1, 'strict_in_bloki_chasti_1': ['9.9 Раздела с таким именем в главе нет']},
          ZAG_MARCO, ['chapter.md'], None, None, None,
          {'r': 1, 'ishod': 'net', 'rod': 'ЗАГОЛОВКА НЕТ В ГЛАВЕ ВОВСЕ'}),
 
         ('текст тот же, номер разошёлся (раздел переномеровали)',
-         {'strict_in_bloki_chasti_1':
+         {'parts': 1, 'strict_in_bloki_chasti_1':
           ['1.6 MARCO: 74% против 90% — и что показала независимая перепроверка']},
          ZAG_MARCO, ['chapter.md'], None, None, None,
          {'r': 1, 'ishod': 'tekst', 'rod': 'ТЕКСТ ТОТ ЖЕ, НОМЕР РАЗОШЁЛСЯ'}),
 
         ('поле пишет заголовок без номера — так писать разрешено, расхождения нет',
-         {'strict_in_bloki_chasti_1': ['Контроль качества снимков мозга в большом биобанке']},
+         {'parts': 1,
+          'strict_in_bloki_chasti_1': ['Контроль качества снимков мозга в большом биобанке']},
          ZAG_MARCO, ['chapter.md'], None, None, None,
          {'r': 0, 'ishod': 'doslovno'}),
 
@@ -504,6 +664,49 @@ def _sluchai():
           ['1.4 MARCO: 74% против 90% — и что показала независимая перепроверка']},
          ZAG_MARCO, ['chapter.md'], None, None, None,
          {'r': 0, 'ishod': 'doslovno', 'chisto': True}),
+
+        # --- ожидаемый состав полей по частям (замер 2026-12-12: сторож молчал про то,
+        # чего во фронтматтере НЕТ) ---------------------------------------------------------
+        ('СОСТАВ: parts 5, а полей семейства 4 — недостающее названо ПО ИМЕНИ',
+         {'parts': 5,
+          'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_2': [DOSL],
+          'strict_in_bloki_chasti_3': [DOSL], 'strict_in_bloki_chasti_4': [DOSL]},
+         ZAG_MARCO, PYAT_FAYLOV, None, None, None,
+         {'r': 1, 'rod': ROD_NET_POLYA, 'netu': ['strict_in_bloki_chasti_5'],
+          'sostav': (5, 4)}),
+
+        ('СОСТАВ: parts 5 и полей семейства 5 — по этой проверке чисто',
+         {'parts': 5,
+          'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_2': [DOSL],
+          'strict_in_bloki_chasti_3': [DOSL], 'strict_in_bloki_chasti_4': [DOSL],
+          'strict_in_bloki_chasti_5': [DOSL]},
+         ZAG_MARCO, PYAT_FAYLOV, None, None, None,
+         {'r': 0, 'netu': [], 'sostav': (5, 5)}),
+
+        ('СОСТАВ: parts нет вовсе — расхождение с названной причиной, а не тишина',
+         {'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_2': [DOSL]},
+         ZAG_MARCO, PYAT_FAYLOV, None, None, None,
+         {'r': 1, 'rod': ROD_NEVYVODIM, 'netu': [], 'prichina_nazvana': True}),
+
+        ('СОСТАВ: parts 3, а полей семейства 5 — поля частей, которых нет',
+         {'parts': 3,
+          'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_2': [DOSL],
+          'strict_in_bloki_chasti_3': [DOSL], 'strict_in_bloki_chasti_4': [DOSL],
+          'strict_in_bloki_chasti_5': [DOSL]},
+         ZAG_MARCO, TRI_FAYLA, None, None, None,
+         {'r': 2, 'rod': ROD_LISHNEE, 'netu': [], 'sostav': (3, 3)}),
+
+        ('ЖИВОЙ СЛУЧАЙ главы 14 как он есть: parts 5, два семейства, и оба только про часть 1',
+         {'parts': 5, 'parts_files': PYAT_FAYLOV,
+          'strict_in_bloki_chasti_1': BLOKI_LEC15_CHAST_1,
+          'terminy_chasti_1_vne_zamka': ['скрининг — отбор годного материала до дорогой съёмки',
+                                         'сетка · кассета (крио-электронная микроскопия)']},
+         ZAG_LEC15, PYAT_FAYLOV, None, None, None,
+         {'r': 8, 'sostav': (10, 2),
+          'netu': ['strict_in_bloki_chasti_2', 'strict_in_bloki_chasti_3',
+                   'strict_in_bloki_chasti_4', 'strict_in_bloki_chasti_5',
+                   'terminy_chasti_2_vne_zamka', 'terminy_chasti_3_vne_zamka',
+                   'terminy_chasti_4_vne_zamka', 'terminy_chasti_5_vne_zamka']}),
     ]
 
 
@@ -534,6 +737,15 @@ def selftest():
             fakt['ne_prov_vsego'] = len(o['ne_proverennye'])
         if 'chisto' in ozhid:
             fakt['chisto'] = not o['raskhozhdeniya'] and bool(o['proverennye'])
+        if 'netu' in ozhid:
+            # ИМЕНА недостающих полей, а не их число: «ожидалось 5, нашлось 4» не говорит,
+            # какого поля нет, — именно это и было дырой, которую случаи закрывают.
+            fakt['netu'] = sorted(r['pole'] for r in o['raskhozhdeniya']
+                                  if r['rod'] == ROD_NET_POLYA)
+        if 'sostav' in ozhid:
+            fakt['sostav'] = (o['sostav']['ozhidalos'], o['sostav']['nashlos'])
+        if 'prichina_nazvana' in ozhid:
+            fakt['prichina_nazvana'] = 'parts' in (o['sostav']['prichina'] or '')
         ok = all(fakt[k] == v for k, v in ozhid.items())
         plokhikh += 0 if ok else 1
         print(f'{"ок  " if ok else "СБОЙ"} {imya}: ожидалось {ozhid}, получено '
@@ -655,7 +867,9 @@ def main():
         # потому что иначе частичная сверка выглядит как полная.
         slov_po_faylam, slov_vsego, dolya, imena = None, None, None, None
         print('ВНИМАНИЕ: на входе ОДИН файл. Заголовки сличаются только с ним, поля про всю '
-              'главу\n          не сверяются. Полная сверка — по каталогу главы.')
+              'главу\n          не сверяются. Полная сверка — по каталогу главы. Ожидаемый '
+              'состав полей по частям\n          проверяется и здесь: он выводится из самого '
+              'фронтматтера (`parts`), а не с диска.')
     print(f'счёт слов:    ' + (f'{slov_vsego} (count_chapter_words.py)' if vsya_glava
                                else 'не считался (на входе один файл)'))
     print(f'доля:         ' + ('прогнана (schyot_strict_in.py)' if dolya else

@@ -2,27 +2,46 @@
 lecture: 13
 title: "AI in Logistics and Transportation"
 module: 3
-duration_min: 75
+duration_min: 161.3
 audience: "3rd-year engineering students (general, not domain specialists)"
 status: draft
-version: 1
+version: 2
 created: 2026-05-22
-issue: 135
-branch: issue-135-lec-13-logistics
+updated: 2026-12-05
+issue: 363
+branch: issue-363-lec-13-deck-rebuild
 type: speech
-length_words_target: ~5k
-derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, deck.yaml, slides/*]
-keystone_axis: "Environment-structure ladder — 5 levels from controlled warehouse to exception black-swan"
-pacing_target: "~73 minutes of active speech + 2 minutes buffer; conversational, ~70 words/minute in Russian"
-strict_in_share: ">50% (failure-cases + criteria + alternatives distributed across §1–§4)"
-bridge_phrases: "4 dividers — each 'Section N of five'; soft-bridge to Lecture 14"
+length_words_target: ~6.8k (matches RU visible body)
+derived_from: [chapter.md, chapter-part2.md, chapter-part3.md, chapter-part4.md, chapter-part5.md, deck.yaml, slides/*]
+keystone_axis: "The measured park triple (1,000,000 warehouse robots / 20+ Aurora, Q3 2026 / 3,791 Waymo, NHTSA May 2026) — a five-order-of-magnitude spread explained by environment structure, not technology release date"
+pacing_target: "161.3 minutes — the sum of the `· N min` labels across the 52 speech sections, recounted on 2026-12-09 against the actual volume of the speech. Course owner decision: the slot was widened, the content was kept whole down to the word, and presentation-designer cut-order stays cancelled. The count comes from `rendered/pace13.py`, whose definition of a spoken word is pinned by a self-test. These labels mirror the RU ones under the course bilingual parity rule, and they were measured on the RU text: 14 153 spoken words, 87.7 words/min, 0 of 52 sections above the hard per-fragment ceiling of 95 words/min (`.claude/agents/speech-writer.md`). THE ENGLISH TEXT IS NOT MEASURED AGAINST ITS OWN VOLUME. The same material runs 17 183 spoken words in English — 21% longer in tokens. Against these mirrored labels English delivery comes out at 106.5 words/min overall, and 34 of the 52 sections break the 95 ceiling, the densest of them s29 at 123.0. English needs 183.1 minutes for its own volume, and 189.6 once every label is also held at the RU floor (a label never shortens). Budget an English delivery from those figures. The course target band of 70–80 words/min would demand more still."
+strict_in_share: ">50% (failure cases + criteria + alternatives distributed across §1-§4)"
+bridge_phrases: "4 dividers — each 'Section N of five'; soft bridge to Lecture 14"
+slides_covered: [s01..s12, s12a, s13..s28, s28a, s29, s29a, s30, s30a, s31..s38, s38a, s39..s47]  # all 52 deck slides covered
+notes: "Full rebuild to match deck.yaml v2 (issue #363, rework/architecture.md) — 52 slides instead of 41: keystone reform (cumulative map instead of the full ladder), 2 new groundings (s07, s37), 4 splits (s28/s28a, s29/s30, s31/s32, s44/s45), 3 cumulative closing maps replacing failure matrices (s13, s23, s35), a new throughline-count slide (s46); extra round 2026-12-08 — four sheets: s12a (BELAZ, speech section written 2026-12-08, 2.5 min), s29a, s30a, s38a. Direct translation of the RU speech.md rewrite — same structure, timings, and numbers."
+parts: 3
+part_files: [speech.en.md, speech-part2.en.md, speech-part3.en.md]
 ---
 
 # Lecture 13. AI in Logistics and Transportation — Lecturer's Speech
 
-**Duration:** 75 minutes (~73 minutes of speech + 2 minutes buffer).
-**Slides:** 41 (33 content + 4 dividers + cover + Q&A + closing hero).
-**Source of truth:** chapter v2 (3 parts) + slides v1 (41 rendered).
+**Duration:** 161.3 minutes by summing the section labels (52 slides). The labels were recounted on 2026-12-09 from the hard ceiling of 95 words/min per fragment, measured on the RU text: 14 153 spoken words, 87.7 words/min, no section above the ceiling. The former 90-minute slot (Lecture 7 precedent) no longer applies — the course owner widened the slot to fit the actual volume of the speech, and the content was kept whole. These labels mirror the RU ones under the bilingual parity rule, while the English text itself carries 17 183 spoken words and runs 106.5 words/min against them; read `pacing_target` before delivering in English.
+**Slides:** 52 (41 content + 4 dividers + cover + lecture-map + glossary + keystone + Q&A pair + closing hero).
+**Source of truth:** chapter v2 (3 parts) + `deck.yaml` v2-deckkit-rebuild + `slides/*.md` (52 files).
+
+---
+
+## Parts of this speech
+
+The speech is split into three parts at section boundaries — the 600-line-per-document limit (CLAUDE.md "Document Size Limit"). Not a word of the speech itself changed in the split.
+
+| Part | File | Slides | Sections |
+|---|---|---|---|
+| 1 — this one | `speech.en.md` | s01–s16 | 17 |
+| 2 | [`speech-part2.en.md`](speech-part2.en.md) | s17–s30a | 17 |
+| 3 | [`speech-part3.en.md`](speech-part3.en.md) | s31–s47 | 18 |
+
+The frontmatter, the lecturer's preparation and the label sum (161.3 min across 52 sections) describe the whole speech and stay in this part. The "After the Lecture (for the lecturer)" section closes part 3.
 
 ---
 
@@ -30,19 +49,19 @@ bridge_phrases: "4 dividers — each 'Section N of five'; soft-bridge to Lecture
 
 ### What to keep in mind
 
-The main idea is the **environment-structure ladder**, five levels from the warehouse to the black swan. If, by the end, the students are left with the ladder and the seven decision criteria — the lecture succeeded.
+The main idea is no longer "a five-level ladder, revealed all at once" but **a spread across three numbers that the lecture explains as it goes**: a million warehouse robots, more than twenty Aurora trucks, three thousand seven hundred ninety-one Waymo vehicles. The keystone (s05) does not reveal the ladder — it poses the question. The full ladder only comes together at the close of each section through a cumulative map (s13, s23, s35), converging at s46-s47.
 
-The tone is "trust but verify." More than half of the content is about failures. AVs are one of the most expensive stories of burning through venture capital. Cruise (s29) is the most emotional. Uber Tempe (s30) is the heaviest — deliver it quietly. UPS ORION (s16) and the decision framework (s38) are the main anti-hype moments.
+The tone is "trust but verify." More than half the content is about failures. Cruise is now split across two slides (s31 the event, s32 the price) without the "centerpiece case" framing — it is no more important than Uber Tempe or the Houthis. Uber Tempe (s33) opens with the number 5.6 seconds, not with the chronology — a deliberate rhythm break. UPS ORION (s15) and the decision framework (s42) are the main anti-hype moments.
 
 ### What to verify the day of
 
-- Waymo press: `https://waymo.com/press/` — number of rides per week.
+- Waymo press: `https://waymo.com/press/` — rides per week and fleet size.
 - NHTSA SGO: `https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting` — confirmed Tesla fatalities.
 - Pony.ai 6-K: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PONY` — Guangzhou first, Shenzhen second.
-- Aurora press: `https://aurora.tech/news/` — route status.
-- KamAZ press: `https://kamaz.ru/press/` — expansion onto the M-12.
-- Tesla Robotaxi tracker: `https://nationaltoday.com/us/tx/austin/news/` — number of crashes.
-- Read slides 1, 5, 16, 17, 29, 34, 38 aloud with a stopwatch.
+- Aurora press: `https://aurora.tech/news/` — route status and fleet size.
+- KamAZ press: `https://kamaz.ru/press/` — unit count on the M-11, expansion onto the M-12.
+- Tesla Robotaxi tracker: `https://nationaltoday.com/us/tx/austin/news/` — crash count and miles driven.
+- Read slides 1, 5, 15, 16, 18, 31-32, 38, 38a, 42 aloud with a stopwatch — s16 and s38a grew in this revision.
 
 ### 30 minutes before
 
@@ -50,19 +69,19 @@ Projector. Presentation in presenter mode. Bottle of water. Phone on silent.
 
 ### If something goes wrong
 
-- Data has been updated — say so verbally.
-- Projector fails — printed key slides (1, 5, 16, 29, 34, 38).
+- Data has changed — say so verbally, don't argue with the slide.
+- Projector fails — printed key slides (1, 5, 15, 31-32, 38, 38a, 42). The UNCTAD map from s38a must be printed in colour: in black and white the arc around Africa is indistinguishable from the Suez thread, and the slide loses its point.
 - Q&A drifts into marketing — gently steer back: "let's look at this from the engineering side."
 
 ---
 
-## s01 — Hook · Three pictures side by side · 3 minutes
+## s01 — Hook · Three pictures side by side · 4.1 min
 
 Hello. Before we say the first word about AI in logistics — look here.
 
 [pause 3 seconds]
 
-Three business-press headlines over eighteen months. Three pictures that changed our understanding of where autonomous transportation systems work and where they don't.
+Three business-press headlines over eighteen months. Three pictures that are changing our understanding of where autonomous transportation systems work, and where they don't.
 
 [pointing at the left panel]
 
@@ -70,11 +89,11 @@ Three business-press headlines over eighteen months. Three pictures that changed
 
 [center panel]
 
-**March 2026.** Waymo. Five hundred thousand paid rides per week. Three thousand sixty-seven vehicles. More than ten US cities. Over nineteen months — a tenfold growth. And at the same time — the company does not publicly report profitability per ride.
+**2026.** Waymo. Five hundred thousand paid rides per week as of March. Three thousand seven hundred ninety-one vehicles — per the NHTSA disclosure of May 6, against three thousand sixty-seven on the same form for December 2025. Fifteen metropolitan areas and six airports by December. And yet the company does not publicly report profitability per ride. The "four thousand and more vehicles" that circulated in the press I will not quote: it is a retelling citing anonymous sources, and Waymo itself declined to comment.
 
 [right panel]
 
-**February 2026.** Tesla Robotaxi in Austin. Launched June 22, 2025. Fourteen crashes over eight months. About eight hundred thousand paid miles. The first public statistics for a vision-only stack, without lidar and without an HD map.
+**February 2026.** Tesla Robotaxi in Austin. Launched June 22, 2025. Fourteen crashes — that is the count as of the NHTSA disclosure of February 17, 2026, and I am not deriving a rate from it here: Tesla does not publish mileage as of that same date. Its mileage comes in its own units and on its own dates: six hundred ten thousand paid miles at the end of 2025, one million seven hundred thousand at the end of March 2026, three million one hundred thousand over the period from January 22 to October 18, 2026 — and that is already a third unit of account. The first public statistics for a vision-only stack, without lidar and without an HD map — a high-definition map.
 
 [pause, lower your voice]
 
@@ -84,37 +103,39 @@ Three pictures pose one question.
 
 [pause 2 seconds]
 
-If it were only about technology — all three use similar sensor stacks. If it were only about capital — Cruise had GM's ten billion, Waymo had Alphabet's practically infinite capital. If it were only about regulation — both operated in the same cities under the same DMV.
+If it were only about technology — Waymo's and Cruise's stacks were comparable, and that is one of the few pairs in this industry where the architecture is disclosed on both sides. If it were only about capital — Cruise had GM's ten billion, Waymo had Alphabet's practically infinite capital. If it were only about regulation — both operated in the same cities under the same DMV.
 
-It's about **the environment** and about the discipline of what we will today call the operational design domain — **ODD**. This is the main idea of the lecture, one I will return to for the next hour and a quarter.
+It's about **the environment** and about the discipline of what we will today call the operational design domain — **ODD**. In what environment do you work — and what follows from that for your AI stack? This is the question I will keep returning to for the next hour and a half, and the answer will come together at the very end — by name, for each of the three pictures.
 
 [Transition to s02]
 
 ---
 
-## s02 — Cover · 1 minute
+## s02 — Cover · 1 min
 
 Lecture thirteen. AI in logistics and transportation. Part of the course's third module.
 
-Today — where AI works in this industry, where it doesn't, and how an engineer should decide. Three goals: name the five levels of the environment ladder; critically assess the vendor's "our autonomous transport will replace X percent of drivers"; describe the regulatory landscape and formulate the criteria for "AI isn't needed or doesn't work."
+Today — where AI works in this industry, where it doesn't, and how an engineer should decide. Three goals: name the levels of environment structure, and for each — the dominant AI tools of 2026; critically assess the vendor's "our autonomous transport will replace X percent of drivers"; describe the regulatory landscape and formulate criteria for "AI isn't needed or doesn't work."
+
+Before we look at companies — we'll work through the grounding: how each stage was solved classically, long before any trained model. This isn't a digression, it's a mandatory part of every section.
 
 [Transition to s03]
 
 ---
 
-## s03 — Lecture route · 1 minute
+## s03 — Lecture route · 1.4 min
 
-The route — five sections.
+The route — five sections, each with its own grounding before the examples and a cumulative map at the close.
 
-First — the **controlled environment**: warehouse, port, rails. Where AI works maturely.
+First — the **controlled environment**: warehouse, port, rails.
 
-Second — the **semi-structured highway**. Aurora the first commercial one, KamAZ on the M-11, a series of twenty-billion-dollar bankruptcies.
+Second — the **semi-structured highway**: opened not by a startup, but by UPS ORION.
 
-Third — the **urban street of robotaxis** and the last mile. Waymo survived, Cruise went bankrupt, Tesla is only just beginning.
+Third — the **urban street of robotaxis** and the last mile: Waymo survived, Cruise went bankrupt — in two slides.
 
-Fourth — the **black swan and the decision framework**. Where AI is blind by definition.
+Fourth — the **black swan and the decision framework**: here AI is blind by definition.
 
-Fifth — the **closing** and the bridge to Lecture fourteen.
+Fifth — the **closing**: the throughline count and the ring-back.
 
 This is a heavy lecture. More than half of it is about failures. That is intentional.
 
@@ -122,9 +143,9 @@ This is a heavy lecture. More than half of it is about failures. That is intenti
 
 ---
 
-## s04 — Ten acronyms · 2 minutes
+## s04 — Ten acronyms · 2 min
 
-Ten acronyms without which we can't go further. They'll recur for the whole hour.
+Ten acronyms without which we can't go further. They'll recur throughout the whole lecture.
 
 **SAE J3016** — the standard, six levels of automotive autonomy from zero to five. The key ones for us are L3 "you can take your eyes off the road" and L4 "driverless within a defined domain."
 
@@ -148,811 +169,249 @@ Remember **ODD** and **OR** — the two key words of the lecture.
 
 ---
 
-## s05 — Keystone: the environment ladder · 2 minutes
+## s05 — Keystone: three parks, a fifty-thousandfold difference · 2 min
 
-**The key slide of the lecture.** I will return to this ladder for the whole next hour.
+Here are three numbers I'll start with, and I deliberately won't explain them right now.
 
-[pointing at the ladder]
+[pointing at the blocks]
 
-**Level one — the controlled environment.** Warehouse, port, depot. Lighting is known, geometry is fixed. AI works maturely here. Symbotic, Amazon, KONUX.
+First — more than a million warehouse robots in the Amazon Robotics network, summer 2025. Second — more than twenty driverless Aurora trucks, the third quarter of 2026. Third — three thousand seven hundred ninety-one Waymo vehicles, per the NHTSA disclosure of May 6, 2026.
 
-**Level two — the highway.** A known direction, an HD map is possible. Aurora Dallas–Houston, May 2025. KamAZ-54901 on the M-11. **Twenty billion burned on the ones that didn't survive.**
+[pause]
 
-**Level three — the urban street of robotaxis.** Pedestrians, cyclists, emergence. Waymo survived, Cruise went bankrupt, Tesla is only just beginning. The difference is not algorithmic — it is **ODD discipline**.
+The same investment horizon, the same level of technology — and a five-order-of-magnitude spread in deployment scale. A million versus twenty.
 
-**Level four — the last mile.** Sidewalk, campuses, drone. Starship on campuses. Zipline a hundred million miles in Africa. Narrow niches.
+I'm deliberately leaving this spread unexplained — the answer to it is tonight's question: in what environment do you work, and what follows from that for your AI stack. The full ladder will come together over sections one through four; we'll return to these numbers at the close.
 
-[pause, slower]
+[lower your voice]
 
-**Level five — the emergency.** The black swan. The Houthis 2024. Ever Given 2021. COVID 2020. **At this level ML is blind by definition.** The tools are **not AI**. Human dispatchers. Scenario planning. Operations research. Classical formulas.
+This is where the keystone's second row was supposed to go — my own personal testimony on logistics. I don't have one for this lecture's material, and I won't invent one just to make the slide symmetrical. You're seeing a gap, not a fabrication.
 
-This ladder is the main predictor of AI's success. Every section today is a motivated descent along this axis.
+The line to carry into the first section: three parks, a fifty-thousandfold difference — a million warehouse robots against twenty Aurora trucks. It's not about the technology's release date — it's about how structured the environment is.
 
 [Transition to s06]
 
 ---
 
-## s06 — Section 1 divider · 30 seconds
+## s06 — Section 1 divider · 0.5 min
 
 **Section one of five.** The controlled environment: warehouse, port, rails.
 
-The level where AI works maturely. Let's examine where the boundaries of this "maturely" are.
+The level where AI works maturely. The cost of error here is pennies from a misplaced warehouse pallet. It will grow with every section from here.
 
 [Transition to s07]
 
 ---
 
-## s07 — Symbotic + Walmart · 2 minutes
+## s07 — Grounding: how warehouses and ports were solved classically · 1.5 min
 
-The canonical example of warehouse integration in 2024–2025 is Symbotic with Walmart. In January 2025 Walmart committed to deploying Symbotic across four hundred accelerated-fulfillment centers. **A backlog of more than five billion dollars.** That is four years of Symbotic's annual revenue in advance — an extraordinary signal.
+Before we look at Symbotic, Amazon Robotics, and the AMR stack — let's work through the stage itself: what the warehouse and the port actually solve, and how that was solved classically.
 
-What Symbotic does technically. Full warehouse automation — palletizing, depalletizing, picking, sorting. Under the hood — classical industrial robots plus mobile platforms plus computer vision for recognizing SKUs. **This is not one machine-learning model**, but an integrated system in which ML handles recognition while the core control logic is deterministic.
+The stage's data — item position, order status, bin availability. The question — where to put what arrived, and in what order to pick what needs to ship.
 
-The main risk is **capital intensity**. One Symbotic center costs tens of millions to install. Small retailers can't afford it. The alternative for a small company is traditional manual picking with minimal automation.
+Three classical methods. **WMS routing**: the warehouse management system keeps a bin directory and assigns a picker's route by deterministic rules. **Barcode and RFID**: item identification without a camera and without a model. **Conveyor PLC logic**: controllers sort the flow by hard-coded physical rules — weight, size, chute code.
 
-The second risk is **single-vendor lock-in**. Walmart, by investing billions in Symbotic, gets a long-term dependency. Classic OEM lock-in. **The lesson for the engineer** is to ask about the exit strategy in a long-term contract.
+None of the three require perception in the computer-vision sense. When a model does appear at this stage — it's added ON TOP of this foundation, not in place of it.
+
+The stage's decision — pick, pack, ship. The stage sits after receiving, not instead of it.
 
 [Transition to s08]
 
 ---
 
-## s08 — Amazon Robotics · 2 minutes
+## s08 — Symbotic + Walmart · 2 min
 
-Amazon chose a different strategy — not to buy from a vendor, but to build in-house. In June 2025 Amazon announced it had surpassed **one million robots** in its own network.
+The canonical example of warehouse integration in 2024-2025 is Symbotic with Walmart. In January 2025, Walmart committed to deploying Symbotic across four hundred accelerated-fulfillment centers. **A backlog of more than five billion dollars** — about four years of Symbotic's revenue, in advance.
 
-Four main models. **Sparrow** — a picker with a vacuum grip and vision. **Sequoia** — mobile storage, the container comes to the workstation. **Proteus** — a fully autonomous mobile robot, working in the same space as people. **Vulcan** — the most interesting: a **tactile sensor** added on top of vision.
+What Symbotic does technically — full warehouse automation: palletizing, depalletizing, picking, sorting. Under the hood — classical industrial robots plus mobile platforms plus computer vision for recognizing SKUs. It's not one machine-learning model, but an integrated system where ML handles recognition while the control logic stays deterministic — the same classics we just walked through.
 
-The lesson of the multimodal stack. Vision-only works for typical objects. For **soft packaging, transparent bottles** — tactile information is needed. The industry is moving from vision-only to **the fusion of several sensors**.
+And here's this case's honest gap. Neither Symbotic nor Walmart names the cost of a comparable classical fulfillment center in the same currency as this backlog. Five billion is a number about demand for the product, not about the economics of the installation against an alternative.
 
-The comparison — **a thousand to one**. For every Waymo autonomous vehicle there are roughly a thousand warehouse robots in the world. AI in logistics in 2026 is deployed en masse in the warehouse, not on the road.
+The main risk is capital intensity: tens of millions per center, small retailers can't afford it. The second risk is single-vendor lock-in. The engineer's lesson — ask about the exit strategy in a long-term contract.
 
 [Transition to s09]
 
 ---
 
-## s09 — AMR Locus + GreyOrange · 2 minutes
+## s09 — Amazon Robotics · 3.7 min
 
-AMR is a category of warehouse robotization where the robot moves along the floor in cooperation with a human picker.
+Amazon chose a different strategy — not buying from a vendor, but building in-house. In June 2025, Amazon announced it had surpassed **one million robots** in its own network. That's the first number from today's triple.
 
-**Locus Robotics** — more than five billion picking operations. The robot follows the picker, who puts the item in a basket, and the robot carries it to packing. **GreyOrange Butler** works differently: the shelf itself moves to the workstation. **Geek+** — the Chinese analog.
+Four main models. **Sparrow** — a picker with a vacuum grip and vision, 2022. **Sequoia** — mobile storage. **Proteus** — a fully autonomous mobile robot, working alongside people. **Vulcan** — the most interesting: a **tactile sensor** added to vision, 2024-2025.
 
-Important — **AMR is not plug-and-play**. It requires integration with the warehouse management system and staff training.
+The lesson of Sparrow-to-Vulcan. Vision-only works for typical objects, but soft packaging and transparent bottles need tactile information. Over three years, Amazon took a disciplined path from "vision solves everything" to "we need a tactile sensor." And notice what Vulcan can do: it identifies when an item won't yield to it, and asks a human partner to tag in. Coverage — roughly three quarters of all the types of items the company stores. A refusal the system declares itself is worth more, to an engineer, than a flattering success rate.
 
-And here is the **first failure-bucket of level one** — pressure on the worker. Unions in the UK and the US in 2023–2024 raised the alarm: after AMR deployment, the human picker's pace is **imposed by the robot**. The robot waits at the shelf — the picker can't linger. This is analogous to the pushback we discussed in Lecture eleven — **Toyota Jidoka**, AI augments the worker, does not replace. If the robot is giving the orders — that is no longer augmentation. The unions register this boundary, and the engineer must understand it in advance.
+And on the same day, 30 June 2025, together with the millionth robot, Amazon announced **DeepFleet**. This is a learned model that coordinates the movement of the entire fleet across the fulfillment network; the claimed effect is a 10% improvement in the fleet's travel time. Amazon itself describes it as an intelligent traffic management system for a city filled with cars.
+
+Let's stop here, because DeepFleet rearranges the verdict of this whole section. Before it, you could say this about the warehouse: the learned part here does recognition, while the control core — inventory accounting, bin addressing, work orders to the crew — stays classical. Fleet coordination is a decision about who goes where. And since 2025, a learned model makes it. So the warehouse has three tiers: recognition has been learned since the early twenties, fleet coordination became learned in twenty-five, execution runs on rules. And immediately, the check for a baseline: the 10% is a percentage of the same fleet's previous travel time; Amazon does not disclose the absolute minutes, so it cannot be verified from outside. We hold it as a vendor claim with a figure and without a denominator.
+
+And we can already compare the parks: a million Amazon robots against twenty-odd Aurora trucks — fifty thousand times more. Against three thousand seven hundred ninety-one Waymo vehicles — two hundred and sixty times more. Autonomy in the controlled environment is already massive. Autonomy on the road is still narrow.
 
 [Transition to s10]
 
 ---
 
-## s10 — Port automation · 2 minutes
+## s10 — AMR: Locus + GreyOrange · 2 min
 
-Port automation is the next category. Fully automated terminals exist. Maasvlakte II in Rotterdam. Long Beach LBCT. Yangshan in Shanghai. The vendors are **ABB Marine**, **Konecranes**, **ZPMC**.
+AMR is a category of warehouse robotics where the robot moves along the floor in cooperation with a human picker.
 
-The technology works. The container is automatically unloaded, rides on a cart, and is stacked automatically.
+**Locus Robotics** — more than five billion picking operations, more than three hundred fifty deployments, partners FedEx, GXO, DHL. **GreyOrange Butler** works differently: the shelf itself moves to the workstation. **Geek+** — the Chinese counterpart, the leader in Asia.
 
-But in October 2024 there was an **ILA strike** — International Longshoremen's Association. The main demand — to **stop further automation of East Coast ports**. A compromise was reached, but new automated terminals are frozen.
+Baseline: without AMR — fifty to a hundred picks per hour per worker, with AMR — a hundred to two hundred fifty. A two-to-threefold increase.
 
-**The technology is ready. It is economically advantageous. But labor politics is blocking it.**
+Important — AMR isn't plug-and-play. Deployment in a legacy warehouse takes three to nine months.
 
-This is an important lesson: technological readiness does not equal adoption. Maasvlakte II has operated since 2015, Yangshan since 2017. **The same technology, different outcomes across continents.** Adoption depends on the environment in the broad sense — not only the physical, but also the social.
+And here's the first failure bucket of level one. Unions in the UK and the US in 2023-2024 raised the alarm: after AMR deployment, the picker's pace is imposed by the robot. This resonates with the Toyota Jidoka principle from lecture eleven — AI should augment the worker, not turn them into an attachment of the conveyor. The unions flag this boundary, and the engineer should understand it in advance.
 
 [Transition to s11]
 
 ---
 
-## s11 — KONUX rail + boundaries of level 1 · 2 minutes
+## s11 — Port automation · 2.3 min
 
-Let's close level one. **KONUX** — predictive maintenance of railway switches on Deutsche Bahn. Vibration and temperature sensors, ML predicts when a switch will need maintenance. **A mature use case**, saving millions of euros a year.
+Port automation is the next category. Fully automated terminals exist: Maasvlakte II in Rotterdam, Long Beach LBCT, Yangshan in Shanghai. Vendors — ABB, Konecranes, ZPMC, with the latter holding about seventy percent of the STS-crane market.
 
-Now the boundaries of level one. Three key ones.
+The technology works. The container unloads automatically, rides a cart, and stacks automatically.
 
-**First. Humanoid hype.** Tesla Optimus, Figure 02, UBTech Walker S1. By 2026 — all at the stage of **pilots on tens of units**, not production operation. When a vendor shows a slick video — ask: how many units, under what conditions, what failure statistics.
+But in October 2024 the longshoremen's union went on strike — the ILA, the International Longshoremen's Association. I will give the headcount precisely, because it often gets inflated: union membership is about eighty-five thousand people, while the strike itself was carried out by more than forty-seven thousand workers across thirty-six ports. The main demand — stop further automation of East Coast ports. The potential damage from a prolonged strike — from three point eight to four and a half billion dollars a day; that is J.P. Morgan's estimate from late September 2024, and it is the highest of those published rather than an average. And the baseline straight away, otherwise the figure says nothing: three trillion dollars a year of trade passes through those ports — about eight point two billion a day. So the damage amounts to roughly half of a day's turnover. Remember this move: before arguing about a number, look at what it is being divided by.
 
-**Second. Capital intensity.** Tens of millions per installation.
+**The technology is ready. It's economically advantageous. But labor politics blocks it.**
 
-**Third. The "lights-out warehouse" myth.** A fully unstaffed warehouse for a broad assortment is a myth. Existing technology works for narrow categories. A real broad-SKU warehouse **requires a human** for edge cases.
+This is an important lesson: technological readiness doesn't equal adoption. The same technology, different outcomes across continents — in Europe individual countries negotiate with unions in advance. Adoption depends on the environment in the broad sense — not only the physical one, but the social one too.
 
 [Transition to s12]
 
 ---
 
-## s12 — Failure matrix, Section 1 · 1.5 minutes
+## s12 — KONUX rail + boundaries of level 1 · 2.9 min
 
-Let's close section one with four boundaries.
+Closing out level one. **KONUX** — predictive maintenance of railway switches on Deutsche Bahn. Here we have a rare case: the vendor disclosed which quantities it measures, and I'll name them, because the architecture shows through them. In the crossing (frog) area — acceleration and displacement. Under train load — vertical displacement, continuously; that's how voids and settlement are found. At the point machine and locking — electric current, pressure, vibration and weather. Separately, the wheel's trajectory through the frog is reconstructed. And the alerts are corrected for weather, temperature and train speed — specifically against false positives.
 
-First — capital intensity, tens of millions per installation. Small players drop out.
+The training volume is named too: over five hundred million recorded train traces across more than ten countries, thirteen models. The claim is that 90% of service-affecting defects are detected in advance. What is not named is which thirteen models these are. Quantities disclosed, volume disclosed, method closed.
 
-Second — OEM lock-in, a long-term dependency on a single vendor.
+And the baseline on the other side, without which the gain reads inflated: Deutsche Bahn already runs its own diagnostics platform, DIANA, which monitors the point machines of twenty-eight thousand switches. KONUX arrives at an estate where classical diagnostics is already deployed, and the comparison has to be made against that. A mature use case, but adoption is slow — the same pilot purgatory as lecture eleven: the technology works, adoption is limited by the customer's bureaucracy.
 
-Third — the myth of the fully unstaffed warehouse, not feasible for a broad assortment.
+Now, three boundaries of level one.
 
-Fourth — seasonal distribution shift. Black Friday, Christmas. The catalog fills with new categories. The vision classifier errs more often. The model is trained on the typical distribution; the peak is beyond its bounds.
+**First. Humanoid hype.** Tesla Optimus, Figure 02, UBTech Walker S1. By 2026 — all at the stage of pilots on tens of units, not production operation. Counterfactual: Amazon Sparrow and Vulcan do millions of picks a day at fifty to a hundred fifty thousand per unit, against a hundred to three hundred thousand for a humanoid. A specialized robot for a specialized task gives a better ROI.
 
-These are the boundaries of level one. AI works maturely — but the boundaries are real.
+**Second. Capital intensity.** Tens of millions per installation.
+
+**Third. The "lights-out warehouse" myth.** A fully unstaffed warehouse for a broad assortment is a myth. A real broad-SKU warehouse needs a human for edge cases.
+
+[Transition to s12a]
+
+---
+
+## s12a — The quarry: robotic overburden haulage at the Izykhsky open-pit mine · 5.2 min
+
+The rails showed a mature learned layer in the section's most regulated environment. Now we move onto still more closed territory — an open-pit mine — and the finding here comes out with the opposite sign.
+
+Before the case, let us separate two machines whose designations differ by one character. **BELAZ-7513R**, with a Latin R, is a robotic mining haul truck, one hundred thirty to one hundred thirty-six tonnes, a separate series in the factory catalogue. **BELAZ-7513Р**, with a Cyrillic Р, is a liquefied-natural-gas machine, the same one hundred thirty tonnes, with a driver in the cab; fifteen of those ship to the Kuzbass. The trade press transliterated the Cyrillic Р by its look, as a Latin letter, and the resulting designation travelled through reprints as one machine. So the fifteen Kuzbass trucks do not enter a discussion of autonomy. You can tell them apart only by checking the character's code point — a cheap trick, and it pays off.
+
+The stage is called overburden haulage: an excavator in the face strips the rock above the coal seam, and the truck hauls it to the dump. The route is one kilometre three hundred fifty metres, the design speed limit forty-eight kilometres per hour, and no outsiders on the territory. One classical mode here, more than a century old: a driver in the cab, reading the situation with his eyes.
+
+At the Izykhsky open-pit mine in Khakassia two such trucks have been working since twenty twenty-one, fleet numbers one hundred twenty and one hundred twenty-one. And here is the heart of the case. In the summer of twenty twenty-five the robotic section's service engineer said, word for word: the robots are incapable of learning, artificial-intelligence technology has not been built into them, and that is a requirement of industrial safety. Every step of the robot must be described and predictable. A fully specified machine was chosen here deliberately — it can be verified. The regulator demands every step be predictable, and a trained model, whose decision is explained by sample statistics, cannot meet that demand. Four years of development ran through programmers: passing oncoming traffic, crossing intersections, responding to traffic lights — someone wrote every skill by hand.
+
+The hardware, meanwhile, is named in detail: lidars, radars, cameras, high-precision navigation, three onboard computers. The class of method is disclosed in no source — not the model architecture, not what is learned and what runs on rules, not the size of the training set. Remember it that way, without filling the gap by analogy.
+
+The effect has been checked independently exactly once. The paper by Pascoe and co-authors, twenty twenty-two, examined nine hundred ninety-eight safety incidents at a single iron-ore open-pit mine in Western Australia, where autonomous and manual haul trucks worked on the same site: nine hundred sixty-eight incidents per million hours driven for the trucks with drivers, against eight hundred sixty-six for the driverless ones — minus ten and a half percent. Harm to the driver, the most frequent category in the manual operation, all but disappeared in the autonomous one: three cases against one hundred thirty-six. The human was taken out of harm's way, and that is measured. The most frequent incident for an autonomous machine is drifting out of its own assigned lane — forty-four percent of all cases. And the mandatory caveat: the site is Australian, the machines are Komatsu and Caterpillar. Attributing these numbers to BELAZ would mean committing precisely the error for which we have been taking vendors apart all evening.
+
+The conclusion is short. Sixteen years of work produced two working machines — the same two that started at the neighbouring mine. A controlled environment removes almost everything that makes the highway hard, and creates no fleet by itself: the regulator forbids the learned part here, and there is no buyer for a third machine. **A necessary condition, and an insufficient one.**
 
 [Transition to s13]
 
 ---
 
-## s13 — Section 2 divider · 30 seconds
+## s13 — Closing section 1: cumulative map · 2.1 min
 
-**Section two of five.** The semi-structured highway.
+Closing out section one — we're putting together a short cumulative map. Level one of the environment ladder is closed: the most controlled part of the transport-and-logistics chain, and here AI in 2026 works most maturely. The level's representative — a park of more than **a million** warehouse robots.
 
-A step up the ladder. Weather, speed, emergent situations. Here the startup story is brutal.
+But maturity doesn't mean an absence of boundaries. Four questions to keep in your pocket.
+
+First boundary — capital intensity: tens of millions per center, billions per terminal. The level is only accessible to large players. Second — OEM lock-in: what's the exit strategy, what does migration cost ten years from now? Third — the lights-out myth: what percentage of SKUs is handled without a human? Fourth — the seasonal distribution shift: what's the error rate at peaks, who pays for retraining?
+
+The section's verdict — stated by architecture. Recognition has been learned here since the early twenties: the SKU at Sparrow, the aisle at Proteus and Locus, frog wear at KONUX. Fleet coordination became learned in twenty-five — DeepFleet: the fleet's travel time is 10% shorter, per the vendor's own claim. Execution runs on rules: inventory accounting, bin addressing, work orders to the crew, point machines. And on top of that architecture sit the four boundaries we have just listed: capital, OEM lock-in, lights-out as a myth for a broad assortment, and the seasonal shift.
+
+Next — section two, the highway, where environment structure is already weaker, and the cost of error is a whole truck's cargo, not pennies from a warehouse misplacement.
 
 [Transition to s14]
 
 ---
 
-## s14 — Aurora Dallas-Houston · 2.5 minutes
+## s14 — Section 2 divider · 0.7 min
 
-Aurora Innovation — **the first company in the US** to launch a fully driverless commercial freight run on the highway. **May 1, 2025.** The Dallas–Houston route, about two hundred forty miles of the I-45.
+**Section two of five.** The semi-structured highway.
 
-The fleet by the end of 2025 — **about ten vehicles**. The PACCAR Peterbilt platform plus the Aurora Driver software stack. Expansion in 2026 — Fort Worth–El Paso, Phoenix.
+A step up the ladder. Weather, speed, unexpected situations. The cost of error — a whole truck's cargo. Here the startup story is brutal.
 
-The main thing that sets Aurora apart from the ones that didn't survive is **crawl-walk-run**. First you crawl, then you walk, then you run.
-
-**Crawl** — years of tests with a safety operator, 2018–2024. Billions of kilometers of simulation, tens of millions on the roads.
-
-**Walk** — Dallas–Houston with a safety operator, 2023–2024.
-
-**Run** — the driverless commercial launch of May 2025 on a **single route**, worked out over years. Not "driverless across the whole network" — one route.
-
-This is engineering discipline. Aurora **does not promise** "we'll replace X percent of drivers." It does not expand the ODD aggressively. Every new route requires extensive validation.
-
-[pause]
-
-Remember: **ten vehicles**. Not a million, not a hundred thousand — ten. That is the survivor pattern at level two. Everyone else promised thousands and didn't make it. Aurora promised ten and got there.
+The grid I lay every case of this section onto — five stages of the stack: sensors, perception of the situation, prediction of other road users' behaviour, manoeuvre planning, vehicle control. Keep those five names to hand: when someone talks about a driverless failure, usually one of the five is what failed, and it matters which.
 
 [Transition to s15]
 
 ---
 
-## s15 — Mobileye + KamAZ · 2 minutes
+## s15 — UPS ORION: grounding section 2 · 3 min
 
-Alongside Aurora — two other highway programs.
+Before we look at Aurora, Mobileye, and KamAZ — I want to open section two not with a startup, but with the canonical example of how highway routing was solved classically. UPS ORION.
 
-**Mobileye** — spun off from Intel in 2022, public on NASDAQ. **SuperVision** — a camera-only stack, without lidar. About three hundred thousand consumer vehicles by 2025. **Chauffeur** — the next level, L3 eyes-off. Launch on premium European models: Polestar 4, Audi Q6 e-tron, Volkswagen Touareg.
+[pause]
 
-A different business model than Aurora's. Aurora — ten L4 trucks on one route. Mobileye — a million L3 passenger cars. Different bets, different customers, one shared environment — the highway.
+The numbers. UPS saves about a hundred million miles of driving per year across the whole fleet — about a hundred twenty-five thousand vehicles. Ten million gallons of fuel. **Three to four hundred million dollars saved per year.**
 
-**The Russian context.** KamAZ-54901 with the Cognitive Pilot stack has operated on the M-11 "Neva" since June 2023. By the end of 2024 — sixty-seven units, of which about ten in commercial operation. The 2025 plan — a hundred units, expansion onto the M-12 and the TsKAD.
+What's under the hood. This is operations research — integer programming plus heuristics plus the vehicle routing problem, VRP. **Not deep learning. Not reinforcement learning. Not generative AI.** The tools are Gurobi, CPLEX, Google OR-Tools. The algorithms date to the 1950s-60s.
 
-The Russian model is a state pilot within an experimental legal regime, the EPR. A special legal framework. The M-11 is a specially designated highway. **The Russian survivor pattern**: not the most technically advanced, but crawl-walk-run, state support, no overpromise.
+[slowly, emphasize]
 
-Cognitive Pilot also makes autonomous combines — five hundred ninety thousand tons of grain over a hundred thirty thousand hectares. **A different environment — the field — but the same logic of a controlled environment plus crawl-walk-run.**
+Let me repeat. A hundred million miles saved a year. Three to four hundred million dollars. Without machine learning. Classical 1950s math.
+
+This is section two's grounding: ORION itself is a classical mode, scaled up to where deep learning is usually expected. The stage's decision — a driver's route for the day, assigned by integer programming, not a neural network.
+
+Three questions for an ML routing vendor. First — what's the comparison against an OR baseline? No comparison — a red flag. Second — what's your VRP solver? "End-to-end deep learning" — ask about explainability and edge cases. Third — is demand stationary? For stationary demand, EOQ plus safety stock work no worse than ML — these are 1913 formulas.
+
+UPS ORION isn't the only example — FedEx, Maersk, ZIM use the same class of methods. Take this with you: when a vendor says "our AI optimizes by twenty-five percent" — ask about the comparison to an OR baseline.
 
 [Transition to s16]
 
 ---
 
-## s16 — UPS ORION fundamental · 3 minutes
+## s16 — Aurora Dallas-Houston · 10.3 min
 
-One of the most important slides of the lecture. Remember the numbers.
+Aurora Innovation — the first company in the US to launch a fully driverless commercial freight run on the highway. May 1, 2025. The Dallas-Houston route, about two hundred forty miles of the I-45.
 
-**UPS ORION.** A hundred million miles saved per year for the whole fleet. Ten million gallons of fuel. **Three to four hundred million dollars saved per year.** The UPS fleet — about a hundred twenty-five thousand vehicles.
+The fleet: ten driverless vehicles in December 2025; in early 2026 — a quote from the shareholder letter — "we strategically reduced that fleet"; more than twenty by the end of the third quarter of 2026. The step backward in the middle of that trajectory the company named itself, and it is a telling detail of the crawl-walk-run approach. The platform — a Class 8 PACCAR Peterbilt tractor plus the Aurora Driver software stack. The expansion of the second half of 2025 — the Fort Worth-El Paso route; night driving and rain were validated separately there, both modes having been outside the operational design domain at the May launch.
 
-[pause]
+Now the architecture — along those same five stages, and one question at each: where exactly does the company say this?
 
-And now — **what's under the hood**.
+The input — a lidar of its own design named FirstLight, about a billion dollars invested. It is a frequency-modulated continuous-wave lidar. A pulsed lidar answers one question: where is the object. This one answers two at once — where, and at what speed — because a point's velocity is read straight off the Doppler shift, in a single measurement, with no post-processing. Here is why that matters on the highway: at a cruising sixty-five miles an hour, which is twenty-nine metres per second, knowing where an object is will not do. You need to know whether that trailer is crawling along the shoulder or pulling into your lane, and the whole difference between the two is one velocity measurement.
 
-ORION is **operations research**. Integer programming plus heuristics plus VRP. **Not deep learning. Not reinforcement learning. Not generative AI.** The tools are Gurobi, CPLEX, Google OR-Tools. The algorithms date to the 1950s–60s.
+Perception Aurora describes by a family of methods, and the network class it names nowhere: "deep learning and sensor fusion to see the world in full 3D and at long range" — that is the 2025 safety report. The data is brought together before recognition; the company calls this early sensor fusion. And the size of the training set the engineering team stated plainly: tens of thousands of miles. Remember that order of magnitude. Millions of miles at Aurora mean mileage, and of two different kinds: as of September 2026 the company places side by side more than five hundred thousand driverless miles and more than six million commercial ones, because runs with an operator in the cab count toward the commercial figure.
 
-[slowly, emphasize]
+Prediction of other road users' behaviour is the only layer whose model class is named in a document the company is legally answerable for. The Q1 2023 shareholder letter, filed with the Securities and Exchange Commission, lists among its own developments "a graph neural network as generative AI that models the behaviour of other road users." Across the whole body of its filings that is a single occurrence: in the 2025 annual report — fifty-one thousand words — the words "transformer" and "convolutional" do not appear once.
 
-Let me repeat. **A hundred million miles saved per year. Three to four hundred million dollars. Without machine learning. Classical 1950s math.**
+Planning is the most fully disclosed layer, and it is disclosed in an engineering blog: "we fuse machine learning with formal rules to get a robust motion planner." The hard part is written as invariants — rules the model cannot get around; the one invariant named is this: the vehicle must stop at a red light. Between the invariants the system learns to drive by watching the company's experienced drivers. The whole construction Aurora names itself — Verifiable AI.
 
-This is the **canonical anti-hype example**. A cleanly stated optimization problem is solved through classical mathematics **better** than through ML. Cheaper, more explainable, more reliable.
-
-Three questions for an ML routing vendor.
-
-**First.** What is the comparison against the OR baseline? If they don't show a Gurobi or OR-Tools baseline — a red flag.
-
-**Second.** What is your VRP solver? If it's "end-to-end deep learning" — ask about explainability and edge cases. End-to-end RL for VRP is an active research area, **not production as of 2026**.
-
-**Third.** Is demand stationary or not? For stationary demand — EOQ plus safety stock plus ABC analysis work no worse than ML. Formulas from 1913.
+Control. Here nothing is disclosed. The entire layer is described by one act of execution: "this includes adjusting steering, acceleration and braking to hold the planned trajectory." The controller family is named neither in the safety report, nor in the annual report, nor in the technical posts. The honest answer to "what is in there" is: unknown. And here is the shape I want you to carry away from this slide: disclosure tapers toward the executive end of the stack.
 
 [pause]
 
-Take this with you. UPS saves three hundred million a year **without machine learning**. When a vendor says "our AI optimizes by twenty-five percent" — ask about the comparison to an OR baseline.
+And a separate case — on how to read a vendor's numbers. The Aurora Driver page carries the headline "34 second advantage" and the gloss: the lidar sees a thousand metres ahead, and for a truck at highway speed that equals more than thirty-four seconds of planning horizon. Divide a thousand metres by twenty-nine metres per second — you get the same thirty-four. What that number measures is sighting range converted into time to contact: it is a measure of the sensor. It does not measure the depth of trajectory optimisation — a planner can compute over any horizon regardless of how far the lidar sees. Aurora publishes its planning horizon nowhere. Of every number, ask what exactly it measures.
+
+The main thing that sets Aurora apart from the ones that didn't survive — **crawl-walk-run**. Crawl — years of tests with a safety operator, 2018-2024. Walk — Dallas-Houston with an operator, 2023-2024. Run — the driverless commercial launch of May 2025 on a single route, worked out over years.
+
+This is engineering discipline. Aurora doesn't promise "we'll replace X percent of drivers." It doesn't expand ODD aggressively.
+
+[pause]
+
+Remember: **more than twenty vehicles**. That's the second number from our triple. Everyone else promised thousands and never arrived; Aurora promised ten and arrived.
+
+And the baseline, without which twenty vehicles say nothing. The entire annual mileage of US tractor-trailers is one hundred ninety-two point five billion miles: three and a half million vehicles at fifty-five thousand miles a year, per Federal Highway Administration statistics. Aurora publishes its driverless mileage cumulatively only: more than two hundred fifty thousand miles by January 2026, more than five hundred thousand by September. The increment between those cuts is on the order of three hundred seventy-five thousand miles annualised, and that is our estimate from two dated cuts — the company publishes no annual figure. The share: zero point zero zero zero one nine percent of the industry's annual mileage. By fleet the same share needs no estimate at all: twenty-odd vehicles out of three and a half million — zero point zero zero zero five seven percent, six vehicles per million. This is the first commercial operation of its kind. A fleet that size does not yet make a revolution in freight.
+
+[slowly]
+
+Aurora's second promise, though, it did not keep, and that has to be said in the same breath — otherwise this turns into a sermon. In February 2026 it announced: we will exit 2026 with more than two hundred trucks. In the shareholder letter for the third quarter, dated October 28, more than twenty are built, and that same letter moves the two-hundred mark to the end of February 2027. A slip of about six weeks, announced two months before its own deadline. Twenty at the end of September against two hundred by year-end admits that an eightfold rise in a single quarter will not happen. Remember the shape of this: both figures public, both from the same author, both in the same unit, eight months apart.
 
 [Transition to s17]
 
 ---
 
-## s17 — AV-bankruptcy timeline · 3 minutes
-
-Now the heaviest part. Five points on one timeline.
-
-**March 2020 — Starsky Robotics.** The first wave of casualties. Stefan Seltz-Axmacher writes the essay "The End of Starsky Robotics." Quote: **"Supervised machine learning doesn't live up to the hype. The sim-to-real gap has very real limits."** A first-person admission from the founder.
-
-**October 2022 — Argo AI.** The biggest failure. **Seven billion burned in five years.** Ford — more than five billion, VW — two point six. On October 26, 2022, Ford announced the wind-down. **More than two thousand engineers laid off.** Ford wrote off two billion seven hundred plus eight hundred twenty-seven million in losses.
-
-**The lesson.** Even when two OEMs with practically infinite capital simultaneously decide that "L4 driverless everywhere" is too big — **the project instantly falls apart**.
-
-**March 2023 — Embark Trucks.** Sixteen months from SPAC IPO to bankruptcy. The SPAC target was five point one six billion. By March 2023 — two hundred thirty laid off. **A canonical SPAC collapse** in one company.
-
-**2023 — Waymo Via.** Alphabet closed its own freight division. If even Alphabet couldn't find a profitable model — a structural signal that the industry doesn't work on unit economics as of that date.
-
-**January 2024 — TuSimple.** Delisting from Nasdaq. Transfer of assets to Chinese structures. **Ninety-one percent of shareholder value lost.**
-
-The common pattern. Capital intensity without revenue. One to seven billion burned before the first commercial dollar. The SPAC bubble. The sim-to-real gap. The carriers wanted **dedicated lanes plus a safety operator**, not full autonomy.
-
-[Transition to s18]
-
----
-
-## s18 — Cumulative $20B+ · 2 minutes
-
-The aggregate picture. Argo — seven billion. Cruise — ten. TuSimple — about a billion plus the IPO. Embark — three hundred million. Starsky — about two hundred. Waymo Via — Alphabet doesn't disclose.
-
-**In total more than twenty billion dollars** on the ones that didn't survive alone, from 2017 to 2024. Broaden the scope — up to fifty billion.
-
-Compare with Lecture eleven. There, ninety-five percent of GenAI pilots never reach production. The median pilot — tens or hundreds of thousands of dollars. In autonomous transport a provider is **a company that burned one to ten billion**. The AV industry is **thousands of times more expensive** per single failure.
-
-Of the thirty-plus serious AV startups of 2015–2020, **three or four** survived. Survivor consolidation is **ten to one**.
-
-The lesson. When you assess an AV startup as an employer — ask not "is the technology technically cool," but "does the business model work? how much capital per unit of revenue? is there a survivor pattern?"
-
-This slide is **not an argument against AVs as such**. The survivors work — Aurora, Waymo, Apollo Go. There are just fewer of them than it seemed in 2018–2020.
-
-[Transition to s19]
-
----
-
-## s19 — Survivor consolidation · 2 minutes
-
-Of the thirty-plus — three or four survived. Who and why?
-
-**Waymo** — Alphabet's patient capital, crawl-walk-run, Sun-Belt-only ODD.
-
-**Aurora** — crawl-walk-run, one route, ten vehicles.
-
-**Mobileye** — doesn't do L4 robotaxi at all. Stays in ADAS plus L3 on premium OEMs. **A narrow bet — narrow survivability.**
-
-**Apollo Go** — a Baidu subsidiary, patient capital, the Chinese market.
-
-What do they have **in common**?
-
-First — a **patient-capital parent**. The parent corporation is prepared to wait ten to fifteen years. Argo didn't have one — Ford and VW demanded a return on a five-year horizon. Embark, TuSimple — after the SPAC the public market demanded quarterly revenue.
-
-Second — **ODD discipline**. All stay within a narrow operating domain.
-
-Third — **the absence of overpromise**. No one promised "a million vehicles by next year."
-
-Fourth — **respect for the regulator**. All invest in transparency.
-
-Remember these four traits. This is the survivor pattern, and we'll see it once more in section three.
-
-[Transition to s20]
-
----
-
-## s20 — Trucker shortage false framing · 2 minutes
-
-Often in meetings you'll hear the argument: "Driverless trucks will solve the trucker shortage." Let's work through it mathematically.
-
-**The ATA figures.** The peak shortage — **seventy-eight thousand drivers in 2022**. **About sixty thousand for 2023** — a decline after the pandemic.
-
-**Aurora's fleet on commercial routes** — **about ten vehicles**. The goal — several tens by 2027.
-
-[pause, slowly]
-
-Seventy-eight thousand shortage. Ten vehicles. **The math doesn't work.**
-
-What **actually works** against the shortage? Structural measures. Recruiting policy. Programs for foreign drivers. Retraining veterans. Wages. Working conditions.
-
-**The lesson for the engineer.** When a vendor uses a macro argument like "we'll solve the labor shortage" — check the arithmetic. If the deployment doesn't scale to the size of the problem — it's a **marketing argument, not an engineering one**. The trucker shortage is a structural labor-market problem. It's solved by policy, not by AVs.
-
-[Transition to s21]
-
----
-
-## s21 — Highway failure matrix · 1.5 minutes
-
-Let's close section two with four causes of failure for AV-trucking startups.
-
-First — capital intensity without revenue.
-
-Second — regulatory uncertainty. NHTSA SGO plus the legal patchwork across states.
-
-Third — the SPAC collapse of 2021–2023.
-
-Fourth — the sim-to-real gap. **The most fundamental — the technical cause** onto which the others layer.
-
-[Transition to s22]
-
----
-
-## s22 — Starsky sim-to-real · 1.5 minutes
-
-Before we move to the city — one quote.
-
-March 2020. Stefan Seltz-Axmacher, founder of Starsky Robotics, writes the essay "The End of Starsky Robotics." Verbatim:
-
-[slowly, as if reading]
-
-**"Supervised machine learning doesn't live up to the hype. The sim-to-real gap has very real limits."**
-
-[pause]
-
-The first person in the industry to openly admit that ML doesn't do what was promised. Not a journalist — the founder and CEO of the company that shut down. A candid post-mortem.
-
-When you read optimistic forecasts about autonomous driving — come back to this quote. Seltz-Axmacher wrote it in March 2020 and **predicted everything that would happen to Argo, Embark, TuSimple in 2022–2024**.
-
-This essay is required reading for every AV engineer.
-
-[Transition to s23]
-
----
-
-## s23 — Section 3 divider · 30 seconds
-
-**Section three of five.** The urban street of robotaxis and the last mile.
-
-Another step up. Pedestrians, cyclists, emergence. Here — the most expensive failure in robotaxi history.
-
-[Transition to s24]
-
----
-
-## s24 — Waymo survivor · 2.5 minutes
-
-Waymo — the canonical robotaxi survivor.
-
-**March 2026.** Five hundred thousand paid rides per week. Three thousand sixty-seven fifth-generation vehicles. More than ten cities: Phoenix, San Francisco, Los Angeles, Austin, Atlanta, Miami, Dallas, Houston, San Antonio, Orlando. Over 2025 — fourteen million rides.
-
-A tenfold growth over nineteen months.
-
-**The stack.** All sensors, no compromises. An HD map with accuracy about ten centimeters. Lidar — the primary 3D sensor. Cameras. Radar for reliability in bad weather. **Remote operators** — human-in-the-loop for edge cases. They don't drive remotely, but give advice; the vehicle executes on its own.
-
-And **a formal safety case** — a regulatorily auditable document.
-
-What Waymo **does not publish** — profitability per ride. That means either "still negative" or "not disclosed." Any skeptic assumes the former. **The operational scale is impressive, but the unit economics is not yet proven.**
-
-**Waymo's survivor pattern.** Crawl-walk-run. Alphabet's patient capital. Narrow ODD expansion. No overpromise. Respect for the environment. This is **not algorithmic superiority.** Cruise used a similar stack, but violated ODD discipline and went bankrupt. More on that in a few slides.
-
-[Transition to s25]
-
----
-
-## s25 — China robotaxi · 2 minutes
-
-Alongside Waymo — in China there are three major players.
-
-**Apollo Go (Baidu).** The leader in absolute volumes. **Two hundred forty million autonomous kilometers** globally. **More than seventeen million orders** across twenty-two cities. More than Waymo cumulatively.
-
-**Pony.ai.** Three hundred seventh-generation vehicles, the goal — a thousand by the end of 2025. The only one with a commercial driverless-operation license in **all four tier-one cities**: Beijing, Shanghai, Guangzhou, Shenzhen. More on the next slide.
-
-**WeRide.** Public on Nasdaq. Q3 2025 — revenue thirty-five point three million yuan. Plus seven hundred sixty-one percent year over year.
-
-Goldman Sachs's forecast — the Chinese robotaxi market by 2035 is valued at **forty-seven billion dollars**. A seven-hundred-fold growth. A bull-case scenario, treat it skeptically.
-
-And one more thing. By 2026 the robotaxi industry had split into **two non-overlapping markets**. The Western one — Waymo, Tesla, Aurora. The Chinese one — Apollo Go, Pony.ai, WeRide. A geopolitical feature, worth considering in career planning.
-
-[Transition to s26]
-
----
-
-## s26 — Pony.ai unit economics · 2 minutes
-
-One detail that the commercial press often confuses.
-
-**In November 2025 in Guangzhou** — this is the **first city** — Pony.ai reached **positive operating profit per vehicle** for the first time. The first publicly confirmed case of positive unit economics in the entire robotaxi industry.
-
-**In February 2026 in Shenzhen** — this is the **second city** — a repeat of the pattern. Three hundred thirty-eight yuan of daily net revenue per vehicle. Twenty-three orders per day. SEC 6-K data.
-
-[pause, slowly]
-
-Remember the sequence. **Guangzhou first. Shenzhen second.** Not the other way around.
-
-What they mean. The unit economics per vehicle in individual cities has turned positive. The vehicle brings in more than it costs to operate.
-
-What they **don't** mean. They don't mean that Pony.ai as a company is profitable. R&D and marketing expenses are not covered by two cities.
-
-**An important milestone** — the first signal that robotaxis can exit venture-burn mode. But not a magic pill. To become profitable — it must repeat in ten cities simultaneously while lowering R&D.
-
-The lesson. **Always demand unit economics per vehicle.** "Total revenue growth" is a red flag.
-
-[Transition to s27]
-
----
-
-## s27 — Tesla Robotaxi Austin · 2.5 minutes
-
-Tesla Robotaxi is a separate story. Elon Musk's **philosophical bet** on a vision-only stack, without lidar and without an HD map.
-
-June 22, 2025 — the start in Austin. About ten Model Y vehicles. By May 2026 — about **seven hundred thousand paid miles**. **Fourteen crashes** by February 2026.
-
-The main question. **Can this statistic be compared with Waymo?**
-
-The answer — **no, methodologically it can't.**
-
-[slowly]
-
-A correct comparison requires accounting for mileage. Waymo, at five hundred thousand rides a week, drives **tens of thousands of times more miles**. Per million miles Waymo shows a significantly lower crash rate than a human. **For Tesla the sample is too small.** Fourteen incidents over seven hundred thousand miles — a wide confidence interval. You can't categorically conclude "safer or less safe."
-
-To make a statistically valid comparison — you need several million miles in each group. Tesla **doesn't have that yet.**
-
-**The lesson** — anti-confirmation-bias. Crashes per million miles is the right metric. The absolute number is deceptive. "Tesla has fewer crashes than Waymo" — a categorically wrong framing without normalization by mileage.
-
-Tesla **may turn out to be right** in the long run. But for today — the statistical evidence is insufficient, and the engineer must keep the question open.
-
-[Transition to s28]
-
----
-
-## s28 — Last-mile · 2 minutes
-
-Level four — the last mile. AI in **narrow niches**.
-
-**Starship.** Nine million autonomous deliveries. More than two thousand seven hundred robots. More than sixty university campuses in the US. It works on campuses — a semi-controlled environment. **Doesn't scale in a dense urban environment**: snow, vandalism, handing over a package without a human is impossible.
-
-**Coco Robotics.** More than a thousand robots in Los Angeles. Expansion: Dallas, Miami, Helsinki, Chicago.
-
-**Zipline.** The most impressive story. A hundred million autonomous miles. Two million commercial deliveries. **Twenty-two million vaccine doses in Africa** cumulatively. A seven point six billion valuation.
-
-Where Zipline works — medical delivery in Africa. Strong emotional motivation. A narrow ODD. Regulatory openness.
-
-Where **drone delivery doesn't work** — a dense American or European city. Complaints about noise. FAA restrictions. Handing a package to a tenth floor of a building — an unsolved problem.
-
-**Nuro — a pivot.** Until 2024 — B2C delivery. In 2024 — exit from B2C, a pivot to licensing the stack to OEMs. **The lesson** — B2C delivery isn't profitable in the American urban context. Even a well-funded startup exits when the unit economics doesn't work.
-
-[Transition to s29]
-
----
-
-## s29 — Cruise centerpiece · 3.5 minutes
-
-This is the **central case of the lecture**. The Cruise-GM exit gathers all the lessons in one place.
-
-[slowly, serious tone]
-
-In 2016 GM acquired Cruise. 2018–2023 — extensive funding. August 2023 — the DMV issued Cruise a commercial robotaxi license.
-
-**On October 2, 2023** — an incident in downtown SF. Around half past nine in the evening. A pedestrian — a woman in her thirties — was crossing the street on a **green light**. A Lexus under human control — **not Cruise** — ran a red, struck her, and threw her **under the Cruise robotaxi**.
-
-Cruise registered the collision in less than a second. But instead of stopping immediately, it **performed an evasive maneuver** — a parallel park to the curb. And it **dragged the victim about twenty feet**.
-
-[pause]
-
-Serious injuries. Lengthy hospitalization.
-
-**On October 24** the DMV revoked the license. Importantly: **not for the incident itself**. On the first request Cruise provided partial video that cut off **before the evasive maneuver**. The full video — only after a specific request.
-
-This is the "misrepresentation" that the DMV cited as the cause. Cruise could have survived the incident itself. **The cover-up it could not survive.**
-
-Next — mass layoffs. **December 2024** — GM announces a full exit. **More than ten billion** in losses. **Less than five hundred million** in revenue. **Twenty to one.**
-
-**Four levels of failure.**
-
-First — **technical**. The stack saw the pedestrian. But the Decide logic produced "pull over" — in the context of "pedestrian under the vehicle" a catastrophe. **A failure of the second stage of the OODA loop** from Lecture nine.
-
-Second — **the business model**. Capital intensity without revenue.
-
-Third — **regulatory and trust**. A violation of transparency. **Trust is a prerequisite; one violation destroyed eight years of work.**
-
-Fourth — **cultural**. The GM-Cruise hybrid culture. SF startup vs Detroit OEM. **A hardware OEM making a pivot into a software platform — an anti-pattern.** GE Predix, IBM Watson, Foxconn Wisconsin — the same story.
-
-[pause]
-
-**The lesson.** When you work at a technology company with regulatory engagement — **transparency with the regulator is not a PR question. It's a structural survival question.** One dragging incident plus a trust violation **kill a billion-dollar program**. This is a lesson of engineering ethics.
-
-[Transition to s30]
-
----
-
-## s30 — Uber Tempe 2018 · 2.5 minutes
-
-[quietly, seriously]
-
-The heaviest part of the lecture. The most important safety case in the AV industry.
-
-March 18, 2018, around ten in the evening, Tempe, Arizona. **Elaine Herzberg**, forty-nine, was killed. The first victim of an autonomous vehicle in history. She was crossing the road with a bicycle outside a crosswalk. An Uber Volvo XC90, forty miles per hour.
-
-**What happened technically.** The camera detected the pedestrian **five point six seconds before impact**. Perception worked. But **the classifier didn't classify the object as a pedestrian** — Herzberg was outside the crosswalk and with a bicycle, **out-of-distribution** for the training data. The model saw "something," but didn't understand that it was a pedestrian.
-
-**The deliberate disabling of AEB.** Uber disabled the factory automatic emergency braking **deliberately**, to avoid conflicting interventions. When Uber's stack failed the classification, the factory AEB also didn't fire.
-
-**The safety operator** was watching a Hulu TV show. She wasn't watching the road.
-
-The NTSB report: **"Deactivating the AEB increased the risks."** And: **"Uber's inadequate safety culture."**
-
-[pause]
-
-**Four lessons.**
-
-First — **ODD is critical**. Expand the sample to the full distribution, including edge cases.
-
-Second — **never disable factory safety systems**. If your stack conflicts — raise its quality, don't disable the factory system.
-
-Third — **the safety operator's attention is unreliable**. Drivers lose vigilance within ten to fifteen minutes. A structural feature of human attention. One operator is not enough.
-
-Fourth — **safety culture matters**. Not algorithms, but engineering culture determines the safety profile.
-
-This case became the foundation for the NHTSA Standing General Order. An institutional legacy from the death of Elaine Herzberg.
-
-[Transition to s31]
-
----
-
-## s31 — Tesla Autopilot NHTSA · 2.5 minutes
-
-Tesla Autopilot — the largest-scale safety story in AVs. By October 2025 — in the NHTSA database **sixty-five reports, fifty-four confirmed fatalities**.
-
-**Investigation EA22002.** Opened by NHTSA in 2022. Identified **thirteen fatal crashes with a pattern of foreseeable misuse**.
-
-If a user uses a product in a way the designer could have foreseen — that is a **structural design problem**, not individual fault. The pattern: drivers use Autopilot to sleep. To read. To perform non-driving tasks.
-
-**The 2024 expansion** — crashes in reduced visibility. Sun glare. Parked emergency vehicles — flashing lights disrupt perception. **A new 2025 investigation** — covering roughly two million nine hundred thousand Teslas.
-
-**Four lessons.**
-
-First — **naming matters**. "Autopilot" invites overtrust. In reality — L2 ADAS, requiring attention one hundred percent of the time.
-
-Second — **driver monitoring is mandatory**.
-
-Third — **edge cases in perception**. Distribution shift in real-world conditions.
-
-Fourth — **vision-only without an HD map** is still a research stage for L4. Waymo's approach is proven. Tesla's stack is not.
-
-**The lesson.** When Tesla publishes "Autopilot is safer than a driver" — check the denominator. Tesla compares "a mile on Autopilot" with human fatalities on **all** miles, not on comparable highway ones. An apples-to-oranges comparison.
-
-[Transition to s32]
-
----
-
-## s32 — Urban failure matrix · 1.5 minutes
-
-Let's close section three with four lessons.
-
-First — **ODD discipline is critical**. Cruise.
-
-Second — **driver monitoring is mandatory**. Tesla, thirteen fatal crashes.
-
-Third — **naming matters**. "Autopilot" invites overtrust.
-
-Fourth — **a hardware OEM does not equal a software platform**. Cruise, GE Predix, IBM Watson, Foxconn Wisconsin — a structural anti-pattern.
-
-These four lessons apply beyond AVs — in any safety-critical AI system.
-
-[Transition to s33]
-
----
-
-## s33 — Section 4 divider · 30 seconds
-
-**Section four of five.** The black swan and the decision framework.
-
-The topmost step. Here AI is blind by definition. And here — the most important payoff of the lecture.
-
-[Transition to s34]
-
----
-
-## s34 — Houthi Red Sea · 3 minutes
-
-The Houthis in the Red Sea — the canonical black swan for logistics of the 2020s.
-
-The Houthis began attacking container ships at the end of November 2023. **By February 2024, over two months**, container traffic through the Red Sea **fell by ninety percent**.
-
-The numbers. Daily transit — four million metric tons before the crisis, one point seven after. **Minus fifty-seven and a half percent.**
-
-Through the Red Sea passed about fifteen percent of the world's maritime trade, thirty percent of global container traffic. Shipping companies rerouted around the Cape of Good Hope — plus **thirty percent of transit time**. J.P. Morgan estimated a nine percent reduction in effective global container capacity.
-
-**What happened technically.** Demand-forecasting models trained on 2018–2023 had no signal at all about the Houthi attacks. **Not a poorly trained model.** This was a **complete distribution shift**. The model learned on a distribution **that ceased to exist**.
-
-**Just-in-time chains broke.** Companies optimized for minimum inventory found themselves in shortage.
-
-**What didn't work.** ML demand forecasting — entirely out-of-distribution. Optimization solvers — no data on the new transit times. Real-time tracking — enough data, but that's a symptom, not a cause.
-
-**What worked.** Human dispatchers in the exception teams of Maersk, MSC, CMA CGM. **The real rerouting decisions were made by people, not models.** Scenario planning — companies with pre-built scenarios could respond quickly.
-
-[pause]
-
-**The main pedagogical point.** ML is by definition **blind to out-of-distribution events**. This is not "the AI was trained badly" — it's a **structural feature of any supervised ML**. At level five the right tools are human dispatchers, scenario planning, OR. **Not ML.**
-
-[Transition to s35]
-
----
-
-## s35 — Suez Ever Given · 2 minutes
-
-The Ever Given — the second canonical example. March 2021. A container ship the size of the Empire State Building **blocked the Suez Canal for six days**.
-
-**Twelve percent of world trade** passes through Suez. **Nine point six billion dollars of cargo** held up.
-
-The main point. **AI had no role. None.**
-
-What happened — **physics plus pilot error**. A strong crosswind. The ship was loaded high — a large sail area. The pilot couldn't compensate. Ran aground.
-
-What unblocked it — **dredging. Tugboats. High water.** Engineering, not AI.
-
-When a vendor says "our AI would have helped prevent Suez" — ask how. Wind forecasting — meteorological services already do that. Coordination between pilot and vessel — communication. Load analysis — statics.
-
-**Sometimes the right answer is not AI. Sometimes the right answer is better engineering.** Better pilots. Better training. Better loading protocols. Better tugs at the ready.
-
-One of the most important lessons of the lecture. When the task is physical — the tool is physical. When the task is in-distribution optimization — operations research. ML occupies a narrow category of tasks where the data exists, the distribution is stationary, the ROI is measurable.
-
-[Transition to s36]
-
----
-
-## s36 — COVID 2020 · 2 minutes
-
-The third black swan — COVID 2020.
-
-March 2020. A simultaneous demand and supply shock. Demand for toilet paper, masks, disinfectants — up ten to twenty times. Demand for airline tickets — minus eighty to ninety percent. Suppliers in China shutting down.
-
-**ML demand forecasting failed completely.** Models on 2015–2019 saw a stationary distribution. March 2020 went beyond any previous signal.
-
-What broke structurally. **Just-in-time** — the dominant philosophy of logistics for the past thirty years. Minimize inventory. This is optimal in a stationary environment. In a non-stationary one — **fragile**. Companies with zero buffer found themselves in shortage. Just-in-time plus ML forecasting = a fragile system.
-
-What saved them. Human exception teams. Rerouting containers by hand. Arrangements with alternative suppliers. A temporary abandonment of just-in-time.
-
-**The lesson.** Just-in-time plus ML — optimal in-distribution, fragile at black swans. Resilience requires redundancy. This contradicts classical optimization, and management must **consciously** invest in resilience.
-
-After COVID, Maersk, Walmart, Apple began investing seriously in scenario planning. Pre-building scenarios for major disruptions. When the event happens — you already have a ready scenario.
-
-[Transition to s37]
-
----
-
-## s37 — Trucker shortage structural · 2 minutes
-
-The trucker shortage is an important negative case where **AI doesn't solve the problem**.
-
-Seventy-eight thousand at the 2022 peak estimate. About sixty thousand for 2023. The problem is **structural**, not technological. Inflation-adjusted pay hasn't grown substantially in decades. Working conditions — a lot of time away from home. The average driver's age is about fifty, and young people don't take the job.
-
-**What works.** Policy. Programs for foreign drivers. Retraining veterans. Wages. Working conditions.
-
-**What doesn't solve it.** AV deployments as of 2026. Aurora — about ten vehicles. By the end of the decade — maybe several thousand. But seventy-eight thousand — no.
-
-[pause]
-
-**The lesson.** When a vendor uses a macro argument, "we'll solve the labor shortage" — check the arithmetic. If the deployment doesn't scale to the size of the problem — it's **marketing**. The right answer is **not to buy the AV stack**. The right answer is policy-level measures.
-
-AI **can improve the productivity of existing drivers** — better routes, assistants. UPS does this. But **AI doesn't replace drivers in numbers sufficient for a structural shortage**.
-
-[Transition to s38]
-
----
-
-## s38 — Decision framework · 3 minutes
-
-**The central payoff of the lecture.** Seven criteria — AI or not AI. Five structural predictors plus two anti-hype filters.
-
-[slowly, clearly]
-
-**First. Is the environment controlled?** Warehouse, port, rails — yes. Level one. Symbotic, Amazon, KONUX. If it's an urban street or a highway — the next criterion.
-
-**Second. Is the task a cleanly stated optimization?** Traveling salesman, routing, scheduling. If yes — **operations research**. Gurobi, CPLEX, OR-Tools are better, cheaper, more explainable than RL or ML. **UPS ORION — the canonical example.**
-
-**Third. Is demand stationary?** If it's predictable across seasons — **EOQ**, safety stock, ABC analysis. Formulas from 1913. They work.
-
-The lesson — an inventory audit. What percentage of SKUs actually requires ML? **Often less than twenty percent.**
-
-**Fourth. Is it safety-critical with a regulatory audit?** FDA, FAA, IMO, ICAO. If yes — **a rule-based approach plus human-in-the-loop**. An ML black box doesn't work in regulated industries.
-
-**Fifth. Is the event in-distribution?** Daily operations under normal demand — ML scoring. A black swan — **a human dispatcher plus scenario planning**. Not ML.
-
-**Sixth. A track record in production operation of six months or more?** This is the first anti-hype filter. Three references with documented metrics — the product is justified. A vendor demo without public metrics — **REJECT by default**. Ninety-five percent of GenAI pilots don't reach production.
-
-**Seventh. Are a baseline and a counterfactual comparison explicitly stated?** This is the second anti-hype filter. A concrete baseline in the same units — manual picking, OR-Tools, EOQ. If the supplier says "better than the competitors" without numbers — **REJECT**. Without a baseline any percentage is marketing.
-
-[pause]
-
-**Application.**
-
-Symbotic warehouse robotization — criterion one "yes." AI applicable.
-
-UPS ORION — criterion two "yes." **OR, not ML.**
-
-Demand forecasting during the Houthi crisis — criterion five "no." **A human dispatcher.**
-
-FDA-regulated cold-chain pharma — criterion four "yes." **Rule-based plus HITL.**
-
-A retailer's seasonal inventory — criterion three partially. **A hybrid of EOQ plus targeted ML.**
-
-A vendor pitch, "a GenAI agent will plan the supply chain itself" — criteria six and seven usually "no." **REJECT.**
-
-**This is not "always AI" or "never AI."** A decision framework that breaks the load into categories and, for each, determines the right tool. The main payoff of Lecture thirteen. Take it with you.
-
-[Transition to s39]
-
----
-
-## s39 — Alternative toolkit · 2.5 minutes
-
-The alternative toolkit. Six classes of tools as alternatives to AI.
-
-**First — operations research.** Gurobi, CPLEX are commercial. Google OR-Tools is open. **UPS ORION — the canonical proof.**
-
-**Second — classical inventory.** EOQ, safety stock, ABC analysis. Formulas from 1913. Relevant for a large share of SKUs.
-
-**Third — scenario planning.** Not software — a methodology. Shell since the 1970s. Pre-built scenarios: "What if the Red Sea is closed?" When the event happens — you have a ready scenario.
-
-**Fourth — rule-based vision.** OpenCV is open. HALCON and Cognex are commercial. Bottle inspection at a brewery — the example from Lecture eleven.
-
-**Fifth — hybrid vision plus signal processing.** Container-damage inspection — vision plus ultrasound plus radar.
-
-**Sixth — human-in-the-loop.** Regulatory audit and emergency events. Maersk exception teams rerouted around the Cape of Good Hope — HITL in action.
-
-**The main point.** A logistics engineer who knows only AI is **an incomplete engineer**. The complete toolkit — six tools. AI is **one of six**.
-
-The lesson. When you start a job — **the first bet is on classical tools**: OR plus EOQ plus rule-based. If they don't work — then add ML. **Not the other way around.** Vendor proposals often try to sell you AI where OR-Tools is enough.
-
-The second main payoff of the lecture. Take it with you.
-
-[Transition to s40]
-
----
-
-## s40 — Q&A + seven questions for the vendor · 3 minutes
-
-The last content slide. **Seven questions** you will ask any logistics AI vendor.
-
-**First.** What is the comparison against the OR baseline — Google OR-Tools, Gurobi, CPLEX? If "we didn't do such a comparison" — a red flag.
-
-**Second.** What is your ODD, and how is a new expansion validated? The Cruise dragging incident — a failure of ODD discipline specifically.
-
-**Third.** What is your driver-monitoring stack? Tesla EA22002, thirteen fatal crashes with foreseeable misuse.
-
-**Fourth.** What is the ratio of kilometers in simulation to kilometers on the road? Starsky's sim-to-real gap — the main cause of failure. Millions in simulation and zero on the road — a serious red flag.
-
-**Fifth.** What is the error rate on seasonal distribution shifts? Black Friday, Christmas. How often is the model retrained?
-
-**Sixth.** What certifications? FDA Part 11, ATEX, ISO 26262, NHTSA SGO. A regulatory audit is mandatory.
-
-**Seventh.** What are the unit economics? Per vehicle, per route, per ton. Pony.ai the first with positive operating profit per vehicle — Guangzhou November 2025 first, Shenzhen February 2026 second. If a vendor doesn't publish unit economics — it's either "still negative" or "not disclosed." The skeptic assumes the former.
-
-[pause]
-
-**Carry the seven questions with you.** The second practical part of the toolkit.
-
-And now — a few minutes for your questions.
-
-[Q&A pause — 2-3 minutes]
-
-[Transition to s41]
-
----
-
-## s41 — Closing hero + bridge to Lecture 14 · 2 minutes
-
-[shift to a closing tone]
-
-The final slide.
-
-Today we walked through the five levels of the environment ladder. **One** — the warehouse, AI mature. **Two** — the highway, Aurora the first commercial one, twenty billion burned. **Three** — the urban street, Waymo survived, Cruise went bankrupt. **Four** — the last mile, narrow niches. **Five** — the black swan, AI blind, the tools are human dispatchers and scenario planning.
-
-[slowly]
-
-**Survivors respect the environment. They stay in a narrow ODD. They don't overpromise.** Cruise vs Waymo — both with the same stack. Waymo survived because it was cautious in its expansion. **A lesson of engineering humility.** Discipline, transparency with the regulator, the priority of safety.
-
-**The bridge to Lecture fourteen.** In the next lecture — telecommunications, network infrastructure, cybersecurity. A different environment — cyber instead of physical. This environment will have its own structure, which the next lecture will reveal on its own terms.
-
-What **carries over** — the seven AI/not-AI criteria: environment, task type, demand profile, regulatory setting, in-distribution event, the vendor's track record, and an explicit baseline. The cyber environment has all of these, and the same skeptical skill applies. The specific telecom tools are different, but the logic of parsing a vendor's proposal is the same.
-
-The specific tools will be different. The skill — the same.
-
-The main point: **the main predictor of AI's success in logistics is the structure of the environment, not the ambition of the stack and not the volume of capital.**
-
-Thank you.
-
----
-
-## After the lecture (for the lecturer)
-
-### Q&A — what might come up
-
-- **On Tesla** — why is vision-only not proven? Answer — statistical volume, not philosophy. Tesla may turn out to be right, but not on seven hundred thousand miles.
-- **On Russia** — what should a graduate do? Answer — Cognitive Pilot, autonomous KamAZ, Sber logistics, Wildberries, Delovye Linii. A master's in AI or operations research.
-- **On OR vs ML** — where is the boundary? Answer — well-defined optimization → OR. Pattern recognition + big data + non-stationarity → ML. Most tasks are in the first category, most vendors sell the second.
-- **On black swans** — how to prepare? Scenario planning plus redundancy plus exception teams. Not ML.
-
-### Next steps
-
-- Announce the next lecture (telecommunications).
-- For students — read NTSB HAR-19/03 (Uber Tempe) and the Seltz-Axmacher essay before the seminar.
-- Seminar tasks — three cases: an AV-trucking pilot checklist, a Cruise root-cause analysis, an ML routing vendor evaluation.

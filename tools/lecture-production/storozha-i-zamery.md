@@ -235,7 +235,7 @@ Producer-агенты (book-editor / presentation-designer / speech-writer) ча
 
 ---
 
-**Доктрина и переписи** — [`storozha-doktrina.md`](storozha-doktrina.md): как пишется сторож
+**Доктрина** — [`storozha-doktrina.md`](storozha-doktrina.md), **переписи состояния** — [`storozha-perepisi.md`](storozha-perepisi.md): как пишется сторож
 (первая строка, отрицательный случай, код на неполный охват), правила круга #382 и две переписи
 состояния (отрицательный случай · средний код).
 

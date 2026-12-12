@@ -1,7 +1,7 @@
 ---
 status: canon
 owner: владелец курса
-applies_to: лекции L4–L17; приёмка деки — любая дека курса
+applies_to: лекции L4–L16; приёмка деки — любая дека курса
 issue: 238
 parent: stroenie-i-povestvovanie.md
 ---

@@ -5,7 +5,10 @@
 # ============================================================
 # Course structure — canon: library/project/course-plan.md +
 # course-plan-seminars.md (owner canon 2026-05-16, issue #97/#95).
-# 17 lectures + 17 seminars. covers links lecture -> topic + LO.
+# 16 lectures + 17 seminars: lecture 14 (telecom, network infrastructure and
+# cybersecurity) withdrawn by owner decision 2026-12-12 (issue #384); the rest
+# renumbered (science 15->14, oil & gas 16->15, synthesis 17->16). Seminar count
+# unchanged. covers links lecture -> topic + LO.
 # ============================================================
 
 # === Learning Outcomes (labels = canon course-plan.md §"Результаты обучения") ===
@@ -83,7 +86,7 @@ aiul:topic_ai_in_logistics a aiul:Topic ;
 	rdfs:comment "Introduced for canon lecture 13 (issue #97/#95); no prior topic existed." .
 aiul:topic_ai_in_telecom a aiul:Topic ;
 	rdfs:label "AI in telecom, network infrastructure and cybersecurity" ;
-	rdfs:comment "Introduced for canon lecture 14 (issue #97/#95); no prior topic existed." .
+	rdfs:comment "Introduced for canon lecture 14 (issue #97/#95); no prior topic existed. Left without a lecture after issue #384 (2026-12-12): its only covering lecture, aiul:lec_14, was withdrawn, so no active lecture covers this topic. Node kept; there is no wiki/topics/ page for it. Flagged for owner." .
 aiul:topic_ai_in_science a aiul:Topic ;
 	rdfs:label "AI in scientific research" ;
 	rdfs:comment "Introduced for canon lecture 15 (issue #97/#95); no prior topic existed." .
@@ -99,7 +102,7 @@ aiul:topic_recommender_systems a aiul:Topic ;
 aiul:topic_expert_systems a aiul:Topic ;
 	rdfs:label "Expert systems" .
 
-# === Lectures (17, canon labels + LO + covers->topic) ===
+# === Lectures (16 in course + 1 withdrawn, canon labels + LO + covers->topic) ===
 aiul:lec_01 a aiul:Lecture ;
 	rdfs:label "Lecture 1: Introduction — AI in the modern world" ;
 	aiul:covers aiul:topic_ai_fundamentals , aiul:topic_ai_agents , aiul:topic_prompt_engineering ,
@@ -158,21 +161,26 @@ aiul:lec_13 a aiul:Lecture ;
 	rdfs:label "Lecture 13: AI in Logistics and Transport" ;
 	aiul:covers aiul:topic_ai_in_logistics , aiul:lo1 , aiul:lo2 , aiul:lo7 ;
 	aiul:status "planned" .
+# снята из курса (issue #384, 2026-12-12) — узел сохранён как запись о снятии
 aiul:lec_14 a aiul:Lecture ;
 	rdfs:label "Lecture 14: AI in Telecom, Network Infrastructure and Cybersecurity" ;
+	rdfs:comment "Withdrawn from the course by owner decision 2026-12-12 (issue #384); artifacts moved to library/lectures/_archive/lec-14-telecom-cybersec; course slot 14 reassigned to the scientific-research lecture (node aiul:lec_15). Label and covers are kept because they describe what the lecture was. Status left as \"planned\": the status vocabulary (ontology/vocab.ttl, ontology/schema.ttl) enumerates only draft|active|archived|deprecated, \"withdrawn\" is not an allowed value, and the schema is not to be changed in this round — flagged for owner." ;
 	aiul:covers aiul:topic_ai_in_telecom , aiul:lo1 , aiul:lo2 , aiul:lo3 , aiul:lo7 ;
 	aiul:status "planned" .
 aiul:lec_15 a aiul:Lecture ;
-	rdfs:label "Lecture 15: AI in Scientific Research" ;
+	rdfs:label "Lecture 14: AI in Scientific Research" ;
+	rdfs:comment "Course lecture 14 since issue #384 (2026-12-12); was lecture 15 before the telecom lecture was withdrawn. The node identifier matches the repository folder name library/lectures/lec-15/, not the course lecture number — folders were not renamed." ;
 	aiul:covers aiul:topic_ai_in_science , aiul:topic_ai_ethics ,
 		aiul:lo4 , aiul:lo5 , aiul:lo6 , aiul:lo8 ;
 	aiul:status "planned" .
 aiul:lec_16 a aiul:Lecture ;
-	rdfs:label "Lecture 16: AI in Oil & Gas and Resource Extraction" ;
+	rdfs:label "Lecture 15: AI in Oil & Gas and Resource Extraction" ;
+	rdfs:comment "Course lecture 15 since issue #384 (2026-12-12); was lecture 16 before the telecom lecture was withdrawn. The node identifier matches the repository folder name, not the course lecture number — folders were not renamed." ;
 	aiul:covers aiul:topic_ai_in_oilgas , aiul:lo1 , aiul:lo2 , aiul:lo3 , aiul:lo7 ;
 	aiul:status "planned" .
 aiul:lec_17 a aiul:Lecture ;
-	rdfs:label "Lecture 17: Knowledge & Skills Synthesis" ;
+	rdfs:label "Lecture 16: Knowledge & Skills Synthesis" ;
+	rdfs:comment "Course lecture 16 since issue #384 (2026-12-12); was lecture 17 before the telecom lecture was withdrawn. The node identifier matches the repository folder name library/lectures/lec-17/, not the course lecture number — folders were not renamed." ;
 	aiul:covers aiul:topic_ai_synthesis , aiul:topic_prompt_engineering , aiul:topic_ai_ethics ,
 		aiul:lo1 , aiul:lo2 , aiul:lo3 , aiul:lo4 , aiul:lo5 , aiul:lo6 , aiul:lo7 , aiul:lo8 ;
 	aiul:status "planned" .
@@ -220,6 +228,7 @@ aiul:sem_13 a aiul:Seminar ;
 	aiul:assesses aiul:lo1 , aiul:lo2 , aiul:lo7 .
 aiul:sem_14 a aiul:Seminar ;
 	rdfs:label "Seminar 14: AI as shield and sword — attacking and defending networks" ;
+	rdfs:comment "The lecture this seminar reinforced no longer exists: lecture 14 (telecom and cybersecurity) was withdrawn 2026-12-12 (issue #384). The fate of the freed slot is NOT decided by the owner — the slot is deliberately left unreassigned. Numbering caveat: in the canon (library/project/course-plan-seminars.md) this seminar is Семинар 15, not 14 — the seminar block of this store still reflects the pre-2026-08-08 layout and predates the one-slot shift of issue #152; that drift is pre-existing, out of issue #384 scope, and flagged for owner." ;
 	aiul:assesses aiul:lo1 , aiul:lo2 , aiul:lo3 , aiul:lo7 .
 aiul:sem_15 a aiul:Seminar ;
 	rdfs:label "Seminar 15: AI for thesis work — literature review, AlphaFold, mandatory disclosure" ;

@@ -91,7 +91,7 @@ Before each USER GATE in lecture-production pipeline (см. `tools/lecture-produ
 
 Проверить cornerstone concepts aligned:
 - **Central question** идентичен в chapter §intro, slide cover, speech opening.
-- **Ключевые типизации** (например, «4 типа реализации AI», «чек-лист из 4 пунктов», «3 модуля курса × 17 лекций») — same wording, same count, same examples в всех 3 артефактах.
+- **Ключевые типизации** (например, «4 типа реализации AI», «чек-лист из 4 пунктов», «3 модуля курса × 17 лекций» — на 2026-12-12 это 16 лекций, Лекция 14 снята, issue #384) — same wording, same count, same examples в всех 3 артефактах.
 - **Roadmap / структура курса** идентична в chapter, slide «карта», speech.
 - **Specific facts** identical: dates, numbers, attributions, benchmark values.
 - **Terminology unified** (grep по списку ключевых терминов лекции).

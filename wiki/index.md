@@ -4,8 +4,8 @@
 
 ## Course Structure
 
-- 17-lecture RPD canon: [`library/project/course-plan.md`](../library/project/course-plan.md)
-- [Lectures](lectures/) -- produced: lec-01, lec-02, lec-03, lec-07; remaining (lec-04, 05, 06, 08-17) planned
+- 16-lecture RPD canon (telecom/cybersecurity lecture withdrawn, issue #384): [`library/project/course-plan.md`](../library/project/course-plan.md)
+- [Lectures](lectures/) -- produced: lec-01, lec-02, lec-03, lec-07; remaining (lec-04, 05, 06, 08-13, 15, 17) planned -- folder `lec-14` moved to `library/lectures/_archive/lec-14-telecom-cybersec` (issue #384); folder names no longer equal course numbers for `lec-15` (Lecture 14) and `lec-17` (Lecture 16)
 - [Documents](documents/) -- 16 Google Drive exports cataloged
 - [Papers](papers/) -- 15 academic PDFs downloaded (Lecture 1)
 
@@ -13,7 +13,7 @@
 
 ### AI Fundamentals (45+ sources)
 Classification taxonomies, history, definitions, benchmarks, human vs AI capabilities.
-Lectures: 1 (primary, produced), 2 (produced); revisited across industry lectures 4-17 via LO1
+Lectures: 1 (primary, produced), 2 (produced); revisited across industry lectures 4-16 via LO1
 Primary: [notes/research/lecture-1/classifications.md](../notes/research/lecture-1/classifications.md) (9 taxonomies, 25+ papers)
 -> [Topic index](topics/ai-fundamentals/_index.md)
 
@@ -25,7 +25,7 @@ Primary: [notes/research/lecture-1/model-chat-agent-app.md](../notes/research/le
 
 ### AI Ethics and Regulation (12+ sources)
 Bias, fairness, transparency, regulatory frameworks, responsible AI.
-Cross-cutting theme (LO3/LO8), no dedicated lecture -- addressed in industry context (e.g. L5, L7, L15), systematized in L17
+Cross-cutting theme (LO3/LO8), no dedicated lecture -- addressed in industry context (e.g. L5, L7, L14), systematized in L16
 -> [Topic index](topics/ai-ethics/_index.md)
 
 ### AI in Software Development (15+ sources)
@@ -60,7 +60,7 @@ Lectures: 8 (primary, planned)
 
 ### Prompt Engineering (cross-cutting)
 Skill progression across course: Role+Task+Context -> PARTS -> chain-of-thought.
-Cross-cutting -- micro-exercises in all 17 lectures, systematized in L17 (no standalone lecture)
+Cross-cutting -- micro-exercises in all 16 lectures, systematized in L16 (no standalone lecture)
 -> [Topic index](topics/prompt-engineering/_index.md)
 
 ## Learning Outcomes
@@ -69,14 +69,16 @@ LO descriptions and lecture mapping per RPD canon ([`course-plan.md`](../library
 
 | Code | Description | Lectures (canon) | Assessment ⚠ |
 |------|-------------|------------------|--------------|
-| LO1 | Классифицировать типы AI-решений и сопоставить их с задачами индустрий | 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16 | Sem 5, 10, 17 |
-| LO2 | Оценить применимость AI-решения к конкретной бизнес-задаче | 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16 | Sem 5, 10, 17 |
-| LO3 | Проанализировать риски AI-систем: безопасность данных, ограничения, уязвимости | 5, 7, 9, 14, 16 | Sem 5, 10, 17 |
-| LO4 | Применить AI-инструменты для решения типовой аналитической задачи | 1, 3, 4, 8, 15 | Sem 1, 17 |
-| LO5 | Сформулировать обоснованное заключение о перспективах AI в индустрии | 8, 10, 12, 15 | Sem 10, 17 |
-| LO6 | Выявить типичные ошибки и ограничения AI-систем | 1, 2, 5, 7, 15 | Sem 1, 17 |
-| LO7 | Обосновать выбор архитектуры AI (чат, агент, RAG, API, модель) | 2, 3, 4, 6, 9, 11, 12, 13, 14, 16 | Sem 17 |
-| LO8 | Определить роль человека и AI в совместной работе: human-in-the-loop | 7, 11, 15 | Sem 17 |
+| LO1 | Классифицировать типы AI-решений и сопоставить их с задачами индустрий | 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15 | Sem 5, 10, 17 |
+| LO2 | Оценить применимость AI-решения к конкретной бизнес-задаче | 5, 6, 7, 8, 9, 10, 11, 12, 13, 15 | Sem 5, 10, 17 |
+| LO3 | Проанализировать риски AI-систем: безопасность данных, ограничения, уязвимости | 5, 7, 9, 15 | Sem 5, 10, 17 |
+| LO4 | Применить AI-инструменты для решения типовой аналитической задачи | 1, 3, 4, 8, 14 | Sem 1, 17 |
+| LO5 | Сформулировать обоснованное заключение о перспективах AI в индустрии | 8, 10, 12, 14 | Sem 10, 17 |
+| LO6 | Выявить типичные ошибки и ограничения AI-систем | 1, 2, 5, 7, 14 | Sem 1, 17 |
+| LO7 | Обосновать выбор архитектуры AI (чат, агент, RAG, API, модель) | 2, 3, 4, 6, 9, 11, 12, 13, 15 | Sem 17 |
+| LO8 | Определить роль человека и AI в совместной работе: human-in-the-loop | 7, 11, 14 | Sem 17 |
+
+Столбец лекций синхронизирован с [`course-plan.md`](../library/project/course-plan.md) §«Покрытие LO по лекциям» после сдвига нумерации (issue #384); LO3 после снятия телекома реально произведён только лекциями 5, 7 и 9 — нефтегаз (лекция 15) ещё не произведён.
 
 ## Normative Requirements
 
@@ -94,3 +96,4 @@ LO descriptions and lecture mapping per RPD canon ([`course-plan.md`](../library
 - 2026-04-07: #23 — final tests: 7 manual tool calls for 3 scenarios (was 53 baseline)
 - 2026-04-07: #24 — roast complete, pre-commit hook + post-compile automation added
 - 2026-05-16: #97 п.3 — topic→lecture mapping actualized vs RPD canon (17 lectures); produced statuses set for L1/L2/L3/L7; ai-ethics & prompt-engineering reframed as cross-cutting; ai-in-government flagged ⚠ outdated (no dedicated lecture in current RPD, pending owner decision)
+- 2026-12-12: #384 — снята Лекция 14 (телеком и кибербезопасность), нумерация остатка сдвинута (наука 14 · нефтегаз 15 · систематизация 16); курс из 16 лекций при 17 семинарах; имена папок `lec-15`/`lec-17` больше не равны номерам лекций

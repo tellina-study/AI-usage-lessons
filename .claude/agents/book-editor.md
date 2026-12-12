@@ -140,7 +140,7 @@ Speaker notes (которые presentation-designer создаёт из chapter 
 3. **При написании**: использовать exact wording / numbering из Drive doc.
 4. **При revision**: re-fetch если прошло > 1 недели (структура курса может update).
 
-**Counterexample (из Л1):** chapter v3 §5.2 roadmap показывала «4 блока (Основы / Инструменты / Интеграция / Границы)» — реально 3 модуля × 17 лекций. User поймал в round 1 #20.
+**Counterexample (из Л1):** chapter v3 §5.2 roadmap показывала «4 блока (Основы / Инструменты / Интеграция / Границы)» — реально 3 модуля × 17 лекций (на 2026-12-12 — 16 лекций, Лекция 14 снята, issue #384). User поймал в round 1 #20.
 
 ## Inputs
 
@@ -223,7 +223,7 @@ references_count: ...
 
    ## Applied:
    - §3.6: переименовали «Приложение-автоматизация» → «Приложение-робот»
-   - §5.2: roadmap re-synced с Drive doc (3 модуля × 17 лекций, не 4 блока)
+   - §5.2: roadmap re-synced с Drive doc (3 модуля × 17 лекций — на 2026-12-12 это 16 лекций, Лекция 14 снята, issue #384; не 4 блока)
 
    ## Downstream impact (orchestrator should trigger):
    - slides: s14 (mentions «Приложение-автоматизация» 3 раза), s30 (roadmap matrix)

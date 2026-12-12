@@ -11,7 +11,7 @@ updated_at: 2026-05-16
 # AI Fundamentals
 
 ## Overview
-Core AI concepts: what AI is, how it's classified, its history, capabilities vs humans, and key benchmarks. This is the foundational topic covered primarily in **Lecture 1 "Введение"** (produced), with **Lecture 2 "Архитектура AI: от машинного обучения до трансформеров"** (produced) as the second key foundation lecture (ML → transformers, attention, context window). The classification framework is revisited across the industry lectures (4-17) via LO1.
+Core AI concepts: what AI is, how it's classified, its history, capabilities vs humans, and key benchmarks. This is the foundational topic covered primarily in **Lecture 1 "Введение"** (produced), with **Lecture 2 "Архитектура AI: от машинного обучения до трансформеров"** (produced) as the second key foundation lecture (ML → transformers, attention, context window). The classification framework is revisited across the industry lectures (4-16) via LO1.
 
 ## Sub-topics
 

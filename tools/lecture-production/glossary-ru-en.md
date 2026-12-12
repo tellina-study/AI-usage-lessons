@@ -6,7 +6,7 @@ terms_count: 435---
 
 # RU→EN Terminology Glossary (course "AI-usage-lessons")
 
-**Phase 1 anti-drift lock (issue #172).** This is the single source of truth for how course terminology is rendered in English **identically across all 16 lectures**. When a translator or reviewer meets a term below, use the EN column exactly. If a needed term is missing, add it here first (bump `terms_count`), then use it — never invent a one-off variant in a lecture.
+**Phase 1 anti-drift lock (issue #172).** This is the single source of truth for how course terminology is rendered in English **identically across all 16 lectures** (16 is the post-withdrawal count: Lecture 14 on telecom was withdrawn from the course on 2026-12-12 and the numbering shifted — see issue #384; do not recount). When a translator or reviewer meets a term below, use the EN column exactly. If a needed term is missing, add it here first (bump `terms_count`), then use it — never invent a one-off variant in a lecture.
 
 This is a **lock of the load-bearing terms**, not an exhaustive thesaurus.
 
@@ -121,15 +121,15 @@ This is a **lock of the load-bearing terms**, not an exhaustive thesaurus.
 | спецификация (спека) | specification (spec) | spec-driven → spec-driven. |
 | дисциплина (инженерная) | discipline | L4 "practice, not tool" axis. |
 | зима AI | AI winter | |
-| радиус разрушения / масштаб поражения | blast radius | Locked (heavy use L14/L17). |
-| канареечный деплой / канарейка | canary (release / deployment) | L14/L17. |
-| откат | rollback | L17. |
-| поэтапное раскатывание | staged rollout | L15/L17. |
-| привязка к вендору | vendor lock-in | L17. |
-| усиление (не замена) | augmentation (not replacement) | Course framing, L17. |
-| парадокс автоматизации | automation paradox | L15/L17. |
-| склонность доверять автомату | automation bias | L15/L17. |
-| инъекция в промпт | prompt injection | L14/L17; keep EN term. |
+| радиус разрушения / масштаб поражения | blast radius | Locked — heavy use: L16, снятая лекция о телекоме (архив). |
+| канареечный деплой / канарейка | canary (release / deployment) | L16; снятая лекция о телекоме (архив). |
+| откат | rollback | L16. |
+| поэтапное раскатывание | staged rollout | L14/L16. |
+| привязка к вендору | vendor lock-in | L16. |
+| усиление (не замена) | augmentation (not replacement) | Course framing, L16. |
+| парадокс автоматизации | automation paradox | L14/L16. |
+| склонность доверять автомату | automation bias | L14/L16. |
+| инъекция в промпт | prompt injection | L16; снятая лекция о телекоме (архив); keep EN term. |
 | матрица ошибок | confusion matrix | Metrics cluster L5/L7. |
 | ошибка первого / второго рода | type I / type II error | |
 | точность (accuracy) | accuracy | RU «точность» is ambiguous — disambiguate by context. |

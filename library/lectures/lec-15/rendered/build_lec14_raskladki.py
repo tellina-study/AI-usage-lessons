@@ -41,6 +41,29 @@ from build_lec14_obshchee import (BODY_SEEN, FIGURE, FOOT_BOT,  # noqa: E402
 # ════════════════════════════════════════════════════════════════════
 
 
+def itog_i_proverka(sl, w):
+    """Разбор полосы вывода И ЕЁ ПРОВЕРКА — одним вызовом, ЕДИНСТВЕННЫМ МЕСТОМ.
+
+    ЗАЧЕМ ИМЕННО ТАК. До 13.12.2026 раскладка звала `itog.itog_of` и
+    `itog.draw_itog` напрямую, а `itog.check` — ни разу: проверка полосы,
+    написанная в ядре, в этой деке не работала НИ НА ОДНОМ из 44 кадров с
+    выводом, и сборка печатала «предупреждений нет» честно по своему коду и
+    неверно по существу. Замер в день находки: из 44 полос сработали ровно
+    две, обе на `s26a` — ярлык в 53 знака и 7 слов при пределах 24 и 3. То
+    есть 43 полосы были чисты всё это время, а сторож молчал не потому.
+
+    Три места разбора — три шанса забыть вызов, поэтому разбор, высота и
+    проверка связаны здесь в одну функцию: единственность ПО ПОСТРОЕНИЮ, а
+    не по памяти пишущего. Ширина — настоящая ширина колонки кадра, иначе
+    счёт строк вывода считался бы не по тому полю.
+    """
+    d = itog.itog_of(sl)
+    if not d:
+        return None, 0.0
+    itog.check_itog(sl.sid, d, w)
+    return d, itog.itog_h(d, w)
+
+
 def cover(p, sl, root):
     """Обложка: заголовок крупно, золотая полоса под ним, подзаголовок
     ниже. Блок стоит в верхней трети листа, а не прибит к краю: первая
@@ -198,8 +221,7 @@ def stage_overview(p, sl, root):
     check_prims(sl, "stage_overview", allow=("ikonki", "columns", "itog"))
     top = heading(s, sl)
     bb = body_bot(sl)
-    d = itog.itog_of(sl)
-    ih = itog.itog_h(d, FULL_W) if d else 0.0
+    d, ih = itog_i_proverka(sl, FULL_W)
     floor_y = bb - (ih + GAP if d else 0.0)
 
     parts, draw = [], []
@@ -248,8 +270,7 @@ def glossary(p, sl, root):
     check_prims(sl, "comparison", allow=("terms", "itog"))
     top = heading(s, sl)
     bb = body_bot(sl)
-    d = itog.itog_of(sl)
-    ih = itog.itog_h(d, FULL_W) if d else 0.0
+    d, ih = itog_i_proverka(sl, FULL_W)
     items = terms_of(sl)
     if items:
         # Сетка карточек не тянется до полосы вывода — она просит ровно
@@ -305,8 +326,7 @@ def content(p, sl, root):
             prims.text_runs(s, x_img, top + mh + 0.08, mw, ch,
                             runs, ls=1.16, tag=f"{sl.sid}/подпись-снимка")
 
-    d = itog.itog_of(sl)
-    ih = itog.itog_h(d, body_w) if d else 0.0
+    d, ih = itog_i_proverka(sl, body_w)
     floor_y = bb - (ih + GAP if d else 0.0)
 
     parts, draw = [], []

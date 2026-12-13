@@ -804,20 +804,20 @@ def selftest():
         ok = all(fakt[k] == v for k, v in ozhid.items())
         plokhikh += 0 if ok else 1
         print(f'{"ок  " if ok else "СБОЙ"} {imya}: ожидалось {ozhid}, получено '
-              f'{ {k: fakt[k] for k in ozhid} }')
+              f'{ {k: fakt[k] for k in ozhid} }', file=sys.stderr)
 
     ok = _bez_frontmattera()
     plokhikh += 0 if ok else 1
     print(f'{"ок  " if ok else "СБОЙ"} фронтматтера нет — отказ, а не «чисто»: '
-          f"ожидалось {{'otkaz': True}}, получено {{'otkaz': {ok}}}")
+          f"ожидалось {{'otkaz': True}}, получено {{'otkaz': {ok}}}", file=sys.stderr)
 
     vsego = len(sluchai) + 1
     if plokhikh:
         print(f'\nсамотест НЕ пройден: {plokhikh} из {vsego}. Вердикт этой программой не '
-              f'выносится, печатать его нельзя.')
+              f'выносится, печатать его нельзя.', file=sys.stderr)
         return 1
     print(f'\nсамотест пройден: {vsego} из {vsego} — проверка умеет находить расхождение '
-          f'и умеет не кричать на сошедшийся фронтматтер.')
+          f'и умеет не кричать на сошедшийся фронтматтер.', file=sys.stderr)
     return 0
 
 
@@ -872,7 +872,16 @@ def main():
     a = ap.parse_args()
 
     if a.selftest:
-        return selftest()
+        # Подробности самопроверки идут в stderr, а не в stdout, НАМЕРЕННО: за одни сутки трижды
+        # шаблон, искавший предмет в выводе, поймал строку САМОПРОВЕРКИ и напечатал её как ответ
+        # по предмету (однажды — пять бодрых нулей, которые были текстом теста). Самопроверка и
+        # прогон по предмету печатали одним языком в один поток; метка строкой тут не помогает,
+        # помогает ДРУГОЙ ПОТОК — его шаблон по stdout поймать не может. В stdout остаётся одна
+        # строка без словаря предмета.
+        kod = selftest()
+        print(f'[самотест сторожа паспорта] {"пройден" if kod == 0 else "НЕ ПРОЙДЕН"} — '
+              f'подробности в stderr')
+        return kod
     if not a.target:
         ap.error('укажите каталог главы или файл (либо --selftest)')
 

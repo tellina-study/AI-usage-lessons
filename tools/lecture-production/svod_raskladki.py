@@ -252,15 +252,15 @@ def selftest():
                         f'ожидались {ozh["vyneseno"]}')
         if bedy:
             sboev += 1
-            print(f'СБОЙ {imya}: {"; ".join(bedy)}')
+            print(f'СБОЙ {imya}: {"; ".join(bedy)}', file=sys.stderr)
         else:
-            print(f'ок   {imya}: код {kod}')
+            print(f'ок   {imya}: код {kod}', file=sys.stderr)
     if sboev:
         print(f'\nсамотест НЕ пройден: {len(SLUCHAI) - sboev} из {len(SLUCHAI)}. '
-              'Вердикт этой программой не выносится.')
+              'Вердикт этой программой не выносится.', file=sys.stderr)
         return 1
     print(f'\nсамотест пройден: {len(SLUCHAI)} из {len(SLUCHAI)} — сторож умеет считать, '
-          'умеет разойтись и умеет ОТКАЗАТЬСЯ, и это три разных кода.')
+          'умеет разойтись и умеет ОТКАЗАТЬСЯ, и это три разных кода.', file=sys.stderr)
     return 0
 
 
@@ -270,7 +270,16 @@ def main():
     p.add_argument('--selftest', action='store_true')
     a = p.parse_args()
     if a.selftest:
-        return selftest()
+        # Подробности самопроверки идут в stderr, а не в stdout, НАМЕРЕННО: за одни сутки трижды
+        # шаблон, искавший предмет в выводе, поймал строку САМОПРОВЕРКИ и напечатал её как ответ
+        # по предмету (однажды — пять бодрых нулей, которые были текстом теста). Самопроверка и
+        # прогон по предмету печатали одним языком в один поток; метка строкой тут не помогает,
+        # помогает ДРУГОЙ ПОТОК — его шаблон по stdout поймать не может. В stdout остаётся одна
+        # строка без словаря предмета.
+        kod = selftest()
+        print(f'[самотест сторожа раскладки] {"пройден" if kod == 0 else "НЕ ПРОЙДЕН"} — '
+              f'подробности в stderr')
+        return kod
     if not a.reestr:
         p.error('укажите файл реестра (либо --selftest)')
     if selftest():

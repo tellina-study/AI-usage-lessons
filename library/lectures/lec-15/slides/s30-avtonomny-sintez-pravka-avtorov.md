@@ -6,7 +6,7 @@ razdel: "Автономная лаборатория"
 timing_min: 2.0
 source: "[Szymanski N. J. и др., Nature 650:E1 (2026)](https://doi.org/10.1038/s41586-025-09992-y)"
 media: assets/images/alab-ustanovka.png
-media_caption: "Манипулятор над тиглями автономной линии"
+media_caption: "Манипулятор над тиглями"
 blocks:
   - label: "Снято из счёта"
     value: "соединение из обучающих данных"

@@ -6,7 +6,7 @@ razdel: "Формальная верификация"
 timing_min: 2.5
 source: "[Shields B. J. и др., Nature 590:89–96 (2021)](https://doi.org/10.1038/s41586-021-03213-y)"
 media: assets/images/bayesovskaya-optimizatsiya-shag.png
-media_caption: "Оценка по опытам и выбор следующей точки"
+media_caption: "Следующая точка по прошлым опытам"
 blocks:
   - label: "Полная сетка реакции"
     value: "около 80 тысяч опытов"

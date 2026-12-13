@@ -17,7 +17,7 @@ ikonki:
     - {icon: "lightbulb", text: "Генерация гипотез"}
     - {icon: "file-text", text: "Публикационный конвейер"}
 scheme:
-  caption: "Стадии научного цикла — метка на каждом разборе"
+  caption: "Стадии научного цикла"
   arrows: true
   rows:
     - label: "Цикл"

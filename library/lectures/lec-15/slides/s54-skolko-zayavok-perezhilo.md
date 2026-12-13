@@ -7,7 +7,7 @@ timing_min: 2.5
 source: "[Diamond Light Source, снимок Peter Smyth, CC0](https://commons.wikimedia.org/wiki/File:Diamond_by_Peter_Smyth.jpg)"
 media: assets/images/s54-sinhrotron.jpg
 media_hero: true
-media_caption: "Экспериментальный зал синхротрона: здесь получают ответ, с которым сверяют предсказание"
+media_caption: "Экспериментальный зал синхротрона: здесь получают ответ"
 # ГЛАВНОЕ ЧИСЛО И РАСКЛАДКА — обязательство круга, не резать (§7 наряда):
 # без них закрытие не существует. Счёт: 7 пережили · 10 усохли · 7 не
 # проверял никто, итого 24.

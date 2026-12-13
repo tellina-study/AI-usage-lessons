@@ -499,7 +499,7 @@
 **Раздел 8. Сборка**
 
 - Nuijten M.B., Wicherts J.M. Implementing Statcheck During Peer Review Is Related to a Steep Decline in Statistical-Reporting Inconsistencies. Advances in Methods and Practices in Psychological Science (2024), doi 10.1177/25152459241258945; препринт osf.io/preprints/psyarxiv/qejhk_v1.
-- Nuijten M.B., Van Assen M.A.L.M. с соавторами. The validity of the tool «statcheck» in discovering statistical reporting inconsistencies. PsyArXiv (2017), doi 10.31234/osf.io/tcxaj — источник чисел точности 96,2–99% и чувствительности 85,3–100%; автор инструмента в соавторах.
+- Nuijten M.B., Van Assen M.A.L.M. с соавторами. The validity of the tool «statcheck» in discovering statistical reporting inconsistencies. PsyArXiv (2017), doi 10.31234/osf.io/tcxaj — источник чисел доли верных (accuracy) 96,2–99% и полноты 85,3–100%; автор инструмента в соавторах.
 - Strieth-Kalthoff F. с соавторами. Delocalized, asynchronous, closed-loop discovery of organic laser emitters. Science 384:eadk9227 (17.05.2024) `[VFY]`.
 - Zeni C. с соавторами. A generative model for inorganic materials design. Nature 639:624–632 (16.01.2025) `[VFY]`.
 - Juelsholt M. Continued challenges in high-throughput materials predictions. Materials Horizons 13:5672–5679 (2026) `[VFY]`.

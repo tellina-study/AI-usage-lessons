@@ -108,7 +108,13 @@ def hero_cover(p, sl, root):
     стороны, то есть ровно ту площадь, ради которой порог и заведён."""
     s = prims.blank(p)
     prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
-    check_prims(sl, "hero_cover")
+    # ПОЛОСА ПЛАШЕК НА КАДРЕ-ЗАЦЕПКЕ (13.12.2026). Раскладка их не брала
+    # вовсе, и на закрытии это стоило дорого: ГЛАВНОЕ ЧИСЛО ВЕЧЕРА
+    # («7 пережили · 10 усохли · 7 не проверял никто») стояло третьим
+    # абзацем правой колонки, тем же кеглем, что соседние фразы, — то есть
+    # числом внутри абзаца, прямо против §5.12. Нашёл диспетчер просмотром
+    # отрисованного кадра; сборщик здесь не нарушает ничего и молчал.
+    check_prims(sl, "hero_cover", allow=("blocks",))
     bb = body_bot(sl)
     img = media_of(sl)
     w_img = 0.0
@@ -136,14 +142,25 @@ def hero_cover(p, sl, root):
     h_t = metrics.est_h(sl.title or "", th, tw, 1.10, True)
     runs = body_runs(sl, sizes={"para": 17.0, "cap": 16.0})
     h_b = metrics.runs_h(runs, tw, 1.28) if runs else 0.0
-    block = h_t + 0.09 + TICK_H + 0.24 + h_b
+    pl = plates.plates_of(sl, PLATES)
+    h_p = (plates.plates_h(pl, tw, PLATES) + 0.30) if pl else 0.0
+    block = h_t + 0.09 + TICK_H + 0.24 + h_p + h_b
+    if block > bb - TITLE_Y + 0.02:
+        report.warn(f"[высота] {sl.sid}: правая колонка просит "
+                    f"{block:.2f}\" при {bb - TITLE_Y:.2f}\" свободных")
     ty = TITLE_Y + max(0.0, (bb - TITLE_Y - block) / 2)
     prims.text_box(s, tx, ty, tw, h_t, sl.title or "", size=th, bold=True,
                    color=DEEP, ls=1.10, tag=f"{sl.sid}/заголовок")
     gold_tick(s, sl.sid, tx, ty + h_t + 0.09)
+    yb = ty + h_t + 0.09 + TICK_H + 0.24
+    if pl:
+        plates.draw_plates(s, sl.sid, pl, tx, yb, tw, PLATES,
+                           tag=f"{sl.sid}/плашки")
+        report.GOLD_SEEN.add(sl.sid)
+        yb += h_p
     if runs:
-        prims.text_runs(s, tx, ty + h_t + 0.09 + TICK_H + 0.24, tw, h_b,
-                        runs, ls=1.28, tag=f"{sl.sid}/тело")
+        prims.text_runs(s, tx, yb, tw, h_b, runs, ls=1.28,
+                        tag=f"{sl.sid}/тело")
         body_mark(sl)
     footer(s, sl)
     return s
@@ -342,6 +359,13 @@ def glossary(p, sl, root):
     return s
 
 
+# ─── ШИРИНА ПАРЫ СОПОСТАВЛЕНИЯ НА СОДЕРЖАТЕЛЬНОМ КАДРЕ ──────────────
+# Доля полной ширины тела, которую занимает пара столбцов. Подобрана
+# пробой на кадрах, которые её объявляют: 1,00 давало три провала белого,
+# 0,72 — пару, читаемую карточкой, с полем по краям.
+COLS_NARROW = 0.78
+
+
 def content(p, sl, root):
     """Содержательный кадр: заголовок · (снимок сбоку) · схема · полоса
     плашек · кадр одного числа · тело · сетка карточек · полоса вывода.
@@ -414,11 +438,47 @@ def content(p, sl, root):
                                tag=f"{sl.sid}/число"),
             report.GOLD_SEEN.add(sl.sid)))
 
+    # ПАРА СОПОСТАВЛЕНИЯ ИДЁТ ПЕРЕД ПОЯСНЕНИЕМ, А НЕ ПОД НИМ (13.12.2026).
+    # Единственный `case_study` со столбцами — s20a; пара четырёх чисел и
+    # есть утверждение кадра, а строка тела его поясняет. Пока порядок шёл
+    # «тело, потом столбцы», §5.18 нарушался прямо: экспозицию кадра задавал
+    # не предмет, а пояснение к нему.
+    # ЗАДЕТЫХ КАДРОВ ДВА, А НЕ ОДИН, И ПЕРВЫЙ СЧЁТ БЫЛ МОЙ И НЕВЕРНЫЙ:
+    # `content` обслуживает ЧЕТЫРЕ типа (`keystone`, `assertion_visual`,
+    # `case_study`, `content`), поэтому сюда попадает и s34a
+    # (`assertion_visual`). Остальные семь объявлений `columns` —
+    # `stage_overview`, у него своя раскладка. Оба кадра просмотрены
+    # глазами после правки.
+    cols = columns.columns_of(sl, require_type=None)
+    cw = body_w
+    if cols:
+        # ВОЗДУХ ПО БОКАМ, А НЕ СВЕРХУ. На полную ширину лёгкая пара
+        # растягивалась в две плоские коробки, и свободная высота уходила
+        # в три провала (замер снимка: 1,5" под заголовком, 0,8" в
+        # середине, 1,3" над полосой вывода). Суженная пара переносит
+        # часть высоты в собственные строки, а остаток белого собирает
+        # по краям — там он читается полем, а не пропущенной формой.
+        # СУЖАЕМ ТОЛЬКО ТАМ, ГДЕ ШИРИНА СВОЯ. Первая правка сужала всегда — и
+        # на s34a, где тело УЖЕ урезано снимком, пара сжалась в половину
+        # кадра: «рукопись со всеми / разделами» переломилось посередине,
+        # под столбцами встал провал. Поймано просмотром снимка, не сборкой:
+        # сборщик там ничего не нарушает. Воздух по бокам есть чем дать лишь
+        # когда тело идёт во всю ширину.
+        cw = body_w * COLS_NARROW if img is None else body_w
+        cx = MX + (body_w - cw) / 2
+        columns.proverit_pary(sl.sid, cols, [cw / 2] * len(cols),
+                              [16.0] * len(cols))
+        parts.append(columns.nuzhnaya_h(cols, cw))
+        draw.append(lambda y, _c=cols, _h=parts[-1], _x=cx, _w=cw:
+                    columns.draw_columns(s, sl.sid, _c, _x, y, _w, _h))
+
     runs = body_runs(sl, sizes={"para": 17.0, "cap": 16.0, "head": 18.0})
     if runs:
-        parts.append(metrics.runs_h(runs, body_w, 1.26))
-        draw.append(lambda y, _r=runs, _h=parts[-1]: (
-            prims.text_runs(s, MX, y, body_w, _h, _r, ls=1.26,
+        tw = cw if cols else body_w
+        tx = MX + (body_w - tw) / 2
+        parts.append(metrics.runs_h(runs, tw, 1.26))
+        draw.append(lambda y, _r=runs, _h=parts[-1], _x=tx, _w=tw: (
+            prims.text_runs(s, _x, y, _w, _h, _r, ls=1.26,
                             tag=f"{sl.sid}/тело"),
             body_mark(sl)))
 
@@ -436,14 +496,6 @@ def content(p, sl, root):
     # выигрывает по одному показателю и проигрывает по другому). Перечень
     # кейсов столбцами этим по-прежнему не оправдывается — это решение о
     # содержании, а не об экономии места.
-    cols = columns.columns_of(sl, require_type=None)
-    if cols:
-        columns.proverit_pary(sl.sid, cols, [body_w / 2] * len(cols),
-                              [16.0] * len(cols))
-        parts.append(columns.nuzhnaya_h(cols, body_w))
-        draw.append(lambda y, _c=cols, _h=parts[-1]: columns.draw_columns(
-            s, sl.sid, _c, MX, y, body_w, _h))
-
     need = sum(parts) + GAP * max(0, len(parts) - 1)
     if need > floor_y - top + 0.02:
         report.warn(f"[высота] {sl.sid}: тело просит {need:.2f}\" при "

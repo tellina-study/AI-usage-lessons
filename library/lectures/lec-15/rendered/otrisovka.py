@@ -12,6 +12,7 @@
 pdftoppm/pdftocairo в окружении действительно нет — PDF растеризуется pymupdf.
 """
 import pathlib
+import re
 import subprocess
 import sys
 import os
@@ -57,6 +58,42 @@ def imya_lzhyot(imya: str, stranic: int, kadrov: int):
     return None
 
 
+def tablica_stranic(teksty):
+    """Печатает «страница ↔ кадр» и возвращает список НЕПОДТВЕРЖДЁННЫХ строк.
+
+    ЗАЧЕМ ТАБЛИЦА, А НЕ СЧЁТ В УМЕ. Кадр `s20a` сдвигает нумерацию страниц
+    после s20 на единицу, и сегодня диспетчер на этом сдвиге назвал кадр s27
+    «кадром s28»: взял `ppt/slides/slide28.xml` и прочитал порядковый номер
+    как опознаватель. **Порядковый номер страницы не есть опознаватель
+    кадра.** Помнить про `s20a` не должен никто — ни я, ни следующий, ни тот,
+    кто пришлёт замечание; таблица дешевле любой дисциплины.
+
+    Соответствие не ПРЕДПОЛАГАЕТСЯ по порядку файлов, а ПОДТВЕРЖДАЕТСЯ: на
+    странице ищется заголовок её кадра. Не нашёлся — строка помечена и
+    возвращена, таблица объявляется негодной. Иначе таблица, собранная
+    сортировкой имён, была бы тем же счётом в уме, только напечатанным.
+    """
+    fajly = sorted(SLAJDY.glob("s*.md"))
+    plohie = []
+    for n, (f, tekst) in enumerate(zip(fajly, teksty), start=1):
+        m = re.search(r'^title:\s*"(.+?)"', f.read_text(encoding="utf-8"), re.M)
+        zagolovok = (m.group(1) if m else "").strip()
+        opoznavatel = f.name.split("-")[0]
+        # Сверка по первым словам: в PDF заголовок переносится и набирается
+        # капителью, целиком он не совпадёт никогда.
+        nachalo = " ".join(zagolovok.split()[:3]).lower()
+        est = bool(nachalo) and nachalo in " ".join(tekst.split()).lower()
+        print(f"  k-{n:02d}.png  страница {n:2d}  →  {opoznavatel:5s} "
+              f"{'подтверждено' if est else 'НЕ ПОДТВЕРЖДЕНО'}  {f.name}")
+        if not est:
+            plohie.append(f"страница {n} ↔ {f.name}: заголовок «{nachalo}» "
+                          f"на странице не найден")
+    if len(fajly) != len(teksty):
+        plohie.append(f"файлов кадров {len(fajly)}, страниц {len(teksty)} — "
+                      f"соответствие один-к-одному не выполняется")
+    return plohie
+
+
 def otrisovat(pptx: pathlib.Path, snaps: pathlib.Path, dpi: int = 110) -> int:
     if not pptx.exists():
         print(f"ОТКАЗ: не нашёлся {pptx}", file=sys.stderr)
@@ -82,13 +119,23 @@ def otrisovat(pptx: pathlib.Path, snaps: pathlib.Path, dpi: int = 110) -> int:
     import pymupdf
     snaps.mkdir(exist_ok=True)
     doc = pymupdf.open(pdf)
+    teksty = []
     for i, pg in enumerate(doc, start=1):
         pg.get_pixmap(dpi=dpi).save(snaps / f"k-{i:02d}.png")
+        teksty.append(pg.get_text())
     (HERE / pdf.name).write_bytes(pdf.read_bytes())
     print(f"кадров отрисовано: {doc.page_count} → {snaps}")
     print(f"PDF: {HERE / pdf.name}")
     kadrov = skolko_kadrov()
     print(f"кадров в деке по файлам slides/: {kadrov}")
+    print("\nСТРАНИЦА ↔ ОПОЗНАВАТЕЛЬ КАДРА, подтверждённая заголовком:")
+    rashozhdeniya = tablica_stranic(teksty)
+    if rashozhdeniya:
+        print(f"\nОТКАЗ: соответствие не подтвердилось на {len(rashozhdeniya)} "
+              f"строках — адрес из этой таблицы брать НЕЛЬЗЯ:", file=sys.stderr)
+        for r in rashozhdeniya:
+            print("  · " + r, file=sys.stderr)
+        return 2
     prichina = imya_lzhyot(pptx.name, doc.page_count, kadrov)
     if prichina:
         print(f"\nОТКАЗ: ИМЯ АРТЕФАКТА ПРОТИВОРЕЧИТ ЕГО СОСТАВУ — {prichina}.",

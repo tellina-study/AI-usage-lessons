@@ -169,15 +169,23 @@ def projti(potok=None):
 
     # Сверка с кадрами ПО ЗНАЧЕНИЮ — слабый ключ, и печатается как повод,
     # а не как вердикт.
-    stolknoveniya = []
+    stolknoveniya, podavleno = [], []
     for fn, nomer, v, utv, znach in zapisi:
         if v != "нет":
             continue
         for m in re.finditer(r"[0-9][0-9  .,]*[0-9]|[0-9]", znach):
             ch = m.group().strip()
-            if len(ch) >= 2 and ch in kluchevye:
-                stolknoveniya.append((fn, nomer, ch, sorted(kluchevye[ch]), utv[:50]))
-                break
+            if len(ch) < 2 or ch not in kluchevye:
+                continue
+            # ГОД ИЗМЕРИМЫМ УТВЕРЖДЕНИЕМ НЕ ЯВЛЯЕТСЯ — решение не новое, оно
+            # уже стоит правилом в `bazy.py` (таблица NE_CHISLO), и здесь
+            # применяется то же, а не заводится второе. Подавление ПЕЧАТАЕТСЯ:
+            # молчаливое подавление само производит ложный ноль (урок propis).
+            if re.fullmatch(r"(19|20)[0-9]{2}", ch):
+                podavleno.append((fn, nomer, ch, "год, а не измеримая величина"))
+                continue
+            stolknoveniya.append((fn, nomer, ch, sorted(kluchevye[ch]), utv[:50]))
+            break
     telo.append("")
     if stolknoveniya:
         telo.append(f"ПОВОД ПОСМОТРЕТЬ ГЛАЗАМИ — {len(stolknoveniya)}: замок пишет "
@@ -189,6 +197,13 @@ def projti(potok=None):
     else:
         telo.append("Столкновений «несущая: нет» с выделением `key` не найдено. "
                     "Ключ слабый, поэтому это НЕ доказательство их отсутствия.")
+    if podavleno:
+        telo.append("")
+        telo.append(f"ПОДАВЛЕНО СОВПАДЕНИЙ: {len(podavleno)} — печатаются, а не "
+                    "выбрасываются молча (молчаливое подавление само производит "
+                    "ложный ноль):")
+        for fn, nomer, ch, pr in podavleno:
+            telo.append(f"  · {ch} — {fn}:{nomer} — {pr}")
 
     otchyot.pechat(
         "ГРАФА «НЕСУЩАЯ»: ЧТЕНИЕ ЗАМКА И СВЕРКА С ВЫДЕЛЕНИЕМ НА КАДРАХ",

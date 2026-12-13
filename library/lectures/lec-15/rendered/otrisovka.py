@@ -24,6 +24,39 @@ SOFFICE = pathlib.Path("/home/harness/.local/libreoffice-portable/program/soffic
 LIBS = pathlib.Path.home() / ".cache/page-shot-libs/x/usr/lib/x86_64-linux-gnu"
 
 
+SLAJDY = HERE.parent / "slides"
+
+
+def skolko_kadrov() -> int:
+    """Сколько кадров в деке ПО ФАЙЛАМ, а не по имени артефакта."""
+    return len(list(SLAJDY.glob("s*.md"))) if SLAJDY.exists() else 0
+
+
+def imya_lzhyot(imya: str, stranic: int, kadrov: int):
+    """Имя артефакта против его состава. Возвращает причину или None.
+
+    ОБЕ СТОРОНЫ ОШИБКИ СТОЯТ ДЕНЕГ, И ЭТО ЗАМЕРЕНО, А НЕ ПРЕДПОЛОЖЕНО.
+    12.12.2026 файл `lec-14-partial.pptx` содержал ВСЕ 56 кадров из 56 —
+    имя занижало состав, диспетчер прочитал имя и НЕ ОТКРЫЛ гейт, пока не
+    спросил, что это за файл. Занижение остановило приёмку ровно так же,
+    как завышение пропускает дефект: читают имя, а не счёт страниц.
+    Поэтому проверяются обе стороны, а не только «не хватает кадров».
+    """
+    chastichno = "partial" in imya.lower() or "chast" in imya.lower()
+    if kadrov == 0:
+        return ("кадров на диске не найдено — сверить имя со счётом нечем, "
+                "и это НЕ значит «имя верно»")
+    if stranic > kadrov:
+        return f"страниц {stranic}, а кадров в деке {kadrov} — страниц БОЛЬШЕ"
+    if chastichno and stranic == kadrov:
+        return (f"имя говорит «partial», а страниц {stranic} из {kadrov} — "
+                f"полный состав. Имя ЗАНИЖАЕТ: читающий имя не откроет приёмку")
+    if not chastichno and stranic < kadrov:
+        return (f"имя не говорит «partial», а страниц {stranic} из {kadrov} — "
+                f"состав НЕПОЛНЫЙ. Имя ЗАВЫШАЕТ: читающий имя примет часть за целое")
+    return None
+
+
 def otrisovat(pptx: pathlib.Path, snaps: pathlib.Path, dpi: int = 110) -> int:
     if not pptx.exists():
         print(f"ОТКАЗ: не нашёлся {pptx}", file=sys.stderr)
@@ -54,11 +87,71 @@ def otrisovat(pptx: pathlib.Path, snaps: pathlib.Path, dpi: int = 110) -> int:
     (HERE / pdf.name).write_bytes(pdf.read_bytes())
     print(f"кадров отрисовано: {doc.page_count} → {snaps}")
     print(f"PDF: {HERE / pdf.name}")
+    kadrov = skolko_kadrov()
+    print(f"кадров в деке по файлам slides/: {kadrov}")
+    prichina = imya_lzhyot(pptx.name, doc.page_count, kadrov)
+    if prichina:
+        print(f"\nОТКАЗ: ИМЯ АРТЕФАКТА ПРОТИВОРЕЧИТ ЕГО СОСТАВУ — {prichina}.",
+              file=sys.stderr)
+        print("Файлы записаны, но под этим именем в приёмку не идут: "
+              "переименовать и отрисовать заново.", file=sys.stderr)
+        return 2
     print("СНИМКИ СМОТРЯТ ГЛАЗАМИ. Нулевые предупреждения сборки визуальной "
           "приёмкой не являются: сторожа меряют высоту и кегль, а не читаемость.")
     return 0
 
 
+def samoproverka() -> int:
+    proby, upali = [], []
+
+    def proba(imya, uslovie):
+        proby.append(imya)
+        if not uslovie:
+            upali.append(imya)
+
+    # Сердце: имя против состава, обе стороны ошибки.
+    proba("ЗАНИЖЕНИЕ: partial при полном составе — ОТКАЗ",
+          imya_lzhyot("lec-14-partial.pptx", 56, 56) is not None)
+    proba("причина занижения НАЗЫВАЕТ оба числа",
+          "56 из 56" in (imya_lzhyot("lec-14-partial.pptx", 56, 56) or ""))
+    proba("ЗАВЫШЕНИЕ: полное имя при неполном составе — ОТКАЗ",
+          imya_lzhyot("lec-14.pptx", 11, 56) is not None)
+    proba("честное partial при неполном составе — ПРОХОДИТ",
+          imya_lzhyot("lec-14-partial.pptx", 11, 56) is None)
+    proba("честное полное имя при полном составе — ПРОХОДИТ",
+          imya_lzhyot("lec-14.pptx", 56, 56) is None)
+    proba("страниц больше кадров — ОТКАЗ",
+          imya_lzhyot("lec-14.pptx", 57, 56) is not None)
+    # Разностная: ноль кадров — это «сверить нечем», а НЕ «имя верно».
+    proba("кадров ноль — ОТКАЗ, а не молчаливое согласие",
+          imya_lzhyot("lec-14.pptx", 56, 0) is not None)
+    proba("при нуле кадров сказано, что это НЕ подтверждение имени",
+          "НЕ значит" in (imya_lzhyot("lec-14.pptx", 56, 0) or ""))
+    # Разностная: «chast» ловится так же, как «partial» — имя может быть русским.
+    proba("русское «chast» в имени читается как частичное",
+          imya_lzhyot("lec-14-chast.pptx", 56, 56) is not None)
+    # Счёт кадров берётся с диска, а не из константы.
+    proba("счёт кадров читается с диска", skolko_kadrov() > 0)
+
+    imena = sorted(proby)
+    if len(set(imena)) != len(imena):
+        print("ОТКАЗ: одноимённые пробы — счёт проб врёт.", file=sys.stderr)
+        return 2
+    print(f"проб: {len(proby)} — имена, а не только счёт:")
+    for i in imena:
+        print(f"  {'УПАЛА  ' if i in upali else 'прошла '} {i}")
+    if upali:
+        print(f"\nОТКАЗ: упало {len(upali)}", file=sys.stderr)
+        return 2
+    print(f"\nвсе пробы прошли. Кадров в деке сейчас: {skolko_kadrov()}.")
+    return 0
+
+
 if __name__ == "__main__":
-    name = sys.argv[1] if len(sys.argv) > 1 else "lec-14-partial.pptx"
+    if "--samoproverka" in sys.argv:
+        sys.exit(samoproverka())
+    # Умолчание — ПОЛНОЕ имя. Прежнее «lec-14-partial.pptx» указывало на файл,
+    # который мы же и переименовали за то, что он занижал состав; умолчание,
+    # пережившее причину своего существования, — приглашение повторить её.
+    name = sys.argv[1] if len(sys.argv) > 1 else "lec-14.pptx"
     sys.exit(otrisovat(HERE / name, HERE / "snapshots"))

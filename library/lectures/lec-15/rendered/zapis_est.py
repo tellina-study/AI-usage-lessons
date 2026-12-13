@@ -36,6 +36,7 @@ import re
 import sys
 
 import otchyot as shablon
+import propis
 
 HERE = pathlib.Path(__file__).resolve().parent
 SLAJDY = HERE.parent / "slides"
@@ -54,9 +55,15 @@ def korpus_zapisej() -> str:
 
 
 def est_zapis(chislo: str, korpus: str) -> bool:
-    """Якорь С ОБЕИХ СТОРОН: иначе «9,2» находится внутри «79,2%»."""
-    return re.search(r"(?<![0-9,.])" + re.escape(chislo) + r"(?![0-9])",
-                     korpus) is not None
+    """Якорь С ОБЕИХ СТОРОН, и функция ОБЩАЯ, а не своя копия.
+
+    Своя копия была бы вторым местом, где это правило записано, — а оно уже
+    нарушено двумя людьми за один час, каждым в своём замере. Поэтому поиск
+    живёт в `propis.najti_chislo`, единственным местом, и пробы якоря стоят
+    там же. Это тот же приём, что с заголовком блока границ: единственность
+    по построению вместо памяти.
+    """
+    return propis.najti_chislo(chislo, korpus) is not None
 
 
 def znacheniya_kadra(tekst: str):

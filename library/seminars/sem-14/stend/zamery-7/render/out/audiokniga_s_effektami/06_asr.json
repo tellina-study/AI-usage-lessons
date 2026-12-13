@@ -1,0 +1,605 @@
+{
+ "_модель": "faster-whisper small, cpu, int8",
+ "_загрузка_модели_с": 3.2,
+ "_предел_времени_на_файл_с": 420,
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__01_narrator_iz_vypuska.wav": {
+  "текст": "Через базарную площадь идёт полицейский надзиратель Ачумелов в новой шинелиге с узелком в руке.",
+  "исход": "готово",
+  "расшифровка_с": 3.88,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__02_narrator_iz_vypuska.wav": {
+  "текст": "За ним шагает рыжий городовой с решетом до верху наполненным конфискованным крыжовником.",
+  "исход": "готово",
+  "расшифровка_с": 3.49,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__03_narrator_iz_vypuska.wav": {
+  "текст": "кругом тишина.",
+  "исход": "готово",
+  "расшифровка_с": 2.74,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__04_narrator_iz_vypuska.wav": {
+  "текст": "на площади не души.",
+  "исход": "готово",
+  "расшифровка_с": 2.74,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__05_narrator_iz_vypuska.wav": {
+  "текст": "Открытые двери, лавок и кабаков глядят на свет божий уныло как голодные пасти. Около них нет даже нищих.",
+  "исход": "готово",
+  "расшифровка_с": 4.12,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__06_hryukin_iz_vypuska.wav": {
+  "текст": "Так ты кусаться, окаянная!",
+  "исход": "готово",
+  "расшифровка_с": 2.9,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__07_narrator_iz_vypuska.wav": {
+  "текст": "слышит вдруг Ачумелов.",
+  "исход": "готово",
+  "расшифровка_с": 2.74,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__08_hryukin_iz_vypuska.wav": {
+  "текст": "Ребята не пущай её",
+  "исход": "готово",
+  "расшифровка_с": 2.95,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__09_hryukin_iz_vypuska.wav": {
+  "текст": "Нынче не вели накусаться.",
+  "исход": "готово",
+  "расшифровка_с": 2.84,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__10_hryukin_iz_vypuska.wav": {
+  "текст": "Держи!",
+  "исход": "готово",
+  "расшифровка_с": 2.66,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__11_hryukin_iz_vypuska.wav": {
+  "текст": "Аааааааааа...",
+  "исход": "готово",
+  "расшифровка_с": 2.91,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__13_narrator_iz_vypuska.wav": {
+  "текст": "Слышен собачий виск.",
+  "исход": "готово",
+  "расшифровка_с": 2.73,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__14_narrator_iz_vypuska.wav": {
+  "текст": "А Чумелов глядит в сторону и видит. Из дровяного склада купца Печугина, прыгая на трех ногах и оглядываясь, бежит собака.",
+  "исход": "готово",
+  "расшифровка_с": 3.95,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__15_narrator_iz_vypuska.wav": {
+  "текст": "За ней гонится человек в сицевой крахмальной рубахе и растёгнутой жилетке.",
+  "исход": "готово",
+  "расшифровка_с": 3.41,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__16_narrator_iz_vypuska.wav": {
+  "текст": "Он бежит за ней и, подавшись туловищем вперед, падает на землю и хватает собаку за задние лапы.",
+  "исход": "готово",
+  "расшифровка_с": 3.64,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__19_narrator_iz_vypuska.wav": {
+  "текст": "Слышен вторично собачий виск и крик. Не пущай.",
+  "исход": "готово",
+  "расшифровка_с": 3.12,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__21_narrator_iz_vypuska.wav": {
+  "текст": "И славок высовываются сонные физиономии и скоро около дровяного склада, словно из земли выращи, собирается толпа.",
+  "исход": "готово",
+  "расшифровка_с": 3.89,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__00_eldyrin_iz_vypuska.wav": {
+  "текст": "Никак беспорядок ваше благородие.",
+  "исход": "готово",
+  "расшифровка_с": 2.97,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__01_narrator_iz_vypuska.wav": {
+  "текст": "говорит городовой.",
+  "исход": "готово",
+  "расшифровка_с": 2.67,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__03_narrator_iz_vypuska.wav": {
+  "текст": "А Чумелов делает полуоборот налево и шагает к сборищу.",
+  "исход": "готово",
+  "расшифровка_с": 3.34,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__05_narrator_iz_vypuska.wav": {
+  "текст": "Около самых ворот склада, видит он, стоит вошеписанный человек в растёгнутой жилетке и, подняв вверх правую руку, показывает толпе окровавленный палец.",
+  "исход": "готово",
+  "расшифровка_с": 4.53,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__06_narrator_iz_vypuska.wav": {
+  "текст": "На полупьяном лице его как бы написано. Ужо я сорву с тебя шельма.",
+  "исход": "готово",
+  "расшифровка_с": 3.27,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__07_narrator_iz_vypuska.wav": {
+  "текст": "Да и самый палец имеет вид знамения победы.",
+  "исход": "готово",
+  "расшифровка_с": 2.93,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__08_narrator_iz_vypuska.wav": {
+  "текст": "В этом человеке Ачумелов узнает золотых дел мастера Хрюкина.",
+  "исход": "готово",
+  "расшифровка_с": 3.37,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__09_narrator_iz_vypuska.wav": {
+  "текст": "В центре толпы, растопырь, впередние ноги и дрожа всем телом сидит на земле сам виновник скандала. Белый борзойщий ног с острой мордой и желтым пикном на спине.",
+  "исход": "готово",
+  "расшифровка_с": 4.5,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__10_narrator_iz_vypuska.wav": {
+  "текст": "в слезящихся глазах его выражения, тоски и ужаса.",
+  "исход": "готово",
+  "расшифровка_с": 3.2,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__00_ochumelov_iz_vypuska.wav": {
+  "текст": "По какому это случаю тут?",
+  "исход": "готово",
+  "расшифровка_с": 2.78,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__01_narrator_iz_vypuska.wav": {
+  "текст": "спрашивает Ачумелов, врезываясь в толпу.",
+  "исход": "готово",
+  "расшифровка_с": 3.09,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__02_ochumelov_iz_vypuska.wav": {
+  "текст": "Почему тут?",
+  "исход": "готово",
+  "расшифровка_с": 2.72,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__03_ochumelov_iz_vypuska.wav": {
+  "текст": "Это ты зачем палец?",
+  "исход": "готово",
+  "расшифровка_с": 2.84,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__04_ochumelov_iz_vypuska.wav": {
+  "текст": "то кричал.",
+  "исход": "готово",
+  "расшифровка_с": 2.77,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__05_hryukin_iz_vypuska.wav": {
+  "текст": "Иду я ваше благородие, никого не трогаю.",
+  "исход": "готово",
+  "расшифровка_с": 3.04,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__07_narrator_iz_vypuska.wav": {
+  "текст": "Начинает Хрюкин кашля в кулак.",
+  "исход": "готово",
+  "расшифровка_с": 3.27,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__09_hryukin_iz_vypuska.wav": {
+  "текст": "Насчет дров с Митри-Митричем, и вдруг это подлое не с того, ни с чего запалится.",
+  "исход": "готово",
+  "расшифровка_с": 3.57,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__10_hryukin_iz_vypuska.wav": {
+  "текст": "Вы меня извините, я человек, который работающий.",
+  "исход": "готово",
+  "расшифровка_с": 3.23,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__11_hryukin_iz_vypuska.wav": {
+  "текст": "Работа у меня мелкая.",
+  "исход": "готово",
+  "расшифровка_с": 2.82,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__12_hryukin_iz_vypuska.wav": {
+  "текст": "Кущай мне заплатят, потому я этим пальцем может неделю непошевельну.",
+  "исход": "готово",
+  "расшифровка_с": 3.34,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__13_hryukin_iz_vypuska.wav": {
+  "текст": "Этого в вашей благородии и в законе нет, чтобы оттворить ирпеть.",
+  "исход": "готово",
+  "расшифровка_с": 3.33,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__14_hryukin_iz_vypuska.wav": {
+  "текст": "Если каждый будет кусаться, то лучше и не жить на свете.",
+  "исход": "готово",
+  "расшифровка_с": 3.27,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__17_ochumelov_iz_vypuska.wav": {
+  "текст": "Хорошо.",
+  "исход": "готово",
+  "расшифровка_с": 2.72,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__18_narrator_iz_vypuska.wav": {
+  "текст": "Говорит о чумилов строго, кашля и шевеля бровями.",
+  "исход": "готово",
+  "расшифровка_с": 3.38,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__19_ochumelov_iz_vypuska.wav": {
+  "текст": "Хорошо. Чья собака?",
+  "исход": "готово",
+  "расшифровка_с": 3.0,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__20_ochumelov_iz_vypuska.wav": {
+  "текст": "Я этого так не оставлю. Я покажу вам, как собак распускать.",
+  "исход": "готово",
+  "расшифровка_с": 3.35,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__21_ochumelov_iz_vypuska.wav": {
+  "текст": "пора обратить внимание на подобных господ, не желающих подчиняться постановлением.",
+  "исход": "готово",
+  "расшифровка_с": 3.46,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__22_ochumelov_iz_vypuska.wav": {
+  "текст": "как оштрафуют его мерзаса. Так он узнает у меня, что значит собак и прочий бродячий скот.",
+  "исход": "готово",
+  "расшифровка_с": 3.63,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__23_ochumelov_iz_vypuska.wav": {
+  "текст": "Я ему покажу кузьки ну мать",
+  "исход": "готово",
+  "расшифровка_с": 3.08,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__24_ochumelov_iz_vypuska.wav": {
+  "текст": "Елдырин.",
+  "исход": "готово",
+  "расшифровка_с": 2.88,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__25_narrator_iz_vypuska.wav": {
+  "текст": "Обращается надзиратель к городовому.",
+  "исход": "готово",
+  "расшифровка_с": 2.91,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__26_ochumelov_iz_vypuska.wav": {
+  "текст": "Узначи это собака и составляй протокол.",
+  "исход": "готово",
+  "расшифровка_с": 3.02,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__27_ochumelov_iz_vypuska.wav": {
+  "текст": "А собаку истребить надо. Немедленно.",
+  "исход": "готово",
+  "расшифровка_с": 3.09,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__28_ochumelov_iz_vypuska.wav": {
+  "текст": "Она, наверное, бешеная.",
+  "исход": "готово",
+  "расшифровка_с": 2.91,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__30_ochumelov_iz_vypuska.wav": {
+  "текст": "чья эта собака спрашиваю",
+  "исход": "готово",
+  "расшифровка_с": 2.91,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__31_tolpa_iz_vypuska.wav": {
+  "текст": "Это, кажись, генерала Жегалова.",
+  "исход": "готово",
+  "расшифровка_с": 3.06,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__32_narrator_iz_vypuska.wav": {
+  "текст": "кричит кто-то из толпы.",
+  "исход": "готово",
+  "расшифровка_с": 3.04,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__33_ochumelov_iz_vypuska.wav": {
+  "текст": "генерала Жигалова",
+  "исход": "готово",
+  "расшифровка_с": 2.99,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__35_ochumelov_iz_vypuska.wav": {
+  "текст": "Сними-ка Ил-Гырин с меня пальто.",
+  "исход": "готово",
+  "расшифровка_с": 3.19,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__36_ochumelov_iz_vypuska.wav": {
+  "текст": "ужас как жарко.",
+  "исход": "готово",
+  "расшифровка_с": 2.87,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__37_ochumelov_iz_vypuska.wav": {
+  "текст": "Должно полагать, перед дождем.",
+  "исход": "готово",
+  "расшифровка_с": 3.12,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__38_ochumelov_iz_vypuska.wav": {
+  "текст": "Одного только я не понимаю, как она могла тебя укусить.",
+  "исход": "готово",
+  "расшифровка_с": 3.15,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__39_narrator_iz_vypuska.wav": {
+  "текст": "Обращается Ачумелов к Хрюкину.",
+  "исход": "готово",
+  "расшифровка_с": 3.09,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__40_ochumelov_iz_vypuska.wav": {
+  "текст": "Нежта надо станет до пальца.",
+  "исход": "готово",
+  "расшифровка_с": 2.94,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__41_ochumelov_iz_vypuska.wav": {
+  "текст": "Она маленькая, а ты ведь вон какую здравилу.",
+  "исход": "готово",
+  "расшифровка_с": 3.06,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__42_ochumelov_iz_vypuska.wav": {
+  "текст": "Ты должен быть расковырял палец гвоздиком, а потом и пришла в твою голову идея, что взорвать.",
+  "исход": "готово",
+  "расшифровка_с": 3.67,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__43_ochumelov_iz_vypuska.wav": {
+  "текст": "и ведь известный народ.",
+  "исход": "готово",
+  "расшифровка_с": 2.79,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__44_ochumelov_iz_vypuska.wav": {
+  "текст": "Зная вас, чертей.",
+  "исход": "готово",
+  "расшифровка_с": 2.88,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/master/audiokniga_02_effekty.wav": {
+  "текст": "Через базарную площадь идёт полицейский надзиратель Ачумелов в новой шинели с узелком в руке. За ним шагает рыжий городовой с решетом, до верху наполненным конфискованным крыжовником. Кругом тишина. На площади не души. Открытые двери, лавок и кабаков глядят на свет Божий Уныла, как голодные пасти. Около них нет даже нищих. Так ты кусаться, окаянная. Слышит вдруг Ачумелов. Ребята, не пущай её. Нынче не вели на кусаться. Держи. Слышан собачий виск. Ачумелов глядит в сторону и видит. Из дровяного склада купца Печугина, прыгая на трёх ногах и оглядываясь, бежит собака. За ней гонится человек в сицевой крахмальной рубахе и растёгнутой жилетке. Он бежит за ней и, подавшись туловищем вперёд, падает на землю и хватает собаку за задние лапы. Слышан вторично собачий виск и крик. Не пущай. Из лавок высовываются сонные физиономии и скоро около дровяного склада, словно из земли выросшие, собирается толпа. Никак беспорядок ваше благородие. Говорит городовой. Ачумелов делает полуоборот налево и шагает к сборищу. Около самых ворот склада, видит он, стоит вышеписанный человек в растёгнутой жилетке и, подняв вверх правую руку, показывает толпе окровавленный палец. На полупьяном лице его, как бы написано. Ужо я сорву с тебя, шельма. Да и самый палец имеет вид знамения победы. В этом человеке Ачумелов говорит о чём-то. В центре толпы, растопырив передние ноги и дрожав всем телом, сидит на земле сам виновник скандала. Белый борзойщий ног с острой мордой и желтым пятном на спине. Слезящихся глазах его выражения, тоски и ужаса. По какому это случаю тут? Спрашивает Ачумелов, врезываясь в толпу. Почему тут? Это ты зачем палец? Ты кричал? Иду я ваше благородие, никого не трогаю. Начинает Хрюкин, кашля в кулак. И вот он, как бы, встал. И вот он, как бы, встал. И вот он, как бы, встал. И вот он, как бы, встал. И вот он, как бы, встал. Начинает Хрюкин, кашля в кулак. Насчет дров с метри-метричем, и вдруг это подлое ни с того, ни с чего за палец. Вы меня извините, я человек, который работающий. Работа у меня мелкая. Пущай мне заплатят, потому я этим пальцем, может, неделю не пошевельну. Этого ваше благородие и в законе нет, чтобы оттворить и рпеть. Если каждый будет кусаться, то лучше и не жить на свете. Хорошо. Говорит, очумело, строго, кашля и шевеля бровями. Хорошо. Че собака? Я этого так не оставлю. Я покажу вам, как собак распускать. Пора обратить внимание на подобных господ, нежелающих подчиняться постановлением. Как оштрафуют его мерзавца? Так он узнает у меня, что значит собака и прочий бродячий скот. Я ему покажу куськину мать. Елдырин. Обращается надзиратель к городовому. Узнай, чей это собака и составляй протокол. А собаку истребить надо. Немедленно. Она, наверное, бешеная. Чей это собака? Спрашиваю. Это, кажись, генерала Жегалова. Кричит кто-то из толпы. Генерала Жегалова. Сними-ка, Елдырин, с меня пальто. Ужас как жарко. Должна полагать перед дождем. Одного только я не понимаю, как она могла тебя укусить. Обращается Ачумелов к Хрюкину. Нежта она достанет до пальца. Она маленькая. А ты ведь вон какую здоровила. Ты должна быть, расковарял палец с гвоздиком, а потом и пришла в твою голову идея, что взорвать. Ты ведь известный народ. Знаю вас, чертей. Редактор субтитров Н.Закомолдина Корректор А.Егорова",
+  "исход": "готово",
+  "расшифровка_с": 105.7,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "_sha": {
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__01_narrator_iz_vypuska.wav": "e98d5450bcc063cee2b06f730d680c3dbd3d33f7192b85240ef4f41bf20ff571",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__02_narrator_iz_vypuska.wav": "90906271f5dd9562708f6c36fb42809bad05bab4f31681b5003b50662371cd81",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__03_narrator_iz_vypuska.wav": "7fd4b267a501cbbe9d1fe5669ac46d171ce60b53049192305a91f03122992190",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__04_narrator_iz_vypuska.wav": "8589062b0c035a27b0b6df36e46034cce2677505d6ebd84b71b1146cd57f406a",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__05_narrator_iz_vypuska.wav": "119617ac5531a51781b99d3fd448ede80a9a71d0d38b75094cbef15788274421",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__06_hryukin_iz_vypuska.wav": "ed9ea33c2da8a0d7545a292cf10c309ce2d19101fa7dfb4c956a6dcdb01dd362",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__07_narrator_iz_vypuska.wav": "184f49a19269d0aa01fa467630f41539cc1b7a30175c559f5bdad06cab6d28c7",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__08_hryukin_iz_vypuska.wav": "25645d481f892faa8b97a03a65ef506836b5fb43fdaa41950d2c792fc8169923",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__09_hryukin_iz_vypuska.wav": "8845665751a04091054bb0d6ec9820d4fd7de10f86bd0c2a0abfa9a22ac15075",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__10_hryukin_iz_vypuska.wav": "37b59f538cfb58f6cee050db3fbd606dbbad5927b9ced79ce7663d0f0eedfff4",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__11_hryukin_iz_vypuska.wav": "9aaf70655ce795fc3e5b1646ceac3b6a782dc3b037d527032c001ce08cde34ff",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__13_narrator_iz_vypuska.wav": "aac133eb9da2f7f858467bd82629a6531f9af1c4b73ca529f06b48fd4d10000f",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__14_narrator_iz_vypuska.wav": "09b82dd0615c64935d6584bb5325ddd5818a22dfdb6a38b383c4a924e0d185e8",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__15_narrator_iz_vypuska.wav": "95b1f9e784d2589fc21d31c9a609a4a7279aaf47c64623670a60164f70885296",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__16_narrator_iz_vypuska.wav": "9cc500266d88e11a1fc500f201d44e8b46afa490ef381d99451038f5753991c7",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__19_narrator_iz_vypuska.wav": "72e7875b3988697a73cd56f5114c2f5283e169576a6fc5306375076b369fc067",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__21_narrator_iz_vypuska.wav": "72d13573b76b4f09d7440c2fee0fb68ee82549ca85e4151670936b824bb1e324",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__00_eldyrin_iz_vypuska.wav": "b0dcbba37a7aa2b4b784cee1820555d16493da0517dc2d246ecb00a7161e1801",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__01_narrator_iz_vypuska.wav": "291e7965774e015a596d9f299642448c67ed16e661c7a8732f50accf5211f986",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__03_narrator_iz_vypuska.wav": "bebbc1a494421a00eea3b6c28c5af348239db4fa3aa05817d56ece9d85907b7d",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__05_narrator_iz_vypuska.wav": "86b6be7cf24ca0d3f010be158b7875705ecfef41cee1e8f8747f64cbc71495b9",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__06_narrator_iz_vypuska.wav": "6cd842f0e3c9efc26cc222ee82e0c106582e425441b3d2c2f40438aac2d5082e",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__07_narrator_iz_vypuska.wav": "f8ac21ca3e11cbd10d7564b667995d6bb0c77e80e21c5e8f91da79ed8fa5b55f",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__08_narrator_iz_vypuska.wav": "aeb68fbd198fdc9b637a4c354f97aa851adc2cdf1604f42df2ef36dfa900e42f",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__09_narrator_iz_vypuska.wav": "300b74038ee76e95d77a75380e33e858f17ab1214d42ff86364128d06b5db272",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_02_tolpa__10_narrator_iz_vypuska.wav": "df36cf888aceff759670eaa542f6aef2abcf32e9677ecbb7200da9581b57c2f4",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__00_ochumelov_iz_vypuska.wav": "8b81facf3f8a22eb38095e6acb25c44a98bf1ab8ad994d9a154a234019a5e582",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__01_narrator_iz_vypuska.wav": "e48fc21c77b06ebcf240f9f3eaf4411521727dc4c191de2215b6f2f4e182ad0d",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__02_ochumelov_iz_vypuska.wav": "3b17afc6e7720567e2583258fae156f96cbc058bc1e52257668f8ceb8032f517",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__03_ochumelov_iz_vypuska.wav": "50105850ba20a8dc0d7df85bb2fb98957695815dca4a562d10ec6e0b0fb52d0c",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__04_ochumelov_iz_vypuska.wav": "23f01d7d3daa3db46fc355a91e8c8815aec059a71490704c690ddf391026bb17",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__05_hryukin_iz_vypuska.wav": "5aa2ad99502b3ae8de786fb674227010e57d9cdbdfcdeb0941ec9b1abfa91e9e",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__07_narrator_iz_vypuska.wav": "f49566ae138e7664aa2799b1e26b356b52968be70b51a203f9b55a30207ac905",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__09_hryukin_iz_vypuska.wav": "c6cea9b61e50720a1437106b232483eb4ebd98658694f44d265952b4883f0c76",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__10_hryukin_iz_vypuska.wav": "2b71e7cea7db30f0f5fa08a28c81bf712cbe2de414ac09ecd43e8cd0196d7292",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__11_hryukin_iz_vypuska.wav": "62a5dfaade97010ba03d619938b64eda809968e69b1375b11770061a56667c9d",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__12_hryukin_iz_vypuska.wav": "94d565aae7c5791ef262628aece7cf96173b95664e160ca4b3dccaa60e006ff9",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__13_hryukin_iz_vypuska.wav": "6c061cd8cd316b8219b12da2c996c83384315c8a77943927c2d1d30cde7f2a7c",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__14_hryukin_iz_vypuska.wav": "e00bff2b61d7d819e28060c861c355f34586216d6976a77e8a122eca2c017a26",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__17_ochumelov_iz_vypuska.wav": "54ec3cc820bb1eaa1e5463c9f444091ddbd89d1e855f6e4d3425c87478bca290",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__18_narrator_iz_vypuska.wav": "30b3bbd76346c04cdd8a91f92627eafb6d4f56efc6a7c936fa57e6b8b69c6ff0",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__19_ochumelov_iz_vypuska.wav": "7fb918eb61449adebb46a0dd97d3926e45d0874142cd56d11525f02309ce96a0",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__20_ochumelov_iz_vypuska.wav": "d08b6cc2117293a221f33d15af5b02865ce14d22b85154cdb27ab26889224795",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__21_ochumelov_iz_vypuska.wav": "c6dd48dafc096068bd3771087509959c317b26148a1897943d667bfee8721acb",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__22_ochumelov_iz_vypuska.wav": "2a7755cd7e86f4967e92bde5676d897724c13bd46ab453e875e68a66434cd3f8",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__23_ochumelov_iz_vypuska.wav": "08ea5440e3273f83f79b55f69c5ac920d41f44be4dabb038f24f4cdba771dbab",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__24_ochumelov_iz_vypuska.wav": "f2cb8b85db7b0f2f731170ce7fd9de44f27a4fc261fad95052dd0f1058d6ff3e",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__25_narrator_iz_vypuska.wav": "175bc79981b65916c37a5eb6349dad6b1909dd387c12c4cb0803a04aebc390a8",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__26_ochumelov_iz_vypuska.wav": "581514431135cab8a01549d2980e8af878ea54d6a97c75995bea5adf08323792",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__27_ochumelov_iz_vypuska.wav": "aca335d9f9c363ad75bb68b8209dff271d89fc3e41a1529aa433efda08aadabe",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__28_ochumelov_iz_vypuska.wav": "8e59b0bedb808f6f591792da48705d9279b583ca1a97a541d809065537a9d3a1",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__30_ochumelov_iz_vypuska.wav": "1c90cfe2c5c21624e592a86f1319b4b60cda18f12882ff7b09dcc35bc717f5f1",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__31_tolpa_iz_vypuska.wav": "c052e5f6461b8b75c6b9bb242a2151691fcecb393283aab00476b3700b4304d5",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__32_narrator_iz_vypuska.wav": "a0b7b9b4c889b713334a97fb267bcdf94c46421ceb94a1dc9043f5621bb82c6a",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__33_ochumelov_iz_vypuska.wav": "c89b3fbc8c483a86526239deacebc2b15a00cd11cd5d0cc18506314329c42d21",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__35_ochumelov_iz_vypuska.wav": "0c508638f891a659f94cf9eeb46c98459d371d1baf4aa9252726a5709d3b81e6",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__36_ochumelov_iz_vypuska.wav": "46c6fc452e11506a3c0ebed020955daf07776176fc73f42a7a3072758011fa29",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__37_ochumelov_iz_vypuska.wav": "c868a9e67c42a27693996ad1ba8b5839c3840ec6bc35a53c106ba1d84192a27a",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__38_ochumelov_iz_vypuska.wav": "bfac8143be18155b7460fde1c318cd03458be58ac4a84704fa2bfb007e152cef",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__39_narrator_iz_vypuska.wav": "a4bb5abec6f5d6b28c67c7102c2c5c3c45d154081d0766ff84ed0014c7478f3c",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__40_ochumelov_iz_vypuska.wav": "b12b2ec34234917f06b749da0b98b605b52bcb297d1732c0cca89761a6ec07e3",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__41_ochumelov_iz_vypuska.wav": "7e8113994a765f28dd96afaa3efa4a62ef75b58b3d99d2ed38e0ba72179b28a1",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__42_ochumelov_iz_vypuska.wav": "a3aa69279ca5aac847108c7474f1148079f8f4a0d238c236e7080c3d0390a749",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__43_ochumelov_iz_vypuska.wav": "6de679c96d1b2b19a806f894f3a414bc2b647e3db037e3e33ff784435110f999",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/klipy/scene_03_dopros__44_ochumelov_iz_vypuska.wav": "9bfae82380e26d6081ec63968fd57484d2be5e3ad90c6e409e746fb6a9073c85",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/audiokniga_s_effektami/master/audiokniga_02_effekty.wav": "9b7a918658ba3537cff9481907a8eaa669a60f75abec1a53c44477ad743415a6"
+ },
+ "_клипы": {
+  "scene_01_bazarnaya_ploshchad__01_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__01_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__02_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__02_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__03_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__03_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__04_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__04_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__05_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__05_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__06_hryukin": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__06_hryukin_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__07_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__07_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__08_hryukin": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__08_hryukin_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__09_hryukin": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__09_hryukin_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__10_hryukin": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__10_hryukin_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__11_hryukin": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__11_hryukin_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__13_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__13_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__14_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__14_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__15_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__15_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__16_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__16_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__19_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__19_narrator_iz_vypuska.wav",
+  "scene_01_bazarnaya_ploshchad__21_narrator": "out/audiokniga_s_effektami/klipy/scene_01_bazarnaya_ploshchad__21_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__00_eldyrin": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__00_eldyrin_iz_vypuska.wav",
+  "scene_02_tolpa__01_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__01_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__03_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__03_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__05_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__05_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__06_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__06_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__07_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__07_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__08_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__08_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__09_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__09_narrator_iz_vypuska.wav",
+  "scene_02_tolpa__10_narrator": "out/audiokniga_s_effektami/klipy/scene_02_tolpa__10_narrator_iz_vypuska.wav",
+  "scene_03_dopros__00_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__00_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__01_narrator": "out/audiokniga_s_effektami/klipy/scene_03_dopros__01_narrator_iz_vypuska.wav",
+  "scene_03_dopros__02_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__02_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__03_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__03_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__04_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__04_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__05_hryukin": "out/audiokniga_s_effektami/klipy/scene_03_dopros__05_hryukin_iz_vypuska.wav",
+  "scene_03_dopros__07_narrator": "out/audiokniga_s_effektami/klipy/scene_03_dopros__07_narrator_iz_vypuska.wav",
+  "scene_03_dopros__09_hryukin": "out/audiokniga_s_effektami/klipy/scene_03_dopros__09_hryukin_iz_vypuska.wav",
+  "scene_03_dopros__10_hryukin": "out/audiokniga_s_effektami/klipy/scene_03_dopros__10_hryukin_iz_vypuska.wav",
+  "scene_03_dopros__11_hryukin": "out/audiokniga_s_effektami/klipy/scene_03_dopros__11_hryukin_iz_vypuska.wav",
+  "scene_03_dopros__12_hryukin": "out/audiokniga_s_effektami/klipy/scene_03_dopros__12_hryukin_iz_vypuska.wav",
+  "scene_03_dopros__13_hryukin": "out/audiokniga_s_effektami/klipy/scene_03_dopros__13_hryukin_iz_vypuska.wav",
+  "scene_03_dopros__14_hryukin": "out/audiokniga_s_effektami/klipy/scene_03_dopros__14_hryukin_iz_vypuska.wav",
+  "scene_03_dopros__17_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__17_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__18_narrator": "out/audiokniga_s_effektami/klipy/scene_03_dopros__18_narrator_iz_vypuska.wav",
+  "scene_03_dopros__19_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__19_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__20_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__20_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__21_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__21_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__22_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__22_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__23_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__23_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__24_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__24_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__25_narrator": "out/audiokniga_s_effektami/klipy/scene_03_dopros__25_narrator_iz_vypuska.wav",
+  "scene_03_dopros__26_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__26_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__27_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__27_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__28_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__28_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__30_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__30_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__31_tolpa": "out/audiokniga_s_effektami/klipy/scene_03_dopros__31_tolpa_iz_vypuska.wav",
+  "scene_03_dopros__32_narrator": "out/audiokniga_s_effektami/klipy/scene_03_dopros__32_narrator_iz_vypuska.wav",
+  "scene_03_dopros__33_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__33_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__35_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__35_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__36_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__36_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__37_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__37_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__38_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__38_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__39_narrator": "out/audiokniga_s_effektami/klipy/scene_03_dopros__39_narrator_iz_vypuska.wav",
+  "scene_03_dopros__40_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__40_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__41_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__41_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__42_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__42_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__43_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__43_ochumelov_iz_vypuska.wav",
+  "scene_03_dopros__44_ochumelov": "out/audiokniga_s_effektami/klipy/scene_03_dopros__44_ochumelov_iz_vypuska.wav"
+ },
+ "_целиком": "out/audiokniga_s_effektami/master/audiokniga_02_effekty.wav",
+ "_перерасшифровано_в_этот_прогон": 66,
+ "_взято_из_кеша": 0
+}

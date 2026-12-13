@@ -128,6 +128,25 @@ ROD_LISHNEE = 'ПОЛЕ НАЗВАНО ДЛЯ ЧАСТИ, КОТОРОЙ НЕТ'
 ROD_NEVYVODIM = 'ОЖИДАЕМЫЙ СОСТАВ НЕВЫВОДИМ (НЕТ `parts`)'
 
 
+# --- изъятия из ожидания по частям ---------------------------------------------------------
+# Семейство, у которого ЖИВОЙ источник лежит не в паспорте. Механическое ожидание «частей N,
+# значит и полей N» для такого семейства требует ЗАВЕСТИ КОПИЮ живого источника в паспорт — то
+# есть установить ровно ту неисправность, которую этот сторож и ловит: копия числа устаревает,
+# а паспорт продолжает её утверждать (замерено 13.12.2026: `length_words` отставал на 2 042
+# слова два круга правок). Поэтому ожидание снимается, и снимается ПОИМЁННО, с причиной.
+#
+# ИЗЪЯТИЕ ПЕЧАТАЕТСЯ В ВЫВОДЕ, а не только живёт здесь. Изъятие, видимое лишь в исходнике
+# сторожа, — зеркало дефекта, который стоил этому кругу 16 ложных попаданий: объявление,
+# сделанное в паспорте и невидимое сторожу, объявлением не является. Обратное верно так же.
+IZYATIYA_IZ_OZHIDANIYA = {
+    'strict_in_bloki_chasti_{N}': (
+        'живой поимённый список взятых блоков по ВСЕМ частям лежит в strict-in-manifest.yaml, '
+        'который читает программа счёта доли; копия его в паспорте задрейфовала бы так же, как '
+        'дрейфовал length_words. Поле части 1 оставлено записью СОБЫТИЯ (расщепление §1.4), '
+        'а не образцом для остальных'),
+}
+
+
 # --- фронтматтер --------------------------------------------------------------------------
 def razobrat_frontmatter(text):
     """Поля фронтматтера в порядке объявления, либо None, если фронтматтера нет.
@@ -215,7 +234,8 @@ def sverit_sostav(polya):
         shablon, nmr = r
         semeystva.setdefault(shablon, {})[nmr] = imya
     sostav = {'semeystva': {k: dict(sorted(v.items())) for k, v in sorted(semeystva.items())},
-              'parts': None, 'ozhidalos': 0, 'nashlos': 0, 'prichina': None}
+              'parts': None, 'ozhidalos': 0, 'nashlos': 0, 'prichina': None,
+              'izyatye': {}}
     rash = []
 
     if not semeystva:
@@ -240,9 +260,20 @@ def sverit_sostav(polya):
 
     n = nd[0]
     sostav['parts'] = n
-    sostav['ozhidalos'] = n * len(semeystva)
+    # Изъятые семейства в ожидание НЕ входят — ни числом, ни перечнем имён. Считать их в
+    # «ожидалось» и тут же не требовать значило бы печатать недостачу, которой нет.
+    izyatye = {sh: IZYATIYA_IZ_OZHIDANIYA[sh] for sh in sostav['semeystva']
+               if sh in IZYATIYA_IZ_OZHIDANIYA}
+    sostav['izyatye'] = izyatye
+    sostav['ozhidalos'] = n * (len(semeystva) - len(izyatye))
     for shablon, nayden in sostav['semeystva'].items():
-        for i in range(1, n + 1):
+        # Изъятие снимает ТОЛЬКО ожидание «частей N — значит и полей N». Проверка «поле
+        # названо для части, которой нет» остаётся: объявить `…chasti_9` при пяти частях
+        # неверно независимо от того, откуда берётся живой список. Поймано собственным
+        # самотестом этого сторожа — первая правка изымала и её тоже.
+        # Изъятое семейство не идёт НИ в «ожидалось», НИ в «нашлось»: иначе второе число
+        # надувается тем, чего никто не требовал. Оно печатается отдельной строкой с причиной.
+        for i in ([] if shablon in izyatye else range(1, n + 1)):
             if i in nayden:
                 sostav['nashlos'] += 1
                 continue
@@ -496,10 +527,20 @@ def napechatat(o):
         print(f'ОЖИДАЕМЫЙ СОСТАВ ПОЛЕЙ ПО ЧАСТЯМ (выведен из `parts: {s["parts"]}`):   '
               f'ОЖИДАЛОСЬ: {s["ozhidalos"]}   НАШЛОСЬ: {s["nashlos"]}   '
               f'НЕ ХВАТАЕТ: {s["ozhidalos"] - s["nashlos"]}')
+    for shablon, prichina in s.get('izyatye', {}).items():
+        print(f'  ИЗЪЯТО ИЗ ОЖИДАНИЯ: {shablon}')
+        print(f'      почему: {prichina}')
+        print('      это НЕ пробел и НЕ чистота: ожидание снято поимённо, живой источник '
+              'назван выше')
     for shablon, nayden in s['semeystva'].items():
         est = ', '.join(str(i) for i in sorted(nayden)) or 'ни одной'
         net = ''
-        if s['parts']:
+        if shablon in s.get('izyatye', {}):
+            # У изъятого семейства «НЕТ частей: 2, 3, 4, 5» читалось бы пробелом — строкой
+            # ниже того места, где сказано, что это не пробел. Вывод, противоречащий сам
+            # себе, хуже краткого: читатель верит той половине, которая пугает.
+            net = '   остальные части НЕ ожидаются (см. изъятие выше)'
+        elif s['parts']:
             propushcheno = [str(i) for i in range(1, s['parts'] + 1) if i not in nayden]
             net = (f'   НЕТ частей: {", ".join(propushcheno)}' if propushcheno
                    else '   пропусков нет')
@@ -667,19 +708,21 @@ def _sluchai():
 
         # --- ожидаемый состав полей по частям (замер 2026-12-12: сторож молчал про то,
         # чего во фронтматтере НЕТ) ---------------------------------------------------------
+        # Механизм ожидания проверяется НЕ изъятым семейством: иначе изъятие
+        # strict_in_bloki_* унесло бы покрытие самого механизма вместе с собой.
         ('СОСТАВ: parts 5, а полей семейства 4 — недостающее названо ПО ИМЕНИ',
          {'parts': 5,
-          'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_2': [DOSL],
-          'strict_in_bloki_chasti_3': [DOSL], 'strict_in_bloki_chasti_4': [DOSL]},
+          'terminy_chasti_1_vne_zamka': [DOSL], 'terminy_chasti_2_vne_zamka': [DOSL],
+          'terminy_chasti_3_vne_zamka': [DOSL], 'terminy_chasti_4_vne_zamka': [DOSL]},
          ZAG_MARCO, PYAT_FAYLOV, None, None, None,
-         {'r': 1, 'rod': ROD_NET_POLYA, 'netu': ['strict_in_bloki_chasti_5'],
+         {'r': 1, 'rod': ROD_NET_POLYA, 'netu': ['terminy_chasti_5_vne_zamka'],
           'sostav': (5, 4)}),
 
         ('СОСТАВ: parts 5 и полей семейства 5 — по этой проверке чисто',
          {'parts': 5,
-          'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_2': [DOSL],
-          'strict_in_bloki_chasti_3': [DOSL], 'strict_in_bloki_chasti_4': [DOSL],
-          'strict_in_bloki_chasti_5': [DOSL]},
+          'terminy_chasti_1_vne_zamka': [DOSL], 'terminy_chasti_2_vne_zamka': [DOSL],
+          'terminy_chasti_3_vne_zamka': [DOSL], 'terminy_chasti_4_vne_zamka': [DOSL],
+          'terminy_chasti_5_vne_zamka': [DOSL]},
          ZAG_MARCO, PYAT_FAYLOV, None, None, None,
          {'r': 0, 'netu': [], 'sostav': (5, 5)}),
 
@@ -690,9 +733,9 @@ def _sluchai():
 
         ('СОСТАВ: parts 3, а полей семейства 5 — поля частей, которых нет',
          {'parts': 3,
-          'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_2': [DOSL],
-          'strict_in_bloki_chasti_3': [DOSL], 'strict_in_bloki_chasti_4': [DOSL],
-          'strict_in_bloki_chasti_5': [DOSL]},
+          'terminy_chasti_1_vne_zamka': [DOSL], 'terminy_chasti_2_vne_zamka': [DOSL],
+          'terminy_chasti_3_vne_zamka': [DOSL], 'terminy_chasti_4_vne_zamka': [DOSL],
+          'terminy_chasti_5_vne_zamka': [DOSL]},
          ZAG_MARCO, TRI_FAYLA, None, None, None,
          {'r': 2, 'rod': ROD_LISHNEE, 'netu': [], 'sostav': (3, 3)}),
 
@@ -702,11 +745,23 @@ def _sluchai():
           'terminy_chasti_1_vne_zamka': ['скрининг — отбор годного материала до дорогой съёмки',
                                          'сетка · кассета (крио-электронная микроскопия)']},
          ZAG_LEC15, PYAT_FAYLOV, None, None, None,
-         {'r': 8, 'sostav': (10, 2),
-          'netu': ['strict_in_bloki_chasti_2', 'strict_in_bloki_chasti_3',
-                   'strict_in_bloki_chasti_4', 'strict_in_bloki_chasti_5',
-                   'terminy_chasti_2_vne_zamka', 'terminy_chasti_3_vne_zamka',
+         {'r': 4, 'sostav': (5, 1),
+          'netu': ['terminy_chasti_2_vne_zamka', 'terminy_chasti_3_vne_zamka',
                    'terminy_chasti_4_vne_zamka', 'terminy_chasti_5_vne_zamka']}),
+
+        # ИЗЪЯТИЕ, проверяемое прямо. Семейство с живым источником вне паспорта стоит
+        # только про часть 1 — и расхождением это НЕ является: ожидание снято поимённо.
+        ('ИЗЪЯТИЕ: strict_in_bloki_* только про часть 1 при parts 5 — не пробел',
+         {'parts': 5, 'strict_in_bloki_chasti_1': [DOSL]},
+         ZAG_MARCO, PYAT_FAYLOV, None, None, None,
+         {'r': 0, 'netu': [], 'sostav': (0, 0)}),
+
+        # ГРАНИЦА ИЗЪЯТИЯ: от проверки «поле названо для части, которой нет» оно НЕ изымает.
+        # Объявить часть 9 при пяти частях неверно независимо от того, где живой источник.
+        ('ГРАНИЦА ИЗЪЯТИЯ: strict_in_bloki_chasti_9 при parts 5 — всё равно лишнее',
+         {'parts': 5, 'strict_in_bloki_chasti_1': [DOSL], 'strict_in_bloki_chasti_9': [DOSL]},
+         ZAG_MARCO, PYAT_FAYLOV, None, None, None,
+         {'r': 1, 'rod': ROD_LISHNEE, 'netu': [], 'sostav': (0, 0)}),
     ]
 
 

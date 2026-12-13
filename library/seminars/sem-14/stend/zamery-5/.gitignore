@@ -6,20 +6,33 @@ __pycache__/
 *.pyc
 *.log
 
+# маркер одноразовой миграции кэша (Дефекты 4/5/6, 13.12.2026) — служебный, не
+# измеренное число и не скрипт, здесь не нужен другим машинам/клонам
+out/.defekt_4_5_6_migrated
+
 # промежуточный звук по этапам сборки — не для прослушивания, только числа о нём в JSON
 out/f0_golosa/*.wav
 out/layers/*.wav
 out/speech/*.wav
 out/measurements/*.wav
 out/intonatsiya/*.wav
+out/sravnenie_defekt6/*.wav
 
 # Исключения: демонстрационные записи, которые владелец слушает ушами —
 # по образцу zamery-1/.gitignore и zamery-4/.gitignore.
 !out/scene_01_final.wav
 !out/scene_01_final_v1.wav
 !out/scene_01_final_v2.wav
+!out/scene_01_final_v3.wav
 !out/udarenie/*.wav
 !out/sidechain/*.wav
+# Дефекты 4/5/6, третий круг (13.12.2026): пары "как было / как стало" для
+# тона рассказчика (сдвиг pitch снят) и шёпота Ивана (гейн-подмена снята) —
+# демонстрационные записи для прослушивания владельцем, не промежуточный мусор.
+!out/sravnenie_defekt6/narrator_s_sdvigom_tona.wav
+!out/sravnenie_defekt6/narrator_bez_sdviga_tona.wav
+!out/sravnenie_defekt6/ivan_s_shepotom_gromkostyu.wav
+!out/sravnenie_defekt6/ivan_bez_podmeny_shepota.wav
 # Дефект 3, второй круг (13.12.2026): контрольная пересборка сцены БЕЗ ambience
 # (та же цепочка музыка/гейн/sidechain/финал) — демонстрационное доказательство
 # вклада дождя (см. README, stage11_dokazatelstvo_defekta_3), а не промежуточный

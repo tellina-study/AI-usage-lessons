@@ -3,11 +3,11 @@
  "door_offset_sec": 0.5,
  "door_dur_sec_placeholder": 1.0,
  "t_narrator_start_sec": 1.5,
- "narrator_dur_sec": 2.75,
+ "narrator_dur_sec": 2.884,
  "pause_after_sec": 0.8,
- "t_ivan_start_sec": 5.05,
- "ivan_dur_sec": 1.512,
+ "t_ivan_start_sec": 5.184,
+ "ivan_dur_sec": 1.446,
  "footsteps_dur_sec_placeholder": 1.5,
  "footsteps_overlay_position": "start (= t_ivan_start_sec, по полю sfx_overlay.position партитуры)",
- "total_scene_duration_sec": 7.562
+ "total_scene_duration_sec": 7.684
 }

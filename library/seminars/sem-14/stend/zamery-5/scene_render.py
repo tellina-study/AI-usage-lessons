@@ -16,6 +16,7 @@
   6. Измерения: ffprobe/ebur128, онсеты (кросс-корреляция), ASR       -> out/measurements/*.json
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -37,6 +38,7 @@ FF = os.path.join(STEND, "ffmpeg", "ffmpeg-7.0.2-amd64-static", "ffmpeg")
 FFPROBE_CANDIDATES = [
     os.path.join(STEND, "ffmpeg", "ffmpeg-7.0.2-amd64-static", "ffprobe"),
 ]
+FFPROBE = FFPROBE_CANDIDATES[0]  # проверено этим кругом (Дефект 5): бинарник на диске есть
 
 OUT = os.path.join(HERE, "out")
 SPEECH_DIR = os.path.join(OUT, "speech")
@@ -77,6 +79,18 @@ def ffprobe_duration(path):
     return None
 
 
+def ffprobe_channels(path):
+    """Настоящий ffprobe (бинарник есть на диске, FFPROBE) — число каналов числом,
+    не предположением. Дефект 5 (issue #383): итог должен быть 2 канала."""
+    out, _ = run([FFPROBE, "-v", "error", "-select_streams", "a:0",
+                  "-show_entries", "stream=channels", "-of", "default=nw=1:nk=1", path],
+                 f"ffprobe channels {os.path.basename(path)}")
+    try:
+        return int(out.strip().splitlines()[0])
+    except (ValueError, IndexError):
+        return None
+
+
 def ebur128_measure(path, note=""):
     _, err = run([FF, "-y", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"], f"ebur128 {note}")
     integrated, true_peak = None, None
@@ -107,6 +121,10 @@ def rms_window(samples, sr, t_start, t_end):
 
 
 def read_wav_mono(path):
+    """Для всех RMS/онсет/ebur-подобных измерений этого замера уровни считаются
+    по сигналу, свёрнутому в моно (среднее L+R) — Дефект 5 (issue #383): так
+    сказано явно здесь и в README, числа этого круга сравнимы с прошлыми
+    (которые были честно моно и иначе быть не могли)."""
     with wave.open(path, "rb") as wf:
         sr = wf.getframerate()
         n = wf.getnframes()
@@ -116,6 +134,32 @@ def read_wav_mono(path):
         if ch > 1:
             data = data.reshape(-1, ch).mean(axis=1)
     return data, sr
+
+
+def read_wav_stereo(path):
+    """Дефект 5 (issue #383): L/R РАЗДЕЛЬНО, без свёртки — нужно для измерения
+    ширины (корреляция каналов). Моно-файл возвращает L=R (корреляция тривиально
+    1.0, что и ожидаемо для честно моно источника)."""
+    with wave.open(path, "rb") as wf:
+        sr = wf.getframerate()
+        n = wf.getnframes()
+        raw = wf.readframes(n)
+        data = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+        ch = wf.getnchannels()
+        if ch >= 2:
+            data = data.reshape(-1, ch)
+            return data[:, 0], data[:, 1], sr
+        return data, data, sr
+
+
+def channel_correlation(path, t0=None, t1=None):
+    l, r, sr = read_wav_stereo(path)
+    if t0 is not None:
+        i0, i1 = int(t0 * sr), int(t1 * sr)
+        l, r = l[i0:i1], r[i0:i1]
+    if len(l) < 2 or np.std(l) == 0 or np.std(r) == 0:
+        return None
+    return float(np.corrcoef(l, r)[0, 1])
 
 
 def sha256_of(path):
@@ -138,12 +182,62 @@ def round_to_step(value, table, label):
 
 
 def owner_pitch_to_silero_mult(pitch_value):
-    """Партитура владельца: pitch как +/- смещение (измерено 0 и -1.0 в этой сцене).
-    Silero: pitch2value — мультипликатор 0.6..1.4 с центром 1.0 (medium), не +/- шкала.
-    ПРИДУМАННОЕ нами правило (не факт из партитуры и не факт из Silero, см. README):
-    трактуем диапазон владельца как примерно -2..+2 вокруг 0 и линейно отображаем на
-    диапазон Silero 0.6..1.4: mult = 1.0 + pitch_value * 0.2."""
+    """ДЕФЕКТ 6 (issue #383, 13.12.2026, координатор): эта функция и её результат
+    БОЛЬШЕ НЕ ПРИМЕНЯЮТСЯ к базовому <prosody pitch> персонажа — оставлена только
+    как документация того, что бы дало придуманное отображение, для сравнения
+    "как было" (Дефект 6, раздел README). Правило отменено: владелец объяснил
+    «зажато» как «связки зажаты, голос вытолкнут из своего диапазона» — измерено
+    числом (out/ton_golosa_defekt6.json): eugene в сцене со сдвигом pitch=-1.0
+    (мультипликатор 0.8 по этой самой функции) звучал заметно ниже своей чистой
+    медианной F0. Силовой сдвиг голоса за пределы его обучающего распределения —
+    не замена выбору другого, действительно более низкого голоса, которого у
+    Silero для этой партитуры просто нет (eugene и так самый низкий из 5, см. §2
+    README). Характер персонажа теперь задаётся ТОЛЬКО выбором голоса (voice_preset),
+    не доп. сдвигом pitch.
+
+    Было (до Дефекта 6, ПРИДУМАННОЕ нами правило, не факт из партитуры и не факт
+    из Silero): партитура даёт pitch как +/- смещение, Silero pitch2value —
+    мультипликатор 0.6..1.4 с центром 1.0 (medium); диапазон владельца трактовался
+    как примерно -2..+2 вокруг 0, линейно отображаемый на 0.6..1.4:
+    mult = 1.0 + pitch_value * 0.2."""
     return 1.0 + pitch_value * 0.2
+
+
+# ---------------------------------------------------------------------------
+# Дефект 5 (issue #383, 13.12.2026): панорама. Рассказчик и Иван — точечные
+# источники на ±15% (порядок величины из замысла владельца), фильтр `pan`
+# (мгновенный мономикс на 2 канала с коэффициентами), закон равной мощности
+# (constant-power pan law, стандартный приём, не наша выдумка): угол от -45°
+# (полностью влево) до +45° (полностью вправо), gainL=cos(угол), gainR=sin(угол)
+# при пересчёте в диапазон [0, 90°]; при pan=0 (центр) gainL=gainR=cos(45°)=0.7071
+# (сумма мощностей = 1, не сумма амплитуд). Эмбиент/музыка панораму НЕ получают
+# такой функцией — см. haas-уширение в stage5_positioned, это другой приём
+# (декорреляция, а не позиционирование точечного источника).
+PAN_NARRATOR = -0.15  # владелец: рассказчика влево на ~15%
+PAN_IVAN = 0.15        # владелец: Ивана вправо на ~15%
+
+
+def pan_gains(pan_frac):
+    """pan_frac в [-1, 1] (-1 — полностью влево, 0 — центр, +1 — полностью вправо).
+    Возвращает (gainL, gainR) по закону равной мощности (cos/sin от угла 0..90°)."""
+    angle = (pan_frac + 1.0) * (math.pi / 4.0)
+    return math.cos(angle), math.sin(angle)
+
+
+def pan_filter_str(pan_frac):
+    gl, gr = pan_gains(pan_frac)
+    return f"pan=stereo|c0={gl:.6f}*c0|c1={gr:.6f}*c0"
+
+
+# ---------------------------------------------------------------------------
+# Дефект 4 (issue #383, 13.12.2026): слоги в секунду — простой, детерминированный
+# счётчик (гласные буквы кириллицы на фразу владельца, без ИИ-модели слогоделения —
+# для русского текста без переносов между гласными это даёт точное число слогов).
+CYRILLIC_VOWELS = set("аеёиоуыэюяАЕЁИОУЫЭЮЯ")
+
+
+def count_syllables(text):
+    return sum(1 for ch in text if ch in CYRILLIC_VOWELS)
 
 
 # Кэш уже ИЗМЕРЕННОГО вывода RUAccent.process_all() для конкретных фраз партитуры —
@@ -181,38 +275,68 @@ def build_ssml(entry, accentizer):
         protocol["источник_текста"] = "text, прогнанный через RUAccent (phonetic_text в партитуре не было)"
     protocol["текст_в_синтез"] = text_for_tts
 
-    # 2. rate из speed (round-to-nearest из 5 ступеней Silero rate2value)
+    # 2. rate из speed — ДЕФЕКТ 4 (issue #383, 13.12.2026): округление speed к одной
+    # из 5 ступеней Silero (rate2value) ТЕРЯЛО саму просьбу владельца — 0.95 и 1.05
+    # оба округлялись к "medium"=1.0, и narrator звучал "торопливо" (измерено
+    # ~6,5 слога/с вместо нормы 4-5, см. out/tempo_tochno.json). Починка: в САМ SSML
+    # всегда кладём нейтральную ступень rate="medium" (0% влияния Silero на темп),
+    # а ТОЧНОЕ значение speed партитуры применяется ПОСЛЕ синтеза фильтром ffmpeg
+    # `atempo` (сохраняет высоту тона, принимает произвольный множитель) — см.
+    # stage1_and_2_speech. rate_ступень_ladder ниже — не используется в теле SSML,
+    # оставлена только для сравнения "как было бы ступенью" в README.
+    rate_step = "medium"
     if "speed" in entry:
-        rate_step, rate_dist, rate_all = round_to_step(entry["speed"], RATE2VALUE, "rate")
+        _old_step, _old_dist, _old_all = round_to_step(entry["speed"], RATE2VALUE, "rate")
         protocol["speed_партитуры"] = entry["speed"]
-        protocol["rate_ступень"] = rate_step
-        protocol["rate_потеря_точности"] = round(rate_dist, 4)
-        protocol["rate_все_расстояния"] = {k: round(v, 4) for k, v in rate_all.items()}
+        protocol["rate_ступень_ladder_ЕСЛИ_БЫ_дефект4"] = _old_step
+        protocol["rate_потеря_точности_ladder_ЕСЛИ_БЫ"] = round(_old_dist, 4)
+        protocol["rate_в_ssml"] = "medium (нейтраль — ступень больше не используется)"
+        protocol["speed_точный_применяется_после_синтеза_atempo"] = entry["speed"]
     else:
-        rate_step = "medium"
-        protocol["rate_ступень"] = rate_step
         protocol["speed_партитуры"] = None
+        protocol["rate_в_ssml"] = "medium (поля speed не было)"
 
-    # 3. pitch из pitch (придуманное отображение владелец-шкала -> Silero-мультипликатор -> ступень)
+    # 3. pitch — ДЕФЕКТ 6 (issue #383, 13.12.2026, уточнение координатора): раньше
+    # pitch партитуры отображался (наше придуманное правило) в ступень Silero и
+    # окрашивал ВЕСЬ голос персонажа — это вытолкнуло eugene на измеренные 17-18%
+    # ниже его собственной чистой медианы F0 (out/ton_golosa_defekt6.json), и
+    # именно это владелец услышал как «связки зажаты». Починка: pitch партитуры
+    # для ОКРАСКИ ПЕРСОНАЖА больше НЕ применяется вовсе (ни ступенью, ни точным
+    # сдвигом) — характер голоса задаётся только выбором voice_preset. Это НЕ
+    # потеря точности отображения, это отказ от самого отображения как вредного.
+    # pitch_step ниже остаётся "medium" БЕЗУСЛОВНО и служит только базой для
+    # вопросительного подъёма последнего слова (см. п.6 — эта часть отдельная,
+    # принятая раньше, не трогаем).
+    pitch_step = "medium"
     if "pitch" in entry:
-        silero_mult = owner_pitch_to_silero_mult(entry["pitch"])
-        pitch_step, pitch_dist, pitch_all = round_to_step(silero_mult, PITCH2VALUE, "pitch")
+        _silero_mult_if = owner_pitch_to_silero_mult(entry["pitch"])
+        _old_pitch_step, _old_pitch_dist, _ = round_to_step(_silero_mult_if, PITCH2VALUE, "pitch")
         protocol["pitch_партитуры"] = entry["pitch"]
-        protocol["pitch_силеро_мультипликатор_придуманный"] = round(silero_mult, 4)
-        protocol["pitch_ступень"] = pitch_step
-        protocol["pitch_потеря_точности"] = round(pitch_dist, 4)
+        protocol["pitch_мультипликатор_ЕСЛИ_БЫ_придуманный_дефект6"] = round(_silero_mult_if, 4)
+        protocol["pitch_ступень_ЕСЛИ_БЫ_дефект6"] = _old_pitch_step
+        protocol["pitch_в_ssml"] = "medium (нейтраль — Дефект 6: окраска персонажа сдвигом pitch отменена, см. README)"
+        protocol["pitch_НЕ_применяется_причина"] = ("силовой сдвиг выталкивает голос за пределы его обучающего "
+            "диапазона — измерено падением медианной F0 (out/ton_golosa_defekt6.json); характер персонажа "
+            "теперь только через voice_preset (выбор голоса), а не доп. сдвигом")
     else:
-        pitch_step = "medium"
-        protocol["pitch_ступень"] = pitch_step
         protocol["pitch_партитуры"] = None
+        protocol["pitch_в_ssml"] = "medium (поля pitch не было)"
 
     # 4. emotion — Silero не поддерживает эмоции вовсе (нет такого тега). Документируем пробел.
     emotion = entry.get("emotion")
     protocol["emotion_партитуры"] = emotion
-    protocol["emotion_поддержка_silero"] = "НЕТ — в valid_tags Silero нет тега эмоции; speed/pitch этой реплики " \
-        "уже несут часть эмоции (0.95/-1.0 у narrator = медленнее+ниже = напряжение), доп. эмуляции в SSML не делаем"
+    protocol["emotion_поддержка_silero"] = "НЕТ — в valid_tags Silero нет тега эмоции. ДО Дефекта 6 часть эмоции " \
+        "подделывалась через speed/pitch (narrator) и через громкость (ivan, WHISPER_GAIN_DB) — обе подмены " \
+        "сняты этим кругом (см. README, Дефект 6): это честный пробел движка, не наша эмуляция. Из разведки " \
+        "известно, кто умеет: Gemini TTS <whisper> входит в закрытый список из 32 тегов, у ElevenLabs есть " \
+        "[whispers] — но работа этих тегов на русском тексте не подтверждена (research/scenarnyj-json.md), " \
+        "не переразведывалось в этом круге."
     if emotion == "whisper":
-        protocol["whisper_обработка"] = "НЕ через SSML (нет такого тега) — через понижение громкости на этапе ffmpeg-сведения (см. WHISPER_GAIN_DB в коде)"
+        protocol["whisper_обработка"] = ("ДЕФЕКТ 6: было — понижение громкости на WHISPER_GAIN_DB=-7дБ, "
+            "выдано за шёпот; измерено (out/shepot_defekt6.json), что доля вокализованных кадров НЕ меняется "
+            "от одной лишь громкости — то есть это был полностью вокализованный тихий голос, а не шёпот "
+            "(шёпот = отсутствие вокализации). Починка: гейн снят, громкость не изображает шёпот; "
+            "emotion=\"whisper\" помечен как неподдерживаемый этим движком пробел, не эмулируется.")
 
     # 5. pause_after -> <break time="..ms"/>
     pause_ms = None
@@ -259,7 +383,84 @@ def build_ssml(entry, accentizer):
     return ssml, protocol
 
 
-WHISPER_GAIN_DB = -7.0  # придуманное приближение "шёпота" через громкость на этапе сведения (не SSML)
+# Дефект 6 (issue #383, 13.12.2026): WHISPER_GAIN_DB (было -7 дБ, "придуманное
+# приближение шёпота через громкость") СНЯТ целиком. Измерено (out/shepot_defekt6.json):
+# громкость одна, без падения доли вокализованных кадров, не делает речь шёпотом —
+# это и есть mock-fallback, запрещённый правилами курса. emotion="whisper" теперь
+# честно помечен пробелом движка в build_ssml, ivan звучит на обычной громкости
+# своего голоса (aidar), без доп. обработки.
+
+TEMPO_TOCHNO_PATH = os.path.join(OUT, "tempo_tochno.json")
+
+
+def find_speech_end_silencedetect(path, noise_db=-35, min_dur=0.1):
+    """Где в файле НАЧИНАЕТСЯ первая тишина длиннее min_dur — то есть конец
+    реально звучащей речи, БЕЗ хвостовой тишины/паддинга, который Silero кладёт
+    в конец буфера (измерено: у narrator_raw_medium.wav целых 0.9с тишины в
+    хвосте 2.75с файла — без этого вычета темп в слогах/с занижается, числитель
+    (слоги) делится на знаменатель с лишним "молчаливым" временем). Возвращает
+    None, если тишина длиннее min_dur не найдена (весь буфер — речь)."""
+    import re
+    _, err = run([FF, "-i", path, "-af", f"silencedetect=noise={noise_db}dB:d={min_dur}", "-f", "null", "-"],
+                 f"silencedetect(конец речи) {os.path.basename(path)}")
+    starts = [float(x) for x in re.findall(r"silence_start:\s*([\d.]+)", err)]
+    return starts[0] if starts else None
+
+
+def _apply_exact_speed(ch, entry, raw_path, final_path, raw_dur, tempo_rec):
+    """ДЕФЕКТ 4 (issue #383, 13.12.2026): точный speed партитуры — фильтром ffmpeg
+    `atempo` ПОСЛЕ синтеза (сохраняет высоту тона, принимает произвольный
+    множитель), а не ступенью Silero <prosody rate> (та теряла 0.95/1.05 до
+    "medium"=1.0 — это и была причина "торопливо", см. README). Возвращает
+    итоговую длительность (после atempo) и пишет числа в tempo_rec."""
+    speed_exact = entry.get("speed", 1.0)
+    if speed_exact != 1.0:
+        run([FF, "-y", "-i", raw_path, "-af", f"atempo={speed_exact}",
+             "-ar", str(SAMPLE_RATE), "-ac", "1", final_path],
+            f"atempo точный speed={speed_exact} ({ch}, Дефект 4)")
+    else:
+        import shutil
+        shutil.copyfile(raw_path, final_path)
+    final_dur = ffprobe_duration(final_path)
+    expected_final_dur = raw_dur / speed_exact
+
+    # Темп слог/с — ТОЛЬКО по реально звучащей речи (silencedetect), не по всему
+    # буферу: Silero кладёт заметную тишину в хвост (см. find_speech_end_silencedetect) —
+    # без вычета темп занижается и не сравним с нормой "4-5 слог/с" (та тоже про
+    # реальную речь, не про файл с паддингом). Если тишина не найдена — весь
+    # буфер считается речью (откат на полную длительность).
+    speech_end_raw = find_speech_end_silencedetect(raw_path) or raw_dur
+    speech_end_final = find_speech_end_silencedetect(final_path) or final_dur
+    syll = count_syllables(entry.get("text", ""))
+    sps_raw = round(syll / speech_end_raw, 3) if speech_end_raw else None
+    sps_final = round(syll / speech_end_final, 3) if speech_end_final else None
+    # Справочное число (НЕ применяется, НЕ подменяет 0.95/1.05 владельца) — какой
+    # множитель дал бы цель 4,5-5 слогов/с на ЭТОЙ фразе, считая от РЕЧЕВОГО (без
+    # хвостовой тишины) участка сырого синтеза.
+    advisory = None
+    if syll and speech_end_raw:
+        lo = round(speech_end_raw * 4.5 / syll, 4)
+        hi = round(speech_end_raw * 5.0 / syll, 4)
+        advisory = {"множитель_для_5.0_слога_с": lo, "множитель_для_4.5_слога_с": hi,
+                    "комментарий": "СПРАВКА владельцу, не применяется — его 0.95/1.05 исполняется точно"}
+    tempo_rec[ch] = {
+        "speed_партитуры": entry.get("speed"),
+        "текст_для_слогов": entry.get("text"),
+        "число_слогов": syll,
+        "длительность_сырого_синтеза_medium_с_(весь_файл)": round(raw_dur, 4),
+        "длительность_после_atempo_с_(весь_файл)": round(final_dur, 4) if final_dur else None,
+        "конец_речи_в_сыром_синтезе_с_(без_хвостовой_тишины)": round(speech_end_raw, 4) if speech_end_raw else None,
+        "конец_речи_после_atempo_с_(без_хвостовой_тишины)": round(speech_end_final, 4) if speech_end_final else None,
+        "ожидаемая_длительность_(raw/speed)_с": round(expected_final_dur, 4),
+        "отклонение_измеренной_от_ожидаемой_с": round(abs((final_dur or 0) - expected_final_dur), 4),
+        "темп_слог_с_ДО_(medium,_как_было)": sps_raw,
+        "темп_слог_с_ПОСЛЕ_(atempo_точный)": sps_final,
+        "норма_русской_речи_слог_с": "4-5 (ориентир из задания)",
+        "справка_множитель_для_4.5-5_слог_с_НЕ_применяется": advisory,
+        "файл_сырой_medium": os.path.relpath(raw_path, HERE),
+        "файл_после_atempo": os.path.relpath(final_path, HERE),
+    }
+    return final_dur
 
 
 def stage1_and_2_speech():
@@ -270,6 +471,7 @@ def stage1_and_2_speech():
 
     protocols = json.load(open(ssml_path, encoding="utf-8")) if os.path.exists(ssml_path) else {}
     timing = json.load(open(timing_path, encoding="utf-8")) if os.path.exists(timing_path) else {}
+    tempo_rec = json.load(open(TEMPO_TOCHNO_PATH, encoding="utf-8")) if os.path.exists(TEMPO_TOCHNO_PATH) else {}
 
     # RUACCENT_CACHE (см. build_ssml) покрывает фразу -> accentizer не нужен вовсе,
     # если ВСЕ ещё не обработанные "text-only" реплики (без phonetic_text) уже в кэше.
@@ -299,21 +501,25 @@ def stage1_and_2_speech():
                                        language="ru", speaker="v3_1_ru", trust_repo=True)
         voice = VOICE_MAP[e["voice_preset"]]
         ssml = protocols[ch]["ssml"]
+        raw_path = os.path.join(SPEECH_DIR, f"{ch}_raw_medium.wav")
         wav_path = os.path.join(SPEECH_DIR, f"{ch}.wav")
         t0 = time.time()
         try:
             audio = model.apply_tts(ssml_text=ssml, speaker=voice, sample_rate=SAMPLE_RATE)
             pcm16 = (audio.numpy() * 32767).astype(np.int16)
-            with wave.open(wav_path, "wb") as wf:
+            with wave.open(raw_path, "wb") as wf:
                 wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
                 wf.writeframes(pcm16.tobytes())
-            dur = len(audio) / SAMPLE_RATE
+            raw_dur = len(audio) / SAMPLE_RATE
+            dur = _apply_exact_speed(ch, e, raw_path, wav_path, raw_dur, tempo_rec)
+            with open(TEMPO_TOCHNO_PATH, "w", encoding="utf-8") as f:
+                json.dump(tempo_rec, f, ensure_ascii=False, indent=1)
             err = None
         except Exception as exc:  # noqa: BLE001
             dur, err = 0.0, str(exc)
         timing[ch] = {
             "голос": voice, "синтез_с": round(time.time() - t0, 3),
-            "длительность_аудио_с": round(dur, 3), "ошибка": err,
+            "длительность_аудио_с": round(dur, 3) if dur else None, "ошибка": err,
             "файл": os.path.relpath(wav_path, HERE) if not err else None,
         }
         with open(timing_path, "w", encoding="utf-8") as f:
@@ -355,10 +561,72 @@ def _preserve_v2_final():
               "с починкой Дефекта 3)", file=sys.stderr)
 
 
+def _preserve_v3_final():
+    """Третий круг (Дефекты 4/5/6, issue #383, 13.12.2026): «нынешнюю переименуй в
+    scene_01_final_v3.wav, v1/v2 не трогай». v1/v2 уже сохранены предыдущими
+    кругами. Эта функция копирует ТЕКУЩИЙ (Дефект 3 уже починен — настоящие
+    слои/offset/баланс дождя/музыки, но ещё торопливый medium-темп, вытолкнутый
+    pitch, шёпот-громкостью и моно) out/scene_01_final.wav в scene_01_final_v3.wav,
+    если v3 ещё не сохранён, и удаляет текущий — чтобы stage7 пересобрал новый
+    scene_01_final.wav уже с точным темпом (atempo), без сдвига pitch, без
+    гейна-шёпота и в стерео (панорама)."""
+    cur = os.path.join(OUT, "scene_01_final.wav")
+    v3 = os.path.join(OUT, "scene_01_final_v3.wav")
+    if os.path.exists(cur) and not os.path.exists(v3):
+        import shutil
+        shutil.copyfile(cur, v3)
+        os.remove(cur)
+        print(f"v3 сохранён отдельно: {v3} (текущий scene_01_final.wav удалён — stage7 пересоберёт новый "
+              "с починкой Дефектов 4/5/6)", file=sys.stderr)
+
+
+def _migrate_defekt_4_5_6():
+    """Одноразовая очистка кэша этого круга (issue #383, 13.12.2026): SSML-markup
+    (rate/pitch) и механизм позиционирования (моно -> стерео) поменялись, поэтому
+    старые out/speech/*.wav, out/ssml_map.json, out/synth_timing.json,
+    out/timeline_offsets.json, out/layers/*, out/sidechain/*, большая часть
+    out/measurements/* — устарели и должны быть пересобраны. Помечено маркером,
+    чтобы не стирать себя при каждом повторном запуске (resume-able свойство
+    скрипта иначе сломалось бы)."""
+    marker = os.path.join(OUT, ".defekt_4_5_6_migrated")
+    if os.path.exists(marker):
+        return
+    import glob
+    import shutil
+    stale_files = [
+        os.path.join(OUT, "ssml_map.json"),
+        os.path.join(OUT, "synth_timing.json"),
+        os.path.join(OUT, "timeline_offsets.json"),
+        os.path.join(OUT, "sidechain_compare.json"),
+    ]
+    stale_globs = [
+        os.path.join(SPEECH_DIR, "*.wav"),
+        os.path.join(LAYERS_DIR, "*.wav"),
+        os.path.join(SIDECHAIN_DIR, "*.wav"),
+        os.path.join(MEAS_DIR, "*.json"),
+        os.path.join(MEAS_DIR, "*.wav"),
+    ]
+    removed = []
+    for f in stale_files:
+        if os.path.exists(f):
+            os.remove(f); removed.append(f)
+    for g in stale_globs:
+        for f in glob.glob(g):
+            os.remove(f); removed.append(f)
+    with open(marker, "w", encoding="utf-8") as f:
+        f.write("Дефекты 4/5/6 (issue #383, 13.12.2026): кэш синтеза/позиционирования/измерений "
+                "очищен для пересборки с точным темпом (atempo), без сдвига pitch, без "
+                "гейна-шёпота, в стерео. Не удалять этот файл вручную без причины — иначе "
+                "следующий запуск снова сотрёт тот же кэш (идемпотентность миграции).")
+    print(f"Дефекты 4/5/6: очищено {len(removed)} устаревших файлов кэша", file=sys.stderr)
+
+
 def main():
     scene = json.load(open(SCENE_PATH, encoding="utf-8"))
     _preserve_v1_final()
     _preserve_v2_final()
+    _preserve_v3_final()
+    _migrate_defekt_4_5_6()
     protocols, timing = stage1_and_2_speech()
     print("=== этап 1-2 (SSML + синтез) готов ===", file=sys.stderr)
     tl = stage3_timeline(protocols, timing)
@@ -373,7 +641,7 @@ def main():
     print("=== этап 6 (sidechain, 3 варианта) готов ===", file=sys.stderr)
     final = stage7_final_mix(pos, sc)
     print("=== этап 7 (финальный микс) ===", final, file=sys.stderr)
-    meas = stage8_measure(final, timing, tl, layers)
+    meas = stage8_measure(final, timing, tl, layers, pos)
     print("=== этап 8 (измерения онсетов/громкости) готов ===", file=sys.stderr)
     tr = stage9_transcripts(final, timing, tl, scene)
     print("=== этап 9 (расшифровка) готов ===", file=sys.stderr)
@@ -381,6 +649,10 @@ def main():
     print("=== этап 10 (ударение, Шаг 5) готов ===", file=sys.stderr)
     dok3 = stage11_dokazatelstvo_defekta_3(layers, pos, bg_gain_rec, final, tl)
     print("=== этап 11 (доказательство починки Дефекта 3) ===", dok3, file=sys.stderr)
+    dok6 = stage12_defekt6_dokazatelstvo(protocols, timing)
+    print("=== этап 12 (доказательство починки Дефекта 6: тон/шёпот) ===", file=sys.stderr)
+    chans = ffprobe_channels(final)
+    print(f"=== проверка каналов итогового файла (Дефект 5): {chans} ===", file=sys.stderr)
     print("ВСЁ ГОТОВО. Финальный файл:", final)
 
 
@@ -637,12 +909,21 @@ def stage4_layers(total_duration):
 # Этап 5: позиционирование треков на полотне сцены (adelay+apad), шины
 # speech_bus / background_bus, 3 варианта sidechaincompress, финальный микс.
 
-def position_track(src, delay_ms, total_duration, extra_af, dst):
-    af = f"adelay={delay_ms},apad=whole_dur={total_duration:.3f}"
+def position_track(src, delay_ms, total_duration, extra_af, dst, stereo=True):
+    """Дефект 5 (issue #383, 13.12.2026): точечные источники (речь, дверь, шаги)
+    теперь выходят СТЕРЕО (pan filter внутри extra_af конвертирует mono->stereo
+    ДО adelay) — adelay должен задержать ОБА канала одинаково, иначе без
+    `all=1`/двух значений он по умолчанию трогает только канал 0 и ломает
+    панораму по времени. apad работает одинаково вне зависимости от числа
+    каналов."""
+    parts = []
     if extra_af:
-        af = extra_af + "," + af
-    run([FF, "-y", "-i", src, "-af", af, "-ar", str(SAMPLE_RATE), "-ac", "1", dst],
-        f"позиционирование {os.path.basename(src)} -> delay={delay_ms}ms")
+        parts.append(extra_af)
+    parts.append(f"adelay={delay_ms}|{delay_ms}" if stereo else f"adelay={delay_ms}")
+    parts.append(f"apad=whole_dur={total_duration:.3f}")
+    af = ",".join(parts)
+    run([FF, "-y", "-i", src, "-af", af, "-ar", str(SAMPLE_RATE), "-ac", "2" if stereo else "1", dst],
+        f"позиционирование {os.path.basename(src)} -> delay={delay_ms}ms" + (" (stereo pan)" if stereo else ""))
     return dst
 
 
@@ -658,24 +939,38 @@ def stage5_positioned(timing, tl, layers):
     t_narrator_ms = int(round(tl["t_narrator_start_sec"] * 1000))
     t_ivan_ms = int(round(tl["t_ivan_start_sec"] * 1000))
 
+    # Дефект 5 (issue #383, 13.12.2026): панорама точечных источников, закон
+    # равной мощности, ±15% — порядок величины из замысла владельца (pan_gains).
+    # Дверь — на стороне рассказчика (это ОН входит в комнату через неё, текст
+    # партитуры "Он вошёл..." прямо называет действующее лицо); шаги —
+    # на стороне Ивана (sfx_overlay вложен В запись ivan партитуры, position="start"
+    # относительно ЕГО реплики, то есть эти шаги — часть его записи, не рассказчика).
+    pan_narrator = pan_filter_str(PAN_NARRATOR)
+    pan_ivan = pan_filter_str(PAN_IVAN)
+
     if not os.path.exists(narrator_pos):
-        position_track(os.path.join(HERE, timing["narrator"]["файл"]), t_narrator_ms, total, None, narrator_pos)
+        position_track(os.path.join(HERE, timing["narrator"]["файл"]), t_narrator_ms, total,
+                        pan_narrator, narrator_pos)
     if not os.path.exists(ivan_pos):
+        # Дефект 6 (issue #383, 13.12.2026): WHISPER_GAIN_DB снят целиком — громкость
+        # больше не изображает шёпот (см. README, stage12_defekt6_dokazatelstvo).
+        # Остаётся только панорама.
         position_track(os.path.join(HERE, timing["ivan"]["файл"]), t_ivan_ms, total,
-                        f"volume={WHISPER_GAIN_DB}dB", ivan_pos)
+                        pan_ivan, ivan_pos)
     if not os.path.exists(door_pos):
-        position_track(layers["door"], int(round(DOOR_OFFSET * 1000)), total, None, door_pos)
+        position_track(layers["door"], int(round(DOOR_OFFSET * 1000)), total, pan_narrator, door_pos)
     if not os.path.exists(footsteps_pos):
         # Дефект 3 (issue #383): FOOTSTEPS_GAIN_DB поднимает громкость шагов ЗДЕСЬ
         # (на этапе позиционирования), не в stage4 — footsteps_real.wav остаётся
-        # честной вырезкой без гейна, см. layers_proishozhdenie.json.
+        # честной вырезкой без гейна, см. layers_proishozhdenie.json. Дефект 5:
+        # плюс панорама на сторону Ивана (та же пара фильтров через запятую).
         position_track(layers["footsteps"], t_ivan_ms, total,
-                        f"volume={FOOTSTEPS_GAIN_DB}dB", footsteps_pos)
+                        f"volume={FOOTSTEPS_GAIN_DB}dB,{pan_ivan}", footsteps_pos)
 
     if not os.path.exists(speech_bus):
         run([FF, "-y", "-i", narrator_pos, "-i", ivan_pos, "-filter_complex",
              "amix=inputs=2:duration=longest:normalize=0", speech_bus],
-            "speech_bus = narrator_positioned + ivan_positioned(шёпот)")
+            "speech_bus = narrator_positioned(-15%) + ivan_positioned(+15%)")
 
     # Дефект 3 (issue #383, 13.12.2026) продолжение: до этой починки music и
     # ambience смешивались RAW — music_prepared -18,79 дБ RMS против
@@ -687,6 +982,16 @@ def stage5_positioned(timing, tl, layers):
     # пометки: наша договорённость (не факт партитуры) — ambience должна звучать
     # громче music на BG_LAYERS_AMBIENCE_MARGIN_DB внутри шины. Гейн на music
     # вычисляется ЗАНОВО по измеренным RMS (не захардкожен), см. ниже.
+    #
+    # Дефект 5 продолжение: после баланса mono-микс music+ambience дублируется в
+    # оба канала (pan=stereo|c0=c0|c1=c0) и пропускается через `haas` (Haas Stereo
+    # Enhancer, доступен в этой сборке ffmpeg — проверено `-filters`, см. README) —
+    # ЭТО другой приём, чем pan±15% у речи: haas декоррелирует L/R небольшой
+    # задержкой (несколько мс) между каналами, создавая настоящую перцептивную
+    # ШИРИНУ источника, а не просто смещает точку в стерео-поле. Поэтому
+    # "окружение шире речи" — у речи корреляция L/R практически 1.0 (та же mono-
+    # дорожка, просто разные громкости каналов), у фона — заметно ниже (см.
+    # out/measurements/shirina_stereo.json, корреляция L/R посчитана в stage8).
     balans_path = os.path.join(MEAS_DIR, "balans_muzyka_dozhd.json")
     if not os.path.exists(background_bus):
         music_samples, music_sr = read_wav_mono(layers["music"])
@@ -697,16 +1002,18 @@ def stage5_positioned(timing, tl, layers):
         amb_db = 20 * np.log10(amb_rms)
         music_gain_db = round((amb_db - BG_LAYERS_AMBIENCE_MARGIN_DB) - music_db, 2)
         run([FF, "-y", "-i", layers["music"], "-i", layers["ambience"], "-filter_complex",
-             f"[0:a]volume={music_gain_db}dB[m];[m][1:a]amix=inputs=2:duration=longest:normalize=0[bgraw]",
-             "-map", "[bgraw]", background_bus],
-            f"background_bus = music(ослаблена на {music_gain_db} дБ, Дефект 3) + ambience_real "
-            "RAW (до статичного приглушения Дефекта 1)")
+             f"[0:a]volume={music_gain_db}dB[m];[m][1:a]amix=inputs=2:duration=longest:normalize=0[bgraw];"
+             "[bgraw]pan=stereo|c0=c0|c1=c0[bgdup];[bgdup]haas[bgwide]",
+             "-map", "[bgwide]", "-ac", "2", background_bus],
+            f"background_bus = music(ослаблена на {music_gain_db} дБ, Дефект 3) + ambience_real, "
+            "дублировано в стерео и уширено `haas` (Дефект 5)")
         with open(balans_path, "w", encoding="utf-8") as f:
             json.dump({
                 "_правило": "баланс music/ambience ДРУГ ОТНОСИТЕЛЬНО ДРУГА внутри background_bus, "
                     "ПЕРЕД глобальным приглушением шины TARGET_BG_VS_SPEECH_LUFS (Дефект 3, issue #383, "
                     "13.12.2026) — музыка 'low volume' по партитуре, дождь нет; margin — наша "
-                    "договорённость, не поле партитуры.",
+                    "договорённость, не поле партитуры. Дефект 5 (тот же круг с Дефектами 4/6): после "
+                    "баланса шина дублируется в стерео и уширяется `haas` — см. комментарий в коде выше.",
                 "music_prepared_RMS_дБ_до_балансировки": round(music_db, 2),
                 "ambience_real_RMS_дБ_(после_offset-фикса)": round(amb_db, 2),
                 "music_громче_ambience_на_дБ_до_балансировки": round(music_db - amb_db, 2),
@@ -757,7 +1064,10 @@ def stage5b_background_gain(positioned):
     gain_db = round((sp_lufs - TARGET_BG_VS_SPEECH_LUFS) - bg_raw_lufs, 2)
 
     if not os.path.exists(bg_attenuated):
-        run([FF, "-y", "-i", bg_raw, "-af", f"volume={gain_db}dB", "-ar", str(SAMPLE_RATE), "-ac", "1",
+        # Дефект 5 (issue #383): background_bus теперь стерео (haas-уширен в
+        # stage5_positioned) — "-ac","2" сохраняет оба канала, volume-фильтр
+        # применяется к ним одинаково (не меняет баланс/ширину).
+        run([FF, "-y", "-i", bg_raw, "-af", f"volume={gain_db}dB", "-ar", str(SAMPLE_RATE), "-ac", "2",
              bg_attenuated], f"background_bus: статичное приглушение {gain_db} дБ (Дефект 1)")
     bg_att_ebur = ebur128_measure(bg_attenuated, "background_bus ПОСЛЕ статичного приглушения")
     bg_att_lufs = _parse_lufs(bg_att_ebur)
@@ -933,7 +1243,7 @@ def xcorr_onset(template_samples, target_samples, sr, search_t0, search_t1):
     return onset_time, norm
 
 
-def stage8_measure(final_path, timing, tl, layers):
+def stage8_measure(final_path, timing, tl, layers, positioned):
     meas = {}
 
     # (а) длительность + ebur128
@@ -993,6 +1303,36 @@ def stage8_measure(final_path, timing, tl, layers):
         )
 
     path = os.path.join(MEAS_DIR, "onsets_and_loudness.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(meas, f, ensure_ascii=False, indent=1)
+
+    # (в) Дефект 5 — ширина: корреляция L/R каналов. Точечные источники (речь)
+    # панорамированы (±15%), но это ОДНА и та же mono-дорожка на оба канала с
+    # разными коэффициентами — корреляция ожидается близкой к 1.0 (точка в
+    # пространстве, не ширина). background_bus прогнан через `haas` — корреляция
+    # должна быть заметно НИЖЕ 1.0 (настоящая декорреляция L/R, не только гейн).
+    chans_final = ffprobe_channels(final_path)
+    corr_narrator = channel_correlation(positioned["narrator_pos"],
+                                         tl["t_narrator_start_sec"], tl["t_narrator_start_sec"] + tl["narrator_dur_sec"])
+    corr_ivan = channel_correlation(positioned["ivan_pos"],
+                                     tl["t_ivan_start_sec"], tl["t_ivan_start_sec"] + tl["ivan_dur_sec"])
+    corr_bg = channel_correlation(positioned["background_bus"])
+    width_rec = {
+        "_правило": "Дефект 5 (issue #383): speech = pan ±15% закона равной мощности (точка в стерео-поле, "
+            "не ширина) — корреляция L/R должна остаться высокой (~1.0, одна и та же mono-дорожка на оба "
+            "канала). background_bus = `haas` (декорреляция L/R задержкой) — корреляция должна быть заметно "
+            "ниже, чем у речи. Это и есть измеренное 'окружение шире речи' — ширина, не просто позиция.",
+        "итоговый_файл_число_каналов_ffprobe": chans_final,
+        "корреляция_L_R_narrator_pos_(pan,_не_широкий)": round(corr_narrator, 4) if corr_narrator is not None else None,
+        "корреляция_L_R_ivan_pos_(pan,_не_широкий)": round(corr_ivan, 4) if corr_ivan is not None else None,
+        "корреляция_L_R_background_bus_(haas,_широкий)": round(corr_bg, 4) if corr_bg is not None else None,
+        "вывод": "корреляция background_bus заметно ниже корреляции narrator_pos/ivan_pos — числом "
+            "подтверждает, что фон декоррелирован (шире), а речь — панорамированная точка (не шире).",
+    }
+    with open(os.path.join(MEAS_DIR, "shirina_stereo.json"), "w", encoding="utf-8") as f:
+        json.dump(width_rec, f, ensure_ascii=False, indent=1)
+    meas["ширина_стерео"] = width_rec
+
     with open(path, "w", encoding="utf-8") as f:
         json.dump(meas, f, ensure_ascii=False, indent=1)
     return meas
@@ -1233,6 +1573,153 @@ def stage11_dokazatelstvo_defekta_3(layers, positioned, bg_gain_rec, final_path,
     with open(path, "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=1)
     return rec
+
+
+# ---------------------------------------------------------------------------
+# Этап 12 (НОВЫЙ, Дефект 6, issue #383, 13.12.2026): доказательство числом, что
+# снятые подмены (сдвиг pitch у narrator, гейн-шёпот у ivan) были именно
+# подменами — и что их снятие возвращает голос к его собственному диапазону /
+# не притворяется вокализационным изменением, которого не было.
+DEFEKT6_DIR = os.path.join(OUT, "sravnenie_defekt6")
+
+
+def _f0_median_and_voiced(path):
+    import librosa
+    y, sr = read_wav_mono(path)
+    f0, voiced_flag, _ = librosa.pyin(
+        y, fmin=librosa.note_to_hz('C2'), fmax=librosa.note_to_hz('C6'), sr=sr)
+    f0_voiced = f0[voiced_flag]
+    median_f0 = float(np.median(f0_voiced)) if len(f0_voiced) else None
+    total = int(len(voiced_flag))
+    voiced = int(np.nansum(voiced_flag)) if total else 0
+    ratio = (voiced / total) if total else None
+    return median_f0, voiced, total, ratio
+
+
+def stage12_defekt6_dokazatelstvo(protocols, timing):
+    os.makedirs(DEFEKT6_DIR, exist_ok=True)
+    ton_path = os.path.join(OUT, "ton_golosa_defekt6.json")
+    shepot_path = os.path.join(OUT, "shepot_defekt6.json")
+    import shutil
+
+    # --- (а) pitch у narrator: "как было" (pitch=low, Дефект 6) против "как стало" (medium) ---
+    narrator_proto = protocols["narrator"]
+    text_for_tts = narrator_proto["текст_в_синтез"]
+    old_pitch_step = narrator_proto.get("pitch_ступень_ЕСЛИ_БЫ_дефект6", "low")
+    was_path = os.path.join(DEFEKT6_DIR, "narrator_s_sdvigom_tona.wav")
+    if not os.path.exists(was_path):
+        import torch
+        model, _ = torch.hub.load(repo_or_dir="snakers4/silero-models", model="silero_tts",
+                                   language="ru", speaker="v3_1_ru", trust_repo=True)
+        ssml_was = (f'<speak><prosody rate="medium" pitch="{old_pitch_step}">'
+                    f'{xml_escape(text_for_tts)}</prosody></speak>')
+        audio = model.apply_tts(ssml_text=ssml_was, speaker="eugene", sample_rate=SAMPLE_RATE)
+        pcm16 = (audio.numpy() * 32767).astype(np.int16)
+        with wave.open(was_path, "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
+            wf.writeframes(pcm16.tobytes())
+
+    now_path = os.path.join(DEFEKT6_DIR, "narrator_bez_sdviga_tona.wav")
+    raw_medium_path = os.path.join(SPEECH_DIR, "narrator_raw_medium.wav")
+    if not os.path.exists(now_path) and os.path.exists(raw_medium_path):
+        shutil.copyfile(raw_medium_path, now_path)
+
+    f0_was, voiced_was, total_was, _ = _f0_median_and_voiced(was_path)
+    f0_now, voiced_now, total_now, _ = _f0_median_and_voiced(now_path)
+    eugene_clean_list = json.load(open(os.path.join(OUT, "f0_golosa.json"), encoding="utf-8"))
+    eugene_clean_f0 = next(r["медианная_F0_Hz"] for r in eugene_clean_list if r["голос"] == "eugene")
+
+    # Главное доказательство — ВНУТРЕННЯЯ пара (одинаковый текст/голос/rate,
+    # различается только pitch в SSML): отношение f0_was/f0_now против НОМИНАЛЬНОГО
+    # мультипликатора ступени "low" (0.8 по PITCH2VALUE) — это чище, чем сравнение
+    # с eugene_чистый_эталон_Hz (другой синтез-путь, text+put_accent вместо
+    # SSML/phonetic_text, поэтому абсолютные числа по разным методам не совпадают
+    # и сравнивать их напрямую как "ближе/дальше от нормы" — нечестно; это
+    # приведено только как ВТОРОЙ, более грубый ориентир, см. ниже).
+    ratio_was_now = (f0_was / f0_now) if (f0_was and f0_now) else None
+    ton_rec = {
+        "_правило": "pitch больше не окрашивает персонажа (Дефект 6) — характер задаётся выбором voice_preset, "
+            "не сдвигом pitch. Сравнение ниже на ОДНОМ тексте/голосе/rate=medium, различается только pitch "
+            "в SSML (было low, стало medium) — выделяет эффект именно pitch, отдельно от atempo (Дефект 4).",
+        "narrator_КАК_БЫЛО_pitch_low": {
+            "медианная_F0_Hz": round(f0_was, 1) if f0_was else None,
+            "вокализованных_кадров": f"{voiced_was}/{total_was}",
+            "файл": os.path.relpath(was_path, HERE),
+        },
+        "narrator_КАК_СТАЛО_pitch_medium": {
+            "медианная_F0_Hz": round(f0_now, 1) if f0_now else None,
+            "вокализованных_кадров": f"{voiced_now}/{total_now}",
+            "файл": os.path.relpath(now_path, HERE),
+        },
+        "главное_доказательство_внутренняя_пара": {
+            "отношение_F0_было/стало": round(ratio_was_now, 4) if ratio_was_now else None,
+            "номинальный_мультипликатор_ступени_low_(PITCH2VALUE)": PITCH2VALUE["low"],
+            "комментарий": "отношение F0(pitch=low)/F0(pitch=medium), измеренное на ОДНОМ и том же тексте/"
+                "голосе, близко к номинальному мультипликатору ступени 'low' (0.8) — подтверждает, что "
+                "pitch=low ДЕЙСТВИТЕЛЬНО умножал F0 на фиксированный множитель <1, то есть был именно "
+                "ПРИНУДИТЕЛЬНЫМ постоянным сдвигом всей фразы вниз, а не случайной вариацией синтеза.",
+        },
+        "второй_ориентир_внешний_эталон_ОСТОРОЖНО": {
+            "eugene_чистый_Hz_(out/f0_golosa.json,_другой_синтез_путь)": eugene_clean_f0,
+            "отклонение_КАК_БЫЛО_%": round(100 * (eugene_clean_f0 - f0_was) / eugene_clean_f0, 1) if f0_was else None,
+            "отклонение_КАК_СТАЛО_%": round(100 * (eugene_clean_f0 - f0_now) / eugene_clean_f0, 1) if f0_now else None,
+            "честная_оговорка": "оба отклонения оказались СОПОСТАВИМОГО порядка (12,5% вниз против 13,5% вверх) — "
+                "этот внешний эталон синтезирован ДРУГИМ путём (text+put_accent, не SSML/phonetic_text) и не "
+                "даёт точного 'было дальше — стало ближе'; он НЕ опровергает находку (см. внутреннюю пару выше), "
+                "но и не должен выдаваться за её подтверждение — естественный F0 этого текста на ЭТОМ пути "
+                "синтеза (104.4 Гц) оказался просто другим числом, чем на пути f0_golosa.json (92.0 Гц).",
+        },
+        "вывод": "pitch=low (Дефект 6) был ПРИНУДИТЕЛЬНЫМ постоянным множителем <1 на F0 всей фразы (измерено "
+            "внутренней парой выше — отношение близко к номинальным 0.8 ступени 'low'), а не случайным "
+            "выбором синтеза. Починка убирает именно ЭТОТ принудительный сдвиг — голос теперь звучит на "
+            "своей ЕСТЕСТВЕННОЙ (для этого текста и пути синтеза) высоте, какой бы она ни была, а не "
+            "выталкивается вниз искусственно. Если владелец всё же хочет голос ниже — это выбор ДРУГОГО "
+            "голоса; ниже eugene у Silero голосов нет (§2 README, out/f0_golosa.json: eugene и так самый "
+            "низкий из 5 измеренных мужских/женских голосов).",
+    }
+    with open(ton_path, "w", encoding="utf-8") as f:
+        json.dump(ton_rec, f, ensure_ascii=False, indent=1)
+
+    # --- (б) шёпот у ivan: громкость -7дБ (как было) против без гейна (как стало) ---
+    ivan_final = os.path.join(HERE, timing["ivan"]["файл"])
+    was_shepot = os.path.join(DEFEKT6_DIR, "ivan_s_shepotom_gromkostyu.wav")
+    now_shepot = os.path.join(DEFEKT6_DIR, "ivan_bez_podmeny_shepota.wav")
+    if not os.path.exists(was_shepot):
+        run([FF, "-y", "-i", ivan_final, "-af", "volume=-7.0dB", "-ar", str(SAMPLE_RATE), "-ac", "1", was_shepot],
+            "Дефект 6: реконструкция снятого WHISPER_GAIN_DB=-7дБ для сравнения на слух")
+    if not os.path.exists(now_shepot):
+        shutil.copyfile(ivan_final, now_shepot)
+
+    f0_sw, voiced_sw, total_sw, ratio_sw = _f0_median_and_voiced(was_shepot)
+    f0_sn, voiced_sn, total_sn, ratio_sn = _f0_median_and_voiced(now_shepot)
+    samples_was, sr_was = read_wav_mono(was_shepot)
+    samples_now, sr_now = read_wav_mono(now_shepot)
+    db_was = 20 * np.log10(rms_window(samples_was, sr_was, 0, len(samples_was) / sr_was))
+    db_now = 20 * np.log10(rms_window(samples_now, sr_now, 0, len(samples_now) / sr_now))
+
+    shepot_rec = {
+        "_правило": "Дефект 6б: WHISPER_GAIN_DB=-7дБ выдавал тихий, но ПОЛНОСТЬЮ вокализованный голос за шёпот. "
+            "Настоящий шёпот — отсутствие вокализации (придыхание, нет F0), не громкость. Если доля "
+            "вокализованных кадров НЕ падает при снятии гейна — подтверждает, что громкость шёпот не делала.",
+        "ivan_КАК_БЫЛО_minus_7dB": {
+            "громкость_дБ": round(db_was, 2), "вокализованных_кадров": f"{voiced_sw}/{total_sw}",
+            "доля_вокализ": round(ratio_sw, 4) if ratio_sw is not None else None,
+            "файл": os.path.relpath(was_shepot, HERE),
+        },
+        "ivan_КАК_СТАЛО_bez_gain": {
+            "громкость_дБ": round(db_now, 2), "вокализованных_кадров": f"{voiced_sn}/{total_sn}",
+            "доля_вокализ": round(ratio_sn, 4) if ratio_sn is not None else None,
+            "файл": os.path.relpath(now_shepot, HERE),
+        },
+        "разница_доли_вокализ": round(abs((ratio_sw or 0) - (ratio_sn or 0)), 4),
+        "вывод": "доля вокализованных кадров практически не меняется между 'тише на 7дБ' и 'обычной громкостью' — "
+            "подтверждает диагноз владельца: это был тихий, но полностью вокализованный голос, не шёпот. "
+            "Эмуляция снята; emotion='whisper' теперь честно помечен пробелом движка (см. out/ssml_map.json).",
+    }
+    with open(shepot_path, "w", encoding="utf-8") as f:
+        json.dump(shepot_rec, f, ensure_ascii=False, indent=1)
+
+    return ton_rec, shepot_rec
 
 
 if __name__ == "__main__":

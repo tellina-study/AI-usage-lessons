@@ -1,0 +1,20 @@
+{
+  "release_id": "proba_vypuska_07",
+  "genre": "podcast",
+  "_комментарий": "ПРОБНАЯ партитура рендерера (Замер 7, issue #383). Не текст семинара и не выпуск владельца — её единственное назначение в том, чтобы рендерер прогнался на ней до конца и дал приёмочные числа. Тексты и настоящие партитуры пишет параллельная сессия (teksty/, partitury/).",
+  "oformlenie": {
+    "zastavka":  "oformlenie/prepared/podkast-zastavka.opus",
+    "podlozhka": "oformlenie/prepared/podkast-podlozhka.opus",
+    "otbivka":   "oformlenie/prepared/podkast-otbivka.opus",
+    "kontsovka": "oformlenie/prepared/podkast-kontsovka.opus"
+  },
+  "mix": {
+    "target_lufs": -16.0,
+    "bg_below_speech_db": 20.0,
+    "duck_db": 8.0,
+    "duck_attack_ms": 20,
+    "duck_release_ms": 300,
+    "crossfade_sec": 1.5
+  },
+  "scenes": ["proba_scene_a", "proba_scene_b"]
+}

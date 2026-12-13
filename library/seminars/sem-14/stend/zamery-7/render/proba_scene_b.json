@@ -1,0 +1,12 @@
+{
+  "scene_id": "proba_scene_b",
+  "timeline": [
+    {"type": "speech", "character": "vedushchiy", "voice_engine": "silero",
+     "voice_preset": "eugene", "emotion": null,
+     "speed": 1.0, "pitch_semitones": 0.0,
+     "text": "Ответ короткий: решает тот, кто подписывает выпуск своим именем.",
+     "phonetic_text": "Отв+ет кор+откий: реш+ает тот, кто подп+исывает в+ыпуск сво+им +именем.",
+     "gain_db": 0.0, "pan": 0.0, "reverb_send": 0.0,
+     "breath_before": null, "pause_after": 1.8}
+  ]
+}

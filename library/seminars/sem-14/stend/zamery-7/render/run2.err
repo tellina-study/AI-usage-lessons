@@ -1,0 +1,76 @@
+снят чек-пойнт 02_timeline.json
+снят чек-пойнт 03_sceny.json
+снят чек-пойнт 04_sborka.json
+снят чек-пойнт 05_master.json
+снят чек-пойнт 06_asr.json
+снят чек-пойнт priyomka.json
+etap0: чек-пойнт на месте, пропускаю
+=== etap0 (разбор партитуры) готов ===
+etap1: чек-пойнт на месте, пропускаю
+=== etap1 (речь) готов ===
+=== etap2 (тайм-лайн) готов ===
+  ffmpeg ok (шина речи сцены proba_scene_a) [0.11s]
+  ffmpeg ok (подложка сцены proba_scene_a: зацикливание на 13.448 с + fade 1.0 с) [0.08s]
+  ffmpeg ok (ebur128 proba_scene_a речь) [0.30s]
+  ffmpeg ok (ebur128 proba_scene_a подложка) [0.18s]
+  ffmpeg ok (подложка proba_scene_a: статичный гейн -15.5 дБ (круг 0)) [0.06s]
+  ffmpeg ok (дакинг proba_scene_a ratio=1.2) [0.13s]
+  ffmpeg ok (дакинг proba_scene_a ratio=1.5) [0.13s]
+  ffmpeg ok (дакинг proba_scene_a ratio=2) [0.14s]
+  ffmpeg ok (дакинг proba_scene_a ratio=3) [0.14s]
+  ffmpeg ok (дакинг proba_scene_a ratio=4) [0.14s]
+  ffmpeg ok (дакинг proba_scene_a ratio=6) [0.13s]
+  ffmpeg ok (дакинг proba_scene_a ratio=10) [0.14s]
+  ffmpeg ok (дакинг proba_scene_a ratio=20) [0.14s]
+  ffmpeg ok (дакинг proba_scene_a выбранным ratio (круг 0)) [0.14s]
+  ffmpeg ok (сцена proba_scene_a: речь + приглушённая подложка) [0.10s]
+  ffmpeg ok (каналы proba_scene_a.wav) [0.07s]
+etap3: сцена proba_scene_a сведена
+  ffmpeg ok (шина речи сцены proba_scene_b) [0.07s]
+  ffmpeg ok (подложка сцены proba_scene_b: зацикливание на 9.213 с + fade 1.0 с) [0.06s]
+  ffmpeg ok (ebur128 proba_scene_b речь) [0.24s]
+  ffmpeg ok (ebur128 proba_scene_b подложка) [0.12s]
+  ffmpeg ok (подложка proba_scene_b: статичный гейн -17.7 дБ (круг 0)) [0.05s]
+  ffmpeg ok (дакинг proba_scene_b ratio=1.2) [0.12s]
+  ffmpeg ok (дакинг proba_scene_b ratio=1.5) [0.14s]
+  ffmpeg ok (дакинг proba_scene_b ratio=2) [0.11s]
+  ffmpeg ok (дакинг proba_scene_b ratio=3) [0.13s]
+  ffmpeg ok (дакинг proba_scene_b ratio=4) [0.13s]
+  ffmpeg ok (дакинг proba_scene_b ratio=6) [0.13s]
+  ffmpeg ok (дакинг proba_scene_b ratio=10) [0.12s]
+  ffmpeg ok (дакинг proba_scene_b ratio=20) [0.12s]
+  ffmpeg ok (дакинг proba_scene_b выбранным ratio (круг 0)) [0.11s]
+  ffmpeg ok (сцена proba_scene_b: речь + приглушённая подложка) [0.12s]
+  ffmpeg ok (подложка proba_scene_b: статичный гейн -19.15 дБ (круг 1)) [0.05s]
+  ffmpeg ok (дакинг proba_scene_b выбранным ratio (круг 1)) [0.11s]
+  ffmpeg ok (сцена proba_scene_b: речь + приглушённая подложка) [0.12s]
+  ffmpeg ok (каналы proba_scene_b.wav) [0.05s]
+etap3: сцена proba_scene_b сведена
+=== etap3 (сцены) готов ===
+  ffmpeg ok (заставка -> 48к стерео) [0.06s]
+  ffmpeg ok (отбивка 1 -> 48к стерео) [0.03s]
+  ffmpeg ok (концовка -> 48к стерео) [0.05s]
+  ffmpeg ok (длительность zastavka.wav) [0.05s]
+  ffmpeg ok (длительность proba_scene_a.wav) [0.05s]
+  ffmpeg ok (длительность otbivka_1.wav) [0.05s]
+  ffmpeg ok (длительность proba_scene_b.wav) [0.04s]
+  ffmpeg ok (длительность kontsovka.wav) [0.04s]
+  ffmpeg ok (кроссфейд 1.5 с: ...scene:proba_scene_a) [0.10s]
+  ffmpeg ok (кроссфейд 1.5 с: ...otbivka_1) [0.10s]
+  ffmpeg ok (кроссфейд 1.5 с: ...scene:proba_scene_b) [0.10s]
+  ffmpeg ok (кроссфейд 1.5 с: ...kontsovka) [0.10s]
+  ffmpeg ok (длительность sborka.wav) [0.04s]
+  ffmpeg ok (каналы sborka.wav) [0.04s]
+=== etap4 (сборка) готов ===
+  ffmpeg ok (loudnorm проход 1 (замер)) [2.11s]
+  ffmpeg ok (loudnorm проход 2 (применение, linear=true)) [2.32s]
+=== etap5 (мастеринг) готов ===
+  ffmpeg ok (ebur128 итоговый выпуск) [0.52s]
+  ffmpeg ok (длительность proba_vypuska_07.wav) [0.06s]
+  ffmpeg ok (вырезка proba_scene_a__00_vedushchiy из выпуска) [0.07s]
+  ffmpeg ok (вырезка proba_scene_a__01_gostya из выпуска) [0.06s]
+  ffmpeg ok (вырезка proba_scene_b__00_vedushchiy из выпуска) [0.07s]
+etap6: whisper [21s] rc=0
+  ffmpeg ok (astats proba_vypuska_07.wav) [0.36s]
+  ffmpeg ok (каналы proba_vypuska_07.wav) [0.05s]
+=== etap6 (приёмка) готов ===

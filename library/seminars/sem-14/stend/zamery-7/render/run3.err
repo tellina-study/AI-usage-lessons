@@ -1,0 +1,31 @@
+снят чек-пойнт 05_master.json
+снят чек-пойнт 06_asr.json
+снят чек-пойнт priyomka.json
+etap0: чек-пойнт на месте, пропускаю
+=== etap0 (разбор партитуры) готов ===
+etap1: чек-пойнт на месте, пропускаю
+=== etap1 (речь) готов ===
+etap2: чек-пойнт на месте, пропускаю
+=== etap2 (тайм-лайн) готов ===
+etap3: чек-пойнт на месте, пропускаю
+=== etap3 (сцены) готов ===
+etap4: чек-пойнт на месте, пропускаю
+=== etap4 (сборка) готов ===
+  ffmpeg ok (loudnorm замер сборки (до ограничителя)) [2.07s]
+  ffmpeg ok (alimiter: потолок -5.22 дБФС (круг 0)) [0.12s]
+  ffmpeg ok (loudnorm замер после ограничителя (круг 0)) [2.17s]
+  ffmpeg ok (alimiter: потолок -5.41 дБФС (круг 1)) [0.10s]
+  ffmpeg ok (loudnorm замер после ограничителя (круг 1)) [2.05s]
+  ffmpeg ok (alimiter: потолок -5.47 дБФС (круг 2)) [0.11s]
+  ffmpeg ok (loudnorm замер после ограничителя (круг 2)) [2.08s]
+  ffmpeg ok (loudnorm проход 2 (применение, linear=true)) [2.31s]
+=== etap5 (мастеринг) готов ===
+  ffmpeg ok (ebur128 итоговый выпуск) [0.47s]
+  ffmpeg ok (длительность proba_vypuska_07.wav) [0.04s]
+  ffmpeg ok (вырезка proba_scene_a__00_vedushchiy из выпуска) [0.07s]
+  ffmpeg ok (вырезка proba_scene_a__01_gostya из выпуска) [0.06s]
+  ffmpeg ok (вырезка proba_scene_b__00_vedushchiy из выпуска) [0.07s]
+etap6: whisper [20s] rc=0
+  ffmpeg ok (astats proba_vypuska_07.wav) [0.36s]
+  ffmpeg ok (каналы proba_vypuska_07.wav) [0.21s]
+=== etap6 (приёмка) готов ===

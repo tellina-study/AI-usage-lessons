@@ -5,6 +5,8 @@ title: "Выдуманные ссылки в принятых статьях"
 razdel: "Публикационный конвейер"
 timing_min: 2.0
 source: "[Отчёт программных председателей о рецензировании, 2025](https://blog.neurips.cc/2025/09/30/reflections-on-the-2025-review-process-from-the-program-committee-chairs/) · [то же, 2026](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/) · [Ansari S., arXiv 2602.05930 (2026)](https://arxiv.org/abs/2602.05930)"
+media: assets/images/spisok-ssylok-s-pustyshkami.png
+media_caption: "Две ссылки-пустышки среди настоящих"
 blocks:
   - label: "2025 год"
     value: "21 575 поданных"

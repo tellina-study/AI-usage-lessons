@@ -158,9 +158,19 @@ def progon(potok=None):
     telo.append("БЛОК ГРАНИЦ ОТ ОБЩЕГО ШАБЛОНА — проверка охвата вызывающих:")
     for imya, argv, _ in STOROZHA:
         if argv == ["--samoproverka"]:
-            telo.append(f"  · {imya:22s} ИСКЛЮЧЕНИЕ ПО СПОСОБУ ВЫЗОВА: здесь он "
-                        f"прогоняется самопроверкой, а она печатает пробы, "
-                        f"не отчёт — проверить нечем")
+            # ПОЛОВИНА ПРОВЕРКИ ЗДЕСЬ ВСЁ-ТАКИ РАБОТАЕТ, и объявлять сторожа
+            # исключением целиком было бы уступкой: чтение исходника от
+            # способа вызова НЕ зависит, от него зависит только вывод.
+            # Сплошное «проверить нечем» списывало бы в неизвестность то,
+            # что измеримо.
+            zovyot = bool(re.search(r"\b\w*\.pechat\s*\(",
+                                    (KATALOG / imya).read_text(encoding="utf-8")))
+            telo.append(f"  · {imya:22s} "
+                        + ("вызов печатника в исходнике ЕСТЬ; вывод не сверен — "
+                           "здесь он прогоняется самопроверкой" if zovyot else
+                           "ВЫЗОВА ПЕЧАТНИКА В ИСХОДНИКЕ НЕТ — перевод не сделан"))
+            if not zovyot:
+                ne_shablon.append(imya)
             continue
         if imya == "otchyot.py":
             telo.append(f"  · {imya:22s} ИСКЛЮЧЕНИЕ: он и есть шаблон")
@@ -339,6 +349,6 @@ def samoproverka() -> int:
 
 
 if __name__ == "__main__":
-    if "--samoproverka" in sys.argv:
+    if {"--samoproverka", "--selftest"} & set(sys.argv):
         sys.exit(samoproverka())
     sys.exit(progon())

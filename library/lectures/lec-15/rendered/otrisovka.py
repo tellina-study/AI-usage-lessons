@@ -195,7 +195,7 @@ def samoproverka() -> int:
 
 
 if __name__ == "__main__":
-    if "--samoproverka" in sys.argv:
+    if {"--samoproverka", "--selftest"} & set(sys.argv):
         sys.exit(samoproverka())
     # Умолчание — ПОЛНОЕ имя. Прежнее «lec-14-partial.pptx» указывало на файл,
     # который мы же и переименовали за то, что он занижал состав; умолчание,

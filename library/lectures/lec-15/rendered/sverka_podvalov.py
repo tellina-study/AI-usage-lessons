@@ -87,6 +87,8 @@
 """
 import argparse, glob, os, re, sys, tempfile
 
+import otchyot as shablon
+
 ZAMOK_DIR = os.path.join("rework", "numbers-lock")
 SLIDES_DIR = "slides"
 
@@ -352,7 +354,7 @@ def svesti_god(zapisi, tupy):
 
 def sverit_publikatsiyu(zap, zamok):
     """Одна запись-публикация против замка. Возвращает графы находок."""
-    r = {"sverено": [], "rashozhdeniya": [], "nezakrepleno": [], "dvoitsya": [],
+    r = {"sverilos": [], "rashozhdeniya": [], "nezakrepleno": [], "dvoitsya": [],
          "dve_daty": [], "zapisi_net": None}
     # адрес: ищем по DOI/arXiv; если не нашли — по самой цитате (журнал+том+страницы)
     zapisi = po_klyuchu(zamok, zap["klyuch"])
@@ -374,7 +376,7 @@ def sverit_publikatsiyu(zap, zamok):
         r["nezakrepleno"].append(f'адрес: DOI/ссылка {zap["klyuch"]} в замке не назван — '
                                  f'запись найдена по цитате ({mesta([f"{f}:{l}" for f, l, _ in zapisi])})')
     else:
-        r["sverено"].append(f'адрес ({mesta([f"{f}:{l}" for f, l, _ in zapisi])})')
+        r["sverilos"].append(f'адрес ({mesta([f"{f}:{l}" for f, l, _ in zapisi])})')
     tekst = ' '.join(norm(z[2]) for z in zapisi)
     # идентификатор в подписи против идентификатора в ссылке
     if zap["arxiv_podpis"] and zap["arxiv_adres"] and zap["arxiv_podpis"] != zap["arxiv_adres"]:
@@ -383,7 +385,7 @@ def sverit_publikatsiyu(zap, zamok):
     # журнал — по первому слову, проверка слабая и названа слабой
     if zhur_tok:
         if norm(zhur_tok) in tekst:
-            r["sverено"].append(f"журнал (по первому слову «{zhur_tok}»)")
+            r["sverilos"].append(f"журнал (по первому слову «{zhur_tok}»)")
         else:
             r["rashozhdeniya"].append(f'журнал: на кадре «{zap["zhurnal"]}», слова «{zhur_tok}» '
                                       f'нет ни в одной записи замка об этом источнике')
@@ -400,7 +402,7 @@ def sverit_publikatsiyu(zap, zamok):
         if not toma:
             r["nezakrepleno"].append(f'том {zap["tom"]}: в замке том при этом журнале не назван')
         elif zap["tom"] in toma:
-            r["sverено"].append(f'том {zap["tom"]} ({mesta(toma[zap["tom"]])})')
+            r["sverilos"].append(f'том {zap["tom"]} ({mesta(toma[zap["tom"]])})')
         else:
             r["rashozhdeniya"].append(f'том: на кадре {zap["tom"]}, в замке '
                                       + '; '.join(f'{k} ({mesta(v)})' for k, v in sorted(toma.items())))
@@ -414,7 +416,7 @@ def sverit_publikatsiyu(zap, zamok):
             r["nezakrepleno"].append(f'страницы {zap["stranitsy"]}: в замке при томе '
                                      f'{zap["tom"]} не названы')
         elif norm_str(zap["stranitsy"]) in stran:
-            r["sverено"].append(f'страницы {zap["stranitsy"]} '
+            r["sverilos"].append(f'страницы {zap["stranitsy"]} '
                                 f'({mesta(stran[norm_str(zap["stranitsy"])])})')
         else:
             r["rashozhdeniya"].append(f'страницы: на кадре {zap["stranitsy"]}, в замке '
@@ -435,7 +437,7 @@ def sverit_publikatsiyu(zap, zamok):
                                 if snyato else ''))
     if not vyp and kanal.startswith("дата публикации"):
         if zap["god"] in onl:
-            r["sverено"].append(f'год {zap["god"]} ({mesta(onl[zap["god"]])}; {kanal})')
+            r["sverilos"].append(f'год {zap["god"]} ({mesta(onl[zap["god"]])}; {kanal})')
         else:
             r["rashozhdeniya"].append(f'год: на кадре {zap["god"]}, в замке '
                                       + '; '.join(f'{k} ({mesta(v)})' for k, v in sorted(onl.items()))
@@ -448,7 +450,7 @@ def sverit_publikatsiyu(zap, zamok):
                              + f' — и ни одно из чисел не объясняется онлайн-датой, так что '
                                f'сверять нечем, пока замок не сведён (на кадре {zap["god"]})')
     elif zap["god"] in vyp:
-        r["sverено"].append(f'год {zap["god"]} ({mesta(vyp[zap["god"]])}; {kanal})')
+        r["sverilos"].append(f'год {zap["god"]} ({mesta(vyp[zap["god"]])}; {kanal})')
     else:
         smes = (f' — НА КАДРЕ СМЕШАНЫ ДВЕ ДАТЫ: {zap["god"]} — это год онлайна/препринта '
                 f'({mesta(onl[zap["god"]])}), а при томе и страницах стоит год выпуска'
@@ -459,7 +461,7 @@ def sverit_publikatsiyu(zap, zamok):
     # первый автор
     if zap["avtor"]:
         if norm(zap["avtor"]) in tekst:
-            r["sverено"].append(f'первый автор {zap["avtor"]}')
+            r["sverilos"].append(f'первый автор {zap["avtor"]}')
         else:
             avt = avtory_zamka(zapisi)
             if avt:
@@ -472,7 +474,7 @@ def sverit_publikatsiyu(zap, zamok):
 
 def sverit_ploshchadku(zap, zamok):
     """Площадка (не публикация): сверяется адрес и явная дата ДД.ММ.ГГГГ, если названа."""
-    r = {"sverено": [], "rashozhdeniya": [], "nezakrepleno": [], "dvoitsya": [],
+    r = {"sverilos": [], "rashozhdeniya": [], "nezakrepleno": [], "dvoitsya": [],
          "dve_daty": [], "zapisi_net": None}
     zapisi = po_klyuchu(zamok, zap["klyuch"])
     if not zapisi:
@@ -482,11 +484,11 @@ def sverit_ploshchadku(zap, zamok):
                  f'а эта страница — нет' if est_host else '')
         r["zapisi_net"] = f'адрес {zap["klyuch"]} не стоит ни в одной записи замка{hvost}'
         return r
-    r["sverено"].append(f'адрес ({mesta([f"{f}:{l}" for f, l, _ in zapisi])})')
+    r["sverilos"].append(f'адрес ({mesta([f"{f}:{l}" for f, l, _ in zapisi])})')
     if zap.get("data"):
         tekst = ' '.join(z[2] for z in zapisi)
         if zap["data"] in tekst:
-            r["sverено"].append(f'дата {zap["data"]}')
+            r["sverilos"].append(f'дата {zap["data"]}')
         else:
             gody = daty_zamka(zapisi)
             if gody:
@@ -505,20 +507,20 @@ def otchyot(slides_dir, zamok_dir):
     """Полный отчёт. Возвращает (код возврата, строки)."""
     L = []
     if not os.path.isdir(slides_dir):
-        return 2, [f"ОТКАЗ: каталога кадров нет: {slides_dir}", "Сверять нечего. Вердикта нет."]
+        return 2, [f"ОТКАЗ: каталога кадров нет: {slides_dir}", "Сверять нечего. Вердикта нет."], (0, 0)   # сверять нечего: целое ноль, а не 100%
     if not os.path.isdir(zamok_dir):
-        return 2, [f"ОТКАЗ: каталога замка нет: {zamok_dir}", "Сверять нечего. Вердикта нет."]
+        return 2, [f"ОТКАЗ: каталога замка нет: {zamok_dir}", "Сверять нечего. Вердикта нет."], (0, 0)   # сверять нечего: целое ноль, а не 100%
     kadry = chitat_kadry(slides_dir)
     zamok = chitat_zamok(zamok_dir)
     if not kadry:
         return 2, [f"ОТКАЗ: в {slides_dir} нет ни одного файла s*.md",
-                   "Сверять нечего. Вердикта нет: графы и вердикт не печатаются."]
+                   "Сверять нечего. Вердикта нет: графы и вердикт не печатаются."], (0, 0)
     if not zamok:
         return 2, [f"ОТКАЗ: в {zamok_dir} нет ни одной записи",
-                   "Сверять нечего. Вердикта нет: графы и вердикт не печатаются."]
+                   "Сверять нечего. Вердикта нет: графы и вердикт не печатаются."], (0, 0)
     L.append(f"кадров прочитано: {len(kadry)} · записей замка: {len(zamok)} "
              f"(файлов: {len(set(z[0] for z in zamok))})")
-    rash, dvoit, nerazobr, netzap, nezakr, procherk, sverено, dvedaty = \
+    rash, dvoit, nerazobr, netzap, nezakr, procherk, sverilos, dvedaty = \
         [], [], [], [], [], [], [], []
     for kadr, path, src in kadry:
         for i, zap in enumerate(razobrat_podval(src), start=1):
@@ -535,8 +537,8 @@ def otchyot(slides_dir, zamok_dir):
             for x in r["dvoitsya"]: dvoit.append(f'{metka}: {x}')
             for x in r["dve_daty"]: dvedaty.append(f'{metka}: {x}')
             for x in r["nezakrepleno"]: nezakr.append(f'{metka}: {x}')
-            if r["sverено"]:
-                sverено.append(f'{metka} ({vid}): сошлось — ' + '; '.join(r["sverено"]))
+            if r["sverilos"]:
+                sverilos.append(f'{metka} ({vid}): сошлось — ' + '; '.join(r["sverilos"]))
     def blok(zagolovok, strings, pusto):
         L.append(""); L.append(f"── {zagolovok} — {len(strings)}")
         L.extend("   " + s for s in strings) if strings else L.append(f"   {pusto}")
@@ -548,9 +550,10 @@ def otchyot(slides_dir, zamok_dir):
     blok("ЗАПИСИ НЕТ (источник кадра в замке не найден)", netzap, "ни одного")
     blok("НЕ ЗАКРЕПЛЕНО В ЗАМКЕ (часть сверить нечем)", nezakr, "ни одной")
     blok("ЗАКОННЫЙ ПРОЧЕРК (дивайдеры, обложки, учебные конструкции)", procherk, "ни одного")
-    blok("СВЕРЕНО И СОШЛОСЬ", sverено, "ни одной записи")
-    L.append(""); L.append("── ЧЕГО ЭТА ПРОГРАММА НЕ ПРОВЕРЯЕТ")
-    for s in SLEPOTA: L.append(f"   · {s}")
+    blok("СВЕРЕНО И СОШЛОСЬ", sverilos, "ни одной записи")
+    # Блок границ печатает ОБЩИЙ ПЕЧАТНИК (вызов в `__main__`), и здесь его
+    # больше нет: свой заголовок был написан с рамкой и без двоеточия —
+    # четвёртое написание одного и того же (§2.3.58).
     kod = 2 if (rash or dvoit or nerazobr) else (1 if (netzap or nezakr) else 0)
     L.append("")
     L.append({0: "ВЕРДИКТ: сверено и сошлось всё. Код 0.",
@@ -558,7 +561,9 @@ def otchyot(slides_dir, zamok_dir):
                  "«не закреплено»). Код 1.",
               2: "ВЕРДИКТ: есть расхождение, противоречие в замке или неразобранный подвал. "
                  "Код 2."}[kod])
-    return kod, L
+    ohvat = (len(sverilos),
+             len(sverilos) + len(netzap) + len(nezakr) + len(rash) + len(nerazobr))
+    return kod, L, ohvat
 
 # ------------------------------------------------------------------ самопроверка
 # Каждая проба РАЗНОСТНАЯ: сначала правильный вход, на котором сторож обязан МОЛЧАТЬ, потом
@@ -597,8 +602,15 @@ ALPHA = ('source: "[Jumper J. и др., Nature 596:583–589 (2021)]'
          '(https://doi.org/10.1000/alpha-1)"')
 
 def _pusk(kadry, zamok_text=ZAMOK_OBRAZETS):
+    """Отдаёт (код, строки) — охват отбрасывается ЗДЕСЬ, а не у каждой пробы.
+
+    `otchyot` стал возвращать третьим значением охват; пять проб распаковывали
+    два. Разворачивать их по одной значило бы разнести одну правку по пяти
+    местам и дать пятый шанс разойтись.
+    """
     sl, zm = _sreda(zamok_text, kadry)
-    return otchyot(sl, zm)
+    kod, L, _ohvat = otchyot(sl, zm)
+    return kod, L
 
 def _est(lines, igla):
     return any(igla in s for s in lines)
@@ -668,10 +680,10 @@ def _p7():
     sl, zm = _sreda(kadry=[("s02-a.md", ALPHA)])
     with open(os.path.join(sl, "s01-b.md"), 'w', encoding='utf-8') as fh:
         fh.write('---\nid: s01\ntitle: "Кадр без подвала"\n---\n\nтело\n')
-    kod, L = otchyot(sl, zm)
+    kod, L, _ = otchyot(sl, zm)
     assert kod == 2 and _est(L, "поля source в заголовочном блоке нет"), f"не названо: {L}"
     sl2, zm2 = _sreda(kadry=[("s02-a.md", ALPHA)])
-    kod2, L2 = otchyot(sl2, zm2)
+    kod2, L2, _ = otchyot(sl2, zm2)
     assert kod2 == 0, f"парный правильный вход дал код {kod2}: {L2}"
 
 @probe("источник без записи в замке — в «записи нет», код НЕ нулевой")
@@ -774,24 +786,24 @@ def _p15():
 @probe("пустой вход — ОТКАЗ с кодом 2, а не «сверено и сошлось»")
 def _p16():
     sl, zm = _sreda(kadry=[])
-    kod, L = otchyot(sl, zm)
+    kod, L, _ = otchyot(sl, zm)
     assert kod == 2 and _est(L, "ОТКАЗ"), f"пустой каталог кадров дал код {kod}: {L}"
     assert _est(L, "Вердикта нет"), f"отказ не назван отказом: {L}"
     assert not _est(L, "ВЕРДИКТ: сверено и сошлось"), f"отказ выдан за чистый прогон: {L}"
-    kod2, L2 = otchyot(os.path.join(sl, "нет-такого"), zm)
+    kod2, L2, _ = otchyot(os.path.join(sl, "нет-такого"), zm)
     assert kod2 == 2 and _est(L2, "каталога кадров нет"), f"нет каталога, а код {kod2}: {L2}"
     sl3, zm3 = _sreda(kadry=[("s01-a.md", ALPHA)])
-    kod3, _ = otchyot(sl3, zm3)
+    kod3, _, _ = otchyot(sl3, zm3)
     assert kod3 == 0, f"парный непустой вход дал код {kod3}"
 
 @probe("пустой замок — ОТКАЗ, а не «записи нет» на каждый кадр")
 def _p17():
     sl, zm = _sreda(zamok_text="", kadry=[("s01-a.md", ALPHA)])
-    kod, L = otchyot(sl, zm)
+    kod, L, _ = otchyot(sl, zm)
     assert kod == 2 and _est(L, "ОТКАЗ"), f"пустой замок дал код {kod}: {L}"
     assert not _est(L, "ЗАПИСИ НЕТ"), f"пустой замок выдан за «записи нет»: {L}"
     sl2, zm2 = _sreda(kadry=[("s01-a.md", ALPHA)])
-    kod2, _ = otchyot(sl2, zm2)
+    kod2, _, _ = otchyot(sl2, zm2)
     assert kod2 == 0, "парный вход с замком дал отказ"
 
 @probe("площадка (не публикация): адрес сверяется, остальное названо несверяемым")
@@ -1000,7 +1012,7 @@ def build_parser():
                     help='каталог лекции (по умолчанию — родитель этого файла)')
     ap.add_argument('--kadry', default=None, help=f'каталог кадров (по умолчанию {SLIDES_DIR})')
     ap.add_argument('--zamok', default=None, help=f'каталог замка (по умолчанию {ZAMOK_DIR})')
-    ap.add_argument('--selftest', action='store_true', help='только самопроверка, пробы по именам')
+    ap.add_argument('--selftest', '--samoproverka', action='store_true', help='только самопроверка, пробы по именам')
     return ap
 
 def main(argv=None):
@@ -1019,9 +1031,13 @@ def main(argv=None):
     zamok = args.zamok or os.path.join(root, ZAMOK_DIR)
     print(f"самопроверка: проб {total}, из них разностных {diff} — пройдена")
     print(f"кадры: {slides}\nзамок: {zamok}\n", flush=True)
-    kod, lines = otchyot(slides, zamok)
+    kod, lines, ohvat = otchyot(slides, zamok)
+    # ОТКАЗЫ по-прежнему уходят в поток ошибок — это различение старше
+    # общего печатника и им не отменяется; печатник берёт на себя блок
+    # границ и обязательную долю охвата, а не маршрутизацию строк.
     for line in lines:
         print(line, file=(sys.stderr if kod == 2 and line.startswith("ОТКАЗ") else sys.stdout))
+    shablon.pechat("", [], SLEPOTA, ohvat=ohvat)
     return kod
 
 if __name__ == '__main__':

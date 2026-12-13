@@ -391,6 +391,6 @@ def otchyot_tiho(slides: pathlib.Path) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--samoproverka":
+    if {"--samoproverka", "--selftest"} & set(sys.argv):
         sys.exit(samoproverka())
     sys.exit(otchyot())

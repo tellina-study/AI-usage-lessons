@@ -300,6 +300,6 @@ def samoproverka() -> int:
 
 
 if __name__ == "__main__":
-    if "--samoproverka" in sys.argv:
+    if {"--samoproverka", "--selftest"} & set(sys.argv):
         sys.exit(samoproverka())
     sys.exit(projti())

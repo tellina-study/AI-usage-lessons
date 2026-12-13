@@ -12,8 +12,9 @@ source_of_truth: ["rework/architecture.md", "rework/soderzhatelny-plan.md", "rew
 ## 0. Что это и как этим пользоваться
 
 Это задание на главу. Оно **не содержит решений** — все решения уже приняты владельцем курса
-и записаны в журнале `rework/journal-resheniy.md` (записи Р-1…Р-18 — в части 1,
-`rework/journal-resheniy-chast1.md`). Бриф их собирает в одно
+и записаны в журнале `rework/journal-resheniy.md` (ранние записи — в архивных частях
+`rework/journal-resheniy-chast1.md` Р-1/1 … Р-20/1, `-chast2.md` Р-21/1 … Р-28/1,
+`-chast3.md` Р-29/1 … Р-36/3). Бриф их собирает в одно
 место и переводит в требования к тексту.
 
 Две части:

@@ -2,9 +2,8 @@
  "release_id": "audiokniga_01",
  "genre": "audiobook",
  "oformlenie": {
-  "zastavka": "oformlenie/prepared/audiokniga-znak-glavy.opus",
+  "znak_glavy": "oformlenie/prepared/audiokniga-znak-glavy.opus",
   "podlozhka": "oformlenie/prepared/atmosfera-ulitsa.opus",
-  "otbivka": null,
   "kontsovka": "oformlenie/prepared/audiokniga-kontsovka.opus"
  },
  "mix": {

@@ -3,6 +3,7 @@
  "genre": "podcast",
  "oformlenie": {
   "zastavka": "oformlenie/prepared/podkast-zastavka.opus",
+  "podvodka": "oformlenie/prepared/podkast-podvodka.opus",
   "podlozhka": "oformlenie/prepared/podkast-podlozhka.opus",
   "otbivka": "oformlenie/prepared/podkast-otbivka.opus",
   "kontsovka": "oformlenie/prepared/podkast-kontsovka.opus"
@@ -49,7 +50,7 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.5
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -65,7 +66,8 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.0,
+     "overlap_prev_sec": 0.18
     },
     {
      "type": "speech",
@@ -81,7 +83,8 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 1.1
+     "pause_after": 1.1,
+     "overlap_prev_sec": 0.22
     }
    ]
   },
@@ -97,12 +100,12 @@
      "speed": 0.98,
      "pitch_semitones": 0.0,
      "text": "Давай по порядку. Берём бесплатную модель шлюза — фиш-аудио эс-три-про. Шлём ей один и тот же текст, без всякой разметки, два раза подряд. Два вызова, одна строка на входе.",
-     "phonetic_text": "Давай по порядку. Берём бесплатную модель шлюза — фиш-+аудио эс-три-про. Шлём ей один и тот же текст, без всякой разметки, два раза подряд. Два вызова, одна строка на входе.",
+     "phonetic_text": "Давай по порядку. Берём бесплатную модель шлюза — фиш-аудио эс-три-про. Шлём ей один и тот же текст, без всякой разметки, два раза подряд. Два вызова, одна строка на входе.",
      "gain_db": 0.0,
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": "auto",
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -118,7 +121,8 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.35,
+     "overlap_prev_sec": 0.3
     },
     {
      "type": "speech",
@@ -134,7 +138,7 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -150,7 +154,8 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.0,
+     "overlap_prev_sec": 0.25
     },
     {
      "type": "speech",
@@ -166,7 +171,8 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.5
+     "pause_after": 0.5,
+     "overlap_prev_sec": 0.25
     },
     {
      "type": "speech",
@@ -182,7 +188,7 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": "auto",
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -198,7 +204,8 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.35,
+     "overlap_prev_sec": 0.3
     },
     {
      "type": "speech",
@@ -214,7 +221,7 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -230,7 +237,8 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 1.1
+     "pause_after": 1.1,
+     "overlap_prev_sec": 0.25
     }
    ]
   },
@@ -246,7 +254,7 @@
      "speed": 1.08,
      "pitch_semitones": 0.0,
      "text": "А Пайпер туда же?",
-     "phonetic_text": "А П+айпер туда же?",
+     "phonetic_text": "А Пайпер туда же?",
      "gain_db": 0.0,
      "pan": -0.15,
      "reverb_send": 0.04,
@@ -262,12 +270,12 @@
      "speed": 1.0,
      "pitch_semitones": 0.0,
      "text": "Туда же, только по понятной причине. У голоса в конфиге стоит нойз-скейл ноль целых пять десятых и нойз-дабл-ю ноль целых триста тридцать три тысячных. Это шум, который сэмплируется внутри графа модели. Параметра для фиксации случайного зерна публичный интерфейс не даёт вовсе.",
-     "phonetic_text": "Туда же, только по понятной причине. У голоса в конфиге стоит н+ойз-скейл ноль целых пять десятых и н+ойз-дабл-ю ноль целых триста тридцать три тысячных. Это шум, который сэмплируется внутри графа модели. Параметра для фиксации случайного зерна публичный интерфейс не даёт вовсе.",
+     "phonetic_text": "Туда же, только по понятной причине. У голоса в конфиге стоит нойз-скейл ноль целых пять десятых и нойз-дабл-ю ноль целых триста тридцать три тысячных. Это шум, который сэмплируется внутри графа модели. Параметра для фиксации случайного зерна публичный интерфейс не даёт вовсе.",
      "gain_db": 0.0,
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": "auto",
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -283,7 +291,8 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.35,
+     "overlap_prev_sec": 0.2
     },
     {
      "type": "speech",
@@ -315,7 +324,7 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": "auto",
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -331,7 +340,8 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.35,
+     "overlap_prev_sec": 0.2
     },
     {
      "type": "speech",
@@ -342,7 +352,7 @@
      "speed": 1.0,
      "pitch_semitones": 0.0,
      "text": "Лечится. Ставим нойз-скейл в ноль — и повтор совпадает побитово, сумма та же.",
-     "phonetic_text": "Лечится. Ставим н+ойз-скейл в ноль — и повтор совпадает побитово, сумма та же.",
+     "phonetic_text": "Лечится. Ставим нойз-скейл в ноль — и повтор совпадает побитово, сумма та же.",
      "gain_db": 0.0,
      "pan": 0.15,
      "reverb_send": 0.04,
@@ -363,7 +373,7 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -379,7 +389,8 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.0,
+     "overlap_prev_sec": 0.3
     },
     {
      "type": "speech",
@@ -395,7 +406,8 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.35,
+     "overlap_prev_sec": 0.25
     },
     {
      "type": "speech",
@@ -405,8 +417,8 @@
      "emotion": "короткий вопрос",
      "speed": 1.08,
      "pitch_semitones": 0.0,
-     "text": "А Силеро?",
-     "phonetic_text": "А Сил+еро?",
+     "text": "А как себя ведёт Силеро?",
+     "phonetic_text": "А как себя ведёт Сил+еро?",
      "gain_db": 0.0,
      "pan": -0.15,
      "reverb_send": 0.04,
@@ -480,7 +492,7 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": "auto",
-     "pause_after": 0.35
+     "pause_after": 0.0
     },
     {
      "type": "speech",
@@ -496,7 +508,8 @@
      "pan": -0.15,
      "reverb_send": 0.04,
      "breath_before": null,
-     "pause_after": 0.35
+     "pause_after": 0.0,
+     "overlap_prev_sec": 0.25
     },
     {
      "type": "speech",
@@ -512,7 +525,8 @@
      "pan": 0.15,
      "reverb_send": 0.04,
      "breath_before": "auto",
-     "pause_after": 0.9
+     "pause_after": 0.9,
+     "overlap_prev_sec": 0.25
     },
     {
      "type": "speech",

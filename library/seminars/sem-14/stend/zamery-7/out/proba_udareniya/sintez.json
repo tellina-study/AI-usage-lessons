@@ -1,0 +1,362 @@
+{
+ "01_kak_seichas": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А</prosody><prosody pitch=\"x-high\"> Сил+еро?</prosody></speak>",
+  "эталон": "А Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/01_kak_seichas.wav",
+  "длительность_с": 0.7875,
+  "sha256": "05be50289c2dfca3446ec2deff87ef508784269fd08583ea634521cb9ae5a0d1",
+  "синтез_с": 2.8
+ },
+ "02_bez_podyoma": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А Сил+еро?</prosody></speak>",
+  "эталон": "А Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/02_bez_podyoma.wav",
+  "длительность_с": 0.7875,
+  "sha256": "3d10fbc1528e791d2ab98ade4d8cb99961b89727249f5689e4b5a1ff5adf6028",
+  "синтез_с": 2.1
+ },
+ "03_bez_znaka_s_podyomom": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А</prosody><prosody pitch=\"x-high\"> Силеро?</prosody></speak>",
+  "эталон": "А Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/03_bez_znaka_s_podyomom.wav",
+  "длительность_с": 0.8125,
+  "sha256": "6c7c30f451d981073dd5c87e04eca956448ae57982938c3049ec686d9b75dd7a",
+  "синтез_с": 0.29
+ },
+ "04_bez_znaka_bez_podyoma": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А Силеро?</prosody></speak>",
+  "эталон": "А Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/04_bez_znaka_bez_podyoma.wav",
+  "длительность_с": 0.8125,
+  "sha256": "c310e29fb009cdddec52f2b9f71b4f2e53ba1e22b2f5006984b63e03e1526e82",
+  "синтез_с": 0.11
+ },
+ "05_udar_na_i": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А С+илеро?</prosody></speak>",
+  "эталон": "А Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/05_udar_na_i.wav",
+  "длительность_с": 0.8125,
+  "sha256": "c310e29fb009cdddec52f2b9f71b4f2e53ba1e22b2f5006984b63e03e1526e82",
+  "синтез_с": 0.11
+ },
+ "06_udar_na_o": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А Силер+о?</prosody></speak>",
+  "эталон": "А Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/06_udar_na_o.wav",
+  "длительность_с": 0.775,
+  "sha256": "475fa9e119f8fc8b95afd4ef080274c230c649d98dec1c149fa3208efbecee1a",
+  "синтез_с": 0.29
+ },
+ "07_imya_ne_posledneye": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А Сил+еро,</prosody><prosody pitch=\"x-high\"> тоже?</prosody></speak>",
+  "эталон": "А Силеро, тоже?",
+  "файл": "zamery-7/out/proba_udareniya/07_imya_ne_posledneye.wav",
+  "длительность_с": 1.1875,
+  "sha256": "e5a9a03493d84e3e4317a637b38c08270efd64817c30b36c852ed7e407041997",
+  "синтез_с": 0.35
+ },
+ "08_dlinnee_vopros": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А движок Сил+еро</prosody><prosody pitch=\"x-high\"> тоже?</prosody></speak>",
+  "эталон": "А движок Силеро тоже?",
+  "файл": "zamery-7/out/proba_udareniya/08_dlinnee_vopros.wav",
+  "длительность_с": 1.525,
+  "sha256": "aaa04f5bc86ad4953f7d8b1e70bf21a835b36eba709700c17f207025a41b246c",
+  "синтез_с": 0.48
+ },
+ "09_nesushchaya_fraza": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Сил+еро воспроизводим побайтово из коробки.</prosody></speak>",
+  "эталон": "Силеро воспроизводим побайтово из коробки.",
+  "файл": "zamery-7/out/proba_udareniya/09_nesushchaya_fraza.wav",
+  "длительность_с": 3.1375,
+  "sha256": "6424b4be29a8a36e2b464744c1ac355f81639506217be0a30d77cfd5f53aedb2",
+  "синтез_с": 0.76
+ },
+ "10_nesushchaya_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Силеро воспроизводим побайтово из коробки.</prosody></speak>",
+  "эталон": "Силеро воспроизводим побайтово из коробки.",
+  "файл": "zamery-7/out/proba_udareniya/10_nesushchaya_bez_znaka.wav",
+  "длительность_с": 3.1625,
+  "sha256": "ad69e1b8f6cada5a76b404d0b655d4ca84c171464e3768f02bf0a1bf87142323",
+  "синтез_с": 0.76
+ },
+ "11_drugoy_golos": {
+  "голос": "baya",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А Сил+еро?</prosody></speak>",
+  "эталон": "А Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/11_drugoy_golos.wav",
+  "длительность_с": 0.8375,
+  "sha256": "a6b7c2136956a8ba941d73f7bc1d1b645c6a7023e185fbfcb529aa942a0c8082",
+  "синтез_с": 0.37
+ },
+ "20_payper": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А П+айпер туда же?</prosody></speak>",
+  "эталон": "А Пайпер туда же?",
+  "файл": "zamery-7/out/proba_udareniya/20_payper.wav",
+  "длительность_с": 1.325,
+  "sha256": "50904fd85927e80f6c70d41eaad95da8f8dddb06b95ba47ba4c94635344cac4a",
+  "синтез_с": 0.41
+ },
+ "21_payper_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А Пайпер туда же?</prosody></speak>",
+  "эталон": "А Пайпер туда же?",
+  "файл": "zamery-7/out/proba_udareniya/21_payper_bez_znaka.wav",
+  "длительность_с": 1.325,
+  "sha256": "50904fd85927e80f6c70d41eaad95da8f8dddb06b95ba47ba4c94635344cac4a",
+  "синтез_с": 0.19
+ },
+ "22_espik": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Он строит звук из фонем через эспик-эн-джи.</prosody></speak>",
+  "эталон": "Он строит звук из фонем через эспик-эн-джи.",
+  "файл": "zamery-7/out/proba_udareniya/22_espik.wav",
+  "длительность_с": 3.225,
+  "sha256": "29be22cbc0257d1a67a3405049e415518328a9dcd306eba32a4bb1b8d3637f04",
+  "синтез_с": 0.89
+ },
+ "23_ruakcent": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Инструмент называется РУ-Акц+ент.</prosody></speak>",
+  "эталон": "Инструмент называется РУ-Акцент.",
+  "файл": "zamery-7/out/proba_udareniya/23_ruakcent.wav",
+  "длительность_с": 2.45,
+  "sha256": "6f02e9c3c01e2333bcd68d466b24bc831b24f2948ebe33f004c010f9b483a964",
+  "синтез_с": 1.2
+ },
+ "24_ruakcent_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Инструмент называется РУ-Акцент.</prosody></speak>",
+  "эталон": "Инструмент называется РУ-Акцент.",
+  "файл": "zamery-7/out/proba_udareniya/24_ruakcent_bez_znaka.wav",
+  "длительность_с": 2.45,
+  "sha256": "6f02e9c3c01e2333bcd68d466b24bc831b24f2948ebe33f004c010f9b483a964",
+  "синтез_с": 0.36
+ },
+ "25_fish_audio": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Берём бесплатную модель шлюза — фиш-+аудио эс-три-про.</prosody></speak>",
+  "эталон": "Берём бесплатную модель шлюза — фиш-аудио эс-три-про.",
+  "файл": "zamery-7/out/proba_udareniya/25_fish_audio.wav",
+  "длительность_с": 4.1,
+  "sha256": "f04ed9d9509bee81efeabb3a2e7709e163bfc5b83a11996812260bfe27006774",
+  "синтез_с": 1.0
+ },
+ "26_noyz_skeyl": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">У голоса в конфиге стоит н+ойз-скейл ноль целых пять десятых.</prosody></speak>",
+  "эталон": "У голоса в конфиге стоит нойз-скейл ноль целых пять десятых.",
+  "файл": "zamery-7/out/proba_udareniya/26_noyz_skeyl.wav",
+  "длительность_с": 4.3125,
+  "sha256": "0225ebf9ee669490a964befa6db48db2c1bc6d235bb1fac86d0e96e8f044b127",
+  "синтез_с": 0.88
+ },
+ "27_yandeks": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Сил+еро и Я+ндекс его понимают.</prosody></speak>",
+  "эталон": "Силеро и Яндекс его понимают.",
+  "файл": "zamery-7/out/proba_udareniya/27_yandeks.wav",
+  "длительность_с": 2.425,
+  "sha256": "1c8b9366d44aa49c343355af9c787f3aeda150a8eae146492721ef20e9253018",
+  "синтез_с": 0.63
+ },
+ "28_yandeks_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Силеро и Яндекс его понимают.</prosody></speak>",
+  "эталон": "Силеро и Яндекс его понимают.",
+  "файл": "zamery-7/out/proba_udareniya/28_yandeks_bez_znaka.wav",
+  "длительность_с": 2.4875,
+  "sha256": "5938e992fe9a173f55bf25d0bb99a66e3d410855961320717b1c5a0d5b44b70a",
+  "синтез_с": 0.6
+ },
+ "30_chto_s": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А что с</prosody><prosody pitch=\"x-high\"> Сил+еро?</prosody></speak>",
+  "эталон": "А что с Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/30_chto_s.wav",
+  "длительность_с": 1.075,
+  "sha256": "c93c7d369a27f95e24816bea734049527ad7a94f170e3c6611478823085ab388",
+  "синтез_с": 0.33
+ },
+ "31_u_kak": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А у Сил+еро</prosody><prosody pitch=\"x-high\"> как?</prosody></speak>",
+  "эталон": "А у Силеро как?",
+  "файл": "zamery-7/out/proba_udareniya/31_u_kak.wav",
+  "длительность_с": 1.1625,
+  "sha256": "98aa3532082be5a1647100f6cdd4714d1672085230c0f716332f8e61ce7ab9a0",
+  "синтез_с": 0.36
+ },
+ "32_kak_vedyot": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А как себя ведёт</prosody><prosody pitch=\"x-high\"> Сил+еро?</prosody></speak>",
+  "эталон": "А как себя ведёт Силеро?",
+  "файл": "zamery-7/out/proba_udareniya/32_kak_vedyot.wav",
+  "длительность_с": 1.625,
+  "sha256": "2cd715cbf8bfed102db693618ab33b54bd959c8f6455ad93d10946020e6872ca",
+  "синтез_с": 0.46
+ },
+ "33_a_silero_to": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А Сил+еро? Там так</prosody><prosody pitch=\"x-high\"> же?</prosody></speak>",
+  "эталон": "А Силеро? Там так же?",
+  "файл": "zamery-7/out/proba_udareniya/33_a_silero_to.wav",
+  "длительность_с": 2.0375,
+  "sha256": "0284cb74c1f9501f2a413d1ecddc1e76bdfa2854ae199bd76ed2eb6f3cd6a181",
+  "синтез_с": 0.5
+ },
+ "34_u_silero_tak": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">А у Сил+еро так</prosody><prosody pitch=\"x-high\"> же?</prosody></speak>",
+  "эталон": "А у Силеро так же?",
+  "файл": "zamery-7/out/proba_udareniya/34_u_silero_tak.wav",
+  "длительность_с": 1.375,
+  "sha256": "e845d3e25d0e81a31aed6dcf9fa8c172e792423c6387013bba99c3ea4f1c390b",
+  "синтез_с": 0.44
+ },
+ "40_fish_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Берём бесплатную модель шлюза — фиш-аудио эс-три-про.</prosody></speak>",
+  "эталон": "Берём бесплатную модель шлюза — фиш-аудио эс-три-про.",
+  "файл": "zamery-7/out/proba_udareniya/40_fish_bez_znaka.wav",
+  "длительность_с": 4.1,
+  "sha256": "f04ed9d9509bee81efeabb3a2e7709e163bfc5b83a11996812260bfe27006774",
+  "синтез_с": 0.59
+ },
+ "41_noyz_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">У голоса в конфиге стоит нойз-скейл ноль целых пять десятых.</prosody></speak>",
+  "эталон": "У голоса в конфиге стоит нойз-скейл ноль целых пять десятых.",
+  "файл": "zamery-7/out/proba_udareniya/41_noyz_bez_znaka.wav",
+  "длительность_с": 4.3125,
+  "sha256": "0225ebf9ee669490a964befa6db48db2c1bc6d235bb1fac86d0e96e8f044b127",
+  "синтез_с": 0.61
+ },
+ "42_espik_so_znakom": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Он строит звук из фонем через эсп+ик-эн-джи.</prosody></speak>",
+  "эталон": "Он строит звук из фонем через эспик-эн-джи.",
+  "файл": "zamery-7/out/proba_udareniya/42_espik_so_znakom.wav",
+  "длительность_с": 3.2,
+  "sha256": "8b25a0402e149c99e6c3aec88b2c0de9e4030205d9db5f88a3e909077322c643",
+  "синтез_с": 0.66
+ },
+ "43_polli": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Остаётся Амаз+он П+олли.</prosody></speak>",
+  "эталон": "Остаётся Амазон Полли.",
+  "файл": "zamery-7/out/proba_udareniya/43_polli.wav",
+  "длительность_с": 1.925,
+  "sha256": "98b9edcf6d6b44bb92a3c41bcb528ebc618c3504bffed7f9197a8e40087d32f8",
+  "синтез_с": 0.54
+ },
+ "44_polli_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Остаётся Амазон Полли.</prosody></speak>",
+  "эталон": "Остаётся Амазон Полли.",
+  "файл": "zamery-7/out/proba_udareniya/44_polli_bez_znaka.wav",
+  "длительность_с": 1.925,
+  "sha256": "98b9edcf6d6b44bb92a3c41bcb528ebc618c3504bffed7f9197a8e40087d32f8",
+  "синтез_с": 0.24
+ },
+ "50_udareniya_so_znakom": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Плюс перед гласной — знак удар+ения.</prosody></speak>",
+  "эталон": "Плюс перед гласной — знак ударения.",
+  "файл": "zamery-7/out/proba_udareniya/50_udareniya_so_znakom.wav",
+  "длительность_с": 2.375,
+  "sha256": "6f2ae2902b9d50d48a51b890ad742568f7c4b821bfb7761a29025bb4b06f12fe",
+  "синтез_с": 0.65
+ },
+ "51_udareniya_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Плюс перед гласной — знак ударения.</prosody></speak>",
+  "эталон": "Плюс перед гласной — знак ударения.",
+  "файл": "zamery-7/out/proba_udareniya/51_udareniya_bez_znaka.wav",
+  "длительность_с": 2.375,
+  "sha256": "6f2ae2902b9d50d48a51b890ad742568f7c4b821bfb7761a29025bb4b06f12fe",
+  "синтез_с": 0.34
+ },
+ "52_akcentator_so_znakom": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Встроенный акцент+атор Силеро ошибся.</prosody></speak>",
+  "эталон": "Встроенный акцентатор Силеро ошибся.",
+  "файл": "zamery-7/out/proba_udareniya/52_akcentator_so_znakom.wav",
+  "длительность_с": 2.7875,
+  "sha256": "200d04df78fa4c81c54880331a209ab4565f386a5ec5801b24e967681e955e4d",
+  "синтез_с": 0.61
+ },
+ "53_akcentator_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Встроенный акцентатор Силеро ошибся.</prosody></speak>",
+  "эталон": "Встроенный акцентатор Силеро ошибся.",
+  "файл": "zamery-7/out/proba_udareniya/53_akcentator_bez_znaka.wav",
+  "длительность_с": 2.7875,
+  "sha256": "200d04df78fa4c81c54880331a209ab4565f386a5ec5801b24e967681e955e4d",
+  "синтез_с": 0.34
+ },
+ "54_omografy_so_znakom": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Русские омогр+афы без него неразрешимы.</prosody></speak>",
+  "эталон": "Русские омографы без него неразрешимы.",
+  "файл": "zamery-7/out/proba_udareniya/54_omografy_so_znakom.wav",
+  "длительность_с": 2.7,
+  "sha256": "d0ba61aaa590b9734d68ded3edd3733cdae9ba396ec1ee0aec8930d37090357c",
+  "синтез_с": 0.57
+ },
+ "55_omografy_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Русские омографы без него неразрешимы.</prosody></speak>",
+  "эталон": "Русские омографы без него неразрешимы.",
+  "файл": "zamery-7/out/proba_udareniya/55_omografy_bez_znaka.wav",
+  "длительность_с": 2.7125,
+  "sha256": "feea9b6762a9e0a026fff4a2f692001da1afefea1510794de0086a4f469ff84e",
+  "синтез_с": 0.61
+ },
+ "56_fonemizaciyu_so_znakom": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Он сломал фонемиз+ацию соседнего слова.</prosody></speak>",
+  "эталон": "Он сломал фонемизацию соседнего слова.",
+  "файл": "zamery-7/out/proba_udareniya/56_fonemizaciyu_so_znakom.wav",
+  "длительность_с": 2.9875,
+  "sha256": "1514d061fa2d7d8c46fabd39118c73c6275775fb16b42aaab8edf6d62c64cb4e",
+  "синтез_с": 0.63
+ },
+ "57_fonemizaciyu_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Он сломал фонемизацию соседнего слова.</prosody></speak>",
+  "эталон": "Он сломал фонемизацию соседнего слова.",
+  "файл": "zamery-7/out/proba_udareniya/57_fonemizaciyu_bez_znaka.wav",
+  "длительность_с": 2.9875,
+  "sha256": "1514d061fa2d7d8c46fabd39118c73c6275775fb16b42aaab8edf6d62c64cb4e",
+  "синтез_с": 0.39
+ },
+ "58_zamok_so_znakom": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Старый з+амок стоял на горе.</prosody></speak>",
+  "эталон": "Старый замок стоял на горе.",
+  "файл": "zamery-7/out/proba_udareniya/58_zamok_so_znakom.wav",
+  "длительность_с": 2.175,
+  "sha256": "179d6d2b797a91cc2313cdca0844546255b25ad390c1688c4ea6458c26e50eb5",
+  "синтез_с": 0.6
+ },
+ "59_zamok_bez_znaka": {
+  "голос": "aidar",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Старый замок стоял на горе.</prosody></speak>",
+  "эталон": "Старый замок стоял на горе.",
+  "файл": "zamery-7/out/proba_udareniya/59_zamok_bez_znaka.wav",
+  "длительность_с": 2.1625,
+  "sha256": "1c54a95e85252262fe924465ef6f6dd23dfcb509c6b03f78cb54608388390a3a",
+  "синтез_с": 0.51
+ }
+}

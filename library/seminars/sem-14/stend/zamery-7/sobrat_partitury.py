@@ -20,6 +20,9 @@ OUT = os.path.join(BASE, 'partitury')
 STEND = os.path.abspath(os.path.join(BASE, '..'))
 
 SILERO_VOICES = {'aidar', 'baya', 'kseniya', 'xenia', 'eugene'}
+# закрытый список ключей оформления — FORMAT-PARTITURY-v2.md, «Ключи oformlenie»
+OFORMLENIE_KEYS = {'zastavka', 'podvodka', 'podlozhka', 'otbivka', 'znak_glavy', 'kontsovka'}
+PREDEL_OVERLAP_S = 0.6
 
 def ws(s):
     return re.sub(r'\s+', ' ', s).strip()
@@ -28,6 +31,16 @@ def bez_plusa(s):
     return s.replace('+', '')
 
 PAUSE_RE = re.compile(r'\[пауза\s+([0-9]+),([0-9]+)\s*с\]')
+PEREB_RE = re.compile(r'^\s*\[перебивание\s+([0-9]+),([0-9]+)\s*с\]\s*')
+
+
+def snyat_perebivanie(text):
+    """Снимает маркер [перебивание N,NN с] с начала реплики.
+    Возвращает (текст без маркера, overlap_prev_sec или 0.0)."""
+    m = PEREB_RE.match(text)
+    if not m:
+        return text, 0.0
+    return text[m.end():], float(m.group(1) + '.' + m.group(2))
 
 def split_pauses(text, default_pause):
     """Режет блок по маркерам [пауза N,N с]; значение маркера становится pause_after
@@ -200,7 +213,13 @@ def build_podkast():
             continue
         who = PODKAST_ROLI[m.group(1)]
         g = PODKAST_GOLOSA[who]
-        for i, (seg, pause) in enumerate(split_pauses(m.group(2), 0.35), start=1):
+        telo, overlap = snyat_perebivanie(m.group(2))
+        if overlap and not cur['timeline']:
+            sys.exit('перебивание на ПЕРВОЙ реплике сцены %s: накладывать не на что, '
+                     'между сценами стоит отбивка' % cur['scene_id'])
+        if overlap > 0.6:
+            sys.exit('перебивание %.2f с больше предела 0,6 с — речь станет кашей' % overlap)
+        for i, (seg, pause) in enumerate(split_pauses(telo, 0.35), start=1):
             n += 1
             meta = POD_META.get(n, {})
             cur['timeline'].append({
@@ -219,11 +238,18 @@ def build_podkast():
                 'breath_before': meta.get('breath_before', None),
                 'pause_after': meta.get('pause_after', pause),
             })
+            if i == 1 and overlap:
+                # Формат v2: overlap_prev_sec взаимоисключим с pause_after предыдущей
+                # реплики. Гасим её паузу ЯВНО, чтобы выбор делала партитура, а не
+                # рендерер по правилу разрешения конфликта.
+                cur['timeline'][-1]['overlap_prev_sec'] = overlap
+                cur['timeline'][-2]['pause_after'] = 0.0
     return {
         'release_id': 'podkast_01',
         'genre': 'podcast',
         'oformlenie': {
             'zastavka':  'oformlenie/prepared/podkast-zastavka.opus',
+            'podvodka':  'oformlenie/prepared/podkast-podvodka.opus',
             'podlozhka': 'oformlenie/prepared/podkast-podlozhka.opus',
             'otbivka':   'oformlenie/prepared/podkast-otbivka.opus',
             'kontsovka': 'oformlenie/prepared/podkast-kontsovka.opus',
@@ -355,10 +381,9 @@ def build_audiokniga():
         'release_id': 'audiokniga_01',
         'genre': 'audiobook',
         'oformlenie': {
-            'zastavka':  'oformlenie/prepared/audiokniga-znak-glavy.opus',
-            'podlozhka': 'oformlenie/prepared/atmosfera-ulitsa.opus',
-            'otbivka':   None,
-            'kontsovka': 'oformlenie/prepared/audiokniga-kontsovka.opus',
+            'znak_glavy': 'oformlenie/prepared/audiokniga-znak-glavy.opus',
+            'podlozhka':  'oformlenie/prepared/atmosfera-ulitsa.opus',
+            'kontsovka':  'oformlenie/prepared/audiokniga-kontsovka.opus',
         },
         'mix': {'target_lufs': -18.0, 'bg_below_speech_db': 20.0, 'duck_db': 6.0,
                 'duck_attack_ms': 20, 'duck_release_ms': 400, 'crossfade_sec': 3.0},
@@ -373,6 +398,8 @@ def proverit(p, imya):
         if k not in p:
             errors.append('%s: нет ключа %s' % (imya, k))
     for key, path in p['oformlenie'].items():
+        if key not in OFORMLENIE_KEYS:
+            errors.append('%s: ключа оформления «%s» в формате v2 нет' % (imya, key))
         if path is None:
             continue
         full = os.path.join(STEND, path)
@@ -388,6 +415,15 @@ def proverit(p, imya):
                 errors.append('%s: pitch_semitones вне ±2' % imya)
             if el['phonetic_text'].replace('+', '') != el['text']:
                 errors.append('%s: text != phonetic_text без плюсов: %r' % (imya, el['text'][:40]))
+            ov = el.get('overlap_prev_sec', 0.0)
+            if ov > PREDEL_OVERLAP_S:
+                errors.append('%s: overlap_prev_sec %.2f > предела %.2f' % (imya, ov, PREDEL_OVERLAP_S))
+        for j, el in enumerate(sc['timeline']):
+            if el.get('overlap_prev_sec'):
+                if j == 0:
+                    errors.append('%s: наложение на первой реплике сцены %s' % (imya, sc['scene_id']))
+                elif sc['timeline'][j - 1]['pause_after'] != 0.0:
+                    errors.append('%s: наложение при незанулённой pause_after предыдущей' % imya)
     return errors, n
 
 def slogi(p):
@@ -412,8 +448,10 @@ if __name__ == '__main__':
             json.dump(p, f, ensure_ascii=False, indent=1)
             f.write('\n')
         sl = slogi(p)
+        ov = [el.get('overlap_prev_sec', 0.0) for sc in p['scenes'] for el in sc['timeline']]
         print('%-11s элементов %3d · слогов %4d · речь ~%3d с при 4,5 слог/с · пауз %5.1f с'
-              % (imya, n, sl, round(sl / 4.5), pauzy(p)))
+              ' · наложений %d на %.2f с'
+              % (imya, n, sl, round(sl / 4.5), pauzy(p), len([x for x in ov if x]), sum(ov)))
     if bad:
         print('\nОШИБКИ:')
         for b in bad:

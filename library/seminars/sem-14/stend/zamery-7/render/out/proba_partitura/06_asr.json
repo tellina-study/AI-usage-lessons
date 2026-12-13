@@ -1,0 +1,56 @@
+{
+ "_модель": "faster-whisper small, cpu, int8",
+ "_загрузка_модели_с": 3.1,
+ "_предел_времени_на_файл_с": 420,
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_a__00_vedushchiy_iz_vypuska.wav": {
+  "текст": "Выпуск седьмой. Говорим о том, где звук выпуска собирают машиной.",
+  "исход": "готово",
+  "расшифровка_с": 3.44,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_a__01_gostya_iz_vypuska.wav": {
+  "текст": "А кто решает, что считается голосом?",
+  "исход": "готово",
+  "расшифровка_с": 3.03,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_b__00_vedushchiy_iz_vypuska.wav": {
+  "текст": "Ответ короткий. Решает тот, кто подписывает выпуск в своем имени.",
+  "исход": "готово",
+  "расшифровка_с": 3.38,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_b__01_gostya_iz_vypuska.wav": {
+  "текст": "Подписывает и отвечает.",
+  "исход": "готово",
+  "расшифровка_с": 2.99,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/master/proba_vypuska_07.wav": {
+  "текст": "Выпуск 7 Говорим о том, где звук выпуска собирает машиной. А кто решает, что считается голосом? Ответ короткий. Решает тот, кто подписывает выпуск в своем имени. Подписывает и отвечает.",
+  "исход": "готово",
+  "расшифровка_с": 7.59,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "_клипы": {
+  "proba_scene_a__00_vedushchiy": "out/proba_partitura/klipy/proba_scene_a__00_vedushchiy_iz_vypuska.wav",
+  "proba_scene_a__01_gostya": "out/proba_partitura/klipy/proba_scene_a__01_gostya_iz_vypuska.wav",
+  "proba_scene_b__00_vedushchiy": "out/proba_partitura/klipy/proba_scene_b__00_vedushchiy_iz_vypuska.wav",
+  "proba_scene_b__01_gostya": "out/proba_partitura/klipy/proba_scene_b__01_gostya_iz_vypuska.wav"
+ },
+ "_целиком": "out/proba_partitura/master/proba_vypuska_07.wav",
+ "_sha": {
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_a__00_vedushchiy_iz_vypuska.wav": "904c43880eb263d5430d5965af86bfbcec0edc3e246384afbfaad3ba045f8663",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_a__01_gostya_iz_vypuska.wav": "c5f7e30cfe9a275841f8e73b195c424d3eec0346bf0bdd60edc346a361f09693",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_b__00_vedushchiy_iz_vypuska.wav": "e42e95fb34f79e995cbdfeaaf7c3dd0f529031a4dc8f6c99eabe4cab30696830",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/klipy/proba_scene_b__01_gostya_iz_vypuska.wav": "b22a5d9b75bdeb293d96cc094cda3fc3d93bc404d875be7944c41dbe0685df8f",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/proba_partitura/master/proba_vypuska_07.wav": "e2759d7b44e0af048a54481cf4c81ef9bcfdc497748fbe882298572e55a96f10"
+ },
+ "_перерасшифровано_в_этот_прогон": 0,
+ "_взято_из_кеша": 5
+}

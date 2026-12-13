@@ -1,0 +1,317 @@
+{
+ "_модель": "faster-whisper small, cpu, int8",
+ "_загрузка_модели_с": 3.06,
+ "_предел_времени_на_файл_с": 420,
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__00_boris_iz_vypuska.wav": {
+  "текст": "Привет! Это разбор нашего собственного стенда того, что мы намеряли за неделю и чего не ждали.",
+  "исход": "готово",
+  "расшифровка_с": 3.93,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__01_lena_iz_vypuska.wav": {
+  "текст": "и сразу главное мы неделю сравнивали варианты разметки на слух это сравнение можно выбросить",
+  "исход": "готово",
+  "расшифровка_с": 3.51,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__02_boris_iz_vypuska.wav": {
+  "текст": "Не всё. Почти.",
+  "исход": "готово",
+  "расшифровка_с": 2.78,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__03_lena_iz_vypuska.wav": {
+  "текст": "почти всё, ту часть которую мы делали на бесплатных моделях шлюза.",
+  "исход": "готово",
+  "расшифровка_с": 3.23,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__00_boris_iz_vypuska.wav": {
+  "текст": "Давай по порядку. Берем бесплатную модель шлюза Fishaudia S3 Pro. Шлем я1 и тот же текст без всякой разметки 2 раза подряд. Два вызова, одна строка на входе.",
+  "исход": "готово",
+  "расшифровка_с": 4.58,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__01_lena_iz_vypuska.wav": {
+  "текст": "и получаем два разных файла.",
+  "исход": "готово",
+  "расшифровка_с": 2.92,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__02_boris_iz_vypuska.wav": {
+  "текст": "Побайтовы разных, длительность 4,75 секунды в первый раз 4,127 во второй.",
+  "исход": "готово",
+  "расшифровка_с": 3.56,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__03_lena_iz_vypuska.wav": {
+  "текст": "Это полсотни миллисекунд и рунда.",
+  "исход": "готово",
+  "расшифровка_с": 3.14,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__04_boris_iz_vypuska.wav": {
+  "текст": "Длительность ерунда, согласен.",
+  "исход": "готово",
+  "расшифровка_с": 3.05,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__05_boris_iz_vypuska.wav": {
+  "текст": "А разброс высоты тона 16,4 герца против 24,6 в полтора раза.",
+  "исход": "готово",
+  "расшифровка_с": 3.19,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__06_lena_iz_vypuska.wav": {
+  "текст": "Вот это уже не ерунда. Ровно в этих единицах мы и мерили живость разметки.",
+  "исход": "готово",
+  "расшифровка_с": 3.44,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__07_boris_iz_vypuska.wav": {
+  "текст": "Да, разница между вариантами разметки выходила у нас того же порядка, несколько герц.",
+  "исход": "готово",
+  "расшифровка_с": 3.5,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__08_lena_iz_vypuska.wav": {
+  "текст": "То есть неделю мы мерили собственный шум генератора.",
+  "исход": "готово",
+  "расшифровка_с": 3.09,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__00_boris_iz_vypuska.wav": {
+  "текст": "А Пайперту даже?",
+  "исход": "готово",
+  "расшифровка_с": 3.04,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__01_lena_iz_vypuska.wav": {
+  "текст": "Туда же, только по понятной причине. У голоса в конфиге стоит носискейл 0,5 и нось W0,333. Это шум, который сэмплируется внутри графа модели. Параметра для фиксации случайного зерна публичной интерфейс не даёт вовсе.",
+  "исход": "готово",
+  "расшифровка_с": 5.34,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__02_boris_iz_vypuska.wav": {
+  "текст": "Измеримо.",
+  "исход": "готово",
+  "расшифровка_с": 3.03,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__03_lena_iz_vypuska.wav": {
+  "текст": "641 580 байт в одном прогоне, 638 508 в другом, на одной и той же фразе.",
+  "исход": "готово",
+  "расшифровка_с": 3.63,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__04_lena_iz_vypuska.wav": {
+  "текст": "И расшифровка разная. Вместо Москвы. Маска. Вместо октября. Септибря.",
+  "исход": "готово",
+  "расшифровка_с": 4.24,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__05_boris_iz_vypuska.wav": {
+  "текст": "Лечится.",
+  "исход": "готово",
+  "расшифровка_с": 3.03,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__06_lena_iz_vypuska.wav": {
+  "текст": "Лечится, ставим носискейл в ноль и повтор совпадает побитого, сумма тажа.",
+  "исход": "готово",
+  "расшифровка_с": 3.67,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__07_lena_iz_vypuska.wav": {
+  "текст": "Цена, голос становится суша. Насколько суша, мы не слушали ни разу.",
+  "исход": "готово",
+  "расшифровка_с": 3.54,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__08_boris_iz_vypuska.wav": {
+  "текст": "То есть решение тут нет, есть честный пробел.",
+  "исход": "готово",
+  "расшифровка_с": 3.06,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__09_lena_iz_vypuska.wav": {
+  "текст": "Честный пробил, он так и записан.",
+  "исход": "готово",
+  "расшифровка_с": 3.1,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__10_boris_iz_vypuska.wav": {
+  "текст": "А как себя ведет Селера?",
+  "исход": "готово",
+  "расшифровка_с": 2.93,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__11_lena_iz_vypuska.wav": {
+  "текст": "Силера воспроизводим по байтовой из коробки, два независимых запуска процесса, один и тот же файл на выходе.",
+  "исход": "готово",
+  "расшифровка_с": 3.78,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__12_boris_iz_vypuska.wav": {
+  "текст": "Тогда вывод простой. Сравнивать варианты разметки между собой можно только на воспроизводимом движке.",
+  "исход": "готово",
+  "расшифровка_с": 3.63,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__13_lena_iz_vypuska.wav": {
+  "текст": "Да, и переозвучить одно предложение в уже собранном выпуске бесслышимого шва, тоже только на нем.",
+  "исход": "готово",
+  "расшифровка_с": 3.6,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__00_lena_iz_vypuska.wav": {
+  "текст": "И еще одно, чтобы никто не повторил нашу ошибку. У нас есть измерения, где речь с музыкальной подкладкой распозналась лучше, чем речь без подкладки вовсе. 19,7% ошибок против 23,9%.",
+  "исход": "готово",
+  "расшифровка_с": 4.47,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__01_boris_iz_vypuska.wav": {
+  "текст": "этого не может быть",
+  "исход": "готово",
+  "расшифровка_с": 2.82,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__02_lena_iz_vypuska.wav": {
+  "текст": "Этого не может быть, музыка не улучшает разборчивости речи.",
+  "исход": "готово",
+  "расшифровка_с": 3.19,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__03_lena_iz_vypuska.wav": {
+  "текст": "Значит, в этом месте мерился собственный шум метода проверки. Подкладка тут ни при чем.",
+  "исход": "готово",
+  "расшифровка_с": 3.43,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__04_boris_iz_vypuska.wav": {
+  "текст": "Правило на вынос.",
+  "исход": "готово",
+  "расшифровка_с": 2.86,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__05_lena_iz_vypuska.wav": {
+  "текст": "Любое число, которое меньше шума вашего собственного инструмента, это не результат. Сначала измерите шум, потом эффект.",
+  "исход": "готово",
+  "расшифровка_с": 3.65,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/master/podkast_01.wav": {
+  "текст": "Привет! Это разбор нашего собственного стенда того, что мы намеряли за неделю и чего не ждали. И сразу главное, мы неделю сравнивали варианты разметки на слух. Это сравнение можно выбросить. Ни все. Почти все. Ту часть, которую мы делали на бесплатных моделях шлюза. Давай по порядку. Берем бесплатную модель шлюза Fishaudia S3 Pro. Шлем Е1 и тот же текст без всякой разметки два раза подряд. Два вызова, одна строка на входе. И получаем два разных файла. Поба этого разных. Длительность 4,75 секунды в первый раз 4,127 во второй. Это полсотни миллисекунд. Ерунда. Длительность ерунда, согласен. Разброс высоты тона 16,4 герца против 24,6. В полтора раза. Вот это уже не ерунда. Ровно в этих единицах мы и мерили живость разметки. Да, разница между вариантами разметки выходила у нас того же порядка. Несколько герц. То есть неделю мы мерили собственный шум генератора. А пайпер туда же? Туда же, только по понятной причине. У голоса в конфиге стоит носискейл 0,5 и нось W 0,333. Это шум, который сэмплируется внутри графа модели. Параметра для фиксации случайного зерна публичной интерфейс не даёт вовсе. Измеримо. 641 580 байт в одном прогоне. 638 508 в другом. На одной и той же фразе. И расшифровка разная. Вместо Москвы, маска, вместо октября, септибря. Лечится. Лечится. Ставим носискейл в 0 и повтор совпадает побитого. Сумма та же. Цена, голос становится суша. Насколько суша мы не слушали ни разу. То есть решение тут нет. Есть честный пробил. Честный пробил. Он так и записан. А как себя ведёт Селера? Селера воспроизводим по байтовой из коробки. Два независимых запуска процесса. Один и тот же файл на выходе. Тогда вывод простой. Сравнивать варианты разметки между собой можно только на воспроизводимом движке. Да. И переозвучить одно предложение в уже собранном выпуске бесслышемого шва. Тоже только на нём. И ещё одно, чтобы никто не повторил нашу ошибку. У нас есть измерение, где речь с музыкальной подкладкой распозналась лучше, чем речь без подкладки вовсе. 19,7% ошибок против 23,9%. Этого не может быть. Музыка не улучшает разборчивость речи. Значит, в этом месте мерился собственный шум метода проверки. Подкладка тут ни при чём. Правило на вынос? Любое число, которое меньше шума вашего собственного инструмента, это не результат. Сначала измерите шум, потом эффект.",
+  "исход": "готово",
+  "расшифровка_с": 65.09,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "_клипы": {
+  "scene_00_predstavlenie__00_boris": "out/podkast/klipy/scene_00_predstavlenie__00_boris_iz_vypuska.wav",
+  "scene_00_predstavlenie__01_lena": "out/podkast/klipy/scene_00_predstavlenie__01_lena_iz_vypuska.wav",
+  "scene_00_predstavlenie__02_boris": "out/podkast/klipy/scene_00_predstavlenie__02_boris_iz_vypuska.wav",
+  "scene_00_predstavlenie__03_lena": "out/podkast/klipy/scene_00_predstavlenie__03_lena_iz_vypuska.wav",
+  "scene_01_dva_vyzova__00_boris": "out/podkast/klipy/scene_01_dva_vyzova__00_boris_iz_vypuska.wav",
+  "scene_01_dva_vyzova__01_lena": "out/podkast/klipy/scene_01_dva_vyzova__01_lena_iz_vypuska.wav",
+  "scene_01_dva_vyzova__02_boris": "out/podkast/klipy/scene_01_dva_vyzova__02_boris_iz_vypuska.wav",
+  "scene_01_dva_vyzova__03_lena": "out/podkast/klipy/scene_01_dva_vyzova__03_lena_iz_vypuska.wav",
+  "scene_01_dva_vyzova__04_boris": "out/podkast/klipy/scene_01_dva_vyzova__04_boris_iz_vypuska.wav",
+  "scene_01_dva_vyzova__05_boris": "out/podkast/klipy/scene_01_dva_vyzova__05_boris_iz_vypuska.wav",
+  "scene_01_dva_vyzova__06_lena": "out/podkast/klipy/scene_01_dva_vyzova__06_lena_iz_vypuska.wav",
+  "scene_01_dva_vyzova__07_boris": "out/podkast/klipy/scene_01_dva_vyzova__07_boris_iz_vypuska.wav",
+  "scene_01_dva_vyzova__08_lena": "out/podkast/klipy/scene_01_dva_vyzova__08_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__00_boris": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__00_boris_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__01_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__01_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__02_boris": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__02_boris_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__03_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__03_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__04_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__04_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__05_boris": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__05_boris_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__06_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__06_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__07_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__07_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__08_boris": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__08_boris_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__09_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__09_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__10_boris": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__10_boris_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__11_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__11_lena_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__12_boris": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__12_boris_iz_vypuska.wav",
+  "scene_02_u_kogo_tak_zhe__13_lena": "out/podkast/klipy/scene_02_u_kogo_tak_zhe__13_lena_iz_vypuska.wav",
+  "scene_03_predel_metoda__00_lena": "out/podkast/klipy/scene_03_predel_metoda__00_lena_iz_vypuska.wav",
+  "scene_03_predel_metoda__01_boris": "out/podkast/klipy/scene_03_predel_metoda__01_boris_iz_vypuska.wav",
+  "scene_03_predel_metoda__02_lena": "out/podkast/klipy/scene_03_predel_metoda__02_lena_iz_vypuska.wav",
+  "scene_03_predel_metoda__03_lena": "out/podkast/klipy/scene_03_predel_metoda__03_lena_iz_vypuska.wav",
+  "scene_03_predel_metoda__04_boris": "out/podkast/klipy/scene_03_predel_metoda__04_boris_iz_vypuska.wav",
+  "scene_03_predel_metoda__05_lena": "out/podkast/klipy/scene_03_predel_metoda__05_lena_iz_vypuska.wav"
+ },
+ "_целиком": "out/podkast/master/podkast_01.wav",
+ "_sha": {
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__00_boris_iz_vypuska.wav": "c75dc6737b7c0e2a36b1d460268fb01e2d67228275e6a78d5e2ab935b4bc2b6a",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__01_lena_iz_vypuska.wav": "c6aeb8607c26b6391380385243df4692028ffeecac92013e2debe1ae5a2bca64",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__02_boris_iz_vypuska.wav": "2cf938ae0da79530552d706ba9e195f0dc2d4c648fd9b7688b825993f1b99bc3",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_00_predstavlenie__03_lena_iz_vypuska.wav": "fefc2ed8749ebb9185eec7ac6329d9f70b56e6cac69c77971e407d42799253b2",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__00_boris_iz_vypuska.wav": "b9d4ab94e2e908b8cf799fd5593d94d3c07005e706a55ab9e62f3ec4bb10b028",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__01_lena_iz_vypuska.wav": "610c754446e66769021a0eca9eb12f7d0b7e2a64f53671b6dff497e5edd59b49",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__02_boris_iz_vypuska.wav": "37958361af0f34802c1419f6a23f66f4a6a1f1c8f9ab622c28b1e31abcce86ac",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__03_lena_iz_vypuska.wav": "ffc9e2acbf6b72cf6da2f8c0b9dff897b3d2e9b6c4083985a53c5210db5c8f0e",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__04_boris_iz_vypuska.wav": "0d5ddf88beb838e4738e0ee8524ce1d5fbbad0ca817c8f1340a7261cbd267bac",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__05_boris_iz_vypuska.wav": "67b2369f09d71a47c4b9fdd7a3a11752e74c6b8a9c0154cfdccd1229132ceb50",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__06_lena_iz_vypuska.wav": "8983866f7cc41f4fe278166272865be2204014ceb783d7f2f917e375f2a816ef",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__07_boris_iz_vypuska.wav": "60f2d5d2629169cd9c65fa9cd50a26eaf1e37a9dbaab154f268a98930c7eafe5",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_01_dva_vyzova__08_lena_iz_vypuska.wav": "d13f4f873837e1d79899c65ce0708d8e660564ee209ac09704bdcf5d1b8d6828",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__00_boris_iz_vypuska.wav": "f6f5aa26c0caae51181a9731fe8ac1f78011700f4d09f11ff2dce83f81ca1d55",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__01_lena_iz_vypuska.wav": "43c8186f3b216e8421a7493a37a69e313b5d9867496685a87e869dbc4f44c348",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__02_boris_iz_vypuska.wav": "2f981db6582f2973fb7748b303431ad53acef853876c090aad417ccd7f24a0ff",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__03_lena_iz_vypuska.wav": "d989b05e972c2ee2a2b020f78c94e10fa21681264d28e6135e87cce3feaebc69",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__04_lena_iz_vypuska.wav": "ee4f12aedbc0e843199a03f06d36ecdb1fb83a92c095ea73b7c9e9de6e1814c7",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__05_boris_iz_vypuska.wav": "25fcba586597c8012b4290a39003205a029d86f2fe34fefe04f50d6116d22b9b",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__06_lena_iz_vypuska.wav": "c77cd7208671590f1616f718b40e40f42b00ebbac56be5646a7c48b12fa8a80c",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__07_lena_iz_vypuska.wav": "151c523211bc6391daefe30647a3e8e9d8dc987742f70107a894c399be6b028e",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__08_boris_iz_vypuska.wav": "15bd26ae0ab11d0f8f11dbc22a4546b38d92c4777fe696041e32dfeacbee5d9c",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__09_lena_iz_vypuska.wav": "730d1d868f484cb76b6ca5481a76c2cc0f4f67bb9e9000064aff89e559560459",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__10_boris_iz_vypuska.wav": "77d6d7bc8043727f0fb900faa7e534d14e7a572337dd141fb2d0490b412941c8",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__11_lena_iz_vypuska.wav": "ed320549112ca249db142082f3f00cf65db5f1729aca5ea70b3362255b454f6f",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__12_boris_iz_vypuska.wav": "789fe47c130e7124070792f4aec17f09ccea6e14a3fdc28ba53d73651e6bba15",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_02_u_kogo_tak_zhe__13_lena_iz_vypuska.wav": "7c899386f398984d16335c824726d273de12aaa32a34104f560557388d9b4ccc",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__00_lena_iz_vypuska.wav": "a23b85b866b9f9abb66723e472b392618927086f91cfffca0ed64110206a816d",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__01_boris_iz_vypuska.wav": "e9174f6abd106eea00a6521be380bb986a451f0e1fd3574c8d9e163c762f300b",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__02_lena_iz_vypuska.wav": "4dc533756645683950eedc09c800cffb3e6af30cbd02c83258cace829cae8e11",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__03_lena_iz_vypuska.wav": "4fc6142b3253115eb46e850bd6e93b1ae41057690faa66fef4ff953f817a24cb",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__04_boris_iz_vypuska.wav": "dbc6485015d95a86939f37b574c9630558ffbeda598c89b075ea4c8e6d41b41f",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/klipy/scene_03_predel_metoda__05_lena_iz_vypuska.wav": "2692f4329207f254caccafebb76bf6520a3548553abefcbc722930eed5a0f025",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/podkast/master/podkast_01.wav": "bc3dac2d61ce75fd73657ac051e107e02ed0b86fb1445e2e38e452cd7e035657"
+ },
+ "_перерасшифровано_в_этот_прогон": 0,
+ "_взято_из_кеша": 34
+}

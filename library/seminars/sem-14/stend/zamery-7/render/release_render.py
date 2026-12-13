@@ -69,14 +69,22 @@ os.environ.setdefault("XDG_CACHE_HOME", os.path.join(Z1, "cache", "xdg"))
 FF = os.path.join(STEND, "ffmpeg", "ffmpeg-7.0.2-amd64-static", "ffmpeg")
 FFPROBE = os.path.join(STEND, "ffmpeg", "ffmpeg-7.0.2-amd64-static", "ffprobe")
 
-OUT = os.path.join(HERE, "out")
-D_RECH = os.path.join(OUT, "rech")
-D_SCENY = os.path.join(OUT, "sceny")
-D_SBORKA = os.path.join(OUT, "sborka")
-D_MASTER = os.path.join(OUT, "master")
-D_KLIPY = os.path.join(OUT, "klipy")
-for _d in (OUT, D_RECH, D_SCENY, D_SBORKA, D_MASTER, D_KLIPY):
-    os.makedirs(_d, exist_ok=True)
+# Каталог выхода — СВОЙ на каждую партитуру (out/<имя файла партитуры>/): иначе прогон
+# другой партитуры затирает чек-пойнты и приёмку предыдущей, и «возобновляемость» молча
+# превращается в «подхватил чужие числа». Задаётся в main() до первого этапа.
+OUT = D_RECH = D_SCENY = D_SBORKA = D_MASTER = D_KLIPY = None
+
+
+def _setup_out(stem):
+    global OUT, D_RECH, D_SCENY, D_SBORKA, D_MASTER, D_KLIPY
+    OUT = os.path.join(HERE, "out", stem)
+    D_RECH = os.path.join(OUT, "rech")
+    D_SCENY = os.path.join(OUT, "sceny")
+    D_SBORKA = os.path.join(OUT, "sborka")
+    D_MASTER = os.path.join(OUT, "master")
+    D_KLIPY = os.path.join(OUT, "klipy")
+    for d in (OUT, D_RECH, D_SCENY, D_SBORKA, D_MASTER, D_KLIPY):
+        os.makedirs(d, exist_ok=True)
 
 SR = 48000
 
@@ -94,6 +102,10 @@ IR_DIR = os.path.join(STEND, "oformlenie", "ir")  # импульсные хар�
 
 ENGINES_KNOWN = ("silero", "piper", "polly")  # + "gateway:<модель>"
 ENGINES_CONNECTED = ("silero",)
+
+# Полный список ключей оформления (FORMAT-PARTITURY-v2.md, правка 13.12.2026).
+# ВСЕ необязательные: отсутствие ключа и `null` одинаково значат «слоя нет».
+OFORM_KEYS = ("zastavka", "podvodka", "podlozhka", "otbivka", "znak_glavy", "kontsovka")
 
 
 class OtkazRenderera(RuntimeError):
@@ -229,6 +241,30 @@ def files_exist(*paths):
     return all(p and os.path.exists(p) for p in paths)
 
 
+def _otpechatok(proverka, rech=None):
+    """Отпечаток ВХОДА этапов 2-5: sha256 партитуры + ключи и длительности реплик.
+
+    Зачем: чек-пойнт, который проверяет только НАЛИЧИЕ своих файлов, молча
+    переиспользуется после правки партитуры — поймано пробой на правленой пробной
+    партитуре (прогон занял 1,9 с и не заметил, что у реплики изменился текст).
+    Этапы 2-5 сверяют отпечаток и пересчитываются, если вход изменился."""
+    telo = {"партитура": proverka.get("_партитура_sha256"), "mix": proverka.get("mix")}
+    if rech:
+        telo["реплики"] = sorted((k, v.get("ключ_содержимого"), v.get("длительность_итог_с"))
+                                 for k, v in rech["элементы"].items())
+    return hashlib.sha256(json.dumps(telo, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _cp_svezh(name, otpechatok, *files):
+    """Чек-пойнт годен, если он есть, его отпечаток совпал и файлы на месте."""
+    got = cp_load(name)
+    if not got or got.get("_отпечаток_входа") != otpechatok:
+        return None
+    if files and not files_exist(*files):
+        return None
+    return got
+
+
 # ---------------------------------------------------------------------------
 # ЭТАП 0. Разбор партитуры + отказы по полям + наличие файлов оформления.
 
@@ -296,8 +332,15 @@ def etap0(partitura_path):
         if key not in mix:
             otkazy.append(f"mix: нет поля «{key}» — рендерер не угадывает сведение за партитуру")
 
-    oform, oform_files = p.get("oformlenie", {}), {}
+    oform, oform_files, oform_pusto = p.get("oformlenie", {}) or {}, {}, []
     for role, rel in oform.items():
+        if role not in OFORM_KEYS:
+            otkazy.append(f"oformlenie.{role}: формат v2 такого ключа не знает. Известные: "
+                          + ", ".join(OFORM_KEYS))
+            continue
+        if rel is None:
+            oform_pusto.append(role)   # `null` — норма: слоя нет, это не ошибка входа
+            continue
         cand = rel if os.path.isabs(rel) else os.path.join(STEND, rel)
         if not os.path.exists(cand):
             cand2 = os.path.join(os.path.dirname(os.path.abspath(partitura_path)), rel)
@@ -307,6 +350,7 @@ def etap0(partitura_path):
                           "синтетической подменой оформление не заполняется (Замер 5, Дефект 2).")
         else:
             oform_files[role] = cand
+    oform_pusto += [k for k in OFORM_KEYS if k not in oform]
 
     scenes, scene_src = [], {}
     for item in p.get("scenes", []):
@@ -343,6 +387,11 @@ def etap0(partitura_path):
         "mix": mix,
         "оформление_файлы": {k: os.path.relpath(v, STEND) for k, v in oform_files.items()},
         "оформление_длительности_с": {k: round(probe_duration(v), 3) for k, v in oform_files.items()},
+        "оформление_слоёв_нет": sorted(set(oform_pusto)),
+        "_оформление_правило": ("все шесть ключей необязательные; отсутствие ключа и null одинаково "
+                                "значат «слоя нет» и ошибкой входа не являются. Порядок сборки — "
+                                "заставка -> подводка -> (знак главы) сцена -> отбивка -> (знак главы) "
+                                "сцена ... -> концовка."),
         "сцены": [sc.get("scene_id") for sc in scenes],
         "сцены_источник": scene_src,
         "предупреждения_не_блокирующие": predupr,
@@ -462,14 +511,47 @@ def _ir_file():
     return None
 
 
+RECH_KEY_FIELDS = ("voice_engine", "voice_preset", "text", "phonetic_text",
+                   "speed", "pitch_semitones", "gain_db", "pan", "reverb_send")
+
+
+def _rech_key(e):
+    """Ключ реплики по СОДЕРЖИМОМУ, а не по номеру в сцене: синтез и вся обработка
+    речи зависят ровно от полей ниже. Переставили реплики местами, добавили сцену,
+    поменяли pause_after/overlap_prev_sec/emotion — звук ТОТ ЖЕ, пересинтезировать
+    нечего (Silero воспроизводим побайтно, это измерено в Замере 5). Поэтому файлы
+    речи называются ключом содержимого, и повторная сборка трогает только те реплики,
+    чей ТЕКСТ или параметры голоса действительно изменились."""
+    telo = {k: e.get(k) for k in RECH_KEY_FIELDS}
+    telo["_ir"] = os.path.basename(_ir_file()) if (e.get("reverb_send") or 0) > 0 and _ir_file() else None
+    return hashlib.sha256(json.dumps(telo, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
 def etap1(proverka):
     got = cp_load("01_rech.json")
-    if got and all(files_exist(os.path.join(HERE, v["файл"])) for v in got["элементы"].values()):
+    # Сверяем не только наличие файлов, но и то, что ключи СОДЕРЖИМОГО реплик в
+    # чек-пойнте совпадают с тем, что сейчас в партитуре: иначе правка текста
+    # реплики пропускается молча (поймано пробой на правленой пробной партитуре —
+    # прогон занял 1,9 с и не заметил изменившегося текста).
+    nuzhno = {}
+    for sc in proverka["_scenes_obj"]:
+        for i, e in enumerate(sc.get("timeline", [])):
+            if e.get("type") == "speech":
+                nuzhno[f"{sc['scene_id']}__{i:02d}_{e.get('character', 'bez_imeni')}"] = _rech_key(e)
+    if (got and got.get("_версия_именования") == "по_содержимому"
+            and {k: v.get("ключ_содержимого") for k, v in got["элементы"].items()} == nuzhno
+            and all(files_exist(os.path.join(HERE, v["файл"])) for v in got["элементы"].values())):
         print("etap1: чек-пойнт на месте, пропускаю", file=sys.stderr)
         return got
+    if got:
+        got["элементы"] = {k: v for k, v in got.get("элементы", {}).items()
+                           if nuzhno.get(k) == v.get("ключ_содержимого")}
     rec = got or {"элементы": {}, "реверберация": {}, "движки": {}}
+    if rec.get("_версия_именования") != "по_содержимому":
+        rec = {"элементы": {}, "реверберация": {}, "движки": {}}
+    rec["_версия_именования"] = "по_содержимому"
     ir = _ir_file()
-    rev_zapros, rev_ispoln = 0, 0
+    rev_zapros, rev_ispoln, pereispolzovano, sintezirovano = 0, 0, 0, 0
 
     for sc in proverka["_scenes_obj"]:
         sid = sc["scene_id"]
@@ -477,15 +559,44 @@ def etap1(proverka):
             if e.get("type") != "speech":
                 continue
             eid = f"{sid}__{i:02d}_{e.get('character', 'bez_imeni')}"
-            final = os.path.join(D_RECH, f"{eid}.wav")
+            key = _rech_key(e)
+            kk = key[:16]
+            final = os.path.join(D_RECH, f"{kk}.wav")
             rs = float(e.get("reverb_send", 0.0) or 0.0)
             if rs > 0:
                 rev_zapros += 1
-            if eid in rec["элементы"] and files_exist(final):
+            if files_exist(final):
+                # Файл этой реплики уже лежит на диске под ключом своего СОДЕРЖИМОГО —
+                # не пересинтезируем и не переобрабатываем. Запись в чек-пойнте могла
+                # относиться к другому номеру/сцене (реплику переставили) — тогда её
+                # просто пересобираем из готового файла, без единого вызова движка.
+                prezhniy = rec["элементы"].get(eid)
+                if prezhniy and prezhniy.get("ключ_содержимого") == key:
+                    pereispolzovano += 1
+                    continue
+                rec["элементы"][eid] = {
+                    "сцена": sid, "номер_в_сцене": i, "персонаж": e.get("character"),
+                    "текст": e.get("text"), "emotion_пометка_не_исполняется": e.get("emotion"),
+                    "ключ_содержимого": key, "движок": e.get("voice_engine"),
+                    "голос": e.get("voice_preset"),
+                    "speed_партитуры": e.get("speed", 1.0),
+                    "pitch_semitones_партитуры": e.get("pitch_semitones", 0.0),
+                    "gain_db_партитуры": e.get("gain_db", 0.0), "pan_партитуры": e.get("pan", 0.0),
+                    "reverb_send": {"запрошено": rs, "исполнено": bool(rs > 0 and ir)},
+                    "длительность_итог_с": round(probe_duration(final), 4),
+                    "каналов": probe_channels(final), "sha256": sha256_of(final),
+                    "файл": os.path.relpath(final, HERE),
+                    "переиспользован_готовый_файл": True,
+                    "_почему": "ключ содержимого совпал с уже синтезированной репликой — движок не вызывался",
+                }
+                pereispolzovano += 1
+                cp_save("01_rech.json", rec)
                 continue
+            sintezirovano += 1
             r = {"сцена": sid, "номер_в_сцене": i, "персонаж": e.get("character"),
-                 "текст": e.get("text"), "emotion_пометка_не_исполняется": e.get("emotion")}
-            raw = os.path.join(D_RECH, f"{eid}_0_raw.wav")
+                 "текст": e.get("text"), "emotion_пометка_не_исполняется": e.get("emotion"),
+                 "ключ_содержимого": key}
+            raw = os.path.join(D_RECH, f"{kk}_0_raw.wav")
             if not files_exist(raw):
                 t0 = time.time()
                 r.update(_synth(e, raw))
@@ -496,7 +607,7 @@ def etap1(proverka):
                 r["заметка"] = "сырой синтез уже лежал на диске (возобновление прогона)"
             r["длительность_сырого_с"] = round(probe_duration(raw), 4)
 
-            sp_path = os.path.join(D_RECH, f"{eid}_1_speed.wav")
+            sp_path = os.path.join(D_RECH, f"{kk}_1_speed.wav")
             _primenit_speed(raw, sp_path, float(e.get("speed", 1.0)), r)
             r["speed_партитуры"] = e.get("speed", 1.0)
             r["длительность_после_speed_с"] = round(probe_duration(sp_path), 4)
@@ -504,7 +615,7 @@ def etap1(proverka):
             r["ожидаемая_после_speed_с"] = round(ozhid, 4)
             r["отклонение_от_ожидаемой_с"] = round(abs(r["длительность_после_speed_с"] - ozhid), 4)
 
-            pt_path = os.path.join(D_RECH, f"{eid}_2_pitch.wav")
+            pt_path = os.path.join(D_RECH, f"{kk}_2_pitch.wav")
             r["pitch_semitones_партитуры"] = e.get("pitch_semitones", 0.0)
             _primenit_pitch(sp_path, pt_path, float(e.get("pitch_semitones", 0.0) or 0.0), r)
 
@@ -519,7 +630,7 @@ def etap1(proverka):
 
             if rs > 0:
                 if ir:
-                    rev_path = os.path.join(D_RECH, f"{eid}_3_rev.wav")
+                    rev_path = os.path.join(D_RECH, f"{kk}_3_rev.wav")
                     run([FF, "-y", "-i", final, "-i", ir, "-filter_complex",
                          f"[0:a][1:a]afir=dry=1:wet={rs}", "-ar", str(SR), "-ac", "2", rev_path],
                         f"afir reverb_send={rs} по ИХ {os.path.basename(ir)}")
@@ -543,6 +654,14 @@ def etap1(proverka):
             cp_save("01_rech.json", rec)
             print(f"etap1: {eid} готов ({r['длительность_итог_с']} с)", file=sys.stderr)
 
+    rec["пересборка"] = {
+        "реплик_синтезировано_в_этот_прогон": sintezirovano,
+        "реплик_переиспользовано_по_ключу_содержимого": pereispolzovano,
+        "правило": ("файл речи называется ключом содержимого (sha256 от полей " + ", ".join(RECH_KEY_FIELDS)
+                    + "), поэтому повторная сборка после правки партитуры трогает только те реплики, "
+                    "у которых изменился текст или параметры голоса. Перестановка реплик, правка "
+                    "pause_after / overlap_prev_sec / emotion пересинтеза не вызывает."),
+    }
     rec["реверберация"] = {
         "импульсная_характеристика_на_диске": os.path.relpath(ir, STEND) if ir else None,
         "запрошено_элементов": rev_zapros, "исполнено_элементов": rev_ispoln,
@@ -558,7 +677,8 @@ def etap1(proverka):
 # ЭТАП 2. Тайм-лайн сцен: окна речи, НАСТОЯЩИЕ паузы, счёт вдохов.
 
 def etap2(proverka, rech):
-    got = cp_load("02_timeline.json")
+    otp = _otpechatok(proverka, rech)
+    got = _cp_svezh("02_timeline.json", otp)
     if got:
         print("etap2: чек-пойнт на месте, пропускаю", file=sys.stderr)
         return got
@@ -570,10 +690,10 @@ def etap2(proverka, rech):
     # но считаются ОТ полей партитуры (crossfade_sec) и от BED_FADE_SEC.
     zachin = round(max(float(mix["crossfade_sec"]), BED_FADE_SEC) + 0.1, 3)
     hvost = round(max(float(mix["crossfade_sec"]), BED_FADE_SEC) + PAUSE_MIN_SEC + 0.3, 3)
-    sceny, vdoh_zapros, vdoh_ispoln = {}, 0, 0
+    sceny, vdoh_zapros, vdoh_ispoln, perebivaniya = {}, 0, 0, []
     for sc in proverka["_scenes_obj"]:
         sid = sc["scene_id"]
-        t, repliki = zachin, []
+        t, repliki, prev_end, prev_pause = zachin, [], None, 0.0
         for i, e in enumerate(sc.get("timeline", [])):
             if e.get("type") != "speech":
                 continue
@@ -583,14 +703,41 @@ def etap2(proverka, rech):
             for b in (bb, ba):
                 if b not in (None, 0, 0.0):
                     vdoh_zapros += 1
+            # overlap_prev_sec — настоящее перебивание: реплика начинается РАНЬШЕ, чем
+            # кончилась предыдущая. Взаимоисключимо с pause_after предыдущей: побеждает
+            # overlap, и это сказано здесь и в приёмке числом, а не выбрано молча.
+            ov = float(e.get("overlap_prev_sec", 0.0) or 0.0)
+            if ov > 0 and prev_end is not None:
+                start = max(zachin, prev_end - ov)
+                факт = round(prev_end - start, 4)
+                зап = {"сцена": sid, "реплика": eid, "overlap_prev_sec_запрошен": ov,
+                       "наложение_исполнено_с": факт,
+                       "pause_after_предыдущей_с": prev_pause,
+                       "решение": ("overlap_prev_sec победил pause_after предыдущей реплики "
+                                   f"({prev_pause} с отброшено)") if prev_pause else
+                                  "конфликта нет: у предыдущей реплики pause_after не задан"}
+                if факт < ov - 0.001:
+                    зап["урезано"] = ("наложение урезано зачином сцены — раньше её начала реплика "
+                                      "сдвинуться не может")
+                perebivaniya.append(зап)
+            else:
+                start = t
+                if ov > 0:
+                    perebivaniya.append({"сцена": sid, "реплика": eid, "overlap_prev_sec_запрошен": ov,
+                                         "наложение_исполнено_с": 0.0,
+                                         "решение": "это первая реплика сцены — накладывать не на что"})
             repliki.append({
                 "eid": eid, "персонаж": e.get("character"), "текст": e.get("text"),
-                "начало_с": round(t, 4), "конец_с": round(t + dur, 4), "длительность_с": round(dur, 4),
+                "файл": rech["элементы"][eid]["файл"],
+                "начало_с": round(start, 4), "конец_с": round(start + dur, 4),
+                "длительность_с": round(dur, 4),
                 "pause_after_с": e.get("pause_after", 0.0),
+                "overlap_prev_sec": ov,
                 "breath_before_запрошен": bb, "breath_after_запрошен": ba,
                 "breath_исполнено_с": 0.0,
             })
-            t += dur + float(e.get("pause_after", 0.0) or 0.0)
+            prev_end, prev_pause = start + dur, float(e.get("pause_after", 0.0) or 0.0)
+            t = prev_end + prev_pause
         total = round(t + hvost, 4)
 
         pauzy = []
@@ -624,7 +771,16 @@ def etap2(proverka, rech):
             "(duck_release_ms) ДО начала следующей реплики − %.2f с отступа; короче %.2f с не считается. "
             "Мерить зазор фон/речь в первые полсекунды выпуска запрещено: там заставка, а не пауза речи."
             % (PAUSE_EDGE_SEC, PAUSE_EDGE_SEC, PAUSE_MIN_SEC)),
+        "_отпечаток_входа": otp,
         "сцены": sceny,
+        "перебивания": {
+            "записей": len(perebivaniya),
+            "исполнено_наложений": sum(1 for z in perebivaniya if z.get("наложение_исполнено_с", 0) > 0),
+            "правило": ("overlap_prev_sec исполняется сдвигом начала реплики назад — два голоса "
+                        "реально накладываются во времени. При конфликте с pause_after предыдущей "
+                        "реплики побеждает overlap_prev_sec, и запись об этом ниже."),
+            "подробно": perebivaniya,
+        },
         "вдохи": {
             "запрошено_breath_before_after": vdoh_zapros,
             "исполнено": vdoh_ispoln,
@@ -641,7 +797,7 @@ def etap2(proverka, rech):
 def _speech_bus(sid, tl, scene_dur, dst):
     inputs, chains = [], []
     for k, r in enumerate(tl["реплики"]):
-        inputs += ["-i", os.path.join(HERE, "out", "rech", f"{r['eid']}.wav")]
+        inputs += ["-i", os.path.join(HERE, r["файл"])]
         ms = int(round(r["начало_с"] * 1000))
         chains.append(f"[{k}:a]adelay={ms}|{ms},apad=whole_dur={scene_dur:.3f}[p{k}]")
     mix_in = "".join(f"[p{k}]" for k in range(len(tl["реплики"])))
@@ -659,25 +815,43 @@ def _bed(src, scene_dur, dst, note):
 
 
 def etap3(proverka, timeline):
+    otp = timeline.get("_отпечаток_входа")
     got = cp_load("03_sceny.json")
-    if got and all(files_exist(os.path.join(HERE, v["файл"])) for v in got["сцены"].values()):
+    if (got and got.get("_отпечаток_входа") == otp
+            and all(files_exist(os.path.join(HERE, v["файл"])) for v in got["сцены"].values())):
         print("etap3: чек-пойнт на месте, пропускаю", file=sys.stderr)
         return got
+    got = None
     mix = proverka["mix"]
     podlozhka = proverka["_oform_files"].get("podlozhka")
-    if not podlozhka:
-        raise OtkazRenderera("oformlenie.podlozhka не задана — под речью нечему играть")
     rec = {"_правило": (
         "Уровень подложки выставляется ИЗМЕРЕНИЕМ: первый гейн считается по интегральной громкости "
         "(speech_I − bg_below_speech_db − bed_I), затем зазор перемеряется в НАСТОЯЩЕЙ паузе речи "
         "(окна из etap2) по среднеквадратичному уровню и гейн уточняется циклом до допуска "
         f"{BED_TOLERANCE_DB} дБ (не больше {BED_MAX_ITER} кругов). Так Дефект 1 Замера 5 (фон громче речи) "
         "не может вернуться: число проверяется там же, где его слышно. sidechaincompress — ВТОРОЙ слой "
-        "поверх правильного базового уровня, а не единственный."), "сцены": {}}
+        "поверх правильного базового уровня, а не единственный."),
+        "_отпечаток_входа": otp, "сцены": {}}
 
     for sid, tl in timeline["сцены"].items():
         dur = tl["длительность_с"]
         sp = _speech_bus(sid, tl, dur, os.path.join(D_SCENY, f"{sid}_rech.wav"))
+        if not podlozhka:
+            # Подложки в партитуре нет (ключ отсутствует или null) — это норма формата v2.
+            # Сцена = одна шина речи; зазор фон/речь в приёмке станет «не применимо».
+            scene_path = os.path.join(D_SCENY, f"{sid}.wav")
+            shutil.copyfile(sp, scene_path)
+            rec["сцены"][sid] = {
+                "длительность_с": dur, "подложка": None,
+                "комментарий": "oformlenie.podlozhka не задана — сцена собрана из одной речи, "
+                               "без фона. Зазор фон/речь мерить не на чем (см. приёмку).",
+                "речь_шина_LUFS": ebur128(sp, f"{sid} речь")["I_LUFS"],
+                "каналов": probe_channels(scene_path),
+                "файл": os.path.relpath(scene_path, HERE),
+                "файл_речи": os.path.relpath(sp, HERE),
+            }
+            cp_save("03_sceny.json", rec)
+            continue
         bed_raw = _bed(podlozhka, dur, os.path.join(D_SCENY, f"{sid}_podlozhka_raw.wav"),
                        f"подложка сцены {sid}: зацикливание на {dur:.3f} с + fade {BED_FADE_SEC} с")
         sp_e, bed_e = ebur128(sp, f"{sid} речь"), ebur128(bed_raw, f"{sid} подложка")
@@ -687,9 +861,39 @@ def etap3(proverka, timeline):
         rech_okna = [(r["начало_с"] + 0.15, r["конец_с"] - 0.05) for r in tl["реплики"]]
         rech_db = float(np.mean([d for d in (rms_db(sp_samples, SR, a, b) for a, b in rech_okna) if d]))
         if not tl["окна_настоящих_пауз"]:
-            raise OtkazRenderera(
-                f"сцена {sid}: в тайм-лайне нет ни одной настоящей паузы речи длиннее {PAUSE_MIN_SEC} с — "
-                "зазор фон/речь мерить негде. Увеличь pause_after между репликами в партитуре.")
+            # Пауз нет вовсе (например, overlap_prev_sec съел их): уровень подложки
+            # выставляем по интегральной громкости и ЧЕСТНО помечаем, что проверить
+            # его в паузе было негде. Выдуманного числа зазора здесь не появляется.
+            run([FF, "-y", "-i", bed_raw, "-af", f"volume={gain}dB", "-ar", str(SR), "-ac", "2",
+                 os.path.join(D_SCENY, f"{sid}_podlozhka_0.wav")],
+                f"подложка {sid}: статичный гейн {gain} дБ (пауз в сцене нет)")
+            run([FF, "-y", "-i", os.path.join(D_SCENY, f"{sid}_podlozhka_0.wav"), "-i", sp,
+                 "-filter_complex",
+                 f"[0:a][1:a]sidechaincompress=threshold=0.03:ratio=4:attack={mix['duck_attack_ms']}"
+                 f":release={mix['duck_release_ms']}:makeup=1[bd]", "-map", "[bd]",
+                 "-ar", str(SR), "-ac", "2", os.path.join(D_SCENY, f"{sid}_podlozhka_ducked_0.wav")],
+                f"дакинг {sid} (ratio=4 без подбора: мерить приглушение не на чем)")
+            scene_path = os.path.join(D_SCENY, f"{sid}.wav")
+            run([FF, "-y", "-i", os.path.join(D_SCENY, f"{sid}_podlozhka_ducked_0.wav"), "-i", sp,
+                 "-filter_complex", "amix=inputs=2:duration=longest:normalize=0[m]", "-map", "[m]",
+                 "-ar", str(SR), "-ac", "2", scene_path], f"сцена {sid}: речь + подложка (без проверки в паузе)")
+            rec["сцены"][sid] = {
+                "длительность_с": dur, "подложка": os.path.relpath(podlozhka, STEND),
+                "речь_шина_LUFS": sp_e["I_LUFS"], "подложка_сырая_LUFS": bed_e["I_LUFS"],
+                "итоговый_гейн_подложки_дБ": gain,
+                "круги_выставления_уровня": [],
+                "уровень_проверен_в_паузе": False,
+                "почему": (f"в сцене нет ни одной паузы речи длиннее {PAUSE_MIN_SEC} с — реплики идут "
+                           "вплотную или накладываются (overlap_prev_sec). Гейн подложки посчитан по "
+                           "интегральной громкости (speech_I − bg_below_speech_db − bed_I) и НЕ проверен "
+                           "измерением; в приёмке зазор по этой сцене будет «не применимо»."),
+                "дакинг": {"выбран_ratio": 4, "как_выбран": "без подбора — приглушение мерить не на чем"},
+                "каналов": probe_channels(scene_path),
+                "файл": os.path.relpath(scene_path, HERE),
+                "файл_речи": os.path.relpath(sp, HERE),
+            }
+            cp_save("03_sceny.json", rec)
+            continue
 
         krugi, duck_vybor, scene_path = [], None, os.path.join(D_SCENY, f"{sid}.wav")
         for it in range(BED_MAX_ITER):
@@ -756,7 +960,7 @@ def etap3(proverka, timeline):
             gain = round(gain - (mix["bg_below_speech_db"] - zazor), 2)
 
         rec["сцены"][sid] = {
-            "длительность_с": dur,
+            "длительность_с": dur, "подложка": os.path.relpath(podlozhka, STEND),
             "речь_шина_LUFS": sp_e["I_LUFS"], "подложка_сырая_LUFS": bed_e["I_LUFS"],
             "речь_окна_скз_дБ": round(rech_db, 2),
             "круги_выставления_уровня": krugi,
@@ -780,7 +984,8 @@ def _to48(src, dst, note):
 
 
 def etap4(proverka, sceny):
-    got = cp_load("04_sborka.json")
+    otp = sceny.get("_отпечаток_входа")
+    got = _cp_svezh("04_sborka.json", otp)
     if got and files_exist(os.path.join(HERE, got["файл"])):
         print("etap4: чек-пойнт на месте, пропускаю", file=sys.stderr)
         return got
@@ -789,11 +994,21 @@ def etap4(proverka, sceny):
     if "zastavka" in oform:
         order.append(("zastavka", _to48(oform["zastavka"], os.path.join(D_SBORKA, "zastavka.wav"),
                                         "заставка -> 48к стерео")))
+    if "podvodka" in oform:
+        order.append(("podvodka", _to48(oform["podvodka"], os.path.join(D_SBORKA, "podvodka.wav"),
+                                        "подводка -> 48к стерео")))
+    znak = _to48(oform["znak_glavy"], os.path.join(D_SBORKA, "znak_glavy.wav"),
+                 "знак главы -> 48к стерео") if "znak_glavy" in oform else None
     scene_ids = list(sceny["сцены"].keys())
     for k, sid in enumerate(scene_ids):
         if k and "otbivka" in oform:
             order.append((f"otbivka_{k}", _to48(oform["otbivka"], os.path.join(D_SBORKA, f"otbivka_{k}.wav"),
                                                 f"отбивка {k} -> 48к стерео")))
+        if znak:
+            # знак главы — отметка НАЧАЛА главы, поэтому стоит перед КАЖДОЙ сценой (сцена = глава
+            # в аудиокниге). Это НАША трактовка размещения: формат называет назначение ключа, но
+            # не место в порядке.
+            order.append((f"znak_glavy_{k}", znak))
         order.append((f"scene:{sid}", os.path.join(HERE, sceny["сцены"][sid]["файл"])))
     if "kontsovka" in oform:
         order.append(("kontsovka", _to48(oform["kontsovka"], os.path.join(D_SBORKA, "kontsovka.wav"),
@@ -833,6 +1048,7 @@ def etap4(proverka, sceny):
                      "каждый стык — acrossfade на crossfade_sec, но не длиннее 40% короткого из двух "
                      "соседних кусков (иначе кроссфейд съедает короткую отбивку целиком) — урезание "
                      "показано числом в «переходы»."),
+        "_отпечаток_входа": otp,
         "порядок": [n for n, _ in order],
         "длительности_с": {n: round(l, 3) for (n, _), l in zip(order, lens)},
         "переходы": perehody,
@@ -879,7 +1095,8 @@ def etap5(proverka, sborka):
     фон в паузах. Починка: СНАЧАЛА убрать лишний пик-фактор настоящим пиковым
     ограничителем (`alimiter` — трогает только пики, тело сигнала и паузы не
     двигает), и только потом нормализовать постоянным гейном."""
-    got = cp_load("05_master.json")
+    otp = sborka.get("_отпечаток_входа")
+    got = _cp_svezh("05_master.json", otp)
     if got and files_exist(os.path.join(HERE, got["файл"])):
         print("etap5: чек-пойнт на месте, пропускаю", file=sys.stderr)
         return got
@@ -891,50 +1108,133 @@ def etap5(proverka, sborka):
     i0, tp0 = float(meas0["input_i"]), float(meas0["input_tp"])
     zapas = TP_CEILING_DBTP - target            # сколько пик-фактора допускает пара (I, TP)
     pik_faktor = tp0 - i0
-    krugi, cur = [], src
-    meas = meas0
-    for it in range(3):
-        need = target - float(meas["input_i"])
-        predskaz_tp = float(meas["input_tp"]) + need
-        krugi.append({"круг": it, "I_LUFS": float(meas["input_i"]), "TP_dBTP": float(meas["input_tp"]),
-                      "нужен_гейн_дБ": round(need, 2), "предсказанный_пик_после_гейна_dBTP": round(predskaz_tp, 2),
-                      "режим_который_выбрал_бы_loudnorm": meas.get("normalization_type")})
-        if predskaz_tp <= TP_CEILING_DBTP + 0.05 and meas.get("normalization_type") == "linear":
-            break
-        # ограничиваем пики ровно настолько, чтобы после нужного гейна уложиться в потолок
-        limit_dbfs = TP_CEILING_DBTP - need - 0.3
-        limit_lin = 10 ** (limit_dbfs / 20.0)
-        lim_path = os.path.join(D_MASTER, f"ogranichitel_{it}.wav")
-        run([FF, "-y", "-i", cur, "-af",
-             f"alimiter=limit={limit_lin:.6f}:level=disabled:attack=5:release=50",
-             "-ar", str(SR), "-ac", "2", lim_path],
-            f"alimiter: потолок {limit_dbfs:.2f} дБФС (круг {it})")
-        krugi[-1]["ограничитель_потолок_дБФС"] = round(limit_dbfs, 2)
-        cur = lim_path
-        meas = _loudnorm_measure(cur, target, f"loudnorm замер после ограничителя (круг {it})")
-        krugi[-1]["после_ограничителя_I_LUFS"] = float(meas["input_i"])
-        krugi[-1]["после_ограничителя_TP_dBTP"] = float(meas["input_tp"])
+    zapas_kodeka, kodek_krugi = 0.0, []
+    while True:
+      potolok = TP_CEILING_DBTP - zapas_kodeka
+      krugi, cur, meas, zapas_tp = [], src, meas0, 1.0
+      for it in range(4):
+          need = target - float(meas["input_i"])
+          predskaz_tp = float(meas["input_tp"]) + need
+          krugi.append({"круг": it, "I_LUFS": float(meas["input_i"]), "TP_dBTP": float(meas["input_tp"]),
+                        "нужен_гейн_дБ": round(need, 2), "потолок_этого_прохода_dBTP": round(potolok, 2),
+                        "предсказанный_пик_после_гейна_dBTP": round(predskaz_tp, 2)})
+          if predskaz_tp <= potolok:
+              krugi[-1]["вывод"] = "постоянный гейн укладывается под потолок пика — ограничитель не нужен"
+              break
+          # Ограничиваем пики ровно настолько, чтобы после нужного гейна уложиться в потолок.
+          # Запас растёт по кругам: alimiter ставит потолок по ВЫБОРОЧНОМУ пику, а loudnorm
+          # меряет ИСТИННЫЙ (с передискретизацией) — он измеренно выше на ~0,7-0,8 дБ.
+          limit_dbfs = potolok - need - zapas_tp
+          limit_lin = 10 ** (limit_dbfs / 20.0)
+          lim_path = os.path.join(D_MASTER, f"ogranichitel_{it}.wav")
+          run([FF, "-y", "-i", src, "-af",
+               f"alimiter=limit={limit_lin:.6f}:level=disabled:attack=5:release=50",
+               "-ar", str(SR), "-ac", "2", lim_path],
+              f"alimiter: потолок {limit_dbfs:.2f} дБФС (круг {it})")
+          krugi[-1]["ограничитель_потолок_дБФС"] = round(limit_dbfs, 2)
+          krugi[-1]["запас_на_разницу_выборочного_и_истинного_пика_дБ"] = round(zapas_tp, 2)
+          cur = lim_path
+          meas = _loudnorm_measure(cur, target, f"loudnorm замер после ограничителя (круг {it})")
+          krugi[-1]["после_ограничителя_I_LUFS"] = float(meas["input_i"])
+          krugi[-1]["после_ограничителя_TP_dBTP"] = float(meas["input_tp"])
+          zapas_tp += 0.5
 
-    run([FF, "-y", "-i", cur, "-af",
-         f"loudnorm=I={target}:TP={TP_CEILING_DBTP}:LRA=11:measured_I={meas['input_i']}:"
-         f"measured_TP={meas['input_tp']}:measured_LRA={meas['input_lra']}:"
-         f"measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}:linear=true",
-         "-ar", str(SR), "-ac", "2", dst], "loudnorm проход 2 (применение, linear=true)")
+    # Применение: ОДИН постоянный гейн (volume), не loudnorm-проход. Причина — не вкусовая:
+    # у loudnorm режим (linear/dynamic) решается внутри прохода применения и в JSON ЗАМЕРА
+    # всегда печатается "dynamic", то есть проверить его заранее нельзя (поймано прогоном 3:
+    # ограничитель уже дал запас, а loudnorm всё равно рапортовал dynamic). Постоянный гейн
+    # не имеет режимов вовсе, а попадание в цель проверяется ebur128 ПОСЛЕ применения.
+      need = round(target - float(meas["input_i"]), 2)
+      run([FF, "-y", "-i", cur, "-af", f"volume={need}dB", "-ar", str(SR), "-ac", "2", dst],
+          f"мастеринг: постоянный гейн {need} дБ")
+      proverka_posle = ebur128(dst, "мастер после гейна")
+      popravka = None
+      if proverka_posle["I_LUFS"] is not None and abs(proverka_posle["I_LUFS"] - target) > 0.3:
+          popravka = round(target - proverka_posle["I_LUFS"], 2)
+          tmp = os.path.join(D_MASTER, "popravka.wav")
+          shutil.move(dst, tmp)
+          run([FF, "-y", "-i", tmp, "-af", f"volume={popravka}dB", "-ar", str(SR), "-ac", "2", dst],
+              f"мастеринг: поправка {popravka} дБ по измерению")
+          proverka_posle = ebur128(dst, "мастер после поправки")
+
+    # Сжатый файл рядом с мастером: в git идёт ТОЛЬКО он (мастер-wav — 45 МБ на 4 минуты).
+    # Выбран Opus 96 кбит/с: это тот же кодек и тот же порядок битрейта, которым уже ужато
+    # оформление стенда (oformlenie/prepared/*.opus, 9,1 -> 2,2 МБ без слышимой потери), он
+    # заметно экономнее mp3 на речи, и 48 кГц — его родная частота (mp3 пришлось бы
+    # пересэмплировать). Приёмочные числа считаются по WAV, но громкость и пик сжатого
+    # ИЗМЕРЯЮТСЯ отдельно: кодирование меняет истинный пик, и вылет за потолок надо видеть
+    # числом (см. priyomka.json -> "сжатый_файл").
+      szhatiy = os.path.join(D_MASTER, f"{proverka['release_id']}.opus")
+      run([FF, "-y", "-i", dst, "-c:a", "libopus", "-b:a", "96k", "-vbr", "on",
+           "-application", "audio", "-ar", str(SR), "-ac", "2", szhatiy],
+          f"сжатие выпуска в Opus 96 кбит/с ({proverka['release_id']}.opus)")
+
+      # ПРОВЕРКА ПО СЖАТОМУ: кодек поднимает истинный пик (измерено на этом материале
+      # +0,2…+0,8 дБ), и слушателю уедет именно сжатый файл. Если он вылез за потолок —
+      # перемастерить с запасом под кодек, а не сообщить об этом задним числом. Запас
+      # считается ИЗ ИЗМЕРЕНИЯ, не из догадки; кругов не больше трёх.
+      szh_pik = ebur128(szhatiy, "сжатый выпуск: пик")["pik_dBFS"]
+      kodek_krugi.append({"круг": len(kodek_krugi), "запас_под_кодек_дБ": round(zapas_kodeka, 2),
+                          "потолок_мастера_dBTP": round(potolok, 2),
+                          "пик_мастера_dBFS": proverka_posle["pik_dBFS"],
+                          "пик_сжатого_dBFS": szh_pik,
+                          "прирост_пика_от_кодека_дБ": round(szh_pik - proverka_posle["pik_dBFS"], 2)
+                          if None not in (szh_pik, proverka_posle["pik_dBFS"]) else None})
+      # Остановка не только по числу кругов, но и по ОТСУТСТВИЮ улучшения: измерено на
+      # пробном выпуске, что опускание потолка мастера с −1,0 до −1,9 dBTP не сдвинуло пик
+      # сжатого (−0,6 -> −0,9 -> −0,9), потому что перелёт кодека РОС (0,8 -> 1,0 -> 1,2 дБ)
+      # — ограничитель делал тело плотнее, и Opus переливался сильнее. Дальше давить
+      # ограничителем значит портить звук ради числа, которое от этого не двигается.
+      ulucshenie = None
+      if len(kodek_krugi) > 1 and None not in (szh_pik, kodek_krugi[-2]["пик_сжатого_dBFS"]):
+          ulucshenie = round(kodek_krugi[-2]["пик_сжатого_dBFS"] - szh_pik, 2)
+          kodek_krugi[-1]["улучшение_против_прошлого_круга_дБ"] = ulucshenie
+      if (szh_pik is not None and szh_pik > TP_CEILING_DBTP and len(kodek_krugi) < 3
+              and (ulucshenie is None or ulucshenie >= 0.1)):
+          zapas_kodeka += (szh_pik - TP_CEILING_DBTP) + 0.2
+          kodek_krugi[-1]["решение"] = f"пик сжатого выше потолка — перемастерить с запасом {zapas_kodeka:.2f} дБ"
+          continue
+      if szh_pik is not None and szh_pik <= TP_CEILING_DBTP:
+          kodek_krugi[-1]["решение"] = "пик сжатого под потолком"
+      elif ulucshenie is not None and ulucshenie < 0.1:
+          kodek_krugi[-1]["решение"] = (
+              "перемастеринг остановлен: прошлый круг не сдвинул пик сжатого (улучшение "
+              f"{ulucshenie} дБ) — перелёт даёт сам кодек на плотном теле сигнала, "
+              "ограничителем он не лечится. Дальше давить значит портить звук ради числа. "
+              "В приёмке проверка по сжатому помечена как НЕ сошлась — это настоящий остаток, "
+              "а не округление.")
+      else:
+          kodek_krugi[-1]["решение"] = "пик сжатого ВСЁ ЕЩЁ выше потолка, круги исчерпаны — см. приёмку"
+      break
+
     rec = {
         "_правило": ("мастеринг обязан быть ОДНИМ постоянным гейном, иначе он сам ломает выставленный "
-                     "в etap3 зазор фон/речь (поймано прогоном 2: loudnorm ушёл в dynamic и поднял фон "
-                     "в паузах на ~8 дБ). Поэтому: сперва пиковый ограничитель ровно на лишний "
-                     "пик-фактор, потом linear=true. Режим последнего замера назван ниже — если он всё "
-                     "ещё dynamic, это сказано, а не замолчано."),
+                     "в etap3 зазор фон/речь: прогон 2 этого замера поймал loudnorm в режиме dynamic — "
+                     "фон в паузах поднялся на ~8 дБ, зазор просел с 20 до 15-17 дБ. Это Дефект 1 "
+                     "Замера 5 с другой стороны. Поэтому здесь: пиковый ограничитель на лишний "
+                     "пик-фактор -> постоянный гейн -> ПРОВЕРКА измерением."),
+        "_отпечаток_входа": otp,
         "цель_target_lufs": target, "потолок_истинного_пика_dBTP": TP_CEILING_DBTP,
         "пик_фактор_сборки_дБ": round(pik_faktor, 2),
         "допустимый_пик_фактор_для_этой_пары_дБ": round(zapas, 2),
         "ограничитель_понадобился": cur != src,
-        "круги": krugi,
-        "замер_перед_применением": meas,
-        "режим_нормализации": meas.get("normalization_type"),
+        "запас_под_кодек_дБ": round(zapas_kodeka, 2),
+        "круги_проверки_по_сжатому": kodek_krugi,
+        "круги_ограничителя": krugi,
+        "замер_перед_гейном": meas,
+        "применённый_постоянный_гейн_дБ": need,
+        "поправка_по_измерению_дБ": popravka,
+        "после_мастеринга": proverka_posle,
         "вход_для_применения": os.path.relpath(cur, HERE),
         "файл": os.path.relpath(dst, HERE),
+        "сжатый_файл": os.path.relpath(szhatiy, HERE),
+        "сжатие": {"кодек": "libopus", "битрейт": "96k VBR", "частота": SR,
+                   "размер_мастера_МБ": round(os.path.getsize(dst) / 1e6, 2),
+                   "размер_сжатого_МБ": round(os.path.getsize(szhatiy) / 1e6, 2),
+                   "почему_opus_96": ("тем же кодеком и в том же порядке битрейта ужато оформление "
+                                      "стенда (oformlenie/prepared/*.opus: 9,1 -> 2,2 МБ без слышимой "
+                                      "потери); на речи Opus экономнее mp3, 48 кГц — его родная частота. "
+                                      "В git идёт только сжатый файл, мастер-wav исключён .gitignore.")},
     }
     return cp_save("05_master.json", rec)
 
@@ -1001,16 +1301,24 @@ def etap6(proverka, timeline, sceny, sborka, master):
         for p in tl["окна_настоящих_пауз"]:
             a, b = off + p["от_с"], off + p["до_с"]
             cl = _obrezat(a, b)
-            if cl is None or cl[1] - cl[0] < PAUSE_MIN_SEC:
-                vybrosheno.append({"что": "окно паузы", "сцена": sid, "между": p["между"],
-                                   "причина": f"после обрезки по кроссфейду осталось меньше {PAUSE_MIN_SEC} с"})
+            # Допуск 1 мс: пересчёт «время в сцене + смещение сцены» даёт окно 0,3999999 с
+            # там, где в сцене ровно 0,4 — без допуска окно на границе выбрасывалось, и
+            # приёмка мерила зазор по ДРУГОМУ набору окон, чем выставление уровня в etap3
+            # (поймано на лекции: сцена сошлась на 20,04 дБ, приёмка показала 23,58).
+            if cl is None or cl[1] - cl[0] < PAUSE_MIN_SEC - 1e-3:
+                srezano = cl is not None and (cl[1] - cl[0]) < (b - a) - 1e-6
+                vybrosheno.append({
+                    "что": "окно паузы", "сцена": sid, "между": p["между"],
+                    "длительность_в_сцене_с": round(b - a, 4),
+                    "осталось_после_обрезки_с": round(cl[1] - cl[0], 4) if cl else 0.0,
+                    "причина": (f"кроссфейд съел окно: осталось меньше {PAUSE_MIN_SEC} с" if srezano
+                                else f"окно короче порога {PAUSE_MIN_SEC} с и без всякого кроссфейда")})
                 continue
             okna_pauz.append({"сцена": sid, "от_с": round(cl[0], 4), "до_с": round(cl[1], 4),
                               "обрезано_кроссфейдом_с": round((b - a) - (cl[1] - cl[0]), 4),
                               "в_сцене_от_с": p["от_с"], "между": p["между"]})
-    if not okna_pauz:
-        raise OtkazRenderera("после обрезки по кроссфейдам не осталось ни одного окна настоящей паузы — "
-                             "зазор фон/речь мерить негде; уменьши crossfade_sec или удлини паузы")
+    est_podlozhka = any(v.get("подложка") for v in sceny["сцены"].values())
+    net_pauz_vovse = not okna_pauz
 
     # Проверка, что окно паузы — ДЕЙСТВИТЕЛЬНО пауза: в шине речи сцены там тихо.
     proverka_pauz = []
@@ -1028,8 +1336,9 @@ def etap6(proverka, timeline, sceny, sborka, master):
     rech_db = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_rechi]
     fon_db = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_pauz]
     rech_sred = float(np.mean([d for d in rech_db if d is not None]))
-    fon_sred = float(np.mean([d for d in fon_db if d is not None]))
-    zazor = rech_sred - fon_sred
+    fon_sred = float(np.mean([d for d in fon_db if d is not None])) if any(
+        d is not None for d in fon_db) else None
+    zazor = (rech_sred - fon_sred) if fon_sred is not None else None
 
     # Зазор ПО КАЖДОЙ СЦЕНЕ отдельно: среднее по выпуску скрывает сцену, где фон полез
     # вверх (именно так первый прогон усреднил 19,4 дБ в одной сцене и 10,8 в другой).
@@ -1043,8 +1352,15 @@ def etap6(proverka, timeline, sceny, sborka, master):
             po_scenam[sid] = {"зазор_дБ": None, "причина": "нет пригодных окон речи или пауз"}
             continue
         g = float(np.mean(r)) - float(np.mean(f))
+        po_oknam = [round(float(np.mean(r)) - x, 2) for x in f]
         po_scenam[sid] = {"речь_дБ_скз": round(float(np.mean(r)), 2),
                           "фон_в_паузе_дБ_скз": round(float(np.mean(f)), 2),
+                          "зазор_по_каждой_паузе_дБ": po_oknam,
+                          "разброс_между_паузами_дБ": round(max(po_oknam) - min(po_oknam), 2),
+                          "_про_разброс": ("подложка — музыка, её собственный уровень по ходу петли "
+                                           "гуляет на несколько дБ; поэтому зазор, измеренный в разных "
+                                           "паузах одной сцены, тоже отличается. Это физика материала, "
+                                           "а не разброс измерения."),
                           "зазор_дБ": round(g, 2),
                           "расхождение_дБ": round(g - mix["bg_below_speech_db"], 2),
                           "сошлось": bool(abs(g - mix["bg_below_speech_db"]) <= GAP_TOLERANCE_DB)}
@@ -1052,30 +1368,42 @@ def etap6(proverka, timeline, sceny, sborka, master):
                    key=lambda v: abs(v["расхождение_дБ"]), default=None)
 
     # Обратная расшифровка: клипы реплик из ИТОГОВОГО файла + весь файл целиком.
-    asr = cp_load("06_asr.json")
-    if not asr:
-        klipy = []
-        for w in okna_rechi:
-            kp = os.path.join(D_KLIPY, f"{w['eid']}_iz_vypuska.wav")
-            run([FF, "-y", "-i", final, "-ss", f"{max(0, w['от_с'] - 0.15):.3f}",
-                 "-to", f"{w['до_с'] + 0.25:.3f}", "-ar", "16000", "-ac", "1", kp],
-                f"вырезка {w['eid']} из выпуска")
-            klipy.append((w, kp))
+    # Кеш расшифровки держится на sha256 САМОГО ЗВУКА, а не на имени файла: иначе после
+    # правки одной реплики переиспользуется чужой текст (имя клипа не меняется), и
+    # приёмка рапортует о выпуске, которого уже нет. Перерасшифровываются ровно те
+    # клипы, чей звук изменился, плюс сам выпуск целиком.
+    asr_cache = cp_load("06_asr.json") or {}
+    shi = asr_cache.get("_sha", {})
+    klipy = []
+    for w in okna_rechi:
+        kp = os.path.join(D_KLIPY, f"{w['eid']}_iz_vypuska.wav")
+        run([FF, "-y", "-i", final, "-ss", f"{max(0, w['от_с'] - 0.15):.3f}",
+             "-to", f"{w['до_с'] + 0.25:.3f}", "-ar", "16000", "-ac", "1", kp],
+            f"вырезка {w['eid']} из выпуска")
+        klipy.append((w, kp))
+    nado = [kp for _, kp in klipy if shi.get(kp) != sha256_of(kp) or kp not in asr_cache]
+    if shi.get(final) != sha256_of(final) or final not in asr_cache:
+        nado.append(final)
+    asr = dict(asr_cache)
+    if nado:
         helper = os.path.join(HERE, "whisper_rech.py")
         env = dict(os.environ)
         env["HF_HOME"] = os.path.join(STEND, "whisper", "cache")
         env["HF_HUB_OFFLINE"] = "1"
-        paths = [p for _, p in klipy] + [final]
         t0 = time.time()
-        p = subprocess.run(["timeout", "2400", sys.executable, helper] + paths,
-                           cwd=STEND, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        print(f"etap6: whisper [{time.time()-t0:.0f}s] rc={p.returncode}", file=sys.stderr)
-        if p.returncode != 0:
-            raise OtkazRenderera(f"whisper_rech.py не справился: {p.stderr[-2000:]}")
-        asr = json.loads(p.stdout.strip().splitlines()[-1])
-        asr["_клипы"] = {w["eid"]: os.path.relpath(kp, HERE) for w, kp in klipy}
-        asr["_целиком"] = os.path.relpath(final, HERE)
-        cp_save("06_asr.json", asr)
+        pr = subprocess.run(["timeout", "2400", sys.executable, helper] + nado,
+                            cwd=STEND, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        print(f"etap6: whisper на {len(nado)} файлах [{time.time()-t0:.0f}s] rc={pr.returncode}", file=sys.stderr)
+        if pr.returncode != 0:
+            raise OtkazRenderera(f"whisper_rech.py не справился: {pr.stderr[-2000:]}")
+        svezhee = json.loads(pr.stdout.strip().splitlines()[-1])
+        asr.update(svezhee)
+        asr["_sha"] = dict(shi, **{f: sha256_of(f) for f in nado})
+    asr["_клипы"] = {w["eid"]: os.path.relpath(kp, HERE) for w, kp in klipy}
+    asr["_целиком"] = os.path.relpath(final, HERE)
+    asr["_перерасшифровано_в_этот_прогон"] = len(nado)
+    asr["_взято_из_кеша"] = len(klipy) + 1 - len(nado)
+    cp_save("06_asr.json", asr)
 
     rasshifrovki = []
     for w in okna_rechi:
@@ -1088,6 +1416,14 @@ def etap6(proverka, timeline, sceny, sborka, master):
                 None, _norm_text(w["текст"]), _norm_text(txt)).ratio(), 4),
             "доля_совпадения_по_словам": _slovnoe_sovpadenie(w["текст"], txt),
             "исход": a.get("исход"),
+            "длительность_окна_с": round(w["до_с"] - w["от_с"], 3),
+            # Два признака, по которым низкую долю НЕЛЬЗЯ читать как «речь не разобрать».
+            # Оба — чисто механические проверки, не оценка на глаз.
+            "короткая_реплика_менее_1.5_с": bool(w["до_с"] - w["от_с"] < 1.5),
+            "цифры_в_расшифровке_против_слов_в_оригинале": bool(
+                re.search(r"\d", txt) and not re.search(r"\d", w["текст"] or "")),
+            "латиница_в_расшифровке_против_кириллицы_в_оригинале": bool(
+                re.search(r"[A-Za-z]{2,}", txt) and not re.search(r"[A-Za-z]{2,}", w["текст"] or "")),
         })
     celikom = asr.get(final) or asr.get(os.path.abspath(final)) or {}
     ves_text = " ".join(w["текст"] for w in okna_rechi)
@@ -1102,13 +1438,25 @@ def etap6(proverka, timeline, sceny, sborka, master):
         },
         "зазор_фон_речь": {
             "цель_bg_below_speech_db": mix["bg_below_speech_db"],
-            "измерено_дБ": round(zazor, 2), "расхождение_дБ": round(zazor - mix["bg_below_speech_db"], 2),
+            "измерено_дБ": round(zazor, 2) if zazor is not None else None,
+            "расхождение_дБ": round(zazor - mix["bg_below_speech_db"], 2) if zazor is not None else None,
             "допуск_дБ": GAP_TOLERANCE_DB,
             "по_сценам": po_scenam,
             "худшая_сцена_расхождение_дБ": hudshaya["расхождение_дБ"] if hudshaya else None,
             "окна_выброшенные_из_замера": vybrosheno,
-            "сошлось": bool(all(v.get("сошлось") for v in po_scenam.values())
-                            and abs(zazor - mix["bg_below_speech_db"]) <= GAP_TOLERANCE_DB),
+            "не_применимо": (None if (est_podlozhka and not net_pauz_vovse) else
+                             ("в партитуре нет подложки (ключ отсутствует или null) — фон под речью "
+                              "не звучит, мерить зазор не на чем. Это не провал проверки, а её отсутствие."
+                              if not est_podlozhka else
+                              "во всём выпуске не осталось ни одного окна настоящей паузы речи: реплики "
+                              "идут вплотную или накладываются (overlap_prev_sec), либо кроссфейды съели "
+                              "остаток. Число зазора по пустому множеству не считается — проверка "
+                              "отсутствует, и это сказано, а не заменено нулём.")),
+            "сошлось": (bool(all(v.get("сошлось") for v in po_scenam.values() if v.get("зазор_дБ") is not None)
+                             and abs(zazor - mix["bg_below_speech_db"]) <= GAP_TOLERANCE_DB)
+                        if (est_podlozhka and zazor is not None) else None),
+            "сцен_без_проверки_в_паузе": [sid for sid, v in sceny["сцены"].items()
+                                          if v.get("уровень_проверен_в_паузе") is False],
             "как_мерено": ("среднеквадратичный уровень в окнах НАСТОЯЩИХ пауз речи (etap2: после конца "
                            "реплики + отступ + полное duck_release_ms) против среднего уровня в окнах "
                            "реплик — обе стороны одной мерой. Первые полсекунды выпуска в расчёт не "
@@ -1130,6 +1478,27 @@ def etap6(proverka, timeline, sceny, sborka, master):
         "обратная_расшифровка": {
             "по_репликам": rasshifrovki,
             "средняя_доля_совпадения_по_словам": sred_slov,
+            "худшая_реплика": min(rasshifrovki, key=lambda r: r["доля_совпадения_по_словам"])["eid"]
+                              if rasshifrovki else None,
+            "худшая_доля_совпадения_по_словам": round(min(
+                (r["доля_совпадения_по_словам"] for r in rasshifrovki), default=0.0), 4),
+            "реплик_ниже_порога": sum(1 for r in rasshifrovki if r["доля_совпадения_по_словам"] < ASR_MIN_RATIO),
+            "реплик_всего": len(rasshifrovki),
+            "из_них_ниже_порога_с_цифрами_вместо_слов": sum(
+                1 for r in rasshifrovki if r["доля_совпадения_по_словам"] < ASR_MIN_RATIO
+                and (r["цифры_в_расшифровке_против_слов_в_оригинале"]
+                     or r["латиница_в_расшифровке_против_кириллицы_в_оригинале"])),
+            "из_них_ниже_порога_короче_1.5_с": sum(
+                1 for r in rasshifrovki if r["доля_совпадения_по_словам"] < ASR_MIN_RATIO
+                and r["короткая_реплика_менее_1.5_с"]),
+            "_как_читать_долю": (
+                "доля считается БУКВАЛЬНЫМ совпадением слов, поэтому верно распознанное число, "
+                "записанное распознавателем цифрами («4,75») против слов партитуры («четыре целых "
+                "семьдесят пять тысячных»), штрафуется как ошибка — такие реплики помечены признаком "
+                "«цифры_в_расшифровке_против_слов_в_оригинале» и их надо смотреть глазами, а не "
+                "считать браком звука. Отдельно помечены реплики короче 1,5 с: на одном-двух словах "
+                "распознаватель ненадёжен сам по себе. Порог применяется к СРЕДНЕЙ доле; число "
+                "реплик ниже порога стоит рядом, чтобы среднее не прятало единичный провал."),
             "порог": ASR_MIN_RATIO,
             "сошлось": bool(sred_slov >= ASR_MIN_RATIO),
             "весь_файл_целиком": {"расшифровка": celikom.get("текст"), "исход": celikom.get("исход"),
@@ -1138,6 +1507,7 @@ def etap6(proverka, timeline, sceny, sborka, master):
             "модель": asr.get("_модель"), "загрузка_модели_с": asr.get("_загрузка_модели_с"),
         },
         "вдохи": timeline["вдохи"],
+        "перебивания": timeline.get("перебивания", {"записей": 0}),
         "реверберация": {"запрошено": None, "исполнено": None},
     }
     rech_cp = cp_load("01_rech.json")
@@ -1150,19 +1520,54 @@ def etap6(proverka, timeline, sceny, sborka, master):
                    "измерено, что доля вокализованных кадров от громкости не меняется — тихий голос "
                    "не становится шёпотом).",
     }
+    # Сжатый файл — тот, что уедет в git и дойдёт до слушателя: его громкость и пик
+    # мерятся ОТДЕЛЬНО, потому что кодек меняет истинный пик (декодированный сигнал может
+    # выйти выше потолка мастера).
+    szh_rel = master.get("сжатый_файл")
+    szhatiy_blok = None
+    if szh_rel and files_exist(os.path.join(HERE, szh_rel)):
+        szh = os.path.join(HERE, szh_rel)
+        szh_e = ebur128(szh, "сжатый выпуск")
+        szhatiy_blok = {
+            "файл": szh_rel, "кодек": master.get("сжатие", {}).get("кодек"),
+            "битрейт": master.get("сжатие", {}).get("битрейт"),
+            "размер_МБ": master.get("сжатие", {}).get("размер_сжатого_МБ"),
+            "размер_мастера_МБ": master.get("сжатие", {}).get("размер_мастера_МБ"),
+            "I_LUFS": szh_e["I_LUFS"], "LRA_LU": szh_e["LRA_LU"], "пик_dBFS": szh_e["pik_dBFS"],
+            "сдвиг_громкости_от_мастера_LU": round(szh_e["I_LUFS"] - e["I_LUFS"], 2)
+                                             if None not in (szh_e["I_LUFS"], e["I_LUFS"]) else None,
+            "сдвиг_пика_от_мастера_дБ": round(szh_e["pik_dBFS"] - e["pik_dBFS"], 2)
+                                        if None not in (szh_e["pik_dBFS"], e["pik_dBFS"]) else None,
+            "пик_не_вылез_за_потолок": bool(szh_e["pik_dBFS"] is not None and szh_e["pik_dBFS"] <= -1.0),
+            "сошлось": bool(szh_e["pik_dBFS"] is not None and szh_e["pik_dBFS"] <= -1.0),
+            "круги_перемастеринга_под_кодек": master.get("круги_проверки_по_сжатому"),
+            "запас_под_кодек_дБ": master.get("запас_под_кодек_дБ"),
+            "sha256": sha256_of(szh),
+            "_зачем": ("кодирование меняет истинный пик: если после кодека он выше −1,0 dBTP, это видно "
+                       "здесь числом. Приёмочные числа выше считаны по точному WAV."),
+        }
     итог = {
         "release_id": proverka["release_id"],
         "файл_выпуска": os.path.relpath(final, HERE),
+        "сжатый_файл": szhatiy_blok,
         "sha256": sha256_of(final),
         "каналов": probe_channels(final),
         "ebur128": e,
         "приёмка": verdikty,
+        # None у проверки означает «не применима» (например, подложки в партитуре нет) —
+        # она не считается ни пройденной, ни проваленной, и её отсутствие названо словом выше.
         "всё_сошлось": all(v.get("сошлось") for v in (
             verdikty["громкость"], verdikty["зазор_фон_речь"], verdikty["пики"],
-            verdikty["обратная_расшифровка"])),
-        "_оговорка": ("«сошлось» считается только по четырём проверкам с объявленными допусками "
-                      "(громкость, зазор, пики, расшифровка). Вдохи, эмоции и реверберация — "
-                      "названные пробелы, они в приёмку по порогу не входят и показаны числами выше."),
+            verdikty["обратная_расшифровка"], szhatiy_blok or {}) if v.get("сошлось") is not None),
+        "проверки_не_применимые": [k for k, v in verdikty.items()
+                                   if isinstance(v, dict) and v.get("сошлось") is None
+                                   and "сошлось" in v],
+        "_оговорка": ("«сошлось» считается по пяти проверкам с объявленными допусками: громкость, "
+                      "зазор фон/речь, пики мастера, пик СЖАТОГО файла (его слушают) и обратная "
+                      "расшифровка. Вдохи, эмоции, реверберация и перебивания — названные пробелы: "
+                      "они в приёмку по порогу не входят и показаны числами выше. Проверка со "
+                      "значением null не применима (например, зазор без подложки) и не засчитывается "
+                      "ни в одну сторону."),
     }
     return cp_save("priyomka.json", итог)
 
@@ -1183,6 +1588,8 @@ def main():
         zanovo = args[i + 1]
         del args[i:i + 2]
     partitura = args[0] if args else os.path.join(HERE, "proba_partitura.json")
+    _setup_out(os.path.splitext(os.path.basename(partitura))[0])
+    print(f"каталог выхода: {os.path.relpath(OUT, HERE)}", file=sys.stderr)
     if zanovo:
         if zanovo not in STAGES:
             raise OtkazRenderera(f"--zanovo {zanovo}: этапы — {', '.join(STAGES)}")

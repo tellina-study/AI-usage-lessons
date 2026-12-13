@@ -101,7 +101,26 @@ ASR_MIN_RATIO = 0.80        # ниже этой доли совпадения р
 IR_DIR = os.path.join(STEND, "oformlenie", "ir")  # импульсные характеристики для afir
 
 ENGINES_KNOWN = ("silero", "piper", "polly")  # + "gateway:<модель>"
-ENGINES_CONNECTED = ("silero",)
+ENGINES_CONNECTED = ("silero", "piper")
+
+# --- Piper (Замер 8): голоса стенда и их лицензии, проверенные по MODEL_CARD в
+# --- Замере 4 (zamery-4/compare_voices.py). Лицензия пишется В ЗАПИСЬ КАЖДОЙ РЕПЛИКИ,
+# --- потому что курс публикуется открыто: «движок бесплатный» и «голос можно
+# --- опубликовать» — разные утверждения.
+PIPER_DIR = os.path.join(STEND, "piper", "voices")
+PIPER_LICENSES = {
+    "denis":  {"датасет": "OHF-Voice/voice-datasets", "лицензия": "CC0", "публикуемо": True},
+    "dmitri": {"датасет": "OHF-Voice/voice-datasets", "лицензия": "CC0", "публикуемо": True},
+    "irina":  {"датасет": "RHVoice/RHVoice", "лицензия": "Unknown (не указана в MODEL_CARD)",
+               "публикуемо": False},
+    "ruslan": {"датасет": "ruslan-corpus.github.io", "лицензия": "CC BY-NC-SA 4.0",
+               "публикуемо": False},
+}
+
+# --- Эффекты (Замер 8). Два типа элементов сцены сверх `speech`:
+# ---   sfx          — звучит СВОИМ куском времени (двигает часы сцены, как реплика);
+# ---   sfx_overlay  — звучит ПОВЕРХ реплики (часы сцены не двигает вовсе).
+SFX_TYPES = ("sfx", "sfx_overlay")
 
 # Полный список ключей оформления (FORMAT-PARTITURY-v2.md, правка 13.12.2026).
 # ВСЕ необязательные: отсутствие ключа и `null` одинаково значат «слоя нет».
@@ -292,6 +311,27 @@ def _check_speech_entry(e, addr, otkazy, predupr):
         known = eng in ENGINES_KNOWN or eng.startswith("gateway:")
         otkazy.append(f"{addr}: движок «{eng}» не подключён"
                       + ("" if known else " (и вообще неизвестен формату v2)"))
+    elif eng == "piper":
+        preset = e.get("voice_preset")
+        onnx, _ = _piper_paths(preset or "")
+        if not preset or not os.path.exists(onnx):
+            est = sorted(n[6:-12] for n in os.listdir(PIPER_DIR) if n.endswith("-medium.onnx")) \
+                if os.path.isdir(PIPER_DIR) else []
+            otkazy.append(f"{addr}: у Piper нет голоса «{preset}» на стенде "
+                          f"({os.path.relpath(onnx, STEND)}). Есть: {', '.join(est) or '— ничего'}")
+        else:
+            lic = PIPER_LICENSES.get(preset)
+            if lic is None:
+                predupr.append(f"{addr}: голос Piper «{preset}» не числится в реестре лицензий "
+                               "Замера 4 — публикуемость НЕ проверена")
+            elif not lic["публикуемо"]:
+                predupr.append(f"{addr}: голос Piper «{preset}» — лицензия «{lic['лицензия']}», "
+                               "публиковать НЕЛЬЗЯ (курс выходит открыто). Публикуемые голоса "
+                               "Piper на стенде: denis, dmitri (оба CC0)")
+            if (e.get("phonetic_text") or "").count("+"):
+                predupr.append(f"{addr}: в phonetic_text {e['phonetic_text'].count('+')} знак(ов) "
+                               "ударения «+» — для Piper они СНИМАЮТСЯ (Замер 1: читает как символ). "
+                               "Ударение этому движку не передаётся вовсе — это пробел, не подмена")
     ps = e.get("pitch_semitones", 0.0) or 0.0
     if abs(ps) > PITCH_LIMIT_SEMITONES:
         otkazy.append(
@@ -315,6 +355,50 @@ def _check_speech_entry(e, addr, otkazy, predupr):
                        "движком не исполняется и громкостью НЕ подделывается (Замер 5, Дефект 6)")
 
 
+def _sfx_file(rel, partitura_path):
+    """Путь к файлу эффекта: от корня стенда, иначе рядом с партитурой."""
+    cand = rel if os.path.isabs(rel) else os.path.join(STEND, rel)
+    if not os.path.exists(cand):
+        c2 = os.path.join(os.path.dirname(os.path.abspath(partitura_path)), rel)
+        cand = c2 if os.path.exists(c2) else cand
+    return cand
+
+
+def _check_sfx_entry(e, addr, sc, idx, otkazy, predupr, sfx_files):
+    """Проверка элемента эффекта. Генератора звука по описанию нет (Замер 5, Дефект 2):
+    `prompt` без `file` — отказ, а не синтетический шум."""
+    if not e.get("file"):
+        otkazy.append(f"{addr}: sfx без поля file"
+                      + (f" (есть только prompt «{e['prompt']}»)" if e.get("prompt") else "")
+                      + " — генератора звука по описанию на стенде нет (Замер 5, Дефект 2)")
+        return
+    path = _sfx_file(e["file"], sfx_files["_партитура"])
+    if not os.path.exists(path):
+        otkazy.append(f"{addr}: файла эффекта нет на диске ({e['file']}). Честный отказ — "
+                      "подмены «похожим» звуком нет.")
+        return
+    sfx_files[f"{sc.get('scene_id')}__{idx}"] = path
+    pan = e.get("pan", 0.0)
+    if not -1.0 <= pan <= 1.0:
+        otkazy.append(f"{addr}: pan={pan} вне диапазона [-1, 1]")
+    for pole in ("trim_sec", "fade_in_sec", "fade_out_sec"):
+        v = e.get(pole)
+        if v is not None and (not isinstance(v, (int, float)) or v < 0):
+            otkazy.append(f"{addr}: {pole}={v!r} — должно быть неотрицательным числом секунд")
+    if e["type"] == "sfx_overlay":
+        over = e.get("over", "prev")
+        if over not in ("prev", "next") and not isinstance(over, int):
+            otkazy.append(f"{addr}: over={over!r} — допустимо «prev», «next» или номер элемента сцены")
+        if isinstance(over, int) and not (0 <= over < len(sc.get("timeline", []))):
+            otkazy.append(f"{addr}: over={over} — в сцене {len(sc.get('timeline', []))} элементов")
+        if e.get("pause_after"):
+            predupr.append(f"{addr}: pause_after у sfx_overlay игнорируется — наложение не двигает "
+                           "часы сцены вовсе (на то оно и наложение)")
+    if e.get("reverb_send"):
+        predupr.append(f"{addr}: reverb_send на эффекте не исполняется — импульсной характеристики "
+                       "на диске нет (тот же пробел, что у речи)")
+
+
 def etap0(partitura_path):
     got = cp_load("00_proverka.json")
     if got and got.get("_партитура_sha256") == sha256_of(partitura_path):
@@ -322,6 +406,7 @@ def etap0(partitura_path):
         return got
     p = json.load(open(partitura_path, encoding="utf-8"))
     otkazy, predupr = [], []
+    sfx_files = {"_партитура": partitura_path}
 
     for key in ("release_id", "oformlenie", "mix", "scenes"):
         if key not in p:
@@ -371,17 +456,18 @@ def etap0(partitura_path):
             addr = f"сцена {sid}, элемент {i} ({e.get('type')})"
             if e.get("type") == "speech":
                 _check_speech_entry(e, addr, otkazy, predupr)
-            elif e.get("type") == "sfx":
-                if not e.get("file"):
-                    otkazy.append(f"{addr}: sfx без поля file (есть только prompt?) — генератора нет, см. выше")
+            elif e.get("type") in SFX_TYPES:
+                _check_sfx_entry(e, addr, sc, i, otkazy, predupr, sfx_files)
             else:
-                otkazy.append(f"{addr}: тип «{e.get('type')}» рендерер не знает")
+                otkazy.append(f"{addr}: тип «{e.get('type')}» рендерер не знает. Известные: "
+                              "speech, " + ", ".join(SFX_TYPES))
 
     if otkazy:
         raise OtkazRenderera("партитура не принята:\n  - " + "\n  - ".join(otkazy))
 
     rec = {
         "_партитура": os.path.relpath(os.path.abspath(partitura_path), HERE),
+        "_партитура_путь": os.path.abspath(partitura_path),
         "_партитура_sha256": sha256_of(partitura_path),
         "release_id": p["release_id"], "genre": p.get("genre"),
         "mix": mix,
@@ -395,6 +481,10 @@ def etap0(partitura_path):
         "сцены": [sc.get("scene_id") for sc in scenes],
         "сцены_источник": scene_src,
         "предупреждения_не_блокирующие": predupr,
+        "эффекты_файлы": {k: os.path.relpath(v, STEND) for k, v in sfx_files.items()
+                          if not k.startswith("_")},
+        "эффекты_длительности_исходников_с": {k: round(probe_duration(v), 3)
+                                              for k, v in sfx_files.items() if not k.startswith("_")},
         "движки_подключены": list(ENGINES_CONNECTED),
         "движки_известны_формату_но_не_подключены": [e for e in ENGINES_KNOWN if e not in ENGINES_CONNECTED]
                                                     + ["gateway:<модель>"],
@@ -455,15 +545,96 @@ def _synth_silero(e, dst):
             "загрузка_модели_с": getattr(_silero_model, "_load_s", None)}
 
 
+def _piper_paths(preset):
+    onnx = os.path.join(PIPER_DIR, f"ru_RU-{preset}-medium.onnx")
+    cfg = onnx + ".json"
+    return onnx, cfg
+
+
+def _piper_voice(preset):
+    """Голос Piper грузится один раз на прогон (ONNX + конфиг из кеша стенда)."""
+    if not hasattr(_piper_voice, "_v"):
+        _piper_voice._v, _piper_voice._load_s = {}, {}
+    if preset not in _piper_voice._v:
+        from piper import PiperVoice
+        onnx, cfg = _piper_paths(preset)
+        if not os.path.exists(onnx):
+            est = sorted(n[6:-12] for n in os.listdir(PIPER_DIR) if n.endswith("-medium.onnx"))
+            raise OtkazRenderera(
+                f"voice_preset «{preset}» у Piper на стенде нет ({os.path.relpath(onnx, STEND)}). "
+                f"Есть: {', '.join(est)}")
+        t0 = time.time()
+        _piper_voice._v[preset] = PiperVoice.load(onnx, config_path=cfg)
+        _piper_voice._load_s[preset] = round(time.time() - t0, 2)
+    return _piper_voice._v[preset]
+
+
+def _snyat_znak_udareniya(text):
+    """Piper читает «+» как СИМВОЛ (Замер 1) — для него знак снимается, а не
+    оставляется «на всякий случай». Возвращает (текст, сколько знаков снято)."""
+    return text.replace("+", ""), text.count("+")
+
+
+def _synth_piper(e, dst):
+    """Piper: ONNX-голос стенда, 22,05 кГц -> пересэмплирование в SR рендерера.
+
+    Три вещи названы честно прямо в записи реплики:
+      1. знак ударения `+` СНИМАЕТСЯ (Замер 1: Piper произносит его как «плюс»);
+      2. SSML Piper не принимает вовсе — вопросительного подъёма последнего слова,
+         который делает путь Silero, здесь нет (пробел, не равенство движков);
+      3. побайтной воспроизводимости НЕТ: измерено в Замере 8 — два синтеза одного
+         и того же текста одним голосом дают разные файлы и разную длительность
+         (2,334 с против 2,357 с, +23 мс). Шум семплируется ВНУТРИ графа ONNX:
+         фиксация np.random.seed не помогает (проверено), помогает только
+         noise_scale=0 — но это другой звук. Поэтому файл кешируется по ключу
+         содержимого, ровно как формат предписывает для невоспроизводимых движков.
+    """
+    from piper.config import SynthesisConfig
+    preset = e.get("voice_preset")
+    voice = _piper_voice(preset)
+    src_text = e.get("phonetic_text") or e["text"]
+    text, snyato = _snyat_znak_udareniya(src_text)
+    syn = SynthesisConfig(length_scale=1.0)   # точный speed даёт atempo ПОСЛЕ синтеза
+    raw22 = dst + ".piper22k.wav"
+    with wave.open(raw22, "wb") as wf:
+        voice.synthesize_wav(text, wf, syn_config=syn)
+    with wave.open(raw22, "rb") as wf:
+        sr_native, n_native = wf.getframerate(), wf.getnframes()
+    run([FF, "-y", "-i", raw22, "-ar", str(SR), "-ac", "1", dst],
+        f"Piper {preset}: пересэмплирование {sr_native} -> {SR} Гц")
+    os.remove(raw22)
+    lic = PIPER_LICENSES.get(preset, {"лицензия": "неизвестна (голоса нет в реестре Замера 4)",
+                                      "публикуемо": None})
+    return {
+        "движок": "piper", "модель": f"ru_RU-{preset}-medium (ONNX, piper-tts)", "голос": preset,
+        "лицензия_голоса": lic,
+        "частота_движка_Гц": sr_native, "пересэмплировано_в_Гц": SR,
+        "знаков_ударения_снято": snyato,
+        "текст_отданный_движку": text,
+        "ssml": None,
+        "вопросительный_подъём_последнего_слова": False,
+        "_про_ssml": ("Piper SSML не принимает — приём Замера 5 (подъём последнего слова "
+                      "вопроса через <prosody pitch=\"x-high\">) на этом движке НЕ исполняется. "
+                      "Это пробел движка, а не равенство путей."),
+        "воспроизводим_побайтно": False,
+        "_про_воспроизводимость": ("измерено: два синтеза одного текста дают разные файлы и "
+                                   "длительность (2,334 / 2,357 с). Шум внутри графа ONNX, "
+                                   "np.random.seed не помогает. Файл кешируется по ключу "
+                                   "содержимого — так формат и предписывает для невоспроизводимых."),
+        "загрузка_модели_с": getattr(_piper_voice, "_load_s", {}).get(preset),
+    }
+
+
 def _synth(e, dst):
     eng = e.get("voice_engine")
     if eng == "silero":
         return _synth_silero(e, dst)
+    if eng == "piper":
+        return _synth_piper(e, dst)
     raise OtkazRenderera(
         f"движок «{eng}» не подключён — заглушки, которая молча сделала бы вид, что он есть, "
         "в этом рендерере нет. Подключённые движки: " + ", ".join(ENGINES_CONNECTED) + ". "
-        "Что нужно, чтобы подключить: для piper — путь к голосу .onnx (кеш стенда stend/piper/voices) "
-        "и снятие знаков «+» из phonetic_text; для gateway:<модель> и polly — учётные данные и кеш "
+        "Что нужно, чтобы подключить: для gateway:<модель> и polly — учётные данные и кеш "
         "файла (эти движки невоспроизводимы побайтно, Замер 6).")
 
 
@@ -691,10 +862,41 @@ def etap2(proverka, rech):
     zachin = round(max(float(mix["crossfade_sec"]), BED_FADE_SEC) + 0.1, 3)
     hvost = round(max(float(mix["crossfade_sec"]), BED_FADE_SEC) + PAUSE_MIN_SEC + 0.3, 3)
     sceny, vdoh_zapros, vdoh_ispoln, perebivaniya = {}, 0, 0, []
+    effekty_vsego, effekty_ispoln = 0, 0
     for sc in proverka["_scenes_obj"]:
         sid = sc["scene_id"]
         t, repliki, prev_end, prev_pause = zachin, [], None, 0.0
+        effekty, poz = [], {}
         for i, e in enumerate(sc.get("timeline", [])):
+            if e.get("type") == "sfx":
+                # Эффект СВОИМ куском времени: двигает часы сцены ровно как реплика,
+                # и так же умеет накладываться на предыдущий элемент (overlap_prev_sec).
+                effekty_vsego += 1
+                path = _sfx_file(e["file"], proverka["_партитура_путь"])
+                src_dur = probe_duration(path)
+                dur = min(src_dur, float(e["trim_sec"])) if e.get("trim_sec") else src_dur
+                ov = float(e.get("overlap_prev_sec", 0.0) or 0.0)
+                start = max(zachin, prev_end - ov) if (ov > 0 and prev_end is not None) else t
+                zap = {"eid": f"{sid}__{i:02d}_sfx", "тип": "sfx", "номер_в_сцене": i,
+                       "файл_источник": os.path.relpath(path, STEND),
+                       "заметка": e.get("zametka") or e.get("prompt"),
+                       "начало_с": round(start, 4), "конец_с": round(start + dur, 4),
+                       "длительность_с": round(dur, 4),
+                       "длительность_источника_с": round(src_dur, 4),
+                       "trim_sec": e.get("trim_sec"), "gain_db": e.get("gain_db", 0.0),
+                       "pan": e.get("pan", 0.0), "fade_in_sec": e.get("fade_in_sec", 0.0),
+                       "fade_out_sec": e.get("fade_out_sec", 0.0),
+                       "overlap_prev_sec": ov, "pause_after_с": e.get("pause_after", 0.0),
+                       "поверх_чего": None, "исполнен": True}
+                effekty.append(zap)
+                effekty_ispoln += 1
+                poz[i] = (start, start + dur)
+                prev_end, prev_pause = start + dur, float(e.get("pause_after", 0.0) or 0.0)
+                t = prev_end + prev_pause
+                continue
+            if e.get("type") == "sfx_overlay":
+                effekty_vsego += 1
+                continue   # наложения расставляются вторым проходом: «over: next» смотрит вперёд
             if e.get("type") != "speech":
                 continue
             eid = f"{sid}__{i:02d}_{e.get('character', 'bez_imeni')}"
@@ -736,27 +938,111 @@ def etap2(proverka, rech):
                 "breath_before_запрошен": bb, "breath_after_запрошен": ba,
                 "breath_исполнено_с": 0.0,
             })
+            poz[i] = (start, start + dur)
             prev_end, prev_pause = start + dur, float(e.get("pause_after", 0.0) or 0.0)
             t = prev_end + prev_pause
+
+        # --- Второй проход: наложения (sfx_overlay). Часы сцены они не двигают вовсе —
+        # --- эффект ложится ПОВЕРХ названного элемента, со сдвигом offset_sec от его начала.
+        for i, e in enumerate(sc.get("timeline", [])):
+            if e.get("type") != "sfx_overlay":
+                continue
+            eid = f"{sid}__{i:02d}_sfx_overlay"
+            over = e.get("over", "prev")
+            if isinstance(over, int):
+                yakor = over
+            elif over == "next":
+                yakor = next((j for j in sorted(poz) if j > i), None)
+            else:
+                yakor = next((j for j in sorted(poz, reverse=True) if j < i), None)
+            path = _sfx_file(e["file"], proverka["_партитура_путь"])
+            src_dur = probe_duration(path)
+            dur = min(src_dur, float(e["trim_sec"])) if e.get("trim_sec") else src_dur
+            if yakor is None or yakor not in poz:
+                effekty.append({"eid": eid, "тип": "sfx_overlay", "номер_в_сцене": i,
+                                "файл_источник": os.path.relpath(path, STEND),
+                                "заметка": e.get("zametka"), "исполнен": False,
+                                "почему": (f"over={over!r} не на что навесить: подходящего элемента "
+                                           "в сцене нет. Эффект НЕ положен — молчаливой догадки "
+                                           "«куда-нибудь в начало» здесь нет.")})
+                continue
+            start = max(0.0, poz[yakor][0] + float(e.get("offset_sec", 0.0) or 0.0))
+            effekty.append({
+                "eid": eid, "тип": "sfx_overlay", "номер_в_сцене": i,
+                "файл_источник": os.path.relpath(path, STEND),
+                "заметка": e.get("zametka"),
+                "поверх_чего": {"номер_элемента": yakor, "over_запрошен": over,
+                                "начало_якоря_с": round(poz[yakor][0], 4),
+                                "конец_якоря_с": round(poz[yakor][1], 4),
+                                "offset_sec": e.get("offset_sec", 0.0)},
+                "начало_с": round(start, 4), "конец_с": round(start + dur, 4),
+                "длительность_с": round(dur, 4), "длительность_источника_с": round(src_dur, 4),
+                "trim_sec": e.get("trim_sec"), "gain_db": e.get("gain_db", 0.0),
+                "pan": e.get("pan", 0.0), "fade_in_sec": e.get("fade_in_sec", 0.0),
+                "fade_out_sec": e.get("fade_out_sec", 0.0),
+                "выходит_за_конец_якоря_с": round(max(0.0, (start + dur) - poz[yakor][1]), 4),
+                "исполнен": True,
+            })
+            effekty_ispoln += 1
+            t = max(t, start + dur)   # сцена не обрывается посреди наложения
         total = round(t + hvost, 4)
 
-        pauzy = []
+        # Окна эффектов: в них звучит ЭФФЕКТ, а не фон, — мерить там зазор фон/речь
+        # нельзя, иначе собачий визг в паузе будет посчитан как «громкий фон» и
+        # испортит число, которым принимают сведение. Поэтому окна пауз режутся
+        # по окнам эффектов, и каждое урезание/выбрасывание названо числом ниже.
+        okna_eff = [(x["начало_с"] - PAUSE_EDGE_SEC, x["конец_с"] + PAUSE_EDGE_SEC
+                     + mix["duck_release_ms"] / 1000.0)
+                    for x in effekty if x.get("исполнен")]
+
+        def _bez_effektov(a, b):
+            куски = [(a, b)]
+            for ea, eb in okna_eff:
+                новые = []
+                for x, y in куски:
+                    if eb <= x or ea >= y:
+                        новые.append((x, y)); continue
+                    if x < ea:
+                        новые.append((x, min(y, ea)))
+                    if y > eb:
+                        новые.append((max(x, eb), y))
+                куски = новые
+            return max(куски, key=lambda q: q[1] - q[0]) if куски else None
+
+        pauzy, pauzy_srezany_effektom = [], []
+
+        def _dobavit_pauzu(p0, p1, mezhdu):
+            if p1 - p0 < PAUSE_MIN_SEC:
+                return
+            cl = _bez_effektov(p0, p1)
+            srezano = round((p1 - p0) - ((cl[1] - cl[0]) if cl else 0.0), 4)
+            if cl is None or cl[1] - cl[0] < PAUSE_MIN_SEC:
+                pauzy_srezany_effektom.append({
+                    "между": mezhdu, "окно_без_эффектов_с": round(cl[1] - cl[0], 4) if cl else 0.0,
+                    "окно_исходное_с": round(p1 - p0, 4),
+                    "причина": f"эффект занял паузу: осталось меньше порога {PAUSE_MIN_SEC} с"})
+                return
+            if srezano > 0.001:
+                pauzy_srezany_effektom.append({
+                    "между": mezhdu, "окно_исходное_с": round(p1 - p0, 4),
+                    "окно_без_эффектов_с": round(cl[1] - cl[0], 4),
+                    "срезано_эффектом_с": srezano, "причина": "окно урезано, но осталось пригодным"})
+            pauzy.append({"от_с": round(cl[0], 4), "до_с": round(cl[1], 4),
+                          "длительность_с": round(cl[1] - cl[0], 4),
+                          "срезано_эффектом_с": srezano, "между": mezhdu})
+
         for a, b in zip(repliki, repliki[1:]):
-            p0 = a["конец_с"] + PAUSE_EDGE_SEC + mix["duck_release_ms"] / 1000.0
-            p1 = b["начало_с"] - PAUSE_EDGE_SEC
-            if p1 - p0 >= PAUSE_MIN_SEC:
-                pauzy.append({"от_с": round(p0, 4), "до_с": round(p1, 4),
-                              "длительность_с": round(p1 - p0, 4),
-                              "между": [a["eid"], b["eid"]]})
+            _dobavit_pauzu(a["конец_с"] + PAUSE_EDGE_SEC + mix["duck_release_ms"] / 1000.0,
+                           b["начало_с"] - PAUSE_EDGE_SEC, [a["eid"], b["eid"]])
         # хвост сцены — тоже настоящая пауза речи (после последней реплики), но окно
         # обязано закончиться ДО fade-out подложки и ДО кроссфейда со следующим куском.
         if repliki:
-            p0 = repliki[-1]["конец_с"] + PAUSE_EDGE_SEC + mix["duck_release_ms"] / 1000.0
-            p1 = total - max(BED_FADE_SEC, float(mix["crossfade_sec"])) - 0.05
-            if p1 - p0 >= PAUSE_MIN_SEC:
-                pauzy.append({"от_с": round(p0, 4), "до_с": round(p1, 4),
-                              "длительность_с": round(p1 - p0, 4), "между": [repliki[-1]["eid"], "конец сцены"]})
-        sceny[sid] = {"реплики": repliki, "длительность_с": total, "окна_настоящих_пауз": pauzy}
+            _dobavit_pauzu(repliki[-1]["конец_с"] + PAUSE_EDGE_SEC + mix["duck_release_ms"] / 1000.0,
+                           total - max(BED_FADE_SEC, float(mix["crossfade_sec"])) - 0.05,
+                           [repliki[-1]["eid"], "конец сцены"])
+        sceny[sid] = {"реплики": repliki, "длительность_с": total, "окна_настоящих_пауз": pauzy,
+                      "эффекты": effekty,
+                      "окна_пауз_урезанные_эффектом": pauzy_srezany_effektom}
 
     rec = {
         "_правило_офсетов": (
@@ -781,6 +1067,19 @@ def etap2(proverka, rech):
                         "реплики побеждает overlap_prev_sec, и запись об этом ниже."),
             "подробно": perebivaniya,
         },
+        "эффекты": {
+            "элементов_в_партитуре": effekty_vsego,
+            "исполнено": effekty_ispoln,
+            "правило": ("sfx занимает СВОЙ кусок времени (двигает часы сцены, умеет "
+                        "overlap_prev_sec), sfx_overlay ложится ПОВЕРХ названного элемента "
+                        "(over: prev | next | номер) со сдвигом offset_sec от его начала и часы "
+                        "сцены не двигает. Эффект, которому не на что навеситься, НЕ кладётся "
+                        "куда попало — он помечен «исполнен: false» с причиной."),
+            "окна_эффектов_вырезаны_из_окон_пауз": (
+                "да — в окне эффекта звучит эффект, а не фон; мерить там зазор фон/речь значит "
+                "записать визг собаки в «громкий фон». Урезанные и выброшенные окна перечислены "
+                "по сценам в «окна_пауз_урезанные_эффектом»."),
+        },
         "вдохи": {
             "запрошено_breath_before_after": vdoh_zapros,
             "исполнено": vdoh_ispoln,
@@ -804,6 +1103,55 @@ def _speech_bus(sid, tl, scene_dur, dst):
     fc = ";".join(chains) + f";{mix_in}amix=inputs={len(tl['реплики'])}:duration=longest:normalize=0[sp]"
     run([FF, "-y"] + inputs + ["-filter_complex", fc, "-map", "[sp]",
          "-ar", str(SR), "-ac", "2", dst], f"шина речи сцены {sid}")
+    return dst
+
+
+def _sfx_bus(sid, tl, scene_dur, dst):
+    """Шина эффектов сцены: каждый эффект обрезается (trim), получает fade, gain и
+    панораму, ставится на своё время (adelay) и смешивается с остальными.
+
+    Отдельная шина, а НЕ подмешивание в речь — потому что шина речи служит ещё двумя
+    вещами: сигналом-триггером для дакинга подложки и источником окон, по которым
+    меряется уровень речи. Эффект в ней испортил бы оба измерения (визг собаки
+    считался бы «речью»). Приглушать подложку эффектом не надо: она и так на 20 дБ ниже.
+    """
+    eff = [x for x in tl.get("эффекты", []) if x.get("исполнен")]
+    if not eff:
+        return None
+    inputs, chains = [], []
+    for k, x in enumerate(eff):
+        inputs += ["-i", os.path.join(STEND, x["файл_источник"])]
+        af = []
+        if x.get("trim_sec"):
+            af.append(f"atrim=0:{float(x['trim_sec']):.3f}")
+        if x.get("fade_in_sec"):
+            af.append(f"afade=t=in:st=0:d={float(x['fade_in_sec']):.3f}")
+        if x.get("fade_out_sec"):
+            af.append(f"afade=t=out:st={max(0.0, x['длительность_с'] - float(x['fade_out_sec'])):.3f}"
+                      f":d={float(x['fade_out_sec']):.3f}")
+        g = float(x.get("gain_db", 0.0) or 0.0)
+        if abs(g) > 1e-9:
+            af.append(f"volume={g}dB")
+        # Панорама эффекта: при pan=0 запись остаётся СТЕРЕО как есть (у гула толпы
+        # своя ширина, и схлопывать её в точку незачем). При pan≠0 запись сводится в
+        # моно и ставится законом равной мощности — тем же, что у речи: иначе
+        # `pan=stereo|c0=g*c0|c1=g*c0` взял бы только левый канал источника и выбросил
+        # правый. Выбор назван здесь, а не сделан молча.
+        pan_v = float(x.get("pan", 0.0) or 0.0)
+        if abs(pan_v) < 1e-9:
+            af.append(f"aformat=sample_rates={SR}:channel_layouts=stereo")
+        else:
+            af.append(f"aformat=sample_rates={SR}:channel_layouts=mono")
+            af.append(pan_filter(pan_v)[0])
+        ms = int(round(x["начало_с"] * 1000))
+        af.append(f"adelay={ms}|{ms}")
+        af.append(f"apad=whole_dur={scene_dur:.3f}")
+        af.append(f"atrim=0:{scene_dur:.3f}")
+        chains.append(f"[{k}:a]" + ",".join(af) + f"[e{k}]")
+    mix_in = "".join(f"[e{k}]" for k in range(len(eff)))
+    fc = ";".join(chains) + f";{mix_in}amix=inputs={len(eff)}:duration=longest:normalize=0[sx]"
+    run([FF, "-y"] + inputs + ["-filter_complex", fc, "-map", "[sx]",
+         "-ar", str(SR), "-ac", "2", dst], f"шина эффектов сцены {sid} ({len(eff)} шт)")
     return dst
 
 
@@ -836,13 +1184,28 @@ def etap3(proverka, timeline):
     for sid, tl in timeline["сцены"].items():
         dur = tl["длительность_с"]
         sp = _speech_bus(sid, tl, dur, os.path.join(D_SCENY, f"{sid}_rech.wav"))
+        sx = _sfx_bus(sid, tl, dur, os.path.join(D_SCENY, f"{sid}_sfx.wav"))
+        eff_ispoln = [x for x in tl.get("эффекты", []) if x.get("исполнен")]
+        eff_blok = {
+            "элементов": len(tl.get("эффекты", [])),
+            "исполнено": len(eff_ispoln),
+            "шина": os.path.relpath(sx, HERE) if sx else None,
+            "подробно": tl.get("эффекты", []),
+            "_почему_отдельная_шина": ("шина речи — ещё и сигнал-триггер дакинга и источник окон "
+                                        "замера уровня речи; эффект в ней испортил бы оба измерения."),
+        }
         if not podlozhka:
             # Подложки в партитуре нет (ключ отсутствует или null) — это норма формата v2.
             # Сцена = одна шина речи; зазор фон/речь в приёмке станет «не применимо».
             scene_path = os.path.join(D_SCENY, f"{sid}.wav")
-            shutil.copyfile(sp, scene_path)
+            if sx:
+                run([FF, "-y", "-i", sp, "-i", sx, "-filter_complex",
+                     "amix=inputs=2:duration=longest:normalize=0[m]", "-map", "[m]",
+                     "-ar", str(SR), "-ac", "2", scene_path], f"сцена {sid}: речь + эффекты (без подложки)")
+            else:
+                shutil.copyfile(sp, scene_path)
             rec["сцены"][sid] = {
-                "длительность_с": dur, "подложка": None,
+                "длительность_с": dur, "подложка": None, "эффекты": eff_blok,
                 "комментарий": "oformlenie.podlozhka не задана — сцена собрана из одной речи, "
                                "без фона. Зазор фон/речь мерить не на чем (см. приёмку).",
                 "речь_шина_LUFS": ebur128(sp, f"{sid} речь")["I_LUFS"],
@@ -859,7 +1222,16 @@ def etap3(proverka, timeline):
 
         sp_samples, _ = read_wav_mono(sp)
         rech_okna = [(r["начало_с"] + 0.15, r["конец_с"] - 0.05) for r in tl["реплики"]]
-        rech_db = float(np.mean([d for d in (rms_db(sp_samples, SR, a, b) for a, b in rech_okna) if d]))
+        # Для ЗАМЕРА ЗАЗОРА берём только те окна речи, на которые не наложен эффект:
+        # кашель поверх реплики поднял бы «уровень речи» и завысил зазор. Для подбора
+        # дакинга окна берутся все — там измеряется подложка, а не речь.
+        okna_eff_s = [(x["начало_с"], x["конец_с"]) for x in eff_ispoln]
+        rech_okna_chistye = [(a, b) for a, b in rech_okna
+                             if not any(ea < b and eb > a for ea, eb in okna_eff_s)]
+        okna_rechi_otbrosheno = len(rech_okna) - len(rech_okna_chistye)
+        if not rech_okna_chistye:
+            rech_okna_chistye = rech_okna
+        rech_db = float(np.mean([d for d in (rms_db(sp_samples, SR, a, b) for a, b in rech_okna_chistye) if d]))
         if not tl["окна_настоящих_пауз"]:
             # Пауз нет вовсе (например, overlap_prev_sec съел их): уровень подложки
             # выставляем по интегральной громкости и ЧЕСТНО помечаем, что проверить
@@ -874,11 +1246,14 @@ def etap3(proverka, timeline):
                  "-ar", str(SR), "-ac", "2", os.path.join(D_SCENY, f"{sid}_podlozhka_ducked_0.wav")],
                 f"дакинг {sid} (ratio=4 без подбора: мерить приглушение не на чем)")
             scene_path = os.path.join(D_SCENY, f"{sid}.wav")
-            run([FF, "-y", "-i", os.path.join(D_SCENY, f"{sid}_podlozhka_ducked_0.wav"), "-i", sp,
-                 "-filter_complex", "amix=inputs=2:duration=longest:normalize=0[m]", "-map", "[m]",
-                 "-ar", str(SR), "-ac", "2", scene_path], f"сцена {sid}: речь + подложка (без проверки в паузе)")
+            vhody = ["-i", os.path.join(D_SCENY, f"{sid}_podlozhka_ducked_0.wav"), "-i", sp] + (
+                ["-i", sx] if sx else [])
+            run([FF, "-y"] + vhody + ["-filter_complex",
+                 f"amix=inputs={2 + (1 if sx else 0)}:duration=longest:normalize=0[m]", "-map", "[m]",
+                 "-ar", str(SR), "-ac", "2", scene_path], f"сцена {sid}: речь + подложка + эффекты (без проверки в паузе)")
             rec["сцены"][sid] = {
                 "длительность_с": dur, "подложка": os.path.relpath(podlozhka, STEND),
+                "эффекты": eff_blok,
                 "речь_шина_LUFS": sp_e["I_LUFS"], "подложка_сырая_LUFS": bed_e["I_LUFS"],
                 "итоговый_гейн_подложки_дБ": gain,
                 "круги_выставления_уровня": [],
@@ -940,14 +1315,17 @@ def etap3(proverka, timeline):
             pary = [(rms_db(pre, SR, a, b), rms_db(post, SR, a, b)) for a, b in rech_okna]
             duck_vybor["приглушение_на_итоговом_круге_дБ"] = round(
                 float(np.mean([p - q for p, q in pary if p is not None and q is not None])), 2)
-            run([FF, "-y", "-i", ducked, "-i", sp, "-filter_complex",
-                 "amix=inputs=2:duration=longest:normalize=0[m]", "-map", "[m]",
-                 "-ar", str(SR), "-ac", "2", scene_path], f"сцена {sid}: речь + приглушённая подложка")
+            vhody = ["-i", ducked, "-i", sp] + (["-i", sx] if sx else [])
+            run([FF, "-y"] + vhody + ["-filter_complex",
+                 f"amix=inputs={2 + (1 if sx else 0)}:duration=longest:normalize=0[m]", "-map", "[m]",
+                 "-ar", str(SR), "-ac", "2", scene_path],
+                f"сцена {sid}: речь + приглушённая подложка" + (" + эффекты" if sx else ""))
 
             sc_samples, _ = read_wav_mono(scene_path)
             fon_db = float(np.mean([d for d in (rms_db(sc_samples, SR, p["от_с"], p["до_с"])
                                                 for p in tl["окна_настоящих_пауз"]) if d]))
-            rech_v_scene_db = float(np.mean([d for d in (rms_db(sc_samples, SR, a, b) for a, b in rech_okna) if d]))
+            rech_v_scene_db = float(np.mean([d for d in (rms_db(sc_samples, SR, a, b)
+                                                         for a, b in rech_okna_chistye) if d]))
             zazor = rech_v_scene_db - fon_db
             krugi.append({"круг": it, "гейн_подложки_дБ": gain,
                           "речь_в_сцене_дБ_скз": round(rech_v_scene_db, 2),
@@ -961,6 +1339,7 @@ def etap3(proverka, timeline):
 
         rec["сцены"][sid] = {
             "длительность_с": dur, "подложка": os.path.relpath(podlozhka, STEND),
+            "эффекты": dict(eff_blok, окон_речи_исключено_из_замера_зазора=okna_rechi_otbrosheno),
             "речь_шина_LUFS": sp_e["I_LUFS"], "подложка_сырая_LUFS": bed_e["I_LUFS"],
             "речь_окна_скз_дБ": round(rech_db, 2),
             "круги_выставления_уровня": krugi,
@@ -1294,10 +1673,14 @@ def etap6(proverka, timeline, sceny, sborka, master):
                 vybrosheno.append({"что": "окно речи", "eid": r["eid"],
                                    "причина": "целиком попало в кроссфейд"})
                 continue
+            nalozhen = [x["eid"] for x in tl.get("эффекты", [])
+                        if x.get("исполнен") and x["начало_с"] < r["конец_с"]
+                        and x["конец_с"] > r["начало_с"]]
             okna_rechi.append({"eid": r["eid"], "текст": r["текст"], "персонаж": r["персонаж"],
                                "от_с": round(cl[0], 4), "до_с": round(cl[1], 4),
                                "обрезано_кроссфейдом_с": round((b - a) - (cl[1] - cl[0]), 4),
-                               "в_сцене_от_с": r["начало_с"], "сцена": sid})
+                               "в_сцене_от_с": r["начало_с"], "сцена": sid,
+                               "наложенные_эффекты": nalozhen})
         for p in tl["окна_настоящих_пауз"]:
             a, b = off + p["от_с"], off + p["до_с"]
             cl = _obrezat(a, b)
@@ -1333,7 +1716,11 @@ def etap6(proverka, timeline, sceny, sborka, master):
                                   "уровень_шины_речи_под_репликами_дБ": round(rech_lvl, 2),
                                   "это_настоящая_пауза": bool(lvl is not None and lvl < rech_lvl - 30)})
 
-    rech_db = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_rechi]
+    # Для ЗАЗОРА берутся только окна речи без наложенного эффекта: кашель поверх реплики
+    # поднимает уровень в окне и завышает зазор. Для расшифровки (ниже) берутся ВСЕ окна —
+    # там как раз и проверяется, не съел ли эффект разборчивость.
+    okna_rechi_chistye = [w for w in okna_rechi if not w["наложенные_эффекты"]] or okna_rechi
+    rech_db = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_rechi_chistye]
     fon_db = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_pauz]
     rech_sred = float(np.mean([d for d in rech_db if d is not None]))
     fon_sred = float(np.mean([d for d in fon_db if d is not None])) if any(
@@ -1344,7 +1731,7 @@ def etap6(proverka, timeline, sceny, sborka, master):
     # вверх (именно так первый прогон усреднил 19,4 дБ в одной сцене и 10,8 в другой).
     po_scenam = {}
     for sid in timeline["сцены"]:
-        r = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_rechi if w["сцена"] == sid]
+        r = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_rechi_chistye if w["сцена"] == sid]
         f = [rms_db(samples, SR, w["от_с"], w["до_с"]) for w in okna_pauz if w["сцена"] == sid]
         r = [x for x in r if x is not None]
         f = [x for x in f if x is not None]
@@ -1507,6 +1894,23 @@ def etap6(proverka, timeline, sceny, sborka, master):
             "модель": asr.get("_модель"), "загрузка_модели_с": asr.get("_загрузка_модели_с"),
         },
         "вдохи": timeline["вдохи"],
+        "эффекты": dict(
+            timeline.get("эффекты", {"элементов_в_партитуре": 0, "исполнено": 0}),
+            по_сценам={sid: {
+                "исполнено": len([x for x in tl.get("эффекты", []) if x.get("исполнен")]),
+                "не_исполнено": [{"eid": x["eid"], "почему": x.get("почему")}
+                                 for x in tl.get("эффекты", []) if not x.get("исполнен")],
+                "окна_пауз_урезанные_эффектом": tl.get("окна_пауз_урезанные_эффектом", []),
+            } for sid, tl in timeline["сцены"].items()},
+            окон_речи_с_наложенным_эффектом=[
+                {"eid": w["eid"], "эффекты": w["наложенные_эффекты"]}
+                for w in okna_rechi if w["наложенные_эффекты"]],
+            _как_читать=("эффекты в приёмку ПО ПОРОГУ не входят: числа ниже говорят, сколько их "
+                         "запрошено и сколько положено в сцену, а слышно ли их и уместны ли они — "
+                         "этого не меряет ни одно число здесь (см. §4.15 README: приёмка не слушает). "
+                         "Окна речи с наложенным эффектом исключены из замера зазора и ОСТАВЛЕНЫ "
+                         "в обратной расшифровке — там как раз проверяется разборчивость под эффектом."),
+        ),
         "перебивания": timeline.get("перебивания", {"записей": 0}),
         "реверберация": {"запрошено": None, "исполнено": None},
     }

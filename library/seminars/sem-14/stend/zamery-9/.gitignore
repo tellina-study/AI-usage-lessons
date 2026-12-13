@@ -1,0 +1,29 @@
+# Замер 9 (живость речи: монотонность и «роботит на гласных») — что не идёт в git.
+# Правило стенда то же, что в zamery-1/.gitignore: скрипты (.py), измеренные
+# числа (out/*.json) и отчёты (.md) — в git; веса, кэши, синтезированный звук,
+# логи прогонов и питоновские окружения — нет.
+
+*.wav
+*.mp3
+*.pcm
+out/wav/
+out/shlyuz_raw/
+out/etalon_okna/
+out/*.log
+opornyj_otryvok/raw/
+gpu-nabor/.venv/
+gpu-nabor/ZONOS3-Mini/
+gpu-nabor/out/
+gpu-nabor/opornyj_otryvok/
+__pycache__/
+*.pyc
+
+# Исключения: то, что владелец слушает УШАМИ, и паспорт на то, что скачано.
+# Цена — единицы мегабайт, польза в том, что сравнение слышно прямо с GitHub
+# и не требует повторять прогон.
+!out/poslushat_vladelcu/
+!out/poslushat_vladelcu/*.wav
+!out/poslushat_vladelcu/opis.json
+!opornyj_otryvok/proishozhdenie.json
+!opornyj_otryvok/opornyj_ru_muzh_24k.wav
+!opornyj_otryvok/opornyj_ru_muzh_48k.wav

@@ -5,6 +5,7 @@ title: "Генерация научных гипотез"
 razdel: "Генерация гипотез"
 timing_min: 0.5
 source: "—"
+media: assets/images/konveyer-agentov-shema.png
 status: draft
 ---
 

@@ -5,6 +5,7 @@ title: "Публикационный конвейер: литература, п�
 razdel: "Публикационный конвейер"
 timing_min: 0.5
 source: "—"
+media: assets/images/publikatsionny-konveyer-neurips.png
 status: draft
 ---
 

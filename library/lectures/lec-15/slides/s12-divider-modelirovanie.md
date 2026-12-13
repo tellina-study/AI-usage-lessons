@@ -5,6 +5,7 @@ title: "Моделирование и суррогатные модели"
 razdel: "Моделирование"
 timing_min: 0.5
 source: "—"
+media: assets/images/predskazannaya-struktura-belka.png
 status: draft
 ---
 

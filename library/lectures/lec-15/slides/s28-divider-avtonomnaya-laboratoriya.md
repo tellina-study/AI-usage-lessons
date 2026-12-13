@@ -5,6 +5,7 @@ title: "Автономная лаборатория"
 razdel: "Автономная лаборатория"
 timing_min: 0.5
 source: "—"
+media: assets/images/alab-roboty-manipulyatory.png
 status: draft
 ---
 

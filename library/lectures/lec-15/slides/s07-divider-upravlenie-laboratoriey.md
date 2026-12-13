@@ -5,6 +5,7 @@ title: "Управление лабораторией"
 razdel: "Управление лабораторией"
 timing_min: 0.5
 source: "—"
+media: assets/images/probopodgotovka-robot-pipetki.jpg
 status: draft
 ---
 

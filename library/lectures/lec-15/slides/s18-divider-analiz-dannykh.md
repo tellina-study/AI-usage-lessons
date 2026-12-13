@@ -5,6 +5,7 @@ title: "Анализ данных и детекция сигнала"
 razdel: "Анализ данных"
 timing_min: 0.5
 source: "—"
+media: assets/images/krivye-bleska-tranzity.jpg
 status: draft
 ---
 

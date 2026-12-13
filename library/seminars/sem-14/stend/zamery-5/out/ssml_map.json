@@ -23,12 +23,13 @@
   "pause_after_партитуры_с": 0.8,
   "break_ms": 800,
   "pause_потеря_точности": "НЕТ — ms целое число, break time принимает произвольные ms",
+  "вопросительная_интонация_применена": false,
   "ssml": "<speak><prosody rate=\"medium\" pitch=\"low\">Он вош+ол в к+омнату, стар+аясь не шум+еть.</prosody><break time=\"800ms\"/></speak>"
  },
  "ivan": {
   "персонаж": "ivan",
   "voice_preset": "ru_male_young",
-  "источник_текста": "text, прогнанный через RUAccent (phonetic_text в партитуре не было)",
+  "источник_текста": "text, RUACCENT_CACHE (значение измерено настоящим RUAccent.process_all() в этом же замере ранее, переиспользовано — загрузка модели под текущей нагрузкой стенда зависала без прогресса >30 минут, см. notes/mcp-limitations.md)",
   "текст_в_синтез": "Зд+есь кт+о-нибудь +есть?",
   "speed_партитуры": 1.05,
   "rate_ступень": "medium",
@@ -45,6 +46,10 @@
   "emotion_партитуры": "whisper",
   "emotion_поддержка_silero": "НЕТ — в valid_tags Silero нет тега эмоции; speed/pitch этой реплики уже несут часть эмоции (0.95/-1.0 у narrator = медленнее+ниже = напряжение), доп. эмуляции в SSML не делаем",
   "whisper_обработка": "НЕ через SSML (нет такого тега) — через понижение громкости на этапе ffmpeg-сведения (см. WHISPER_GAIN_DB в коде)",
-  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Зд+есь кт+о-нибудь +есть?</prosody></speak>"
+  "вопросительная_интонация_применена": true,
+  "вопрос_последнее_слово": "+есть?",
+  "вопрос_pitch_ступень_слова": "x-high",
+  "вопрос_источник_решения": "intonatsiya_ivan.py, вариант h_posledneye_slovo_vyshe — единственный с согласием librosa+torchaudio на пик F0, см. out/intonatsiya_compare.json",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Зд+есь кт+о-нибудь</prosody><prosody pitch=\"x-high\"> +есть?</prosody></speak>"
  }
 }

@@ -46,7 +46,23 @@ STUPEN = re.compile(
     r"(\d+)\s+не\s+проверял")
 ITOG_RASKLADKA = re.compile(
     r"(\d+)\s+пережил\w+\s*·\s*(\d+)\s+усохл\w+\s*·\s*(\d+)\s+не\s+проверял")
-IZ_CELOGO = re.compile(r"(?<![0-9])(\d{1,3})\s+заяв\w*\s+из\s+(\d{1,3})(?![0-9])")
+# «N из M» БЕЗ требования слова «заявок» между ними: на `s55` значение плашки
+# это голое «6 из 22», а предмет стоит на ПОДПИСИ. Прежний шаблон требовал
+# «N заявок из M» и кадр не видел вовсе — репетиция неполного прохода показала
+# это кодом 0 при незатронутом `s55`. §2.3.58 в третий раз за сутки.
+IZ_CELOGO = re.compile(
+    r"(?<![0-9])(\d{1,3})\s+(?:заяв\w+\s+)?из\s+(\d{1,3})(?![0-9])(?:\s+заяв\w+)?")
+
+# РОЛЬ ЧИСЛА БЕРЁТСЯ С ПОДПИСИ, А НЕ УГАДЫВАЕТСЯ. `s55` значит «заявок без
+# всякой проверки» — это графа «не проверял», а сторож сверял его с
+# ПЕРЕЖИВШИМИ. Сегодня обе величины равны шести, и ошибка невидима; при
+# раскладке вида 7/11/6 он соврал бы на верном кадре.
+ROLI = (
+    (re.compile(r"без\s+всякой\s+проверки|не\s+проверял|никто\s+не\s+проверя", re.I), 2),
+    (re.compile(r"усох", re.I), 1),
+    (re.compile(r"пережи", re.I), 0),
+)
+IMENA_ROLEJ = ("пережили", "усохли", "не проверял")
 # Сужение по ПРЕДМЕТУ: форма числа без разговора о счёте — совпадение, а не
 # касание. Замер до сужения: 24 про счёт против 56 посторонних.
 PRO_SCHYOT = re.compile(r"заяв|пережи|усох|не проверял|ступен", re.I)
@@ -82,6 +98,31 @@ def predlozhenie(tekst: str, m) -> str:
     return levo + m.group() + pravo
 
 
+def podpis_svoya(tekst: str, m) -> str:
+    """ТОЛЬКО своя подпись плашки — одна строка `- label:`, не окрестность.
+
+    Окрестность не годится: на `s30` слово «заявок» стоит в соседней плашке, и
+    по окрестности «36 из 57 целей» засчитывалось счётом линии.
+    """
+    nachalo = tekst.rfind("- label:", 0, m.start())
+    if nachalo == -1:
+        return ""
+    konec = tekst.find("\n", nachalo)
+    return tekst[nachalo:konec if konec != -1 else m.start()]
+
+
+def podpis_ryadom(tekst: str, m) -> str:
+    """Подпись плашки своего значения плюс фраза вокруг.
+
+    Предмет числа на кадре живёт НЕ в самом значении: у плашки он на `label`,
+    у строки тела — в самой фразе. Берётся и то и другое; без подписи число
+    остаётся числом кадра, а не счётом линии.
+    """
+    nachalo = tekst.rfind("- label:", 0, m.start())
+    podpis = tekst[nachalo:m.start()] if nachalo != -1 else ""
+    return podpis + predlozhenie(tekst, m)
+
+
 def sobrat(kadry):
     schyotchiki, obyavleniya, iz_celogo = [], [], []
     for f in kadry:
@@ -96,7 +137,19 @@ def sobrat(kadry):
             if not STUPEN.search(mm.string[max(0, mm.start() - 40):mm.end()]):
                 obyavleniya.append((f.name, *(int(x) for x in mm.groups())))
         for mm in IZ_CELOGO.finditer(vid):
-            iz_celogo.append((f.name, int(mm.group(1)), int(mm.group(2))))
+            svoya = podpis_svoya(vid, mm)
+            edinica_ryadom = ("заяв" in mm.group().lower()
+                              or re.search(r"заяв", svoya, re.I))
+            if not edinica_ryadom:
+                # «36 из 57 целей» — число кадра, а не счёт линии. Единица
+                # обязана стоять ВПЛОТНУЮ к числу либо на СВОЕЙ подписи
+                # плашки; «заяв» где-то поблизости не годится — замер дал
+                # на этом четыре ложные находки (s03, s30), а сторож с
+                # постоянными ложными находками перестают читать.
+                continue
+            rol = next((r for shabl, r in ROLI
+                        if shabl.search(svoya + predlozhenie(vid, mm))), None)
+            iz_celogo.append((f.name, int(mm.group(1)), int(mm.group(2)), rol))
     return schyotchiki, obyavleniya, iz_celogo
 
 
@@ -125,14 +178,20 @@ def projti(potok=None, kadry=None):
             glaz.append(f"{imya}: объявлено {a}/{b}/{c}, сумма по кадрам {s[0]}/{s[1]}/{s[2]}")
 
     telo.append("")
-    telo.append(f"мест с «N заявок из M»: {len(iz_celogo)}")
-    for imya, n, m in iz_celogo:
+    telo.append(f"мест с «N из M» про счёт линии: {len(iz_celogo)}")
+    for imya, n, m, rol in iz_celogo:
         bedy = []
         if m != sum(s):
             bedy.append(f"знаменатель {m} против суммы {sum(s)}")
-        if n != s[0]:
-            bedy.append(f"числитель {n} против переживших {s[0]}")
-        telo.append(f"  · {imya}: {n} из {m}" + ("  ← " + "; ".join(bedy) if bedy else ""))
+        if rol is None:
+            bedy.append("РОЛЬ ЧИСЛА НЕ ОПРЕДЕЛЕНА по подписи — сверено только "
+                        "целое; числитель не с чем сравнить, и это сказано, а "
+                        "не молча пропущено")
+        elif n != s[rol]:
+            bedy.append(f"числитель {n} против «{IMENA_ROLEJ[rol]}» = {s[rol]}")
+        podpisano = IMENA_ROLEJ[rol] if rol is not None else "роль неясна"
+        telo.append(f"  · {imya}: {n} из {m} ({podpisano})"
+                    + ("  ← " + "; ".join(bedy) if bedy else ""))
         glaz.extend(f"{imya}: {b}" for b in bedy)
 
     # ПРОПИСЬЮ В ЗАМЕТКАХ: число, написанное словом, не пересобирает никто и
@@ -265,6 +324,43 @@ def samoproverka() -> int:
     projti(potok=buf, kadry=stend([(schyot, "три заявки пережили. Ещё три заявки усохли.")]))
     proba("ДВА вхождения в одном кадре считаются двумя, а не одним",
           "×2" in buf.getvalue())
+
+    # «N ИЗ M»: ЕДИНИЦА РЯДОМ, РОЛЬ СО СВОЕЙ ПОДПИСИ. Всё куплено репетицией
+    # неполного прохода — она нашла дыру в стороже ДО прохода, а не после.
+    plashka = ('figure:\n  value: "3"\n  base: "заявки ступени: 1 пережила · '
+               '1 усохла · 1 не проверял никто"')
+    buf = io.StringIO()
+    projti(potok=buf, kadry=stend([(plashka, ""),
+        ('blocks:\n  - label: "Заявок без всякой проверки"\n    value: "1 из 3"', "")]))
+    v = buf.getvalue()
+    proba("голое «N из M» берётся, когда единица на СВОЕЙ подписи",
+          "1 из 3 (не проверял)" in v)
+    buf = io.StringIO()
+    projti(potok=buf, kadry=stend([(plashka, ""), ("пережила 1 заявка из 3", "")]))
+    proba("единица МЕЖДУ числом и «из» берётся тоже",
+          "1 из 3 (пережили)" in buf.getvalue())
+    buf = io.StringIO()
+    projti(potok=buf, kadry=stend([(plashka, ""),
+        ('blocks:\n  - label: "Заявок пережило"\n    value: "1 из 3"\n'
+         '  - label: "В абстракте"\n    value: "36 из 57 целей"', "")]))
+    v = buf.getvalue()
+    proba("«36 из 57 целей» НЕ берётся: единица чужая", "36 из 57" not in v)
+    proba("роль читается со СВОЕЙ подписи, а не с соседней",
+          "1 из 3 (пережили)" in v)
+    buf = io.StringIO()
+    projti(potok=buf, kadry=stend([(plashka, ""),
+        ('blocks:\n  - label: "Заявок всего"\n    value: "1 из 3"', "")]))
+    proba("неясная роль НАЗЫВАЕТСЯ, а не пропускается молча",
+          "РОЛЬ ЧИСЛА НЕ ОПРЕДЕЛЕНА" in buf.getvalue())
+
+    # РЕПЕТИЦИЯ ЗАБЫТОГО КАДРА: ступени поправлены, плашка осталась старой.
+    buf = io.StringIO()
+    kod_r = projti(potok=buf, kadry=stend([
+        ('figure:\n  value: "4"\n  base: "заявки ступени: 2 пережили · '
+         '1 усохла · 1 не проверял никто"', ""),
+        ('blocks:\n  - label: "Заявок пережило"\n    value: "1 из 3"', "")]))
+    proba("ЗАБЫТЫЙ кадр при поправленных ступенях ловится",
+          kod_r == 1 and "числитель 1 против «пережили» = 2" in buf.getvalue())
 
     # ПОЛОЖИТЕЛЬНЫЙ КОНТРОЛЬ НА НАСТОЯЩЕЙ ДЕКЕ.
     buf = io.StringIO()

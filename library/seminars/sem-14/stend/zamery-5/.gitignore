@@ -1,0 +1,19 @@
+# Замер 5 (сцена по партитуре владельца: Silero SSML + ffmpeg-свод) — что не идёт в git.
+# Правило стенда: скрипты (.py), измеренные числа (out/*.json) и README.md — в git;
+# промежуточный синтезированный звук и кэш — нет.
+
+__pycache__/
+*.pyc
+*.log
+
+# промежуточный звук по этапам сборки — не для прослушивания, только числа о нём в JSON
+out/f0_golosa/*.wav
+out/layers/*.wav
+out/speech/*.wav
+out/measurements/*.wav
+
+# Исключения: демонстрационные записи, которые владелец слушает ушами —
+# по образцу zamery-1/.gitignore и zamery-4/.gitignore.
+!out/scene_01_final.wav
+!out/udarenie/*.wav
+!out/sidechain/*.wav

@@ -1,0 +1,50 @@
+{
+ "narrator": {
+  "персонаж": "narrator",
+  "voice_preset": "ru_male_deep",
+  "источник_текста": "phonetic_text (знаки + из партитуры, без RUAccent)",
+  "текст_в_синтез": "Он вош+ол в к+омнату, стар+аясь не шум+еть.",
+  "speed_партитуры": 0.95,
+  "rate_ступень": "medium",
+  "rate_потеря_точности": 0.05,
+  "rate_все_расстояния": {
+   "x-slow": 0.45,
+   "slow": 0.15,
+   "medium": 0.05,
+   "fast": 0.25,
+   "x-fast": 0.55
+  },
+  "pitch_партитуры": -1.0,
+  "pitch_силеро_мультипликатор_придуманный": 0.8,
+  "pitch_ступень": "low",
+  "pitch_потеря_точности": 0.0,
+  "emotion_партитуры": "tense",
+  "emotion_поддержка_silero": "НЕТ — в valid_tags Silero нет тега эмоции; speed/pitch этой реплики уже несут часть эмоции (0.95/-1.0 у narrator = медленнее+ниже = напряжение), доп. эмуляции в SSML не делаем",
+  "pause_after_партитуры_с": 0.8,
+  "break_ms": 800,
+  "pause_потеря_точности": "НЕТ — ms целое число, break time принимает произвольные ms",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"low\">Он вош+ол в к+омнату, стар+аясь не шум+еть.</prosody><break time=\"800ms\"/></speak>"
+ },
+ "ivan": {
+  "персонаж": "ivan",
+  "voice_preset": "ru_male_young",
+  "источник_текста": "text, прогнанный через RUAccent (phonetic_text в партитуре не было)",
+  "текст_в_синтез": "Зд+есь кт+о-нибудь +есть?",
+  "speed_партитуры": 1.05,
+  "rate_ступень": "medium",
+  "rate_потеря_точности": 0.05,
+  "rate_все_расстояния": {
+   "x-slow": 0.55,
+   "slow": 0.25,
+   "medium": 0.05,
+   "fast": 0.15,
+   "x-fast": 0.45
+  },
+  "pitch_ступень": "medium",
+  "pitch_партитуры": null,
+  "emotion_партитуры": "whisper",
+  "emotion_поддержка_silero": "НЕТ — в valid_tags Silero нет тега эмоции; speed/pitch этой реплики уже несут часть эмоции (0.95/-1.0 у narrator = медленнее+ниже = напряжение), доп. эмуляции в SSML не делаем",
+  "whisper_обработка": "НЕ через SSML (нет такого тега) — через понижение громкости на этапе ffmpeg-сведения (см. WHISPER_GAIN_DB в коде)",
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Зд+есь кт+о-нибудь +есть?</prosody></speak>"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "_правило": "offset_sec задан в партитуре только для sfx двери; офсеты реплик и footsteps выведены последовательной конструкцией (документировано в коде, функция stage3_timeline) — это НАША договорённость, не поле партитуры.",
+ "door_offset_sec": 0.5,
+ "door_dur_sec_placeholder": 1.0,
+ "t_narrator_start_sec": 1.5,
+ "narrator_dur_sec": 2.75,
+ "pause_after_sec": 0.8,
+ "t_ivan_start_sec": 5.05,
+ "ivan_dur_sec": 1.512,
+ "footsteps_dur_sec_placeholder": 1.5,
+ "footsteps_overlay_position": "start (= t_ivan_start_sec, по полю sfx_overlay.position партитуры)",
+ "total_scene_duration_sec": 7.562
+}

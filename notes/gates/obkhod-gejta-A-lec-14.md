@@ -30,6 +30,28 @@
 | 9 | замок терминов на главе И на реестре | `sverka_zamka_terminov.py` в двух режимах | перечень, не число (счётчик не проверен) |
 | 10 | `[VFY]` и самоссылки | проход по самоссылкам | 0 мест, где источником назван наш реестр |
 
+## Адреса инструментов — потому что имя программы не есть её наличие
+
+Все семь живут **на ветке главы**, `origin/issue-382-lec-14-glava`, в
+`tools/lecture-production/`; в рабочем дереве диспетчера их нет (кроме двух последних).
+Прогонять из каталога главы: `library/lectures/lec-15/`.
+
+| № | команда |
+|---|---|
+| 1 | `python3 tools/lecture-production/count_chapter_words.py library/lectures/lec-15 --parts` |
+| 2, 3 | `python3 tools/lecture-production/schyot_strict_in.py library/lectures/lec-15` (манифест берётся рядом с целью; `--porog` не задавать — пусть печатает свой) |
+| 4 | `wc -l library/lectures/lec-15/chapter*.md` |
+| 5 | `python3 tools/lecture-production/sverka_frontmattera.py library/lectures/lec-15` |
+| 9 | `python3 tools/lecture-production/sverka_zamka_terminov.py library/lectures/lec-15` и он же с `--zamok library/lectures/lec-15/rework/glossary.yaml` — **флаг `--zamok`, не `--glossary`** |
+| — | `sverka_odna_rabota_vse_chisla.py --glava … --zamok … [--kratko]` — одна работа, все её числа |
+
+У каждой есть `--selftest`. **Прогонять его перед прогоном по предмету**, иначе зелёный ответ
+неотличим от сломанного стенда.
+
+**Код возврата читать без конвейера.** `$?` после трубы отдаёт код последнего звена, а не
+программы: за 12.12.2026 на эту ловушку сели три сессии независимо друг от друга, и каждая
+напечатала ноль там, где сторож писал «Код 1».
+
 ## Чего я НЕ принимаю как ответ
 
 - **Самоотчёт исполнителя** — ни по одному из десяти. Каждый ответ получаю своим прогоном

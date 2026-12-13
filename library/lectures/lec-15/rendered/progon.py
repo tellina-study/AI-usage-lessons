@@ -109,6 +109,27 @@ NE_STOROZHA = {
 }
 
 
+# У ЭТИХ ДВУХ РАБОЧИЙ ХОД И ЕСТЬ САМОПРОВЕРКА — второй раз не запускаются.
+# Перечислены ЯВНО, по той же причине, что и не-сторожа: исключение по маске
+# имени уводит файл из охвата, оставляя долю стопроцентной.
+RABOCHIJ_HOD_EST_SAMOPROVERKA = {
+    "propis.py": "запускается прогоном уже с `--samoproverka`",
+    "otchyot.py": "его `__main__` и есть прогон проб",
+}
+
+# Имена самопроверок разошлись исторически: `samoproverka` у новых, `selftest`
+# у `pace14` и `sverka_podvalov`. Ищется ОПРЕДЕЛЕНИЕ В ИСХОДНИКЕ, а не ответ на
+# флаг: сторож без самопроверки отвечает на флаг кодом 2 от разбора доводов —
+# тем же кодом, каким отвечает упавшая проба. Различить их по коду нельзя, и
+# догадываться здесь — ровно §2.3.58.
+IMENA_SAMOPROVERKI = ("def samoproverka", "def selftest")
+
+
+def est_samoproverka(imya) -> bool:
+    ishodnik = (KATALOG / imya).read_text(encoding="utf-8")
+    return any(i in ishodnik for i in IMENA_SAMOPROVERKI)
+
+
 def odin(imya, argv):
     """Запускает одного сторожа БЕЗ ОБОЛОЧКИ и отдаёт настоящий код.
 
@@ -157,6 +178,41 @@ def progon(potok=None):
             for metka, stroka in (("голова вывода", stroki[0]),
                                   ("хвост вывода ", stroki[-1])):
                 telo.append(f"       {metka}: {stroka[:110]}")
+
+    # ИСПРАВНОСТЬ ПРИБОРОВ (наряд диспетчера, 13.12.2026). До этого прогон
+    # запускал самопроверки только у двоих и честно говорил об этом ГРАНИЦЕЙ.
+    # Граница оказалась недостаточна: `zapis_est` стоял со СЛОМАННОЙ
+    # самопроверкой с 12.12.2026, а прогон печатал ему код 0 — три его пробы
+    # были закреплены на дефекте деки, и дозапись замка этот дефект закрыла.
+    # «Граница, вписанная текстом, хуже границы, напечатанной числом».
+    telo.append("")
+    telo.append("ИСПРАВНОСТЬ ПРИБОРОВ — самопроверки запускаются у ВСЕХ:")
+    zapuscheno, neispravnye, bez_proverki = 0, [], []
+    for imya, argv, _ in STOROZHA:
+        if imya in RABOCHIJ_HOD_EST_SAMOPROVERKA:
+            zapuscheno += 1
+            telo.append(f"  · {imya:22s} рабочий ход и есть самопроверка "
+                        f"({RABOCHIJ_HOD_EST_SAMOPROVERKA[imya]})")
+            continue
+        if not est_samoproverka(imya):
+            bez_proverki.append(imya)
+            telo.append(f"  · {imya:22s} САМОПРОВЕРКИ НЕТ В ИСХОДНИКЕ — "
+                        f"исправность не измерена ничем")
+            continue
+        kod_sp, _ = odin(imya, ["--samoproverka"])
+        zapuscheno += 1
+        if kod_sp == 0:
+            telo.append(f"  · {imya:22s} исправен (код {kod_sp})")
+        else:
+            neispravnye.append(imya)
+            telo.append(f"  · {imya:22s} ПРИБОР НЕИСПРАВЕН: самопроверка дала "
+                        f"код {kod_sp} — его находкам верить нельзя")
+    telo.append(f"  самопроверки запущены у {zapuscheno} из {len(STOROZHA)}"
+                + (f"; без самопроверки: {', '.join(bez_proverki)}" if bez_proverki else ""))
+    if neispravnye:
+        telo.append(f"  НЕИСПРАВНЫХ: {len(neispravnye)} — {', '.join(neispravnye)}. "
+                    f"Читать ПРЕЖДЕ находок: рабочий код сломанного прибора ничего "
+                    f"не значит.")
 
     # ОХВАТ ВЫЗЫВАЮЩИХ ПЕЧАТНИКА (условие диспетчера, 12.12.2026). У общего
     # печатника есть СВОЁ молчание: сторож, который его не вызывает, не
@@ -228,16 +284,20 @@ def progon(potok=None):
         ["верность вердикта каждого сторожа — передаёт код и хвост, не судит",
          "полноту своего списка: сторож, которого нет ни в списке, ни на диске",
          "верность объявленных словарей кодов — выписаны чтением сторожей",
-         "САМОПРОВЕРКИ сторожей: запускаются только там, где это и есть их "
-         "рабочий ход (`propis`, `otchyot`); у остальных прогон читает рабочий "
-         "код, и упавшая самопроверка здесь НЕ видна",
+         "ПОЛНОТУ самопроверок: запускает их все и печатает долю, но сторож "
+         "без самопроверки в исходнике измерить нечем — он назван поимённо",
+         "верность самих проб: запускает их, не читает — проба, закреплённая "
+         "на сегодняшнем состоянии деки, зелена ровно до его исправления",
          "одинаково ли коды значат у разных сторожей — НЕ значат, см. заголовок",
          "ВЕРНОСТЬ блока границ: он проверяет, что блок ОТ ШАБЛОНА, а не что "
          "перечисленные в нём границы честны и полны"],
         ohvat=(len(STOROZHA), len(STOROZHA) + len(lishnie)),
         potok=potok)
-    if lishnie or ne_shablon:
-        return 3          # неполнота охвата — свой код, старший находок
+    if lishnie or ne_shablon or neispravnye or bez_proverki:
+        # Код 3 — «читать прежде находок». Неисправный прибор и неизмеримый
+        # прибор требуют того же действия, что неполный охват: чинить
+        # инструмент, а не читать его вердикт.
+        return 3
     return 2 if hudshie else 0
 
 
@@ -294,6 +354,30 @@ def samoproverka() -> int:
     proba("разные значения кода 1 выписаны, а не унифицированы",
           dict((i, s) for i, _, s in STOROZHA)["pace14.py"].get(1)
           != dict((i, s) for i, _, s in STOROZHA)["razmytye.py"].get(1))
+    # ИСПРАВНОСТЬ ПРИБОРОВ: пробы разностные, на стенде с абсолютным путём.
+    import tempfile as _tf
+    _d = pathlib.Path(_tf.mkdtemp())
+    _s = _d / "stend_sp.py"
+    _s.write_text("def samoproverka():\n    return 0\n", encoding="utf-8")
+    proba("самопроверка опознаётся по `def samoproverka`", est_samoproverka(_s))
+    _s2 = _d / "stend_st.py"
+    _s2.write_text("def selftest(verbose=False):\n    return 0\n", encoding="utf-8")
+    proba("второе историческое имя `def selftest` опознаётся тоже",
+          est_samoproverka(_s2))
+    _s3 = _d / "stend_net.py"
+    _s3.write_text("def projti():\n    return 0\n", encoding="utf-8")
+    proba("сторож БЕЗ самопроверки опознаётся как таковой",
+          not est_samoproverka(_s3))
+    _s4 = _d / "stend_pochti.py"
+    _s4.write_text("# тут написано слово samoproverka, но определения нет\n", encoding="utf-8")
+    proba("УПОМИНАНИЕ слова самопроверкой не считается",
+          not est_samoproverka(_s4))
+    proba("все одиннадцать либо имеют самопроверку, либо названы исключением",
+          all(i in RABOCHIJ_HOD_EST_SAMOPROVERKA or est_samoproverka(i)
+              for i, _, _ in STOROZHA))
+    proba("исключения по рабочему ходу не пересекаются со списком не-сторожей",
+          not (set(RABOCHIJ_HOD_EST_SAMOPROVERKA) & set(NE_STOROZHA)))
+
     proba("незаявленный код словарём не покрыт",
           dict((i, s) for i, _, s in STOROZHA)["bazy.py"].get(7) is None)
 

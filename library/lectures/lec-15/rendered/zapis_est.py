@@ -72,10 +72,14 @@ def znacheniya_kadra(tekst: str):
     return re.findall(r'^\s*(?:value|base):\s*"(.*?)"', golova, re.M)
 
 
-def projti(potok=None):
-    korpus = korpus_zapisej()
+def projti(potok=None, kadry=None, korpus=None):
+    """`kadry`/`korpus` — для СТЕНДА. Проба, поставленная на живой деке, меряет
+    её сегодняшнее состояние, а не работу прибора: три пробы этого сторожа
+    требовали, чтобы `s49` был в находках, и умерли в тот день, когда дозапись
+    замка этот дефект закрыла. Сторож при этом остался зелёным в прогоне."""
+    korpus = korpus if korpus is not None else korpus_zapisej()
     net, vsego, odnoznachnyh = [], 0, 0
-    for f in sorted(SLAJDY.glob("s*.md")):
+    for f in (kadry if kadry is not None else sorted(SLAJDY.glob("s*.md"))):
         for z in znacheniya_kadra(f.read_text(encoding="utf-8")):
             for ch in CHISLO.findall(z):
                 if len(ch.replace(" ", "")) < 2:
@@ -139,9 +143,27 @@ def samoproverka() -> int:
     proba("корпус записей непустой", len(korpus) > 10000)
     proba("КОНТРОЛЬ: число, заведомо лежащее в замке, НАХОДИТСЯ",
           est_zapis("11,8", korpus))
-    proba("КОНТРОЛЬ: число s49 «9,2» в корпусе НЕ находится — дефект ловится",
-          not est_zapis("9,2", korpus))
     proba("выдуманного числа в корпусе нет", not est_zapis("987 654 321", korpus))
+
+    # ПОЛОЖИТЕЛЬНЫЙ КОНТРОЛЬ НА СТЕНДЕ, А НЕ НА ЖИВОЙ ДЕКЕ. Прежде здесь стояли
+    # три пробы, требовавшие, чтобы `s49` БЫЛ в находках, а «9,2» НЕ было в
+    # замке. Обе величины — состояние деки на тот день; дозапись замка его
+    # закрыла, и три пробы упали, а прогон всё это время печатал код 0, потому
+    # что самопроверок не запускал. Стенд этого не умеет: порча в нём своя.
+    import tempfile
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / "s99-stend.md").write_text(
+        '---\nid: s99\nfigure:\n  value: "987 654 321"\n  base: "из 123 456"\n---\n',
+        encoding="utf-8")
+    stend = [d / "s99-stend.md"]
+    buf_s = io.StringIO()
+    kod_s = projti(potok=buf_s, kadry=stend, korpus="в этом корпусе нет ничего")
+    proba("СТЕНД: незаписанное число даёт находку и код 2", kod_s == 2)
+    proba("СТЕНД: кадр назван в находках поимённо", "s99-stend" in buf_s.getvalue())
+    buf_s = io.StringIO()
+    kod_s = projti(potok=buf_s, kadry=stend,
+                   korpus="записано: 987 654 321 и 123 456, оба")
+    proba("СТЕНД: записанное число находок не даёт и код 0", kod_s == 0)
 
     # Разбор кадра: берутся значения, а не весь текст.
     obrazec = ('---\nid: s01\nblocks:\n  - label: "A"\n    value: "9,2% → 4,0%"\n'
@@ -163,8 +185,7 @@ def samoproverka() -> int:
           shablon.ZAGOLOVOK_GRANIC in v)
     proba("первой границей названо, что строка не есть происхождение",
           "НАЛИЧИЕ СТРОКИ НЕ ЕСТЬ ПРОИСХОЖДЕНИЕ" in v)
-    proba("на этой деке находки ЕСТЬ и код не ноль", kod == 2)
-    proba("s49 назван в находках поимённо", "s49" in v)
+    proba("на живой деке код 0 или 2, иного быть не может", kod in (0, 2))
 
     imena = sorted(proby)
     if len(set(imena)) != len(imena):

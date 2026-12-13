@@ -16,9 +16,14 @@ echo " Замер 9: установка набора для прогона дв�
 echo "================================================================"
 echo
 echo "ЧТО БУДЕТ СКАЧАНО И СКОЛЬКО ЭТО МЕСТА (говорю заранее, а не по ходу):"
-echo "  * питоновское окружение .venv + torch и прочее     ~ 6–8 ГБ"
-echo "  * веса Chatterbox Multilingual V3                  ~ 3,2 ГБ"
+echo "  * питоновское окружение .venv + torch (сборка CUDA 12.8, нужна    ~ 7–9 ГБ"
+echo "    для видеокарт Blackwell/RTX 50xx — sm_120, без неё CUDA-ошибка)"
+echo "  * веса Chatterbox Multilingual V3 (ставится из GitHub main, а не ~ 3,2 ГБ"
+echo "    из PyPI: pip-версии 0.1.7 не хватает кейворда t3_model='v3' —"
+echo "    без него грузится V2 под маской V3)"
 echo "  * веса VoxCPM2                                     ~ 5,0 ГБ"
+echo "  * russian-text-stresser (ударения для Chatterbox-RU; без него    ~ десятки МБ"
+echo "    T3 не знает, куда ставить ударение, — звучит заметно роботичнее)"
 echo "  * опорный отрывок живого голоса (общественное достояние) ~ 2,5 МБ"
 if [ "$S_ZONOS" = "1" ]; then
 echo "  * ZONOS3-Mini (исходники + веса)                   ~ 9–10 ГБ"
@@ -70,8 +75,46 @@ postavit() {
     SVODKA_USTANOVKI="${SVODKA_USTANOVKI}  $imya: НЕ ПОСТАВИЛСЯ\n"
   fi
 }
-postavit "chatterbox-tts==0.1.7" "Chatterbox Multilingual V3"
+postavit "git+https://github.com/resemble-ai/chatterbox.git" \
+         "Chatterbox Multilingual V3 (GitHub main — t3_model='v3' доступен только там, не в pip 0.1.7)"
 postavit "voxcpm==2.0.3" "VoxCPM2"
+
+# --- 2b. torch под CUDA 12.8 (Blackwell/RTX 50xx, sm_120) -----------------
+# pip-колёса chatterbox-tts/voxcpm тянут дефолтный torch (сборка cu124,
+# ядра максимум до sm_90). На RTX 50xx это даёт не варнинг, а жёсткий сбой
+# синтеза: "CUDA error: no kernel image is available for execution on the
+# device". cu128-колесо обратно совместимо со старыми картами, апгрейд
+# безопасен даже если видеокарта не Blackwell.
+echo
+echo "--- апгрейжу torch на сборку CUDA 12.8 (нужно для sm_120/RTX 50xx) ---"
+if python -m pip install --upgrade torch torchaudio --index-url https://download.pytorch.org/whl/cu128; then
+  SVODKA_USTANOVKI="${SVODKA_USTANOVKI}  torch cu128: ПОСТАВЛЕН\n"
+else
+  echo "  torch cu128: НЕ ПОСТАВИЛСЯ — на старых картах (до sm_90) синтез всё равно пойдёт на дефолтном torch"
+  SVODKA_USTANOVKI="${SVODKA_USTANOVKI}  torch cu128: НЕ ПОСТАВИЛСЯ\n"
+fi
+
+# --- 2c. ударения для Chatterbox-RU (russian-text-stresser) ---------------
+# Код chatterbox (tokenizer.py) сам пытается импортировать
+# russian_text_stresser и молча едет дальше без ударений, если его нет —
+# "russian_text_stresser not available - Russian stress labeling skipped".
+# Без ударений T3 не знает, на какой слог ставить акцент: заметно
+# роботичнее звучит именно русский текст. В pip пакета нет — только
+# git+Vuizur/add-stress-to-epub, и он объявляет requires-python <3.12,
+# хотя реально запускается и на 3.12 (чистая метадата, не баг рантайма).
+echo
+echo "--- ставлю ударения для русского Chatterbox (russian-text-stresser) ---"
+if python -m pip install spacy \
+  && python -m pip install beautifulsoup4 lxml pymorphy2 pymorphy2-dicts-ru \
+       stressed-cyrillic-tools transliterate \
+  && python -m pip install --no-deps --ignore-requires-python \
+       "git+https://github.com/Vuizur/add-stress-to-epub"; then
+  echo "  russian-text-stresser: поставлен"
+  SVODKA_USTANOVKI="${SVODKA_USTANOVKI}  russian-text-stresser: ПОСТАВЛЕН\n"
+else
+  echo "  russian-text-stresser: НЕ ПОСТАВИЛСЯ — Chatterbox-RU пойдёт без ударений (звучит роботичнее)"
+  SVODKA_USTANOVKI="${SVODKA_USTANOVKI}  russian-text-stresser: НЕ ПОСТАВИЛСЯ\n"
+fi
 
 # --- 3. измерители: ПОСЛЕ движков, последним словом (см. trebovaniya.txt) --
 echo

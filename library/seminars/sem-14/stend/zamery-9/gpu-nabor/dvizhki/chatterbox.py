@@ -14,6 +14,19 @@
 ВОДЯНОЙ ЗНАК: на каждый выход безусловно ставится `perth.PerthImplicitWatermarker`
 (строки 7/175/354 mtl_tts.py), отключателя в коде нет. Для публикуемого
 выпуска курса это отдельный вопрос, здесь просто названо.
+
+УДАРЕНИЯ (issue #383, ручная проверка): `t3_model="v3"` работает ТОЛЬКО с
+GitHub main (`git+https://github.com/resemble-ai/chatterbox.git`) — в
+pip-пакете `chatterbox-tts==0.1.7` этого кейворда ещё нет, from_pretrained()
+падает TypeError. Отдельно: tokenizer.py сам, без ошибки, тихо пропускает
+русские ударения, если не поставлен необязательный пакет
+`russian_text_stresser` (предупреждение в логе: "russian_text_stresser not
+available - Russian stress labeling skipped") — без него звучит заметно
+роботичнее именно на русском. Проверено прямым чтением PR resemble-ai/
+chatterbox#295: `RussianTextStresser.stress_text()` (ударение — combining
+acute U+0301 ПОСЛЕ гласной, не "+" ПЕРЕД) — ровно та же функция вшита в
+tokenizer на этапе обучения, так что это не альтернатива, а то, что модель
+реально видела. Установка обоих — в `ustanovit.sh`.
 """
 import sys
 

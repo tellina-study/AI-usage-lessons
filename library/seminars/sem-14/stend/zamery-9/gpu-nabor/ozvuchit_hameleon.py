@@ -37,7 +37,7 @@ AKUSTIKA = "close-miked, clear studio sound, no reverb"
 GOLOS = {
     "rasskazchik": f"an engaged, lively middle-aged man, {AKUSTIKA}",
     "khryukin": f"a stout tradesman, solid resonant voice, slightly tipsy, {AKUSTIKA}",
-    "ochumelov": f"a middle-aged man, deep powerful authoritative voice, projecting loudly, {AKUSTIKA}",
+    "ochumelov": f"a middle-aged man, deep powerful authoritative voice, speaking in a controlled measured way, not shouting, {AKUSTIKA}",
     "gorodovoy": f"a man, squeaky obsequious tone, {AKUSTIKA}",
     "tolpa": f"a man from the crowd, ordinary plain voice, {AKUSTIKA}",
 }
@@ -117,13 +117,15 @@ SCENA = [
     ]),
 
     ("ochumelov", [
-        ("brisk official authority", f"По какому это {S}случаю тут? Почему тут?", 0.25),
-        ("accusing, direct", f"Это ты {S}зачем палец?.. Кто {S}кричал?", 0.50),
+        ("brisk official authority, speaking firmly, not shouting",
+         f"По какому это {S}случаю тут? Почему тут?", 0.25),
+        ("accusing, direct, controlled voice",
+         f"Это ты {S}зачем палец?.. Кто {S}кричал?", 0.50),
     ]),
 
     ("khryukin", [
         ("wheedling, pleading innocence",
-         f"Иду я, ваше благородие, {S}никого не трогаю… [cough]", 0.35),
+         f"Иду я, ваше благородие, {S}никого не трогаю…", 0.35),
         ("indignant, aggrieved",
          f"Насчёт дров с Митрий Митричем, — и вдруг эта {S}подлая ни с "
          "того, ни с сего за палец…", 0.40),
@@ -141,22 +143,25 @@ SCENA = [
     ]),
 
     ("ochumelov", [
-        ("gruff, irritated, grumbling", f"Гм!.. Хорошо… [cough] Хорошо… {S}Чья собака?", 0.35),
-        ("building anger, threatening",
+        ("gruff, irritated, muttering low, not shouting",
+         f"{{HH M}}!.. Хорошо… Хорошо… {S}Чья собака?", 0.35),
+        ("cold controlled menace, speaking evenly, not yelling",
          f"Я этого так не {S}оставлю. Я {S}покажу вам, как собак "
          "распускать!", 0.35),
-        ("self-righteous, pompous",
+        ("pompous, lecturing tone, speaking, not shouting",
          f"Пора обратить внимание на подобных {S}господ, не желающих "
          "подчиняться постановлениям!", 0.35),
-        ("gleeful at the thought of punishing",
+        ("quiet smug satisfaction, speaking, not shouting",
          f"Как {S}оштрафуют его, мерзавца, так он узнает у меня, что "
          "значит собака и прочий бродячий скот!", 0.40),
-        ("peak fury, idiomatic threat", "Я ему покажу [angry] Кузькину мать!..", 0.30),
+        ("strict, loud, forceful SPEECH — not a scream or yell, still clearly talking",
+         "Я ему покажу [angry] Кузькину мать!..", 0.30),
     ]),
 
     ("ochumelov", [
-        ("commanding, brisk", f"Елдырин, узнай, чья это собака, и составляй {S}протокол!", 0.35),
-        ("harsh, impatient, repeating the demand",
+        ("commanding, brisk, speaking firmly, not shouting",
+         f"Елдырин, узнай, чья это собака, и составляй {S}протокол!", 0.35),
+        ("harsh, clipped commands, controlled voice, not shouting",
          f"А собаку {S}истребить надо. Немедля! Она наверное {S}бешеная… "
          "Чья это собака, спрашиваю?", 0.70),
     ]),
@@ -164,21 +169,23 @@ SCENA = [
     ("tolpa", [("matter-of-fact, a little smug", f"Это, кажись, генерала {S}Жигалова!", 0.60)]),
 
     ("ochumelov", [
-        ("shocked, alarmed", f"Генерала {S}Жигалова? Гм!..", 0.30),
-        ("flustered, deflecting",
+        ("shocked, alarmed, voice drops quieter",
+         f"Генерала {S}Жигалова? {{HH M}}!..", 0.30),
+        ("flustered, deflecting, talking quickly, not shouting",
          f"Сними-ка, Елдырин, с меня {S}пальто… Ужас как {S}жарко! "
          "Должно полагать, перед дождём…", 0.40),
     ]),
 
     ("ochumelov", [
-        ("mock-puzzled, doubting",
+        ("mock-puzzled, doubting, speaking, not shouting",
          f"Одного только я не понимаю: как она могла тебя {S}укусить? "
          "Нешто она достанет до пальца?", 0.40),
-        ("mocking, scornful", f"Она маленькая, а ты ведь вон какой {S}здоровила!", 0.35),
-        ("accusing, sly",
+        ("mocking, scornful, speaking, not shouting",
+         f"Она маленькая, а ты ведь вон какой {S}здоровила!", 0.35),
+        ("accusing, sly, speaking, not shouting",
          f"Ты, должно быть, расковырял палец {S}гвоздиком, а потом и "
          "пришла в твою голову идея, чтоб сорвать.", 0.40),
-        ("contemptuous",
+        ("contemptuous, speaking, not shouting",
          "Ты ведь… известный народ! [sarcastic] Знаю вас, [angry] "
          "чертей!", 0.0),
     ]),
@@ -284,10 +291,13 @@ for rol, bity in SCENA:
 
         golaya_tegi = tekst.strip() in ("[gasp] [Surprise-ah]",)
         popytki = 5 if golaya_tegi else 1
+        # {}-фонетика ("Гм!.." -> "{HH M}!..") требует normalize=False —
+        # иначе нормализатор текста может испортить фигурные скобки
+        normalize = "{" not in tekst
         wav = None
         for p in range(popytki):
             w = m2.generate(text=prefiks + tekst, cfg_value=2.0, inference_timesteps=10,
-                             normalize=True, reference_wav_path=ref)
+                             normalize=normalize, reference_wav_path=ref)
             w = np.asarray(w, dtype=np.float64).reshape(-1)
             if not golaya_tegi or len(w) / sr2 < 3.0:
                 wav = w

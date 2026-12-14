@@ -1,0 +1,68 @@
+[
+ {
+  "шаг": "генерация паузы 1с между главами",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -t 1.0 /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/pause1s.wav",
+  "время_с": 0.353,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "конвертация 48k стерео: audiobook_ch1.wav",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/synth/audiobook_ch1.wav -ar 48000 -ac 2 /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_ch1_48.wav",
+  "время_с": 0.441,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "конвертация 48k стерео: audiobook_ch2.wav",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/synth/audiobook_ch2.wav -ar 48000 -ac 2 /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_ch2_48.wav",
+  "время_с": 0.532,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "конвертация 48k стерео: audiobook_ch3.wav",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/synth/audiobook_ch3.wav -ar 48000 -ac 2 /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_ch3_48.wav",
+  "время_с": 0.219,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "конвертация 48k стерео: audiobook_ch4.wav",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/synth/audiobook_ch4.wav -ar 48000 -ac 2 /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_ch4_48.wav",
+  "время_с": 0.31,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "конкатенация аудиокниги (черновая)",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -f concat -safe 0 -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_concat_list.txt -ar 48000 -ac 2 /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_raw.wav",
+  "время_с": 4.801,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "astats ДО нормализации (аудиокнига)",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_raw.wav -af astats=metadata=1:reset=0 -f null -",
+  "время_с": 14.92,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "усиление 1.00 дБ до целевого RMS -20.5 дБ (аудиокнига, моно 44.1к)",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_raw.wav -af volume=1.00dB -ar 44100 -ac 1 /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_normalized.wav",
+  "время_с": 1.07,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "astats ПОСЛЕ нормализации (аудиокнига)",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_normalized.wav -af astats=metadata=1:reset=0 -f null -",
+  "время_с": 7.162,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "кодирование в AAC/m4a",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook_normalized.wav -c:a aac -b:a 96k /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook.m4a",
+  "время_с": 40.648,
+  "код_возврата": 0
+ },
+ {
+  "шаг": "вставка глав ffmetadata -> m4b",
+  "команда": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/../ffmpeg/ffmpeg-7.0.2-amd64-static/ffmpeg -y -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/audiobook.m4a -i /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/out/chapters.ffmetadata -map_metadata 1 -codec copy /home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-4/vypusk/audiokniga-zamer4.m4b",
+  "время_с": 2.636,
+  "код_возврата": 0
+ }
+]

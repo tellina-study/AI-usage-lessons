@@ -1,0 +1,43 @@
+[
+ {
+  "видеокарта": null,
+  "видеопамяти_гб": null,
+  "где_запущено": "Linux",
+  "прогонов_на_вход": 3,
+  "запас_оставляемый_системе_гб": 1.5,
+  "дата": "2026-12-13 13:40:35"
+ },
+ {
+  "движок": "chatterbox-v3",
+  "просит_видеопамяти_гб": 7.0,
+  "откуда_это_число": "своего числа авторы не называют; 6–7 ГБ — отчёты сообщества (issue #44 мейнтейнера). Фактический расход печатается ниже",
+  "нужна_опорная_запись": false,
+  "лицензия_весов": "MIT (карточка HF)",
+  "лицензия_вывода": "MIT, ограничений на вывод нет; но водяной знак perth ставится безусловно",
+  "эмоция": "exaggeration (скаляр 0..1) — ВСЯ ФРАЗА",
+  "качает_гб": 3.21,
+  "файлов": 0,
+  "статус": "НЕ ЗАПУСТИЛСЯ",
+  "причина": "ModuleNotFoundError: No module named 'chatterbox'",
+  "подробно": "Traceback (most recent call last):\n  File \"/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-9/gpu-nabor/progon.py\", line 122, in progon_dvizhka\n    info = d.zagruzit() or {}\n           ^^^^^^^^^^^^\n  File \"/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-9/gpu-nabor/dvizhki/chatterbox.py\", line 40, in zagruzit\n    from chatterbox.mtl_tts import ChatterboxMultilingualTTS\nModuleNotFoundError: No module named 'chatterbox'\n"
+ },
+ {
+  "движок": "voxcpm2",
+  "просит_видеопамяти_гб": 8.0,
+  "откуда_это_число": "прямая цитата таблицы README: `| VRAM | ~8 GB |` — число от авторов",
+  "нужна_опорная_запись": false,
+  "лицензия_весов": "Apache-2.0 (карточка HF)",
+  "лицензия_вывода": "Apache-2.0; README дословно: «free for commercial use»",
+  "эмоция": "описание манеры в скобках в начале текста — ВСЯ ФРАЗА",
+  "качает_гб": 4.96,
+  "файлов": 0,
+  "статус": "НЕ ЗАПУСТИЛСЯ",
+  "причина": "ModuleNotFoundError: No module named 'voxcpm'",
+  "подробно": "Traceback (most recent call last):\n  File \"/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-9/gpu-nabor/progon.py\", line 122, in progon_dvizhka\n    info = d.zagruzit() or {}\n           ^^^^^^^^^^^^\n  File \"/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-9/gpu-nabor/dvizhki/voxcpm.py\", line 45, in zagruzit\n    from voxcpm import VoxCPM\nModuleNotFoundError: No module named 'voxcpm'\n"
+ },
+ {
+  "движок": "zonos3-mini",
+  "статус": "НЕ ЗАПРАШИВАЛСЯ",
+  "причина": "не передан ключ --s-zonos; ставится отдельно, см. README §4 — это единственный кандидат с эмоцией, привязанной к слову"
+ }
+]

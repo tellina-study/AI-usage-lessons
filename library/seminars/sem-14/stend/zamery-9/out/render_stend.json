@@ -1,0 +1,386 @@
+[
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "01_povestvovanie",
+  "прогон": 1,
+  "файл": "out/wav/silero_eugene__01_povestvovanie__p1.wav",
+  "sha256": "68dd584e4bfdc9fbdf22ededd679767dcb005bae128dda1aa65e4f5f43fb3313"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "01_povestvovanie",
+  "прогон": 2,
+  "файл": "out/wav/silero_eugene__01_povestvovanie__p2.wav",
+  "sha256": "68dd584e4bfdc9fbdf22ededd679767dcb005bae128dda1aa65e4f5f43fb3313"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "02_vopros",
+  "прогон": 1,
+  "файл": "out/wav/silero_eugene__02_vopros__p1.wav",
+  "sha256": "f1b0a1aeb15a06e12435f76146a82c845f029b15facf84fbf714e00b5ed14d0a"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "02_vopros",
+  "прогон": 2,
+  "файл": "out/wav/silero_eugene__02_vopros__p2.wav",
+  "sha256": "f1b0a1aeb15a06e12435f76146a82c845f029b15facf84fbf714e00b5ed14d0a"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "03_vosklicanie",
+  "прогон": 1,
+  "файл": "out/wav/silero_eugene__03_vosklicanie__p1.wav",
+  "sha256": "b202406470c8917d34aa1947cc1f0f1b39954d18a3f2e86247a001b4fe0eba19"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "03_vosklicanie",
+  "прогон": 2,
+  "файл": "out/wav/silero_eugene__03_vosklicanie__p2.wav",
+  "sha256": "b202406470c8917d34aa1947cc1f0f1b39954d18a3f2e86247a001b4fe0eba19"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "04_delovaya",
+  "прогон": 1,
+  "файл": "out/wav/silero_eugene__04_delovaya__p1.wav",
+  "sha256": "df4f8377f9e7ae4071ab12f017c2fa57cc79659305072ba1e8f6aedc6599b4c7"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "eugene",
+  "фраза": "04_delovaya",
+  "прогон": 2,
+  "файл": "out/wav/silero_eugene__04_delovaya__p2.wav",
+  "sha256": "df4f8377f9e7ae4071ab12f017c2fa57cc79659305072ba1e8f6aedc6599b4c7"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "01_povestvovanie",
+  "прогон": 1,
+  "файл": "out/wav/silero_kseniya__01_povestvovanie__p1.wav",
+  "sha256": "f730f9ebb54976d728fe40a4be58abc41eb17d52cbcf772a054fdd9287ffab62"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "01_povestvovanie",
+  "прогон": 2,
+  "файл": "out/wav/silero_kseniya__01_povestvovanie__p2.wav",
+  "sha256": "f730f9ebb54976d728fe40a4be58abc41eb17d52cbcf772a054fdd9287ffab62"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "02_vopros",
+  "прогон": 1,
+  "файл": "out/wav/silero_kseniya__02_vopros__p1.wav",
+  "sha256": "ae32d91014ca0340d041efdd49b33dcb22716c79d7d6304573d6388780a77aa8"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "02_vopros",
+  "прогон": 2,
+  "файл": "out/wav/silero_kseniya__02_vopros__p2.wav",
+  "sha256": "ae32d91014ca0340d041efdd49b33dcb22716c79d7d6304573d6388780a77aa8"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "03_vosklicanie",
+  "прогон": 1,
+  "файл": "out/wav/silero_kseniya__03_vosklicanie__p1.wav",
+  "sha256": "c4c72648632571b1b6612f114dfe4696959446599e063ab82b7d09acd9176cc0"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "03_vosklicanie",
+  "прогон": 2,
+  "файл": "out/wav/silero_kseniya__03_vosklicanie__p2.wav",
+  "sha256": "c4c72648632571b1b6612f114dfe4696959446599e063ab82b7d09acd9176cc0"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "04_delovaya",
+  "прогон": 1,
+  "файл": "out/wav/silero_kseniya__04_delovaya__p1.wav",
+  "sha256": "1027a00c544ee0f59b8770f6bbd14c962a0f166404c4cefdb59763e97bb05604"
+ },
+ {
+  "движок": "silero_v3_1_ru",
+  "голос": "kseniya",
+  "фраза": "04_delovaya",
+  "прогон": 2,
+  "файл": "out/wav/silero_kseniya__04_delovaya__p2.wav",
+  "sha256": "1027a00c544ee0f59b8770f6bbd14c962a0f166404c4cefdb59763e97bb05604"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_denis__01_povestvovanie__p1.wav",
+  "sha256": "e7c0e1d5beb853fb8b29f2a03d23875b9fc5d5801768b7bb1f27547483107c39"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_denis__01_povestvovanie__p2.wav",
+  "sha256": "31f1392a56d0b393b0e8462540152bf7bd8024fe24be18c4551ab7187383ec49"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "02_vopros",
+  "прогон": 1,
+  "файл": "out/wav/piper_denis__02_vopros__p1.wav",
+  "sha256": "3c854a09bb09dde7ad3dbdb7409527b59ce38e63aa96416c8743481cde9bbad3"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "02_vopros",
+  "прогон": 2,
+  "файл": "out/wav/piper_denis__02_vopros__p2.wav",
+  "sha256": "8dabb5e4f8cb2026de162c7a893477c53d17c50e8ff6962a6f5d86004fb96462"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_denis__03_vosklicanie__p1.wav",
+  "sha256": "844059c553809f4358ca793a9e0cd80ea07d97f14ef1a6747c44da20dcb31152"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_denis__03_vosklicanie__p2.wav",
+  "sha256": "141441ed2ab3ec7389e7c3a113f36feb3ef851c366293fb9135251de25a28588"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "04_delovaya",
+  "прогон": 1,
+  "файл": "out/wav/piper_denis__04_delovaya__p1.wav",
+  "sha256": "90c107c7a22c00a76a837c7ebe4bcbf3e67523df48c10beb5f88ebb1a12b309d"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-denis-medium",
+  "фраза": "04_delovaya",
+  "прогон": 2,
+  "файл": "out/wav/piper_denis__04_delovaya__p2.wav",
+  "sha256": "65cac9d5db665f890f68d1d5583b3d666cdd327d97f9abcb44d98de6d010f42f"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_dmitri__01_povestvovanie__p1.wav",
+  "sha256": "a13c0540fd6f212e7a8d1bbe5211b6d86cfc3872f414b92a53d3211fb3ff5c6a"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_dmitri__01_povestvovanie__p2.wav",
+  "sha256": "a19a3a82808e27c1c196764ff8daf8b7c052c19e094323584a46b93c062ceb01"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "02_vopros",
+  "прогон": 1,
+  "файл": "out/wav/piper_dmitri__02_vopros__p1.wav",
+  "sha256": "ca1dda5e11476ac01fc58b6a54d0d381569dfce48bcc65de175db5e2c9ae2ef5"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "02_vopros",
+  "прогон": 2,
+  "файл": "out/wav/piper_dmitri__02_vopros__p2.wav",
+  "sha256": "399ef58b778d7bcaaf3f9e82cea4ef83b1df7aa01bee22f3dd0a7cf03f77cb25"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_dmitri__03_vosklicanie__p1.wav",
+  "sha256": "8c3ed4405201e0b573ce93b0803bd50a7b13a6f7a6d6c7aa96740ebcfafd27b2"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_dmitri__03_vosklicanie__p2.wav",
+  "sha256": "0c2726792ddf03f163629802c2ccfd13abafa7f33eacb92a21db94f732d2e00e"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "04_delovaya",
+  "прогон": 1,
+  "файл": "out/wav/piper_dmitri__04_delovaya__p1.wav",
+  "sha256": "2d76f6aa98a7e9ed0aefd5dd77db0b64653e6320499d39f6a4ce3d597127436a"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-dmitri-medium",
+  "фраза": "04_delovaya",
+  "прогон": 2,
+  "файл": "out/wav/piper_dmitri__04_delovaya__p2.wav",
+  "sha256": "572e326036308fd94191e88d8703c7f18d0cfd3eed0c1d49bfb6d877476ab9f7"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_irina__01_povestvovanie__p1.wav",
+  "sha256": "b5bb62c404894066be57fb94f1fd49ede76ff9f2091524d6c0de78ccea35745b"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_irina__01_povestvovanie__p2.wav",
+  "sha256": "219d9be240670acec5390cd31b6d020a6e2120781311145f95369e8f0c379888"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "02_vopros",
+  "прогон": 1,
+  "файл": "out/wav/piper_irina__02_vopros__p1.wav",
+  "sha256": "ea1fa68cff56b756275269af4c2d4bd9b021c6e5bd44d6514121e802ed7f6e61"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "02_vopros",
+  "прогон": 2,
+  "файл": "out/wav/piper_irina__02_vopros__p2.wav",
+  "sha256": "99b65afc9f727ece071400c693ccb6fd9a719961f77e167fa741ab3bad245384"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_irina__03_vosklicanie__p1.wav",
+  "sha256": "135c4b8f736fd6ed3b096fe60223025731aeaba8c911eb91fb5a2fcdcfdab344"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_irina__03_vosklicanie__p2.wav",
+  "sha256": "edc8699fde84470c5cc81fa12134b559c644405d928ecd5519000e40883d9bd2"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "04_delovaya",
+  "прогон": 1,
+  "файл": "out/wav/piper_irina__04_delovaya__p1.wav",
+  "sha256": "765bb17c042bc50e481083cbb8d84c693472d520ef2bdf59c28e1111c396e9d6"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-irina-medium",
+  "фраза": "04_delovaya",
+  "прогон": 2,
+  "файл": "out/wav/piper_irina__04_delovaya__p2.wav",
+  "sha256": "bb6d4281eeab4c060e8843cc7a680612c1ab85c0e8c07c5e21d24e72a149160e"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_ruslan__01_povestvovanie__p1.wav",
+  "sha256": "3c158ddb3c5c04e6ecc6ceac9f21b3a329eb3aa1618d0e89bb2d66a5c935efe1"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "01_povestvovanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_ruslan__01_povestvovanie__p2.wav",
+  "sha256": "f51a3b8db6b1f780d3f23ba106db236c575d48561375b4f4218f1bc08561379c"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "02_vopros",
+  "прогон": 1,
+  "файл": "out/wav/piper_ruslan__02_vopros__p1.wav",
+  "sha256": "d30ae37f3f41b4c150941689409d59f799e8fe614cb37432b9aa71363aa7a821"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "02_vopros",
+  "прогон": 2,
+  "файл": "out/wav/piper_ruslan__02_vopros__p2.wav",
+  "sha256": "7a8304f2c9eb3e961b06ba50ce078038656d69e45532e858dfd397a6d40d0188"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 1,
+  "файл": "out/wav/piper_ruslan__03_vosklicanie__p1.wav",
+  "sha256": "895d577e65628b1e2cba7d99125061c22aa7f1766d7355e211340568f5b2af5b"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "03_vosklicanie",
+  "прогон": 2,
+  "файл": "out/wav/piper_ruslan__03_vosklicanie__p2.wav",
+  "sha256": "0d0bc82039cc8a423a34fbd313e4f9b8740f256263dff615185afbec18421a6d"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "04_delovaya",
+  "прогон": 1,
+  "файл": "out/wav/piper_ruslan__04_delovaya__p1.wav",
+  "sha256": "9fadab33e6ef5d4c8f64a5d25f179f555b546a290bf83acff4b1b2e0670c3d99"
+ },
+ {
+  "движок": "piper",
+  "голос": "ru_RU-ruslan-medium",
+  "фраза": "04_delovaya",
+  "прогон": 2,
+  "файл": "out/wav/piper_ruslan__04_delovaya__p2.wav",
+  "sha256": "46ac218dee6166ea2e024ed8bfb03af7b8f2dd8ded3cca459f39411e043a7eb5"
+ }
+]

@@ -1,0 +1,157 @@
+[
+ {
+  "вариант": "a_bez_razmetki",
+  "текст": "Он остановился у двери и прислушался. Здесь кто-нибудь есть?",
+  "голос": "eugene",
+  "статус": "ok",
+  "обработка_скобок": "да — символы разметки прочитаны как буквы/слова (нет спец. обработки)",
+  "файл": "out/baseline_silero/a_bez_razmetki.wav",
+  "длительность_с": 3.275,
+  "ebur128": {
+   "LRA_LU": 20.1,
+   "integrated_LUFS": -17.8,
+   "peak_dBFS": -1.8,
+   "raw_tail": "ess:\n    I:         -17.8 LUFS\n    Threshold: -28.2 LUFS\n\n  Loudness range:\n    LRA:        20.1 LU\n    Threshold: -38.3 LUFS\n    LRA low:   -38.3 LUFS\n    LRA high:  -18.2 LUFS\n\n  True peak:\n    Peak:       -1.8 dBFS\n[out#0/null @ 0x3b5f2300] video:0KiB audio:307KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:03.27 bitrate=N/A speed= 114x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 106.9,
+   "std_f0_hz": 15.2,
+   "std_f0_hz_robust": 15.2,
+   "voiced_frames": 183,
+   "total_frames": 308,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.283,
+    0.112
+   ],
+   "mean_s": 0.197
+  }
+ },
+ {
+  "вариант": "b_skobki_ru",
+  "текст": "Он остановился у двери и прислушался. [вздох] Здесь кто-нибудь есть?",
+  "голос": "eugene",
+  "статус": "ok",
+  "обработка_скобок": "да — символы разметки прочитаны как буквы/слова (нет спец. обработки)",
+  "файл": "out/baseline_silero/b_skobki_ru.wav",
+  "длительность_с": 3.413,
+  "ebur128": {
+   "LRA_LU": 0.4,
+   "integrated_LUFS": -17.4,
+   "peak_dBFS": -1.3,
+   "raw_tail": "ess:\n    I:         -17.4 LUFS\n    Threshold: -27.8 LUFS\n\n  Loudness range:\n    LRA:         0.4 LU\n    Threshold: -37.8 LUFS\n    LRA low:   -18.1 LUFS\n    LRA high:  -17.7 LUFS\n\n  True peak:\n    Peak:       -1.3 dBFS\n[out#0/null @ 0x3fb4ac40] video:0KiB audio:320KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:03.41 bitrate=N/A speed= 126x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 111.3,
+   "std_f0_hz": 15.3,
+   "std_f0_hz_robust": 15.3,
+   "voiced_frames": 173,
+   "total_frames": 320,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.211,
+    0.097
+   ],
+   "mean_s": 0.154
+  }
+ },
+ {
+  "вариант": "c_skobki_en",
+  "текст": "Он остановился у двери и прислушался. [sighs] Здесь кто-нибудь есть?",
+  "голос": "eugene",
+  "статус": "ok",
+  "обработка_скобок": "да — символы разметки прочитаны как буквы/слова (нет спец. обработки)",
+  "файл": "out/baseline_silero/c_skobki_en.wav",
+  "длительность_с": 3.275,
+  "ebur128": {
+   "LRA_LU": 20.1,
+   "integrated_LUFS": -17.8,
+   "peak_dBFS": -1.8,
+   "raw_tail": "ess:\n    I:         -17.8 LUFS\n    Threshold: -28.2 LUFS\n\n  Loudness range:\n    LRA:        20.1 LU\n    Threshold: -38.3 LUFS\n    LRA low:   -38.3 LUFS\n    LRA high:  -18.2 LUFS\n\n  True peak:\n    Peak:       -1.8 dBFS\n[out#0/null @ 0x1bdb3300] video:0KiB audio:307KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:03.27 bitrate=N/A speed= 162x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 106.9,
+   "std_f0_hz": 15.2,
+   "std_f0_hz_robust": 15.2,
+   "voiced_frames": 183,
+   "total_frames": 308,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.283,
+    0.112
+   ],
+   "mean_s": 0.197
+  }
+ },
+ {
+  "вариант": "d_ugl_skobki",
+  "текст": "Он остановился у двери и прислушался. <sigh> Здесь кто-нибудь есть?",
+  "голос": "eugene",
+  "статус": "ok",
+  "обработка_скобок": "да — символы разметки прочитаны как буквы/слова (нет спец. обработки)",
+  "файл": "out/baseline_silero/d_ugl_skobki.wav",
+  "длительность_с": 3.275,
+  "ebur128": {
+   "LRA_LU": 20.1,
+   "integrated_LUFS": -17.8,
+   "peak_dBFS": -1.8,
+   "raw_tail": "ess:\n    I:         -17.8 LUFS\n    Threshold: -28.2 LUFS\n\n  Loudness range:\n    LRA:        20.1 LU\n    Threshold: -38.3 LUFS\n    LRA low:   -38.3 LUFS\n    LRA high:  -18.2 LUFS\n\n  True peak:\n    Peak:       -1.8 dBFS\n[out#0/null @ 0x4136e300] video:0KiB audio:307KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:03.27 bitrate=N/A speed= 112x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 106.9,
+   "std_f0_hz": 15.2,
+   "std_f0_hz_robust": 15.2,
+   "voiced_frames": 183,
+   "total_frames": 308,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.283,
+    0.112
+   ],
+   "mean_s": 0.197
+  }
+ },
+ {
+  "вариант": "e_mnogotochie",
+  "текст": "Он остановился у двери и прислушался... Здесь кто-нибудь есть?",
+  "голос": "eugene",
+  "статус": "ok",
+  "обработка_скобок": "да — символы разметки прочитаны как буквы/слова (нет спец. обработки)",
+  "файл": "out/baseline_silero/e_mnogotochie.wav",
+  "длительность_с": 3.062,
+  "ebur128": {
+   "LRA_LU": 20.0,
+   "integrated_LUFS": -18.0,
+   "peak_dBFS": -1.8,
+   "raw_tail": "ess:\n    I:         -18.0 LUFS\n    Threshold: -28.2 LUFS\n\n  Loudness range:\n    LRA:        20.0 LU\n    Threshold: -38.4 LUFS\n    LRA low:   -38.4 LUFS\n    LRA high:  -18.4 LUFS\n\n  True peak:\n    Peak:       -1.8 dBFS\n[out#0/null @ 0x25d05a80] video:0KiB audio:287KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:03.06 bitrate=N/A speed= 110x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 104.7,
+   "std_f0_hz": 16.1,
+   "std_f0_hz_robust": 16.1,
+   "voiced_frames": 180,
+   "total_frames": 288,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.092,
+    0.106
+   ],
+   "mean_s": 0.099
+  }
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "claim_generator_info": [
+    { "name": "AI-usage-lessons Semimar-14 Zamer-4 pipeline", "version": "1.0.0" }
+  ],
+  "title": "Семинар 14 — подкаст-дайджест (Замер 4, issue #383)",
+  "assertions": [
+    {
+      "label": "c2pa.actions",
+      "data": {
+        "actions": [
+          {
+            "action": "c2pa.created",
+            "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+          }
+        ]
+      }
+    },
+    {
+      "label": "ai.usage-lessons.disclosure",
+      "data": {
+        "synthetic_speech": true,
+        "voices": ["Piper denis (CC0)", "Piper dmitri (CC0)"],
+        "owner_voice_used": false,
+        "voice_cloning_used": false,
+        "note": "Маркировка — собственное решение производства (нет внешнего контролёра площадки, публикация на сайте владельца курса), issue #383, ARCHITECTURE.md §10 п.4."
+      }
+    }
+  ]
+}

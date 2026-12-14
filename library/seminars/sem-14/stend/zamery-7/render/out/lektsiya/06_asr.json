@@ -1,0 +1,200 @@
+{
+ "_модель": "faster-whisper small, cpu, int8",
+ "_загрузка_модели_с": 3.09,
+ "_предел_времени_на_файл_с": 420,
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_00_vstuplenie__00_lecturer_iz_vypuska.wav": {
+  "текст": "Сегодня разберем один символ, плюс передгласный знак ударения.",
+  "исход": "готово",
+  "расшифровка_с": 3.42,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_00_vstuplenie__01_lecturer_iz_vypuska.wav": {
+  "текст": "Выглядит он как общий слой подготовки текста, поставил плюс и любой синтезатор прочитает слово правильно. Мы проверили это прогоном на четырех движках.",
+  "исход": "готово",
+  "расшифровка_с": 4.04,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_00_vstuplenie__02_lecturer_iz_vypuska.wav": {
+  "текст": "Короткий ответ такой, плюс родной формат ровно одного семейства движков, для остальных это обычный символ в строке и они его читают в слух.",
+  "исход": "готово",
+  "расшифровка_с": 4.17,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__00_lecturer_iz_vypuska.wav": {
+  "текст": "Начнем с того, зачем он нужен, русские аммографы без него неразрешимы, замок крепость на горе, замок то, что висит на двери.",
+  "исход": "готово",
+  "расшифровка_с": 3.99,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__01_lecturer_iz_vypuska.wav": {
+  "текст": "Буквы одинаковые, ударение разное, смысл разный. Синтезатор обязан выбрать и выбирает сам, если ему не сказать.",
+  "исход": "готово",
+  "расшифровка_с": 4.01,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__02_lecturer_iz_vypuska.wav": {
+  "текст": "Инструмент, который расставляет эти знаки у нас на стенде называется «ру акцент». Он берет обычный текст и возвращает тот же текст с плюсами перед ударными гласными. На выходе строка, которую дальше кто-то должен прочитать.",
+  "исход": "готово",
+  "расшифровка_с": 4.5,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__03_lecturer_iz_vypuska.wav": {
+  "текст": "Силера ее читает. Ударение он действительно учитывает. Фраза сознакомна, а и фраза сознакомна отдают два разных звуковых файла.",
+  "исход": "готово",
+  "расшифровка_с": 3.89,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__04_lecturer_iz_vypuska.wav": {
+  "текст": "А фраза без знака вовсе совпала с одним из них побитого. Движок сам выбрал тот же вариант, что мы размечали руками.",
+  "исход": "готово",
+  "расшифровка_с": 4.01,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__05_lecturer_iz_vypuska.wav": {
+  "текст": "Там же обнаружилось неприятное. Строенный акцентатор Селера на этом самом аммографе ошибся. Выбрал замок за портом, где по смыслу стоял замок крепость. Карточка модели обещает решенные аммографы, измерение показало обратное.",
+  "исход": "готово",
+  "расшифровка_с": 5.4,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__00_lecturer_iz_vypuska.wav": {
+  "текст": "Теперь пайпер. Это другой движок. Он строит звук из фонем через s-pick hand g и знака плюс в его фонемном альфавити нет вовсе. Что он делает с плюсом?",
+  "исход": "готово",
+  "расшифровка_с": 4.4,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__01_lecturer_iz_vypuska.wav": {
+  "текст": "произносят его словом плюс.",
+  "исход": "готово",
+  "расшифровка_с": 3.12,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__02_lecturer_iz_vypuska.wav": {
+  "текст": "Это измерено на корпусе из 100 предложений. Сырой текст звучит 1066,8 секунды. Тот же текст со знаками ударения – 1780,3. Рост – 66,9%.",
+  "исход": "готово",
+  "расшифровка_с": 4.42,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__03_lecturer_iz_vypuska.wav": {
+  "текст": "А тот же текст, прогнанный через нормализацию чисел и дат, но без знаков ударения – 1085,9 секунды. Рост – 1,8%.",
+  "исход": "готово",
+  "расшифровка_с": 3.98,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__04_lecturer_iz_vypuska.wav": {
+  "текст": "Весь прирост длительности дал знак ударения. Нормализация чисел не стоит почти ничего.",
+  "исход": "готово",
+  "расшифровка_с": 3.32,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__05_lecturer_iz_vypuska.wav": {
+  "текст": "Вот как это выглядит в обратной расшифровке. Фразу старый замок стоял на горе, пайпер прочитал как старый Z+, замок стоял на горе. Плюс не просто произнесен, он сломал фонимизацию соседнего слова.",
+  "исход": "готово",
+  "расшифровка_с": 4.96,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__06_lecturer_iz_vypuska.wav": {
+  "текст": "И последнее, ради чего замер делался. Тот же текст ушел в закрытую облачную модель через платный шлюз туда, где можно было ждать умной предобработки. Доля попаданий целевого фрагмента, 3 из 60. У Пайпера на том же тексте без знаков 48 из 100.",
+  "исход": "готово",
+  "расшифровка_с": 5.64,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__07_lecturer_iz_vypuska.wav": {
+  "текст": "Облачная модель сломалась на плюсе ровно так же как локальное.",
+  "исход": "готово",
+  "расшифровка_с": 3.41,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_03_vyvod__00_lecturer_iz_vypuska.wav": {
+  "текст": "Отсюда вывод, который стоит унести занятия. Разметка ударения – это формат конкретного движка. Силера и Яндекс его понимают. Пайпер и облачная модель ломаются на нем одинаково. Для них этот шаг подготовки нужно выключать.",
+  "исход": "готово",
+  "расшифровка_с": 5.24,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_03_vyvod__01_lecturer_iz_vypuska.wav": {
+  "текст": "И вторая половина вывода менее приятная. Проверить ударение машины нельзя в принципе. Замок и замок расшифровываются в одни и те же буквы. Распознавание речи здесь слепо.",
+  "исход": "готово",
+  "расшифровка_с": 4.81,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_03_vyvod__02_lecturer_iz_vypuska.wav": {
+  "текст": "Остается уха, список амаграфов на прослушивание у нас собран и ответа на него пока нет.",
+  "исход": "готово",
+  "расшифровка_с": 3.64,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/master/lektsiya_01.wav": {
+  "текст": "Сегодня разберем один символ. Плюс передгласный знак ударения. Выглядит он как общий слой подготовки текста. Поставил плюс и любой синтезатор прочитает слово правильно. Мы проверили это прогоном на четырех движках. Короткий ответ такой. Плюс родной формат ровно одного семейства движков. Для остальных это обычный символ в строке и они его читают в слух. Начнем с того, зачем он нужен. Русские аммографы без него не разрешимы. Замок крепость на горе. Замок то, что висит на двери. Буквы одинаковые, ударение разное, смысл разный. Синтезатор обязан выбрать и выбирает сам, если ему не сказать. Инструмент, который расставляет эти знаки, у нас на стенде называется руокцент. Он берет обычный текст и возвращает тот же текст с плюсами перед ударными гласными. На выходе строка, которую дальше кто-то должен прочитать. Силера ее читает. Ударение он действительно учитывает. Фраза сузнакомна, а и фраза сузнакомна отдают два разных звуковых файла. А фраза без знака вовсе совпала с одним из них побитого. Движок сам выбрал тот же вариант, что мы размечали руками. Там же обнаружилось неприятное. Строенный акцентатор Силера на этом самом аммографе ошибся. Выбрал замок за портом, где по смыслу стоял замок крепость. Карточка модели обещает решенные аммографы, измерения показала обратные. Теперь Пайпер. Это другой движок. Он строит звук и с фанем через EspicHandG и знака плюс в его фанемном алфавите нет вовсе. Что он делает с плюсом? Произносит его. Словом плюс. Это измерено на корпусе из 100 предложений. Сырой текст звучит 1066,8 секунды. Тот же текст со знаками ударения 1780,3. Рост 66,9%. От тот же текст, прогнанный через нормализацию чисел и дат, но без знаков ударения 1085,9 секунды. Рост 1,8%. Весь прирост длительности дал знак ударения. Нормализация чисел не стоит почти ничего. Вот как это выглядит в обратной расшифровке. Фразу старый замок стоял на горе, Пайпер прочитал как старый Z+, замок стоял на горе. Плюс не просто произнесен, он сломал фанимизацию соседнего слова. И последнее ради чего замер делался. Тот же текст ушел в закрытую облачную модель через платный шлюст туда, где можно было ждать умной предобработки. Доля попаданий целевого фрагмента, 3,6. У Пайпера на том же тексте без знаков 48,100. Облачная модель сломалась на плюсе ровно так же, как локальная. Отсюда вывод, который стоит унести занятия. Разметка ударения это формат конкретного движка. Силера и Яндекс его понимают. Пайпер и облачная модель ломаются на нем одинаково. Для них этот шаг подготовки нужно выключать. И вторая половина вывода менее приятная. Проверить ударение машины нельзя в принципе. Замок и замок расшифровываются в одни и те же буквы. Распознавание речи здесь слепо. Остается уха. Списа камографов на прослушивание у нас собран и ответа на него пока нет.",
+  "исход": "готово",
+  "расшифровка_с": 91.33,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "_клипы": {
+  "scene_00_vstuplenie__00_lecturer": "out/lektsiya/klipy/scene_00_vstuplenie__00_lecturer_iz_vypuska.wav",
+  "scene_00_vstuplenie__01_lecturer": "out/lektsiya/klipy/scene_00_vstuplenie__01_lecturer_iz_vypuska.wav",
+  "scene_00_vstuplenie__02_lecturer": "out/lektsiya/klipy/scene_00_vstuplenie__02_lecturer_iz_vypuska.wav",
+  "scene_01_zachem_znak__00_lecturer": "out/lektsiya/klipy/scene_01_zachem_znak__00_lecturer_iz_vypuska.wav",
+  "scene_01_zachem_znak__01_lecturer": "out/lektsiya/klipy/scene_01_zachem_znak__01_lecturer_iz_vypuska.wav",
+  "scene_01_zachem_znak__02_lecturer": "out/lektsiya/klipy/scene_01_zachem_znak__02_lecturer_iz_vypuska.wav",
+  "scene_01_zachem_znak__03_lecturer": "out/lektsiya/klipy/scene_01_zachem_znak__03_lecturer_iz_vypuska.wav",
+  "scene_01_zachem_znak__04_lecturer": "out/lektsiya/klipy/scene_01_zachem_znak__04_lecturer_iz_vypuska.wav",
+  "scene_01_zachem_znak__05_lecturer": "out/lektsiya/klipy/scene_01_zachem_znak__05_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__00_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__00_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__01_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__01_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__02_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__02_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__03_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__03_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__04_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__04_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__05_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__05_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__06_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__06_lecturer_iz_vypuska.wav",
+  "scene_02_drugie_dvizhki__07_lecturer": "out/lektsiya/klipy/scene_02_drugie_dvizhki__07_lecturer_iz_vypuska.wav",
+  "scene_03_vyvod__00_lecturer": "out/lektsiya/klipy/scene_03_vyvod__00_lecturer_iz_vypuska.wav",
+  "scene_03_vyvod__01_lecturer": "out/lektsiya/klipy/scene_03_vyvod__01_lecturer_iz_vypuska.wav",
+  "scene_03_vyvod__02_lecturer": "out/lektsiya/klipy/scene_03_vyvod__02_lecturer_iz_vypuska.wav"
+ },
+ "_целиком": "out/lektsiya/master/lektsiya_01.wav",
+ "_sha": {
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_00_vstuplenie__00_lecturer_iz_vypuska.wav": "99b4357a1949d92a31ac635db0baa864421cc3d6267c296c885dbd727ec71b52",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_00_vstuplenie__01_lecturer_iz_vypuska.wav": "9ff62ca923f0fd120036880dbda63990dc904a375d66e1ef9882037f79a5588b",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_00_vstuplenie__02_lecturer_iz_vypuska.wav": "8f6d98f14dfbf1fc674cf8960b67c87e1c37a3e242a9132f514eec7f654aaa48",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__00_lecturer_iz_vypuska.wav": "9844db620362fa133b74bc49690f57ab1997a20e780f9532d573d944bbb98c6d",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__01_lecturer_iz_vypuska.wav": "d5d269b6853187b374db29c36e51297c5c230ff5cb6b540d365ff3289dca130e",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__02_lecturer_iz_vypuska.wav": "7bdf3c22f032babe53e8a7633b623ed8336f43327eb74cd7df2107dcc712eee7",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__03_lecturer_iz_vypuska.wav": "5adcd425d921c6d3c50bf3fb057e95bca597471587409f761057e7bb789af536",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__04_lecturer_iz_vypuska.wav": "6d752be214ad5c53f456b0e4ba73798fe083b3da7df829ba4896aaa5fe50feb5",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_01_zachem_znak__05_lecturer_iz_vypuska.wav": "652b75acd793155d359f540d70c929c09f1bb1c0b72cff4a332f47342d06020d",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__00_lecturer_iz_vypuska.wav": "b1916ba149aafc799975dab0a278675ccc93d4e75a5b90ebd10657385e12777c",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__01_lecturer_iz_vypuska.wav": "1f612817b7d6cbbf39a7de0c0b76d87349821caf582e1eab7c049a847cd31b44",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__02_lecturer_iz_vypuska.wav": "d454e3b513d7fbf477cb86eaa15c61547a88818fd1b3dacbe77253df06ddd5f2",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__03_lecturer_iz_vypuska.wav": "e3da86abff2a4db9ebf90ae7b5efecfb48aecf90c10f1bde3d63c0947e5f6cac",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__04_lecturer_iz_vypuska.wav": "2663cc566326dcdb6293a36b17090b830d0cbe135194acfc516f4f9683f61bc6",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__05_lecturer_iz_vypuska.wav": "c29f1b2be7d38fe4cafcad7a64c8723e8c1bd3a4070834aa31f814648aa1b561",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__06_lecturer_iz_vypuska.wav": "2bb89cf25055b424e34a587c011c58c58313516768de6414b9be55b82345579b",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_02_drugie_dvizhki__07_lecturer_iz_vypuska.wav": "98d94c0aea34159d47e5f3b95327391db3b367934c82033230bdcb6011d38d00",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_03_vyvod__00_lecturer_iz_vypuska.wav": "43d2a84e3506c068753af42e7d91e37c35d94ac24c9e3d72eb26cde0b02d5f0a",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_03_vyvod__01_lecturer_iz_vypuska.wav": "d435659f08c35058152eb40fe888c12f7947195a27684b4a4e51e889d13a6aba",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/klipy/scene_03_vyvod__02_lecturer_iz_vypuska.wav": "423c9e50be0dda625b1f01138c025f85c766e6e11d0ff8be31a3eee8523c82a4",
+  "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/lektsiya/master/lektsiya_01.wav": "f3214a21528c029f311267776b2a32548f3b17c0bbe24ec1ae4da3510766a71c"
+ },
+ "_перерасшифровано_в_этот_прогон": 0,
+ "_взято_из_кеша": 21
+}

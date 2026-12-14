@@ -1,0 +1,13 @@
+{
+  "exec_id": "14054",
+  "node_ms": 1050,
+  "wall_s": 2.32,
+  "response": {
+    "URL": "https://openrouter.ai/api/v1/audio/speech",
+    "Тело": "{\"model\": \"qwen/qwen3-tts-1.7b\", \"input\": \"В две тысячи двадцать шестом году процесс озвучил главу.\", \"voice\": \"vivian\", \"response_format\": \"mp3\", \"speed\": 1}",
+    "submittedAt": "2026-12-12T09:46:48.676+03:00",
+    "formMode": "production"
+  },
+  "status": "done",
+  "_wall_total_s": 2.32
+}

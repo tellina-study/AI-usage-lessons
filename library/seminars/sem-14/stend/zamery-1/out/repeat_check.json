@@ -1,0 +1,25 @@
+{
+ "piper": [
+  {
+   "модель": "piper-denis",
+   "номер": 1,
+   "побитово_идентично": false,
+   "файл1": "out/repeat/piper_001_run1.wav",
+   "файл2": "out/repeat/piper_001_run2.wav"
+  },
+  {
+   "модель": "piper-denis",
+   "номер": 14,
+   "побитово_идентично": false,
+   "файл1": "out/repeat/piper_014_run1.wav",
+   "файл2": "out/repeat/piper_014_run2.wav"
+  },
+  {
+   "модель": "piper-denis",
+   "номер": 71,
+   "побитово_идентично": false,
+   "файл1": "out/repeat/piper_071_run1.wav",
+   "файл2": "out/repeat/piper_071_run2.wav"
+  }
+ ]
+}

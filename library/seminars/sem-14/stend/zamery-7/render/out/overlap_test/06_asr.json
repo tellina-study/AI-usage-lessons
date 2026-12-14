@@ -1,0 +1,31 @@
+{
+ "_модель": "faster-whisper small, cpu, int8",
+ "_загрузка_модели_с": 7.58,
+ "_предел_времени_на_файл_с": 420,
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/overlap_test/klipy/s_naloshenie__00_a_iz_vypuska.wav": {
+  "текст": "Я как раз хотел сказать, что метод имеет пределы",
+  "исход": "готово",
+  "расшифровка_с": 9.97,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/overlap_test/klipy/s_naloshenie__01_b_iz_vypuska.wav": {
+  "текст": "Придел у него один воспроизводимость.",
+  "исход": "готово",
+  "расшифровка_с": 7.83,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/render/out/overlap_test/master/overlap_test.wav": {
+  "текст": "Я как раз хотел сказать, что метод имеет пределы у него один воспроизводимость.",
+  "исход": "готово",
+  "расшифровка_с": 15.49,
+  "язык": "ru",
+  "вероятность_языка": 1
+ },
+ "_клипы": {
+  "s_naloshenie__00_a": "out/overlap_test/klipy/s_naloshenie__00_a_iz_vypuska.wav",
+  "s_naloshenie__01_b": "out/overlap_test/klipy/s_naloshenie__01_b_iz_vypuska.wav"
+ },
+ "_целиком": "out/overlap_test/master/overlap_test.wav"
+}

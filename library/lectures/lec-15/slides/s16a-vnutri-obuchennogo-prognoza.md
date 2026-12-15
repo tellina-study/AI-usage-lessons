@@ -2,7 +2,7 @@
 id: s16a
 type: case_study
 title: "Внутри обученного прогноза: вход, выход, обучение"
-razdel: "Моделирование"
+razdel: "Расчёт и данные"
 timing_min: 1.5
 source: "[Прощание с внешними ИИ-моделями, ECMWF, 11.05.2026](https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/farewell-external-ai-models)"
 # БЕЗ ИЗОБРАЖЕНИЯ — и это решение, принятое ПОСЛЕ добычи, а не вместо неё.

@@ -2,7 +2,7 @@
 id: s16
 type: case_study
 title: "Прогноз погоды: обученная модель против физической"
-razdel: "Моделирование"
+razdel: "Расчёт и данные"
 timing_min: 2.0
 source: "[Charlton-Perez A. и др., npj Clim Atmos Sci 7:93 (2024)](https://doi.org/10.1038/s41612-024-00638-w) · [Прощание с внешними ИИ-моделями, ECMWF, 11.05.2026](https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/farewell-external-ai-models)"
 media: assets/images/s18-atmospheric-model.png

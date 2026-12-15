@@ -2,7 +2,7 @@
 id: s20
 type: case_study
 title: "Поиск транзитов в кривых блеска против порогового алгоритма"
-razdel: "Анализ данных"
+razdel: "Расчёт и данные"
 timing_min: 2.5
 source: "[Huang S., Jiang C., arXiv 2512.00967 (2025)](https://arxiv.org/abs/2512.00967)"
 media: assets/images/s21-tess.jpg

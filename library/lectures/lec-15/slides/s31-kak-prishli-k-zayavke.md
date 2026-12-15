@@ -2,7 +2,7 @@
 id: s31
 type: case_study
 title: "Как пришли к заявке о сорока одном новом соединении"
-razdel: "Автономная лаборатория"
+razdel: "Автономные лаборатории и стенды"
 timing_min: 2.5
 source: "[Szymanski N. J. и др., Nature 624:86–91 (2023)](https://doi.org/10.1038/s41586-023-06734-w) · [Leeman J. и др., PRX Energy 3:011002 (2024)](https://doi.org/10.1103/prxenergy.3.011002)"
 scheme:

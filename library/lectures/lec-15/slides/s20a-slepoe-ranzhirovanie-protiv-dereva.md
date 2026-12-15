@@ -2,7 +2,7 @@
 id: s20a
 type: case_study
 title: "Планетные сигналы: нейросеть против дерева Robovetter"
-razdel: "Анализ данных"
+razdel: "Расчёт и данные"
 timing_min: 1.0
 source: "[Shallue C. J., Vanderburg A., The Astronomical Journal 155:94 (2018)](https://doi.org/10.3847/1538-3881/aa9e09)"
 # ДВА СТОЛБЦА — единственное законное основание для них: настоящее

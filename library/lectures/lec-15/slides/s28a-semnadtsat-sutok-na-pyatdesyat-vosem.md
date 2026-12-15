@@ -2,7 +2,7 @@
 id: s28a
 type: assertion_visual
 title: "Автономный синтез: 58 целей за один прогон"
-razdel: "Автономная лаборатория"
+razdel: "Автономные лаборатории и стенды"
 timing_min: 1.5
 source: "[Szymanski N. J. и др., Nature 624:86–91 (2023)](https://doi.org/10.1038/s41586-023-06734-w)"
 media: assets/images/alab-pechi-i-manipulyator.png

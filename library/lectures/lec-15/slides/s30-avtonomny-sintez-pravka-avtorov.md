@@ -2,7 +2,7 @@
 id: s30
 type: case_study
 title: "Автономный синтез: что авторы написали в правке через два года"
-razdel: "Автономная лаборатория"
+razdel: "Автономные лаборатории и стенды"
 timing_min: 2.0
 source: "[Szymanski N. J. и др., Nature 650:E1 (2026)](https://doi.org/10.1038/s41586-025-09992-y)"
 media: assets/images/alab-ustanovka.png

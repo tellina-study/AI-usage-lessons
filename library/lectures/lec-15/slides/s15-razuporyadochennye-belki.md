@@ -2,7 +2,7 @@
 id: s15
 type: case_study
 title: "Разупорядоченные белки: модель рисует порядок, которого нет"
-razdel: "Моделирование"
+razdel: "Расчёт и данные"
 timing_min: 2.0
 source: "[Gopalan S., Narayanan S., arXiv 2510.15939 (2025)](https://arxiv.org/abs/2510.15939)"
 media: assets/images/razuporyadochennye-belki-ansambl.png

@@ -2,7 +2,7 @@
 id: s32
 type: case_study
 title: "Планировщик синтеза на облачной лаборатории"
-razdel: "Автономная лаборатория"
+razdel: "Автономные лаборатории и стенды"
 timing_min: 2.0
 source: "[Boiko D. A. и др., Nature 624:570–578 (2023)](https://doi.org/10.1038/s41586-023-06792-0)"
 media: assets/images/oblachnaya-laboratoriya.jpg

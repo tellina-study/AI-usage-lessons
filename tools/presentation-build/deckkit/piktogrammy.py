@@ -48,7 +48,6 @@ from dataclasses import dataclass
 
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.util import Inches, Pt
 
 from . import floor, metrics, prims, report
 from .theme import DEEP, GOLD, LIGHT, MID, WHITE
@@ -271,34 +270,24 @@ def check_pikto(sid, d, w, st=DEFAULT):
 
 
 def _trapezoid(s, x, y, w, h, *, fill, stroke, stroke_pt, adj=0.20):
-    """Туловище фигурки.
+    """Туловище фигурки — через ОБЩИЙ примитив готовых геометрий.
 
-    ПОЧЕМУ НЕ ЧЕРЕЗ `prims`. Трапеции в `prims.py` нет, а править ядро
-    этим кругом нельзя: по его файлам идут ещё три нити, и правка в общем
-    примитиве двигала бы их деки (`regress_decks` прогоняется отдельным
-    шагом оркестратора). Поэтому фигура создаётся здесь, но всё, что в
-    `prims` про ПОВЕДЕНИЕ фигуры, берётся оттуда: снятие тени темы
-    (`no_shadow`, без него LibreOffice рисует мягкую тень по ссылке темы —
-    `notes/mcp-limitations.md` [#223-8]) и счёт примитивов. Когда ядро
-    снова можно будет трогать, эта функция переезжает в `prims` целиком."""
-    shp = s.shapes.add_shape(MSO_SHAPE.TRAPEZOID, Inches(x), Inches(y),
-                             Inches(w), Inches(h))
-    try:
-        shp.adjustments[0] = adj
-    except Exception:
-        pass
-    if fill is None:
-        shp.fill.background()
-    else:
-        shp.fill.solid()
-        shp.fill.fore_color.rgb = fill
-    if stroke is None:
-        shp.line.fill.background()
-    else:
-        shp.line.color.rgb = stroke
-        shp.line.width = Pt(stroke_pt)
-    prims.no_shadow(shp)
-    report.PRIM["фигурка"] += 1
+    ЧТО ЗДЕСЬ ИЗМЕНИЛОСЬ НА КРУГЕ R5. Прежняя запись этой функции сама
+    называла свою причину: «Трапеции в `prims.py` нет, а править ядро этим
+    кругом нельзя… Когда ядро снова можно будет трогать, эта функция
+    переезжает в `prims` целиком». Ядро трогать можно, и она переехала:
+    фигура создаётся `prims.preset`, то есть той же дверью, которой теперь
+    открыты все готовые геометрии формата. Здесь остаётся ровно выбор
+    геометрии и её скос — то, что знает про туловище фигурки, а не про
+    рисование вообще.
+
+    Почему это не косметика: пока трапеция жила тут, она была седьмой
+    геометрией ядра, о которой не знала ни одна соседняя форма. Воронка, в
+    чьём имени трапеция стоит прямо, рисовалась ступенями из прямоугольников
+    и объясняла это тем, что трапеции в ядре нет."""
+    shp = prims.preset(s, MSO_SHAPE.TRAPEZOID, x, y, w, h, fill,
+                       stroke=stroke, stroke_pt=stroke_pt, adj=(adj,),
+                       count="фигурка")
     return shp
 
 
@@ -313,10 +302,12 @@ def figurka(s, x, y, fw, fh, *, gold, st=DEFAULT):
     neck = fh * st.neck_frac
     fill = GOLD if gold else None
     stroke = None if gold else LIGHT
-    prims.rect(s, x + (fw - hd) / 2, y, hd, hd,
+    # Голова фигурки — КРУГ, и с круга R5 она круг и в файле (`prims.oval`
+    # вместо прямоугольника со скруглением 0,5).
+    prims.oval(s, x + (fw - hd) / 2, y, hd, hd,
                GOLD if gold else WHITE,
                stroke=stroke, stroke_pt=st.stroke_pt,
-               radius=True, radius_adj=0.5, count="фигурка")
+               count="фигурка")
     _trapezoid(s, x, y + hd + neck, fw, fh - hd - neck,
                fill=fill, stroke=stroke, stroke_pt=st.stroke_pt)
 

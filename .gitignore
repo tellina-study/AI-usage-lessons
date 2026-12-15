@@ -95,3 +95,17 @@ library/seminars/*/rendered/sem-*-n*.pptx
 tools/presentation-build/out-*/
 tools/presentation-build/probe-out/
 library/seminars/sem-12/stend/zamery-B/corpus-cache/
+
+# Промежуточный вывод конвертации pptx→pdf (otrisovka.py). Производное,
+# пересобирается одной командой; в ветке жил как `lec-14-partial.pdf` и дал
+# ВТОРУЮ метку на один предмет — ровно то, на чём диспетчер остановил гейт.
+library/lectures/*/rendered/_pdf/
+
+# Частичная сборка деки (`build_lec14.py` без `--full`). Производное и, в отличие
+# от прочего производного, ОПАСНОЕ: файл `lec-14-partial.pptx` однажды содержал
+# ВСЕ страницы деки, то есть лгал о себе собственным именем, и на этом диспетчер
+# остановил гейт. Имя говорит «часть», содержимое было целым; обратный случай —
+# каноническое имя, в котором лежал один кадр, — тоже был. В историю такой файл
+# не кладётся: сдаётся только `rendered/lec-NN.pptx` без суффиксов.
+library/lectures/*/rendered/*-partial.pptx
+library/lectures/*/rendered/*-partial.pdf

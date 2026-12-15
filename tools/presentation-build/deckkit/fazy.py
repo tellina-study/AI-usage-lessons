@@ -48,10 +48,11 @@
 """
 from dataclasses import dataclass
 
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
 from . import floor, metrics, prims, report
-from .theme import DEEP, GOLD, LIGHT, MID, SURFACE
+from .theme import DEEP, GOLD, LIGHT, MID, PAD_IN, SURFACE
 
 FAZY_KEYS = {"groups", "itog"}
 GROUP_KEYS = {"head", "steps", "model_in"}
@@ -59,10 +60,32 @@ GROUP_KEYS = {"head", "steps", "model_in"}
 
 @dataclass(frozen=True)
 class FazyStyle:
-    pad: float = 0.12               # поле внутри клетки
-    gap: float = 0.08               # просвет клетка — стрелка (внутри фазы)
-    arrow_w: float = 0.22
-    arrow_h: float = 0.13
+    pad: float = PAD_IN             # поле внутри клетки, см. `theme`
+    # ВЕРТИКАЛЬНЫЙ отступ НЕ сведён к `PAD_IN` нарочно, и это названо, а не
+    # умолчано. Находка владельца — про ЛЕВЫЕ ВЕРТИКАЛИ («границы не бьются
+    # на слайде»), то есть про горизонталь; вертикальный отступ ни одной
+    # вертикали не двигает. А поднять его с прежнего значения до 0,30"
+    # значит отнять у кадра высоту — замерено на этом же круге: сведение
+    # обоих отступов разом дало девять блокирующих `[высота]` на шестнадцати
+    # кадрах при замороженном содержании. Горизонталь сведена, вертикаль
+    # оставлена, обмен назван.
+    vpad: float = 0.12              # внутри клетки СВЕРХУ и СНИЗУ
+    # ОСТРИЁ ВМЕСТО ОТДЕЛЬНОЙ СТРЕЛКИ (круг R5 пробы). Было: прямоугольник,
+    # просвет, отдельная фигура-стрелка, просвет, прямоугольник — три фигуры
+    # на один переход, и порядок внутри фазы утверждала СРЕДНЯЯ из них. Стало:
+    # клетка сама указывает вперёд (`homePlate` первая, `chevron` дальше), и
+    # порядок утверждает тело клетки. Замер, ради которого это делается: в
+    # доставленной деке Лекции 7 таких отдельных стрелок 189 штук из 2552
+    # фигур — каждая тринадцатая фигура колоды существует, чтобы сказать
+    # «дальше направо».
+    #
+    # `point_w` — ГЛУБИНА острия в дюймах. В дюймах, а не долей, нарочно: доля
+    # у этой геометрии считается от КОРОТКОЙ стороны клетки, то есть от её
+    # высоты, а высота набирается текстом — остриё поехало бы вслед за самым
+    # длинным шагом, и соседние фазы разъехались бы по глубине без всякой
+    # причины. Соседние клетки НАХЛЁСТЫВАЮТСЯ ровно на эту глубину: остриё
+    # предыдущей входит в вырез следующей, и шва между ними не остаётся.
+    point_w: float = 0.20
     group_gap: float = 0.32         # просвет между фазами (без стрелки)
     cell_hi: float = 14.5
     cell_lo: float = 12.0           # пол видимого слоя, см. `floor.py`
@@ -78,7 +101,8 @@ class FazyStyle:
     itog_pt: float = 15.0
     itog_ls: float = 1.16
     itog_gap: float = 0.20          # клетки — плашка итога (считая связку)
-    itog_pad: float = 0.16
+    itog_pad: float = PAD_IN  # одно число ядра, см. `theme.PAD_IN`
+    itog_vpad: float = 0.16   # у итоговой полосы — СВЕРХУ и СНИЗУ
     tie_w: float = 0.022
     tie_min: float = 0.10
     max_groups: int = 4
@@ -175,34 +199,62 @@ def cell_w(d, w, st=DEFAULT):
     частями одного конвейера, а не разными по весу вставками."""
     ns = [len(g["steps"]) for g in d["groups"]]
     total_cells = sum(ns)
-    total_gaps = sum(n - 1 for n in ns)       # стрелки ВНУТРИ фаз
-    room = (w - (len(ns) - 1) * st.group_gap
-            - total_gaps * (st.arrow_w + 2 * st.gap))
+    total_joins = sum(n - 1 for n in ns)      # стыки ВНУТРИ фаз
+    # Стык теперь НАХЛЁСТ, а не просвет со стрелкой: он ширину не отнимает,
+    # а ВОЗВРАЩАЕТ. Знак в этой строке и есть вся правка меры — перепутать
+    # его значит получить клетки уже прежних там, где они обязаны стать шире.
+    room = w - (len(ns) - 1) * st.group_gap + total_joins * st.point_w
     return max(0.1, room / max(total_cells, 1))
 
 
 def group_w(n, cw, st=DEFAULT):
-    return n * cw + (n - 1) * (st.arrow_w + 2 * st.gap)
+    return n * cw - (n - 1) * st.point_w
 
 
-def _iw(cw, st):
-    return max(0.3, (cw - 2 * st.pad) * metrics.W_SAFE)
+def _iw(cw, st, first=False):
+    """Ширина ТЕКСТА в клетке: поля плюс остриё — ОДНО у первой клетки фазы,
+    ДВА у остальных.
+
+    Разное число острий у разных клеток — не поблажка первой, а то, как эти
+    фигуры устроены: у `homePlate` остриё только справа, у `chevron` справа
+    остриё и слева вырез, и оба отнимают строку. Мерить всех по худшему
+    случаю было бы проще и соврало бы на целое остриё: замерено на служебном
+    кадре формы — «Ретопология» (первая клетка своей фазы) при одном острие
+    получает 1,19", при двух 0,97", а слову нужно 1,05". То есть разница
+    ровно между «влезает» и предупреждением о разрыве посреди корня.
+
+    `first` — не «номер клетки», а ВИД фигуры: тот же признак, по которому
+    `draw_fazy` выбирает между `homePlate` и `chevron`. Одно место на меру и
+    на рисование — иначе мера опишет не ту фигуру, которую нарисуют."""
+    eat = st.point_w if first else 2 * st.point_w
+    return max(0.3, (cw - 2 * st.pad - eat) * metrics.W_SAFE)
+
+
+def _steps_iw(d, cw, st):
+    """Пары «шаг → ширина его текста» по всему конвейеру, в одном месте.
+
+    Заведена, чтобы кегль (`cell_size`), высота (`cell_h`), сторож
+    (`check_fazy`) и рисование брали ширину шага ОДНИМ способом. Три копии
+    условия «первая ли это клетка фазы» разойдутся на первой же правке
+    глубины острия."""
+    out = []
+    for g in d["groups"]:
+        for si, step in enumerate(g["steps"]):
+            out.append((step, _iw(cw, st, first=(si == 0))))
+    return out
 
 
 def cell_size(d, w, st=DEFAULT):
     """Один кегль на ВСЕ клетки, по той же причине, что у `arhitektura.head_size`."""
     cw = cell_w(d, w, st)
-    iw = _iw(cw, st)
+    pairs = _steps_iw(d, cw, st)
     f = st.cell_hi
     while f > st.cell_lo:
         ok = True
-        for g in d["groups"]:
-            for t in g["steps"]:
-                if metrics.n_lines(t, f, iw, True) > st.cell_rows or \
-                        metrics.text_w(_longest(t, f), f, True) > iw * 72.0:
-                    ok = False
-                    break
-            if not ok:
+        for t, iw in pairs:
+            if metrics.n_lines(t, f, iw, True) > st.cell_rows or \
+                    metrics.text_w(_longest(t, f), f, True) > iw * 72.0:
+                ok = False
                 break
         if ok:
             break
@@ -216,14 +268,12 @@ def _cell_line_h(f, st):
 
 def cell_h(d, w, st=DEFAULT):
     cw = cell_w(d, w, st)
-    iw = _iw(cw, st)
     f = cell_size(d, w, st)
     best = st.cell_min_h
-    for g in d["groups"]:
-        for t in g["steps"]:
-            h = 2 * st.pad + min(st.cell_rows, metrics.n_lines(t, f, iw, True)) \
-                * _cell_line_h(f, st)
-            best = max(best, h)
+    for t, iw in _steps_iw(d, cw, st):
+        h = 2 * st.vpad + min(st.cell_rows, metrics.n_lines(t, f, iw, True)) \
+            * _cell_line_h(f, st)
+        best = max(best, h)
     return best
 
 
@@ -241,7 +291,7 @@ def _itog_h(d, w, st=DEFAULT):
     if not d["itog"]:
         return 0.0
     iw = max(0.3, w - 2 * st.itog_pad)
-    return (st.itog_gap + 2 * st.itog_pad
+    return (st.itog_gap + 2 * st.itog_vpad
             + metrics.est_h(d["itog"], st.itog_pt, iw, st.itog_ls, True))
 
 
@@ -289,20 +339,18 @@ def check_fazy(sid, d, w, st=DEFAULT):
             f"[фазы] {sid}: клетка вышла {cw:.2f}\" (< {st.min_cell_w:.2f}\") "
             "— фаз и шагов в них больше, чем держит эта ширина")
     f = cell_size(d, w, st)
-    iw = _iw(cw, st)
-    for grp in d["groups"]:
-        for t in grp["steps"]:
-            long = _longest(t, f)
-            if long and metrics.text_w(long, f, True) > iw * 72.0:
-                report.warn(
-                    f"[фазы] {sid}: слову «{long}» нужно "
-                    f"{metrics.text_w(long, f, True) / 72.0:.2f}\" при "
-                    f"{f:.1f} пт, а клетка вышла {iw:.2f}\" — слово будет "
-                    "разорвано переносом посреди корня")
-            elif metrics.n_lines(t, f, iw, True) > st.cell_rows:
-                report.warn(
-                    f"[фазы] {sid}: шаг «{t[:40]}…» не влезает и на "
-                    f"{f:.1f} пт — это пол видимого слоя")
+    for t, iw in _steps_iw(d, cw, st):
+        long = _longest(t, f)
+        if long and metrics.text_w(long, f, True) > iw * 72.0:
+            report.warn(
+                f"[фазы] {sid}: слову «{long}» нужно "
+                f"{metrics.text_w(long, f, True) / 72.0:.2f}\" при "
+                f"{f:.1f} пт, а клетка вышла {iw:.2f}\" — слово будет "
+                "разорвано переносом посреди корня")
+        elif metrics.n_lines(t, f, iw, True) > st.cell_rows:
+            report.warn(
+                f"[фазы] {sid}: шаг «{t[:40]}…» не влезает и на "
+                f"{f:.1f} пт — это пол видимого слоя")
     for grp in d["groups"]:
         gw = group_w(len(grp["steps"]), cw, st)
         if metrics.n_lines(grp["head"], st.label_pt, max(0.3, gw), True) \
@@ -323,16 +371,21 @@ def check_fazy(sid, d, w, st=DEFAULT):
 
 
 def _bracket(s, x, y, gw, st):
-    """Скобка фазы: горизонтальная черта и два уса, повёрнутые вниз, к
-    клеткам. Собственный примитив, по тому же договору, что `_line` у
-    `vynoski.py`: `prims.py` фигуры-дуги не держит, а править общий файл
-    этой нити нельзя — параллельно работают другие."""
+    """Скобка фазы — ОДНОЙ фигурой (круг R5 пробы).
+
+    Было три прямоугольника: черта и два уса, положенные внахлёст так,
+    чтобы ВЫГЛЯДЕТЬ скобкой. Прежняя запись объясняла это тем, что
+    «`prims.py` фигуры-дуги не держит, а править общий файл этой нити
+    нельзя» — дуг скобке и не нужно (она из прямых отрезков), а общий файл
+    править уже можно, и свой контур в нём есть. Скобка — одна вещь, и
+    теперь она одна фигура: один контур, одна заливка, и в словаре
+    геометрий колоды она не значится тремя прямоугольниками."""
     th = st.bracket_line_h
-    prims.rect(s, x, y, gw, th, LIGHT, count="скобка")
-    tick_w = th
-    prims.rect(s, x, y, tick_w, st.bracket_tick, LIGHT, count="скобка")
-    prims.rect(s, x + gw - tick_w, y, tick_w, st.bracket_tick, LIGHT,
-               count="скобка")
+    tk = st.bracket_tick
+    prims.freeform(s, [
+        (x, y), (x + gw, y), (x + gw, y + tk), (x + gw - th, y + tk),
+        (x + gw - th, y + th), (x + th, y + th), (x + th, y + tk), (x, y + tk),
+    ], LIGHT, count="скобка")
 
 
 def draw_fazy(s, sid, d, x, y, w, st=DEFAULT, tag=None):
@@ -358,25 +411,39 @@ def draw_fazy(s, sid, d, x, y, w, st=DEFAULT, tag=None):
                        ls=st.label_ls, tag=f"{tag}/фаза{gi + 1}/подпись")
         _bracket(s, cx, y + lh + st.label_gap, gw, st)
         bx = cx
+        # Нахлёст: следующая клетка начинается НЕ за предыдущей, а внутри
+        # неё на глубину острия — вырез принимает остриё, и шва нет.
+        # Рисуются они по порядку слева направо, то есть каждая следующая
+        # ложится ПОВЕРХ хвоста предыдущей; обратный порядок дал бы вырез
+        # поверх острия, то есть белый клин на стыке.
+        adj = st.point_w / max(min(cw, ch), 1e-6)
         for si, step in enumerate(grp["steps"]):
-            if si:
-                prims.arrow(s, bx + st.gap, cell_top + ch / 2 - st.arrow_h / 2,
-                            st.arrow_w, st.arrow_h, LIGHT)
-                bx += st.arrow_w + 2 * st.gap
+            iw = _iw(cw, st, first=(si == 0))
             gold = si in grp["model_in"]
-            prims.ocean_box(s, bx, cell_top, cw, ch,
-                            fill=GOLD if gold else SURFACE,
-                            stroke=LIGHT, stroke_pt=1.5)
+            # Первая клетка фазы — `homePlate`: ровная слева, остриё справа.
+            # Вырез слева у неё означал бы «сюда что-то входит», а в фазу
+            # ничего не входит: фазы разделены зазором, а не стрелкой.
+            kind = MSO_SHAPE.PENTAGON if si == 0 else MSO_SHAPE.CHEVRON
+            prims.preset(s, kind, bx, cell_top, cw, ch,
+                         GOLD if gold else SURFACE,
+                         stroke=LIGHT, stroke_pt=1.5, adj=(adj,),
+                         count="клетка-шеврон")
             if gold:
                 report.GOLD_SEEN.add(sid)
-            iw = _iw(cw, st)
             th = min(st.cell_rows, metrics.n_lines(step, f, iw, True)) \
                 * _cell_line_h(f, st)
-            prims.text_box(s, bx + st.pad, cell_top + (ch - th) / 2, iw, th,
+            # Текст стоит по середине ТЕЛА клетки, а не рамки: у первой
+            # тело кончается перед остриём, у остальных ещё и начинается
+            # после выреза. Выключка по центру рамки посадила бы строку на
+            # остриё — то есть на самое узкое место фигуры.
+            body_x = bx + (0.0 if si == 0 else st.point_w)
+            body_w = cw - st.point_w - (0.0 if si == 0 else st.point_w)
+            prims.text_box(s, body_x + (body_w - iw) / 2,
+                           cell_top + (ch - th) / 2, iw, th,
                            step, size=f, bold=True, color=DEEP,
                            align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
                            ls=st.cell_ls, tag=f"{tag}/фаза{gi + 1}/шаг{si + 1}")
-            bx += cw
+            bx += cw - st.point_w
         free_centers.append((cx + gw / 2, not grp["model_in"]))
         cx += gw + st.group_gap
 

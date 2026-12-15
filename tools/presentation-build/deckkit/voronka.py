@@ -184,6 +184,30 @@ def band_w(i, n, st=DEFAULT):
     return st.funnel_w * (1.0 - (1.0 - st.narrow) * k)
 
 
+def band_edges(i, n, st=DEFAULT):
+    """Ширина ступени СВЕРХУ и СНИЗУ — ступень стала трапецией (круг R5).
+
+    Числа взяты так, чтобы СЕРЕДИНА трапеции совпала с прежней шириной
+    прямоугольника (`band_w`): кромки — полусуммы соседних `band_w`, у
+    крайних — полная ширина воронки сверху и `narrow` снизу. Значит ни одна
+    мера не поехала (высота яруса считается по `band_w`, и он тот же), а
+    фигура перестала быть прямоугольником.
+
+    Почему вообще трапеция. Прежняя запись модуля сама называла причину,
+    по которой её не было: «рисовать позволено только тем, что есть в
+    `prims.py`… трапеции и произвольной фигуры там нет, а заводить их ради
+    одной формы значило бы тронуть общий модуль». Общий модуль тронут, свой
+    контур в нём есть, и причина кончилась. Воронка — ровно та форма, где
+    тело фигуры и есть утверждение: сужение показывает отсев СОБОЙ, а
+    ступенька из прямоугольников показывала его только подписью рядом."""
+    if n < 2:
+        return st.funnel_w, st.funnel_w * st.narrow
+    full, last = st.funnel_w, st.funnel_w * st.narrow
+    wt = full if i == 0 else (band_w(i - 1, n, st) + band_w(i, n, st)) / 2
+    wb = last if i == n - 1 else (band_w(i, n, st) + band_w(i + 1, n, st)) / 2
+    return wt, wb
+
+
 def text_w_of(w, st=DEFAULT):
     return max(1.2, w - st.funnel_w - st.col_gap)
 
@@ -311,9 +335,13 @@ def draw_voronka(s, sid, d, x, y, w, st=DEFAULT, tag=None):
         bw = band_w(i, n, st)
         bx = x + (st.funnel_w - bw) / 2
         hot = (i == key)
-        prims.rect(s, bx, y, bw, bh, GOLD_TINT if hot else SURFACE,
-                   stroke=MID, stroke_pt=st.key_stroke_pt if hot
-                   else st.stroke_pt, count="ступень")
+        wt, wb = band_edges(i, n, st)
+        cxf = x + st.funnel_w / 2
+        prims.freeform(s, [(cxf - wt / 2, y), (cxf + wt / 2, y),
+                           (cxf + wb / 2, y + bh), (cxf - wb / 2, y + bh)],
+                       GOLD_TINT if hot else SURFACE,
+                       stroke=MID, stroke_pt=st.key_stroke_pt if hot
+                       else st.stroke_pt, count="ступень")
         if hot:
             report.GOLD_SEEN.add(sid)
         if t["head"]:

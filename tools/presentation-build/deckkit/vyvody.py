@@ -33,7 +33,7 @@ from dataclasses import dataclass
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
 from . import floor, metrics, prims, report
-from .theme import DEEP, GOLD, LIGHT, MID, SURFACE
+from .theme import DEEP, GOLD, LIGHT, MID, PAD_IN, SURFACE
 
 TOP_KEYS = {"items", "most"}
 ITEM_KEYS = {"head", "text"}
@@ -41,7 +41,16 @@ ITEM_KEYS = {"head", "text"}
 
 @dataclass(frozen=True)
 class VyvodyStyle:
-    pad: float = 0.18
+    pad: float = PAD_IN  # одно число ядра, см. `theme.PAD_IN`
+    # ВЕРТИКАЛЬНЫЙ отступ НЕ сведён к `PAD_IN` нарочно, и это названо, а не
+    # умолчано. Находка владельца — про ЛЕВЫЕ ВЕРТИКАЛИ («границы не бьются
+    # на слайде»), то есть про горизонталь; вертикальный отступ ни одной
+    # вертикали не двигает. А поднять его с прежнего значения до 0,30"
+    # значит отнять у кадра высоту — замерено на этом же круге: сведение
+    # обоих отступов разом дало девять блокирующих `[высота]` на шестнадцати
+    # кадрах при замороженном содержании. Горизонталь сведена, вертикаль
+    # оставлена, обмен назван.
+    vpad: float = 0.18   # внутренний отступ СВЕРХУ и СНИЗУ
     gap: float = 0.16                # между карточками
     num_d: float = 0.56              # поперечник квадрата с цифрой
     num_pt: float = 24.0
@@ -133,7 +142,7 @@ def item_h(item, w, st=DEFAULT):
     if item["text"]:
         body += st.head_gap + metrics.est_h(item["text"], st.text_pt, tw,
                                             st.text_ls)
-    return max(st.card_min_h, max(body, st.num_d) + 2 * st.pad)
+    return max(st.card_min_h, max(body, st.num_d) + 2 * st.vpad)
 
 
 def vyvody_h(d, w, st=DEFAULT):

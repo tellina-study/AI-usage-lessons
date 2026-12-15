@@ -149,8 +149,12 @@ def flow(s, blocks, x, y, w, size, tag, *, accent=MID):
         if kind == "quote":
             prims.rect(s, x, cy, 0.07, bh, GOLD, count="цитата")
         elif kind == "bullet":
-            prims.rect(s, x + 0.10, cy + size / 72.0 * 0.55, 0.11, 0.11,
-                       TEAL, radius=True, radius_adj=0.5, count="буллит")
+            # Буллит — КРУГ, и с круга R5 он круг и в файле: `prims.oval`
+            # вместо прямоугольника со скруглением 0,5. Та же правка, что у
+            # точки таймлайна и кружка выноски, и по той же причине —
+            # словарь геометрий колоды обязан называть то, что на кадре.
+            prims.oval(s, x + 0.10, cy + size / 72.0 * 0.55, 0.11, 0.11,
+                       TEAL, count="буллит")
         runs = runs_md(_blk_text(val) if kind != "quote"
                        else plain(_blk_text(val)),
                        size=size, color=DEEP, accent=accent,

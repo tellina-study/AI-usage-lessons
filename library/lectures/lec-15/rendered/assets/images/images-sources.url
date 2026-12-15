@@ -1,26 +1,329 @@
-# Image source URLs and tier used (Phase 6 acquisition log)
-s01-nobel-2024.jpg | Tier 1 og:image | https://www.nobelprize.org/uploads/2024/10/fig_ke_24_4x3-1024x768.jpg
-s01-galactica.jpeg | Tier 3 press release | https://wp.technologyreview.com/wp-content/uploads/2022/11/spacebears4.jpeg
-s01-stockholm-hall.jpg | Tier 2 Wikimedia | upload.wikimedia.org/wikipedia/commons/.../Konserthuset_fasad_Stora_salen_collage_2017.jpg
-s08-sakana.png | Tier 1 og:image | https://sakana.ai/assets/home/sakana_rect.png
-s13-alphafold3-animation.gif | Tier 2 Wikimedia | upload.wikimedia.org/.../T1044-alphafold3-layey-by-layer.gif
-s13-baker-nobel.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../David_Baker_at_UW_in_2026_03.jpg
-s13-hassabis-nobel.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Demis_Hassabis_2024_Nobel.jpg
-s14-alphafold-ribbon.png | Tier 2 Wikimedia | upload.wikimedia.org/.../AlphaFold_2.png
-s15-boltz-github.png | Tier 1 og:image | opengraph.githubassets.com/.../jwohlwend/boltz
-s18-ecmwf.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Ecmwf.png
-s18-atmospheric-model.png | Tier 2 Wikimedia | upload.wikimedia.org/.../AtmosphericModelSchematic.png
-s19-imo-logo.png | Tier 2 Wikimedia | upload.wikimedia.org/.../IMO_logo.svg
-s21-tess.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../TESS_alone_high_res.jpg
-s21-kepler.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Kepler_Space_Telescope_spacecraft_model_2.png
-s22-allen-institute.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Allen_Institute_for_Brain_Science_Building_01.jpg
-s22-connectome.png | Tier 2 Wikimedia | upload.wikimedia.org/.../White_Matter_Connections_MRI.png
-s22-mouse-brain.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Mouse_brain.jpg
-s22-visual-cortex.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Brodmann_areas_17_18_19.png
-s23-blackholes.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Warped_Space_Time_Black_Holes.webm.jpg
-s23-ligo.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../LLO_Control_Room.jpg
-s24-protein-structure.png | Tier 2 Wikimedia | upload.wikimedia.org/.../Protein-structure.png
-s34-catalysts.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Catalysts.JPG
-s37-yandex.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Yandex_main_office.jpg
-s37-sber.jpg | Tier 2 Wikimedia | upload.wikimedia.org/.../Sbercity_May_2025.jpg
-nobel-medal.png | Tier 2 Wikipedia EN | upload.wikimedia.org/wikipedia/en/.../Nobel_Prize.png
+# Журнал происхождения изображений Лекции 14 (каталог lec-15/rendered/assets/images)
+# Формат строки: имя-файла | Ярус N тип | адрес
+# Ярусы добычи: 1 og:image/снимок страницы первоисточника · 2 Викисклад · 3 пресс-релиз организации
+#               4 кадр видео · 5 архивная копия (Wayback) · 6 поиск изображений
+# У каждого файла, добытого 2026-12-12, рядом лежит одноимённый .url с полной записью.
+# Пометка [СВЕРЕНО 2026-12-12] — адрес проверен прямым обращением в этот день.
+
+## Добыча 2026-12-12 (круг деки Лекции 14)
+
+alab-ustanovka.png | Ярус 1 og:image пресс-материала | https://www.popsci.com/wp-content/uploads/2023/04/28/XBD-202303-048-001-e1682704522722.png
+  # Пресс-фотография A-Lab, Marilyn Sargent / Berkeley Lab, архивный номер LBL XBD-202303-048-001.
+  # Та же фотография в перепечатке пресс-релиза LBL: https://mse.berkeley.edu/wp-content/uploads/2023/04/LBL-lab-1.jpeg
+alab-roboty-manipulyatory.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_(inorganic_chemistry_autonomous_laboratory).webp
+  # Extended Data статьи Nature 624, 86–91 (2023), CC BY 4.0.
+krio-em-mikroskop.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Titan_Krios_University_of_Leeds.jpg
+krio-em-skrining-setok.jpg | Ярус 5 архивная копия (Wayback) | http://web.archive.org/web/20260715101358im_/https://iiif.elifesciences.org/lax/80047%2Felife-80047-fig2-v1.tif/full/1234,/0/default.jpg
+  # Рисунок 2 статьи eLife 2022;11:e80047 (SmartScope), CC BY 4.0. Ярусы 1-4 и 6 по этому предмету дали ноль.
+kristallizatsiya-belka-kaplya.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Lysozyme_Protein_Crystal_in_Hanging-Drop_Crystallization.jpg
+neurips-2025-prinyatye-stati.png | Ярус 1 снимок страницы первоисточника | https://neurips.cc/virtual/2025/papers.html
+  # Рендер живой страницы службой api.microlink.io; та же страница независимо скачана curl, содержимое совпало.
+otozvannaya-statya-figura.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:AI_generated_figure_published_in_a_Frontiers_journal.png
+  # Рисунок 1 отозванной статьи, DOI 10.3389/fcell.2023.1339390; изображение анатомически откровенно — см. .url.
+oblachnaya-laboratoriya.jpg | Ярус 3 сайт организации | https://ai-science-foundry.cmu.edu/about-ai-science-foundry
+  # Файл: .../cmu-ai-science-foundry-files/styles/large_hero_1920x1080/public/images/BioChemInnovationCloudLab 1 (1).png.webp
+rekonstruktsiya-zritelnoy-kory-myshi.jpg | Ярус 1 og:image | https://alleninstitute.org/brain-science/connectomics
+  # Файл: https://cdn.prod.website-files.com/69a0ca6ef8ecfacbc1d10ea2/69db9c2115fa642cf8ff17b0_minnie-black_optimized.jpg
+  # Сама реконструкция MICrONS (объём minnie65), Nature 640 (2025). Заменяет s22-* — там предмет чужой.
+
+bayesovskaya-optimizatsiya-shag.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:GpParBayesAnimationSmall.gif
+  # CC BY-SA 4.0. Кадр 7 (последний) анимации 700×789, срезана верхняя строка заголовка.
+  # Предмет: сам метод — оценка гауссовым процессом по проведённым опытам и выбор следующей точки.
+  # ОГОВОРКА ПРЕДМЕТА: оптимизируемая величина у автора рисунка — параметр обучаемой модели,
+  # а не выход реакции; подпись кадра s26 говорит это прямо, механизм предъявляется как механизм.
+
+## Записи, заведённые 2026-12-12 на файлы, лежавшие без них
+
+alphafold2-tochnost-i-ustroystvo-modeli.png | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/AlphaFold_2.png/960px-AlphaFold_2.png
+  # Прежнее имя s39-alphafold-db.png — лгало о предмете. Рисунок 1 статьи Nature 596, 583–589 (2021).
+  # ВНИМАНИЕ: байт в байт совпадает с s14-alphafold-ribbon.png (sha1 cb977e5b…) — в каталоге лежат две копии одного файла.
+nobel-medal-800.png | происхождение установлено расчётом: локальное увеличение nobel-medal.png в 1,6 раза (500x492 -> 800x787)
+  # Проверено: уменьшение обратно до 500x492 даёт среднее расхождение 1,15 по каналу. Самостоятельного источника нет.
+s13-alphafold3-frame.png | происхождение установлено расчётом: кадр 0 файла s13-alphafold3-animation.gif
+  # Проверено: расхождение с кадром 0 ровно 0,0; размер совпадает (496x360). Самостоятельного источника нет.
+
+razuporyadochennye-belki-ansambl.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:1a5r_SUMO-1_protein.gif
+  # Сетка 2x2 из кадров 0/18/36/54 исходной анимации (10 моделей ЯМР структуры 1a5r), CC BY-SA 4.0.
+  # Способ сведения и рамка обрезки — в одноимённом .url; молекула не перерисована.
+
+## Майская добыча (запись заведена в фазе 6 майского круга)
+
+s01-nobel-2024.jpg | Ярус 1 og:image | https://www.nobelprize.org/uploads/2024/10/fig_ke_24_4x3-1024x768.jpg
+  # [СВЕРКА 2026-12-12 НЕ УДАЛАСЬ] nobelprize.org отдаёт 403 на любой запрос не из браузера. Адрес не опровергнут и не подтверждён.
+s01-galactica.jpeg | Ярус 3 пресс-релиз | https://wp.technologyreview.com/wp-content/uploads/2022/11/spacebears4.jpeg
+  # [СВЕРЕНО 2026-12-12] Адрес жив. ТОЧНЕЕ: файл в каталоге — обрезка 1200x600 того же оригинала (3000x1688),
+  # полный адрес https://wp.technologyreview.com/wp-content/uploads/2022/11/spacebears4.jpeg?w=1200&h=600&crop=1 — расхождение 0,0.
+s01-stockholm-hall.jpg | Ярус 2 Викисклад | upload.wikimedia.org/wikipedia/commons/.../Konserthuset_fasad_Stora_salen_collage_2017.jpg
+s08-sakana.png | Ярус 1 og:image | https://sakana.ai/assets/home/sakana_rect.png
+  # [СВЕРЕНО 2026-12-12] Адрес жив, отдаёт файл байт в байт тот же.
+s13-alphafold3-animation.gif | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/e/ee/T1044-alphafold3-layey-by-layer.gif
+  # [СВЕРЕНО 2026-12-12] Опознан на Викискладе по sha1 — совпадение точное.
+s13-baker-nobel.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../David_Baker_at_UW_in_2026_03.jpg
+s13-hassabis-nobel.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Demis_Hassabis_2024_Nobel.jpg
+s14-alphafold-ribbon.png | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/AlphaFold_2.png/960px-AlphaFold_2.png
+  # [СВЕРЕНО 2026-12-12] Источник подтверждён. РАСХОЖДЕНИЕ: имя файла обещает ленту структуры белка,
+  # а это рисунок 1 целиком (диаграмма точности + три наложения + схема модели). Имя не исправлено — не моя зона.
+s15-boltz-github.png | Ярус 1 og:image | https://opengraph.githubassets.com/1/jwohlwend/boltz
+  # [СВЕРЕНО 2026-12-12] Адрес жив, отдаёт то же изображение; различается только полоса счётчиков (звёзды/форки) — она меняется со временем.
+s18-ecmwf.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Ecmwf.png
+s18-atmospheric-model.png | Ярус 2 Викисклад | upload.wikimedia.org/.../AtmosphericModelSchematic.png
+s19-imo-logo.png | Ярус 2 Викисклад | upload.wikimedia.org/.../IMO_logo.svg
+s21-tess.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../TESS_alone_high_res.jpg
+s21-kepler.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Kepler_Space_Telescope_spacecraft_model_2.png
+s22-allen-institute.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Allen_Institute_for_Brain_Science_Building_01.jpg
+  # ПРЕДМЕТ ЧУЖОЙ: здание института, а не реконструкция коры. Замена — rekonstruktsiya-zritelnoy-kory-myshi.jpg.
+s22-connectome.png | Ярус 2 Викисклад | https://upload.wikimedia.org/wikipedia/commons/.../White_Matter_Connections_Obtained_with_MRI_Tractography.png
+  # [СВЕРЕНО 2026-12-12] ИСПРАВЛЕНО: прежняя запись называла White_Matter_Connections_MRI.png — такого файла на Викискладе НЕТ.
+  # Настоящее имя опознано по sha1. ПРЕДМЕТ ЧУЖОЙ: проводящие пути мозга ЧЕЛОВЕКА по МРТ-трактографии.
+s22-mouse-brain.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Mouse_brain.jpg
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 — совпадение точное. Предмет: мозг мыши целиком, не реконструкция коры.
+s22-visual-cortex.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Brodmann_areas_17_18_19.png
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 — совпадение точное. ПРЕДМЕТ ЧУЖОЙ: поля Бродмана мозга ЧЕЛОВЕКА.
+s23-blackholes.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Warped_Space_Time_Black_Holes.webm.jpg
+s23-ligo.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../LLO_Control_Room.jpg
+s24-protein-structure.png | Ярус 2 Викисклад | upload.wikimedia.org/.../Protein-structure.png
+s34-catalysts.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Catalysts.JPG
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 — совпадение точное.
+s37-yandex.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Yandex_main_office.jpg
+s37-sber.jpg | Ярус 2 Викисклад | upload.wikimedia.org/.../Sbercity_May_2025.jpg
+nobel-medal.png | Ярус 2 Википедия (английская) | https://upload.wikimedia.org/wikipedia/en/e/ed/Nobel_Prize.png
+  # [СВЕРЕНО 2026-12-12] Опознан по sha1 на en.wikipedia — совпадение точное.
+  # ОГОВОРКА: файл лежит в разделе несвободных файлов английской Википедии (добросовестное использование), а не на Викискладе.
+
+## Добыча 2026-12-13 (круг «иллюстрации на дивайдеры», восемь кадров)
+
+probopodgotovka-robot-pipetki.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:BioMek_FX_P200_96_liquid_handling_robot.jpg
+  # [СВЕРЕНО 2026-12-13] Public domain (NIAID, правительство США). Кадр s07.
+  # Предмет: пипетирующая голова P200/96 станции Beckman Coulter BioMek FX над планшетами —
+  # роботизированная пробоподготовка. Это стадия, а не случай раздела; оговорка — в .url.
+
+predskazannaya-struktura-belka.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Human_small_integral_membrane_protein_34_-_AlphaFold_ribbon_structure.png
+  # [СВЕРЕНО 2026-12-13] CC BY-SA 4.0, участник LeahRudy. Кадр s12.
+  # Предмет: лента структуры белка SMIM34, ПОСЧИТАННАЯ AlphaFold (нарисована в NCBI iCN3D).
+  # Белок произвольный — предъявляется вид расчётного результата, не случай раздела.
+
+krivye-bleska-tranzity.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:Kepler37lightcurves.jpg
+  # [СВЕРЕНО 2026-12-13] Кадр s18. Предмет: три кривые блеска Kepler-37, сложенные по фазе —
+  # верхняя панель держит сигнал, невидимый без усреднения, нижняя — очевидный.
+  # ОГОВОРКА ПРАВ: Викисклад отдаёт CC BY-SA 4.0 и «собственная работа», но описание самого
+  # файла отсылает к рисунку 1 статьи Nature 494:452-454 (2013) — пометка спорна. Использование
+  # учебное, первоисточник назван в .url.
+
+mashinnaya-proverka-dokazatelstva.png | Ярус 1 снимок страницы первоисточника | https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/imo-2024-solutions/P1/index.html
+  # [СВЕРЕНО 2026-12-13] Кадр s23. Отрисовка живой страницы службой api.microlink.io;
+  # та же страница независимо скачана curl, текст совпал («theorem imo_2024_p1»).
+  # Обрезка (300,210)-(2110,1300) исходной отрисовки 2560x1800, ничего не дорисовано.
+  # Предмет ТОТ САМЫЙ: доказательство задачи ММО-2024 на языке Lean, построенное AlphaProof
+  # и проверенное машиной — машинный судья первого разбора раздела.
+  # Права издателя (Google DeepMind), несвободно, использование учебное.
+
+konveyer-agentov-shema.png | Ярус 1 файл со страницы первоисточника | https://sakana.ai/assets/ai-scientist/schematic_2.png
+  # [СВЕРЕНО 2026-12-13] Страница: https://sakana.ai/ai-scientist/ . Кадр s34.
+  # Предмет ТОТ САМЫЙ: авторская схема конвейера «The AI Scientist» (Lu C. и др.,
+  # Nature 651:914-919, 2026) — замысел, опыт, рукопись, имитатор рецензента, цикл.
+  # Подписи внутри схемы английские: чужой артефакт не перерисовывается.
+  # Права издателя (Sakana AI), несвободно, использование учебное.
+
+publikatsionny-konveyer-neurips.png | Ярус 1 снимок страницы первоисточника | https://neurips.cc/virtual/2025/papers.html
+  # Кадр s39. Происхождение установлено по месту: обрезка (60,110)-(2500,1500) файла
+  # neurips-2025-prinyatye-stati.png из этого же каталога (его запись — выше, добыча 2026-12-12).
+  # Срезаны чёрная полоса меню сверху и плашка о печеньях снизу; ничего не дорисовано.
+  # Предмет: стена принятых работ конференции и строка счёта «showing 400 of 5858 papers» —
+  # выход публикационного конвейера в масштабе, который раздел и считает.
+
+vesy-dve-chashi.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:DFC_5875_Antique_two-pan_balance_scale_with_metal_bowls_and_a_worn_brass_base_labeled_W_T_Avery_and_To_Weigh_28_lb.jpg
+  # [СВЕРЕНО 2026-12-13] CC BY-SA 4.0, PattayaPatrol (Flickr). Кадр s47.
+  # Предмет: двухчашечные рычажные весы W. & T. Avery. Это предмет НАЗВАННОГО В НАРЯДЕ класса
+  # («шкала · сопоставление режимов»), а не случай раздела — сказано прямо, не замолчано.
+
+alab-roboty-manipulyatory.png | (повторное использование, запись о добыче — выше, 2026-12-12)
+  # Поставлен 2026-12-13 на кадр s28, дивайдер «Автономная лаборатория». Файл лежал без кадра.
+  # Предмет ТОТ САМЫЙ: роботизированные установки переноса образцов A-Lab — той самой
+  # установки, о которой весь раздел. Кадр s30 держит другой её ракурс (alab-ustanovka.png).
+
+## Добыча 2026-12-13 (круг «кадры достижения в начало раздела», семь кадров)
+
+biobank-snimki-mozga-tri-polozheniya.jpg | Ярус 1 снимок первоисточника | https://ars.els-cdn.com/content/image/1-s2.0-S1053811917308613-gr4.jpg
+  # Кадр s07a. Статья: Alfaro-Almagro F. и др., NeuroImage 166:400-424 (2018), CC BY 4.0 —
+  # та самая, откуда число «ручной просмотр 100% -> 16%». Взят ВЕРХНИЙ РЯД рисунка 4.
+  # ОГОВОРКА ПРЕДМЕТА: рисунок про геометрическое искажение, не про отбраковку; снимки
+  # подлинно из этого конвейера, классификатора годности на них нет — подпись кадра
+  # говорит ровно это. Рисунка про сам контроль годности в статье нет (просмотрены все 18).
+
+tess-pervy-snimok-polosa-neba.jpg | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:TESS_First_light.jpg
+  # Кадр s18a. NASA/MIT/TESS, общественное достояние. Уменьшенная копия 1920x1440 оригинала
+  # 12000x9000, без обрезки. Предмет: полоса южного неба за один получасовой заход всеми
+  # четырьмя камерами — тот поток, который на кадре просеивают за часы.
+
+alab-pechi-i-manipulyator.png | Ярус 2 Викисклад | https://commons.wikimedia.org/wiki/File:A-Lab_hardware_setup_(inorganic_chemistry_autonomous_laboratory).webp
+  # Кадр s28a. CC BY 4.0, Extended Data статьи Nature 624:86-91 (2023). Вырезана панель
+  # «b) Heating» без буквенной метки, английский перечень узлов отрезан. Третий ракурс
+  # установки: первые два заняты дивайдером s28 и кадром s30.
+  # НЕ взят рисунок «Outcomes from targeted syntheses…»: на нём 41 столбец из 58, то есть
+  # счёт ДО авторской правки.
+
+statcheck-veb-instrument.png | Ярус 1 снимок страницы первоисточника | https://michelenuijten.shinyapps.io/statcheck-web/
+  # Кадр s39a. Отрисовка живой страницы службой api.microlink.io, обрезана содержательная
+  # часть. Предмет: сам инструмент пересчёта — тот, которым получена пара 9,2% -> 4,0%
+  # (Nuijten M. B., Wicherts J. M., AMPPS 7:1, 2024).
+  # Адрес statcheck.io на день добычи отдаёт 404 — живёт именно эта страница.
+  # Рисунка из статьи AMPPS добыть не удалось: sagepub отдаёт 403, в PMC статьи нет.
+
+mashinno-porozhdyonnaya-statya-abstrakt.png | Ярус 3 страница организации-разработчика | https://sakana.ai/assets/ai-scientist-first-publication/paper_abstract.png
+  # Кадр s34a. Страница: https://sakana.ai/ai-scientist-first-publication/ .
+  # Предмет: первая страница статьи, которую конвейер породил сам и которая прошла
+  # рецензирование семинара ICLR 2025 — шапка, заголовок, «Anonymous authors», аннотация
+  # с ОТРИЦАТЕЛЬНЫМ результатом. Низ страницы отрезан.
+  # Схема конвейера (konveyer-agentov-shema.png) занята дивайдером s34 — здесь другой предмет.
+  # Права издателя (Sakana AI), несвободно, использование учебное.
+
+### Кадр s23a остался без изображения — названо, а не замолчано
+Текст доказательства на языке Lean был добыт (Викисклад, Apache 2.0,
+File:GrhLean_DirichletLNonvanishingRightOfHalf.png) и СНЯТ: дивайдер s23 уже несёт
+доказательство на том же языке и по самому предмету раздела (задача ММО-2024, AlphaProof).
+Два снимка кода подряд — повтор, и второй из них слабее первого. Файл из каталога удалён,
+чтобы не лежал без кадра. На s23a вместо снимка стоит схема (разрешено нарядом).
+Испробовано по этому предмету: ярус 1 — эмблема lean-lang.org (фирменный знак, на кадры
+этой деки не ставится по решению про s25); ярус 1 — отрисовка live.lean-lang.org (пустое
+поле ввода и всплывающая подсказка, предмета нет); ярус 2 — Викисклад (единственный годный
+файл и есть тот, что снят; снимок Coq — другое изделие).
+
+### Три дип-дайва раздела «Формальная верификация» остались без изображений — названо, а не замолчано
+
+Круг 2026-12-13, кадры s25a · s25b · s26c («как это устроено внутри»). Ни один снимок не
+поставлен, и на каждый кадр причина своя.
+
+s25a (круг «предложено — принято или отвергнуто») — ярус 2 Викисклад дал ровно тот же файл,
+который уже снят с s23a: текст доказательства на формальном языке. Дивайдер s23 несёт такой
+снимок и по самому предмету раздела; третий подряд был бы повтором повтора. Предмет самого
+кадра — круг внутри поиска, у него подлинного снимка не бывает вовсе. Стоит схема.
+
+s25b (устройство байесовской оптимизации) — добывать не стали, и это решение, а не пропуск:
+кадр разбора s26 стоит СРАЗУ ЗА этим и уже несёт снимок шага того же метода
+(bayesovskaya-optimizatsiya-shag.png, Викисклад). Второй рисунок того же метода в соседнем
+кадре — повтор по определению, и он отнял бы у первого новизну за один кадр до его выхода.
+
+s26c (что модель нашла в решётке) — шесть ярусов пройдены. Годным оказался один файл:
+Викисклад, File:Lattice-reduction.svg | Ярус 2 Викисклад |
+https://commons.wikimedia.org/wiki/File:Lattice-reduction.svg
+  # Общественное достояние; отрисовка 1280 пикселей службой самого Викисклада проверена
+  # прямым обращением 2026-12-13. Сетка точек, длинная исходная пара стрелок, короткая
+  # приведённая — предмет рисунка ОБЩИЙ (приведение решётки), а не этот случай.
+  # СНЯТ по трём причинам сразу: подписи латинские и со значками нижнего яруса (видимый
+  # слой деки их не несёт); стрелки красные, цвет вне палитры деки; перекраска с
+  # переподписыванием превратила бы добытый файл в нарисованную карточку — ровно то,
+  # чего запрет моканья и держит. Файл в каталог не клался.
+  # Второй найденный, File:Svp09.png (Викисклад, CC BY-SA 4.0, 274×222) — тот же предмет
+  # и прямо «кратчайший вектор», но 274 пикселя по ширине на коробку снимка дают мыло, и
+  # кратчайший вектор помечен на нём голубым квадратом, то есть точкой, а не стрелкой —
+  # объяснению на кадре он противоречит. Снят.
+  # Ярус 1 (страница отчёта Anthropic) — предмета не несёт; ярус 1 (страница круга NIST) —
+  # мелкий текст таблицы вместо иллюстрации, та же развязка, что у s26a; ярусы 3, 4, 5, 6
+  # по предмету «решётка HAWK» дали ноль.
+Соседи s26a и s26b приняли ту же развязку и по той же причине: подлинного снимка у случая
+нет, предмет его — математика решётки.
+
+### Кадр s16a остался без изображения — названо, а не замолчано
+Снимок по предмету БЫЛ добыт и снят по чтению глазами, а не «не нашёлся». Ярус 1:
+страница первоисточника (ecmwf.int/en/about/media-centre/aifs-blog/2026/farewell-external-ai-models,
+прочитана curl 13.12.2026, 56 121 байт) несёт три авторских рисунка; по предмету
+подходил первый — «Impact of using initial conditions from IFS Cycle 50r1»,
+/sites/default/files/styles/wide/public/2026-05/AIFS-blog-ml-models-fig1-combined-690px.png,
+PNG 690x473, скачан и просмотрен. СНЯТ: четыре поля, шесть кривых, подписи осей
+«RMSE difference» / «Lead time» / «Z500» / «T850» — при 690 точках ширины с пятого
+ряда не читается ни одна. И по существу: кадр утверждает, ОТКУДА берётся обучающий
+корпус, а кривые ошибки показывают следствие и не показывают корня. На s16a вместо
+снимка стоит схема, причина записана комментарием в шапке кадра.
+
+### Кадр s36a остался без изображения — названо, а не замолчано
+Здесь снимок не искали заново, и это тоже решение: оба годных артефакта этой
+организации в деке уже стоят. Авторская схема конвейера (konveyer-agentov-shema.png)
+занята дивайдером s34, первая страница порождённой статьи
+(mashinno-porozhdyonnaya-statya-abstrakt.png) — кадром s34a. Третий артефакт подряд
+был бы повтором, причём слабейшим из трёх: схема показывает ровно те четыре ступени,
+которые s36 уже пересказал по-русски своим рядом. На s36a стоит схема цепочки
+рассуждения, причина записана комментарием в шапке кадра.
+
+## Не добыто
+
+(пусто)
+круг 2026-12-12: все семь предметов добыты.
+круг 2026-12-13 («иллюстрации на дивайдеры»): все восемь предметов добыты,
+  ни один дивайдер не остался без изображения, стилизованных карточек не рисовалось.
+
+tess-vklad-odinnadtsati-priznakov.png | Ярус 1 рисунок из тела первоисточника | https://arxiv.org/pdf/2512.00967v1
+  # Кадр s20b. Страница: https://arxiv.org/abs/2512.00967 .
+  # Figure 5 со страницы 18, вырезана из PDF при 300 т/д. Предмет: одиннадцать
+  # табличных признаков, на которых работает случайный лес, с их вкладом; главный —
+  # радиус планеты (≈0,26). Паспорт файла — tess-vklad-odinnadtsati-priznakov.url.
+  # Права авторов препринта, несвободно, использование учебное.
+
+## Круг 2026-12-13, вторая волна: «мало иллюстраций» — четыре кадра, три добыты
+
+Наряд: разорвать единственную в деке четвёрку текстовых кадров подряд
+(s40 · s41 · s42 · s43, раздел «Публикационный конвейер») и закрыть несущие разборы
+без снимка и без схемы. Кадры s26a и s26b наряд вывел из работы прямо: их форма принята.
+
+olimpiada-2024-ball-sredi-uchastnikov.png | Ярус 1 рисунок из тела первоисточника | https://www.nature.com/articles/s41586-025-09833-y
+  # Кадр s25. Hubert T. и др., Nature 651:607–613 (2026), рисунок 5 «Combined AI system
+  # performance at the IMO 2024». Лицензия CC BY 4.0 — проверена по реестру Crossref
+  # (api.crossref.org/works/10.1038/s41586-025-09833-y), а не по словам страницы издателя.
+  # Файл: media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-025-09833-y/
+  #   MediaObjects/41586_2025_9833_Fig5_HTML.png — взят целиком, не правлен.
+  # Предмет: все участники олимпиады 2024 по возрастанию баллов, полосами наград, и черта
+  # «28 points» внутри серебра вплотную к золоту. Паспорт — olimpiada-2024-ball-sredi-uchastnikov.url.
+
+povtornye-effekty-protiv-ishodnykh.jpg | Ярус 1 рисунок из тела первоисточника | https://elifesciences.org/articles/71601
+  # Кадр s41. Errington T. M. и др., eLife 10:e71601 (2021), рисунок 2 «Replication effect
+  # sizes compared with original effect sizes», CC BY 4.0. Адрес файла получен из открытого
+  # описания статьи (api.elifesciences.org/articles/71601); взята левая панель A, граница
+  # панелей найдена замером белой колонки (1177–1209 из 2400), не на глаз.
+  # Предмет: облако «исходный эффект против повторного» под линией совпадения — то самое,
+  # что плашка кадра называет числом «на 85% меньше». Паспорт — povtornye-effekty-protiv-ishodnykh.url.
+
+spisok-ssylok-s-pustyshkami.png | Ярус 1 снимок предмета разбора | https://arxiv.org/abs/2512.10046
+  # Кадр s42. Страница 12 версии v1 работы «SimWorld-Robotics», отрисовка прямоугольника
+  # (100,365)-(512,676) — границы по замеренным рамкам строк, записи [19]–[26] целиком,
+  # ни одной обрубленной. Ссылки [25] и [26] напечатаны как «Firstname Lastname and Others…
+  # URL or arXiv ID to be updated» и прошли трёх-пятерых рецензентов в принятую работу.
+  # Цепочка доказательства, что это та самая статья: кадр ссылается на разбор Ansari S.
+  # (arXiv 2602.05930) → его ссылка [1] ведёт на открытый отчёт gptzero.me/news/neurips/ →
+  # в таблице отчёта эта работа названа столбцом «Published Paper», а дословная запись
+  # про Drivlme — столбцом «Example of Verified Hallucination» → строка найдена в v1
+  # посимвольно. В v2 и v3 обе записи заменены настоящими работами; проверено чтением
+  # всех трёх версий. Паспорт — spisok-ssylok-s-pustyshkami.url.
+
+### Кадр s20a остался без изображения — шесть ярусов пройдены, а не пропущены
+Предмет кадра — СОПОСТАВЛЕНИЕ двух показателей: нейросеть 0,988 против дерева Robovetter
+0,974 по одному и 0,960 против 0,974 по другому. Подлинного изображения у этого
+сопоставления не существует, и это установлено, а не предположено.
+  # Ярус 1 (первоисточник, Shallue C. J., Vanderburg A., AJ 155:94 (2018), прочитан
+  #   целиком как PDF: arxiv.org/pdf/1712.05044, 23 страницы). Все четыре числа стоят
+  #   ОДНОЙ ФРАЗОЙ ПРОЗЫ в разделе 5.5.1 на странице 12 — рисунка у этого сравнения в
+  #   работе нет. Просмотрены все рисунки: рис. 6 — точность против полноты для трёх
+  #   устройств сети (сравниваются устройства сети между собой, дерева там нет);
+  #   рис. 7 — схема слоёв сети; рис. 8 — что сеть разглядывает в кривой; рис. 9 —
+  #   двумерная укладка кривых блеска; табл. 1 и 2 — те же показатели по устройствам
+  #   сети, опять без дерева. Ни один не несёт предмета кадра.
+  # Ярус 2 (Викисклад). Четыре запроса по разделу файлов: «Robovetter» — одно попадание,
+  #   PIA23690, рисунок художника с планетой; «Kepler Object of Interest vetting» — 53
+  #   попадания, все до единого посторонние оцифрованные книги; «Kepler threshold crossing
+  #   event» — 12, то же; «exoplanet vetting neural network» — одно, 17-098-Kepler-90,
+  #   рисунок художника с планетной системой. Рисунок художника снимком случая не является,
+  #   и предмет его — ОТКРЫТИЕ, а не сравнение показателей.
+  # Ярус 3 (страница разработчика). Объявление этой же работы в блоге Google Research,
+  #   research.google/blog/open-sourcing-the-hunt-for-exoplanets/, прочитано curl, шесть
+  #   изображений; по предмету ближайшие два скачаны и просмотрены глазами: FPs.png
+  #   (640x448, две кривые блеска — ложные срабатывания) и image4.png (640x426, схема
+  #   свёрточной сети). Кривые блеска в деке уже стоят дважды (дивайдер s18 и кадр s20),
+  #   схема сети — не предмет кадра. Страница NASA по тому же объявлению отдала 404.
+  # Ярус 4 (кадр видео). Запись брифинга NASA 14.12.2017 показывает пресс-конференцию —
+  #   людей за столом. Это не предмет кадра ни в каком приближении.
+  # Ярус 5 (архивная копия). Восстанавливает ровно те же страницы ярусов 1 и 3, то есть
+  #   ровно те же изображения; нового предмета дать не может по устройству.
+  # Ярус 6 (поиск изображений). По этому предмету выдаёт тот же рисунок художника с
+  #   системой Kepler-90, что и ярус 2, — и с теми же правами неизвестного происхождения.
+Развязка: настоящая фотография НЕ ТОГО предмета — такой же отказ, как нарисованная
+карточка. Снимок не поставлен. Раздел «Анализ данных» признак держит и без него:
+из восьми его кадров шесть несут снимок — s18, s18a, s20, s20b, s21, s22, — и самая
+длинная цепочка кадров без снимка и без схемы в разделе равна одному кадру.

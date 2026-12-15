@@ -213,13 +213,7 @@ library/lectures/lec-NN/
 
 ## 3.7 Self-reported метрики — critic re-verify (ENFORCED)
 
-**Источник:** рефлексия Лекции 5 (#100), issue #111.
-
-Producer-агенты (book-editor / presentation-designer / speech-writer) часто прилагают self-проверку метрики (WPM, strict-in %, word-count, pacing-sum, coverage-count) со скриптом. **Self-report НЕ является gate-сигналом.**
-
-- Якорь: speech-writer Phase 9 Л5 заявил «все ≤95 WPM, PROVEN PASS» — фактически s28=100.3 (non-greedy баг скрипта producer'а); methodology-critic Phase 10 поймал → REVISE.
-- Producer в отчёте помечает self-reported метрику как **«требует critic-ре-верификации»**, НЕ «PROVEN / zero-tolerance соблюдён».
-- Если метрика погнала **REVISE** и revision-agent заявил fix → авторитетная ре-верификация = **focused re-spawn профильного critic'а** (узкий scope, методика Phase N), НЕ ad-hoc orchestrator-grep (тоже ненадёжен — Л5 Phase 11.5 orchestrator-WPM-скрипт дал s32=794). Механика — `.claude/skills/pre-user-gate/SKILL.md` Step 0.
+**Вынесено в [`storozha-i-zamery.md`](storozha-i-zamery.md) §6** (лимит в 600 строк): почему self-report producer-агента не является gate-сигналом, якорь Л5 по WPM и механика авторитетной ре-верификации.
 
 ---
 
@@ -388,28 +382,13 @@ Explicit checklist (расширяет existing Pre-USER-GATE Walkthrough Rule �
 - L1–L3: 8-12k acceptable; ≥30k если owner explicit instruction.
 - **Multi-part split mandatory при >600 строк per file** (CLAUDE.md «Document Size Limit»): `chapter.md` + `chapter-part2.md` + `chapter-part3.md`, cross-link через TOC.
 
-**Чем считать — одной программой, а не глазами и не своим скриптом:**
-[`count_chapter_words.py`](count_chapter_words.py).
+**Сторожа и замеры — пять программ — вынесены в [`storozha-i-zamery.md`](storozha-i-zamery.md)** (лимит в 600 строк; раздел вырос в круге #382 сразу на четыре программы и он единственный здесь, который читают выборочно, а не подряд — шов задан владельцем процесса 2026-12-12). По каждой там: что делает · зачем, с замером, который её купил · запуск · коды возврата · число случаев самотеста · **чего принципиально не ловит**.
 
-```bash
-python3 tools/lecture-production/count_chapter_words.py --selftest           # прежде чем верить числу
-python3 tools/lecture-production/count_chapter_words.py library/lectures/lec-NN --parts
-```
-
-**Что НЕ засчитывается в 30k:** frontmatter YAML, heading-only sections, TOC, Источники /
-bibliography, глоссарий, карта главы, changelog, пометки `[FACT-CHECK]`/`[VERIFY-DAY-OF]`
-(это долг, не содержание). **Засчитываются** блоки самопроверки, развёрнутые ответы Q&A и
-таблицы — это содержание главы по правилу курса. Точный метод — в docstring программы; он
-задан **кодом**, и спорить с ним надо прогоном, а не прочтением.
-
-**Число главы во фронтматтере обязано ссылаться на путь программы**, которой оно получено.
-Причина записана классом в [`notes/decisions.md`](../../notes/decisions.md), запись
-2026-10-14: метод счёта, записанный словами, дал по одной и той же главе четыре числа
-(74 278 · 76 690 · 78 247 · 84 562) и расхождение 12% при объявленном разбросе ±2,5%.
-Ловушка, из-за которой это произошло, **была описана в том блоке прозой** — и следующая
-реализация попала в неё ровно теми же файлами. Поэтому: один счётчик, самотест, путь в
-артефакте. **Читать разбивку `--parts`, а не только итог:** файл, отдавший ноль, в сумме
-выглядит правдоподобно и проходит любую проверку «больше тридцати тысяч».
+- [`count_chapter_words.py`](storozha-i-zamery.md#1-count_chapter_wordspy) — объём главы, читать разбивку `--parts`, а не только итог; там же метод счёта («что НЕ засчитывается в 30k») и правило «число во фронтматтере ссылается на путь программы».
+- [`schyot_strict_in.py`](storozha-i-zamery.md#2-schyot_strict_inpy) — доля strict-in ≥30% по поимённому манифесту полных блоков, с запасом по каждой части в словах.
+- [`sverka_chisla_v_istochnike.py`](storozha-i-zamery.md#3-sverka_chisla_v_istochnikepy) — где в источнике стоит число; вердикт TRAP запрещает выносить «источник этого не говорит».
+- [`sverka_zamka_terminov.py`](storozha-i-zamery.md#4-sverka_zamka_terminovpy) — глава против замка терминов, без крика на правильно написанный канон.
+- [`sverka_frontmattera.py`](storozha-i-zamery.md#5-sverka_frontmatterapy) — фронтматтер главы против фактического состояния её файлов.
 
 **Старый red-flag «>15k» НЕ применять для L4+** — обновлено 2026-05-21 (issue #128).
 

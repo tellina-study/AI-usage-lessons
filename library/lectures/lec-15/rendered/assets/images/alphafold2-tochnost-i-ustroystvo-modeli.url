@@ -1,0 +1,10 @@
+file: alphafold2-tochnost-i-ustroystvo-modeli.png (960x615)
+прежнее имя: s39-alphafold-db.png — имя лгало о предмете: это не снимок базы предсказаний
+tier: Ярус 2 — Викисклад (Wikimedia Commons)
+url: https://commons.wikimedia.org/wiki/File:AlphaFold_2.png
+файл: https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/AlphaFold_2.png/960px-AlphaFold_2.png (уменьшенная копия оригинала 2157x1382)
+первоисточник: Jumper J. и др. «Highly accurate protein structure prediction with AlphaFold», Nature 596, 583–589 (2021), https://www.nature.com/articles/s41586-021-03819-2 — рисунок 1
+лицензия: CC BY 4.0
+дата добычи оригинала: май 2026 (запись заведена задним числом 2026-12-12)
+как установлено: подпись файла на Викискладе дословно совпадает с подписью к рисунку 1 статьи («The performance of AlphaFold on the CASP14 dataset… relative to the top-15 entries»); размер 960x615 — ровно уменьшенная копия оригинала 2157x1382 при том же соотношении сторон
+что на изображении: рисунок 1 статьи об AlphaFold 2, четыре части — (a) столбчатая диаграмма точности AlphaFold против пятнадцати сильнейших заявок конкурса CASP14 (подписи оси: AlphaFold, G427, G009, G473…); (b, c, d) три наложения предсказанной структуры (синим) на экспериментальную (зелёным) с числами r.m.s.d. и TM-score; (e) схема устройства модели — поиск по базам, MSA, Evoformer (48 блоков), структурный модуль (8 блоков), трёхкратная рециркуляция.

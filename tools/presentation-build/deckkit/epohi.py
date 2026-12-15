@@ -46,7 +46,7 @@ from dataclasses import dataclass
 from pptx.enum.text import PP_ALIGN
 
 from . import floor, metrics, prims, report
-from .theme import DEEP, GOLD, LIGHT, MID, SURFACE, TEAL
+from .theme import DEEP, GOLD, LIGHT, MID, PAD_IN, SURFACE, TEAL
 
 TOP_KEYS = {"left", "right", "obshchiy_vyvod"}
 CARD_KEYS = {"head", "steps", "vyvod"}
@@ -55,7 +55,20 @@ STEP_KEYS = {"label", "text"}
 
 @dataclass(frozen=True)
 class EpohiStyle:
-    pad: float = 0.18
+    pad: float = PAD_IN  # одно число ядра, см. `theme.PAD_IN`
+    # ВЕРТИКАЛЬНЫЙ отступ НЕ сведён к `PAD_IN` нарочно, и это названо, а не
+    # умолчано. Находка владельца — про ЛЕВЫЕ ВЕРТИКАЛИ («границы не бьются
+    # на слайде»), то есть про горизонталь; вертикальный отступ ни одной
+    # вертикали не двигает. А поднять его с прежнего значения до 0,30"
+    # значит отнять у кадра высоту — замерено на этом же круге: сведение
+    # обоих отступов разом дало девять блокирующих `[высота]` на шестнадцати
+    # кадрах при замороженном содержании. Горизонталь сведена, вертикаль
+    # оставлена, обмен назван.
+    vpad: float = 0.14   # внутренний отступ СВЕРХУ и СНИЗУ: уменьшен с
+                         # 0,18" тем же обменом, что `columns.TOP_PAD`, —
+                         # горизонталь взяла 0,12" на карточку, вертикаль
+                         # вернула их же. Замер кадра r104: без обмена
+                         # карточки эпох переезжают подвал на 0,09"
     gap: float = 0.26                  # просвет между карточками
     head_pt: float = 16.0
     head_ls: float = 1.08
@@ -74,7 +87,8 @@ class EpohiStyle:
     obshchiy_pt: float = 15.0          # пол видимого слоя
     obshchiy_ls: float = 1.16
     obshchiy_gap: float = 0.20         # карточки — общий вывод
-    obshchiy_pad: float = 0.16
+    obshchiy_pad: float = PAD_IN  # одно число ядра, см. `theme.PAD_IN`
+    obshchiy_vpad: float = 0.13   # у общего вывода — СВЕРХУ и СНИЗУ
     min_card_w: float = 3.00
     min_step_w: float = 0.60
     max_steps: int = 5
@@ -206,7 +220,7 @@ def _vyvod_h(card, inner_w, st):
 
 def card_h(card, cw, st=DEFAULT):
     inner_w = max(0.3, cw - 2 * st.pad)
-    h = 2 * st.pad
+    h = 2 * st.vpad
     h += metrics.est_h(card["head"], st.head_pt, inner_w, st.head_ls, True)
     h += st.head_gap
     h += _body_h(card, inner_w, st)
@@ -219,7 +233,7 @@ def _obshchiy_h(d, w, st=DEFAULT):
     if not d["obshchiy_vyvod"]:
         return 0.0
     iw = max(0.3, w - 2 * st.obshchiy_pad)
-    return (2 * st.obshchiy_pad
+    return (2 * st.obshchiy_vpad
             + metrics.est_h(d["obshchiy_vyvod"], st.obshchiy_pt, iw,
                             st.obshchiy_ls, True))
 
@@ -315,7 +329,7 @@ def _draw_card(s, sid, card, x, y, cw, ch, stroke, st, tag):
                     stroke_pt=1.5)
     inner_w = max(0.3, cw - 2 * st.pad)
     cx = x + st.pad
-    cy = y + st.pad
+    cy = y + st.vpad
     floor.pt(st.head_pt, tag, "заголовок эпохи")
     hh = metrics.est_h(card["head"], st.head_pt, inner_w, st.head_ls, True)
     prims.text_box(s, cx, cy, inner_w, hh, card["head"], size=st.head_pt,

@@ -1,0 +1,61 @@
+{
+  "release_id": "proba_vypuska_07",
+  "genre": "podcast",
+  "_комментарий": "ПРОБНАЯ партитура рендерера (Замер 7, issue #383). Не текст семинара и не выпуск владельца: её единственное назначение в том, чтобы рендерер прогнался на ней до конца и дал приёмочные числа, включая те поля, которых нет в настоящих партитурах соседнего каталога — overlap_prev_sec, podvodka и znak_glavy. Знак главы для подкаста неуместен по смыслу и стоит здесь только чтобы шестой ключ оформления был проверен настоящим прогоном, а не на словах.",
+  "oformlenie": {
+    "zastavka":   "oformlenie/prepared/podkast-zastavka.opus",
+    "podvodka":   "oformlenie/prepared/podkast-podvodka.opus",
+    "podlozhka":  "oformlenie/prepared/podkast-podlozhka.opus",
+    "otbivka":    "oformlenie/prepared/podkast-otbivka.opus",
+    "znak_glavy": "oformlenie/prepared/audiokniga-znak-glavy.opus",
+    "kontsovka":  "oformlenie/prepared/podkast-kontsovka.opus"
+  },
+  "mix": {
+    "target_lufs": -16.0,
+    "bg_below_speech_db": 20.0,
+    "duck_db": 8.0,
+    "duck_attack_ms": 20,
+    "duck_release_ms": 300,
+    "crossfade_sec": 1.5
+  },
+  "scenes": [
+    {
+      "scene_id": "proba_scene_a",
+      "timeline": [
+        {"type": "speech", "character": "vedushchiy", "voice_engine": "silero",
+         "voice_preset": "eugene", "emotion": null,
+         "speed": 0.95, "pitch_semitones": 0.0,
+         "text": "Выпуск седьмой. Говорим о том, где звук выпуска собирают машиной.",
+         "phonetic_text": "В+ыпуск седьм+ой. Говор+им о том, где звук в+ыпуска собир+ают маш+иной.",
+         "gain_db": 0.0, "pan": -0.15, "reverb_send": 0.0,
+         "breath_before": null, "pause_after": 1.6},
+        {"type": "speech", "character": "gostya", "voice_engine": "silero",
+         "voice_preset": "baya", "emotion": "whisper",
+         "speed": 1.05, "pitch_semitones": -1.0,
+         "text": "А кто решает, что считается голосом?",
+         "phonetic_text": "А кто реш+ает, что счит+ается г+олосом?",
+         "gain_db": -1.0, "pan": 0.15, "reverb_send": 0.2,
+         "breath_before": "auto", "pause_after": 1.8}
+      ]
+    },
+    {
+      "scene_id": "proba_scene_b",
+      "timeline": [
+        {"type": "speech", "character": "vedushchiy", "voice_engine": "silero",
+         "voice_preset": "eugene", "emotion": null,
+         "speed": 1.0, "pitch_semitones": 0.0,
+         "text": "Ответ короткий: решает тот, кто подписывает выпуск своим именем.",
+         "phonetic_text": "Отв+ет кор+откий: реш+ает тот, кто подп+исывает в+ыпуск сво+им +именем.",
+         "gain_db": 0.0, "pan": 0.0, "reverb_send": 0.0,
+         "breath_before": null, "pause_after": 1.5},
+        {"type": "speech", "character": "gostya", "voice_engine": "silero",
+         "voice_preset": "baya", "emotion": "перебивание на полуслове",
+         "speed": 1.08, "pitch_semitones": 0.0,
+         "text": "Подписывает — и отвечает.",
+         "phonetic_text": "Подп+исывает — и отвеч+ает.",
+         "gain_db": 0.0, "pan": 0.2, "reverb_send": 0.0,
+         "breath_before": null, "overlap_prev_sec": 0.45, "pause_after": 1.8}
+      ]
+    }
+  ]
+}

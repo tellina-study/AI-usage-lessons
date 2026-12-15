@@ -1,0 +1,16 @@
+{
+  "scene_id": "scene_01",
+  "environment": {
+    "music":    {"prompt": "dark ambient cello, slow, mysterious, low volume", "loop": true, "fade_in": 2.0},
+    "ambience": {"prompt": "heavy rain on window, distant thunder", "loop": true}
+  },
+  "timeline": [
+    {"type": "sfx", "prompt": "old wooden door creaking open slowly", "offset_sec": 0.5},
+    {"type": "speech", "character": "narrator", "voice_preset": "ru_male_deep", "emotion": "tense",
+     "speed": 0.95, "pitch": -1.0, "text": "Он вошёл в комнату, стараясь не шуметь.",
+     "phonetic_text": "Он вош+ол в к+омнату, стар+аясь не шум+еть.", "pause_after": 0.8},
+    {"type": "speech", "character": "ivan", "voice_preset": "ru_male_young", "emotion": "whisper",
+     "speed": 1.05, "text": "Здесь кто-нибудь есть?",
+     "sfx_overlay": {"prompt": "footsteps on creaky floorboards", "position": "start"}}
+  ]
+}

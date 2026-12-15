@@ -1,0 +1,626 @@
+[
+ {
+  "модель": "fish-audio/s3-pro:free",
+  "вариант": "a_bez_razmetki",
+  "текст": "Он остановился у двери и прислушался. Здесь кто-нибудь есть?",
+  "wall_s": 1.37,
+  "node_ms": 812,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s3-pro_free__a_bez_razmetki.mp3",
+  "байт": 66873,
+  "длительность_с": 4.18,
+  "ebur128": {
+   "LRA_LU": 1.4,
+   "integrated_LUFS": -24.7,
+   "peak_dBFS": -7.2,
+   "raw_tail": "ess:\n    I:         -24.7 LUFS\n    Threshold: -35.4 LUFS\n\n  Loudness range:\n    LRA:         1.4 LU\n    Threshold: -46.1 LUFS\n    LRA low:   -27.0 LUFS\n    LRA high:  -25.6 LUFS\n\n  True peak:\n    Peak:       -7.2 dBFS\n[out#0/null @ 0x2bd0c2c0] video:0KiB audio:392KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.17 bitrate=N/A speed= 133x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 102.0,
+   "std_f0_hz": 14.2,
+   "std_f0_hz_robust": 14.2,
+   "voiced_frames": 211,
+   "total_frames": 392,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.705,
+    0.337
+   ],
+   "mean_s": 0.521
+  }
+ },
+ {
+  "модель": "fish-audio/s3-pro:free",
+  "вариант": "b_skobki_ru",
+  "текст": "Он остановился у двери и прислушался. [вздох] Здесь кто-нибудь есть?",
+  "wall_s": 1.25,
+  "node_ms": 624,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s3-pro_free__b_skobki_ru.mp3",
+  "байт": 71053,
+  "длительность_с": 4.441,
+  "ebur128": {
+   "LRA_LU": 2.5,
+   "integrated_LUFS": -24.7,
+   "peak_dBFS": -6.2,
+   "raw_tail": "ess:\n    I:         -24.7 LUFS\n    Threshold: -35.8 LUFS\n\n  Loudness range:\n    LRA:         2.5 LU\n    Threshold: -46.6 LUFS\n    LRA low:   -28.2 LUFS\n    LRA high:  -25.7 LUFS\n\n  True peak:\n    Peak:       -6.2 dBFS\n[out#0/null @ 0x32eb28c0] video:0KiB audio:416KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.44 bitrate=N/A speed= 149x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 108.7,
+   "std_f0_hz": 22.1,
+   "std_f0_hz_robust": 22.1,
+   "voiced_frames": 243,
+   "total_frames": 417,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.85,
+    0.3
+   ],
+   "mean_s": 0.575
+  }
+ },
+ {
+  "модель": "fish-audio/s3-pro:free",
+  "вариант": "c_skobki_en",
+  "текст": "Он остановился у двери и прислушался. [sighs] Здесь кто-нибудь есть?",
+  "wall_s": 1.24,
+  "node_ms": 686,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s3-pro_free__c_skobki_en.mp3",
+  "байт": 75650,
+  "длительность_с": 4.728,
+  "ebur128": {
+   "LRA_LU": 3.0,
+   "integrated_LUFS": -25.3,
+   "peak_dBFS": -8.1,
+   "raw_tail": "ess:\n    I:         -25.3 LUFS\n    Threshold: -36.8 LUFS\n\n  Loudness range:\n    LRA:         3.0 LU\n    Threshold: -48.2 LUFS\n    LRA low:   -29.9 LUFS\n    LRA high:  -26.9 LUFS\n\n  True peak:\n    Peak:       -8.1 dBFS\n[out#0/null @ 0x23d438c0] video:0KiB audio:443KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.72 bitrate=N/A speed= 127x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 110.0,
+   "std_f0_hz": 26.6,
+   "std_f0_hz_robust": 26.6,
+   "voiced_frames": 211,
+   "total_frames": 444,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 3,
+   "durations_s": [
+    0.906,
+    0.13,
+    0.326
+   ],
+   "mean_s": 0.454
+  }
+ },
+ {
+  "модель": "fish-audio/s3-pro:free",
+  "вариант": "d_ugl_skobki",
+  "текст": "Он остановился у двери и прислушался. <sigh> Здесь кто-нибудь есть?",
+  "wall_s": 1.24,
+  "node_ms": 684,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s3-pro_free__d_ugl_skobki.mp3",
+  "байт": 73978,
+  "длительность_с": 4.624,
+  "ebur128": {
+   "LRA_LU": 4.0,
+   "integrated_LUFS": -25.0,
+   "peak_dBFS": -7.5,
+   "raw_tail": "ess:\n    I:         -25.0 LUFS\n    Threshold: -36.0 LUFS\n\n  Loudness range:\n    LRA:         4.0 LU\n    Threshold: -47.4 LUFS\n    LRA low:   -29.7 LUFS\n    LRA high:  -25.7 LUFS\n\n  True peak:\n    Peak:       -7.5 dBFS\n[out#0/null @ 0x1ef578c0] video:0KiB audio:433KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.62 bitrate=N/A speed= 126x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 109.4,
+   "std_f0_hz": 26.1,
+   "std_f0_hz_robust": 26.1,
+   "voiced_frames": 222,
+   "total_frames": 434,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 3,
+   "durations_s": [
+    0.834,
+    0.092,
+    0.258
+   ],
+   "mean_s": 0.395
+  }
+ },
+ {
+  "модель": "fish-audio/s3-pro:free",
+  "вариант": "e_mnogotochie",
+  "текст": "Он остановился у двери и прислушался... Здесь кто-нибудь есть?",
+  "wall_s": 1.2,
+  "node_ms": 653,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s3-pro_free__e_mnogotochie.mp3",
+  "байт": 70635,
+  "длительность_с": 4.415,
+  "ebur128": {
+   "LRA_LU": 2.4,
+   "integrated_LUFS": -25.1,
+   "peak_dBFS": -6.4,
+   "raw_tail": "ess:\n    I:         -25.1 LUFS\n    Threshold: -35.7 LUFS\n\n  Loudness range:\n    LRA:         2.4 LU\n    Threshold: -46.8 LUFS\n    LRA low:   -28.4 LUFS\n    LRA high:  -26.0 LUFS\n\n  True peak:\n    Peak:       -6.4 dBFS\n[out#0/null @ 0x4562c540] video:0KiB audio:414KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.41 bitrate=N/A speed= 136x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 102.3,
+   "std_f0_hz": 26.7,
+   "std_f0_hz_robust": 26.7,
+   "voiced_frames": 248,
+   "total_frames": 414,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.817,
+    0.287
+   ],
+   "mean_s": 0.552
+  }
+ },
+ {
+  "модель": "fish-audio/s2.1-pro-free:free",
+  "вариант": "a_bez_razmetki",
+  "текст": "Он остановился у двери и прислушался. Здесь кто-нибудь есть?",
+  "wall_s": 4.43,
+  "node_ms": 3906,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s2.1-pro-free_free__a_bez_razmetki.mp3",
+  "байт": 70216,
+  "длительность_с": 4.389,
+  "ebur128": {
+   "LRA_LU": 0.9,
+   "integrated_LUFS": -26.2,
+   "peak_dBFS": -8.1,
+   "raw_tail": "ess:\n    I:         -26.2 LUFS\n    Threshold: -36.5 LUFS\n\n  Loudness range:\n    LRA:         0.9 LU\n    Threshold: -47.2 LUFS\n    LRA low:   -27.8 LUFS\n    LRA high:  -26.9 LUFS\n\n  True peak:\n    Peak:       -8.1 dBFS\n[out#0/null @ 0x11d61540] video:0KiB audio:411KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.38 bitrate=N/A speed= 154x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 99.7,
+   "std_f0_hz": 13.0,
+   "std_f0_hz_robust": 13.0,
+   "voiced_frames": 263,
+   "total_frames": 412,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.619,
+    0.234
+   ],
+   "mean_s": 0.426
+  }
+ },
+ {
+  "модель": "fish-audio/s2.1-pro-free:free",
+  "вариант": "b_skobki_ru",
+  "текст": "Он остановился у двери и прислушался. [вздох] Здесь кто-нибудь есть?",
+  "wall_s": 5.47,
+  "node_ms": 4160,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s2.1-pro-free_free__b_skobki_ru.mp3",
+  "байт": 78157,
+  "длительность_с": 4.885,
+  "ebur128": {
+   "LRA_LU": 1.6,
+   "integrated_LUFS": -26.4,
+   "peak_dBFS": -9.0,
+   "raw_tail": "ess:\n    I:         -26.4 LUFS\n    Threshold: -37.0 LUFS\n\n  Loudness range:\n    LRA:         1.6 LU\n    Threshold: -48.1 LUFS\n    LRA low:   -29.0 LUFS\n    LRA high:  -27.4 LUFS\n\n  True peak:\n    Peak:       -9.0 dBFS\n[out#0/null @ 0x15c9b540] video:0KiB audio:458KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.88 bitrate=N/A speed= 158x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 98.6,
+   "std_f0_hz": 11.2,
+   "std_f0_hz_robust": 11.2,
+   "voiced_frames": 242,
+   "total_frames": 458,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 4,
+   "durations_s": [
+    0.446,
+    0.096,
+    0.316,
+    0.179
+   ],
+   "mean_s": 0.259
+  }
+ },
+ {
+  "модель": "fish-audio/s2.1-pro-free:free",
+  "вариант": "c_skobki_en",
+  "текст": "Он остановился у двери и прислушался. [sighs] Здесь кто-нибудь есть?",
+  "wall_s": 7.55,
+  "node_ms": 7081,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s2.1-pro-free_free__c_skobki_en.mp3",
+  "байт": 77739,
+  "длительность_с": 4.859,
+  "ebur128": {
+   "LRA_LU": 1.5,
+   "integrated_LUFS": -26.0,
+   "peak_dBFS": -10.2,
+   "raw_tail": "ess:\n    I:         -26.0 LUFS\n    Threshold: -37.0 LUFS\n\n  Loudness range:\n    LRA:         1.5 LU\n    Threshold: -48.4 LUFS\n    LRA low:   -29.3 LUFS\n    LRA high:  -27.8 LUFS\n\n  True peak:\n    Peak:      -10.2 dBFS\n[out#0/null @ 0x22973540] video:0KiB audio:456KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.85 bitrate=N/A speed= 118x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 99.1,
+   "std_f0_hz": 11.8,
+   "std_f0_hz_robust": 11.8,
+   "voiced_frames": 287,
+   "total_frames": 456,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 3,
+   "durations_s": [
+    0.695,
+    0.288,
+    0.181
+   ],
+   "mean_s": 0.388
+  }
+ },
+ {
+  "модель": "fish-audio/s2.1-pro-free:free",
+  "вариант": "d_ugl_skobki",
+  "текст": "Он остановился у двери и прислушался. <sigh> Здесь кто-нибудь есть?",
+  "wall_s": 5.42,
+  "node_ms": 4530,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s2.1-pro-free_free__d_ugl_skobki.mp3",
+  "байт": 76067,
+  "длительность_с": 4.754,
+  "ebur128": {
+   "LRA_LU": 1.3,
+   "integrated_LUFS": -26.0,
+   "peak_dBFS": -7.7,
+   "raw_tail": "ess:\n    I:         -26.0 LUFS\n    Threshold: -36.7 LUFS\n\n  Loudness range:\n    LRA:         1.3 LU\n    Threshold: -47.9 LUFS\n    LRA low:   -28.4 LUFS\n    LRA high:  -27.1 LUFS\n\n  True peak:\n    Peak:       -7.7 dBFS\n[out#0/null @ 0x232a6540] video:0KiB audio:446KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.75 bitrate=N/A speed= 131x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 102.0,
+   "std_f0_hz": 12.4,
+   "std_f0_hz_robust": 12.4,
+   "voiced_frames": 245,
+   "total_frames": 446,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 3,
+   "durations_s": [
+    0.477,
+    0.552,
+    0.229
+   ],
+   "mean_s": 0.419
+  }
+ },
+ {
+  "модель": "fish-audio/s2.1-pro-free:free",
+  "вариант": "e_mnogotochie",
+  "текст": "Он остановился у двери и прислушался... Здесь кто-нибудь есть?",
+  "wall_s": 5.45,
+  "node_ms": 4675,
+  "статус": "ok",
+  "файл_mp3": "out/path1_besplatnye/fish-audio_s2.1-pro-free_free__e_mnogotochie.mp3",
+  "байт": 73977,
+  "длительность_с": 4.624,
+  "ebur128": {
+   "LRA_LU": 0.9,
+   "integrated_LUFS": -25.8,
+   "peak_dBFS": -8.0,
+   "raw_tail": "ess:\n    I:         -25.8 LUFS\n    Threshold: -36.2 LUFS\n\n  Loudness range:\n    LRA:         0.9 LU\n    Threshold: -47.5 LUFS\n    LRA low:   -28.0 LUFS\n    LRA high:  -27.1 LUFS\n\n  True peak:\n    Peak:       -8.0 dBFS\n[out#0/null @ 0x3fb92540] video:0KiB audio:433KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:04.62 bitrate=N/A speed= 181x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 109.4,
+   "std_f0_hz": 18.4,
+   "std_f0_hz_robust": 18.4,
+   "voiced_frames": 250,
+   "total_frames": 434,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 2,
+   "durations_s": [
+    0.823,
+    0.158
+   ],
+   "mean_s": 0.49
+  }
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "a_bez_razmetki",
+  "текст": "Он остановился у двери и прислушался. Здесь кто-нибудь есть?",
+  "wall_s": 1.18,
+  "node_ms": 72,
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'response_format \"mp3\" is not supported by this provider. Supported: pcm.', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "b_skobki_ru",
+  "текст": "Он остановился у двери и прислушался. [вздох] Здесь кто-нибудь есть?",
+  "wall_s": 1.15,
+  "node_ms": 61,
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'response_format \"mp3\" is not supported by this provider. Supported: pcm.', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "c_skobki_en",
+  "текст": "Он остановился у двери и прислушался. [sighs] Здесь кто-нибудь есть?",
+  "wall_s": 1.18,
+  "node_ms": 73,
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'response_format \"mp3\" is not supported by this provider. Supported: pcm.', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "d_ugl_skobki",
+  "текст": "Он остановился у двери и прислушался. <sigh> Здесь кто-нибудь есть?",
+  "wall_s": 1.16,
+  "node_ms": 67,
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'response_format \"mp3\" is not supported by this provider. Supported: pcm.', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "e_mnogotochie",
+  "текст": "Он остановился у двери и прислушался... Здесь кто-нибудь есть?",
+  "wall_s": 1.15,
+  "node_ms": 74,
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'response_format \"mp3\" is not supported by this provider. Supported: pcm.', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "a_bez_razmetki",
+  "текст": "Он остановился у двери и прислушался. Здесь кто-нибудь есть?",
+  "wall_s": 1.24,
+  "node_ms": 231,
+  "response_format": "pcm",
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'HTTP 400: Voice not found', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "b_skobki_ru",
+  "текст": "Он остановился у двери и прислушался. [вздох] Здесь кто-нибудь есть?",
+  "wall_s": 1.18,
+  "node_ms": 213,
+  "response_format": "pcm",
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'HTTP 400: Voice not found', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "c_skobki_en",
+  "текст": "Он остановился у двери и прислушался. [sighs] Здесь кто-нибудь есть?",
+  "wall_s": 1.17,
+  "node_ms": 399,
+  "response_format": "pcm",
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'HTTP 400: Voice not found', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "d_ugl_skobki",
+  "текст": "Он остановился у двери и прислушался. <sigh> Здесь кто-нибудь есть?",
+  "wall_s": 1.18,
+  "node_ms": 430,
+  "response_format": "pcm",
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'HTTP 400: Voice not found', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "e_mnogotochie",
+  "текст": "Он остановился у двери и прислушался... Здесь кто-нибудь есть?",
+  "wall_s": 1.2,
+  "node_ms": 244,
+  "response_format": "pcm",
+  "статус": "FAIL",
+  "ошибка": "{'error': {'message': 'HTTP 400: Voice not found', 'code': 400}}"
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "a_bez_razmetki",
+  "текст": "Он остановился у двери и прислушался. Здесь кто-нибудь есть?",
+  "wall_s": 2.32,
+  "node_ms": 1017,
+  "response_format": "pcm",
+  "статус": "ok",
+  "файл_raw": "out/path1_besplatnye/heygen_heygen-voice-1-turbo_free__a_bez_razmetki.pcm",
+  "байт": 349948,
+  "длительность_с": 7.291,
+  "ebur128": {
+   "LRA_LU": 2.6,
+   "integrated_LUFS": -14.8,
+   "peak_dBFS": 0.0,
+   "raw_tail": "ess:\n    I:         -14.8 LUFS\n    Threshold: -25.4 LUFS\n\n  Loudness range:\n    LRA:         2.6 LU\n    Threshold: -35.8 LUFS\n    LRA low:   -17.6 LUFS\n    LRA high:  -15.0 LUFS\n\n  True peak:\n    Peak:        0.0 dBFS\n[out#0/null @ 0x1dede580] video:0KiB audio:342KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:07.29 bitrate=N/A speed= 186x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 139.4,
+   "std_f0_hz": 46.9,
+   "std_f0_hz_robust": 46.9,
+   "voiced_frames": 175,
+   "total_frames": 342,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 5,
+   "durations_s": [
+    0.562,
+    0.168,
+    0.087,
+    0.564,
+    0.512
+   ],
+   "mean_s": 0.379
+  }
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "b_skobki_ru",
+  "текст": "Он остановился у двери и прислушался. [вздох] Здесь кто-нибудь есть?",
+  "wall_s": 2.26,
+  "node_ms": 995,
+  "response_format": "pcm",
+  "статус": "ok",
+  "файл_raw": "out/path1_besplatnye/heygen_heygen-voice-1-turbo_free__b_skobki_ru.pcm",
+  "байт": 376572,
+  "длительность_с": 7.845,
+  "ebur128": {
+   "LRA_LU": 2.4,
+   "integrated_LUFS": -15.5,
+   "peak_dBFS": -0.0,
+   "raw_tail": "ess:\n    I:         -15.5 LUFS\n    Threshold: -26.0 LUFS\n\n  Loudness range:\n    LRA:         2.4 LU\n    Threshold: -36.3 LUFS\n    LRA low:   -17.8 LUFS\n    LRA high:  -15.4 LUFS\n\n  True peak:\n    Peak:       -0.0 dBFS\n[out#0/null @ 0x1a75d580] video:0KiB audio:368KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:07.84 bitrate=N/A speed= 179x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 130.1,
+   "std_f0_hz": 44.5,
+   "std_f0_hz_robust": 44.5,
+   "voiced_frames": 175,
+   "total_frames": 368,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 6,
+   "durations_s": [
+    0.529,
+    0.189,
+    0.093,
+    0.771,
+    0.083,
+    0.478
+   ],
+   "mean_s": 0.357
+  }
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "c_skobki_en",
+  "текст": "Он остановился у двери и прислушался. [sighs] Здесь кто-нибудь есть?",
+  "wall_s": 2.61,
+  "node_ms": 973,
+  "response_format": "pcm",
+  "статус": "ok",
+  "файл_raw": "out/path1_besplatnye/heygen_heygen-voice-1-turbo_free__c_skobki_en.pcm",
+  "байт": 493308,
+  "длительность_с": 10.277,
+  "ebur128": {
+   "LRA_LU": 13.4,
+   "integrated_LUFS": -15.3,
+   "peak_dBFS": -0.2,
+   "raw_tail": "ess:\n    I:         -15.3 LUFS\n    Threshold: -26.5 LUFS\n\n  Loudness range:\n    LRA:        13.4 LU\n    Threshold: -37.4 LUFS\n    LRA low:   -27.3 LUFS\n    LRA high:  -13.9 LUFS\n\n  True peak:\n    Peak:       -0.2 dBFS\n[out#0/null @ 0x2eee7580] video:0KiB audio:482KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:10.27 bitrate=N/A speed= 190x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 108.1,
+   "std_f0_hz": 33.6,
+   "std_f0_hz_robust": 33.6,
+   "voiced_frames": 209,
+   "total_frames": 482,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 11,
+   "durations_s": [
+    0.553,
+    0.093,
+    0.248,
+    0.124,
+    0.387,
+    0.734,
+    0.085,
+    0.125,
+    0.096,
+    0.088,
+    0.309
+   ],
+   "mean_s": 0.258
+  }
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "d_ugl_skobki",
+  "текст": "Он остановился у двери и прислушался. <sigh> Здесь кто-нибудь есть?",
+  "wall_s": 2.32,
+  "node_ms": 1190,
+  "response_format": "pcm",
+  "статус": "ok",
+  "файл_raw": "out/path1_besplatnye/heygen_heygen-voice-1-turbo_free__d_ugl_skobki.pcm",
+  "байт": 395004,
+  "длительность_с": 8.229,
+  "ebur128": {
+   "LRA_LU": 6.1,
+   "integrated_LUFS": -15.4,
+   "peak_dBFS": -0.1,
+   "raw_tail": "ess:\n    I:         -15.4 LUFS\n    Threshold: -26.2 LUFS\n\n  Loudness range:\n    LRA:         6.1 LU\n    Threshold: -37.0 LUFS\n    LRA low:   -20.5 LUFS\n    LRA high:  -14.4 LUFS\n\n  True peak:\n    Peak:       -0.1 dBFS\n[out#0/null @ 0x467ca580] video:0KiB audio:386KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:08.22 bitrate=N/A speed= 216x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 126.7,
+   "std_f0_hz": 51.9,
+   "std_f0_hz_robust": 51.9,
+   "voiced_frames": 168,
+   "total_frames": 386,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 6,
+   "durations_s": [
+    0.618,
+    0.205,
+    0.102,
+    0.385,
+    0.676,
+    0.357
+   ],
+   "mean_s": 0.391
+  }
+ },
+ {
+  "модель": "heygen/heygen-voice-1-turbo:free",
+  "вариант": "e_mnogotochie",
+  "текст": "Он остановился у двери и прислушался... Здесь кто-нибудь есть?",
+  "wall_s": 2.31,
+  "node_ms": 1039,
+  "response_format": "pcm",
+  "статус": "ok",
+  "файл_raw": "out/path1_besplatnye/heygen_heygen-voice-1-turbo_free__e_mnogotochie.pcm",
+  "байт": 407148,
+  "длительность_с": 8.482,
+  "ebur128": {
+   "LRA_LU": 4.4,
+   "integrated_LUFS": -15.6,
+   "peak_dBFS": -0.6,
+   "raw_tail": "ess:\n    I:         -15.6 LUFS\n    Threshold: -26.4 LUFS\n\n  Loudness range:\n    LRA:         4.4 LU\n    Threshold: -36.6 LUFS\n    LRA low:   -19.2 LUFS\n    LRA high:  -14.8 LUFS\n\n  True peak:\n    Peak:       -0.6 dBFS\n[out#0/null @ 0x38fc5580] video:0KiB audio:398KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:08.48 bitrate=N/A speed= 183x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 96.9,
+   "std_f0_hz": 44.0,
+   "std_f0_hz_robust": 44.0,
+   "voiced_frames": 191,
+   "total_frames": 398,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы": {
+   "count": 5,
+   "durations_s": [
+    0.564,
+    0.17,
+    0.131,
+    1.191,
+    0.519
+   ],
+   "mean_s": 0.515
+  }
+ }
+]

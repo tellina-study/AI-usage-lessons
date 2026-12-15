@@ -1,0 +1,31 @@
+# Замер 6 (Семинар 14, issue #383) — что не идёт в git.
+# Правило стенда (по образцу zamery-5/.gitignore): скрипты (.py), измеренные
+# числа (out/*.json) и README.md — в git; промежуточный синтезированный звук,
+# логи и кэш — нет. Исключение — несколько демонстрационных файлов для
+# прослушивания владельцем (out/poslushat_vladelcu/), явным `!`.
+
+__pycache__/
+*.pyc
+*.log
+*.err
+
+# Промежуточный звук по путям — не для прослушивания, числа о нём уже в
+# out/*.json рядом с именем файла.
+out/baseline_silero/*.wav
+out/path1_besplatnye/*.mp3
+out/path1_besplatnye/*.pcm
+out/path1_besplatnye/*.wav
+out/path2_pridykhaniya/*.wav
+out/path3_pauzy/*.wav
+
+# Служебные списки для ffmpeg concat (Путь 2) — не число и не скрипт.
+out/path2_pridykhaniya/_*_concat.txt
+
+# Сырые скачанные CC0-записи вздоха ДО обрезки/вклейки — происхождение,
+# лицензия и sha256 уже в real_sloi/proishozhdenie.json (по образцу
+# zamery-5/.gitignore: raw/ игнорируется, сам паспорт — нет).
+real_sloi/raw/
+
+# Исключение: демонстрационные записи для прослушивания владельцем —
+# лучший вариант каждого пути + ровная речь Silero как точка отсчёта.
+!out/poslushat_vladelcu/*.wav

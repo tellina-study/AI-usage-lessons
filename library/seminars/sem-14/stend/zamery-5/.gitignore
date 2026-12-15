@@ -1,0 +1,53 @@
+# Замер 5 (сцена по партитуре владельца: Silero SSML + ffmpeg-свод) — что не идёт в git.
+# Правило стенда: скрипты (.py), измеренные числа (out/*.json) и README.md — в git;
+# промежуточный синтезированный звук и кэш — нет.
+
+__pycache__/
+*.pyc
+*.log
+
+# маркер одноразовой миграции кэша (Дефекты 4/5/6, 13.12.2026) — служебный, не
+# измеренное число и не скрипт, здесь не нужен другим машинам/клонам
+out/.defekt_4_5_6_migrated
+
+# промежуточный звук по этапам сборки — не для прослушивания, только числа о нём в JSON
+out/f0_golosa/*.wav
+out/layers/*.wav
+out/speech/*.wav
+out/measurements/*.wav
+out/intonatsiya/*.wav
+out/sravnenie_defekt6/*.wav
+
+# Исключения: демонстрационные записи, которые владелец слушает ушами —
+# по образцу zamery-1/.gitignore и zamery-4/.gitignore.
+!out/scene_01_final.wav
+!out/scene_01_final_v1.wav
+!out/scene_01_final_v2.wav
+!out/scene_01_final_v3.wav
+!out/udarenie/*.wav
+!out/sidechain/*.wav
+# Дефекты 4/5/6, третий круг (13.12.2026): пары "как было / как стало" для
+# тона рассказчика (сдвиг pitch снят) и шёпота Ивана (гейн-подмена снята) —
+# демонстрационные записи для прослушивания владельцем, не промежуточный мусор.
+!out/sravnenie_defekt6/narrator_s_sdvigom_tona.wav
+!out/sravnenie_defekt6/narrator_bez_sdviga_tona.wav
+!out/sravnenie_defekt6/ivan_s_shepotom_gromkostyu.wav
+!out/sravnenie_defekt6/ivan_bez_podmeny_shepota.wav
+# Дефект 3, второй круг (13.12.2026): контрольная пересборка сцены БЕЗ ambience
+# (та же цепочка музыка/гейн/sidechain/финал) — демонстрационное доказательство
+# вклада дождя (см. README, stage11_dokazatelstvo_defekta_3), а не промежуточный
+# мусор. Остальные bg_no_rain_*.wav в out/measurements/ — промежуточные шаги
+# этой же пересборки, числа о них уже в dokazatelstvo_defekta_3.json, слушать их
+# отдельно незачем — остаются под общим out/measurements/*.wav игнором выше.
+!out/measurements/scene_01_final_bez_dozhdya.wav
+# Дефект 3 (13.12.2026): несколько вариантов интонации на сравнение — старый
+# производственный (c, байтово = a/b/d, см. README), победитель (h) и один
+# провалившийся инженерный (i), для честного "до/после/не сработало".
+!out/intonatsiya/c_ssml_ruaccent_tekushiy.wav
+!out/intonatsiya/h_posledneye_slovo_vyshe.wav
+!out/intonatsiya/i_posledneye_slovo_vyshe_medlennee.wav
+
+# Дефект 2 (13.12.2026): сырые скачанные кандидаты ДО обрезки под таймлайн сцены —
+# не для прослушивания, origin/лицензия/sha256 записаны в real_sloi/proishozhdenie.json,
+# по образцу zamery-3/.gitignore (raw/ игнорируется, sloi/ — итоговые слои — нет).
+real_sloi/raw/

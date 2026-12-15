@@ -1,0 +1,45 @@
+{
+ "_партитура": "../../../../../../../../../../../../../tmp/overlap_test.json",
+ "_партитура_sha256": "9ad8fe3e4a7f875f67e4c229cf7c2960ced1f53405b050d25b9d40ab68f15156",
+ "release_id": "overlap_test",
+ "genre": "podcast",
+ "mix": {
+  "target_lufs": -16.0,
+  "bg_below_speech_db": 20.0,
+  "duck_db": 8.0,
+  "duck_attack_ms": 20,
+  "duck_release_ms": 300,
+  "crossfade_sec": 1.0
+ },
+ "оформление_файлы": {
+  "zastavka": "oformlenie/prepared/podkast-zastavka.opus",
+  "podlozhka": "oformlenie/prepared/podkast-podlozhka.opus",
+  "kontsovka": "oformlenie/prepared/podkast-kontsovka.opus"
+ },
+ "оформление_длительности_с": {
+  "zastavka": 11.007,
+  "podlozhka": 14.76,
+  "kontsovka": 9.011
+ },
+ "оформление_слоёв_нет": [
+  "otbivka",
+  "podvodka",
+  "znak_glavy"
+ ],
+ "_оформление_правило": "все шесть ключей необязательные; отсутствие ключа и null одинаково значат «слоя нет» и ошибкой входа не являются. Порядок сборки — заставка -> подводка -> (знак главы) сцена -> отбивка -> (знак главы) сцена ... -> концовка.",
+ "сцены": [
+  "s_naloshenie"
+ ],
+ "сцены_источник": {
+  "s_naloshenie": "встроена в партитуру"
+ },
+ "предупреждения_не_блокирующие": [],
+ "движки_подключены": [
+  "silero"
+ ],
+ "движки_известны_формату_но_не_подключены": [
+  "piper",
+  "polly",
+  "gateway:<модель>"
+ ]
+}

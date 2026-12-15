@@ -1,0 +1,31 @@
+# Семинар 14 — звук, Фаза 0, проверка выполнимости на стенде (issue #383).
+# Бинарники, скачанные веса моделей и сгенерированные аудио/кэши — не в git.
+# В git остаются только .py-скрипты, .json-пробники (малый размер, текст) и .md.
+
+# ffmpeg static build (johnvansickle.com)
+ffmpeg/ffmpeg-*-amd64-static/
+ffmpeg/*.tar.xz
+ffmpeg/test/
+
+# piper (TTS): бинарники релиза + веса голосов (.onnx) + результаты синтеза
+piper/piper/
+piper/piper_linux_*.tar.gz
+piper/voices/*.onnx
+piper/*.wav
+piper/*.log
+
+# silero (TTS): кэш torch.hub (веса модели) + HF/XDG кэши + результаты синтеза
+silero/cache/
+silero/*.wav
+silero/*.log
+
+# faster-whisper (ASR): кэш HF (веса модели) + логи
+whisper/cache/
+whisper/*.log
+
+# вызовы шлюза n8n: сырые аудио-пробники (бинарные), JSON-пробники — оставляем (малый текст)
+shluz/raw/*.mp3
+shluz/raw/*.wav
+
+__pycache__/
+*.pyc

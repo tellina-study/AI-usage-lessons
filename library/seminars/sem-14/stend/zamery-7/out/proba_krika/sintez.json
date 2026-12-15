@@ -1,0 +1,162 @@
+{
+ "_метод": "Silero v3_1_ru, голос aidar (Хрюкин), SSML как у рендерера. «хвостовой_гласный_с» — длина последнего непрерывного отрезка громче −40 dBFS по кадрам 20 мс, то есть самого звука «а».",
+ "_оговорка": "метод меряет ДЛИНУ звука, а не «похоже ли это на крик». Второе измерению здесь не поддаётся и честно не измерено.",
+ "таблица": [
+  {
+   "ключ": "01_kak_seichas",
+   "текст": "Ребята, не пущай её! Нынче не велено кусаться! Держи! А… а!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "как в текущей партитуре: крик хвостом длинной реплики",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/01_kak_seichas_syroy.wav",
+   "длительность_с": 5.5875,
+   "хвостовой_гласный_с": 0.62,
+   "sha256": "5403e548072cf3b364eb34e8c320d2cb13e3720b126b77cdf1211d7cdf559ccb"
+  },
+  {
+   "ключ": "02_derzhi_i_krik",
+   "текст": "Держи! А… а!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "крик отдельным элементом вместе с «Держи!» — раскладка, текст не тронут",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/02_derzhi_i_krik_syroy.wav",
+   "длительность_с": 1.85,
+   "хвостовой_гласный_с": 0.3,
+   "sha256": "5fdb25dc70c1c26bc4dee539098df1a5edfc2f7953bc17bff59b61d258863e03"
+  },
+  {
+   "ключ": "03_tolko_krik",
+   "текст": "А… а!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "только крик отдельным элементом — произносит ли движок его вообще",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/03_tolko_krik_syroy.wav",
+   "длительность_с": 0.8,
+   "хвостовой_гласный_с": 0.34,
+   "sha256": "9257c4d6b3ec44970c92928286dec0ccbaba296631c8f3f694ca85ade7573387"
+  },
+  {
+   "ключ": "04_krik_slow",
+   "текст": "А… а!",
+   "ssml_rate": "slow",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "SSML rate=slow на отдельном крике",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/04_krik_slow_syroy.wav",
+   "длительность_с": 1.0,
+   "хвостовой_гласный_с": 0.4,
+   "sha256": "2d213850e9b37c058b6b48a649257b04c41072680daa73a8ccdee300e87cda6a"
+  },
+  {
+   "ключ": "05_krik_x_slow",
+   "текст": "А… а!",
+   "ssml_rate": "x-slow",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "SSML rate=x-slow на отдельном крике",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/05_krik_x_slow_syroy.wav",
+   "длительность_с": 1.6,
+   "хвостовой_гласный_с": 0.02,
+   "sha256": "304ef9bb40142c1bda503030967d841e9d4cffffcb975f7d32f48496100ebf97"
+  },
+  {
+   "ключ": "06_krik_atempo_070",
+   "текст": "А… а!",
+   "ssml_rate": "medium",
+   "atempo": 0.7,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "разрешённый путь: speed 0.70 через atempo ПОСЛЕ синтеза",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/06_krik_atempo_070.wav",
+   "длительность_с": 1.1223,
+   "хвостовой_гласный_с": 0.5,
+   "sha256": "e4badf9be3a5c547b11be01b1e4f40dbf6f93f222950ef5b8cf2586661c58fac"
+  },
+  {
+   "ключ": "07_krik_atempo_050",
+   "текст": "А… а!",
+   "ssml_rate": "medium",
+   "atempo": 0.5,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "speed 0.50 через atempo",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/07_krik_atempo_050.wav",
+   "длительность_с": 1.5645,
+   "хвостовой_гласный_с": 0.7,
+   "sha256": "7650246d6500526fab2c60bee930751b0f674c68ff3f1372dfab613cff4c5000"
+  },
+  {
+   "ключ": "08_derzhi_atempo_070",
+   "текст": "Держи! А… а!",
+   "ssml_rate": "medium",
+   "atempo": 0.7,
+   "применимо_к_тексту_Чехова": true,
+   "зачем": "«Держи! А… а!» отдельным элементом на speed 0.70",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/08_derzhi_atempo_070.wav",
+   "длительность_с": 2.619,
+   "хвостовой_гласный_с": 0.44,
+   "sha256": "a74029e3f95d77b25d00b961e73e085c373a31e0523187de97d3f80b13ac9322"
+  },
+  {
+   "ключ": "20_defis",
+   "текст": "Держи! А-а-а!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": false,
+   "зачем": "ПРОБА ЗНАНИЯ: растянутый гласный через дефисы (текст Чехова так менять нельзя)",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/20_defis_syroy.wav",
+   "длительность_с": 1.825,
+   "хвостовой_гласный_с": 0.74,
+   "sha256": "cc6ddd754911cd1f3fb7cc7319842185483ed99921238729b770e5a05e4b43fd"
+  },
+  {
+   "ключ": "21_sliphno",
+   "текст": "Держи! Ааа!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": false,
+   "зачем": "ПРОБА ЗНАНИЯ: растянутый гласный слитно",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/21_sliphno_syroy.wav",
+   "длительность_с": 1.6375,
+   "хвостовой_гласный_с": 0.62,
+   "sha256": "dd2ba4f5d8e3fa245033b5fdc85b088fb71d4a131e82f016ed7f192578cdf1f1"
+  },
+  {
+   "ключ": "22_dlinnee",
+   "текст": "Держи! А-а-а-а-а!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": false,
+   "зачем": "ПРОБА ЗНАНИЯ: пять слогов гласного",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/22_dlinnee_syroy.wav",
+   "длительность_с": 2.225,
+   "хвостовой_гласный_с": 1.12,
+   "sha256": "b9e90c205c5638a1bc8f8fd893b64fcd3aecf5b63331cf7c88e361e13203ca5b"
+  },
+  {
+   "ключ": "23_mnogotochiya",
+   "текст": "Держи! А… а… а!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": false,
+   "зачем": "ПРОБА ЗНАНИЯ: третий «а» через многоточие",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/23_mnogotochiya_syroy.wav",
+   "длительность_с": 2.3125,
+   "хвостовой_гласный_с": 0.32,
+   "sha256": "9dbd4f7c77263b2984956a1aba7dd960e460de4b07694c0f4f1fa9d55c9dc132"
+  },
+  {
+   "ключ": "24_znak_udareniya",
+   "текст": "Держи! +А… +а!",
+   "ssml_rate": "medium",
+   "atempo": null,
+   "применимо_к_тексту_Чехова": false,
+   "зачем": "ПРОБА ЗНАНИЯ: знак ударения на обоих «а»",
+   "файл": "/home/harness/harness-projects/256/.worktrees/folder-288/session-6dc0b354-83e685dd/library/seminars/sem-14/stend/zamery-7/out/proba_krika/24_znak_udareniya_syroy.wav",
+   "длительность_с": 1.85,
+   "хвостовой_гласный_с": 0.3,
+   "sha256": "5fdb25dc70c1c26bc4dee539098df1a5edfc2f7953bc17bff59b61d258863e03"
+  }
+ ]
+}

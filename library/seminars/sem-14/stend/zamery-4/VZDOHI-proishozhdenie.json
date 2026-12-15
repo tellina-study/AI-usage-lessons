@@ -1,0 +1,29 @@
+{
+  "метод_поиска": "Openverse API (api.openverse.org/v1/audio) с фильтром license=cc0, тот же метод, что задокументирован для podlozhka-osnovnaya-loop.mp3 в zamery-3/titry; license/license_version/license_url проверены в самом JSON-ответе API для каждого файла.",
+  "файлы": [
+    {
+      "файл": "out/vzdohi/reitanna_malesigh_trim.wav",
+      "исходный_файл": "male sigh.wav",
+      "автор": "Reitanna",
+      "источник": "https://freesound.org/people/Reitanna/sounds/215380",
+      "лицензия": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "длительность_исходная_с": 1.822,
+      "длительность_после_подрезки_с": 1.39,
+      "обработка": "ffmpeg silenceremove (порог -45dB) на обоих краях + afade in 0.05с/out 0.15с, 48к стерео"
+    },
+    {
+      "файл": "out/vzdohi/davidnagel_sigh_trim.wav",
+      "исходный_файл": "sigh.wav",
+      "автор": "davidnagel",
+      "источник": "https://freesound.org/people/davidnagel/sounds/673671",
+      "лицензия": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "длительность_исходная_с": 1.85,
+      "длительность_после_подрезки_с": 0.56,
+      "обработка": "ffmpeg silenceremove (порог -45dB) на обоих краях + afade in 0.05с/out 0.15с, 48к стерео"
+    }
+  ],
+  "использование": "4 вставки всего: по 2 на реплику (A — Денис, B — Дмитрий), перед блоками, помеченными [вдох] в text/podcast_a_denis_v2.txt и text/podcast_b_dmitri_v2.txt — то есть перед более тяжёлыми/длинными фразами, не перед каждой фразой (см. assemble_v2.py, breathsA/breathsB).",
+  "примечание": "Кандидаты отбирались из выдачи Openverse по запросам \"human exhale\"/\"male sigh\" с фильтром license=cc0; проверены ffmpeg astats (Peak/RMS dB) на предмет «это тихий вздох, а не крик/эффект» перед использованием — часть кандидатов из той же выдачи (например, «ghost sigh» пакеты) отброшена как студийные звуковые эффекты, не естественное дыхание."
+}

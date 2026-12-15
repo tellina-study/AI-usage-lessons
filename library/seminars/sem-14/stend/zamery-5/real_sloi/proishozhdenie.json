@@ -1,0 +1,85 @@
+{
+  "_comment": "Семинар 14, Замер 5, починка Дефекта 2 (issue #383, 13.12.2026). Настоящие CC0-записи для трёх слоёв окружения/SFX партитуры (дождь+гром, скрип двери, шаги по половицам), взамен синтетического шума из этапа 4 scene_render.py. Тот же рабочий путь, что в zamery-3/proishozhdenie.json: Openverse API (агрегатор) -> Freesound (без API-токена, через прямую CDN-ссылку превью из поля url), license=cc0 в самом ответе API.",
+  "дата_доступа": "2026-12-13",
+  "способ_поиска": "curl -s 'https://api.openverse.org/v1/audio/?q=<запрос>&license=cc0&page_size=N', отбор по совпадению title/tags с полем prompt партитуры, затем детальная проверка лицензии через GET https://api.openverse.org/v1/audio/<id>/ перед скачиванием.",
+  "файлы": [
+    {
+      "назначение_в_партитуре": "ambience: \"heavy rain on window, distant thunder\"",
+      "путь": "real_sloi/raw/rain_thunder_window.mp3",
+      "источник": "Openverse (агрегатор) -> Freesound (без API-токена, через прямую CDN-ссылку превью)",
+      "url": "https://cdn.freesound.org/previews/158/158691_179538-hq.mp3",
+      "страница_источника": "https://freesound.org/people/RutgerMuller/sounds/158691",
+      "openverse_id": "bfd4c98c-7d83-42d6-9430-1ae54ddbf99a",
+      "название_на_источнике": "Distant Thunder and Rain from Half Open Window 2.aif",
+      "автор": "RutgerMuller",
+      "лицензия_короткая": "CC0 1.0",
+      "лицензия_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "атрибуция_нужна": false,
+      "теги_источника": ["rain", "raindrops", "raining", "thunder", "thunderstorm", "window", "windows", "distant", "storm", "rumble"],
+      "честная_оценка_совпадения": "Совпадение по смыслу почти буквальное: сам автор назвал запись «Distant Thunder and Rain from Half Open Window» — дождь у приоткрытого окна + дальний гром, ровно то, что просит prompt партитуры «heavy rain on window, distant thunder». Это полевая запись (field recording), не синтетика.",
+      "длительность_с": 104.04,
+      "формат": "MP3 (preview, 177 kb/s)",
+      "размер_байт": 2304432,
+      "sha256": "c58ce9d5693549aea6240d4bfc0ae221b4a6de56e47d9cdf2f047dad1821bda7",
+      "astats_RMS_дБ": -30.05,
+      "astats_Peak_дБ": -1.0,
+      "способ_скачивания": "curl -sL -m 60 -o <путь> <url>"
+    },
+    {
+      "назначение_в_партитуре": "sfx: \"old wooden door creaking open slowly\"",
+      "путь": "real_sloi/raw/door_creak_wooden.mp3",
+      "источник": "Openverse (агрегатор) -> Freesound (без API-токена, через прямую CDN-ссылку превью)",
+      "url": "https://cdn.freesound.org/previews/367/367052_6090639-hq.mp3",
+      "страница_источника": "https://freesound.org/people/TheBuilder15/sounds/367052",
+      "openverse_id": "668b58ba-9237-454d-acac-e1eb8d644603",
+      "название_на_источнике": "Wooden door creaking",
+      "автор": "TheBuilder15",
+      "лицензия_короткая": "CC0 1.0",
+      "лицензия_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "атрибуция_нужна": false,
+      "теги_источника": ["creak", "door", "open", "squeaky", "wood", "wooden"],
+      "честная_оценка_совпадения": "Название записи дословно совпадает с prompt'ом («wooden door creaking» против «old wooden door creaking open slowly») — настоящий тембр скрипа дерева с характерными высокочастотными трениями, которых не было в синтетическом placeholder'е (коричневый шум с огибающей). Про «slowly» в оригинальном prompt'е судить по названию нельзя — само слово в title отсутствует; длительность записи (3,4 с) не противоречит медленному открытию, но это не проверено отдельно по огибающей.",
+      "длительность_с": 3.42,
+      "формат": "MP3 (preview, 205 kb/s)",
+      "размер_байт": 87988,
+      "sha256": "f3d69f4c24167d7368891af84b46da9a140adee127f779008f88fea25be6b7d5",
+      "astats_RMS_дБ": -27.96,
+      "astats_Peak_дБ": -8.85,
+      "способ_скачивания": "curl -sL -m 60 -o <путь> <url>"
+    },
+    {
+      "назначение_в_партитуре": "sfx_overlay: \"footsteps on creaky floorboards\"",
+      "путь": "real_sloi/raw/footsteps_floorboards.mp3",
+      "источник": "Openverse (агрегатор) -> Freesound (без API-токена, через прямую CDN-ссылку превью)",
+      "url": "https://cdn.freesound.org/previews/392/392003_3110715-hq.mp3",
+      "страница_источника": "https://freesound.org/people/ondondvo/sounds/392003",
+      "openverse_id": "2feb1d0a-b940-45d6-a60f-7bbb8ea86941",
+      "название_на_источнике": "walking on cracking wooden floor.wav",
+      "автор": "ondondvo",
+      "лицензия_короткая": "CC0 1.0",
+      "лицензия_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "атрибуция_нужна": false,
+      "теги_источника": ["creak", "floor", "foot", "footstep", "footsteps", "squeak", "wooden"],
+      "честная_оценка_совпадения": "Тип движения совпадает: title и теги — «walking» (ходьба), не «running» (бег), что ближе к сцене (персонаж старается не шуметь) — предпочтён этому варианту альтернативный кандидат «Running on wooden floorboards.wav» (775noise, тоже CC0) именно по этому признаку скорости. Настоящие шаги по дереву со скрипом, не синтетическая имитация ритма.",
+      "длительность_с": 57.46,
+      "формат": "MP3 (preview, 189 kb/s)",
+      "размер_байт": 1362432,
+      "sha256": "4b5ae5ac9e5a4e5e9cfff0bf92eca501e18ab1cb5a909ff6d755ef479975b757",
+      "astats_RMS_дБ": -46.39,
+      "astats_Peak_дБ": -3.25,
+      "способ_скачивания": "curl -sL -m 60 -o <путь> <url>"
+    }
+  ],
+  "альтернативы_рассмотренные_и_отклонённые": [
+    {
+      "назначение": "ambience (дождь+гром)",
+      "кандидат": "Rain and thunder by a window.wav (BonnyOrbit, CC0, openverse_id 6ecde765-3cbf-4790-ab7c-41f35ace8ff7)",
+      "почему_отклонён": "Тоже подходил по смыслу («by a window» + thunder), но RutgerMuller назвал запись точнее под prompt («Half Open Window» + «Distant Thunder» — оба слова prompt'а в title буквально); не скачан, решение по title/тегам, не по прослушиванию обоих."
+    },
+    {
+      "назначение": "footsteps",
+      "кандидат": "Running on wooden floorboards.wav (775noise, CC0, openverse_id bdf3bdd1-14b6-4e17-9be7-cfc1d5d32c55)",
+      "почему_отклонён": "Теги буквально включали «footsteps»+«floorboards», но title «Running» — бег не подходит по темпу сцене, где герой старается не шуметь; выбран «walking»-вариант ondondvo вместо него."
+    }
+  ]
+}

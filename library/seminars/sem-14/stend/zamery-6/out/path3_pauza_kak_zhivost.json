@@ -1,0 +1,86 @@
+[
+ {
+  "вариант": "a_rovnaya_300ms_vezde",
+  "паузы_заданные_мс": [
+   300,
+   300,
+   300,
+   300,
+   0
+  ],
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Мы прочитали все отчёты.<break time=\"300ms\"/> сверили цифры.<break time=\"300ms\"/> и честно говоря ничего нового не нашли.<break time=\"300ms\"/> но через час пришёл новый отчёт.<break time=\"300ms\"/> и в нём была ошибка в самом начале расчёта.</prosody></speak>",
+  "длительность_с": 9.113,
+  "ebur128": {
+   "LRA_LU": 2.1,
+   "integrated_LUFS": -20.0,
+   "peak_dBFS": -1.5,
+   "raw_tail": "ess:\n    I:         -20.0 LUFS\n    Threshold: -30.6 LUFS\n\n  Loudness range:\n    LRA:         2.1 LU\n    Threshold: -41.0 LUFS\n    LRA low:   -22.1 LUFS\n    LRA high:  -20.1 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0x2211af00] video:0KiB audio:854KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:09.11 bitrate=N/A speed= 165x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 99.7,
+   "std_f0_hz": 17.6,
+   "std_f0_hz_robust": 17.6,
+   "voiced_frames": 375,
+   "total_frames": 855,
+   "выброс_кадров_вне_диапазона": 0
+  },
+  "паузы_измеренные_silencedetect": {
+   "count": 9,
+   "durations_s": [
+    0.062,
+    0.058,
+    0.391,
+    0.49,
+    0.421,
+    0.074,
+    0.519,
+    0.051,
+    0.099
+   ],
+   "mean_s": 0.241
+  },
+  "файл": "out/path3_pauzy/a_rovnaya_300ms_vezde.wav"
+ },
+ {
+  "вариант": "b_osmyslennaya_korotkie_dlinnye",
+  "паузы_заданные_мс": [
+   150,
+   200,
+   700,
+   900,
+   0
+  ],
+  "ssml": "<speak><prosody rate=\"medium\" pitch=\"medium\">Мы прочитали все отчёты.<break time=\"150ms\"/> сверили цифры.<break time=\"200ms\"/> и честно говоря ничего нового не нашли.<break time=\"700ms\"/> но через час пришёл новый отчёт.<break time=\"900ms\"/> и в нём была ошибка в самом начале расчёта.</prosody></speak>",
+  "длительность_с": 9.863,
+  "ebur128": {
+   "LRA_LU": 4.7,
+   "integrated_LUFS": -19.7,
+   "peak_dBFS": -1.1,
+   "raw_tail": "ness:\n    I:         -19.7 LUFS\n    Threshold: -30.3 LUFS\n\n  Loudness range:\n    LRA:         4.7 LU\n    Threshold: -41.2 LUFS\n    LRA low:   -24.0 LUFS\n    LRA high:  -19.3 LUFS\n\n  True peak:\n    Peak:       -1.1 dBFS\n[out#0/null @ 0x7e632c0] video:0KiB audio:925KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:09.86 bitrate=N/A speed= 156x    \n"
+  },
+  "f0": {
+   "median_f0_hz": 111.3,
+   "std_f0_hz": 399.5,
+   "std_f0_hz_robust": 17.8,
+   "voiced_frames": 402,
+   "total_frames": 925,
+   "выброс_кадров_вне_диапазона": 111
+  },
+  "паузы_измеренные_silencedetect": {
+   "count": 9,
+   "durations_s": [
+    0.062,
+    0.058,
+    0.227,
+    0.391,
+    0.827,
+    0.074,
+    1.113,
+    0.051,
+    0.098
+   ],
+   "mean_s": 0.322
+  },
+  "файл": "out/path3_pauzy/b_osmyslennaya_korotkie_dlinnye.wav"
+ }
+]

@@ -9,12 +9,12 @@ media: assets/images/s18-atmospheric-model.png
 media_caption: "Сетка физической модели"
 blocks:
   - label: "Факт"
-    value: "954 гПа"
+    value: "954 гПа"
     note: "упало с 988 за сутки"
   - label: "Физические"
-    value: "950–953 гПа"
+    value: "950–953 гПа"
   - label: "Обученные"
-    value: "951–955 гПа"
+    value: "951–955 гПа"
     note: "давление взяли, ветер — нет"
     key: true
 itog:

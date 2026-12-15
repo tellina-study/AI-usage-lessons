@@ -6,13 +6,13 @@ razdel: "Публикационный конвейер"
 timing_min: 1.5
 source: "[Springer Nature, Research Integrity — отзывы 2025 и первого полугодия 2026](https://www.springernature.com/gp/advancing-discovery/research-integrity)"
 blocks:
-  - label: "Отзывы, 2025 год"
-    value: "1 462"
+  - label: "Отзывы, 2025 год"
+    value: "1 462"
     note: "57% — работы до января 2024"
     key: true
   - label: "Поиск по корпусу"
-    value: "138 млн статей"
-    note: "источник корпуса — 200 млн"
+    value: "138 млн статей"
+    note: "источник корпуса — 200 млн"
 # СЧЁТЧИК СТУПЕНИ. Число — разность двух соседних накопительных счётов главы
 # (способ и таблица — `rework/numbers-lock/NUMBERS-LOCK.md` §8.3); из вердиктов
 # и из реестра он не выводится. Главного числа закрытия здесь нет: оно живёт

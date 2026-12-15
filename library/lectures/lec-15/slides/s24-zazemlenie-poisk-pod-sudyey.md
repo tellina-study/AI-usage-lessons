@@ -9,7 +9,7 @@ ikonki:
   mode: grid
   cols: 4
   cards:
-    - {icon: "brain", text: "Математик: 90 минут на задачу"}
+    - {icon: "brain", text: "Математик: 90 минут на задачу"}
     - {icon: "shield-check", text: "Решатели и библиотека доказательств"}
     - {icon: "search", text: "Полный перебор и факторные планы"}
     - {icon: "gauge", text: "Байесовская оптимизация", gold: true}

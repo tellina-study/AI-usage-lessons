@@ -5,8 +5,6 @@ title: "Поиск транзитов в кривых блеска против 
 razdel: "Расчёт и данные"
 timing_min: 2.5
 source: "[Huang S., Jiang C., arXiv 2512.00967 (2025)](https://arxiv.org/abs/2512.00967)"
-media: assets/images/s21-tess.jpg
-media_caption: "Космический телескоп TESS"
 blocks:
   - label: "Пропустить транзит"
     value: "планета потеряна"
@@ -22,6 +20,8 @@ itog:
   yarlyk: "Переехало"
   text: "просев ускорился, подтверждает кандидата прежний конвейер"
 status: draft
+media: assets/images/tess-vklad-odinnadtsati-priznakov.png
+media_caption: "Вклад признаков в решение модели по данным TESS"
 ---
 
 ## Видимый текст слайда

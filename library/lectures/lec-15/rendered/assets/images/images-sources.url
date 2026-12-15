@@ -327,3 +327,18 @@ spisok-ssylok-s-pustyshkami.png | Ярус 1 снимок предмета ра�
 карточка. Снимок не поставлен. Раздел «Анализ данных» признак держит и без него:
 из восьми его кадров шесть несут снимок — s18, s18a, s20, s20b, s21, s22, — и самая
 длинная цепочка кадров без снимка и без схемы в разделе равна одному кадру.
+
+## Иллюстрации для доработки подачи
+
+tokamak-tcv.jpg | Викисклад | https://commons.wikimedia.org/wiki/File:TCV-img1436-0036.jpg
+  # Claude Raggi, CRPP-EPFL, Association Suisse-Euratom. CC BY-SA 2.5. Уменьшен размер. s32a и обложка.
+perovskit-ustroystvo-elementa.png | Викисклад | https://commons.wikimedia.org/wiki/File:Thin_film_perovskite_solar_cell_and_perovskite_on_silicon_tandem_solar_cell.png
+  # NREL / U.S. DOE. Public domain по карточке изображения. Схема архитектуры, не образец из исследования на s05i.
+dolya-rabot-s-ii.png | диаграмма по числам слайда s05b | https://arxiv.org/abs/2412.07727
+  # Сетка из тысячи клеток. 7,5 закрашенных клетки соответствуют 0,75% после округления.
+issledovaniya-chetyre-primera.jpg | коллаж для s02 из четырёх изображений
+  # AlphaFold SMIM34: LeahRudy, CC BY-SA 4.0, см. predskazannaya-struktura-belka.url.
+  # Реконструкция MICrONS: Allen Institute, см. rekonstruktsiya-zritelnoy-kory-myshi.url.
+  # Роботы A-Lab: Extended Data статьи Nature 624:86–91 (2023), CC BY 4.0, см. запись alab-roboty-manipulyatory.png.
+  # Токамак TCV: Claude Raggi, CRPP-EPFL, Association Suisse-Euratom, CC BY-SA 2.5, см. запись tokamak-tcv.jpg.
+  # Изображения уменьшены с сохранением пропорций и сведены на белом поле.

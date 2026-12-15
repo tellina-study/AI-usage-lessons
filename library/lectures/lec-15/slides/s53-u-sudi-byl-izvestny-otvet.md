@@ -1,7 +1,7 @@
 ---
 id: s53
 type: content
-title: "У судьи был заранее известный ответ"
+title: "Как подтверждались достижения"
 razdel: "Сборка"
 timing_min: 1.5
 source: "—"

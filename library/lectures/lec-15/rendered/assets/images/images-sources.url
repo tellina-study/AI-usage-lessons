@@ -342,3 +342,10 @@ issledovaniya-chetyre-primera.jpg | коллаж для s02 из четырёх 
   # Роботы A-Lab: Extended Data статьи Nature 624:86–91 (2023), CC BY 4.0, см. запись alab-roboty-manipulyatory.png.
   # Токамак TCV: Claude Raggi, CRPP-EPFL, Association Suisse-Euratom, CC BY-SA 2.5, см. запись tokamak-tcv.jpg.
   # Изображения уменьшены с сохранением пропорций и сведены на белом поле.
+
+dolya-statey-s-ii-pomesyachno.png | график s05ba по исходным данным Nature | https://doi.org/10.1038/s41586-025-09922-y
+dolya-statey-s-ii-po-disciplinam.png | таблица s05bb по исходным данным Nature | https://doi.org/10.1038/s41586-025-09922-y
+  # Hao и др., Fig. 1d. https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-09922-y/MediaObjects/41586_2025_9922_MOESM5_ESM.xlsx
+  # Лист d. x=0 соответствует январю 1980, x=542 — марту 2025. Значения в процентах.
+  # Ряд с января 2020 по март 2025 сохранён в dolya-statey-s-ii-2020-2025.csv.
+  # Таблица по дисциплинам показывает среднее месячных долей за январь, февраль и март каждого года.

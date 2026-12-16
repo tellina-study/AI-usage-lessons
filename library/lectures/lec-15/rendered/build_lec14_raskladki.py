@@ -512,8 +512,31 @@ def content(p, sl, root):
     return s
 
 
+def chart(p, sl, root):
+    """Диаграмма занимает ширину кадра, пояснение остаётся под ней."""
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    top = heading(s, sl)
+    bottom = body_bot(sl)
+    runs = body_runs(sl, sizes={"para": 16.0})
+    text_h = metrics.runs_h(runs, FULL_W, 1.24) if runs else 0.0
+    img = media_of(sl)
+    if img:
+        chart_h = bottom - top - text_h - (GAP if runs else 0.0)
+        media.draw_bez_korobki(s, sl.sid, img, MX, top, FULL_W, chart_h)
+    else:
+        report.warn(f"[кадр] {sl.sid}: отсутствует диаграмма")
+    if runs:
+        prims.text_runs(s, MX, bottom - text_h, FULL_W, text_h, runs,
+                        ls=1.24, tag=f"{sl.sid}/пояснение")
+        body_mark(sl)
+    footer(s, sl)
+    return s
+
+
 BUILDERS = {
     "cover": cover,
+    "chart": chart,
     "hero_cover": hero_cover,
     "section_divider": divider,
     "stage_overview": stage_overview,

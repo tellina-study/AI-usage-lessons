@@ -355,9 +355,12 @@ publikatsii-ii-wos-kolichestvo.png | Stanford AI Index 2026, рис. 5.1.1–5.1
 publikatsii-ii-informatika-kolichestvo.png | Stanford AI Index 2026, рис. 1.6.1 | https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf#page=48
   # Исходный fig_1.6.1.csv: https://drive.google.com/drive/folders/1T2iCdWVUhQOfdeStFb5eKf4ConG5Wnqv
   # Для обоих рядов Stanford остаток = число, отнесённое к теме ИИ / исходная доля − число по теме ИИ.
-publikatsii-ii-matematika-kolichestvo.png | Epoch AI | https://epoch.ai/data/ai-research-use
-  # https://epoch.ai/data/ai_research_use_monthly.csv, строки arxiv,math без поддисциплины, январь 2025 — сентябрь 2026.
+epoch-kolichestvo-po-oblastyam.png и epoch-doli-po-oblastyam.png | Epoch AI | https://epoch.ai/data/ai-research-use
+  # https://epoch.ai/data/ai_research_use_monthly.csv, четыре агрегированных ряда без поддисциплин. На кадрах показан январь 2025 — ноябрь 2026.
   # Остальные препринты = examined − acknowledged. Использована выгрузка от 16.12.2026.
-  # Все использованные ряды сохранены в publikatsii-ii-kolichestvo.csv.
+  # Полные ряды Epoch сохранены в epoch-preprinty-po-oblastyam.csv. В publikatsii-ii-kolichestvo.csv оставлены годовые ряды Stanford и месячный ряд математики.
+  # Вехи на месячном графике математики в 2026: 07.04 Mythos Preview (ограниченный запуск), https://www.anthropic.com/project/glasswing
+  # 09.06 Fable 5, https://claude.com/changelog/claude-fable-5-and-mythos-5
+  # 03.09 начало развёртывания GPT-6 Astra, https://openai.com/index/gpt-6-astra/
   # Расширенная матрица s05bb: dolya-statey-s-ii-matrica.csv.
-  # Информатика — годовые доли из fig_1.6.1.csv Stanford AI Index. Математика — за январь–март сумма acknowledged / сумма examined по строкам arxiv,math без поддисциплины в Epoch AI.
+  # Информатика — годовые доли из fig_1.6.1.csv Stanford AI Index. Математика — сумма acknowledged / сумма examined по календарным годам, строки arxiv,math без поддисциплины в Epoch AI. За 2026 год учтены январь–ноябрь из выгрузки от 16.12.2026.

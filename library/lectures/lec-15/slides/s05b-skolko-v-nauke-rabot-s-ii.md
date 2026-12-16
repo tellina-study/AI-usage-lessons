@@ -3,7 +3,7 @@ id: s05b
 type: assertion_visual
 title: "Как часто ИИ применяли в шести естественных науках"
 razdel: "Вход"
-timing_min: 1.5
+timing_min: 1.0
 source: "[Hao и др., Nature (2026)](https://doi.org/10.1038/s41586-025-09922-y)"
 figure:
   value: "0,75%"

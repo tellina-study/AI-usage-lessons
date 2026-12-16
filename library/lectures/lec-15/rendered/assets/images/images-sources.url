@@ -349,3 +349,13 @@ dolya-statey-s-ii-po-disciplinam.png | таблица s05bb по исходны�
   # Лист d. x=0 соответствует январю 1980, x=542 — марту 2025. Значения в процентах.
   # Ряд с января 2020 по март 2025 сохранён в dolya-statey-s-ii-2020-2025.csv.
   # Таблица по дисциплинам показывает среднее месячных долей за январь, февраль и март каждого года.
+
+publikatsii-ii-wos-kolichestvo.png | Stanford AI Index 2026, рис. 5.1.1–5.1.2 | https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_5_science.pdf#page=4
+  # Исходные fig_5.1.1.csv и fig_5.1.2.csv: https://drive.google.com/drive/folders/1AluiHGP-8-R_zMIiM8an6eK8CjfC4dGC
+publikatsii-ii-informatika-kolichestvo.png | Stanford AI Index 2026, рис. 1.6.1 | https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf#page=48
+  # Исходный fig_1.6.1.csv: https://drive.google.com/drive/folders/1T2iCdWVUhQOfdeStFb5eKf4ConG5Wnqv
+  # Для обоих рядов Stanford остаток = число, отнесённое к теме ИИ / исходная доля − число по теме ИИ.
+publikatsii-ii-matematika-kolichestvo.png | Epoch AI | https://epoch.ai/data/ai-research-use
+  # https://epoch.ai/data/ai_research_use_monthly.csv, строки arxiv,math без поддисциплины, январь 2025 — сентябрь 2026.
+  # Остальные препринты = examined − acknowledged. Использована выгрузка от 16.12.2026.
+  # Все использованные ряды сохранены в publikatsii-ii-kolichestvo.csv.

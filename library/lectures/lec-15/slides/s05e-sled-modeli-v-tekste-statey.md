@@ -3,7 +3,7 @@ id: s05e
 type: assertion_visual
 title: "Биомедицинские рефераты 2024 года со следом модели"
 razdel: "Вход"
-timing_min: 1.0
+timing_min: 0.6
 source: "[Кобак Д. и др., Science Advances 11, eadt3813 (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12219543/)"
 # АДРЕС ССЫЛКИ ПЕРЕВЕДЁН НА ОТКРЫТЫЙ ПОЛНЫЙ ТЕКСТ 15.12.2026. Издательский адрес
 # `science.org/doi/pdf/10.1126/sciadv.adt3813` отдаёт 403 всякому, кто не внутри

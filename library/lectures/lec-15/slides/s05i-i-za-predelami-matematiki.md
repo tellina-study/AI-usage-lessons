@@ -3,7 +3,7 @@ id: s05i
 type: assertion_visual
 title: "Роболиния выпускает солнечные элементы с меньшим разбросом"
 razdel: "Вход"
-timing_min: 1.5
+timing_min: 1.0
 source: "[Автономная перовскитная линия, Nature (14 апреля 2026)](https://doi.org/10.1038/s41586-026-10482-y) · [База предсказанных структур, EMBL-EBI](https://alphafold.ebi.ac.uk/)"
 blocks:
   - label: "Солнечный элемент со сборочной установки"

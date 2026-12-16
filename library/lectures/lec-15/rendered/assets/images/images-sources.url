@@ -359,3 +359,5 @@ publikatsii-ii-matematika-kolichestvo.png | Epoch AI | https://epoch.ai/data/ai-
   # https://epoch.ai/data/ai_research_use_monthly.csv, строки arxiv,math без поддисциплины, январь 2025 — сентябрь 2026.
   # Остальные препринты = examined − acknowledged. Использована выгрузка от 16.12.2026.
   # Все использованные ряды сохранены в publikatsii-ii-kolichestvo.csv.
+  # Расширенная матрица s05bb: dolya-statey-s-ii-matrica.csv.
+  # Информатика — годовые доли из fig_1.6.1.csv Stanford AI Index. Математика — за январь–март сумма acknowledged / сумма examined по строкам arxiv,math без поддисциплины в Epoch AI.

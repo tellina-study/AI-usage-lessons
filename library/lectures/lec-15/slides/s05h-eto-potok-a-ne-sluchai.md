@@ -3,7 +3,7 @@ id: s05h
 type: assertion_visual
 title: "Сколько результатов такого класса вышло за 2026 год"
 razdel: "Вход"
-timing_min: 2.0
+timing_min: 1.4
 source: "[Сводка математических результатов, полученных с ИИ](https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence) · [Каталог рукописей OpenAI](https://github.com/openai/math)"
 # БЕЗ ИЗОБРАЖЕНИЯ. Предмет кадра — счёт; снимка у счёта нет, а рисовать
 # «поток» метафорой значит украшать то, что уже сказано числом.

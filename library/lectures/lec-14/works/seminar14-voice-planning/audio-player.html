@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Семинар 14 — аудиоматериалы</title>
+<style>
+  :root { color-scheme: light; --navy:#14263a; --teal:#13828e; --gold:#daa447; --pale:#edf5f6; }
+  body { margin:0; background:#f7f9fb; color:#1e2d3b; font:16px/1.5 system-ui,sans-serif; }
+  header { background:var(--navy); color:white; padding:2rem max(1.2rem,calc((100vw - 940px)/2)); border-bottom:6px solid var(--teal); }
+  main { max-width:940px; margin:2rem auto; padding:0 1.2rem 4rem; }
+  h1 { margin:0 0 .4rem; font-size:2rem; } h2 { margin-top:2rem; color:var(--navy); }
+  .item { background:white; border-left:5px solid var(--teal); padding:1rem 1.2rem; margin:.8rem 0; border-radius:8px; box-shadow:0 2px 8px #18304712; }
+  .item strong { display:block; } .item p { margin:.25rem 0 .7rem; color:#596b7c; }
+  audio { width:100%; } .note { background:#fff7e7; border-left-color:var(--gold); }
+  code { font-size:.86em; overflow-wrap:anywhere; }
+</style>
+<header><h1>Семинар 14 · аудиоматериалы</h1><div>Плейлист для презентации «От финального голоса к решениям»</div></header>
+<main>
+  <h2>Открывающий пример и версии «Хамелеона»</h2>
+  <section class="item"><strong>Финальная озвучка со звуковым оформлением · 4:27.69</strong><p>VoxCPM2 · речь, джинглы и эффекты. Основной аудиопример для начала семинара.</p><audio controls preload="none" src="assets/audio/chameleon/01-hameleon-final-with-sfx.wav"></audio></section>
+  <section class="item"><strong>Финальная речь без звуков · 3:54.79</strong><p>Тот же рассказ без эффектов и джинглов.</p><audio controls preload="none" src="assets/audio/chameleon/02-hameleon-final-speech-only.wav"></audio></section>
+  <section class="item"><strong>ESpeech, прямая версия · 2:48.74</strong><p>Альтернативная производственная версия. Перед количественным сравнением нужно сверить полноту текста и сегментацию.</p><audio controls preload="none" src="assets/audio/chameleon/03-hameleon-espeech-direct.wav"></audio></section>
+  <section class="item"><strong>ESpeech с побитными референсами · 4:00.93</strong><p>Отдельные голосовые референсы для каждого аудиобита.</p><audio controls preload="none" src="assets/audio/chameleon/04-hameleon-espeech-bit-references.wav"></audio></section>
+  <section class="item"><strong>Гибрид VoxCPM2 + ESpeech · 4:15.20</strong><p>ESpeech создаёт аудио-подсказку, итоговая генерация выполняется VoxCPM2; это не чистый результат одного ESpeech.</p><audio controls preload="none" src="assets/audio/chameleon/05-hameleon-vox-espeech-accent-hybrid.wav"></audio></section>
+
+  <h2>Роли в финальной версии</h2>
+  <section class="item"><strong>Рассказчик · бит 1</strong><audio controls preload="none" src="assets/audio/chameleon/roles/bit-001-narrator.wav"></audio></section>
+  <section class="item"><strong>Хрюкин · бит 5</strong><audio controls preload="none" src="assets/audio/chameleon/roles/bit-005-khryukin.wav"></audio></section>
+  <section class="item"><strong>Елдырин · бит 14</strong><audio controls preload="none" src="assets/audio/chameleon/roles/bit-014-eldyrin.wav"></audio></section>
+  <section class="item"><strong>Очумелов · бит 24</strong><audio controls preload="none" src="assets/audio/chameleon/roles/bit-024-ochumelov.wav"></audio></section>
+  <section class="item"><strong>Толпа · бит 38</strong><audio controls preload="none" src="assets/audio/chameleon/roles/bit-038-crowd.wav"></audio></section>
+
+  <h2>Сравнение тембра и выразительности</h2>
+  <section class="item"><strong>Живой эталон, LibriVox · 12 секунд</strong><audio controls preload="none" src="assets/audio/comparison/01-live-reference-public-domain.wav"></audio></section>
+  <section class="item"><strong>Silero KSENIYA · 12 секунд</strong><audio controls preload="none" src="assets/audio/comparison/04-silero-kseniya.wav"></audio></section>
+  <section class="item"><strong>Silero EUGENE · 10 секунд</strong><audio controls preload="none" src="assets/audio/comparison/10-silero-eugene.wav"></audio></section>
+  <section class="item"><strong>Piper DENIS · 13 секунд</strong><audio controls preload="none" src="assets/audio/comparison/03-piper-denis.wav"></audio></section>
+  <section class="item"><strong>Piper DMITRI · 12 секунд</strong><audio controls preload="none" src="assets/audio/comparison/09-piper-dmitri.wav"></audio></section>
+  <section class="item note"><strong>Оговорка</strong><p>Эти пять файлов относятся к отдельному четырёхфразовому замеру Silero/Piper/эталона. Это не контролируемое A/B/C-сравнение VoxCPM2, Silero и ESpeech.</p></section>
+  <section class="item"><strong>Silero EUGENE · «Нешто она достанет до пальца?»</strong><p>Отдельно выделенная общая реплика для будущего раунда сравнения. Соответствующие WAV VoxCPM2 и ESpeech пока не собраны.</p><audio controls preload="none" src="assets/audio/comparison/silero-eugene-chameleon-question.wav"></audio></section>
+
+  <h2>Инструкция VoxCPM2 · один пример</h2>
+  <section class="item"><strong>Старая общая инструкция</strong><p>«Живо, с выражением, меняя интонацию».</p><audio controls preload="none" src="assets/audio/comparison/voxcpm-prompt-old-generic.wav"></audio></section>
+  <section class="item"><strong>Перебор: почти кричит</strong><p>Пример чрезмерно буквальной инструкции, где модель повышает голос.</p><audio controls preload="none" src="assets/audio/comparison/voxcpm-prompt-overdone-shouting.wav"></audio></section>
+  <section class="item"><strong>Финальная контролируемая подача Очумелова</strong><p>Итоговый производственный фрагмент, не парный A/B на том же тексте.</p><audio controls preload="none" src="assets/audio/comparison/voxcpm-final-controlled-ochumelov.wav"></audio></section>
+
+  <h2>Фонетическое ударение в Silero</h2>
+  <section class="item"><strong>Silero: «Старый замок стоял на горе» с `+`</strong><audio controls preload="none" src="assets/audio/stress/silero-zamok-with-plus.wav"></audio></section>
+  <section class="item"><strong>Silero: та же фраза без `+`</strong><audio controls preload="none" src="assets/audio/stress/silero-zamok-without-plus.wav"></audio></section>
+  <section class="item note"><strong>Оговорка</strong><p>В исходном замере файлы отличаются по SHA-256, то есть маркер изменил синтез. Правильность позиции ударения подтверждается прослушиванием в контексте, а не только тем, что WAV изменился.</p></section>
+</main>
+</html>

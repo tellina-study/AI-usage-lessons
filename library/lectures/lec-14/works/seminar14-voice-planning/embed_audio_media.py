@@ -13,23 +13,25 @@ PPTX = ROOT / "seminar14.pptx"
 AUDIO = {
     2: [("assets/audio/chameleon/01-hameleon-final-with-sfx.wav", "Финальный Хамелеон")],
     4: [
-        ("assets/audio/comparison/chameleon-question-voxcpm2.wav", "VoxCPM2: общая реплика"),
-        ("assets/audio/comparison/silero-eugene-chameleon-question.wav", "Silero EUGENE: общая реплика"),
-        ("assets/audio/comparison/chameleon-question-espeech.wav", "ESpeech: общая реплика"),
+        ("assets/audio/comparison/chameleon-opening-emotion-voxcpm2.wav", "VoxCPM2: первые две фразы и эмоциональная реплика"),
+        ("assets/audio/comparison/silero-eugene-chameleon-question.wav", "Silero EUGENE: короткая контрольная реплика; не полный набор"),
+        ("assets/audio/comparison/chameleon-opening-emotion-espeech.wav", "ESpeech: первые две фразы и эмоциональная реплика"),
     ],
-    5: [("assets/audio/comparison/silero-eugene-chameleon-question.wav", "Silero EUGENE: общая реплика")],
+    6: [
+        ("assets/audio/comparison/voxcpm-prompt-no-description.wav", "VoxCPM2: без описания"),
+        ("assets/audio/comparison/voxcpm-prompt-short-description.wav", "VoxCPM2: короткая общая инструкция"),
+        ("assets/audio/comparison/voxcpm-prompt-full-description.wav", "VoxCPM2: полное описание"),
+    ],
     7: [
-        ("assets/audio/comparison/voxcpm-prompt-old-generic.wav", "VoxCPM2: общая инструкция"),
-        ("assets/audio/comparison/voxcpm-prompt-overdone-shouting.wav", "VoxCPM2: чрезмерная инструкция"),
-        ("assets/audio/comparison/voxcpm-final-controlled-ochumelov.wav", "VoxCPM2: подача Очумелова"),
-    ],
-    8: [
         ("assets/audio/chameleon/roles/bit-001-narrator.wav", "Рассказчик"),
         ("assets/audio/chameleon/roles/bit-005-khryukin.wav", "Хрюкин"),
         ("assets/audio/chameleon/roles/bit-014-eldyrin.wav", "Елдырин"),
         ("assets/audio/chameleon/roles/bit-024-ochumelov.wav", "Очумелов"),
         ("assets/audio/chameleon/roles/bit-038-crowd.wav", "Толпа"),
     ],
+    9: [("assets/audio/chameleon/long/01-ochumelov-long-one-instruction-no-reference.wav", "Длинная реплика: одна инструкция, без референса")],
+    10: [("assets/audio/chameleon/long/02-ochumelov-chunks-no-reference.wav", "Чанки Очумелова без референса")],
+    11: [("assets/audio/chameleon/long/03-ochumelov-chunks-with-reference.wav", "Сборка чанков с голосовым референсом")],
     13: [
         ("assets/audio/stress/silero-zamok-with-plus.wav", "Silero: с маркером ударения"),
         ("assets/audio/stress/silero-zamok-without-plus.wav", "Silero: без маркера ударения"),
@@ -169,7 +171,7 @@ def package_audio():
                         raise RuntimeError(f"External audio link remains in {name}")
                     if not rel.get("Target", "").startswith("../media/audio"):
                         raise RuntimeError(f"Unexpected audio target in {name}: {rel.get('Target')}")
-        for number in (2, 4, 5, 7, 8, 13, 16):
+        for number in (2, 4, 6, 7, 9, 10, 11, 13, 16):
             slide = etree.fromstring(archive.read(f"ppt/slides/slide{number}.xml"))
             if not slide.xpath("//p14:media[@r:embed]", namespaces={"p14": P14[1:-1], "r": R_NS[1:-1]}):
                 raise RuntimeError(f"Missing embedded media reference on slide {number}")

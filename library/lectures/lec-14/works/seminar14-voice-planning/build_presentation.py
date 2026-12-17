@@ -82,13 +82,16 @@ def draw_points(slide, points, x=0.9, y=1.75, w=11.5, card_h=0.72, gap=0.20, siz
                 valign=MSO_ANCHOR.MIDDLE)
 
 
-def card_columns(slide, columns, points, y=2.0):
+def card_columns(slide, columns, points, y=2.0, highlight=None):
     n = len(columns); gap = 0.22; x0 = 0.72; total = 11.9
     cw = (total - gap * (n - 1)) / n
     for i, label in enumerate(columns):
         x = x0 + i * (cw + gap)
-        rect(slide, x, y, cw, 0.72, NAVY, radius=True)
-        textbox(slide, x + 0.08, y + 0.07, cw - 0.16, 0.54, label, 19, WHITE, True, PP_ALIGN.CENTER)
+        selected = label == highlight
+        rect(slide, x, y, cw, 0.82 if selected else 0.72,
+             OCEAN if selected else NAVY, radius=True, line=GOLD if selected else None)
+        textbox(slide, x + 0.08, y + 0.07, cw - 0.16, 0.54, label, 20 if selected else 19,
+                WHITE, True, PP_ALIGN.CENTER)
     draw_points(slide, points, x=0.9, y=y + 1.18, w=11.5, card_h=0.78, gap=0.17, size=20)
 
 
@@ -201,7 +204,7 @@ for i, data in enumerate(DATA["slides"], start=1):
     add_title(slide,data["title"],data["time"],i,len(DATA["slides"]))
     mode=data.get("mode")
     if mode=="cards": draw_cards(slide,data.get("points",[]))
-    elif mode in ("comparison",): card_columns(slide,data.get("columns",[]),data.get("points",[]))
+    elif mode in ("comparison",): card_columns(slide,data.get("columns",[]),data.get("points",[]),highlight=data.get("highlight_column"))
     elif mode in ("process","flow"):
         draw_flow(slide,data.get("points",[]))
     elif mode=="audio": draw_audio(slide,data)

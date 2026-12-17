@@ -107,30 +107,42 @@ def draw_flow(slide, points):
             textbox(slide, x+cw-0.02, 3.05, gap+0.06, 0.5, "→", 23, GOLD, True, PP_ALIGN.CENTER)
 
 
-def draw_table(slide, columns, rows):
-    x, y, w = 0.72, 1.85, 11.9
-    n = len(columns); cw = w/n
+def draw_table(slide, columns, rows, width=11.9, row_height=0.9, row_gap=0.14):
+    x, y, w = 0.72, 1.85, width
+    weights = DATA.get("_current_table_widths")
+    n = len(columns)
+    widths = [w * v for v in weights] if weights and len(weights) == n else [w/n] * n
+    edges = [x]
+    for cw0 in widths: edges.append(edges[-1] + cw0)
     for i, label in enumerate(columns):
-        rect(slide, x+i*cw, y, cw-0.04, 0.62, NAVY, radius=True)
-        textbox(slide, x+i*cw+0.08, y+0.04, cw-0.20, 0.5, label, 15, WHITE, True, PP_ALIGN.CENTER)
-    rh = 0.9
+        cw = widths[i]
+        rect(slide, edges[i], y, cw-0.04, 0.62, NAVY, radius=True)
+        textbox(slide, edges[i]+0.08, y+0.04, cw-0.20, 0.5, label, 15, WHITE, True, PP_ALIGN.CENTER)
+    rh = row_height
     for ri, row in enumerate(rows):
-        yy = y+0.76+ri*(rh+0.14)
+        yy = y+0.76+ri*(rh+row_gap)
         for ci, value in enumerate(row):
-            rect(slide, x+ci*cw, yy, cw-0.05, rh, PALE if ri%2==0 else LIGHT, radius=True)
-            textbox(slide, x+ci*cw+0.12, yy+0.05, cw-0.28, rh-0.1, value, 15 if ci else 16, INK, ci==0,
+            cw = widths[ci]
+            rect(slide, edges[ci], yy, cw-0.05, rh, PALE if ri%2==0 else LIGHT, radius=True)
+            cell_size = DATA.get("_current_table_font_size") or (15 if ci else 16)
+            textbox(slide, edges[ci]+0.12, yy+0.05, cw-0.28, rh-0.1, value, cell_size, INK, ci==0,
                     PP_ALIGN.CENTER if ci else None)
+    footer = DATA.get("_current_table_footer")
+    if footer:
+        textbox(slide, 0.85, y+0.82+len(rows)*(rh+row_gap), 11.6, 0.78, footer, 11, MUTED,
+                False, valign=MSO_ANCHOR.TOP)
 
 
 def draw_bars(slide, bars, chart_title, caveat=None):
     textbox(slide, 0.9, 1.58, 11.4, 0.45, chart_title, 16, MUTED, True)
-    maxv = max(float(v) for _,v in bars) or 1
+    val = lambda value: float(str(value).replace(",", "."))
+    maxv = max(val(v) for _,v in bars) or 1
     y0 = 2.15; row_h = min(0.72, 3.9/len(bars))
     for i,(label,value) in enumerate(bars):
         yy = y0+i*row_h
         textbox(slide, 0.9, yy, 2.35, 0.42, label, 15, INK, True)
         rect(slide, 3.28, yy+0.08, 7.75, 0.27, PALE, radius=True)
-        rect(slide, 3.28, yy+0.08, 7.75*float(value)/maxv, 0.27, OCEAN if i else GOLD, radius=True)
+        rect(slide, 3.28, yy+0.08, 7.75*val(value)/maxv, 0.27, OCEAN if i else GOLD, radius=True)
         textbox(slide, 11.15, yy-0.02, 1.15, 0.42, str(value), 16, NAVY, True, PP_ALIGN.RIGHT)
     if caveat:
         rect(slide, 0.9, 6.0, 11.45, 0.7, RGBColor(255,247,231), radius=True)
@@ -170,11 +182,84 @@ def draw_statcards(slide, stats):
 
 def draw_audio(slide, data):
     rect(slide, 1.05, 2.0, 11.15, 2.6, NAVY, radius=True)
-    textbox(slide, 1.35, 2.25, 1.2, 1.6, "▶", 50, GOLD, True, PP_ALIGN.CENTER)
-    textbox(slide, 2.75, 2.32, 8.8, 0.62, "АУДИОПРИМЕР", 16, RGBColor(187,218,224), True)
+    textbox(slide, 1.4, 2.22, 10.1, 0.48, "АУДИО · в PPTX нажмите значок WAV справа; PDF статичен", 15, RGBColor(187,218,224), True)
     media = str(data.get("media", ""))
-    textbox(slide, 2.75, 3.0, 8.8, 0.9, media, 19, WHITE, True)
+    textbox(slide, 1.4, 2.9, 10.1, 0.62 if data.get("prompt") else 0.9, media,
+            17 if data.get("prompt") else 19, WHITE, True)
+    if data.get("prompt"):
+        textbox(slide, 1.4, 3.58, 10.1, 0.82, data["prompt"], 16,
+                RGBColor(220,232,238), False, valign=MSO_ANCHOR.TOP)
     draw_points(slide, data.get("points", []), x=1.0, y=4.95, w=11.2, card_h=0.55, gap=0.12, size=16)
+
+
+def draw_paired_audio(slide, data):
+    labels = data.get("pair_labels", [])
+    for i, label in enumerate(labels):
+        x = 0.9 + i*6.02
+        rect(slide,x,2.0,5.75,1.08,PALE,radius=True)
+        textbox(slide,x+0.78,2.12,4.76,0.82,label,17,NAVY,True)
+    textbox(slide,0.9,3.28,11.45,0.34,"В PPTX нажмите значок WAV у карточки; PDF статичен.",13,MUTED,True,PP_ALIGN.CENTER)
+    draw_points(slide, data.get("points", []), x=1.0, y=3.78, w=11.2, card_h=0.62, gap=0.16, size=16)
+
+
+def draw_prompts(slide, data):
+    columns = data.get("columns", [])
+    prompts = data.get("prompts", [])
+    gap = 0.22; x0 = 0.72; total = 11.9
+    cw = (total-gap*(len(columns)-1))/len(columns)
+    if data.get("shared_line"):
+        textbox(slide,0.9,1.56,11.5,0.45,data["shared_line"],16,OCEAN,True,PP_ALIGN.CENTER)
+    for i, (label, prompt) in enumerate(zip(columns, prompts)):
+        x = x0+i*(cw+gap)
+        rect(slide,x,2.14,cw,0.72,OCEAN if i==0 else NAVY,radius=True,
+             line=GOLD if i==0 else None)
+        textbox(slide,x+0.12,2.19,cw-0.24,0.58,label,18,WHITE,True,PP_ALIGN.CENTER)
+        rect(slide,x,2.98,cw,2.72,PALE,radius=True)
+        textbox(slide,x+0.72,3.16,cw-0.94,2.38,prompt,17,INK,False,
+                valign=MSO_ANCHOR.TOP)
+    textbox(slide,0.9,5.98,11.5,0.56,
+            "Одна реплика и один движок; меняется инструкция. В PPTX клип запускается значком WAV у карточки; PDF статичен.",
+            13,MUTED,True,PP_ALIGN.CENTER)
+
+
+def draw_section(slide, data, index, total):
+    rect(slide,0,0,W,H,NAVY)
+    rect(slide,0.85,1.08,0.13,4.9,GOLD)
+    textbox(slide,1.28,1.45,10.8,0.55,data.get("eyebrow","СЛЕДУЮЩАЯ ЧАСТЬ"),14,GOLD,True)
+    textbox(slide,1.28,2.18,10.6,1.6,data["headline"],34,WHITE,True,valign=MSO_ANCHOR.TOP)
+    textbox(slide,1.3,4.24,10.5,0.95,data.get("subhead",""),21,RGBColor(195,218,225),False,valign=MSO_ANCHOR.TOP)
+    textbox(slide,0.72,7.08,8.5,0.22,"СЕМИНАР 14  ·  СИНТЕЗ РЕЧИ И ОБУЧЕНИЕ",9,RGBColor(195,218,225),True)
+    textbox(slide,10.15,7.04,1.95,0.27,data["time"],11,GOLD,True,PP_ALIGN.RIGHT)
+    textbox(slide,12.18,7.04,0.85,0.27,f"{index:02}/{total:02}",9,RGBColor(195,218,225),False,PP_ALIGN.RIGHT)
+
+
+def draw_training(slide, data):
+    lanes = data.get("lanes", [])
+    for li, lane in enumerate(lanes):
+        y = 1.78 + li * 2.12
+        textbox(slide, 0.9, y, 11.5, 0.34, lane["label"], 16, OCEAN, True)
+        steps = lane["steps"]
+        gap = 0.36; x0 = 0.9; total = 11.5; cw = (total-gap*(len(steps)-1))/len(steps)
+        for i, step in enumerate(steps):
+            x = x0+i*(cw+gap)
+            rect(slide,x,y+0.45,cw,1.08,PALE,radius=True)
+            textbox(slide,x+0.12,y+0.53,cw-0.24,0.92,step,15,INK,True,PP_ALIGN.CENTER)
+            if i < len(steps)-1:
+                textbox(slide,x+cw,y+0.65,gap,0.48,"→",22,GOLD,True,PP_ALIGN.CENTER)
+    textbox(slide,0.92,6.12,11.4,0.55,data.get("validation_line",""),15,NAVY,True,PP_ALIGN.CENTER)
+
+
+def draw_clone(slide, data):
+    rect(slide, 1.05, 1.88, 11.15, 2.08, NAVY, radius=True)
+    textbox(slide, 1.4, 2.1, 10.1, 0.42, "АУДИО · в PPTX нажмите значок WAV справа; PDF статичен", 15, RGBColor(187,218,224), True)
+    textbox(slide, 1.4, 2.62, 10.1, 0.9, data.get("media", ""), 17, WHITE, True)
+    steps = data.get("points", [])
+    gap = 0.18; x0 = 0.82; total = 11.72; cw = (total-gap)/2
+    for i, step in enumerate(steps):
+        col = i%2; row=i//2; x=x0+col*(cw+gap); y=4.22+row*0.88
+        rect(slide,x,y,cw,0.72,PALE,radius=True)
+        textbox(slide,x+0.16,y+0.06,cw-0.32,0.60,step,14,INK,True)
+    textbox(slide,0.9,6.14,11.5,0.42,"Референс задаёт голосовые характеристики, но не обновляет веса модели.",15,OCEAN,True,PP_ALIGN.CENTER)
 
 
 def draw_cards(slide, points):
@@ -189,6 +274,8 @@ def draw_cards(slide, points):
 def draw_summary(slide, points):
     rect(slide,0.85,2.1,11.7,2.6,NAVY,radius=True)
     textbox(slide,1.3,2.3,10.8,1.9,points[0],26,WHITE,True,PP_ALIGN.CENTER)
+    if len(points) > 1:
+        draw_points(slide, points[1:], x=1.0, y=5.0, w=11.2, card_h=0.48, gap=0.12, size=15)
 
 for i, data in enumerate(DATA["slides"], start=1):
     slide=prs.slides.add_slide(blank)
@@ -198,17 +285,38 @@ for i, data in enumerate(DATA["slides"], start=1):
         rect(slide,0.85,1.05,0.13,4.8,GOLD)
         textbox(slide,1.25,1.35,9.9,2.2,DATA["title"],38,WHITE,True,valign=MSO_ANCHOR.TOP)
         textbox(slide,1.28,3.62,9.75,0.85,DATA["subtitle"],21,RGBColor(195,218,225),False,valign=MSO_ANCHOR.TOP)
+        audience_task = DATA.get("audience_task")
+        if audience_task:
+            textbox(slide,1.3,4.7,8.2,0.62,audience_task,16,GOLD,True,valign=MSO_ANCHOR.TOP)
         textbox(slide,9.95,5.05,2.65,1.6,"14",88,RGBColor(67,94,116),True,PP_ALIGN.RIGHT)
         textbox(slide,1.28,6.65,7,0.35,"ПРАКТИЧЕСКАЯ ИСТОРИЯ СИНТЕЗА РЕЧИ",12,GOLD,True)
         add_notes(slide,data); continue
-    add_title(slide,data["title"],data["time"],i,len(DATA["slides"]))
     mode=data.get("mode")
-    if mode=="cards": draw_cards(slide,data.get("points",[]))
+    if mode=="section":
+        draw_section(slide,data,i,len(DATA["slides"]))
+        add_notes(slide,data)
+        continue
+    add_title(slide,data["title"],data["time"],i,len(DATA["slides"]))
+    if mode=="prompts": draw_prompts(slide,data)
+    elif mode=="training": draw_training(slide,data)
+    elif mode=="clone": draw_clone(slide,data)
+    elif mode=="paired_audio": draw_paired_audio(slide,data)
+    elif mode=="cards": draw_cards(slide,data.get("points",[]))
     elif mode in ("comparison",): card_columns(slide,data.get("columns",[]),data.get("points",[]),highlight=data.get("highlight_column"))
     elif mode in ("process","flow"):
         draw_flow(slide,data.get("points",[]))
     elif mode=="audio": draw_audio(slide,data)
-    elif mode=="table": draw_table(slide,data.get("columns",[]),data.get("rows",[]))
+    elif mode=="table":
+        DATA["_current_table_widths"] = data.get("table_widths")
+        DATA["_current_table_footer"] = data.get("table_footer")
+        DATA["_current_table_font_size"] = data.get("table_font_size")
+        draw_table(slide,data.get("columns",[]),data.get("rows",[]),
+                   width=data.get("table_width",11.9),
+                   row_height=data.get("row_height",0.9),
+                   row_gap=data.get("row_gap",0.14))
+        DATA.pop("_current_table_widths", None)
+        DATA.pop("_current_table_footer", None)
+        DATA.pop("_current_table_font_size", None)
     elif mode=="bars": draw_bars(slide,data.get("bars",[]),data.get("chart_title",""),data.get("caveat"))
     elif mode=="metrics": draw_kpis(slide,data)
     elif mode=="statcards": draw_statcards(slide,data.get("stats",[]))

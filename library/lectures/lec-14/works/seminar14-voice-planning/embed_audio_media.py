@@ -14,27 +14,27 @@ AUDIO = {
     2: [("assets/audio/chameleon/01-hameleon-final-with-sfx.wav", "Финальный Хамелеон")],
     4: [
         ("assets/audio/comparison/chameleon-opening-emotion-voxcpm2.wav", "VoxCPM2: первые две фразы и эмоциональная реплика"),
-        ("assets/audio/comparison/silero-eugene-chameleon-question.wav", "Silero EUGENE: короткая контрольная реплика; не полный набор"),
+        ("assets/audio/comparison/chameleon-opening-emotion-silero.wav", "Silero EUGENE: первые две фразы и эмоциональная реплика"),
         ("assets/audio/comparison/chameleon-opening-emotion-espeech.wav", "ESpeech: первые две фразы и эмоциональная реплика"),
     ],
     6: [
-        ("assets/audio/comparison/voxcpm-prompt-no-description.wav", "VoxCPM2: без описания"),
-        ("assets/audio/comparison/voxcpm-prompt-short-description.wav", "VoxCPM2: короткая общая инструкция"),
-        ("assets/audio/comparison/voxcpm-prompt-full-description.wav", "VoxCPM2: полное описание"),
+        ("assets/audio/comparison/voxcpm-prompt-no-description-normalized.wav", "VoxCPM2: без описания"),
+        ("assets/audio/comparison/voxcpm-prompt-short-description-normalized.wav", "VoxCPM2: короткая общая инструкция"),
+        ("assets/audio/comparison/voxcpm-prompt-full-description-normalized.wav", "VoxCPM2: полное описание"),
     ],
-    7: [
-        ("assets/audio/chameleon/roles/bit-001-narrator.wav", "Рассказчик"),
-        ("assets/audio/chameleon/roles/bit-005-khryukin.wav", "Хрюкин"),
-        ("assets/audio/chameleon/roles/bit-014-eldyrin.wav", "Елдырин"),
-        ("assets/audio/chameleon/roles/bit-024-ochumelov.wav", "Очумелов"),
-        ("assets/audio/chameleon/roles/bit-038-crowd.wav", "Толпа"),
+    9: [
+        ("assets/audio/chameleon/roles/normalized/bit-001-narrator-normalized.wav", "Рассказчик"),
+        ("assets/audio/chameleon/roles/normalized/bit-005-khryukin-normalized.wav", "Хрюкин"),
+        ("assets/audio/chameleon/roles/normalized/bit-014-eldyrin-normalized.wav", "Елдырин"),
+        ("assets/audio/chameleon/roles/normalized/bit-024-ochumelov-normalized.wav", "Очумелов"),
+        ("assets/audio/chameleon/roles/normalized/bit-038-crowd-normalized.wav", "Толпа"),
     ],
-    9: [("assets/audio/chameleon/long/01-ochumelov-long-one-instruction-no-reference.wav", "Длинная реплика: одна инструкция, без референса")],
+    8: [("assets/audio/chameleon/long/01-ochumelov-long-one-instruction-no-reference.wav", "Длинная реплика: одна инструкция, без референса")],
     10: [("assets/audio/chameleon/long/02-ochumelov-chunks-no-reference.wav", "Чанки Очумелова без референса")],
     11: [("assets/audio/chameleon/long/03-ochumelov-chunks-with-reference.wav", "Сборка чанков с голосовым референсом")],
     13: [
-        ("assets/audio/stress/silero-zamok-with-plus.wav", "Silero: с маркером ударения"),
         ("assets/audio/stress/silero-zamok-without-plus.wav", "Silero: без маркера ударения"),
+        ("assets/audio/stress/silero-zamok-with-plus.wav", "Silero: с маркером ударения"),
     ],
     16: [("assets/audio/author-voice/levko-voice-clone-seminar14.wav", "Клонированный голос преподавателя")],
 }
@@ -133,6 +133,23 @@ def package_audio():
                 offset.set("y", "1983744")
                 extent.set("cx", "274320")
                 extent.set("cy", "274320")
+            elif slide_number == 6:
+                x_positions = [822960, 4495824, 8199120]
+                offset.set("x", str(x_positions[index]))
+                offset.set("y", "2895600")
+                extent.set("cx", "365760")
+                extent.set("cy", "365760")
+            elif slide_number == 9:
+                offset.set("x", "11094720")
+                offset.set("y", str(2529840 + index * 621792))
+                extent.set("cx", "365760")
+                extent.set("cy", "365760")
+            elif slide_number == 13:
+                x_positions = [914400, 6400800]
+                offset.set("x", str(x_positions[index]))
+                offset.set("y", "1828800")
+                extent.set("cx", "365760")
+                extent.set("cy", "365760")
             else:
                 offset.set("x", str(9144000 + index * 410000))
                 offset.set("y", "1510000")
@@ -171,7 +188,7 @@ def package_audio():
                         raise RuntimeError(f"External audio link remains in {name}")
                     if not rel.get("Target", "").startswith("../media/audio"):
                         raise RuntimeError(f"Unexpected audio target in {name}: {rel.get('Target')}")
-        for number in (2, 4, 6, 7, 9, 10, 11, 13, 16):
+        for number in (2, 4, 6, 9, 8, 10, 11, 13, 16):
             slide = etree.fromstring(archive.read(f"ppt/slides/slide{number}.xml"))
             if not slide.xpath("//p14:media[@r:embed]", namespaces={"p14": P14[1:-1], "r": R_NS[1:-1]}):
                 raise RuntimeError(f"Missing embedded media reference on slide {number}")

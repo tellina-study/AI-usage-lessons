@@ -1,0 +1,8 @@
+https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Suez_Canal_traffic_jam_seen_from_space.jpg/960px-Suez_Canal_traffic_jam_seen_from_space.jpg
+# исходник: s35b-suez-traffic-space.jpg (Copernicus Sentinel-1, 21 и 25 марта 2021)
+# наша правка: переведены ТОЛЬКО подписи-аннотации поверх снимка, сами данные не изменены
+#   Suez -> Суэц · Gulf of Suez -> Суэцкий залив
+#   Ships accumulating in the Gulf of Suez -> Суда скапливаются в Суэцком заливе
+#   21/25 March 2021 -> 21/25 марта 2021 · 3 km -> 3 км
+#   Ever Given оставлено латиницей — имя судна
+# приём: английская подпись стёрта медианным фильтром по своей рамке, русская набрана DejaVu Sans

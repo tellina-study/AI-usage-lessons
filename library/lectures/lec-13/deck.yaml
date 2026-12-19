@@ -1,408 +1,206 @@
 # library/lectures/lec-13/deck.yaml
 #
-# Deck-структура Лекции 13 «AI в логистике и транспорте»
-# v1 по pattern lec-11.
+# Структура деки Лекции 13 «ИИ в логистике и транспорте» — v2, пересборка на deckkit.
+# issue #363. Полная пересборка по `rework/architecture.md` (диагноз + новый скелет).
 #
-# Phase 5-7 multi-artifact pipeline. Issue #135.
+# ВАЖНО: порядок рендера определяется ИМЕНАМИ ФАЙЛОВ в slides/ (sNN-*.md) — см.
+# deckkit/slidefile.slide_files(); список ниже на порядок рендера не влияет. Этот файл —
+# документация и метаданные для критиков и методистов (как у lec-11, #353),
+# build_lec13.py его не читает.
 #
-# Pattern carry-forward от Лекции 11:
-#   - section dividers (4 шт.): s06 / s13 / s23 / s33
-#   - cover (s02), lecture-map (s03), glossary mini (s04), keystone (s05) — Раздел 0
-#   - dedicated Q&A slide (s40), bridge к lec-14 (s41 closing hero)
-#   - Hero on s01 (Waymo Jaguar I-Pace, ≥40% area) + s41 (NOC bridge к lec-14, ≥40% area)
+# Новый скелет (architecture.md §3):
+#   s05 keystone — измеренная тройка парков + полоса трёх снимков + строка вывода
+#     (второй ряд, своё свидетельство владельца, на кадре не поставлен — см. пометку ниже)
+#   Разделы 1-4 — заземление стадии (новое/перенесённое ORION) + накопительная карта
+#     закрытия, ЗАМЕНЯЕТ старые матрицы провалов s12/s21/s32. Форма `lestnitsa`
+#     (`ladder.py`) на s23/s35, направление «вниз»; s13 закрывает уровень 1 плашками
+#   Уровень 4 (последняя миля) — полноценное заземление + Starship/Zipline врозь
+#     (решение владельца №2)
+#   Cruise — разбит на кадр-событие + кадр-цена
+#   Вопросы — разбиты на чистый кадр вопросов + карточку семи вопросов вендору
+#   Раздел 5 — счёт сквозной линии (piktogrammy, БЕЗ-БАЗЫ 10/30) + кольцевой возврат к s01
 #
-# Keystone axis: лестница структурированности среды (5 уровней)
-#   уровень 1 controlled (склад/порт/рельсы) → §1
-#   уровень 2 highway (магистраль) → §2
-#   уровни 3+4 urban+last-mile (robotaxi+sidewalk+drone) → §3
-#   уровень 5 exception (black-swan) + decision framework → §4
-#   замыкание + bridge к lec-14 → §5
+# [TODO: нужен материал от владельца] — второй ряд keystone (s05), своё свидетельство
+# владельца по логистике и транспорту. Решение №3 architecture.md — блокирующая внешняя
+# зависимость, НЕ придумана исполнителем. Состояние кадра на 2026-12-06: ряд не поставлен,
+# материал ожидается. На s05 стоит один ряд — измеренная тройка чужих публичных раскрытий,
+# а отсутствие своего посчитанного парка названо прозой в заметках лектора (производственная
+# помета с кадра снята). Маркер в квадратных скобках оставлен дословно: по нему этот пробел
+# ищут в architecture.md, soderzhatelny-plan.md и iteration-log.md. См. iteration-log.md.
 
 deck:
   lecture_number: 13
-  title: "AI в логистике и транспорте"
+  title: "ИИ в логистике и транспорте"
   audience: "студенты-инженеры 3 курса (универсальная, не отраслевая)"
-  duration_min: 75
-  central_question: "Почему Waymo выжила, Cruise разорилась, Tesla только начинает? Дело не в технологии — дело в среде. Где AI работает в логистике, где нет — и как инженер должен решать?"
+  duration_min: 161.3
+  central_question: "В какой среде вы работаете — и что из этого следует?"
   learning_outcomes: [LO1, LO2, LO7]
   language: ru
   status: draft
-  version: v1
-  source: chapter v2 multi-part (status=draft, ~31k слов; chapter.md + chapter-part2.md + chapter-part3.md)
-  plan: library/lectures/lec-13/lecture-outline.md
-  keystone_axis: "Лестница структурированности среды — 5 уровней от controlled warehouse к exception black-swan"
+  version: v2-deckkit-rebuild
+  source: chapter v2 multi-part (status=draft, ≈35k слов на 2026-12-06 — глава правится этим же кругом, число проверять заново; chapter.md + chapter-part2.md + chapter-part3.md + chapter-part4.md + chapter-part5.md — разрез 3→5 от 08.12.2026)
+  plan: library/lectures/lec-13/rework/architecture.md
+  keystone_axis: "Измеренная тройка парков (1 000 000+ складских роботов, Amazon Robotics, июнь-июль 2025 / 20+ грузовиков Aurora, III квартал 2026 / 3 791 машина Waymo, подача в NHTSA 06.05.2026) — разброс на пять порядков, в пятьдесят тысяч раз. Размер внедрения задаёт то, насколько структурирована среда, в которой технология работает"
 
-# Final slide list:
+# Итоговый список кадров (52; было 41, +6 по architecture.md §4, +1 — s28a, разделение
+# перегруженного s28 на разбор и знаменатель, +4 кругом 08.12.2026 — s12a, s29a, s30a,
+# s38a; порядок даёт `slidefile.order_key`: s28 → s28a → s29).
 #
-# Section 0 — Открытие + keystone + lecture-map + glossary (5-7 мин):
-#   s01 — hero hook: Waymo Jaguar I-Pace SF/LA (3 картинки рядом — Cruise / Waymo / Tesla)
-#   s02 — cover (lecture title + meta + roadmap-bar)
-#   s03 — lecture-map (5 horizontal section cards)
-#   s04 — glossary mini (SAE J3016, ODD, AMR, AV, OR, HD-map, EOQ, HITL/HOOL/HOTL)
-#   s05 — keystone: лестница 5 уровней структурированности среды
+# СОБРАНО РУКАМИ по образцу соседних записей: генератора `deck.yaml` для ЛЕКЦИЙ в репозитории
+# нет (`tools/seminar-build/make_deck_yaml.py` жёстко привязан к `library/seminars/sem-NN`
+# и к полям фронтматтера семинарских слайдов, которых у лекционных нет). Поля `type`/
+# `section`/`failure_bucket` сверены с фронтматтером файлов кадров, `duration_min` — с
+# метками `· N мин` в `speech.md`. Пробел по `s12a` закрыт: своего раздела речи у кадра
+# не было, коммит `ca82053bae` его добавил, и длительность идёт по метке этого раздела.
+# Длительность стоит у всех 52 записей, сумма по ним — 161.3 мин, ровно как сумма меток
+# речи. Метки пересчитаны 09.12.2026 под фактический объём речи: счёт `rendered/pace13.py`
+# от жёсткого потолка 95 слов/мин на фрагмент, шаг 0.1 минуты вверх, 14 153 произносимых
+# слова, общий темп 87.7 слов/мин, разделов выше потолка 0 из 52. Девяностоминутный слот
+# этой лекцией не выполняется: владелец курса расширил слот под объём речи, содержание
+# сохранено целиком (см. `pacing_target` в `speech.md`).
 #
-# Section divider 1
-#   s06 — divider Section 1: Controlled (склад / порт / рельсы)
+# Раздел 0 — Открытие + keystone (s01-s05):
+#   s01 — hero-зацепка «Три истории, один вопрос»: Waymo Jaguar I-Pace (настоящий снимок,
+#         Викисклад, CC BY 4.0, автор dllu; атрибуция унесена в заметки лектора, на кадре
+#         её нет) + 3 карточки с датами
+#   s02 — обложка
+#   s03 — маршрут лекции: пять уровней среды в четырёх разделах
+#   s04 — глоссарий: десять сокращений, без которых дальше не пройти
+#   s05 — keystone: тройка парков + полоса снимков + строка вывода
 #
-# Section 1 — Controlled environment (12 мин):
-#   s07 — Symbotic + Walmart 400 APD ($5B backlog)
-#   s08 — Amazon Robotics 1M+ роботов (Sparrow / Sequoia / Proteus / Vulcan)
-#   s09 — AMR Locus + GreyOrange + Geek+ + worker workload pushback
-#   s10 — Port automation ABB / Konecranes / ZPMC + ILA strikes 2024
-#   s11 — KONUX rail PdM + границы humanoid hype / capital intensity / lights-out myth
-#   s12 — Failure-matrix Раздел 1
+# Дивайдер 1: s06 — Раздел 1. Контролируемая среда
 #
-# Section divider 2
-#   s13 — divider Section 2: Highway (магистраль)
+# Раздел 1 — Контролируемая среда (s07-s13, включая s12a):
+#   s07 — НОВОЕ заземление: как решали склад и порт классически (маршрутизация WMS,
+#         штрихкод и RFID, конвейерная логика программируемых контроллеров) + решение стадии
+#   s08 — Symbotic + Walmart (case_study: цена/классика/модель/устройство)
+#   s09 — Amazon Robotics: Sparrow → Sequoia → Proteus → Vulcan, от одного зрения
+#         к тактильному сенсору (ikonki)
+#   s10 — AMR-стек: Locus, GreyOrange, Geek+ и рост нагрузки на работника
+#   s11 — порт: автоматизация упирается в трудовую политику (забастовки ILA 2024)
+#   s12 — рельсы зрелы, гуманоиды — миф: границы уровня 1 (KONUX)
+#   s12a — НОВОЕ карьер: роботизированный вывоз вскрыши на разрезе «Изыхский»
+#          (БЕЛАЗ-7513R, борта 120 и 121; четвёртая граница уровня 1 — обучаемую часть
+#          запрещает промбезопасность)
+#   s13 — НОВОЕ закрытие раздела: уровень 1 закрашен, парк 1 000 000 (плашками, без
+#         лестницы; ЗАМЕНЯЕТ старый s12)
 #
-# Section 2 — Highway (15 мин):
-#   s14 — Aurora Innovation Dallas-Houston май 2025 — первая commercial L4
-#   s15 — Mobileye Chauffeur L3 + КамАЗ-54901 М-11 «Нева»
-#   s16 — UPS ORION (canonical OR success, не RL) — fundamental slide
-#   s17 — AV-bankruptcy timeline (Argo Oct 2022 / Embark Mar 2023 / TuSimple Jan 2024 / Waymo Via 2023 / Starsky Mar 2020)
-#   s18 — Cumulative $20B+ chart non-survivors
-#   s19 — Survivor consolidation 10:1 (Waymo / Aurora / Mobileye)
-#   s20 — «AV решит trucker shortage» — false framing (78K дефицит vs ~10 Aurora trucks)
-#   s21 — Failure-matrix Раздел 2
-#   s22 — Stefan Seltz-Axmacher quote («sim-to-real has very real limits»)
+# Дивайдер 2: s14 — Раздел 2. Полуструктурированная магистраль
 #
-# Section divider 3
-#   s23 — divider Section 3: Urban robotaxi + last-mile
+# Раздел 2 — Полуструктурированная магистраль (s15-s23):
+#   s15 — UPS ORION, РЕФОРМИРОВАН как заземление раздела (операционные исследования
+#         и эвристики классически)
+#   s16 — Aurora: первая коммерческая беспилотная грузоперевозка, Даллас — Хьюстон
+#   s17 — Mobileye + КамАЗ
+#   s18 — хронология остановок беспилотных грузоперевозок: 4 ступени по годам остановок
+#         (2020 · 2022 · 2023 · 2024) и 5 привязок — Embark и Waymo Via стоят ярусами
+#         на общем 2023; 2021 назван годом пика пузыря, остановок в нём нет
+#   s19 — совокупно свыше $20 млрд сожжено на не выживших (`shkala`, от нуля)
+#   s20 — выжившие против отсеявшихся, 10-к-1: 30+ стартапов, 4 выживших, 26+ отсеявшихся
+#   s21 — «беспилотник решит дефицит дальнобойщиков» — ложная рамка
+#   s22 — Starsky Robotics: разбор провала от первого лица (подлинная цитата
+#         Зельц-Аксмахера, по-русски)
+#   s23 — НОВОЕ закрытие раздела: уровни 1-2, парк 20+ Aurora (`lestnitsa`, направление
+#         вниз; ЗАМЕНЯЕТ старый s21)
 #
-# Section 3 — Urban + last-mile (15 мин):
-#   s24 — Waymo 500K rides/week, 14M cumulative, 10+ городов
-#   s25 — Apollo Go (Baidu) + Pony.ai + WeRide — Китай 3 крупных
-#   s26 — Pony.ai Гуанчжоу Nov 2025 + Шэньчжэнь Feb 2026 (positive unit profit) [P0 cascade fix]
-#   s27 — Tesla Robotaxi Austin (14 ДТП / 800K миль / vision-only без HD-map)
-#   s28 — Last-mile: Starship 9M+ / Coco 1K LA / Zipline 100M миль Africa + Nuro pivot
-#   s29 — Cruise GM exit December 2024 — centerpiece ($10B → 0 timeline)
-#   s30 — Uber Tempe 2018 (NTSB report) — first AV-pedestrian fatality
-#   s31 — Tesla Autopilot NHTSA SGO (54 verified fatalities)
-#   s32 — Failure-matrix Раздел 3
+# Дивайдер 3: s24 — Раздел 3. Город и последняя миля
 #
-# Section divider 4
-#   s33 — divider Section 4: Exception + decision framework
+# Раздел 3 — Город и последняя миля (s25-s35, включая s28a, s29a, s30a):
+#   s25 — Waymo как эталон выжившего (расширенное вступление: классическая диспетчеризация
+#         такси — зонная и по фиксированному маршруту)
+#   s26 — роботакси Китая: Apollo Go, Pony.ai, WeRide
+#   s27 — Pony.ai: первая положительная экономика одной машины
+#   s28 — Tesla Robotaxi в Остине: устройство на одних камерах + разбор-ловушка вокруг
+#         числа 1 958 (разрешённая ёмкость одного штата, принятая за парк)
+#   s28a — НОВОЕ четыре разные мили: подмена знаменателя (разделение s28, доп. круг #363)
+#   s29 — последняя миля: Starship по тротуару (разделение, решение владельца №2)
+#   s29a — НОВОЕ Starship: парк, экономика доставки и уход с кампусов США (второй кадр
+#          того же случая; дизайн ниши ≠ выбор конкретной ниши)
+#   s30 — последняя миля: Zipline по воздуху (разделение, решение владельца №2)
+#   s30a — НОВОЕ ровер Яндекса: минимальный состав сенсоров выписало постановление № 1247
+#          (третья ступень оси «среда диктует устройство» — среда включает в себя право)
+#   s31 — Cruise: событие (разделение №1)
+#   s32 — Cruise: цена — $10 млрд на $500 млн выручки (разделение №2; форма `shkala`,
+#         линейная, от нуля — логарифмические полосы сняты, см. rework/journal-resheniy.md, Р-6/1)
+#   s33 — Uber в Темпе, 2018 (слом ритма — инверсия)
+#   s34 — Tesla Autopilot: 54 подтверждённые смерти по данным NHTSA
+#   s35 — НОВОЕ закрытие раздела: уровни 1-3 закрашены, уровень 4 отмечен врозь,
+#         парк 3 791 Waymo (`lestnitsa`, направление вниз; ЗАМЕНЯЕТ старый s32)
 #
-# Section 4 — Exception + decision (15 мин):
-#   s34 — Houthi Red Sea 2024 — 90% drop за 2 месяца + Cape of Good Hope rerouting
-#   s35 — Suez Ever Given 2021 — 12% world trade + AI не имела роли
-#   s36 — COVID 2020 supply chain meltdown + JIT fragility
-#   s37 — ATA trucker shortage 78K (2022) → 60K (2023) — структурный, не AI
-#   s38 — Decision framework: 7 критериев «AI или не AI»
-#   s39 — Alternative toolkit (OR / EOQ / scenario planning / rule-based / HITL) матрица
+# Дивайдер 4: s36 — Раздел 4. Чёрный лебедь и рамка решения
 #
-# Section 5 — Замыкание (5 мин):
-#   s40 — Q&A + 7 вопросов вендору карточка (дополняет 8 вопросов главы §4.7)
-#   s41 — closing hero: telecom NOC (bridge к Лекции 14)
+# Раздел 4 — Чёрный лебедь и рамка решения (s37-s43, включая s38a):
+#   s37 — НОВОЕ заземление: как реагировали на исключения классически (живой диспетчер
+#         с правом вмешательства, сценарное планирование, операционные исследования
+#         с ручной перекалибровкой) + решение стадии
+#   s38 — Хуситы в Красном море, 2023-2024: обход вокруг Африки
+#   s38a — НОВОЕ карта проходов контейнеровозов, 1 декабря 2023 и 12 февраля 2024
+#          (обход, предъявленный самими проходами судов; документальный снимок ЮНКТАД)
+#   s39 — Suez Ever Given, 2021: ИИ не играл роли
+#   s40 — COVID 2020: точно-в-срок на чёрном лебеде (хронология, 3 фазы)
+#   s41 — дефицит дальнобойщиков как структурная проблема (возврат к s21 ТЕМОЙ, без
+#         визуальной ссылки «см. sNN»)
+#   s42 — рамка решения, 7 критериев (таблица: критерий · правило · случай-учитель;
+#         форма `row_blocks` на семи пунктах в бюджет кадра не укладывается)
+#   s43 — альтернативный набор инструментов инженера-логиста
+#
+# Раздел 5 — Замыкание (s44-s47):
+#   s44 — вопросы, чистый кадр (разделение №1)
+#   s45 — карточка: семь вопросов вендору на завтра (разделение №2)
+#   s46 — НОВОЕ счёт сквозной линии (piktogrammy: БЕЗ-БАЗЫ 9 случаев из 30 по реестру,
+#         addendum 09.12.2026; плюс 2 случая без величины эффекта)
+#   s47 — закрывающий hero: кольцевой возврат к s01 (ответ поимённо) + мост к Лекции 14
 
 slides:
-  - id: s01
-    file: slides/s01-hook-three-pictures.md
-    type: hero_cover
-    duration_min: 3
-    assertion: "Cruise сожгла 10 миллиардов. Waymo делает 500 000 поездок в неделю. Tesla накопила 14 ДТП за 8 месяцев. Дело не в технологии — дело в среде."
-    learning_goal: "Эмоциональный hook + central question"
-    failure_bucket: strict_in
-
-  - id: s02
-    file: slides/s02-cover.md
-    type: cover
-    duration_min: 1
-    assertion: "AI в логистике и транспорте: где работает, где нет, как решать инженеру"
-    learning_goal: "Контекст лекции + LO + roadmap"
-
-  - id: s03
-    file: slides/s03-lecture-map.md
-    type: assertion_visual
-    duration_min: 1
-    assertion: "Пять разделов: controlled → highway → urban → exception → замыкание"
-    learning_goal: "Навигация по лекции"
-
-  - id: s04
-    file: slides/s04-glossary.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Десять аббревиатур, без которых дальше не пройти"
-    learning_goal: "SAE J3016, ODD, AV, AMR, OR, HD-map, EOQ, TSP/VRP, HITL — inline gloss"
-
-  - id: s05
-    file: slides/s05-keystone-environment-ladder.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Структурированность среды — главный предиктор успеха AI в логистике. Пять уровней от склада к чёрному лебедю."
-    learning_goal: "Keystone-ось лекции: 5 уровней + представитель + failure mode на каждом"
-    failure_bucket: strict_in
-
-  - id: s06
-    file: slides/s06-section1-divider.md
-    type: section_divider
-    duration_min: 0.5
-    assertion: "Раздел 1. Контролируемая среда: склад, порт, рельсы."
-    learning_goal: "Section break"
-
-  - id: s07
-    file: slides/s07-symbotic-walmart.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Symbotic + Walmart: 400 APD-центров, более 5 миллиардов backlog — канонический пример складской автоматизации."
-    learning_goal: "Уровень 1.1: warehouse как самая контролируемая среда"
-
-  - id: s08
-    file: slides/s08-amazon-robotics.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Amazon: более миллиона роботов в фулфилменте. Sparrow → Vulcan: путь от vision-only к тактильному сенсору."
-    learning_goal: "Sparrow / Sequoia / Proteus / Vulcan + урок мульти-модального сенсорного стека"
-
-  - id: s09
-    file: slides/s09-amr-locus-greyorange.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Locus Robotics: более 5 миллиардов pick-операций. Но AMR не plug-and-play, и worker workload pushback — реальный риск."
-    learning_goal: "AMR + worker workload pushback (Toyota Jidoka callback)"
-    failure_bucket: strict_in
-
-  - id: s10
-    file: slides/s10-port-automation.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Maasvlakte II, Long Beach LBCT, Yangshan — автоматизированы. Но ILA-страйки 2024: технология упирается в трудовую политику."
-    learning_goal: "ABB / Konecranes / ZPMC + ILA labor pushback"
-    failure_bucket: strict_in
-
-  - id: s11
-    file: slides/s11-rail-konux-limits.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "KONUX + Deutsche Bahn: прогностическое обслуживание стрелок зрело. Humanoid-роботы и lights-out warehouse — пока миф."
-    learning_goal: "Rail PdM + границы уровня 1 (humanoid hype, capital intensity, lights-out)"
-    failure_bucket: strict_in
-
-  - id: s12
-    file: slides/s12-discrete-failure-matrix.md
-    type: assertion_visual
-    duration_min: 1.5
-    assertion: "Четыре границы уровня 1: капитальная интенсивность, OEM lock-in, lights-out миф, сезонный distribution shift."
-    learning_goal: "Failure-matrix Раздел 1"
-    failure_bucket: strict_in
-
-  - id: s13
-    file: slides/s13-section2-divider.md
-    type: section_divider
-    duration_min: 0.5
-    assertion: "Раздел 2. Полуструктурированная магистраль."
-    learning_goal: "Section break"
-
-  - id: s14
-    file: slides/s14-aurora-dallas-houston.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "Aurora Innovation: 1 мая 2025 — первая в США коммерческая беспилотная грузоперевозка. Маршрут Даллас-Хьюстон, около 10 машин."
-    learning_goal: "Aurora как первый survivor highway L4"
-
-  - id: s15
-    file: slides/s15-mobileye-kamaz.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Mobileye Chauffeur L3 eyes-off на премиум европейских OEM. КамАЗ-54901 + Cognitive Pilot на М-11: 67 единиц 2024, план 100 на 2025."
-    learning_goal: "L3 eyes-off + российский контекст highway"
-
-  - id: s16
-    file: slides/s16-ups-orion-fundamental.md
-    type: assertion_visual
-    duration_min: 3
-    assertion: "UPS ORION: 100 миллионов миль/год, $300-400 миллионов savings/год. Это операционные исследования (OR), не глубокое обучение и не RL."
-    learning_goal: "Canonical OR success как anti-hype fundamental"
-    failure_bucket: strict_in
-
-  - id: s17
-    file: slides/s17-av-bankruptcy-timeline.md
-    type: assertion_visual
-    duration_min: 3
-    assertion: "За 4 года: Argo Oct 2022, Embark Mar 2023, TuSimple Jan 2024, Waymo Via 2023, Starsky Mar 2020. Серия катастроф для AV-trucking."
-    learning_goal: "AV-bankruptcy timeline (5 точек на одном слайде)"
-    failure_bucket: strict_in
-
-  - id: s18
-    file: slides/s18-cumulative-20b-burned.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Более 20 миллиардов долларов сожжено только на non-survivors autonomous trucking + robotaxi 2017-2024. Survivor consolidation 10:1."
-    learning_goal: "Cumulative damage chart"
-    failure_bucket: strict_in
-
-  - id: s19
-    file: slides/s19-survivor-consolidation.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Из 30+ серьёзных AV-стартапов 2015-2020 выжили 3-4: Waymo, Aurora, Mobileye (eyes-off L3), Apollo Go в Китае."
-    learning_goal: "Survivor pattern + сравнение dropouts vs survivors"
-    failure_bucket: strict_in
-
-  - id: s20
-    file: slides/s20-trucker-shortage-false-framing.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "ATA: 78 000 дефицит водителей в 2022, около 60 000 в 2023. Aurora: ~10 машин на коммерческих маршрутах. Math не работает."
-    learning_goal: "«AV решит trucker shortage» — false framing"
-    failure_bucket: strict_in
-
-  - id: s21
-    file: slides/s21-highway-failure-matrix.md
-    type: assertion_visual
-    duration_min: 1.5
-    assertion: "Четыре причины schwankenia AV-trucking startup'ов: capital intensity / regulatory / SPAC-bust / sim-to-real gap."
-    learning_goal: "Failure-matrix Раздел 2"
-    failure_bucket: strict_in
-
-  - id: s22
-    file: slides/s22-starsky-sim-to-real.md
-    type: assertion_visual
-    duration_min: 1.5
-    assertion: "«Supervised machine learning doesn't live up to the hype. Sim-to-real has very real limits.» — Стефан Зельц-Аксмахер, март 2020."
-    learning_goal: "Honest first-person post-mortem"
-    failure_bucket: strict_in
-
-  - id: s23
-    file: slides/s23-section3-divider.md
-    type: section_divider
-    duration_min: 0.5
-    assertion: "Раздел 3. Городская улица robotaxi и последняя миля."
-    learning_goal: "Section break"
-
-  - id: s24
-    file: slides/s24-waymo-survivor.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "Waymo март 2026: 500 000 поездок в неделю, 3 067 машин 5-го поколения, 10+ городов. HD-карта + лидар + удалённые операторы + формальное обоснование безопасности."
-    learning_goal: "Waymo как canonical survivor robotaxi"
-
-  - id: s25
-    file: slides/s25-china-robotaxi.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Apollo Go: 240 миллионов километров, 17 миллионов заказов, 22 города (октябрь 2025). Pony.ai + WeRide — три крупных в Китае."
-    learning_goal: "China robotaxi (Apollo Go / Pony.ai / WeRide)"
-
-  - id: s26
-    file: slides/s26-pony-ai-unit-economics.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Pony.ai Гуанчжоу ноябрь 2025: первая положительная unit-экономика на машину. Шэньчжэнь февраль 2026: второй город. Не «общая прибыль», а признак выхода из режима венчурного жжения."
-    learning_goal: "Pony.ai unit profit (правильная атрибуция: Гуанчжоу первый, Шэньчжэнь второй)"
-
-  - id: s27
-    file: slides/s27-tesla-robotaxi-austin.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "Tesla Robotaxi Austin: старт 22 июня 2025, около 800 000 миль, 14 ДТП за 8 месяцев. Vision-only без HD-карты — статистически пока недоказанная ставка."
-    learning_goal: "Tesla Austin current state (без demonization, statistical sample)"
-    failure_bucket: strict_in
-
-  - id: s28
-    file: slides/s28-last-mile-deliveries.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Starship 9 миллионов доставок на 60+ кампусах. Coco 1000+ роботов в Лос-Анджелесе. Zipline 100 миллионов миль в Африке. Nuro pivot 2024 — exit B2C."
-    learning_goal: "Last-mile (sidewalk + drone) — узкие ниши + Nuro pivot"
-
-  - id: s29
-    file: slides/s29-cruise-centerpiece.md
-    type: assertion_visual
-    duration_min: 3.5
-    assertion: "Cruise: 10 миллиардов сожжено, менее 500 миллионов выручки. От 2 октября 2023 (incident SF) до 11 декабря 2024 (GM exit) — 14 месяцев краха."
-    learning_goal: "Cruise centerpiece — timeline 4-уровневого failure pattern"
-    failure_bucket: strict_in
-
-  - id: s30
-    file: slides/s30-uber-tempe-2018.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "18 марта 2018, Tempe, Arizona. Элейн Хёрцберг — первая жертва беспилотника. Uber отключил заводское экстренное торможение, водитель безопасности смотрел телевизор."
-    learning_goal: "Uber Tempe — first AV pedestrian fatality + NTSB lessons"
-    failure_bucket: strict_in
-
-  - id: s31
-    file: slides/s31-tesla-autopilot-nhtsa.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "NHTSA SGO октябрь 2025: 65 сообщений, 54 подтверждённых смертельных случая с Tesla Autopilot. EA22002 идентифицировало 13 fatal crashes с foreseeable misuse."
-    learning_goal: "Tesla Autopilot fatalities + naming-driven over-reliance lesson"
-    failure_bucket: strict_in
-
-  - id: s32
-    file: slides/s32-urban-failure-matrix.md
-    type: assertion_visual
-    duration_min: 1.5
-    assertion: "Четыре урока городского AV: ODD дисциплина / driver-monitoring обязателен / naming matters / hardware ≠ платформа."
-    learning_goal: "Failure-matrix Раздел 3"
-    failure_bucket: strict_in
-
-  - id: s33
-    file: slides/s33-section4-divider.md
-    type: section_divider
-    duration_min: 0.5
-    assertion: "Раздел 4. Чёрный лебедь и рамка решения."
-    learning_goal: "Section break"
-
-  - id: s34
-    file: slides/s34-houthi-red-sea.md
-    type: assertion_visual
-    duration_min: 3
-    assertion: "Хуситы, Красное море, конец 2023 года. За 2 месяца контейнерный трафик упал на 90 процентов. Это область, в которой ML слеп по определению."
-    learning_goal: "Houthi crisis + Cape of Good Hope rerouting"
-    failure_bucket: strict_in
-
-  - id: s35
-    file: slides/s35-suez-ever-given.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Suez Ever Given март 2021: 6 дней блокировки, 12 процентов мировой торговли, $9,6 миллиарда удержанных грузов. AI не имела роли — физика и лоцманство."
-    learning_goal: "Ever Given case + AI не помогала"
-    failure_bucket: strict_in
-
-  - id: s36
-    file: slides/s36-covid-supply-chain.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "COVID 2020: глобальный обвал цепочек поставок. Точно-в-срок + ML прогноз спроса = хрупкая система. Человеческое exception-управление спасло."
-    learning_goal: "COVID supply chain meltdown + JIT fragility"
-    failure_bucket: strict_in
-
-  - id: s37
-    file: slides/s37-trucker-shortage-structural.md
-    type: assertion_visual
-    duration_min: 2
-    assertion: "Дефицит дальнобойщиков в США — структурная проблема, не технологическая. Решается политикой, переподготовкой, визами и условиями труда — не AV-развёртываниями."
-    learning_goal: "Structural labor problem НЕ решается AV"
-    failure_bucket: strict_in
-
-  - id: s38
-    file: slides/s38-decision-framework.md
-    type: assertion_visual
-    duration_min: 3
-    assertion: "Семь критериев AI или не AI в логистике: среда / задача / спрос / безопасность / распределение / послужной список / базовая линия."
-    learning_goal: "Decision framework 7 критериев"
-    failure_bucket: strict_in
-
-  - id: s39
-    file: slides/s39-alternative-toolkit.md
-    type: assertion_visual
-    duration_min: 2.5
-    assertion: "Шесть альтернатив AI в логистике: OR (Gurobi/CPLEX/OR-Tools), классические запасы (EOQ/safety stock/ABC), сценарное планирование, rule-based, гибридные сенсоры, человек в петле."
-    learning_goal: "Alternative toolkit матрица"
-    failure_bucket: strict_in
-
-  - id: s40
-    file: slides/s40-qa-vendor-questions.md
-    type: assertion_visual
-    duration_min: 3
-    assertion: "Семь вопросов вендору на завтра — практический инструмент для кармана."
-    learning_goal: "Q&A + 7 vendor-вопросов для логистического AI"
-
-  - id: s41
-    file: slides/s41-closing-hero-noc-bridge.md
-    type: hero_closing
-    duration_min: 2
-    assertion: "Лестница среды переходит из физического мира в сетевой. Лекция 14 — телекоммуникации, сетевая инфраструктура, кибербез."
-    learning_goal: "Closing hero + bridge к лекции 14"
+  - {id: s01, file: slides/s01-hook-three-pictures.md, type: hero_cover, duration_min: 4.1, section: 0, failure_bucket: strict_in}
+  - {id: s02, file: slides/s02-cover.md, type: cover, duration_min: 1, section: 0}
+  - {id: s03, file: slides/s03-lecture-map.md, type: assertion_visual, duration_min: 1.4, section: 0}
+  - {id: s04, file: slides/s04-glossary.md, type: comparison, duration_min: 2, section: 0}
+  - {id: s05, file: slides/s05-keystone-park-triple.md, type: keystone, duration_min: 2, section: 0, failure_bucket: strict_in}
+  - {id: s06, file: slides/s06-section1-divider.md, type: section_divider, duration_min: 0.5, section: 1}
+  - {id: s07, file: slides/s07-zazemlenie-sklad-port.md, type: stage_overview, duration_min: 1.5, section: 1}
+  - {id: s08, file: slides/s08-symbotic-walmart.md, type: case_study, duration_min: 2, section: 1}
+  - {id: s09, file: slides/s09-amazon-robotics.md, type: assertion_visual, duration_min: 3.7, section: 1}
+  - {id: s10, file: slides/s10-amr-locus-greyorange.md, type: assertion_visual, duration_min: 2, section: 1, failure_bucket: strict_in}
+  - {id: s11, file: slides/s11-port-automation.md, type: comparison, duration_min: 2.3, section: 1, failure_bucket: strict_in}
+  - {id: s12, file: slides/s12-rail-konux-limits.md, type: comparison, duration_min: 2.9, section: 1, failure_bucket: strict_in}
+  - {id: s12a, file: slides/s12a-belaz-karier-izykh.md, type: assertion_visual, duration_min: 5.2, section: 1, failure_bucket: strict_in}  # 5.2 мин по метке раздела речи: раздел добавлен коммитом ca82053bae (до него своего раздела речи у кадра не было и длительность стояла пустой), метка пересчитана под фактический объём 09.12.2026
+  - {id: s13, file: slides/s13-ladder-section1-close.md, type: assertion_visual, duration_min: 2.1, section: 1, failure_bucket: strict_in}
+  - {id: s14, file: slides/s14-section2-divider.md, type: section_divider, duration_min: 0.7, section: 2}
+  - {id: s15, file: slides/s15-ups-orion-zazemlenie.md, type: stage_overview, duration_min: 3, section: 2, failure_bucket: strict_in}
+  - {id: s16, file: slides/s16-aurora-dallas-houston.md, type: assertion_visual, duration_min: 10.3, section: 2}
+  - {id: s17, file: slides/s17-mobileye-kamaz.md, type: comparison, duration_min: 4, section: 2}
+  - {id: s18, file: slides/s18-av-bankruptcy-timeline.md, type: assertion_visual, duration_min: 3, section: 2, failure_bucket: strict_in}
+  - {id: s19, file: slides/s19-cumulative-20b-burned.md, type: assertion_visual, duration_min: 2, section: 2, failure_bucket: strict_in}
+  - {id: s20, file: slides/s20-survivor-consolidation.md, type: comparison, duration_min: 2, section: 2, failure_bucket: strict_in}
+  - {id: s21, file: slides/s21-trucker-shortage-false-framing.md, type: assertion_visual, duration_min: 4.7, section: 2, failure_bucket: strict_in}
+  - {id: s22, file: slides/s22-starsky-sim-to-real.md, type: assertion_visual, duration_min: 1.8, section: 2, failure_bucket: strict_in}
+  - {id: s23, file: slides/s23-ladder-section2-close.md, type: assertion_visual, duration_min: 3.7, section: 2, failure_bucket: strict_in}
+  - {id: s24, file: slides/s24-section3-divider.md, type: section_divider, duration_min: 0.5, section: 3}
+  - {id: s25, file: slides/s25-waymo-survivor.md, type: assertion_visual, duration_min: 4.2, section: 3}
+  - {id: s26, file: slides/s26-china-robotaxi.md, type: comparison, duration_min: 2, section: 3}
+  - {id: s27, file: slides/s27-pony-ai-unit-economics.md, type: assertion_visual, duration_min: 2, section: 3}
+  - {id: s28, file: slides/s28-tesla-robotaxi-austin.md, type: assertion_visual, duration_min: 6, section: 3, failure_bucket: strict_in}
+  - {id: s28a, file: slides/s28a-chetyre-mili-znamenatel.md, type: assertion_visual, duration_min: 4.4, section: 3, failure_bucket: strict_in}
+  - {id: s29, file: slides/s29-last-mile-starship.md, type: stage_overview, duration_min: 3.7, section: 3}
+  - {id: s29a, file: slides/s29a-starship-park-ekonomika-kampusy.md, type: stage_overview, duration_min: 5.7, section: 3}
+  - {id: s30, file: slides/s30-last-mile-zipline.md, type: stage_overview, duration_min: 5.8, section: 3}
+  - {id: s30a, file: slides/s30a-yandex-rover-reglament.md, type: assertion_visual, duration_min: 4.9, section: 3, failure_bucket: strict_in}
+  - {id: s31, file: slides/s31-cruise-event.md, type: assertion_visual, duration_min: 5.3, section: 3, failure_bucket: strict_in}
+  - {id: s32, file: slides/s32-cruise-price.md, type: assertion_visual, duration_min: 2, section: 3, failure_bucket: strict_in}
+  - {id: s33, file: slides/s33-uber-tempe-2018.md, type: assertion_visual, duration_min: 9.2, section: 3, failure_bucket: strict_in}
+  - {id: s34, file: slides/s34-tesla-autopilot-nhtsa.md, type: assertion_visual, duration_min: 3.3, section: 3, failure_bucket: strict_in}
+  - {id: s35, file: slides/s35-ladder-section3-close.md, type: assertion_visual, duration_min: 3.7, section: 3, failure_bucket: strict_in}
+  - {id: s36, file: slides/s36-section4-divider.md, type: section_divider, duration_min: 0.5, section: 4}
+  - {id: s37, file: slides/s37-zazemlenie-black-swan.md, type: stage_overview, duration_min: 1.6, section: 4}
+  - {id: s38, file: slides/s38-houthi-red-sea.md, type: assertion_visual, duration_min: 4.2, section: 4, failure_bucket: strict_in}
+  - {id: s38a, file: slides/s38a-krasnoye-more-karta-marshrutov.md, type: assertion_visual, duration_min: 4.5, section: 4, failure_bucket: strict_in}
+  - {id: s39, file: slides/s39-suez-ever-given.md, type: assertion_visual, duration_min: 2, section: 4, failure_bucket: strict_in}
+  - {id: s40, file: slides/s40-covid-supply-chain.md, type: assertion_visual, duration_min: 2, section: 4, failure_bucket: strict_in}
+  - {id: s41, file: slides/s41-trucker-shortage-structural.md, type: assertion_visual, duration_min: 2.9, section: 4, failure_bucket: strict_in}
+  - {id: s42, file: slides/s42-decision-framework.md, type: assertion_visual, duration_min: 3, section: 4, failure_bucket: strict_in}
+  - {id: s43, file: slides/s43-alternative-toolkit.md, type: assertion_visual, duration_min: 2.5, section: 4, failure_bucket: strict_in}
+  - {id: s44, file: slides/s44-qa-clean.md, type: qa, duration_min: 1, section: 5}
+  - {id: s45, file: slides/s45-vendor-checklist-card.md, type: assertion_visual, duration_min: 2, section: 5}
+  - {id: s46, file: slides/s46-schet-skvoznoy-linii.md, type: assertion_visual, duration_min: 2.9, section: 5, failure_bucket: strict_in}
+  - {id: s47, file: slides/s47-closing-ring-back-bridge.md, type: hero_closing, duration_min: 1.6, section: 5}

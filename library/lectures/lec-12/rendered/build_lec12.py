@@ -1,804 +1,1017 @@
-"""Full 39-slide build of Лекции 12 «AI в автоматизации производства и цифровые двойники».
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Дека Лекции 12 («Цифровой двойник: от корабля NASA до целого города»,
+issue #359) на общем ядре `deckkit` (issue #229).
 
-Source-of-truth: deck.yaml v1 + chapter v3 multi-part (~30k слов) + slides/*.md.
-Issue #133.
+ПРЕДЫСТОРИЯ. Прежний `rendered/` (ось A0-A3 «шкала автономии», issue #338)
+удалён целиком 2026-11-28: несовместим с новым содержанием главы.
 
-Palette LOCKED v3: Ocean Gradient (#21295C / #065A82 / #1C7293) + Teal (#028090)
-secondary + Gold (#F0AB00) ≥1×/slide.
-Visual motif: «Ocean rounded box» (radius 12, surface #F4F7FA, stroke #1C7293 1.5pt).
-Canvas: 13.333" × 7.5" (16:9). Pacing per deck.yaml = 75 мин.
+ПОЧЕМУ РАСКЛАДКА ЗДЕСЬ, А НЕ В ПОЛЯХ ФРОНТМАТТЕРА. Секции «Visible content»
+файлов `slides/sNN-*.md` написаны как дизайнерский БРИФ (словесное описание
+того, что должно стоять на кадре — «Плашка gold: …», «Два столбца под
+противопоставление …»), а не как итоговый экранный текст, и фронтматтер не
+несёт структурных полей ядра (`blocks:`/`scheme:`/`table:`/`columns:`).
+Поэтому вся раскладка — здесь, в словаре `SPECS` по `sid`, транскрибированном
+из брифов вручную (та же практика, что `build_lec11.py` использует для своих
+кадров `s05`/`s43`/`s44` — раскладка решения про материал, не про ядро).
+Содержание (текст/числа/заметки) не придумывается — только визуальная форма.
 
-Lec-N-1 pattern compliance: match lec-11 (cover + lecture-map + 8 section dividers +
-dedicated Q&A; top progress bar только on dividers + cover).
+Заголовки секций файлов — АНГЛИЙСКИЕ (`## Visible content` / `## Speaker
+notes`), не русские, которые ожидает `slidefile.read_slide`
+(`## Видимый текст слайда` / `## Заметки лектора`). Поэтому здесь свой лёгкий
+загрузчик `load_slide()` — читает фронтматтер и секцию заметок напрямую,
+без `slidefile`. `title` кадра = поле `assertion:` (своего `title:` нет).
 
-Build via: python3 build_lec12.py — generates lec-12.pptx.
+Запуск:
+  python3 build_lec12.py                — собрать PPTX
+  python3 build_lec12.py --render       — ещё PDF и PNG (soffice+pdftoppm)
+  python3 build_lec12.py --only s01,s05 — собрать только эти кадры в
+                                           отдельный файл lec-12-partial.pptx
 """
+import argparse
 import re
+import sys
 from pathlib import Path
 
-from pptx import Presentation
-from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.util import Inches, Pt
-from lxml import etree
+import yaml
+from pptx.enum.text import PP_ALIGN
+from pptx.oxml.ns import qn
 
-# === Palette (LOCKED v3) ===
-DEEP    = RGBColor(0x21, 0x29, 0x5C)
-MID     = RGBColor(0x06, 0x5A, 0x82)
-LIGHT   = RGBColor(0x1C, 0x72, 0x93)
-TEAL    = RGBColor(0x02, 0x80, 0x90)
-SURFACE = RGBColor(0xF4, 0xF7, 0xFA)
-WHITE   = RGBColor(0xFF, 0xFF, 0xFF)
-GOLD    = RGBColor(0xF0, 0xAB, 0x00)
-SLATE   = RGBColor(0x6B, 0x76, 0x85)
-GOLD_TINT = RGBColor(0xFE, 0xF5, 0xE0)
-TEAL_TINT = RGBColor(0xE6, 0xF2, 0xF4)
-SOFT_GREY = RGBColor(0xE5, 0xEA, 0xF0)
-DARK_GREY = RGBColor(0x4A, 0x55, 0x6B)
-ROADMAP = RGBColor(0xD9, 0xE2, 0xEC)
+HERE = Path(__file__).resolve().parent             # .../lec-12/rendered
+LEC_ROOT = HERE.parent                              # .../lec-12
+REPO_ROOT = HERE.parents[3]
+sys.path.insert(0, str(REPO_ROOT / "tools" / "presentation-build"))
 
-SLIDE_W_IN = 13.333
-SLIDE_H_IN = 7.5
-ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / "assets"
-OUT = ROOT / "lec-12.pptx"
-FONT = "Arial"
+from deckkit import (floor, ikonki, markup, media, metrics, plates, prims,  # noqa: E402
+                    report, scheme, tables, timeline)
+from deckkit.theme import (DEEP, GOLD, GOLD_TINT, LIGHT, LIGHT_TINT, MID,  # noqa: E402
+                           OUTLINE, SLIDE_H, SLIDE_W, SURFACE, TEAL,
+                           TEAL_TINT, WHITE)
+from deckkit.markup import inline_runs  # noqa: E402
 
-# 8 sections roadmap (matching deck.yaml structure)
-SECTIONS = ["Двойник 2026", "A0 Наблюдать", "A1 Советовать", "A2 Замыкать",
-            "A3 Автоном.", "Где НЕ AI", "OT/IT", "РФ + Закр."]
+tables.CELL_RUNS = True      # inline ** внутри ячеек — частичная полужирность
+
+SLIDES_DIR = LEC_ROOT / "slides"
+OUT = HERE / "lec-12.pptx"
+SNAPS = HERE / "snapshots"
+ICON_DIR = HERE / "assets" / "icons"
 
 
-def disable_shadow(shp):
-    sppr = shp._element.spPr
-    for el in sppr.findall("{http://schemas.openxmlformats.org/drawingml/2006/main}effectLst"):
-        sppr.remove(el)
-    etree.SubElement(sppr, "{http://schemas.openxmlformats.org/drawingml/2006/main}effectLst")
+# ════════════════════════════════════════════════════════════════════
+# геометрия этой деки (копия числовой базы refdeck/лекций 9-11 —
+# материал того же класса плотности: плашки + таблицы + фото-экспозиции)
+# ════════════════════════════════════════════════════════════════════
+class Geometry:
+    mx = 0.55
+    title_y = 0.34
+    title_h = 1.12
+    body_top = 1.56
+    foot_y = 6.94
+    foot_h = 0.50
+    media_w = 4.30
+    col_gap = 0.34
+    gap = 0.20
+    hero_top = 0.15
 
 
-def text_box(slide, x, y, w, h, text, *, size=16, bold=False, italic=False,
-             color=DEEP, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
-             font=FONT, line_spacing=1.15):
-    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = tb.text_frame
-    tf.margin_left = Inches(0.0); tf.margin_right = Inches(0.0)
-    tf.margin_top = Inches(0.0); tf.margin_bottom = Inches(0.0)
-    tf.word_wrap = True
-    tf.vertical_anchor = anchor
-    p = tf.paragraphs[0]
-    p.alignment = align
-    try: p.line_spacing = line_spacing
-    except: pass
-    r = p.add_run()
-    r.text = text
-    r.font.name = font; r.font.size = Pt(size)
-    r.font.bold = bold; r.font.italic = italic
-    r.font.color.rgb = color
-    return tb
+G = Geometry()
+G.full_w = SLIDE_W - 2 * G.mx
+G.body_bot = G.foot_y - 0.12
+
+ROADMAP = ["Введение", "Аэрокосмос", "Производство", "Удалённые механизмы",
+          "Города", "Закрытие"]
 
 
-def multiline(slide, x, y, w, h, lines, *, size=14, bold=False, color=DEEP,
-              align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, font=FONT,
-              line_spacing=1.25):
-    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    tf = tb.text_frame
-    tf.margin_left = Inches(0.0); tf.margin_right = Inches(0.0)
-    tf.margin_top = Inches(0.0); tf.margin_bottom = Inches(0.0)
-    tf.word_wrap = True
-    tf.vertical_anchor = anchor
-    for i, line in enumerate(lines):
-        if i == 0:
-            p = tf.paragraphs[0]
-        else:
-            p = tf.add_paragraph()
-        p.alignment = align
-        try: p.line_spacing = line_spacing
-        except: pass
-        if isinstance(line, tuple):
-            txt, opts = line
-        else:
-            txt, opts = line, {}
-        r = p.add_run()
-        r.text = txt
-        r.font.name = opts.get("font", font)
-        r.font.size = Pt(opts.get("size", size))
-        r.font.bold = opts.get("bold", bold)
-        r.font.italic = opts.get("italic", False)
-        r.font.color.rgb = opts.get("color", color)
-        if "align" in opts:
-            p.alignment = opts["align"]
-    return tb
+# ════════════════════════════════════════════════════════════════════
+# загрузчик файла кадра (заголовки секций — английские, см. docstring)
+# ════════════════════════════════════════════════════════════════════
+_FRONT = re.compile(r"^---\n(.*?)\n---\n?(.*)$", re.S)
+_VIS = re.compile(r"##\s*Visible content\s*\r?\n(.*?)(?=\n##\s|\Z)", re.S)
+_NOTES = re.compile(r"##\s*Speaker notes\s*\r?\n(.*?)(?=\n##\s|\Z)", re.S)
+_SRC = re.compile(r"(?:^|\n)\s*Источник[а-яё]*:\s*(.+?)(?:\n\s*\n|\Z)", re.S)
 
 
-def rounded_box(slide, x, y, w, h, *, fill=SURFACE, stroke=LIGHT, stroke_w=1.5):
-    shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,
-                                  Inches(x), Inches(y), Inches(w), Inches(h))
-    shp.adjustments[0] = 0.1
-    shp.fill.solid()
-    shp.fill.fore_color.rgb = fill
-    shp.line.color.rgb = stroke
-    shp.line.width = Pt(stroke_w)
-    disable_shadow(shp)
-    return shp
-
-
-def rectangle(slide, x, y, w, h, *, fill=MID, stroke=None):
-    shp = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,
-                                  Inches(x), Inches(y), Inches(w), Inches(h))
-    shp.fill.solid()
-    shp.fill.fore_color.rgb = fill
-    if stroke:
-        shp.line.color.rgb = stroke
-    else:
-        shp.line.fill.background()
-    disable_shadow(shp)
-    return shp
-
-
-def circle(slide, x, y, w, h, *, fill=MID, stroke=None):
-    shp = slide.shapes.add_shape(MSO_SHAPE.OVAL,
-                                  Inches(x), Inches(y), Inches(w), Inches(h))
-    shp.fill.solid()
-    shp.fill.fore_color.rgb = fill
-    if stroke:
-        shp.line.color.rgb = stroke
-    else:
-        shp.line.fill.background()
-    disable_shadow(shp)
-    return shp
-
-
-def arrow_right(slide, x, y, w, h, *, fill=MID):
-    shp = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW,
-                                  Inches(x), Inches(y), Inches(w), Inches(h))
-    shp.fill.solid()
-    shp.fill.fore_color.rgb = fill
-    shp.line.fill.background()
-    disable_shadow(shp)
-    return shp
-
-
-def add_image(slide, path, x, y, w, h):
-    if not path or not Path(path).exists():
+def load_slide(path):
+    raw = Path(path).read_text(encoding="utf-8")
+    m = _FRONT.match(raw)
+    if not m:
+        report.warn(f"[файл] {path.name}: нет фронтматтера")
         return None
-    try:
-        return slide.shapes.add_picture(str(path), Inches(x), Inches(y),
-                                         width=Inches(w), height=Inches(h))
-    except Exception as e:
-        print(f"Image fail {path}: {e}")
-        return None
+    meta = yaml.safe_load(m.group(1)) or {}
+    rest = m.group(2)
+    nm = _NOTES.search(rest)
+    notes = (nm.group(1) if nm else "").strip()
+    if not notes:
+        report.warn(f"[заметки] {meta.get('id')}: раздела заметок нет")
+    title = str(meta.get("assertion") or "").strip()
+    # «§N» — служебная ссылка на раздел деки, просочившаяся в поле
+    # `assertion` (источник её не различает frontmatter/speaker_notes —
+    # экранный заголовок — от служебных полей; см. CLAUDE.md Pre-USER-GATE
+    # §5 designer-extras grep, `§[0-9]` — именно в видимом теле). Рендер
+    # меняет ТОЛЬКО то, что идёт на экран, — сам файл кадра не трогается.
+    # «в §N» требует предложного падежа («в разделе N»), не родительного —
+    # разбираем этот случай отдельно до общей замены (иначе «в раздела 1»,
+    # см. REVIEW-deck-v1-fable.md §7 P1-1).
+    def _de_section(t):
+        t = re.sub(r"([Вв]) §(\d+)", r"\1 разделе \2", t)
+        return re.sub(r"§(\d+)", r"раздела \1", t)
+    title = _de_section(title)
+    notes = _de_section(notes)
+    return {"sid": str(meta.get("id")), "meta": meta, "title": title,
+            "notes": notes}
 
 
-def set_bg(slide, color):
-    bg = slide.background
-    fill = bg.fill
-    fill.solid()
-    fill.fore_color.rgb = color
+def extract_source(notes):
+    matches = [m for m in _SRC.findall(notes or "") if "http" in m]
+    if not matches:
+        return ""
+    return re.sub(r"\s+", " ", matches[-1]).strip()
 
 
-def blank(p):
-    return p.slides.add_slide(p.slide_layouts[6])
+# ════════════════════════════════════════════════════════════════════
+# примитивы раскладки общего назначения
+# ════════════════════════════════════════════════════════════════════
+def gold_tick(s, sid, x, y):
+    prims.rect(s, x, y, 1.05, 0.055, GOLD, count="акцент")
+    report.GOLD_SEEN.add(sid)
 
 
-def setup_pres():
-    p = Presentation()
-    p.slide_width = Inches(SLIDE_W_IN)
-    p.slide_height = Inches(SLIDE_H_IN)
-    return p
+def footer(s, sid, notes):
+    src = extract_source(notes)
+    if not src:
+        return
+    parts = markup.source_parts(src)
+    runs = [{"text": vis, "size": 11.0, "italic": True,
+             "color": MID if url else LIGHT, "url": url}
+            for vis, url in parts if vis]
+    if not runs:
+        return
+    flat = "".join(r["text"] for r in runs)
+    e = metrics.est_h(flat, 11.0, G.full_w, 1.12, italic=True)
+    tag = f"{sid}/подвал"
+    if e > G.foot_h + 0.02:
+        report.warn(f"[высота] {tag}: источник не влезает в подвал — "
+                    f"оценка {e:.2f}\" против {G.foot_h:.2f}\"")
+    prims.text_runs(s, G.mx, G.foot_y, G.full_w, G.foot_h, runs, ls=1.12,
+                    tag=tag, quiet=True)
 
 
-def add_notes(slide, text):
-    slide.notes_slide.notes_text_frame.text = text
+def heading(s, sid, title, *, width=None):
+    w = G.full_w if width is None else width
+    if not title:
+        report.warn(f"[заголовок] {sid}: поле `assertion` пусто")
+        return G.body_top
+    tag = f"{sid}/заголовок"
+    sz = metrics.fit_size(title, w, G.title_h, hi=27.0, lo=16.0, floor=14.0,
+                          bold=True, ls=1.08, tag=tag)
+    prims.text_box(s, G.mx, G.title_y, w, G.title_h, title, size=sz,
+                   bold=True, color=DEEP, ls=1.08, tag=tag)
+    # Безопасный запас на расхождение между МЕРОЙ числа строк и тем, как их
+    # реально разложит LibreOffice (README deckkit, «Что всё ещё
+    # приближение» п.4): на длинных заголовках-ассерциях этой деки мера
+    # предсказывала 2 строки там, где рендер даёт 3 — одна лишняя строка
+    # кегля `sz` добавлена в бюджет на всякий случай, а не по счёту меры.
+    one_line = sz * 1.08 * metrics.LH / 72.0 * metrics.SAFE
+    bottom = G.title_y + metrics.est_h(title, sz, w, 1.08, True) + one_line
+    gold_tick(s, sid, G.mx, bottom + 0.09)
+    return max(G.body_top, bottom + 0.09 + 0.20)
 
 
-def roadmap_bar(slide, current_section):
-    """8-section roadmap bar at top of section dividers + cover.
-    current_section=0 means «pre-DT» (cover); 1..8 are actual sections."""
-    bar_y = 0.32
-    bar_h = 0.30
-    total_w = 12.33
-    seg_w = total_w / 8
-    for i, name in enumerate(SECTIONS):
-        x = 0.5 + i * seg_w
-        is_active = (i == current_section - 1)
-        rectangle(slide, x, bar_y, seg_w - 0.03, bar_h,
-                  fill=GOLD if is_active else ROADMAP)
-        text_box(slide, x, bar_y + 0.02, seg_w - 0.03, bar_h - 0.04,
-                 f"{i+1}. {name}", size=9, bold=is_active,
-                 color=DEEP if is_active else SLATE,
-                 align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+def draw_roadmap(s, active):
+    n = len(ROADMAP)
+    y, h, gap = SLIDE_H - 0.52, 0.42, 0.10
+    w = (G.full_w - gap * (n - 1)) / n
+    x = G.mx
+    for name in ROADMAP:
+        on = (name == active)
+        prims.chip(s, x, y, w, h, name, fill=GOLD if on else MID,
+                   color=DEEP if on else WHITE, size=10.5, tag="roadmap")
+        x += w + gap
+    if active:
+        report.GOLD_SEEN.add("roadmap")
 
 
-def footer(slide, text, *, y=7.05):
-    text_box(slide, 0.5, y, 12.33, 0.35, text,
-             size=11, italic=True, color=LIGHT, align=PP_ALIGN.LEFT)
+# ── блоки тела (items) ──────────────────────────────────────────────
+def draw_text(s, sid, x, y, w, avail, md, tag):
+    paras = [p for p in re.split(r"\n\s*\n", md.strip()) if p.strip()]
+    runs = []
+    for i, para in enumerate(paras):
+        pieces = inline_runs(para.strip().replace("\n", " "), 15.0, DEEP)
+        if i:
+            pieces[0]["newpara"] = True
+            pieces[0]["space_before"] = 8
+        runs.extend(pieces)
+    if not runs:
+        return 0.0
+    metrics.fit_runs(runs, w - 0.28, max(0.3, avail), ls=1.26, tag=tag,
+                     proj_base=15.0)
+    floor.check_runs(runs, tag)
+    h = metrics.runs_h(runs, w - 0.28, 1.26)
+    prims.ocean_box(s, x - 0.14, y - 0.10, w + 0.28, h + 0.20)
+    prims.text_runs(s, x + 0.04, y, w - 0.08, h, runs, ls=1.26, tag=tag,
+                    quiet=True)
+    return h + 0.10
 
 
-def attribution(slide, text, *, x=0.5, y=6.95, w=12.33, color=SLATE):
-    text_box(slide, x, y, w, 0.3, text, size=10, italic=True,
-             color=color, align=PP_ALIGN.LEFT)
+def draw_gold(s, sid, x, y, w, md, tag):
+    runs = inline_runs(md.strip(), 15.0, DEEP)
+    metrics.fit_runs(runs, w - 0.28, 10.0, ls=1.22, tag=tag, hi=1.0, lo=0.6,
+                     proj_base=15.0)
+    floor.check_runs(runs, tag)
+    h = metrics.runs_h(runs, w - 0.28, 1.22)
+    qh = h + 0.20
+    prims.tint_box(s, x, y, w, qh, tone="gold")
+    prims.text_runs(s, x + 0.14, y + 0.10, w - 0.28, h, runs, ls=1.22,
+                    tag=tag, quiet=True)
+    report.GOLD_SEEN.add(sid)
+    return qh
 
 
-# ====================================================================
-# SECTION 0 — Cover + keystone + lecture-map
-# ====================================================================
+def draw_bullets(s, sid, x, y, w, items, tag):
+    runs = []
+    for i, text in enumerate(items):
+        pieces = inline_runs("•  " + text, 15.0, DEEP)
+        if i:
+            pieces[0]["newpara"] = True
+            pieces[0]["space_before"] = 7
+        runs.extend(pieces)
+    if not runs:
+        return 0.0
+    metrics.fit_runs(runs, w - 0.28, 10.0, ls=1.24, tag=tag, proj_base=15.0)
+    floor.check_runs(runs, tag)
+    h = metrics.runs_h(runs, w - 0.28, 1.24)
+    prims.ocean_box(s, x - 0.14, y - 0.10, w + 0.28, h + 0.20)
+    prims.text_runs(s, x + 0.04, y, w - 0.08, h, runs, ls=1.24, tag=tag,
+                    quiet=True)
+    return h + 0.10
 
-def s01_hero(p):
-    """s01 — hero hook: Hannover Messe robotic hand. ≥40% area (6.7×6.0 = 40.2%)."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    # Hero image left — 6.7 × 6.0 = 40.2% canvas (≥40% threshold)
-    img = ASSETS / "screenshots" / "s01-hannover-messe.jpg"
-    if img.exists():
-        add_image(slide, img, 0.4, 0.5, 6.7, 6.0)
+
+def draw_cards(s, sid, x, y, w, cards, tag):
+    n = len(cards)
+    gap = 0.18
+    cw = (w - gap * (n - 1)) / n
+    runs_list = []
+    for c in cards:
+        runs = []
+        if c.get("title"):
+            t = inline_runs(c["title"], 13.5, DEEP)
+            for r in t:
+                r["bold"] = True
+            runs.extend(t)
+            runs.append({"text": "", "size": 12.5, "newpara": True,
+                        "space_before": 4})
+        body_runs = inline_runs(c["body"], 12.5, DEEP)
+        if runs:
+            body_runs[0]["newpara"] = True
+            body_runs[0]["space_before"] = 4
+        runs.extend(body_runs)
+        runs_list.append(runs)
+    hs = []
+    for runs in runs_list:
+        metrics.fit_runs(runs, cw - 0.24, 10.0, ls=1.18, tag=f"{tag}/карточка",
+                         hi=1.0, lo=0.55)
+        hs.append(metrics.runs_h(runs, cw - 0.24, 1.18))
+    h = max(hs) if hs else 0.6
+    cx = x
+    for runs in runs_list:
+        prims.ocean_box(s, cx, y, cw, h + 0.24)
+        prims.text_runs(s, cx + 0.12, y + 0.12, cw - 0.24, h, runs, ls=1.18,
+                        tag=f"{tag}/карточка", quiet=True)
+        cx += cw + gap
+    return h + 0.24
+
+
+# ── «петля двойника» (сквозной мотив, issue #359 — ядро своей формы для
+# кольца/цикла не несёт, README-formy.md ядра: «Кольцо... заводить форму
+# ради одного-двух кадров значило бы код, который никто не зовёт» — здесь
+# мотив повторяется 8+ раз, но сама форма — четыре бокса схемы-ряда plus
+# свой «обратный» ход, рисуемый на prims тем же приёмом «колено», что
+# timeline._lead) ──────────────────────────────────────────────────────
+LOOP_STATES = {"twin", "shadow", "manual"}
+
+
+def draw_loop(s, sid, nodes, x, y, w, *, state="twin", tag=None):
+    """4-узловая петля «объект → данные → модель → действие», с обратной
+    стрелкой «действие → объект» под рядом. `state`: twin (обе стрелки
+    сплошные) · shadow (обратная стрелка разорвана) · manual (обе стрелки
+    подписаны «вручную»). Возвращает занятую высоту."""
+    tag = tag or f"{sid}/петля"
+    n = len(nodes)
+    box_h, gap, arrow_w = 0.52, 0.26, 0.20
+    bw = (w - (n - 1) * gap) / n
+    cx = x
+    centers = []
+    for i, label in enumerate(nodes):
+        prims.ocean_box(s, cx, y, bw, box_h, fill=SURFACE, stroke=LIGHT,
+                        stroke_pt=1.2)
+        prims.text_box(s, cx + 0.05, y, bw - 0.10, box_h, label, size=11.0,
+                       bold=True, color=DEEP, align=PP_ALIGN.CENTER,
+                       anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.03,
+                       tag=f"{tag}/{i + 1}")
+        centers.append(cx + bw / 2)
+        if i < n - 1:
+            prims.arrow(s, cx + bw + 0.02, y + box_h / 2 - arrow_w / 2.6,
+                       gap - 0.04, arrow_w / 1.3, LIGHT)
+        cx += bw + gap
+    if state == "manual":
+        prims.text_box(s, x, y + box_h + 0.01, w, 0.20, "вручную", size=9.5,
+                       italic=True, color=MID, align=PP_ALIGN.CENTER,
+                       ls=1.0, tag=f"{tag}/вручную-вперёд", quiet=True)
+    ret_y0 = y + box_h + (0.22 if state == "manual" else 0.04)
+    drop, line_w = 0.18, 0.028
+    ret_color = GOLD if state == "manual" else (LIGHT if state == "twin"
+                                                 else OUTLINE)
+    x_first, x_last = centers[0], centers[-1]
+    prims.rect(s, x_last - line_w / 2, y + box_h, line_w, drop, ret_color,
+              count="петля")
+    if state == "shadow":
+        seg, xx = 0.13, x_first
+        while xx < x_last - seg / 2:
+            prims.rect(s, xx, ret_y0 - line_w / 2, seg, line_w, OUTLINE,
+                      count="петля")
+            xx += seg * 1.9
     else:
-        rectangle(slide, 0.4, 0.5, 6.7, 6.0, fill=SOFT_GREY)
-        text_box(slide, 0.4, 3.0, 6.7, 0.6, "[Hannover Messe hero]",
-                 size=16, color=SLATE, align=PP_ALIGN.CENTER)
-    attribution(slide, "Hannover Messe 2016 · робот-манипулятор · Wikimedia · CC-BY-SA",
-                x=0.4, y=6.55, w=6.7)
-    # Right column — assertion + scale
-    multiline(slide, 7.3, 0.6, 5.7, 5.5, [
-        ("Лекция 12", {"size": 16, "bold": True, "color": LIGHT}),
-        ("", {"size": 6}),
-        ("AI поднимается", {"size": 32, "bold": True, "color": DEEP}),
-        ("по шкале автономии", {"size": 32, "bold": True, "color": DEEP}),
-        ("", {"size": 12}),
-    ], line_spacing=1.1)
-    # Ladder visual right-bottom
-    rounded_box(slide, 7.3, 3.6, 5.7, 1.8, fill=GOLD_TINT, stroke=GOLD, stroke_w=2.0)
-    multiline(slide, 7.5, 3.7, 5.3, 1.6, [
-        ("A0 → A1 → A2 → A3", {"size": 28, "bold": True, "color": GOLD, "align": PP_ALIGN.CENTER}),
-        ("", {"size": 4}),
-        ("наблюдать  →  советовать  →  замыкать петлю  →  автономно",
-         {"size": 11, "italic": True, "color": DEEP, "align": PP_ALIGN.CENTER}),
-    ], line_spacing=1.15)
-    # Anchor
-    rounded_box(slide, 7.3, 5.6, 5.7, 1.0, fill=SURFACE, stroke=LIGHT, stroke_w=1.5)
-    text_box(slide, 7.5, 5.7, 5.3, 0.8,
-             "Цифровой двойник — единственный известный мост между ступенями",
-             size=13, bold=True, color=MID, anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.2)
-    footer(slide, "Курс «Применение AI в инженерии»")
+        prims.rect(s, x_first, ret_y0 - line_w / 2, x_last - x_first, line_w,
+                  ret_color, count="петля")
+    prims.rect(s, x_first - line_w / 2, ret_y0, line_w, drop, ret_color,
+              count="петля")
+    head = prims.arrow(s, x_first - 0.09, ret_y0 + drop - 0.065, 0.16, 0.13,
+                       ret_color)
+    head.rotation = 180
+    bottom = ret_y0 + drop + 0.04
+    if state == "manual":
+        prims.text_box(s, x, bottom, w, 0.20, "вручную", size=9.5,
+                       italic=True, color=MID, align=PP_ALIGN.CENTER,
+                       ls=1.0, tag=f"{tag}/вручную-назад", quiet=True)
+        bottom += 0.22
+    report.PRIM["петля"] += 1
+    return bottom - y
 
 
-def s02_cover(p):
-    """s02 — cover with lecture title + roadmap + LO."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    roadmap_bar(slide, current_section=0)
-    # Large decorative «12» — wider box prevents stacking
-    text_box(slide, 0.0, 1.4, 4.5, 5.6, "12",
-             size=240, bold=True, color=ROADMAP, anchor=MSO_ANCHOR.MIDDLE,
-             align=PP_ALIGN.CENTER)
-    # Title
-    multiline(slide, 4.7, 1.3, 8.3, 2.5, [
-        ("Лекция 12", {"size": 20, "bold": True, "color": LIGHT}),
-        ("", {"size": 4}),
-        ("AI в автоматизации", {"size": 34, "bold": True, "color": DEEP}),
-        ("производства и цифровые", {"size": 34, "bold": True, "color": DEEP}),
-        ("двойники", {"size": 34, "bold": True, "color": DEEP}),
-    ], line_spacing=1.05)
-    # Meta
-    multiline(slide, 4.7, 4.4, 8.3, 1.0, [
-        ("Модуль 2 · Промышленный AI и автоматизация", {"size": 15, "color": LIGHT}),
-        ("Студенты-инженеры 3 курса", {"size": 15, "color": LIGHT}),
-    ])
-    # Central question rounded box
-    rounded_box(slide, 4.7, 5.5, 8.3, 1.5, fill=GOLD_TINT, stroke=GOLD, stroke_w=2.0)
-    multiline(slide, 4.9, 5.6, 7.9, 1.3, [
-        ("Центральный вопрос:", {"size": 13, "bold": True, "color": MID}),
-        ("На какой ступени автономии можно поднять процесс — A0/A1/A2/A3 —",
-         {"size": 13, "color": DEEP}),
-        ("и где двойник обязателен, а где AI не нужен вовсе?",
-         {"size": 13, "color": DEEP}),
-    ], line_spacing=1.3)
-    footer(slide, "Курс «Применение AI в инженерии» · 2026")
+LOOP_H = 0.52 + 0.04 + 0.18 + 0.04 + 0.04       # twin/shadow, без подписей
+LOOP_H_MANUAL = LOOP_H + 0.21 + 0.22            # с «вручную» дважды
 
 
-def s03_lecture_map(p):
-    """s03 — 8 horizontal section cards."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Маршрут лекции — восемь разделов",
-             size=28, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.1, 12.33, 0.4,
-             "От определения двойника к ступеням автономии A0–A3, к границам и российскому контексту",
-             size=13, italic=True, color=LIGHT)
-    sections_full = [
-        ("1", "Двойник\n2026", "Kritzinger + ГОСТ + рынок + 75% провал", MID),
-        ("2", "A0", "Vision QC + прогност. обслуж. + границы", LIGHT),
-        ("3", "A1", "MES + предсказ. тревог + PLC Copilot", TEAL),
-        ("4", "A2", "Yokogawa + двойник как песочница", MID),
-        ("5", "A3", "Toyota Digit + 3 блокера", GOLD),
-        ("6", "НЕ AI", "10 критериев + фарма+FDA", LIGHT),
-        ("7", "OT/IT", "7 слоёв + Lighthouse", TEAL),
-        ("8", "РФ\n+ Закр.", "ГОСТ + КАМАЗ + 4 роли", MID),
+def loop_h(state):
+    return LOOP_H_MANUAL if state == "manual" else LOOP_H
+
+
+# ── вердикт-глиф — миниатюра той же петли рядом с плашкой вердикта
+# (v1 §5.2). Отдельная строка тела кадра, а не вставка внутрь плашки: общий
+# модуль `plates.py` этой деке не принадлежит, править его ради одного
+# глифа значило бы двигать все остальные деки курса на том же ядре. ───────
+GLYPH_STATES = {"twin": LIGHT, "shadow": OUTLINE, "manual": GOLD}
+
+
+def draw_verdict_glyph(s, sid, x, y, w, state, tag=None):
+    tag = tag or f"{sid}/глиф"
+    color = GLYPH_STATES.get(state, LIGHT)
+    gh, gw = 0.30, 0.46
+    prims.ocean_box(s, x, y, gw, gh, fill=WHITE, stroke=GOLD, stroke_pt=1.3)
+    prims.arrow(s, x + 0.05, y + 0.045, 0.22, 0.09, color)
+    tail = prims.arrow(s, x + 0.19, y + gh - 0.045 - 0.09, 0.22, 0.09,
+                       OUTLINE if state == "shadow" else color)
+    tail.rotation = 180
+    report.PRIM["глиф"] += 1
+    return gh
+
+
+# ── «кольцо петли» (issue #359 v4 — главная объяснительная картинка
+# лекции, s03a). Четыре узла на углах прямоугольника, поток идёт по часовой
+# стрелке через три стороны, четвёртая (левая) сторона — «действие назад к
+# объекту», та же смысловая роль, что возвратный ход у `draw_loop`: сплошная
+# для twin, разорванная для shadow, подписанная «вручную» дважды для
+# manual. Это закрытый контур («кольцо»), а не ряд боксов — по форме, а не
+# по буквальной окружности: диагональные дуги python-pptx не даёт собрать
+# надёжно без freeform-риска, периметр прямоугольника даёт тот же замкнутый
+# цикл с предсказуемой геометрией. Используется как для главного кадра
+# (крупно), так и как мини-кольцо в углу кадров-механизмов (s09c/s18b/s27d)
+# и кадра s08d (мини-петля «вручную» у засечки 1970). ──────────────────────
+def draw_ring(s, sid, nodes, x, y, w, h, *, state="twin", highlight=None,
+             question=False, small=False, tag=None):
+    tag = tag or f"{sid}/кольцо"
+    nw, nh = (1.15, 0.46) if not small else (0.66, 0.32)
+    corners = {
+        "TL": (x + nw / 2, y + nh / 2),
+        "TR": (x + w - nw / 2, y + nh / 2),
+        "BR": (x + w - nw / 2, y + h - nh / 2),
+        "BL": (x + nw / 2, y + h - nh / 2),
+    }
+    order = ["TL", "TR", "BR", "BL"]
+    ret_color = GOLD if state == "manual" else (LIGHT if state == "twin"
+                                                 else OUTLINE)
+    for i, key in enumerate(order):
+        px, py = corners[key]
+        bx, by = px - nw / 2, py - nh / 2
+        hi = (highlight is not None and i == highlight)
+        if hi:
+            prims.tint_box(s, bx, by, nw, nh, tone="gold", stroke_pt=1.4)
+        else:
+            prims.ocean_box(s, bx, by, nw, nh, fill=SURFACE, stroke=LIGHT,
+                            stroke_pt=1.1)
+        label = nodes[i] if i < len(nodes) else ""
+        hi_lo, hi_hi = (6.5, 9.5) if not small else (5.5, 7.0)
+        fs = metrics.fit_size(label, nw - 0.06, nh, hi=hi_hi, lo=hi_lo,
+                              floor=hi_lo, bold=True, ls=1.0,
+                              tag=f"{tag}/{i + 1}")
+        prims.text_box(s, bx + 0.03, by, nw - 0.06, nh, label, size=fs,
+                       bold=True, color=GOLD if hi else DEEP,
+                       align=PP_ALIGN.CENTER,
+                       anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.0,
+                       tag=f"{tag}/{i + 1}", quiet=True)
+        if hi and question:
+            bs = 0.22 if not small else 0.18
+            qx, qy = bx + nw - bs * 0.6, by - bs * 0.4
+            prims.rect(s, qx, qy, bs, bs, WHITE, stroke=GOLD, stroke_pt=1.3,
+                      radius=True, radius_adj=0.5, count="петля-вопрос")
+            prims.text_box(s, qx, qy - 0.01, bs, bs, "?", size=fs - 0.5,
+                           bold=True, color=GOLD, align=PP_ALIGN.CENTER,
+                           anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.0,
+                           tag=f"{tag}/вопрос", quiet=True)
+    lw = 0.026 if not small else 0.020
+    # верхняя сторона: TL → TR
+    (tlx, tly), (trx, try_) = corners["TL"], corners["TR"]
+    prims.rect(s, tlx + nw / 2, tly - lw / 2, (trx - nw / 2) - (tlx + nw / 2),
+              lw, LIGHT, count="петля")
+    head = prims.arrow(s, trx - nw / 2 - 0.14, tly - 0.065, 0.16, 0.13, LIGHT)
+    # правая сторона: TR → BR
+    (brx, bry) = corners["BR"]
+    prims.rect(s, trx - lw / 2, tly + nh / 2, lw,
+              (bry - nh / 2) - (tly + nh / 2), LIGHT, count="петля")
+    head = prims.arrow(s, brx - 0.065, bry - nh / 2 - 0.14, 0.13, 0.16, LIGHT)
+    head.rotation = 90
+    # нижняя сторона: BR → BL (справа налево)
+    (blx, bly) = corners["BL"]
+    prims.rect(s, blx + nw / 2, bry - lw / 2, (brx - nw / 2) - (blx + nw / 2),
+              lw, LIGHT, count="петля")
+    head = prims.arrow(s, blx + nw / 2 - 0.02, bry - 0.065, 0.16, 0.13, LIGHT)
+    head.rotation = 180
+    # левая сторона (возврат): BL → TL — сплошная/разорванная/«вручную»
+    y0, y1 = tly + nh / 2, bly - nh / 2
+    if state == "shadow":
+        seg, yy = 0.11, y1
+        while yy > y0 + seg / 2:
+            prims.rect(s, blx - lw / 2, yy - seg, lw, seg, ret_color,
+                      count="петля")
+            yy -= seg * 1.9
+    else:
+        prims.rect(s, blx - lw / 2, y0, lw, y1 - y0, ret_color, count="петля")
+    head = prims.arrow(s, blx - 0.065, y0 - 0.02, 0.13, 0.16, ret_color)
+    head.rotation = 270
+    if state == "manual":
+        prims.text_box(s, blx - nw / 2 - 0.05, (y0 + y1) / 2 - 0.11, nw + 0.1,
+                       0.22, "вручную", size=fs - 1.0, italic=True, color=MID,
+                       align=PP_ALIGN.CENTER, ls=1.0,
+                       tag=f"{tag}/вручную", quiet=True)
+    report.PRIM["петля"] += 1
+    return h
+
+
+# ── иконографический пакет v4 (issue #359): карточки с иконкой (s03),
+# пиктограмма-решётка N клеток (s15/s39/s41), строки глоссария с мини-петлёй
+# (s04), 3×3-решётка мест ИИ (s05). ──────────────────────────────────────
+def draw_icon_cards(s, sid, x, y, w, cards, tag):
+    n = len(cards)
+    gap = 0.18
+    cw = (w - gap * (n - 1)) / n
+    icon_size = 0.38
+    title_h = 0.30
+    runs_list = []
+    for c in cards:
+        runs = inline_runs(c["body"], 12.5, DEEP)
+        metrics.fit_runs(runs, cw - 0.24, 10.0, ls=1.18,
+                         tag=f"{tag}/карточка", hi=1.0, lo=0.55)
+        runs_list.append(runs)
+    hs = [metrics.runs_h(r, cw - 0.24, 1.18) for r in runs_list]
+    body_h = max(hs) if hs else 0.6
+    h = icon_size + 0.10 + title_h + body_h + 0.30
+    cx = x
+    for i, c in enumerate(cards):
+        ctag = f"{tag}/карточка{i + 1}"
+        prims.ocean_box(s, cx, y, cw, h)
+        ikonki.draw_icon(s, ICON_DIR, c.get("icon"), cx + 0.14, y + 0.14,
+                         icon_size, tag=ctag)
+        ty = y + 0.14 + icon_size + 0.08
+        prims.text_box(s, cx + 0.14, ty, cw - 0.28, title_h, c["title"],
+                       size=13.0, bold=True, color=DEEP, ls=1.05, tag=ctag)
+        prims.text_runs(s, cx + 0.14, ty + title_h + 0.04, cw - 0.28,
+                        hs[i], runs_list[i], ls=1.18, tag=ctag, quiet=True)
+        cx += cw + gap
+    return h
+
+
+def draw_pictogram_grid(s, sid, x, y, w, data, tag):
+    total, filled = data["total"], data.get("filled", 0)
+    bright = data.get("bright", 0)
+    cols = data.get("cols") or min(16, total)
+    rows = -(-total // cols)
+    gap = 0.045
+    cell = min(0.26, (w - gap * (cols - 1)) / cols)
+    grid_w = cell * cols + gap * (cols - 1)
+    x0 = x + (w - grid_w) / 2
+    for i in range(total):
+        r, c = divmod(i, cols)
+        cx, cy = x0 + c * (cell + gap), y + r * (cell + gap)
+        if i < bright:
+            fill = GOLD
+        elif i < filled:
+            fill = TEAL
+        else:
+            fill = OUTLINE
+        prims.rect(s, cx, cy, cell, cell, fill, count="пиктограмма-клетка")
+    grid_h = rows * cell + (rows - 1) * gap
+    h = grid_h
+    cap = data.get("caption")
+    if cap:
+        cap_y = y + grid_h + 0.10
+        cap_h = metrics.est_h(cap, 12.5, w, 1.18)
+        prims.text_box(s, x, cap_y, w, cap_h, cap, size=12.5, color=MID,
+                       align=PP_ALIGN.CENTER, ls=1.18, tag=f"{tag}/подпись")
+        h += 0.10 + cap_h
+    return h
+
+
+def draw_glossary_rows(s, sid, x, y, w, rows, tag):
+    gap = 0.065
+    left_w = 0.60
+    yy = y
+    for i, row in enumerate(rows):
+        rtag = f"{tag}/{i + 1}"
+        term_runs = inline_runs(row["term"], 12.0, DEEP)
+        for r in term_runs:
+            r["bold"] = True
+        body_runs = inline_runs(row["text"], 11.0, DEEP)
+        body_runs[0]["newpara"] = True
+        body_runs[0]["space_before"] = 1
+        runs = term_runs + body_runs
+        tw = w - left_w - 0.26
+        metrics.fit_runs(runs, tw, 10.0, ls=1.08, tag=rtag, hi=1.0, lo=0.50)
+        rh = metrics.runs_h(runs, tw, 1.08)
+        box_h = max(rh + 0.12, 0.44)
+        prims.ocean_box(s, x, yy, w, box_h)
+        glyph = row.get("glyph")
+        icon = row.get("icon")
+        if glyph:
+            draw_verdict_glyph(s, sid, x + 0.10, yy + box_h / 2 - 0.15,
+                              left_w - 0.2, glyph, tag=f"{rtag}/глиф")
+        elif icon:
+            ikonki.draw_icon(s, ICON_DIR, icon, x + 0.13,
+                             yy + box_h / 2 - 0.15, 0.30,
+                             tag=f"{rtag}/иконка")
+        prims.text_runs(s, x + left_w + 0.06, yy + 0.06, tw, rh, runs,
+                        ls=1.08, tag=rtag, quiet=True)
+        yy += box_h + gap
+    return yy - y - gap
+
+
+def draw_ai_grid(s, sid, x, y, w, data, tag):
+    row_glyphs, row_labels = data["row_glyphs"], data["row_labels"]
+    col_icons, col_labels = data["col_icons"], data["col_labels"]
+    cells, verdicts = data["cells"], data.get("verdicts")
+    label_w, header_h, row_h, gap = 1.45, 0.58, 0.72, 0.07
+    ncols = len(col_labels)
+    hx = x + label_w + gap
+    col_w = (w - label_w - gap * ncols) / ncols
+    for j in range(ncols):
+        cx0 = hx + j * (col_w + gap)
+        ikonki.draw_icon(s, ICON_DIR, col_icons[j], cx0 + col_w / 2 - 0.15,
+                         y, 0.30, tag=f"{tag}/колонка{j + 1}/иконка")
+        sz = metrics.fit_size(col_labels[j], col_w, 0.28, hi=10.5, lo=8.0,
+                              floor=7.5, bold=True, ls=1.0,
+                              tag=f"{tag}/колонка{j + 1}")
+        prims.text_box(s, cx0, y + 0.32, col_w, 0.26, col_labels[j], size=sz,
+                       bold=True, color=MID, align=PP_ALIGN.CENTER, ls=1.0,
+                       tag=f"{tag}/колонка{j + 1}", quiet=True)
+    yy = y + header_h
+    for i in range(len(row_labels)):
+        rtag = f"{tag}/строка{i + 1}"
+        draw_verdict_glyph(s, sid, x, yy + row_h / 2 - 0.15, label_w - 0.5,
+                          row_glyphs[i], tag=f"{rtag}/глиф")
+        prims.text_box(s, x, yy + row_h / 2 + 0.18, label_w, 0.30,
+                       row_labels[i], size=11.0, bold=True, color=DEEP,
+                       align=PP_ALIGN.CENTER, ls=1.0, tag=rtag, quiet=True)
+        for j in range(ncols):
+            cx0 = hx + j * (col_w + gap)
+            verdict = verdicts[i][j] if verdicts else None
+            if verdict == "teal":
+                fillc, strokec = TEAL_TINT, TEAL
+            elif verdict == "grey":
+                fillc, strokec = LIGHT_TINT, OUTLINE
+            else:
+                fillc, strokec = WHITE, OUTLINE
+            prims.rect(s, cx0, yy, col_w, row_h, fillc, stroke=strokec,
+                      stroke_pt=1.0, radius=True, radius_adj=0.10,
+                      count="решётка-клетка")
+            txt = cells[i][j]
+            if txt:
+                sz = metrics.fit_size(txt, col_w - 0.12, row_h - 0.10,
+                                      hi=10.0, lo=7.5, floor=7.0, ls=1.05,
+                                      tag=f"{tag}/клетка{i + 1}-{j + 1}")
+                prims.text_box(s, cx0 + 0.06, yy + 0.05, col_w - 0.12,
+                               row_h - 0.10, txt, size=sz, color=DEEP,
+                               align=PP_ALIGN.CENTER,
+                               anchor=prims.MSO_ANCHOR.MIDDLE, ls=1.05,
+                               tag=f"{tag}/клетка{i + 1}-{j + 1}", quiet=True)
+        yy += row_h + gap
+    return yy - y - gap
+
+
+# Выноска-callout на фото (issue #359 v4, часть А.1): короткая подпись
+# прямо на снимке, якорь — нижний левый угол его рамки. Непрозрачный DEEP
+# чип (не полупрозрачное затемнение всей фото-полосы, как у дивайдеров —
+# тут снимок маленький, и свет/тень кадра непредсказуемы под текстом).
+def draw_photo_callout(s, sid, img_x, img_bot, img_w, texts, tag):
+    yy = img_bot - 0.08
+    tw = max(1.6, min(img_w - 0.16, 3.7))
+    for i, t in enumerate(reversed(texts)):
+        runs = inline_runs(t, 10.0, WHITE)
+        for r in runs:
+            r["bold"] = True
+        metrics.fit_runs(runs, tw - 0.22, 0.9, ls=1.08, tag=f"{tag}/{i}",
+                         hi=0.6, lo=0.35)
+        th = metrics.runs_h(runs, tw - 0.22, 1.08)
+        ch = th + 0.14
+        yy -= ch
+        prims.rect(s, img_x + 0.08, yy, tw, ch, DEEP, count="фото-выноска")
+        prims.text_runs(s, img_x + 0.08 + 0.11, yy + 0.07, tw - 0.22, th,
+                        runs, ls=1.08, tag=f"{tag}/{i}", quiet=True)
+        yy -= 0.07
+
+
+def draw_gradient_bar(s, sid, x, y, w, caption, tag):
+    h = 0.30
+    stops = [LIGHT_TINT, TEAL_TINT, TEAL, MID]
+    seg_w = w / len(stops)
+    for i, c in enumerate(stops):
+        prims.rect(s, x + i * seg_w, y, seg_w + 0.01, h, c,
+                  count="градиент-бар")
+    cap_h = metrics.est_h(caption, 12.0, w, 1.10)
+    prims.text_box(s, x, y + h + 0.08, w, cap_h, caption, size=12.0,
+                   bold=True, color=MID, align=PP_ALIGN.CENTER, ls=1.10,
+                   tag=tag)
+    return h + 0.08 + cap_h
+
+
+def draw_table_item(s, sid, x, y, w, avail, data, tag):
+    tbl = [data["headers"]] + data["rows"]
+    size = tables.fit_height(tbl, 16.0, max(0.5, avail), w)
+    tables.check_cols(tbl, size, w, tag)
+    return tables.draw_table(s, x, y, tbl, size, w, tag)
+
+
+def draw_items(s, sid, x, y, w, items):
+    for idx, item in enumerate(items):
+        avail = G.body_bot - y
+        if avail < 0.30:
+            report.warn(f"[высота] {sid}/блок{idx}: места под «{item['kind']}» "
+                        "не осталось")
+            break
+        kind = item["kind"]
+        tag = f"{sid}/{kind}{idx}"
+        if kind == "plates":
+            h = plates.draw_plates(s, sid, item["data"], x, y, w,
+                                   plates.DEFAULT, tag)
+        elif kind == "table":
+            h = draw_table_item(s, sid, x, y, w, avail, item["data"], tag)
+        elif kind == "text":
+            h = draw_text(s, sid, x, y, w, avail, item["data"], tag)
+        elif kind == "gold":
+            h = draw_gold(s, sid, x, y, w, item["data"], tag)
+        elif kind == "bullets":
+            h = draw_bullets(s, sid, x, y, w, item["data"], tag)
+        elif kind == "cards":
+            h = draw_cards(s, sid, x, y, w, item["data"], tag)
+        elif kind == "loop":
+            d = item["data"]
+            h = draw_loop(s, sid, d["nodes"], x, y, w, state=d["state"],
+                         tag=tag)
+        elif kind == "glyph":
+            d = item["data"]
+            label = d.get("label", "")
+            gh = draw_verdict_glyph(s, sid, x, y, d.get("w", 0.46), d["state"],
+                                   tag=tag)
+            if label:
+                prims.text_box(s, x + 0.56, y, w - 0.56, gh, label, size=11.5,
+                               bold=True, color=MID, anchor=prims.MSO_ANCHOR.MIDDLE,
+                               ls=1.05, tag=f"{tag}/подпись", quiet=True)
+            h = gh
+        elif kind == "timeline":
+            d = item["data"]
+            timeline.check_timeline(sid, d, w)
+            h = timeline.draw_timeline(s, sid, d, x, y, w, tag=tag)
+        elif kind == "scheme_rows":
+            sch = item["data"]
+            scheme.check_scheme(sid, sch, w)
+            h = scheme.draw_scheme(s, sid, sch, x, y, w, tag=tag)
+        elif kind == "ring":
+            d = item["data"]
+            rh = d.get("h", 1.9)
+            h = draw_ring(s, sid, d["nodes"], x, y, d.get("w", w), rh,
+                         state=d.get("state", "twin"),
+                         highlight=d.get("highlight"),
+                         question=bool(d.get("question")),
+                         small=bool(d.get("small")), tag=tag)
+        elif kind == "icon_cards":
+            h = draw_icon_cards(s, sid, x, y, w, item["data"], tag)
+        elif kind == "pictogram_grid":
+            h = draw_pictogram_grid(s, sid, x, y, w, item["data"], tag)
+        elif kind == "glossary_rows":
+            h = draw_glossary_rows(s, sid, x, y, w, item["data"], tag)
+        elif kind == "ai_grid":
+            h = draw_ai_grid(s, sid, x, y, w, item["data"], tag)
+        elif kind == "gradient_bar":
+            h = draw_gradient_bar(s, sid, x, y, w, item["data"], tag)
+        else:
+            h = 0.0
+        y += h + G.gap
+    return y
+
+
+def P(label, value, note="", key=False):
+    return {"label": label, "value": value, "note": note, "key": key}
+
+
+# ════════════════════════════════════════════════════════════════════
+# раскладки по типу кадра
+# ════════════════════════════════════════════════════════════════════
+def build_cover(p):
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, SURFACE, count="фон")
+    prims.text_box(s, G.mx, 0.45, 2.6, 1.6, "12", size=110, bold=True,
+                   color=OUTLINE, ls=1.0, tag="s02/номер", quiet=True)
+    title = "Цифровой двойник: от корабля NASA до целого города"
+    sz = metrics.fit_size(title, G.full_w, 1.9, hi=44.0, lo=30.0, floor=26.0,
+                          bold=True, ls=1.08, tag="s02/заголовок")
+    y = 2.35
+    prims.text_box(s, G.mx, y, G.full_w, 1.9, title, size=sz, bold=True,
+                   color=DEEP, ls=1.08, tag="s02/заголовок")
+    th = metrics.est_h(title, sz, G.full_w, 1.08, True)
+    y += th + 0.18
+    prims.text_box(s, G.mx, y, G.full_w, 0.6,
+                   "Лекция 12 · Курс «Применение AI в инженерии»", size=20,
+                   color=MID, ls=1.14, tag="s02/подзаголовок")
+    y += 0.55
+    prims.rect(s, G.mx, y, 1.6, 0.07, GOLD, count="акцент")
+    report.GOLD_SEEN.add("s02")
+    y += 0.30
+    # Фото-полоса масштаба (issue #359 v4, часть Б §2): 4 уже добытых
+    # ассета, повторно используемых — не новая добыча. Нарастание масштаба
+    # «двигатель → цех → FPSO → город» становится видимым, не декларативным.
+    scale_photos = [
+        ("assets/screenshots/s09-ge-engine.jpg", "Двигатель"),
+        ("assets/screenshots/s17-norsk-hydro-karmoy.jpg", "Цех"),
+        ("assets/screenshots/s27a-shell-bonga.jpg", "FPSO"),
+        ("assets/screenshots/s34a-singapore-marina-bay.jpg", "Город"),
     ]
-    card_w = 1.46
-    gap = 0.04
-    x0 = 0.6
-    y = 1.7
-    for i, (num, title, desc, accent) in enumerate(sections_full):
-        x = x0 + i * (card_w + gap)
-        rounded_box(slide, x, y, card_w, 5.1)
-        circle(slide, x + card_w/2 - 0.4, y + 0.2, 0.8, 0.8, fill=accent)
-        text_box(slide, x, y + 0.2, card_w, 0.8, num,
-                 size=32, bold=True, color=WHITE, align=PP_ALIGN.CENTER,
-                 anchor=MSO_ANCHOR.MIDDLE)
-        text_box(slide, x + 0.05, y + 1.2, card_w - 0.1, 1.2, title,
-                 size=15, bold=True, color=DEEP, align=PP_ALIGN.CENTER, line_spacing=1.1)
-        text_box(slide, x + 0.1, y + 2.7, card_w - 0.2, 2.3, desc,
-                 size=10, color=DARK_GREY, align=PP_ALIGN.CENTER, line_spacing=1.3)
-    footer(slide, "Применимый инструмент для кармана — десять критериев «AI не подходит» на 6-м разделе")
+    n = len(scale_photos)
+    gap = 0.18
+    strip_h = 1.55
+    cw = (G.full_w - gap * (n - 1)) / n
+    cx = G.mx
+    for photo, label in scale_photos:
+        img = HERE / photo
+        if img.exists():
+            prims.add_image_cover(s, img, cx, y, cw, strip_h,
+                                  tag=f"s02/полоса/{label}")
+        else:
+            report.MISSING_MEDIA.append(f"s02: {photo} (полоса масштаба — "
+                                        "не найдено)")
+            prims.rect(s, cx, y, cw, strip_h, OUTLINE, count="полоса-рамка")
+        prims.text_box(s, cx, y + strip_h + 0.04, cw, 0.24, label, size=10.5,
+                       bold=True, color=MID, align=PP_ALIGN.CENTER, ls=1.0,
+                       tag=f"s02/полоса/{label}/подпись", quiet=True)
+        cx += cw + gap
+    draw_roadmap(s, "Введение")
+    return s
 
 
-def s04_keystone(p):
-    """s04 — KEYSTONE: ladder A0→A3 + disclaimer ISA-95 + asymmetry."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Шкала автономии AI в производстве: A0 → A3",
-             size=26, bold=True, color=DEEP)
-    # First-line disambiguation
-    rounded_box(slide, 0.5, 1.15, 12.33, 0.55, fill=SURFACE, stroke=LIGHT, stroke_w=1.0)
-    text_box(slide, 0.7, 1.2, 12.0, 0.5,
-             "Не путать с архитектурными слоями ISA-95 L0–L2: там — слои архитектуры; здесь — степени автономии AI",
-             size=12, italic=True, color=MID, anchor=MSO_ANCHOR.MIDDLE)
-    # Four-step ladder
-    steps = [
-        ("A0", "Наблюдать",   "Vision QC · прогностическое обслуживание",
-         "AI выдаёт сигнал · решение принимает человек или другая система", LIGHT),
-        ("A1", "Советовать",  "MES советующий · предсказание тревог · PLC Copilot",
-         "AI предлагает действие · оператор даёт явное согласие", MID),
-        ("A2", "Замыкать петлю", "Yokogawa FKDPP в JSR · энергооптимизация",
-         "AI меняет параметры в безопасной зоне без согласия на каждое", TEAL),
-        ("A3", "Автономно",    "Toyota Digit · BMW Leipzig — гуманоиды (единицы)",
-         "AI принимает решения без человека, c защитными ограничениями", GOLD),
-    ]
-    col_w = 2.95
-    col_h = 4.4
-    gap = 0.1
-    x0 = 0.5
-    y = 1.95
-    for i, (lvl, name, examples, role, accent) in enumerate(steps):
-        x = x0 + i * (col_w + gap)
-        rounded_box(slide, x, y, col_w, col_h, fill=SURFACE, stroke=accent, stroke_w=2.0)
-        # Level pill
-        rectangle(slide, x, y, col_w, 0.7, fill=accent)
-        text_box(slide, x + 0.1, y + 0.05, col_w - 0.2, 0.65, lvl,
-                 size=28, bold=True, color=WHITE, align=PP_ALIGN.CENTER,
-                 anchor=MSO_ANCHOR.MIDDLE)
-        # Name
-        text_box(slide, x + 0.1, y + 0.85, col_w - 0.2, 0.55, name,
-                 size=20, bold=True, color=DEEP, align=PP_ALIGN.CENTER)
-        # Examples
-        text_box(slide, x + 0.2, y + 1.55, col_w - 0.4, 1.4, examples,
-                 size=12, color=MID, align=PP_ALIGN.CENTER, line_spacing=1.35, italic=True)
-        # Role
-        rounded_box(slide, x + 0.2, y + 3.0, col_w - 0.4, 1.25, fill=WHITE, stroke=accent, stroke_w=1.0)
-        text_box(slide, x + 0.3, y + 3.1, col_w - 0.6, 1.05, role,
-                 size=11, color=DEEP, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.3)
-    # Visual bridge-arrow between A1 (i=1) and A2 (i=2) — gold motif "twin как мост"
-    # x of A1 right edge = 0.5 + 1*(col_w+gap) + col_w = 0.5 + 3.05 + 2.95 = 6.5
-    # x of A2 left edge = 0.5 + 2*(col_w+gap) = 0.5 + 6.1 = 6.6
-    # Bridge arrow span: 6.45 (slightly overlapping A1) → 6.65 (slightly into A2), positioned mid-vertical
-    bridge_y = y + 2.2  # middle of card height
-    # Gold arc-bridge: small rounded box with "twin" label spanning gap
-    rounded_box(slide, 6.35, bridge_y - 0.15, 0.8, 0.7, fill=GOLD, stroke=GOLD, stroke_w=2.0)
-    text_box(slide, 6.35, bridge_y - 0.15, 0.8, 0.7, "DT",
-             size=14, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    # Two small arrows pointing from A1→DT and DT→A2
-    arrow_right(slide, 6.15, bridge_y + 0.1, 0.18, 0.2, fill=GOLD)
-    arrow_right(slide, 7.18, bridge_y + 0.1, 0.18, 0.2, fill=GOLD)
-    text_box(slide, 5.85, bridge_y + 0.65, 1.8, 0.3, "двойник =\nмост",
-             size=10, bold=True, italic=True, color=GOLD,
-             align=PP_ALIGN.CENTER, line_spacing=1.1)
-    # Bridge text
-    rounded_box(slide, 0.5, 6.45, 12.33, 0.6, fill=GOLD_TINT, stroke=GOLD, stroke_w=2.0)
-    text_box(slide, 0.7, 6.5, 12.0, 0.55,
-             "Цифровой двойник — мост между A1 и A2 · A3 в 2026 — единицы кейсов, основная масса A0–A2",
-             size=13, bold=True, color=DEEP, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    add_notes(slide, "Это несущий слайд лекции. Производственная автоматизация в 2026 — шкала автономии. A0: AI наблюдает, выдаёт сигнал, человек решает; Vision QC, прогностическое обслуживание. A1: AI советует, оператор соглашается; MES советующий, предсказание тревог, PLC Copilot. A2: AI меняет параметры процесса в безопасной зоне без согласия на каждое; Yokogawa FKDPP в JSR 35 дней, энергооптимизация. A3: AI действует автономно; Toyota Digit на RAV4, BMW Leipzig — гуманоиды — единичные кейсы 2026. Якорь стандартов: SAE J3016 и ISO/IEC 22989 используют термин «уровни автономии». Уточнение: это шкала автономии AI, не архитектурные слои ISA-95 L0–L2 из лекции 11. Уточнение по асимметрии A3: единицы кейсов, основная масса A0–A2. Цифровой двойник — мост между A1 и A2: без двойника подъём = слепая вера, путь к Tesla 2018 и анонимному порту 2024.")
+def _set_alpha(shp, pct):
+    srgb = shp.fill.fore_color._xFill.find(qn("a:srgbClr"))
+    if srgb is None:
+        return
+    srgb.append(srgb.makeelement(qn("a:alpha"), {"val": str(int(pct * 1000))}))
 
 
-# ====================================================================
-# SECTION DIVIDER GENERIC
-# ====================================================================
-
-def section_divider(p, num, current_section, title, subtitle, meta):
-    """Generic section divider with large background number + roadmap bar."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    roadmap_bar(slide, current_section=current_section)
-    # Large background number
-    text_box(slide, 0.5, 1.2, 6.0, 5.5, str(num),
-             size=380, bold=True, color=ROADMAP,
-             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    # Title right
-    multiline(slide, 5.5, 2.4, 7.5, 4.0, [
-        ("РАЗДЕЛ", {"size": 18, "bold": True, "color": LIGHT}),
-        (title, {"size": 36, "bold": True, "color": DEEP}),
-        ("", {"size": 8}),
-        (subtitle, {"size": 15, "color": MID}),
-        ("", {"size": 6}),
-        (meta, {"size": 12, "italic": True, "color": GOLD}),
-    ], line_spacing=1.15)
-    add_notes(slide, f"Раздел {num}. {title}. {subtitle}. {meta}.")
+# Фото-полоса разделителя (issue #359 v4, часть Б): нижняя треть кадра,
+# затемнение под Ocean — generic-тематическое фото раздела, не кейсовый
+# ассет. Источник — отдельной строкой НА полосе (credit), не в общем
+# `footer()`: у этих 4 кадров `## Speaker notes` не несёт своей строки
+# «Источник:» (дивайдер — не факт-кадр), подвал свободен.
+DIVIDER_STRIP_H = 2.15
 
 
-# ====================================================================
-# SECTION 1 — DT 2026 (§1) — s05 divider + s06-s10
-# ====================================================================
-
-def s05_div(p):
-    section_divider(p, 1, 1, "Что такое цифровой двойник в 2026",
-                    "Kritzinger taxonomy · ГОСТ Р 57700.37 · рынок $36→$180B · провал 75%",
-                    "Раздел 1 · от определения к рыночной картине")
-
-
-def s06_kritzinger(p):
-    """s06 — Kritzinger taxonomy + ГОСТ."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Цифровой двойник — двусторонняя петля, а не CAD-картинка",
-             size=26, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.15, 12.33, 0.4,
-             "Таксономия Kritzinger 2018 + ГОСТ Р 57700.37-2021 — два эталонных определения",
-             size=13, italic=True, color=LIGHT)
-    # Three Kritzinger types — column cards
-    types = [
-        ("Цифровая модель", "(Digital Model)",
-         "Нет потока данных от физического объекта",
-         "Нет управляющего действия назад",
-         "Пример: CAD-чертёж",
-         LIGHT),
-        ("Цифровая тень", "(Digital Shadow)",
-         "Поток физика → цифра",
-         "Нет управляющего действия назад",
-         "Пример: панель мониторинга",
-         MID),
-        ("Цифровой двойник", "(Digital Twin)",
-         "Двусторонняя петля физика ↔ цифра",
-         "Управляющее действие назад через симуляцию",
-         "Пример: Siemens Digital Twin Composer 2026",
-         GOLD),
-    ]
-    col_w = 4.0
-    gap = 0.13
-    x0 = 0.5
-    y = 1.75
-    for i, (name_ru, name_en, flow, action, example, accent) in enumerate(types):
-        x = x0 + i * (col_w + gap)
-        rounded_box(slide, x, y, col_w, 4.4, fill=SURFACE, stroke=accent, stroke_w=2.0)
-        rectangle(slide, x, y, col_w, 0.85, fill=accent)
-        text_box(slide, x + 0.1, y + 0.08, col_w - 0.2, 0.45, name_ru,
-                 size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-        text_box(slide, x + 0.1, y + 0.5, col_w - 0.2, 0.3, name_en,
-                 size=11, italic=True, color=WHITE, align=PP_ALIGN.CENTER)
-        multiline(slide, x + 0.2, y + 1.0, col_w - 0.4, 3.3, [
-            ("Поток данных:", {"size": 11, "bold": True, "color": LIGHT}),
-            (flow, {"size": 12, "color": DEEP}),
-            ("", {"size": 6}),
-            ("Управляющее действие:", {"size": 11, "bold": True, "color": LIGHT}),
-            (action, {"size": 12, "color": DEEP}),
-            ("", {"size": 6}),
-            ("Где встречается:", {"size": 11, "bold": True, "color": LIGHT}),
-            (example, {"size": 12, "italic": True, "color": MID}),
-        ], line_spacing=1.3)
-    # ГОСТ box below
-    rounded_box(slide, 0.5, 6.3, 12.33, 0.75, fill=GOLD_TINT, stroke=GOLD, stroke_w=1.5)
-    text_box(slide, 0.7, 6.4, 12.0, 0.6,
-             "ГОСТ Р 57700.37-2021 «Цифровые двойники изделий. Общие положения» — формальная регуляторная база РФ; синхронизирует таксономию Kritzinger",
-             size=12, bold=True, color=DEEP, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.25)
-    add_notes(slide, "Kritzinger в 2018 году в IFAC-PapersOnLine ввёл три уровня. Цифровая модель: статичная репрезентация без потока данных. Цифровая тень: данные текут из физики в цифру, но управляющего действия назад нет — это панель мониторинга. Цифровой двойник: двусторонняя петля с возможностью симулировать управляющее действие назад. Только третий тип — настоящий двойник. Когда вендор показывает дашборд с 3D-визуализацией, спросите: где двусторонняя петля? Где возможность симулировать действие назад? ГОСТ Р 57700.37-2021 — формальная регуляторная база РФ, синхронизирует терминологию с международной таксономией.")
+def draw_divider_photo(s, sid, photo, credit):
+    img = HERE / photo
+    y = SLIDE_H - DIVIDER_STRIP_H
+    if not img.exists():
+        report.MISSING_MEDIA.append(
+            f"{sid}: {photo} (фото-полоса дивайдера — не найдено, кадр "
+            "собран без полосы)")
+        return
+    prims.add_image_cover(s, img, 0, y, SLIDE_W, DIVIDER_STRIP_H,
+                          tag=f"{sid}/фото-полоса")
+    shade = prims.rect(s, 0, y, SLIDE_W, DIVIDER_STRIP_H, DEEP,
+                       count="полоса-темнение")
+    _set_alpha(shade, 48)
+    if credit:
+        # кредит стоит НАД строкой roadmap-чипов (чипы рисуются поверх
+        # фото-полосы последними, в y=[SLIDE_H-0.52, SLIDE_H-0.10])
+        prims.text_box(s, SLIDE_W - 5.2, SLIDE_H - 0.80, 5.0,
+                       0.22, credit, size=10.0, italic=True, color=WHITE,
+                       align=PP_ALIGN.RIGHT, ls=1.0,
+                       tag=f"{sid}/фото-кредит", quiet=True)
 
 
-def s07_four_layers(p):
-    """s07 — 4-layer architecture diagram. Hero reduced to 30-35% area; expanded layer cards."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Цифровой двойник требует четырёх слоёв одновременно",
-             size=26, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.15, 12.33, 0.4,
-             "Без любого из слоёв — это НЕ двойник, а только цифровая модель или тень",
-             size=13, italic=True, color=LIGHT)
-    # Hero image on left (reduced to ~3.6 wide × 5.0 high = 18 sq.in. ≈ 18% canvas; layers expand to ~65%)
-    img = ASSETS / "screenshots" / "s07-siemens-amberg.jpg"
+def build_divider(p, sid, data, notes):
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    prims.rect(s, 0, 0, 0.17, SLIDE_H, MID, count="полоса")
+    body_x, body_w = G.mx + 0.22, G.full_w - 0.22
+    y = 0.95
+    sz = metrics.fit_size(data["title"], body_w, 1.30, hi=29.0, lo=20.0,
+                          floor=16.0, bold=True, ls=1.10,
+                          tag=f"{sid}/дивайдер-имя")
+    h = metrics.est_h(data["title"], sz, body_w, 1.10, True)
+    prims.text_box(s, body_x, y, body_w, h, data["title"], size=sz,
+                   bold=True, color=DEEP, ls=1.10, tag=f"{sid}/дивайдер-имя")
+    y += h + 0.10
+    gold_tick(s, sid, body_x, y)
+    y += 0.30
+    photo = data.get("photo")
+    bottom = (SLIDE_H - DIVIDER_STRIP_H - 0.18) if photo else (G.foot_y - 0.2)
+    runs = []
+    for i, (name, desc) in enumerate(data["items"]):
+        line = f"**{name}** — {desc}" if desc else f"**{name}**"
+        pieces = inline_runs(line, 16.5, DEEP)
+        if i:
+            pieces[0]["newpara"] = True
+            pieces[0]["space_before"] = 11
+        runs.extend(pieces)
+    avail = bottom - y
+    metrics.fit_runs(runs, body_w, avail, ls=1.26, tag=f"{sid}/перечень",
+                     proj_base=16.5)
+    floor.check_runs(runs, f"{sid}/перечень")
+    h2 = metrics.runs_h(runs, body_w, 1.26)
+    prims.text_runs(s, body_x, y, body_w, h2, runs, ls=1.26,
+                    tag=f"{sid}/перечень", quiet=True)
+    if photo:
+        draw_divider_photo(s, sid, photo, data.get("credit", ""))
+    else:
+        footer(s, sid, notes)
+    draw_roadmap(s, data["active"])
+    return s
+
+
+def build_hero(p, sid, data, notes):
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    img = HERE / data["image"]
+    body_w = G.full_w
     if img.exists():
-        add_image(slide, img, 0.5, 1.8, 3.6, 5.0)
-        attribution(slide, "Siemens HQ Munich · Wikimedia · CC-BY-SA",
-                    x=0.5, y=6.85, w=3.6)
-    # Right: 4 layers stacked, expanded
-    layers = [
-        ("4. ИИ-потребители",
-         "Vision QC · оптимизатор · RL-агент · интерфейс оператора",
-         GOLD),
-        ("3. Слой модели",
-         "Физика + ML · симулятор оборудования · прокрутка времени",
-         TEAL),
-        ("2. Слой датчиков",
-         "OPC UA + MQTT · частота опроса ≥10× полосы управления",
-         MID),
-        ("1. Физический актив",
-         "Реактор · конвейер · линия · насос",
-         LIGHT),
-    ]
-    x = 4.5
-    y_start = 1.85
-    layer_h = 1.20
-    gap = 0.1
-    for i, (name, desc, color) in enumerate(layers):
-        y = y_start + i * (layer_h + gap)
-        rounded_box(slide, x, y, 8.3, layer_h, fill=SURFACE, stroke=color, stroke_w=2.0)
-        rectangle(slide, x, y, 0.5, layer_h, fill=color)
-        text_box(slide, x + 0.7, y + 0.15, 7.5, 0.5, name,
-                 size=17, bold=True, color=DEEP)
-        text_box(slide, x + 0.7, y + 0.7, 7.5, 0.5, desc,
-                 size=13, italic=True, color=DARK_GREY)
-    # Arrows showing bidirectional flow
-    text_box(slide, 4.25, 2.4, 0.3, 4.5, "↑↓\n↑↓\n↑↓\n↑↓",
-             size=18, bold=True, color=GOLD, align=PP_ALIGN.CENTER,
-             anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.2)
-    footer(slide, "Без двусторонней петли (стрелки между слоями) — это не двойник, а только тень")
+        x_box, bot, _top = media.place_hero_centered(
+            s, sid, {}, img, SLIDE_W - G.mx, G.hero_top, G.body_bot,
+            target=data.get("hero_target", 0.45),
+            w_cap=data.get("hero_w_cap", 8.6))
+        body_w = x_box - G.col_gap - G.mx
+        if data.get("callout"):
+            texts = data["callout"]
+            texts = texts if isinstance(texts, list) else [texts]
+            draw_photo_callout(s, sid, x_box, bot, SLIDE_W - G.mx - x_box,
+                               texts, f"{sid}/выноска")
+    else:
+        report.MISSING_MEDIA.append(f"{sid}: {data['image']} (не найдено — "
+                                    "кадр собран без hero-иллюстрации)")
+    y = 1.00
+    runs = inline_runs(data["quote"], 26.0, DEEP)
+    for r in runs:
+        r["bold"] = True
+    metrics.fit_runs(runs, body_w, 1.6, ls=1.14, tag=f"{sid}/цитата",
+                     hi=1.0, lo=0.5)
+    h = metrics.runs_h(runs, body_w, 1.14)
+    prims.text_runs(s, G.mx, y, body_w, h, runs, ls=1.14, tag=f"{sid}/цитата",
+                    quiet=True)
+    y += h + 0.22
+    if data.get("subtitle"):
+        avail = max(0.5, G.body_bot - y - 0.3)
+        sz = metrics.fit_size(data["subtitle"], body_w, avail, hi=20.0,
+                              lo=16.0, floor=14.0, ls=1.16,
+                              tag=f"{sid}/подзаголовок")
+        sh = metrics.est_h(data["subtitle"], sz, body_w, 1.16)
+        prims.text_box(s, G.mx, y, body_w, sh, data["subtitle"], size=sz,
+                       color=MID, ls=1.16, tag=f"{sid}/подзаголовок")
+        y += sh + 0.22
+    if data.get("gold"):
+        y += draw_gold(s, sid, G.mx, y, body_w, data["gold"],
+                       f"{sid}/gold") + 0.15
+    footer(s, sid, notes)
+    return s
 
 
-def s08_market(p):
-    """s08 — Market chart."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.35, 12.33, 1.0,
-             "Рынки растут на 35% в год — и одновременно 75% проектов проваливаются",
-             size=22, bold=True, color=DEEP, line_spacing=1.1)
-    text_box(slide, 0.5, 1.4, 12.33, 0.4,
-             "Цифровые двойники $36→$180B · AI в производстве $155B · промышленный AI на OPC UA — уже $17B",
-             size=13, italic=True, color=LIGHT)
-    chart = ASSETS / "charts" / "s08-market.png"
-    if chart.exists():
-        rounded_box(slide, 0.5, 1.7, 8.0, 5.0)
-        add_image(slide, chart, 0.7, 1.85, 7.6, 4.7)
-    # Right column — failure stats
-    rounded_box(slide, 8.7, 1.7, 4.1, 5.0, fill=GOLD_TINT, stroke=GOLD, stroke_w=2.0)
-    multiline(slide, 8.9, 1.85, 3.7, 4.8, [
-        ("ПАРАЛЛЕЛЬНО:", {"size": 12, "bold": True, "color": GOLD, "align": PP_ALIGN.CENTER}),
-        ("", {"size": 6}),
-        ("75%", {"size": 48, "bold": True, "color": GOLD, "align": PP_ALIGN.CENTER}),
-        ("проектов двойников не дают окупаемости",
-         {"size": 12, "color": DEEP, "align": PP_ALIGN.CENTER}),
-        ("", {"size": 10}),
-        ("11%", {"size": 30, "bold": True, "color": MID, "align": PP_ALIGN.CENTER}),
-        ("в нефтегазе дают ожидаемый эффект",
-         {"size": 11, "color": DEEP, "align": PP_ALIGN.CENTER}),
-        ("", {"size": 8}),
-        ("14%", {"size": 30, "bold": True, "color": TEAL, "align": PP_ALIGN.CENTER}),
-        ("пользователей: технология соответствует ожиданиям",
-         {"size": 11, "color": DEEP, "align": PP_ALIGN.CENTER}),
-    ], line_spacing=1.2)
-    attribution(slide, "PatSnap / StartUs / Standard Bots / TheElec / EY / Build in Digital [41] 2024–2025", y=6.85)
-    add_notes(slide, "Запомните четыре цифры. Рынок цифровых двойников: 36,19 миллиарда долларов в 2025 году, 180,28 миллиарда к 2030 году — среднегодовой темп роста 37,87%. Параллельный рынок AI в производстве: 155 миллиардов к 2030. Промышленный AI поверх OPC UA + MQTT — уже 17,15 миллиарда в 2026. И параллельно: 75% проектов двойников не дают окупаемости из-за слабого слоя данных; 11% в нефтегазе дают ожидаемый эффект; 14% пользователей считают, что технология соответствует ожиданиям. Эти числа описывают одну и ту же картину: гонка за технологией опережает инфраструктурную готовность.")
+def build_qa(p, sid, title, notes):
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    prims.rect(s, 0, 0, 0.17, SLIDE_H, MID, count="полоса")
+    sz = 44.0
+    h = metrics.est_h(title, sz, G.full_w, 1.10, True)
+    y = (SLIDE_H - h) / 2 - 0.3
+    prims.text_box(s, G.mx, y, G.full_w, h, title, size=sz, bold=True,
+                   color=DEEP, align=PP_ALIGN.CENTER, ls=1.10,
+                   tag=f"{sid}/qa")
+    prims.rect(s, SLIDE_W / 2 - 0.8, y + h + 0.28, 1.6, 0.07, GOLD,
+              count="акцент")
+    report.GOLD_SEEN.add(sid)
+    footer(s, sid, notes)
+    return s
 
 
-def s09_port_failure(p):
-    """s09 — Southeast Asian Port failure case-card."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Цифровой двойник морского порта (анонимный кейс): $12 млн, 18 месяцев, списан 2024",
-             size=24, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.15, 12.33, 0.4,
-             "Двойник морского порта — 3D-визуализация без слоя данных = музей, а не двойник",
-             size=13, italic=True, color=LIGHT)
-    # Hero image
-    img = ASSETS / "screenshots" / "s09-container-port.jpg"
-    if img.exists():
-        add_image(slide, img, 0.5, 1.75, 7.0, 5.0)
-        attribution(slide, "Контейнерный порт Сингапура · Tanjong Pagar Terminal · Wikimedia · CC-BY-SA",
-                    x=0.5, y=6.8, w=7.0)
-    # Right column — failure analysis
-    rounded_box(slide, 7.7, 1.75, 5.1, 5.0, fill=SURFACE, stroke=GOLD, stroke_w=2.0)
-    rectangle(slide, 7.7, 1.75, 5.1, 0.7, fill=GOLD)
-    text_box(slide, 7.7, 1.8, 5.1, 0.65, "ПРОВАЛ",
-             size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    multiline(slide, 7.9, 2.6, 4.7, 4.0, [
-        ("Цифры:", {"size": 12, "bold": True, "color": MID}),
-        ("· $12 миллионов — бюджет", {"size": 12, "color": DEEP}),
-        ("· 18 месяцев — пилот", {"size": 12, "color": DEEP}),
-        ("· 2024 — списан", {"size": 12, "color": DEEP}),
-        ("", {"size": 8}),
-        ("Три корневые причины:", {"size": 12, "bold": True, "color": MID}),
-        ("1. Фрагментированные данные из 5 источников без единой схемы",
-         {"size": 11, "color": DEEP}),
-        ("2. Чрезмерный акцент на 3D-визуализации вместо потока данных",
-         {"size": 11, "color": DEEP}),
-        ("3. Не определён чёткий сценарий — что именно двойник должен оптимизировать",
-         {"size": 11, "color": DEEP}),
-    ], line_spacing=1.3)
-    add_notes(slide, "Southeast Asian Port digital twin: 12 миллионов долларов, 18 месяцев, списан в 2024 году. Кейс задокументирован в отраслевом отчёте Build in Digital [41] — название порта анонимизировано из соображений конфиденциальности. Три корневые причины. Первая — фрагментированные данные из 5 источников без единой схемы: датчики на кранах, GPS контейнеров, ERP-система, погодные сервисы, системы манифестов — все разные форматы, разные частоты. Вторая — чрезмерный акцент на 3D-визуализации: бюджет ушёл на красивую сцену в Unity, а не на конвейер данных. Третья — не был определён чёткий сценарий применения: проект назывался «двойник для порта», но никто не мог сказать, какое конкретное решение двойник должен принимать. Урок: аудит слоя данных обязателен ПЕРЕД запуском пилота. Если хотя бы один ответ «нет» в чек-листе из 5 вопросов — деньги на ветер.")
+def build_content(p, sid, title, notes, spec):
+    s = prims.blank(p)
+    prims.rect(s, 0, 0, SLIDE_W, SLIDE_H, WHITE, count="фон")
+    photo = spec.get("photo")
+    img = None
+    if photo:
+        cand = HERE / photo
+        if cand.exists():
+            img = cand
+        else:
+            report.MISSING_MEDIA.append(f"{sid}: {photo} (не найдено — "
+                                        "кадр собран текстом, без фото)")
+    y0 = heading(s, sid, title)
+    body_w = G.full_w
+    draw_img = None
+    if img:
+        ar = media.img_ar(img, sid)
+        mw, mh = media.media_box_size(ar, G.media_w, min(3.2, G.body_bot - y0))
+        body_w = G.full_w - mw - G.col_gap
+        draw_img = (G.mx + body_w + G.col_gap, y0, mw, mh)
+    draw_items(s, sid, G.mx, y0, body_w, spec["items"])
+    if draw_img:
+        media.draw_media(s, sid, img, *draw_img)
+        if spec.get("callout"):
+            ix, iy, iw, ih = draw_img
+            texts = spec["callout"]
+            texts = texts if isinstance(texts, list) else [texts]
+            draw_photo_callout(s, sid, ix, iy + ih, iw, texts,
+                               f"{sid}/выноска")
+    footer(s, sid, notes)
+    return s
 
 
-def s10_data_audit(p):
-    """s10 — 5-question data layer audit checklist."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Аудит слоя данных: 5 вопросов до пилота",
-             size=28, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.15, 12.33, 0.4,
-             "Если хотя бы один ответ «нет» — пилот = деньги на ветер (урок анонимного порта 2024)",
-             size=13, italic=True, color=LIGHT)
-    questions = [
-        ("1", "Доступ к историческим данным ≥1 год?",
-         "Без этого машинное обучение не отличает сезонные сдвиги от долгосрочных трендов"),
-        ("2", "Частота опроса датчиков ≥10× выше полосы управления?",
-         "По теореме Найквиста; для регулирования с шагом 1 мин нужны данные с 6-сек интервалом"),
-        ("3", "Происхождение разметки документировано?",
-         "Кто, когда, по какому критерию ставил метку «дефект» / «норма» / «отказ»"),
-        ("4", "Дрейф датчиков калибруется и журналируется?",
-         "Без калибровки модель учится на дрейфующих данных и быстро деградирует"),
-        ("5", "Назначен ответственный за управление данными?",
-         "Кто отвечает за схему, доступ, срок хранения, конфиденциальность"),
-    ]
-    y_start = 1.8
-    item_h = 0.95
-    gap = 0.08
-    for i, (num, q, desc) in enumerate(questions):
-        y = y_start + i * (item_h + gap)
-        rounded_box(slide, 0.5, y, 12.33, item_h)
-        # Number circle
-        circle(slide, 0.7, y + 0.15, 0.65, 0.65, fill=GOLD)
-        text_box(slide, 0.7, y + 0.15, 0.65, 0.65, num,
-                 size=22, bold=True, color=WHITE, align=PP_ALIGN.CENTER,
-                 anchor=MSO_ANCHOR.MIDDLE)
-        # Question
-        text_box(slide, 1.55, y + 0.1, 10.6, 0.45, q,
-                 size=15, bold=True, color=DEEP)
-        # Desc
-        text_box(slide, 1.55, y + 0.55, 10.6, 0.4, desc,
-                 size=11, italic=True, color=DARK_GREY)
-    footer(slide, "Аудит слоя данных — обязательная проверка перед запуском любого пилота")
+# данные конкретных кадров: DIVIDERS / HERO / SPECS — см. lec12_specs.py
+from lec12_specs import DIVIDERS, HERO, SPECS  # noqa: E402
 
 
-# ====================================================================
-# SECTION 2 — A0 (§2) — s11 divider + s12-s14
-# ====================================================================
-
-def s11_div(p):
-    section_divider(p, 2, 2, "A0 — Наблюдать",
-                    "Vision QC · прогностическое обслуживание · границы применимости",
-                    "Раздел 2 · нижняя ступень шкалы автономии")
-
-
-def s12_vision(p):
-    """s12 — Vision QC + FP cascade."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.35, 12.33, 0.7,
-             "Машинное зрение: ≥99% при 0,1–2% ложных срабатываний",
-             size=26, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.05, 12.33, 0.55,
-             "Но даже 1% ложных срабатываний × 10 000 деталей = 100 годных отвергнуто за смену — каскад срабатываний",
-             size=13, italic=True, color=LIGHT)
-    # Left: chart
-    chart = ASSETS / "charts" / "s12-fp-cascade.png"
-    if chart.exists():
-        rounded_box(slide, 0.5, 1.7, 7.5, 5.0)
-        add_image(slide, chart, 0.7, 1.85, 7.1, 4.7)
-    # Right: cost-of-FP card
-    rounded_box(slide, 8.2, 1.7, 4.6, 5.0, fill=GOLD_TINT, stroke=GOLD, stroke_w=2.0)
-    multiline(slide, 8.4, 1.85, 4.2, 4.8, [
-        ("100", {"size": 72, "bold": True, "color": GOLD, "align": PP_ALIGN.CENTER}),
-        ("годных деталей отвергнуто",
-         {"size": 13, "bold": True, "color": DEEP, "align": PP_ALIGN.CENTER}),
-        ("за смену: 1% × 10 000",
-         {"size": 12, "italic": True, "color": DARK_GREY, "align": PP_ALIGN.CENTER}),
-        ("", {"size": 12}),
-        ("→ ручная переборка", {"size": 12, "color": DEEP}),
-        ("→ растёт стоимость пересортировки", {"size": 12, "color": DEEP}),
-        ("→ падает пропускная способность", {"size": 12, "color": DEEP}),
-        ("→ оператор начинает игнорировать AI", {"size": 12, "color": DEEP}),
-        ("→ доверие к AI рушится", {"size": 12, "bold": True, "color": GOLD}),
-    ], line_spacing=1.35)
-    attribution(slide, "Indus Vision / Jidoka 2026 · Overview.ai 2026 · бенчмарки вендоров для отлаженных систем")
-    add_notes(slide, "Запомните арифметику. Vision QC в отлаженных системах достигает 99% и выше точности при ложных срабатываниях от 0,1 до 2%. Это лучший класс для дискретного производства. Но даже 1% ложных срабатываний при 10 000 деталях за смену — это 100 годных отвергнуто. Что дальше: ручная переборка, растёт стоимость пересортировки, падает пропускная способность, оператор начинает игнорировать сигналы AI, доверие к AI рушится. Это не «редкая проблема» — это структурный риск Vision QC. Альтернатива для нестабильного процесса: стабилизация процесса ПЕРЕД Vision AI. Для жёстких допусков ±0,001 мм: метрология + GD&T + SPC.")
+def build(*, only=None):
+    deck_yaml = yaml.safe_load((LEC_ROOT / "deck.yaml").read_text(encoding="utf-8"))
+    p = prims.new_deck()
+    n = 0
+    want = {x.strip() for x in only.split(",")} if only else None
+    for item in deck_yaml["slides"]:
+        sid = item["id"]
+        if want and sid not in want:
+            continue
+        path = LEC_ROOT / item["file"]
+        sl = load_slide(path)
+        if sl is None:
+            continue
+        title, notes = sl["title"], sl["notes"]
+        if sid == "s02":
+            s = build_cover(p)
+        elif sid in DIVIDERS:
+            s = build_divider(p, sid, DIVIDERS[sid], notes)
+        elif sid in HERO:
+            s = build_hero(p, sid, HERO[sid], notes)
+        elif sid == "s44":
+            s = build_qa(p, sid, title or "Вопросы и ответы", notes)
+        elif sid in SPECS:
+            s = build_content(p, sid, title, notes, SPECS[sid])
+        else:
+            report.warn(f"[спек] {sid}: нет записи в SPECS/DIVIDERS/HERO — "
+                        "кадр пропущен")
+            continue
+        markup.notes_with_links(s, notes)
+        if sid not in report.GOLD_SEEN:
+            report.warn(f"[золото] {sid}: золотого акцента на кадре нет")
+        n += 1
+    metrics.font_gaps()
+    out = OUT if not only else HERE / "lec-12-partial.pptx"
+    p.save(str(out))
+    return n, out
 
 
-def s13_pdm(p):
-    """s13 — PdM ROI breakdown."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Прогностическое обслуживание: ROI 10:1 за 2 года",
-             size=28, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.15, 12.33, 0.4,
-             "Программа $200K–$600K → $1,2M–$3,5M годовой экономии · окупаемость 18–36 месяцев",
-             size=13, italic=True, color=LIGHT)
-    chart = ASSETS / "charts" / "s13-pdm-effects.png"
-    if chart.exists():
-        rounded_box(slide, 0.5, 1.7, 7.5, 5.0)
-        add_image(slide, chart, 0.7, 1.85, 7.1, 4.7)
-    # Right: case-anchors
-    rounded_box(slide, 8.2, 1.7, 4.6, 5.0, fill=SURFACE, stroke=GOLD, stroke_w=1.5)
-    multiline(slide, 8.4, 1.85, 4.2, 4.8, [
-        ("ЯКОРНЫЕ КЕЙСЫ:", {"size": 11, "bold": True, "color": GOLD, "align": PP_ALIGN.CENTER}),
-        ("", {"size": 8}),
-        ("Цементный завод", {"size": 14, "bold": True, "color": DEEP}),
-        ("57× окупаемость за 6 месяцев",
-         {"size": 16, "bold": True, "color": GOLD}),
-        ("мониторинг без замены оборудования", {"size": 10, "italic": True, "color": SLATE}),
-        ("", {"size": 8}),
-        ("Химический завод", {"size": 14, "bold": True, "color": DEEP}),
-        ("$2 миллиона", {"size": 16, "bold": True, "color": MID}),
-        ("ежегодной экономии", {"size": 11, "italic": True, "color": DARK_GREY}),
-        ("", {"size": 8}),
-        ("Программа прогн. обслуживания:", {"size": 11, "bold": True, "color": MID}),
-        ("$200K–$600K инвестиций →", {"size": 11, "color": DEEP}),
-        ("$1,2M–$3,5M экономии в год →", {"size": 11, "color": DEEP}),
-        ("окупаемость 18–36 месяцев", {"size": 11, "bold": True, "color": GOLD}),
-    ], line_spacing=1.3)
-    attribution(slide, "Deloitte 2026 / oxmaint 2026 · средние значения по индустрии")
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--render", action="store_true")
+    ap.add_argument("--only", default=None)
+    args = ap.parse_args()
+    n, out = build(only=args.only)
+    code = report.report(n, out.name)
+    if args.render:
+        from deckkit import render as rnd
+        rnd.render(out, SNAPS)
+        rnd.verify_links(out)
+    return code
 
 
-def s14_a0_limits(p):
-    """s14 — When vision/PdM NOT applicable."""
-    slide = blank(p)
-    set_bg(slide, WHITE)
-    text_box(slide, 0.5, 0.4, 12.33, 0.7,
-             "Где A0 не применим: границы зрения и прогн. обслуживания",
-             size=24, bold=True, color=DEEP)
-    text_box(slide, 0.5, 1.15, 12.33, 0.4,
-             "Жёсткие допуски → метрология + GD&T + SPC · редкие отказы → физика + RCM",
-             size=13, italic=True, color=LIGHT)
-    # Two columns
-    col_y = 1.8
-    col_h = 4.8
-    col_w = 6.0
-    # Left: Tight tolerances
-    rounded_box(slide, 0.5, col_y, col_w, col_h, fill=SURFACE, stroke=MID, stroke_w=2.0)
-    rectangle(slide, 0.5, col_y, col_w, 0.7, fill=MID)
-    text_box(slide, 0.5, col_y + 0.08, col_w, 0.55, "Жёсткие допуски ±0,001 мм",
-             size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    multiline(slide, 0.7, col_y + 0.9, col_w - 0.4, 3.8, [
-        ("Что происходит:", {"size": 12, "bold": True, "color": LIGHT}),
-        ("Камера разрешает 0,01–0,1 мм; не видит микрометровых отклонений.",
-         {"size": 12, "color": DEEP}),
-        ("", {"size": 8}),
-        ("АЛЬТЕРНАТИВА:", {"size": 13, "bold": True, "color": GOLD}),
-        ("· Метрология (лазерный сканер, КИМ)", {"size": 12, "color": DEEP}),
-        ("· GD&T — геометрические допуски",
-         {"size": 12, "color": DEEP}),
-        ("· SPC — статистическое управление процессом",
-         {"size": 12, "color": DEEP}),
-        ("", {"size": 6}),
-        ("Якорь: «AI не дотягивает физическое разрешение».",
-         {"size": 11, "italic": True, "color": MID}),
-    ], line_spacing=1.35)
-    # Right: Rare events
-    rounded_box(slide, 6.83, col_y, col_w, col_h, fill=SURFACE, stroke=TEAL, stroke_w=2.0)
-    rectangle(slide, 6.83, col_y, col_w, 0.7, fill=TEAL)
-    text_box(slide, 6.83, col_y + 0.08, col_w, 0.55, "Редкие отказы MTBF >1 года",
-             size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    multiline(slide, 7.03, col_y + 0.9, col_w - 0.4, 3.8, [
-        ("Что происходит:", {"size": 12, "bold": True, "color": LIGHT}),
-        ("Выборка отказов <30 — машинное обучение без статистики не учится; галлюцинирует закономерности в шуме.",
-         {"size": 12, "color": DEEP}),
-        ("", {"size": 8}),
-        ("АЛЬТЕРНАТИВА:", {"size": 13, "bold": True, "color": GOLD}),
-        ("· Физическая симуляция (МКЭ, износ)", {"size": 12, "color": DEEP}),
-        ("· RCM — обслуживание, ориентированное на надёжность",
-         {"size": 12, "color": DEEP}),
-        ("· Регламент по физике, не календарю", {"size": 12, "color": DEEP}),
-        ("", {"size": 6}),
-        ("Якорь: «методология Nowlan–Heap 1978 из авиации работает там, где ML — нет».",
-         {"size": 11, "italic": True, "color": MID}),
-    ], line_spacing=1.35)
-    # Bottom takeaway
-    rounded_box(slide, 0.5, 6.75, 12.33, 0.4, fill=GOLD_TINT, stroke=GOLD, stroke_w=1.5)
-    text_box(slide, 0.7, 6.78, 12.0, 0.35,
-             "MTBF (среднее время между отказами) · GD&T · SPC · RCM — четыре альтернативных инструмента вместо AI",
-             size=11, italic=True, color=DEEP, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-
-
-print(f"Loaded part 1 of build_lec12.py")
+if __name__ == "__main__":
+    sys.exit(main())

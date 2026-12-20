@@ -1,0 +1,10 @@
+torch==2.13.0
+torchaudio==2.11.1
+torchvision==0.28.0
+qwen-asr==0.0.6
+transformers==4.57.6
+gigaam @ https://github.com/salute-developers/GigaAM/archive/323ca6982c2238f9a7dd728e769dce09e1bcb908.zip
+imageio-ffmpeg==0.6.0
+num2words==0.5.14
+pyarrow==24.0.0
+soundfile==0.14.0

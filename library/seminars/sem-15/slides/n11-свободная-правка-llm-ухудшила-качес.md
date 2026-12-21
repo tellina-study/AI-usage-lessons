@@ -1,5 +1,5 @@
 ---
-id: n10
+id: n11
 type: assertion_visual
 duration_min: 4
 assertion: Одиночная LLM-правка с одной гипотезой немного ухудшила WER

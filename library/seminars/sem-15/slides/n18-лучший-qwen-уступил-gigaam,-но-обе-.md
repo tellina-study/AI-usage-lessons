@@ -1,5 +1,5 @@
 ---
-id: n17
+id: n18
 type: assertion_visual
 duration_min: 5
 assertion: На dev GigaAM лидирует, а full даёт ещё 0,67 п.п. к text-only

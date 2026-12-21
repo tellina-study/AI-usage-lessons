@@ -1,5 +1,5 @@
 ---
-id: n11
+id: n12
 type: assertion_visual
 duration_min: 5
 assertion: Две ASR-гипотезы и фильтр снизили WER на 1,66 пункта

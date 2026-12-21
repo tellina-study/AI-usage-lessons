@@ -1,5 +1,5 @@
 ---
-id: n16
+id: n17
 type: assertion_visual
 duration_min: 4
 assertion: Полное обучение снизило WER ещё на 0,67 пункта

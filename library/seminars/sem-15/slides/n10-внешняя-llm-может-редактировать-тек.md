@@ -1,5 +1,5 @@
 ---
-id: n09
+id: n10
 type: assertion_visual
 duration_min: 3
 assertion: Внешняя LLM может редактировать текст, не меняя распознаватель

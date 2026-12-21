@@ -1,5 +1,5 @@
 ---
-id: n14
+id: n15
 type: assertion_visual
 duration_min: 5
 assertion: Обучение текстовой части снизило WER Qwen до 13,90%

@@ -19,7 +19,7 @@ for i,(lab,v,c,sub) in enumerate([('train',9570,BLUE,'обновляем вес�
  y=180+i*205;t(d,80,y+36,lab,36,NAVY,True);box(d,(400,y,1840,y+90),'#EFF3F6',LINE,18,0);d.rounded_rectangle((400,y,400+max(24,int(1440*v/9570)),y+90),radius=18,fill=c);t(d,1910,y+45,f'{v:,}'.replace(',',' '),38,INK,True,'lm');t(d,400,y+135,sub,29,MUTED)
 save(im,'dataset-profile.png')
 # Three ASR architectures and actual same-file outputs
-im=C();d=ImageDraw.Draw(im);t(d,50,45,'Один WAV → разные вычислительные пути → разные гипотезы',40,NAVY,True)
+im=C();d=ImageDraw.Draw(im);t(d,50,45,'ТРИ МОДЕЛИ · ТРИ ПУТИ ОТ WAV К ТЕКСТУ',40,NAVY,True)
 box(d,(40,250,365,605),'#F5F7FA',LINE);t(d,202,310,'WAV',40,NAVY,True,'mm');t(d,202,365,'16 kHz · mono',28,MUTED,False,'mm')
 wavpath=Path(__file__).parents[4]/'library/seminars/sem-15/data/golos-farfield/validation/000089.wav'
 with wave.open(str(wavpath),'rb') as wf:
@@ -30,10 +30,10 @@ for i in range(66):
  chunk=vals[int(i*len(vals)/66):max(int(i*len(vals)/66)+1,int((i+1)*len(vals)/66))]
  amp=max(abs(v) for v in chunk)/peak
  pts.extend([(70+i*4,int(460-amp*85)),(70+i*4,int(460+amp*85))])
-d.line(pts,fill=BLUE,width=3);t(d,202,555,'амплитуда нормирована',24,MUTED,False,'mm')
-rows=[('GigaAM v3','акустика → CTC','«афина завтра…»',GREEN),('Whisper small','encoder → decoder','«а вилль завтра…»',BLUE),('Qwen3-ASR','audio tower → LM','«официально…»',GOLD)]
+d.line(pts,fill=BLUE,width=3);t(d,202,555,'норм. амплитуда',24,MUTED,False,'mm')
+rows=[('GigaAM v3 CTC','акустика → CTC','кадры → метки → текст',GREEN),('Whisper small','encoder → decoder','токен за токеном',BLUE),('Qwen3-ASR-0.6B','audio tower → LM','аудио-токены → слова',GOLD)]
 for i,(name,how,out,c) in enumerate(rows):
- y=90+i*240;ar(d,(385,y+80),(465,y+80),c,6);box(d,(480,y,1200,y+165),'#F7FAFC',c);t(d,520,y+48,name,34,NAVY,True);t(d,520,y+112,how,29,MUTED);ar(d,(1210,y+80),(1280,y+80),c,6);box(d,(1300,y,2350,y+165),PALE,LINE);t(d,1340,y+50,'ГИПОТЕЗА',25,MUTED,True);t(d,1340,y+115,out,34,INK,True)
+ y=90+i*240;ar(d,(385,y+80),(465,y+80),c,6);box(d,(480,y,1200,y+165),'#F7FAFC',c);t(d,520,y+48,name,34,NAVY,True);t(d,520,y+112,how,29,MUTED);ar(d,(1210,y+80),(1280,y+80),c,6);box(d,(1300,y,2350,y+165),PALE,LINE);t(d,1340,y+50,'ДЕКОДИРОВАНИЕ',25,MUTED,True);t(d,1340,y+115,out,34,INK,True)
 save(im,'asr-architectures.png')
 # Baseline results
 im=C();d=ImageDraw.Draw(im);t(d,55,50,'WER на validation · 933 реплики · 5 784 слов · test не оценён',40,NAVY,True)
@@ -125,3 +125,69 @@ for i,(lab,v,c) in enumerate([('Фраза стала лучше',102,GREEN),('�
  y=200+i*180;t(d,75,y+38,lab,30,NAVY,True);box(d,(920,y,1990,y+82),'#EDF1F4',LINE,18,0);d.rounded_rectangle((920,y,920+int(v/110*1070),y+82),radius=18,fill=c);t(d,2060,y+40,str(v),36,INK,True,'lm')
 t(d,920,790,'WER: 24,93% → 23,27%  (−1,66 п.п.)',31,GREEN,True)
 save(im,'llm-supported-outcomes.png')
+# Narrative map for the seminar: follow one error through measurable interventions.
+im=C();d=ImageDraw.Draw(im);t(d,55,48,'Главный вопрос: какой шаг помог — и какую ошибку добавил?',40,NAVY,True)
+items=[('1','ЗАДАЧА','что распознаём'),('2','ТЕОРИЯ И МОДЕЛИ','как звук становится текстом'),('3','СРАВНЕНИЕ','одинаковые WAV и эталон'),('4','УЛУЧШЕНИЯ','LLM и два вида обучения'),('5','ВЫБОР','точность и цена')]
+xs=[65,525,985,1445,1905]
+for i,((n,h,b),x) in enumerate(zip(items,xs)):
+ box(d,(x,235,x+400,580),PALE if i<4 else '#FFF5DF',BLUE if i<4 else GOLD,26,4);t(d,x+45,295,n,43,GOLD,True);t(d,x+45,385,h,28,NAVY,True);t(d,x+45,470,b,26,MUTED)
+ if i<4:ar(d,(x+410,410),(x+450,410))
+t(d,65,710,'От одной записи — к проверенному выбору системы',31,INK,True)
+save(im,'story-arc.png')
+
+# Actual waveform and STFT spectrogram of validation:000089.wav, then the conceptual ASR path.
+import numpy as np
+wavpath=Path(__file__).parents[4]/'library/seminars/sem-15/data/golos-farfield/validation/000089.wav'
+with wave.open(str(wavpath),'rb') as wf:
+ sr=wf.getframerate();raw=wf.readframes(wf.getnframes());vals=np.frombuffer(raw,dtype='<i2').astype(np.float32)
+# 25 ms Hann frames with 10 ms hop and 512-point real FFT.
+win=np.hanning(400).astype(np.float32);hop=160
+frames=np.stack([vals[i:i+400]*win for i in range(0,len(vals)-400,hop)])
+spec=np.abs(np.fft.rfft(frames,n=512,axis=1)).T
+spec=np.log1p(spec);lo,hi=np.percentile(spec,[10,99.5]);spec=np.clip((spec-lo)/(hi-lo+1e-8),0,1)
+heat=np.zeros((spec.shape[0],spec.shape[1],3),dtype=np.uint8)
+heat[:,:,0]=(35+180*spec).astype(np.uint8);heat[:,:,1]=(55+150*spec).astype(np.uint8);heat[:,:,2]=(90+120*spec).astype(np.uint8)
+specim=Image.fromarray(np.transpose(heat,(1,0,2))).resize((600,350))
+im=C();d=ImageDraw.Draw(im);t(d,55,42,'ASR: из непрерывного сигнала получить последовательность слов',39,NAVY,True)
+# waveform panel
+box(d,(50,190,500,630),'#F5F7FA',LINE);t(d,275,235,'ВОЛНА · 16 kHz',27,NAVY,True,'mm')
+peak=np.max(np.abs(vals)) or 1
+for i in range(350):
+ chunk=vals[int(i*len(vals)/350):max(int(i*len(vals)/350)+1,int((i+1)*len(vals)/350))]
+ amp=float(np.max(np.abs(chunk))/peak);x=80+i;hh=int(150*amp);d.line((x,430-hh,x,430+hh),fill=BLUE,width=2)
+t(d,275,560,'2,445 секунды',25,MUTED,False,'mm')
+# actual spectrogram
+box(d,(560,190,1210,630),'#F5F7FA',LINE);t(d,885,235,'STFT · частота × время',27,NAVY,True,'mm');im.paste(specim,(585,270));t(d,885,595,'время →',24,MUTED,False,'mm')
+# path boxes
+for i,(x,h,b,c) in enumerate([(1300,'АКУСТИЧЕСКАЯ','что услышано?',BLUE),(1830,'ДЕКОДЕР / LM','какие слова?',GOLD)]):
+ box(d,(x,245,x+500,540),PALE if c==BLUE else '#FFF5DF',c,28,5);t(d,x+250,340,h,30,NAVY,True,'mm');t(d,x+250,425,b,28,MUTED,False,'mm')
+ if i==0: ar(d,(1815,390),(1820,390))
+t(d,1300,620,'Для разных моделей различаются блоки и способ декодирования.',25,MUTED)
+save(im,'asr-theory.png')
+
+# Experiment exposition and baseline WER in one visual.
+im=C();d=ImageDraw.Draw(im);t(d,50,42,'Эксперимент: сравниваем системы по WER = (S + D + I) / N',40,NAVY,True)
+box(d,(55,125,735,750),'#F5F7FA',LINE);t(d,395,185,'ПРОТОКОЛ',30,NAVY,True,'mm')
+for i,line in enumerate(['933 validation WAV','5 784 эталонных слова','16 kHz · mono','1 декодированный текст / WAV','одна нормализация и WER','test: 1 916 WAV · не запускали']):
+ y=265+i*74;d.ellipse((100,y-9,118,y+9),fill=GOLD if i<5 else RED);t(d,145,y,line,26,INK,i==0)
+# baseline bars
+vals=[('GigaAM v3 CTC',2.90,GREEN),('Qwen3-ASR-0.6B',24.93,BLUE),('Whisper small',37.72,GOLD)]
+for i,(lab,v,c) in enumerate(vals):
+ y=185+i*175;t(d,835,y+25,lab,28,NAVY,True);box(d,(835,y+65,2185,y+115),'#EDF1F4',LINE,15,0);d.rounded_rectangle((835,y+65,835+int(v/40*1350),y+115),radius=15,fill=c);t(d,2230,y+90,f'{v:.2f}%',31,INK,True,'lm')
+t(d,840,735,'Применяется на том же split только после описания входа и единицы счёта.',25,MUTED)
+save(im,'wer-experiment.png')
+# Intro: expose the real signal before showing any transcript.
+with wave.open(str(wavpath),'rb') as wf: intro_vals=np.frombuffer(wf.readframes(wf.getnframes()),dtype='<i2').astype(np.float32)
+im=C();d=ImageDraw.Draw(im);t(d,60,55,'Один сигнал. Три системы. Один вопрос: какой текст они услышат?',40,NAVY,True)
+box(d,(70,180,2330,700),'#F5F7FA',LINE,32,4);t(d,120,245,'validation:000089.wav · 16 kHz · 2,445 с',30,NAVY,True)
+for i in range(950):
+ a=int(i*len(intro_vals)/950);b=max(a+1,int((i+1)*len(intro_vals)/950));amp=float(np.max(np.abs(intro_vals[a:b]))/(np.max(np.abs(intro_vals)) or 1));x=130+i*2.25;hh=int(195*amp);d.line((x,470-hh,x,470+hh),fill=BLUE,width=2)
+t(d,120,610,'Вопрос залу: все ли распознаватели восстановят одну и ту же фразу?',32,INK,True)
+save(im,'opening-waveform.png')
+# The exposed hypotheses for the opening WAV: same recording, common reference.
+im=C();d=ImageDraw.Draw(im);t(d,55,42,'validation:000089.wav · одна запись → четыре строки для сравнения',39,NAVY,True)
+rows=[('ЭТАЛОН','афина завтра будет дождь или солнечно',GREEN),('GigaAM v3 CTC','афина завтра будет дождь или солнечно',GREEN),('Whisper small','а вилль завтра будет дождь и солнечный',RED),('Qwen3-ASR-0.6B','официально будет дождь или солнечный',GOLD)]
+for i,(lab,phrase,c) in enumerate(rows):
+ y=145+i*155;box(d,(55,y,450,y+112),PALE if i<2 else '#F7F9FA',c,22,4);t(d,85,y+56,lab,28,NAVY,True,'lm');box(d,(485,y,2340,y+112),'#F5F7FA',LINE,22,2);t(d,530,y+56,phrase,34,INK,i==0,'lm')
+t(d,60,790,'Проверяем гипотезы после прослушивания; эталон задаёт единое основание сравнения.',26,MUTED)
+save(im,'sample-transcripts-000089.png')

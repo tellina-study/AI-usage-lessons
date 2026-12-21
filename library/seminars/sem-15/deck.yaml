@@ -3,13 +3,13 @@
 # Поля слайдов — из фронтматтера самих слайдов; правьте слайд, а не этот файл.
 #
 # Хронометраж по блокам (считан, не переписан):
-#   Введение   n01–n03    5.00 мин
-#   Сравнение моделей n04–n08   18.00 мин
-#   Постобработка LLM n09–n11   12.00 мин
-#   Дообучение языковой части n12–n14   13.00 мин
-#   Полное дообучение n15–n17   13.00 мин
-#   Другие задачи n18–n20   21.00 мин
-#   Итог       n21–n21    3.00 мин
+#   Введение   n01–n03    6.00 мин
+#   Сравнение моделей n04–n09   26.00 мин
+#   Постобработка LLM n10–n12   12.00 мин
+#   Дообучение языковой части n13–n15   13.00 мин
+#   Полное дообучение n16–n18   13.00 мин
+#   Другие задачи n19–n21   12.00 мин
+#   Итог       n22–n22    3.00 мин
 #   ИТОГО                  85.00 мин при слоте 90
 
 deck:
@@ -22,7 +22,7 @@ deck:
   cover_hook: null
   central_question: null
   language: ru
-  slide_count: 21
+  slide_count: 22
   axis: null
   slot_min: 90
 slides:
@@ -39,79 +39,93 @@ slides:
 - id: n02
   file: slides/n02-ошибка-в-фамилии-показывает,-почему.md
   type: problem_scenario
-  duration_min: 2
-  assertion: С14 выявил сдвиг имени в связке синтеза и распознавания
-  learning_goal: Показывает, почему без исходной записи нельзя приписать редкое имя синтезу или распознавателю
+  duration_min: 3
+  assertion: Сначала слушаем исходную запись, потом рассматриваем гипотезы
+  learning_goal: Слушатель слышит один пример и формулирует, где возникает неоднозначность
   visual:
+    figure: opening-waveform.png
     pattern: bridge_forward
-    primary: Авторская схема или таблица на основе зафиксированных результатов.
-    backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
+    primary: Сначала слушаем исходную запись, потом рассматриваем гипотезы
+    backup: Схема и результаты на validation/dev; закрытый test не оценён.
 - id: n03
   file: slides/n03-мы-сравним-четыре-способа-улучшить-.md
   type: assertion_visual
   duration_min: 2.5
-  assertion: Сначала сравним три ASR-модели, затем три ветви адаптации Qwen
-  learning_goal: Сначала сравним три ASR-модели, затем три ветви адаптации Qwen
+  assertion: Сначала понимаем задачу, затем проверяем модели и цену каждого улучшения
+  learning_goal: Понять повествовательную дугу до технических подробностей
   visual:
+    figure: story-arc.png
     pattern: assertion_evidence
-    primary: Авторская схема или таблица на основе зафиксированных результатов.
-    backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
+    primary: Сначала понимаем задачу, затем проверяем модели и цену каждого улучшения
+    backup: Схема и результаты на validation/dev; закрытый test не оценён.
 - id: n04
   file: slides/n04-golos-farfield-даёт-короткие-русски.md
   type: assertion_visual
-  duration_min: 3
-  assertion: Golos Farfield даёт короткие русские запросы в условиях дальней речи
-  learning_goal: Golos Farfield даёт короткие русские запросы в условиях дальней речи
+  duration_min: 4
+  assertion: Сравниваем те же самые записи при одних и тех же условиях
+  learning_goal: Зафиксировать корпус, выборку, входной формат и границу test
   visual:
     figure: dataset-profile.png
     pattern: dataset_profile
-    primary: Авторская схема или таблица на основе зафиксированных результатов.
-    backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
+    primary: Сравниваем те же самые записи при одних и тех же условиях
+    backup: Схема и результаты на validation/dev; закрытый test не оценён.
 - id: n05
   file: slides/n05-три-распознавателя-строят-текст-раз.md
   type: assertion_visual
-  duration_min: 3
-  assertion: Один WAV дал три разных текста
-  learning_goal: Один WAV дал три разных текста
+  duration_min: 6
+  assertion: Распознаватель оценивает слова по акустическим признакам и контексту
+  learning_goal: Понять путь от волны и спектра к текстовым токенам
   visual:
-    figure: asr-architectures.png
+    figure: asr-theory.png
     pattern: model_architectures
-    primary: Авторская схема или таблица на основе зафиксированных результатов.
-    backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
+    primary: Распознаватель оценивает слова по акустическим признакам и контексту
+    backup: Схема и результаты на validation/dev; закрытый test не оценён.
 - id: n06
   file: slides/n06-на-validation-gigaam-точнее-остальн.md
   type: assertion_visual
-  duration_min: 4
-  assertion: На validation GigaAM точнее остальных моделей
-  learning_goal: На validation GigaAM точнее остальных моделей
+  duration_min: 5
+  assertion: GigaAM, Whisper и Qwen различаются архитектурой и способом декодирования
+  learning_goal: Различать CTC, encoder-decoder и audio tower плюс языковую часть
   visual:
-    figure: wer-baseline.png
-    pattern: baseline_wer
-    primary: Авторская схема или таблица на основе зафиксированных результатов.
-    backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
+    figure: asr-architectures.png
+    pattern: model_architectures
+    primary: GigaAM, Whisper и Qwen различаются архитектурой и способом декодирования
+    backup: Схема и результаты на validation/dev; закрытый test не оценён.
 - id: n07
   file: slides/n07-одна-модель-бывает-точной-на-фразе,.md
   type: assertion_visual
   duration_min: 4
-  assertion: Одна модель бывает точной на фразе, где другая ошиблась
-  learning_goal: Одна модель бывает точной на фразе, где другая ошиблась
+  assertion: На одном WAV модели дают разные гипотезы
+  learning_goal: Сопоставить гипотезы с эталоном на записи из вступления
   visual:
+    figure: sample-transcripts-000089.png
     pattern: phrase_examples
-    primary: Авторская схема или таблица на основе зафиксированных результатов.
-    backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
+    primary: На одном WAV модели дают разные гипотезы
+    backup: Одинаковая запись и общий эталон; пример относится к validation/dev.
 - id: n08
   file: slides/n08-wer-считает-замены,-пропуски-и-вста.md
   type: assertion_visual
   duration_min: 4
-  assertion: WER считает замены, пропуски и вставки по всему набору
-  learning_goal: WER считает замены, пропуски и вставки по всему набору
+  assertion: WER считает замены, пропуски и вставки по общему протоколу
+  learning_goal: Понять единицу оценки и пределы текущей validation-оценки
   visual:
     figure: wer-alignment.png
     pattern: wer_explainer
-    primary: Авторская схема или таблица на основе зафиксированных результатов.
-    backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
+    primary: WER считает ошибки, а эксперимент фиксирует одинаковый вход и знаменатель
+    backup: Результаты относятся к validation/dev; закрытый test не оценён.
 - id: n09
-  file: slides/n09-внешняя-llm-может-редактировать-тек.md
+  file: slides/n09-сначала-объявим-результат-базового-сравнения.md
+  type: assertion_visual
+  duration_min: 3
+  assertion: На validation GigaAM точнее остальных моделей
+  learning_goal: Прочитать первый общий результат после фиксации задачи и метрики
+  visual:
+    figure: wer-baseline.png
+    pattern: baseline_wer
+    primary: На validation GigaAM точнее остальных моделей
+    backup: validation/dev · 933 реплики · 5 784 эталонных слова; test не оценён.
+- id: n10
+  file: slides/n10-внешняя-llm-может-редактировать-тек.md
   type: assertion_visual
   duration_min: 3
   assertion: Внешняя LLM может редактировать текст, не меняя распознаватель
@@ -121,8 +135,8 @@ slides:
     pattern: external_llm
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n10
-  file: slides/n10-свободная-правка-llm-ухудшила-качес.md
+- id: n11
+  file: slides/n11-свободная-правка-llm-ухудшила-качес.md
   type: assertion_visual
   duration_min: 4
   assertion: Одиночная LLM-правка с одной гипотезой немного ухудшила WER
@@ -132,8 +146,8 @@ slides:
     pattern: llm_failure
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n11
-  file: slides/n11-подтверждённая-gigaam-правка-снизил.md
+- id: n12
+  file: slides/n12-подтверждённая-gigaam-правка-снизил.md
   type: assertion_visual
   duration_min: 5
   assertion: Две ASR-гипотезы и фильтр снизили WER на 1,66 пункта
@@ -143,8 +157,8 @@ slides:
     pattern: llm_ensemble_result
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n12
-  file: slides/n12-в-qwen-можно-обучать-текстовые-веса.md
+- id: n13
+  file: slides/n13-в-qwen-можно-обучать-текстовые-веса.md
   type: assertion_visual
   duration_min: 4
   assertion: В Qwen можно обучать текстовые веса отдельно от аудиокодера
@@ -154,8 +168,8 @@ slides:
     pattern: qwen_architecture
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n13
-  file: slides/n13-обе-тренировки-используют-одинаковы.md
+- id: n14
+  file: slides/n14-обе-тренировки-используют-одинаковы.md
   type: assertion_visual
   duration_min: 4
   assertion: Обе тренировки используют одинаковые данные и бюджет
@@ -164,8 +178,8 @@ slides:
     pattern: finetune_protocol
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n14
-  file: slides/n14-обучение-текстовой-части-снизило-we.md
+- id: n15
+  file: slides/n15-обучение-текстовой-части-снизило-we.md
   type: assertion_visual
   duration_min: 5
   assertion: Обучение текстовой части снизило WER Qwen до 13,90%
@@ -175,8 +189,8 @@ slides:
     pattern: text_tuning_result
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n15
-  file: slides/n15-полное-обучение-обновляет-аудиокоде.md
+- id: n16
+  file: slides/n16-полное-обучение-обновляет-аудиокоде.md
   type: assertion_visual
   duration_min: 4
   assertion: Полное обучение обновляет аудиокодер и текстовые веса
@@ -186,8 +200,8 @@ slides:
     pattern: full_finetune
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n16
-  file: slides/n16-полное-обучение-снизило-wer-ещё-на-.md
+- id: n17
+  file: slides/n17-полное-обучение-снизило-wer-ещё-на-.md
   type: assertion_visual
   duration_min: 4
   assertion: Полное обучение снизило WER ещё на 0,67 пункта
@@ -197,8 +211,8 @@ slides:
     pattern: full_finetune_result
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n17
-  file: slides/n17-лучший-qwen-уступил-gigaam,-но-обе-.md
+- id: n18
+  file: slides/n18-лучший-qwen-уступил-gigaam,-но-обе-.md
   type: assertion_visual
   duration_min: 5
   assertion: На dev GigaAM лидирует, а full даёт ещё 0,67 п.п. к text-only
@@ -208,10 +222,10 @@ slides:
     pattern: all_results
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n18
-  file: slides/n18-диаризация-отвечает-«когда-кто-гово.md
+- id: n19
+  file: slides/n19-диаризация-отвечает-«когда-кто-гово.md
   type: assertion_visual
-  duration_min: 8
+  duration_min: 5
   assertion: Диаризация отвечает «когда кто говорил», идентификация — «кто это»
   learning_goal: Диаризация отвечает «когда кто говорил», идентификация — «кто это»
   visual:
@@ -219,10 +233,10 @@ slides:
     pattern: speaker_tasks
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n19
-  file: slides/n19-классификатор-событий-слышит-звук,-.md
+- id: n20
+  file: slides/n20-классификатор-событий-слышит-звук,-.md
   type: assertion_visual
-  duration_min: 6
+  duration_min: 3
   assertion: Классификатор событий слышит звук, но не обязательно описывает среду
   learning_goal: Классификатор событий слышит звук, но не обязательно описывает среду
   visual:
@@ -230,10 +244,10 @@ slides:
     pattern: background_audio
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n20
-  file: slides/n20-модели-опьянения-оценивают-признаки.md
+- id: n21
+  file: slides/n21-модели-опьянения-оценивают-признаки.md
   type: assertion_visual
-  duration_min: 7
+  duration_min: 4
   assertion: Модели опьянения оценивают признаки речи, а не диагноз человека
   learning_goal: Модели опьянения оценивают признаки речи, а не диагноз человека
   visual:
@@ -241,8 +255,8 @@ slides:
     pattern: intoxication_research
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
-- id: n21
-  file: slides/n21-каждое-улучшение-проверяется-на-тех.md
+- id: n22
+  file: slides/n22-каждое-улучшение-проверяется-на-тех.md
   type: summary
   duration_min: 3
   assertion: На каком шаге распознавание стало точнее и какие ошибки этот шаг добавил?

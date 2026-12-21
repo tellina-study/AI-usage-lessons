@@ -1,193 +1,387 @@
-"""Draw original explanatory figures for Seminar 15."""
+"""Seminar 15. Draw slides in presentation order, using the local Golos WAV files.
+
+Run with Python, Pillow, numpy, DejaVu Sans. Audio is only read locally.
+The transcript excerpts and counts are from the fixed validation runs listed
+in research/asr-dev-baseline-2026-12-20.md. No model is run by this script.
+"""
+from functools import lru_cache
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
-import math, wave, struct
-O=Path(__file__).parent/'figures'; O.mkdir(exist_ok=True)
-W,H=2400,840; NAVY='#172B4D'; BLUE='#087EAD'; PALE='#EAF4F8'; GOLD='#F2B544'; INK='#223044'; MUTED='#65758B'; GREEN='#2B8A66'; RED='#BD4A4A'; LINE='#C9D7E0'; WHITE='#FFFFFF'
-REG='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; BOLD='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-def F(s,b=False): return ImageFont.truetype(BOLD if b else REG,s)
-def C(): return Image.new('RGB',(W,H),WHITE)
-def t(d,x,y,s,size=32,c=INK,b=False,a='la'): d.text((x,y),s,font=F(size,b),fill=c,anchor=a)
-def box(d,xy,fill=PALE,edge=LINE,r=24,w=4): d.rounded_rectangle(xy,radius=r,fill=fill,outline=edge,width=w)
-def ar(d,a,b,c=BLUE,w=8):
- d.line((a,b),fill=c,width=w); ang=math.atan2(b[1]-a[1],b[0]-a[0]); n=25
- p=[b,(b[0]-n*math.cos(ang-.55),b[1]-n*math.sin(ang-.55)),(b[0]-n*math.cos(ang+.55),b[1]-n*math.sin(ang+.55))]; d.polygon(p,fill=c)
-def save(im,n): im.save(O/n)
-# Dataset profile
-im=C();d=ImageDraw.Draw(im);t(d,65,58,'Golos Farfield · 12 419 коротких русских запросов',42,NAVY,True)
-for i,(lab,v,c,sub) in enumerate([('train',9570,BLUE,'обновляем веса модели'),('validation',933,GOLD,'сравниваем варианты и считаем WER'),('test',1916,MUTED,'закрытая оценка · не запускалась')]):
- y=180+i*205;t(d,80,y+36,lab,36,NAVY,True);box(d,(400,y,1840,y+90),'#EFF3F6',LINE,18,0);d.rounded_rectangle((400,y,400+max(24,int(1440*v/9570)),y+90),radius=18,fill=c);t(d,1910,y+45,f'{v:,}'.replace(',',' '),38,INK,True,'lm');t(d,400,y+135,sub,29,MUTED)
-save(im,'dataset-profile.png')
-# Three ASR architectures and actual same-file outputs
-im=C();d=ImageDraw.Draw(im);t(d,50,45,'ТРИ МОДЕЛИ · ТРИ ПУТИ ОТ WAV К ТЕКСТУ',40,NAVY,True)
-box(d,(40,250,365,605),'#F5F7FA',LINE);t(d,202,310,'WAV',40,NAVY,True,'mm');t(d,202,365,'16 kHz · mono',28,MUTED,False,'mm')
-wavpath=Path(__file__).parents[4]/'library/seminars/sem-15/data/golos-farfield/validation/000089.wav'
-with wave.open(str(wavpath),'rb') as wf:
- raw=wf.readframes(wf.getnframes()); vals=struct.unpack('<'+'h'*(len(raw)//2),raw)
-pts=[]
-peak=max(abs(v) for v in vals) or 1
-for i in range(66):
- chunk=vals[int(i*len(vals)/66):max(int(i*len(vals)/66)+1,int((i+1)*len(vals)/66))]
- amp=max(abs(v) for v in chunk)/peak
- pts.extend([(70+i*4,int(460-amp*85)),(70+i*4,int(460+amp*85))])
-d.line(pts,fill=BLUE,width=3);t(d,202,555,'норм. амплитуда',24,MUTED,False,'mm')
-rows=[('GigaAM v3 CTC','акустика → CTC','кадры → метки → текст',GREEN),('Whisper small','encoder → decoder','токен за токеном',BLUE),('Qwen3-ASR-0.6B','audio tower → LM','аудио-токены → слова',GOLD)]
-for i,(name,how,out,c) in enumerate(rows):
- y=90+i*240;ar(d,(385,y+80),(465,y+80),c,6);box(d,(480,y,1200,y+165),'#F7FAFC',c);t(d,520,y+48,name,34,NAVY,True);t(d,520,y+112,how,29,MUTED);ar(d,(1210,y+80),(1280,y+80),c,6);box(d,(1300,y,2350,y+165),PALE,LINE);t(d,1340,y+50,'ДЕКОДИРОВАНИЕ',25,MUTED,True);t(d,1340,y+115,out,34,INK,True)
-save(im,'asr-architectures.png')
-# Baseline results
-im=C();d=ImageDraw.Draw(im);t(d,55,50,'WER на validation · 933 реплики · 5 784 слов · test не оценён',40,NAVY,True)
-for i,(lab,v,c) in enumerate([('GigaAM v3 CTC',2.90,GREEN),('Qwen3-ASR-0.6B',24.93,BLUE),('Whisper small',37.72,GOLD)]):
- y=175+i*205;t(d,70,y+40,lab,34,NAVY,True);box(d,(560,y,1900,y+85),'#EDF1F4',LINE,18,0);d.rounded_rectangle((560,y,560+int(v/40*1340),y+85),radius=18,fill=c);t(d,1970,y+42,f'{v:.2f}%',38,INK,True,'lm')
-save(im,'wer-baseline.png')
-# WER alignment
-im=C();d=ImageDraw.Draw(im);t(d,60,55,'WER: выравниваем слова, считаем замену и вставку',42,NAVY,True);t(d,75,215,'ЭТАЛОН',29,MUTED,True);t(d,75,440,'QWEN',29,MUTED,True)
-xs=[470,950,1430,1910]
-for i,x in enumerate(xs[:3]): box(d,(x-180,165,x+180,290),'#FCECEC' if i==0 else '#E7F5ED',RED if i==0 else GREEN);t(d,x,228,['сбер','облачность','вечером'][i],32,INK,True,'mm')
-for i,x in enumerate(xs): box(d,(x-180,395,x+180,520),'#FCECEC' if i<2 else '#E7F5ED',RED if i<2 else GREEN);t(d,x,458,['с','две','облачность','вечером'][i],32,INK,True,'mm')
-for i in range(3): ar(d,(xs[i],300),(xs[i if i==0 else i+1],380),RED if i==0 else GREEN,4)
-box(d,(340,600,2110,770),'#FFF7E5',GOLD);t(d,400,650,'1 замена: сбер → с  +  1 вставка: две',33,NAVY,True);t(d,400,715,'2 ошибки / 3 эталонных слова = WER 66,7% для этой фразы',28,INK)
-save(im,'wer-alignment.png')
-# Model improvement chart
-im=C();d=ImageDraw.Draw(im);t(d,55,42,'Сравнение вариантов Qwen на одном validation/dev split',40,NAVY,True)
-for i,(lab,v,c) in enumerate([('Qwen baseline',24.93,MUTED),('LLM · 1 гипотеза',25.28,RED),('LLM · Qwen + GigaAM',23.27,BLUE),('Text-only',13.90,GREEN),('Full fine-tuning',13.23,GOLD)]):
- y=125+i*133;t(d,70,y+30,lab,29,NAVY,True);box(d,(610,y,1960,y+70),'#EDF1F4',LINE,16,0);d.rounded_rectangle((610,y,610+int(v/28*1350),y+70),radius=16,fill=c);t(d,2020,y+35,f'{v:.2f}%',32,INK,True,'lm')
-t(d,610,800,'WER ниже — лучше. Тренировки начинаются от исходной Qwen, не от LLM.',25,MUTED)
-save(im,'wer-improvement.png')
-# Qwen architecture: frozen vs full
-for full,name in [(False,'qwen-text-only.png'),(True,'qwen-full.png')]:
- im=C();d=ImageDraw.Draw(im);t(d,55,50,'Qwen3-ASR · путь аудио → представление → текст',40,NAVY,True)
- specs=[(55,260,470,545,'WAV','речь'),(610,185,1190,600,'audio_tower','признаки звука'),(1360,185,1870,600,'model','контекст токенов'),(2025,260,2350,545,'lm_head','следующий токен')]
- cols=[(PALE,BLUE),('#FFF5DF',GOLD) if full else ('#EDF1F4',MUTED),('#FFF5DF',GOLD) if full else ('#E7F5ED',GREEN),('#FFF5DF',GOLD) if full else ('#E7F5ED',GREEN)]
- for (x1,y1,x2,y2,h,s),(f,e) in zip(specs,cols):box(d,(x1,y1,x2,y2),f,e);t(d,(x1+x2)//2,y1+115,h,32,NAVY,True,'mm');t(d,(x1+x2)//2,y1+220,s,27,MUTED,False,'mm')
- for a,b in [((485,400),(590,400)),((1205,400),(1340,400)),((1885,400),(2005,400))]:ar(d,a,b)
- if full: t(d,640,685,'ОБУЧАЕТСЯ',28,GOLD,True);t(d,1390,685,'ОБУЧАЕТСЯ',28,GOLD,True);t(d,2040,685,'ОБУЧАЕТСЯ',28,GOLD,True);t(d,55,765,'Full: обновляются акустические и текстовые веса',28,MUTED)
- else:t(d,640,685,'ЗАМОРОЖЕН',28,MUTED,True);t(d,1390,685,'ОБУЧАЕТСЯ',28,GREEN,True);t(d,2040,685,'ОБУЧАЕТСЯ',28,GREEN,True);t(d,55,765,'Text-only: audio_tower остаётся неизменным',28,MUTED)
- save(im,name)
-# diarization conceptual timeline
-im=C();d=ImageDraw.Draw(im);t(d,55,50,'Диаризация: кто говорит и в какой момент записи',40,NAVY,True);t(d,70,245,'speaker A',30,NAVY,True);t(d,70,465,'speaker B',30,NAVY,True)
-for x1,x2,y,c,l in [(390,840,225,BLUE,'A'),(880,1300,445,GOLD,'B'),(1340,1770,225,BLUE,'A'),(1810,2240,445,GOLD,'B')]:box(d,(x1,y,x2,y+112),PALE if c==BLUE else '#FFF5DF',c);t(d,(x1+x2)//2,y+56,'голос '+l,29,NAVY,True,'mm')
-d.line((390,650,2240,650),fill=MUTED,width=4)
-for i in range(7):x=390+i*308;d.line((x,638,x,663),fill=MUTED,width=3);t(d,x,700,f'{i*2}с',22,MUTED,False,'mm')
-t(d,430,780,'Синтетический монтаж С14 · метки A/B не устанавливают личность',27,RED,True)
-save(im,'diarization-timeline.png')
-# Sound scene timeline, not fabricated model outputs
-im=C();d=ImageDraw.Draw(im);t(d,55,45,'Классификатор событий оценивает короткие окна звука',40,NAVY,True);t(d,65,230,'Речь',30,NAVY,True);t(d,65,425,'Музыка',30,NAVY,True)
-box(d,(350,205,2250,305),PALE,BLUE);t(d,400,255,'речь в обоих вариантах',29,NAVY,True,'lm');box(d,(600,400,1510,500),'#FFF5DF',GOLD);t(d,650,450,'подложка под речью',29,NAVY,True,'lm');box(d,(1750,400,2220,500),'#FFF5DF',GOLD);t(d,1790,450,'отбивка',29,NAVY,True,'lm')
-t(d,350,600,'окна YAMNet: 0,96 с',28,MUTED,True);t(d,350,665,'шаг: 0,48 с',28,MUTED);box(d,(350,730,2250,815),'#EEF1F4',MUTED,15,2);t(d,400,773,'СХЕМА метода. Оценки YAMNet на этих дорожках не измерялись.',27,MUTED,True,'lm')
-save(im,'audio-events-timeline.png')
-# Alcohol Language Corpus research protocol
-im=C();d=ImageDraw.Draw(im);t(d,50,42,'Опубликованный benchmark · не распознавание личности и не диагноз',39,NAVY,True)
-steps=[('Запись','немецкая речь\n154 участника'),('Признаки','openSMILE\nакустические'),('Классификатор','линейный\nSVM'),('Метка','BAC > 0,5‰\nили ≤ 0,5‰')];xs=[45,650,1255,1860]
-for i,((h,s),x) in enumerate(zip(steps,xs)):
- box(d,(x,205,x+470,565),PALE if i<3 else '#FFF5DF',BLUE if i<3 else GOLD);t(d,x+235,300,h,32,NAVY,True,'mm');t(d,x+235,425,s,29,MUTED,False,'mm')
- if i<3:ar(d,(x+485,385),(x+585,385))
-box(d,(100,650,2300,800),'#FCECEC',RED);t(d,155,700,'65,9% UAR · 66,4% accuracy',33,NAVY,True);t(d,155,760,'Публикация не сообщает FPR напрямую · нижний класс не равен «трезвым»',27,INK)
-save(im,'alc-study-pipeline.png')
-# Training loss from recorded optimizer updates (10-step moving average).
-import json
-from pathlib import Path
-root=Path(__file__).parents[4]/'library/seminars/sem-15/stend/asr/runs'
-def read_losses(pattern):
- f=next(root.glob(pattern)); return [json.loads(x)['train_loss'] for x in f.read_text().splitlines() if json.loads(x).get('event')=='update']
-series=[('text-only',read_losses('train-text_only-*/events.jsonl'),GREEN),('full',read_losses('train-full-*/events.jsonl'),BLUE)]
-im=C();d=ImageDraw.Draw(im);t(d,55,45,'Реальные train-loss по журналу 599 обновлений · не WER',40,NAVY,True)
-x0,y0,x1,y1=170,160,2200,680;d.line((x0,y1,x1,y1),fill=MUTED,width=3);d.line((x0,y0,x0,y1),fill=MUTED,width=3)
-for v in [0,.2,.4,.6,.8,1.0]:
- y=y1-int(v/(1.0)*(y1-y0));d.line((x0,y,x1,y),fill='#E0E7EC',width=2);t(d,x0-25,y,f'{v:g}',22,MUTED,False,'rm')
-for label,vals,color in series:
- smooth=[sum(vals[max(0,i-9):i+1])/len(vals[max(0,i-9):i+1]) for i in range(len(vals))]
- pts=[(x0+int(i/(len(vals)-1)*(x1-x0)),y1-int(min(1.0,max(0,v))/(1.0)*(y1-y0))) for i,v in enumerate(smooth)]
- d.line(pts,fill=color,width=5)
-for i,(label,vals,color) in enumerate(series):
- x=1650+i*330;d.line((x,760,x+55,760),fill=color,width=8);t(d,x+70,760,label,27,INK,True,'lm')
-t(d,170,790,'Обучающая потеря сглажена по 10 шагам; проверочная WER измерялась отдельно после запуска.',24,MUTED)
-save(im,'training-loss.png')
+import wave
 
-# Outcomes of the single-input LLM branch against its Qwen baseline.
-im=C();d=ImageDraw.Draw(im);t(d,55,48,'Одна гипотеза + LLM · 172 принятые замены',40,NAVY,True)
-for i,(lab,v,c) in enumerate([('Фраза стала лучше',30,GREEN),('Фраза стала хуже',50,RED),('Текст изменился, ошибок столько же',92,GOLD)]):
- y=205+i*180;t(d,75,y+38,lab,32,NAVY,True);box(d,(820,y,1990,y+82),'#EDF1F4',LINE,18,0);d.rounded_rectangle((820,y,820+int(v/100*1170),y+82),radius=18,fill=c);t(d,2060,y+40,str(v),36,INK,True,'lm')
-t(d,820,790,'WER: 24,93% → 25,28%  (+0,35 п.п.)',31,RED,True)
-save(im,'llm-single-outcomes.png')
-
-# LLM correction pipeline with the two tested conditions kept distinct.
-im=C();d=ImageDraw.Draw(im);t(d,55,45,'Два разных эксперимента с внешней LLM · один формат результата',40,NAVY,True)
-for y,title,inputs,gate,c in [(160,'ОДИН ВХОД','Qwen transcript','one word, justified by local context',BLUE),(470,'ДВА ВХОДА','Qwen transcript + GigaAM transcript','one replacement must occur in GigaAM',GREEN)]:
- box(d,(65,y,540,y+220),'#F5F7FA',LINE);t(d,300,y+55,'ASR текст',31,NAVY,True,'mm');t(d,300,y+130,inputs,25,MUTED,False,'mm')
- ar(d,(560,y+110),(690,y+110),c,7);box(d,(710,y,1260,y+220),PALE,c);t(d,985,y+70,'LLM редактор',34,NAVY,True,'mm');t(d,985,y+135,'аудио ей не дают',25,MUTED,False,'mm')
- ar(d,(1280,y+110),(1400,y+110),c,7);box(d,(1420,y,2325,y+220),'#FFF7E5',GOLD);t(d,1870,y+65,'GATE',29,NAVY,True,'mm');t(d,1870,y+135,gate,25,INK,False,'mm')
-t(d,70,785,'Вход и правило принятия отличаются: эффект каждого фактора отдельно не измерен.',27,RED,True)
-save(im,'llm-pipelines.png')
-# Supported two-ASR branch: accepted edits compared to baseline Qwen.
-im=C();d=ImageDraw.Draw(im);t(d,55,48,'Qwen + GigaAM gate · 112 принятых замен',40,NAVY,True)
-for i,(lab,v,c) in enumerate([('Фраза стала лучше',102,GREEN),('Фраза стала хуже',6,RED),('Ошибок столько же, текст изменился',4,GOLD)]):
- y=200+i*180;t(d,75,y+38,lab,30,NAVY,True);box(d,(920,y,1990,y+82),'#EDF1F4',LINE,18,0);d.rounded_rectangle((920,y,920+int(v/110*1070),y+82),radius=18,fill=c);t(d,2060,y+40,str(v),36,INK,True,'lm')
-t(d,920,790,'WER: 24,93% → 23,27%  (−1,66 п.п.)',31,GREEN,True)
-save(im,'llm-supported-outcomes.png')
-# Narrative map for the seminar: follow one error through measurable interventions.
-im=C();d=ImageDraw.Draw(im);t(d,55,48,'Главный вопрос: какой шаг помог — и какую ошибку добавил?',40,NAVY,True)
-items=[('1','ЗАДАЧА','что распознаём'),('2','ТЕОРИЯ И МОДЕЛИ','как звук становится текстом'),('3','СРАВНЕНИЕ','одинаковые WAV и эталон'),('4','УЛУЧШЕНИЯ','LLM и два вида обучения'),('5','ВЫБОР','точность и цена')]
-xs=[65,525,985,1445,1905]
-for i,((n,h,b),x) in enumerate(zip(items,xs)):
- box(d,(x,235,x+400,580),PALE if i<4 else '#FFF5DF',BLUE if i<4 else GOLD,26,4);t(d,x+45,295,n,43,GOLD,True);t(d,x+45,385,h,28,NAVY,True);t(d,x+45,470,b,26,MUTED)
- if i<4:ar(d,(x+410,410),(x+450,410))
-t(d,65,710,'От одной записи — к проверенному выбору системы',31,INK,True)
-save(im,'story-arc.png')
-
-# Actual waveform and STFT spectrogram of validation:000089.wav, then the conceptual ASR path.
 import numpy as np
-wavpath=Path(__file__).parents[4]/'library/seminars/sem-15/data/golos-farfield/validation/000089.wav'
-with wave.open(str(wavpath),'rb') as wf:
- sr=wf.getframerate();raw=wf.readframes(wf.getnframes());vals=np.frombuffer(raw,dtype='<i2').astype(np.float32)
-# 25 ms Hann frames with 10 ms hop and 512-point real FFT.
-win=np.hanning(400).astype(np.float32);hop=160
-frames=np.stack([vals[i:i+400]*win for i in range(0,len(vals)-400,hop)])
-spec=np.abs(np.fft.rfft(frames,n=512,axis=1)).T
-spec=np.log1p(spec);lo,hi=np.percentile(spec,[10,99.5]);spec=np.clip((spec-lo)/(hi-lo+1e-8),0,1)
-heat=np.zeros((spec.shape[0],spec.shape[1],3),dtype=np.uint8)
-heat[:,:,0]=(35+180*spec).astype(np.uint8);heat[:,:,1]=(55+150*spec).astype(np.uint8);heat[:,:,2]=(90+120*spec).astype(np.uint8)
-specim=Image.fromarray(np.transpose(heat,(1,0,2))).resize((600,350))
-im=C();d=ImageDraw.Draw(im);t(d,55,42,'ASR: из непрерывного сигнала получить последовательность слов',39,NAVY,True)
-# waveform panel
-box(d,(50,190,500,630),'#F5F7FA',LINE);t(d,275,235,'ВОЛНА · 16 kHz',27,NAVY,True,'mm')
-peak=np.max(np.abs(vals)) or 1
-for i in range(350):
- chunk=vals[int(i*len(vals)/350):max(int(i*len(vals)/350)+1,int((i+1)*len(vals)/350))]
- amp=float(np.max(np.abs(chunk))/peak);x=80+i;hh=int(150*amp);d.line((x,430-hh,x,430+hh),fill=BLUE,width=2)
-t(d,275,560,'2,445 секунды',25,MUTED,False,'mm')
-# actual spectrogram
-box(d,(560,190,1210,630),'#F5F7FA',LINE);t(d,885,235,'STFT · частота × время',27,NAVY,True,'mm');im.paste(specim,(585,270));t(d,885,595,'время →',24,MUTED,False,'mm')
-# path boxes
-for i,(x,h,b,c) in enumerate([(1300,'АКУСТИЧЕСКАЯ','что услышано?',BLUE),(1830,'ДЕКОДЕР / LM','какие слова?',GOLD)]):
- box(d,(x,245,x+500,540),PALE if c==BLUE else '#FFF5DF',c,28,5);t(d,x+250,340,h,30,NAVY,True,'mm');t(d,x+250,425,b,28,MUTED,False,'mm')
- if i==0: ar(d,(1815,390),(1820,390))
-t(d,1300,620,'Для разных моделей различаются блоки и способ декодирования.',25,MUTED)
-save(im,'asr-theory.png')
+from PIL import Image, ImageDraw, ImageFont
 
-# Experiment exposition and baseline WER in one visual.
-im=C();d=ImageDraw.Draw(im);t(d,50,42,'Эксперимент: сравниваем системы по WER = (S + D + I) / N',40,NAVY,True)
-box(d,(55,125,735,750),'#F5F7FA',LINE);t(d,395,185,'ПРОТОКОЛ',30,NAVY,True,'mm')
-for i,line in enumerate(['933 validation WAV','5 784 эталонных слова','16 kHz · mono','1 декодированный текст / WAV','одна нормализация и WER','test: 1 916 WAV · не запускали']):
- y=265+i*74;d.ellipse((100,y-9,118,y+9),fill=GOLD if i<5 else RED);t(d,145,y,line,26,INK,i==0)
-# baseline bars
-vals=[('GigaAM v3 CTC',2.90,GREEN),('Qwen3-ASR-0.6B',24.93,BLUE),('Whisper small',37.72,GOLD)]
-for i,(lab,v,c) in enumerate(vals):
- y=185+i*175;t(d,835,y+25,lab,28,NAVY,True);box(d,(835,y+65,2185,y+115),'#EDF1F4',LINE,15,0);d.rounded_rectangle((835,y+65,835+int(v/40*1350),y+115),radius=15,fill=c);t(d,2230,y+90,f'{v:.2f}%',31,INK,True,'lm')
-t(d,840,735,'Применяется на том же split только после описания входа и единицы счёта.',25,MUTED)
-save(im,'wer-experiment.png')
-# Intro: expose the real signal before showing any transcript.
-with wave.open(str(wavpath),'rb') as wf: intro_vals=np.frombuffer(wf.readframes(wf.getnframes()),dtype='<i2').astype(np.float32)
-im=C();d=ImageDraw.Draw(im);t(d,60,55,'Один сигнал. Три системы. Один вопрос: какой текст они услышат?',40,NAVY,True)
-box(d,(70,180,2330,700),'#F5F7FA',LINE,32,4);t(d,120,245,'validation:000089.wav · 16 kHz · 2,445 с',30,NAVY,True)
-for i in range(950):
- a=int(i*len(intro_vals)/950);b=max(a+1,int((i+1)*len(intro_vals)/950));amp=float(np.max(np.abs(intro_vals[a:b]))/(np.max(np.abs(intro_vals)) or 1));x=130+i*2.25;hh=int(195*amp);d.line((x,470-hh,x,470+hh),fill=BLUE,width=2)
-t(d,120,610,'Вопрос залу: все ли распознаватели восстановят одну и ту же фразу?',32,INK,True)
-save(im,'opening-waveform.png')
-# The exposed hypotheses for the opening WAV: same recording, common reference.
-im=C();d=ImageDraw.Draw(im);t(d,55,42,'validation:000089.wav · одна запись → четыре строки для сравнения',39,NAVY,True)
-rows=[('ЭТАЛОН','афина завтра будет дождь или солнечно',GREEN),('GigaAM v3 CTC','афина завтра будет дождь или солнечно',GREEN),('Whisper small','а вилль завтра будет дождь и солнечный',RED),('Qwen3-ASR-0.6B','официально будет дождь или солнечный',GOLD)]
-for i,(lab,phrase,c) in enumerate(rows):
- y=145+i*155;box(d,(55,y,450,y+112),PALE if i<2 else '#F7F9FA',c,22,4);t(d,85,y+56,lab,28,NAVY,True,'lm');box(d,(485,y,2340,y+112),'#F5F7FA',LINE,22,2);t(d,530,y+56,phrase,34,INK,i==0,'lm')
-t(d,60,790,'Проверяем гипотезы после прослушивания; эталон задаёт единое основание сравнения.',26,MUTED)
-save(im,'sample-transcripts-000089.png')
+HERE = Path(__file__).resolve().parent
+OUT = HERE / 'figures'
+OUT.mkdir(exist_ok=True)
+W, H = 2400, 840
+INK, BLUE, CYAN, GOLD = '#14284B', '#076C9F', '#48CADB', '#FFC14B'
+RED, GREEN, MUTED = '#B5333E', '#087453', '#4E647F'
+PALE, MINT, ROSE, CREAM, GREY = '#EAF4FD', '#DFF5EB', '#FDE9E7', '#FFF1CF', '#F1F4F8'
+WHITE = '#FFFFFF'
+
+
+@lru_cache(None)
+def font(size, bold):
+    name = 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf'
+    return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/' + name, size)
+
+
+def start(bg=WHITE, height=H):
+    global im, draw
+    im = Image.new('RGBA' if bg is None else 'RGB', (W, height), bg)
+    draw = ImageDraw.Draw(im)
+
+
+def finish(name):
+    im.save(OUT / (name + '.png'))
+
+
+def txt(x, y, s, size=48, color=INK, bold=True, width=None, anchor='lm'):
+    if width:
+        while font(size, bold).getlength(s) > width:
+            size -= 1
+    draw.text((x, y), s, font=font(size, bold), fill=color, anchor=anchor)
+
+
+def mid(x, y, *args, **kwargs):
+    txt(x, y, *args, anchor='mm', **kwargs)
+
+
+def panel(x, y, w, h, color=GREY, r=28):
+    draw.rounded_rectangle((x, y, x + w, y + h), radius=r, fill=color)
+
+
+def arrow(x, y, right, color=BLUE):
+    draw.line((x, y, right - 12, y), color, 8)
+    draw.polygon([(right - 30, y - 19), (right, y), (right - 30, y + 19)], color)
+
+
+def signal(num):
+    p = HERE.parent / 'data/golos-farfield/validation' / f'{num:06}.wav'
+    with wave.open(str(p), 'rb') as f:
+        samples = np.frombuffer(f.readframes(f.getnframes()), '<i2').astype('f')
+    return samples / max(1, np.max(np.abs(samples)))
+
+
+def waveplot(samples, left, right, y, height, color, step=4):
+    for x, part in zip(range(left, right, step), np.array_split(samples, len(range(left, right, step)))):
+        draw.line((x, y - max(1, part.max() * height), x, y - min(-1, part.min() * height)), color, step - 1)
+
+
+def lines(name, rows, label_width=490):
+    """Align texts by the words that differ. Asterisks mark the contrasting span."""
+    start()
+    step = 810 // len(rows)
+    for i, (label, text, c) in enumerate(rows):
+        y = 16 + step * i
+        bg = {GREEN: MINT, RED: ROSE, BLUE: PALE}.get(c, GREY)
+        panel(12, y, W - 24, step - 16, bg)
+        cy = y + (step - 16) // 2
+        txt(55, cy, label, 46, c, True, label_width-85)
+        x = label_width
+        parts = text.split('*')
+        size = min(66, step // 3)
+        while sum(font(size, j % 2).getlength(s) for j, s in enumerate(parts)) > W - label_width - 60:
+            size -= 1
+        for j, s in enumerate(parts):
+            txt(x, cy, s, size, c if j % 2 else INK, j % 2)
+            x += font(size, j % 2).getlength(s)
+    finish(name)
+
+
+def path(steps, y=195, height=415):
+    n = len(steps)
+    stride = W // n
+    for i, (head, detail, bg) in enumerate(steps):
+        x = stride * i
+        panel(x+40, y, stride-80, height, bg)
+        mid(x+stride/2, y + height*.38, head, 62, WHITE if bg == INK else INK, True, stride-125)
+        mid(x+stride/2, y + height*.67, detail, 48, CYAN if bg == INK else MUTED, False, stride-125)
+        if i < n-1:
+            arrow(x+stride-30, y+height//2, x+stride+30)
+
+
+def distribution(name, values, heading, subtitle):
+    start()
+    txt(30, 95, heading, 64, INK, True, 2330)
+    x = 30
+    for i,(v,c,desc) in enumerate(zip(values,(GREEN, MUTED, RED), ('лучше','столько же ошибок','хуже'))):
+        x2 = x + round(2340 * v / sum(values))
+        draw.rectangle((x, 240, x2-2, 360), fill=c)
+        x = x2
+        mid(400+800*i, 485, str(v), 107, c)
+        mid(400+800*i, 585, desc, 48, c)
+    mid(1200, 748, subtitle, 61, INK, True, 2300)
+    finish(name)
+
+
+def quote(name, label, big, small):
+    start()
+    panel(10, 25, 2380, 785, INK, 42)
+    txt(110, 150, label, 47, CYAN)
+    txt(110, 383, big, 126, WHITE, True, 2180)
+    txt(110, 647, small, 62, GOLD, True, 2190)
+    finish(name)
+
+
+a = signal(89)
+start(None, 460)
+waveplot(a, 100, 2300, 225, 222, WHITE, 5)
+finish('hero-wave')
+
+start()
+panel(10, 25, 2380, 785, INK)
+txt(110, 150, 'Запрос к голосовому помощнику', 62, WHITE)
+waveplot(a, 112, 2288, 448, 210, CYAN)
+txt(110, 710, '0', 46, WHITE)
+txt(2070, 710, '2,45 с', 46, WHITE)
+finish('opening-waveform')
+
+lines('sample-transcripts-000089', [
+    ('А  ·  как в эталоне', '*афина завтра* будет дождь или солнечно', GREEN),
+    ('Б', '*а вилль* завтра будет дождь *и солнечный*', RED),
+    ('В', '*официально* будет дождь или *солнечный*', RED),
+], 530)
+
+start()
+for i, row in enumerate([('Распознаватель','Погода','Страна'), ('GigaAM v3 CTC','афина завтра','венин'),
+                        ('Whisper small','а вилль завтра','бенин'), ('Qwen3-ASR-0.6B','официально','бенин')]):
+    y = 102 + i*200
+    for j,(s,x) in enumerate(zip(row, (45, 838, 1640))):
+        good = (j == 1) == (i == 1)
+        if i and j:
+            panel(x-25,y-88,745,175,MINT if good else ROSE)
+        txt(x, y, s, 53 if i else 43, (GREEN if good else RED) if i and j else (INK if i else MUTED))
+finish('benin')
+
+# Spectrogram rows run from high to low frequencies, columns follow time.
+start()
+frames = np.lib.stride_tricks.sliding_window_view(a,400)[::160]
+mag = np.abs(np.fft.rfft(frames*np.hanning(400), n=512, axis=1)).T
+power = np.clip(1 + 20*np.log10(np.maximum(mag / mag.max(),1e-6))/75,0,1)
+map_colors = np.array([[13,31,61],[12,87,134],[42,185,190],[255,209,94],[255,251,231]])
+heat = np.stack([np.interp(power,np.linspace(0,1,len(v)),v) for v in map_colors.T], axis=2)
+im.paste(Image.fromarray(heat[::-1].astype('uint8')).resize((2000,400)), (320,300))
+waveplot(a,320,2320,155,130,BLUE,3)
+txt(25,145,'Волна',49)
+for y,lab in [(315,'8 кГц'),(500,'4 кГц'),(685,'0 кГц')]:
+    txt(25,y,lab,43,MUTED)
+for x,lab in [(320,'0'),(1138,'1 с'),(1956,'2 с'),(2280,'2,45 с')]:
+    mid(x,772,lab,43,MUTED)
+finish('asr-theory')
+
+start()
+txt(25,60,'Учебный пример CTC',46,MUTED)
+for i,(label,tokens) in enumerate([('Метки по кадрам','сс∅беерр'),('Объединили повторы','с∅бер'),('Убрали пустую метку','сбер')]):
+    y=225+i*225
+    txt(27,y,label,51,INK,True,720)
+    for j,ch in enumerate(tokens):
+        x=805+j*197
+        panel(x,y-86,169,172,CREAM if ch=='∅' else MINT if i==2 else PALE)
+        mid(x+85,y,ch,87,GREEN if i==2 else INK)
+finish('ctc')
+
+start()
+panel(20,24,2350,268,INK)
+waveplot(a,100,1030,158,115,CYAN)
+arrow(1090,158,1260,CYAN)
+txt(1320,155,'Кодировщик звука',69,WHITE)
+txt(40,400,'Декодер учитывает звук и уже выданные фрагменты текста',51)
+path([('завтра','шаг 1',PALE),('будет','шаг 2',PALE),('дождь','шаг 3',PALE),('…','что дальше?',CREAM)],498,295)
+finish('whisper')
+
+for name, lab, acoustic, language in [
+    ('qwen-base','Qwen3-ASR-0.6B','признаки звука','текст по звуку'),
+    ('qwen-text-only','Дообучение языковой части','веса фиксированы','веса обновляются'),
+    ('qwen-full','Полное дообучение','веса обновляются','веса обновляются')]:
+    start()
+    txt(43,82,lab,63)
+    path([('Запись','звук',INK), ('Аудиокодер',acoustic, GREY if 'фикс' in acoustic else MINT if 'обнов' in acoustic else PALE),
+          ('Языковая часть',language,MINT if 'обнов' in language else PALE), ('Ответ','текст',CREAM)],218,420)
+    mid(1200,738,'Во всех вариантах распознаватель получает аудио',48,MUTED)
+    finish(name)
+
+lines('sber', [('Эталон','*сбер* облачность вечером',INK),('GigaAM','*сбер* облачность вечером',GREEN),
+               ('Whisper','*с две* облачность вечером',RED),('Qwen','*звер* облачность вечером',BLUE)])
+start()
+for i,(label,words) in enumerate([('Эталон',['сбер','—','облачность','вечером']), ('Whisper small',['с','две','облачность','вечером']), ('',['замена','вставка','совпало','совпало'])]):
+    y=123+189*i
+    txt(15,y,label,51,INK,True,415)
+    for j,word in enumerate(words):
+        x=463+484*j
+        if i!=2: panel(x,y-79,461,158,ROSE if j < 2 else MINT)
+        mid(x+230,y,word,53 if i!=2 else 43,INK if i!=2 else RED if j<2 else GREEN,True,429)
+mid(1200,696,'2 ошибки / 3 слова эталона = 66,7% WER',79)
+finish('wer-alignment')
+
+start()
+txt(40,80,'Golos Farfield   ·   Микрофон на расстоянии 1, 3 или 5 метров',56,INK,True,2300)
+path([('9 570 записей','для обучения',GREY),('933 записи','для сравнения',INK),('1 916 записей','тест отложен',GREY)],202,411)
+mid(1200,729,'На всех 933 записях сравниваем текст с эталоном',54,BLUE)
+finish('dataset-profile')
+
+results=[('GigaAM v3 CTC',2.90,GREEN),('Whisper small',37.72,MUTED),('Qwen3-ASR-0.6B',24.93,BLUE),
+         ('Qwen + редактор',25.28,RED),('Qwen + редактор и GigaAM',23.27,BLUE),
+         ('Языковая часть',13.90,BLUE),('Все веса',13.23,BLUE)]
+for all_versions, name in [(False,'wer-baseline'),(True,'wer-improvement')]:
+    start()
+    txt(18,56,'WER на 933 записях   ·   Чем меньше, тем лучше',49)
+    if all_versions: txt(1780,56,'Время и память',43)
+    for i,(label,v,c) in enumerate(results if all_versions else results[:3]):
+        y=182+i*98 if all_versions else 224+i*228
+        x=710 if all_versions else 680
+        length=780 if all_versions else 1330
+        h=26 if all_versions else 50
+        txt(20,y,label,43 if all_versions else 59,INK,True,x-55)
+        panel(x,y-h,length,2*h,GREY,10)
+        panel(x,y-h,round(length*v/40),2*h,c,10)
+        txt(x+length+33,y,f'{v:.2f}%'.replace('.',','),45 if all_versions else 65,c)
+        if i>=5:
+            txt(1780,y,['955 с   ·   6,30 ГБ','2 002 с   ·   7,68 ГБ'][i-5],46,INK,True,600)
+    finish(name)
+
+quote('llm-input','Что получает внешний редактор Qwen3-4B-Instruct','официально будет дождь или солнечный',
+      'Разрешена одна замена. Вставлять и удалять слова нельзя.')
+lines('llm-edits', [
+    ('Вопрос о реке','куда впадает река *ангаро*',INK),
+    ('После правки','куда впадает река *ангара*',GREEN),
+    ('Вопрос о воздухе','сколько *углерода* концентрируется в атмосфере',INK),
+    ('После правки','сколько *угля* концентрируется в атмосфере',RED),
+], 560)
+distribution('llm-single-outcomes',(30,92,50),'Редактор видел одну расшифровку','WER вырос с 24,93% до 25,28%')
+lines('llm-pipelines', [
+    ('Qwen','сбер подключи *киноужус*',BLUE),
+    ('GigaAM','сбер подключи *киноужас*',INK),
+    ('После правки','сбер подключи *киноужас*',GREEN),
+])
+start()
+txt(25,75,'Из 112 принятых замен',55)
+for i,(value,desc,col) in enumerate([('102','лучше',GREEN),('4','столько же ошибок',MUTED),('6','хуже',RED)]):
+    mid(i*800+400,222,value,111,col)
+    mid(i*800+400,347,desc,49,col)
+panel(22,466,2350,289,INK)
+txt(89,545,'Что получилось в запросе о погоде',44,CYAN)
+txt(88,663,'официально будет дождь или солнечно',79,WHITE)
+finish('llm-supported-outcomes')
+
+start()
+path([('Учебная запись','звук и начало текста',PALE),('Прогноз','следующий токен',INK),('Сравнение','с верным токеном',CREAM)],42,340)
+draw.line([(1998,410),(1998,630),(1500,630)],BLUE,8)
+arrow(1500,630,1510)
+panel(252,492,1260,275,MINT)
+mid(882,579,'Обновляем веса',61,GREEN)
+mid(882,691,'чтобы снизить ошибку прогноза',50,GREEN,False)
+draw.polygon([(1510,630),(1544,611),(1544,649)],BLUE)
+finish('learning')
+
+start()
+panel(25,248,660,334,INK)
+mid(355,370,'Исходная Qwen',61,WHITE)
+mid(355,480,'одни и те же веса',48,CYAN,False)
+draw.line([(685,415),(804,415)],BLUE,9)
+draw.line([(803,220),(803,611)],BLUE,9)
+for i,label in enumerate(['Учим языковую часть','Учим всю модель']):
+    y=220+391*i
+    arrow(803,y,955)
+    panel(975,y-151,1380,302,PALE if i==0 else MINT)
+    txt(1025,y-54,label,63)
+    txt(1025,y+59,'9 570 записей · 1 проход · 599 обновлений',48,MUTED,False,1280)
+finish('training-branches')
+
+lines('text-result', [
+    ('Исходная Qwen','*официально* будет дождь или солнечный',RED),
+    ('Языковая часть','*афина завтра* будет дождь или солнечный',GREEN),
+    ('Эталон','афина завтра будет дождь или *солнечно*',INK),
+],575)
+lines('full-result', [
+    ('Языковая часть','афина завтра будет дождь или *солнечный*',RED),
+    ('Все веса','афина завтра будет дождь или *солнечно*',GREEN),
+    ('Эталон','афина завтра будет дождь или солнечно',INK),
+],575)
+
+start()
+panel(10,25,2380,785,INK)
+txt(105,180,'сбер предоставь справку о переводе …',85,WHITE,True,2200)
+waveplot(signal(175),110,2290,495,212,CYAN)
+finish('missing-zero')
+start()
+for i,(label,ref,hyp) in enumerate([('Обучали языковую часть','видеозвонок','видео звонок'),
+                                    ('Обучали все веса','два ноль три','двадцать три')]):
+    y=26+405*i
+    panel(15,y,2370,371,PALE if i==0 else CREAM)
+    txt(85,y+80,label,47,MUTED)
+    txt(85,y+238,ref,76,INK,True,705)
+    arrow(832,y+238,967)
+    txt(1010,y+238,hyp,76,RED,True,756)
+    txt(1920,y+238,'2 ошибки',60)
+finish('error-cost')
+distribution('full-outcomes',(118,717,98),'Все веса по сравнению с языковой частью','804 → 765 ошибок   ·   WER ниже на 0,67 п. п.')
+
+quote('beyond-text','Фрагмент подкаста с двумя синтетическими голосами','Где сменился голос?', 'Что ещё слышно между репликами?')
+start()
+txt(22,66,'Подкаст   ·   Монтаж двух синтетических голосов',54)
+for x,w,label,c,bg in [(60,975,'Голос А',BLUE,PALE),(1174,1166,'Голос Б',GREEN,MINT)]:
+    panel(x,291,w,232,bg)
+    mid(x+w/2,406,label,78,c)
+panel(1035,291,139,232,GOLD,4)
+mid(1105,182,'Музыкальная отбивка',48)
+draw.line((1105,225,1105,290),INK,4)
+for x,label in [(117,'02:16'),(970,'02:22,568'),(1256,'02:23,486'),(2266,'02:31')]:
+    mid(x,599,label,41,MUTED)
+mid(1200,743,'Границы взяты из монтажа. Это схема задачи диаризации.',48)
+finish('diarization-timeline')
+
+start()
+path([('Реплика','голос',PALE), ('ECAPA-TDNN','вектор голоса',INK), ('Сходство','с образцами',PALE)],26,305)
+mid(1200,422,'Достаточно ли высоко сходство с ближайшим образцом?',54)
+for i,(title,desc,bg) in enumerate([('Да','Есть кандидат',MINT),('Нет','Голос неизвестен',CREAM)]):
+    x=30+i*1200
+    panel(x,527,1140,263,bg)
+    mid(x+570,607,title,55)
+    mid(x+570,712,desc,56)
+finish('voice-search')
+
+start()
+txt(25,74,'Один фрагмент подкаста   ·   00:20–00:30',55)
+for i,lab in enumerate(['Без подложки','С подложкой']):
+    y=180+203*i
+    txt(25,y+66,lab,50)
+    panel(525,y,1815,133,PALE)
+    txt(570,y+67,'Речь',49,BLUE)
+    if i:
+        panel(523,y+140,1816,89,CREAM)
+        txt(570,y+184,'Тихая музыка',46)
+txt(24,724,'YAMNet',51)
+for i in range(4):
+    x=530+218*i
+    draw.rounded_rectangle((x,666+24*i,x+436,741+24*i),radius=10,outline=BLUE,width=6)
+txt(1665,732,'0,96 с  ·  шаг 0,48 с',49)
+finish('audio-events-timeline')
+
+start()
+txt(30,60,'INTERSPEECH 2011   ·   Немецкая речь   ·   154 участника',51)
+path([('openSMILE','признаки речи',PALE),('Линейный SVM','два класса',INK),('Порог в крови','выше 0,5‰ или нет',CREAM)],152,306)
+for i,(val,desc) in enumerate([('65,9%','средняя полнота двух классов'),('66,4%','доля верных ответов')]):
+    mid(600+1200*i,608,val,104,BLUE)
+    mid(600+1200*i,738,desc,49,MUTED)
+finish('alc-study-pipeline')
+
+lines('afina-return',[
+    ('Qwen  ·  3 ошибки','*официально* будет дождь или *солнечный*',RED),
+    ('Редактор  ·  3','*официально* будет дождь или *солнечный*',RED),
+    ('С GigaAM  ·  2','*официально* будет дождь или солнечно',BLUE),
+    ('Языковая часть  ·  1','афина завтра будет дождь или *солнечный*',BLUE),
+    ('Все веса  ·  0','*афина завтра будет дождь или солнечно*',GREEN),
+],650)
+start()
+for i,(label,first,second,c,bg) in enumerate([
+    ('Прогноз погоды','официально','афина завтра',GREEN,MINT),
+    ('Справка о переводе','два ноль три','двадцать три',RED,ROSE)]):
+    x=20+1200*i
+    panel(x,26,1160,780,bg,48)
+    mid(x+580,166,label,57,INK)
+    mid(x+580,353,first,81,MUTED,False)
+    mid(x+580,471,'↓',76,c)
+    mid(x+580,622,second,97,c,True,1080)
+finish('decision')

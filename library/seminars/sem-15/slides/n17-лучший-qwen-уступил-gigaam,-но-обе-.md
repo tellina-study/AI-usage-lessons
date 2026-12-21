@@ -5,6 +5,7 @@ duration_min: 5
 assertion: На dev GigaAM лидирует, а full даёт ещё 0,67 п.п. к text-only
 learning_goal: На dev GigaAM лидирует, а full даёт ещё 0,67 п.п. к text-only
 visual:
+  figure: wer-improvement.png
   pattern: all_results
   primary: Авторская схема или таблица на основе зафиксированных результатов.
   backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test
@@ -19,15 +20,7 @@ visual:
 
 ## Visual
 
-| Вариант | WER | К базе Qwen | К предыдущей ветви |
-|---|---:|---:|---:|
-| GigaAM v3 | 2,90% | — | — |
-| Whisper small | 37,72% | — | — |
-| Qwen baseline | 24,93% | — | — |
-| Qwen + LLM, 1 вход | 25,28% | +0,35 п.п. | +0,35 п.п. |
-| Qwen + LLM, 2 входа + gate | 23,27% | −1,66 п.п. | −2,01 п.п. |
-| Qwen text-only | 13,90% | −11,03 п.п. | −9,37 п.п. |
-| Qwen full | 13,23% | −11,70 п.п. | −0,67 п.п. |
+Все значения — dev, 933 реплики и 5 784 слова. Text-only и full — отдельные ответвления от исходной Qwen.
 
 ## Speaker notes
 

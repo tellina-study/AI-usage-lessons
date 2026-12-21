@@ -5,6 +5,7 @@ duration_min: 5
 assertion: Обучение текстовой части снизило WER Qwen до 13,90%
 learning_goal: Обучение текстовой части снизило WER Qwen до 13,90%
 visual:
+  figure: training-loss.png
   pattern: text_tuning_result
   primary: Авторская схема или таблица на основе зафиксированных результатов.
   backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test
@@ -19,12 +20,7 @@ visual:
 
 ## Visual
 
-| Вариант | Ошибок / слов | WER |
-|---|---:|---:|
-| Исходная Qwen | 1 442 / 5 784 | 24,93% |
-| Text-only | 804 / 5 784 | 13,90% |
-
-Аудиокодер заморожен · 599 шагов · пик памяти 6,30 GB
+WER `24,93% → 13,90%`. На `validation/000089.wav` исправлено `афина`, но осталось `солнечный`.
 
 ## Speaker notes
 

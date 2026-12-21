@@ -5,6 +5,7 @@ duration_min: 4
 assertion: На validation GigaAM точнее остальных моделей
 learning_goal: На validation GigaAM точнее остальных моделей
 visual:
+  figure: wer-baseline.png
   pattern: baseline_wer
   primary: Авторская схема или таблица на основе зафиксированных результатов.
   backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test
@@ -19,13 +20,7 @@ visual:
 
 ## Visual
 
-**validation/dev · 933 реплики · 5 784 эталонных слова · test не оценён**
 
-| Модель | Ошибок / слов | WER |
-|---|---:|---:|
-| GigaAM v3 CTC | 168 / 5 784 | 2,90% |
-| Qwen3-ASR-0.6B | 1 442 / 5 784 | 24,93% |
-| Whisper small | 2 182 / 5 784 | 37,72% |
 
 ## Speaker notes
 

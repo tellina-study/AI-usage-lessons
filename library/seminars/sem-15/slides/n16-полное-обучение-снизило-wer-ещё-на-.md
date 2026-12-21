@@ -5,6 +5,7 @@ duration_min: 4
 assertion: Полное обучение снизило WER ещё на 0,67 пункта
 learning_goal: Полное обучение снизило WER ещё на 0,67 пункта
 visual:
+  figure: wer-improvement.png
   pattern: full_finetune_result
   primary: Авторская схема или таблица на основе зафиксированных результатов.
   backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test
@@ -19,12 +20,7 @@ visual:
 
 ## Visual
 
-| Вариант | Ошибок / слов | WER |
-|---|---:|---:|
-| Text-only | 804 / 5 784 | 13,90% |
-| Все веса | 765 / 5 784 | 13,23% |
-
-Дополнительное обучение: 2 002 с · пик памяти 7,68 GB
+Full: `13,23%` WER, `2 002 с`. Аудио `validation/000024.wav`: `хотела → хотелось` добавило ошибку.
 
 ## Speaker notes
 

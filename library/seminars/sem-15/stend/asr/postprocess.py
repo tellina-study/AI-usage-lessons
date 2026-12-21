@@ -86,12 +86,13 @@ def main():
                 text = text.strip() or row["hyp"]
                 original_words = normalize(row["hyp"]).split()
                 candidate_words = normalize(text).split()
-                alternative_words = normalize(support_rows[row["id"]]["hyp"]).split()
+                alternative_words = (normalize(support_rows[row["id"]]["hyp"]).split()
+                                     if args.support else [])
                 differences = [(old, new) for old, new in zip(original_words, candidate_words)
                                if old != new]
                 accepted = (len(candidate_words) == len(original_words)
                             and len(differences) == 1
-                            and differences[0][1] in alternative_words
+                            and (not args.support or differences[0][1] in alternative_words)
                             and edits(original_words, candidate_words) == 1)
                 corrected = text if accepted else row["hyp"]
                 record = {**row, "post_candidate": text, "postprocessed": corrected,

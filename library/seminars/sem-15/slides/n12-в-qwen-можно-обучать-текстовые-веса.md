@@ -5,6 +5,7 @@ duration_min: 4
 assertion: В Qwen можно обучать текстовые веса отдельно от аудиокодера
 learning_goal: В Qwen можно обучать текстовые веса отдельно от аудиокодера
 visual:
+  figure: qwen-text-only.png
   pattern: qwen_architecture
   primary: Авторская схема или таблица на основе зафиксированных результатов.
   backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test
@@ -19,11 +20,7 @@ visual:
 
 ## Visual
 
-| Блок | Роль | Text-only |
-|---|---|---|
-| audio_tower | кодирует звук | заморожен |
-| model | текстовое представление | обучается |
-| lm_head | оценки следующего токена | обучается |
+Text-only: WER `24,93% → 13,90%` · audio_tower заморожен.
 
 ## Speaker notes
 

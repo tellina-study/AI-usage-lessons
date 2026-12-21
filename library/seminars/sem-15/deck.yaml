@@ -63,6 +63,7 @@ slides:
   assertion: Golos Farfield даёт короткие русские запросы в условиях дальней речи
   learning_goal: Golos Farfield даёт короткие русские запросы в условиях дальней речи
   visual:
+    figure: dataset-profile.png
     pattern: dataset_profile
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -73,6 +74,7 @@ slides:
   assertion: Один WAV дал три разных текста
   learning_goal: Один WAV дал три разных текста
   visual:
+    figure: asr-architectures.png
     pattern: model_architectures
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -83,6 +85,7 @@ slides:
   assertion: На validation GigaAM точнее остальных моделей
   learning_goal: На validation GigaAM точнее остальных моделей
   visual:
+    figure: wer-baseline.png
     pattern: baseline_wer
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -103,6 +106,7 @@ slides:
   assertion: WER считает замены, пропуски и вставки по всему набору
   learning_goal: WER считает замены, пропуски и вставки по всему набору
   visual:
+    figure: wer-alignment.png
     pattern: wer_explainer
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -113,6 +117,7 @@ slides:
   assertion: Внешняя LLM может редактировать текст, не меняя распознаватель
   learning_goal: Внешняя LLM может редактировать текст, не меняя распознаватель
   visual:
+    figure: llm-pipelines.png
     pattern: external_llm
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -123,6 +128,7 @@ slides:
   assertion: Одиночная LLM-правка с одной гипотезой немного ухудшила WER
   learning_goal: Одиночная LLM-правка с одной гипотезой немного ухудшила WER
   visual:
+    figure: llm-single-outcomes.png
     pattern: llm_failure
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -133,6 +139,7 @@ slides:
   assertion: Две ASR-гипотезы и фильтр снизили WER на 1,66 пункта
   learning_goal: Две ASR-гипотезы и фильтр снизили WER на 1,66 пункта
   visual:
+    figure: llm-supported-outcomes.png
     pattern: llm_ensemble_result
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -143,6 +150,7 @@ slides:
   assertion: В Qwen можно обучать текстовые веса отдельно от аудиокодера
   learning_goal: В Qwen можно обучать текстовые веса отдельно от аудиокодера
   visual:
+    figure: qwen-text-only.png
     pattern: qwen_architecture
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -163,6 +171,7 @@ slides:
   assertion: Обучение текстовой части снизило WER Qwen до 13,90%
   learning_goal: Обучение текстовой части снизило WER Qwen до 13,90%
   visual:
+    figure: training-loss.png
     pattern: text_tuning_result
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -173,6 +182,7 @@ slides:
   assertion: Полное обучение обновляет аудиокодер и текстовые веса
   learning_goal: Полное обучение обновляет аудиокодер и текстовые веса
   visual:
+    figure: qwen-full.png
     pattern: full_finetune
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -183,6 +193,7 @@ slides:
   assertion: Полное обучение снизило WER ещё на 0,67 пункта
   learning_goal: Полное обучение снизило WER ещё на 0,67 пункта
   visual:
+    figure: wer-improvement.png
     pattern: full_finetune_result
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -193,6 +204,7 @@ slides:
   assertion: На dev GigaAM лидирует, а full даёт ещё 0,67 п.п. к text-only
   learning_goal: На dev GigaAM лидирует, а full даёт ещё 0,67 п.п. к text-only
   visual:
+    figure: wer-improvement.png
     pattern: all_results
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -203,6 +215,7 @@ slides:
   assertion: Диаризация отвечает «когда кто говорил», идентификация — «кто это»
   learning_goal: Диаризация отвечает «когда кто говорил», идентификация — «кто это»
   visual:
+    figure: diarization-timeline.png
     pattern: speaker_tasks
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -213,6 +226,7 @@ slides:
   assertion: Классификатор событий слышит звук, но не обязательно описывает среду
   learning_goal: Классификатор событий слышит звук, но не обязательно описывает среду
   visual:
+    figure: audio-events-timeline.png
     pattern: background_audio
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.
@@ -223,6 +237,7 @@ slides:
   assertion: Модели опьянения оценивают признаки речи, а не диагноз человека
   learning_goal: Модели опьянения оценивают признаки речи, а не диагноз человека
   visual:
+    figure: alc-study-pipeline.png
     pattern: intoxication_research
     primary: Авторская схема или таблица на основе зафиксированных результатов.
     backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test не запускался.

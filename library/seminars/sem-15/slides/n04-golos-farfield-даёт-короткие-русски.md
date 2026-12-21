@@ -5,6 +5,7 @@ duration_min: 3
 assertion: Golos Farfield даёт короткие русские запросы в условиях дальней речи
 learning_goal: Golos Farfield даёт короткие русские запросы в условиях дальней речи
 visual:
+  figure: dataset-profile.png
   pattern: dataset_profile
   primary: Авторская схема или таблица на основе зафиксированных результатов.
   backup: Собрано из общих приёмов tools/seminar-build; валидация фиксирована, test
@@ -19,13 +20,7 @@ Golos Farfield даёт короткие русские запросы в усл
 
 ## Visual
 
-| Раздел | Записи | Длительность |
-|---|---:|---:|
-| train | 9 570 | 10,3 ч |
-| dev | 933 | 1,0 ч |
-| test | 1 916 | 1,4 ч |
 
-**Результаты ниже: dev · 933 реплики · 5 784 слова. Test не запускался.**
 
 ## Speaker notes
 

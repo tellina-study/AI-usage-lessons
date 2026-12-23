@@ -3,15 +3,16 @@
 # Поля слайдов — из фронтматтера самих слайдов; правьте слайд, а не этот файл.
 #
 # Хронометраж по блокам (считан, не переписан):
-#   Первые записи n01–n04    6.00 мин
-#   Устройство моделей n05–n08   11.00 мин
-#   Сравнение моделей n09–n12    9.00 мин
-#   Постобработка LLM n13–n17   13.00 мин
-#   Обучение языковой части n18–n21   13.00 мин
-#   Полное обучение n22–n26   13.00 мин
-#   Выбор модели n27–n27    4.00 мин
-#   Другие задачи n28–n32   12.00 мин
-#   Итог       n33–n34    4.00 мин
+#   Введение   n01–n03    3.00 мин
+#   Первые модели n04–n06    5.50 мин
+#   Устройство моделей n07–n10   10.00 мин
+#   Тест и базовое сравнение n11–n14    8.50 мин
+#   Внешняя LLM n15–n19   13.00 мин
+#   Обучение языковой части n20–n23   13.00 мин
+#   Полное обучение n24–n28   13.00 мин
+#   Итог ASR   n29–n29    4.00 мин
+#   Другие аудиозадачи n30–n34   11.00 мин
+#   Заключение n35–n36    4.00 мин
 #   ИТОГО                  85.00 мин при слоте 90
 
 deck:
@@ -24,7 +25,7 @@ deck:
   cover_hook: null
   central_question: null
   language: ru
-  slide_count: 34
+  slide_count: 36
   axis: null
   slot_min: 90
 slides:
@@ -39,7 +40,29 @@ slides:
     pattern: hero_cover
     primary: Семинар 15 · Распознавание речи, голоса и фоновых звуков
 - id: n02
-  file: slides/n02-opening-waveform.md
+  file: slides/n02-intro-audio-check.md
+  type: assertion_visual
+  duration_min: 1.5
+  assertion: Готовый выпуск проще проверять, если звук и текст можно сопоставить
+  learning_goal: Понять задачу автоматической сверки речи с готовым текстом
+  visual:
+    figure: intro-audio-check.png
+    pattern: assertion_evidence
+    primary: Готовый выпуск проще проверять, если звук и текст можно сопоставить
+    backup: Подкаст курса — контекст занятия; сравнение моделей проведено на размеченных запросах Golos.
+- id: n03
+  file: slides/n03-intro-why-check.md
+  type: assertion_visual
+  duration_min: 1
+  assertion: Сверка оценивает и общий смысл, и точность важных деталей
+  learning_goal: Различать общий смысл запроса и значимые слова в расшифровке
+  visual:
+    figure: intro-why-check.png
+    pattern: assertion_evidence
+    primary: Сверка оценивает и общий смысл, и точность важных деталей
+    backup: Вопросы ведущий задаёт после предъявления исходной записи и вариантов ответа.
+- id: n04
+  file: slides/n04-opening-waveform.md
   type: problem_scenario
   duration_min: 1.5
   assertion: Запомните первые два слова и последнее слово запроса.
@@ -48,8 +71,8 @@ slides:
     figure: opening-waveform.png
     pattern: problem_scenario
     primary: Запомните первые два слова и последнее слово запроса.
-- id: n03
-  file: slides/n03-sample-transcripts-000089.md
+- id: n05
+  file: slides/n05-sample-transcripts-000089.md
   type: assertion_visual
   duration_min: 2
   assertion: Вариант В сохранил тему вопроса, но потерял дату.
@@ -58,8 +81,8 @@ slides:
     figure: sample-transcripts-000089.png
     pattern: sample_transcripts_000089
     primary: Вариант В сохранил тему вопроса, но потерял дату.
-- id: n04
-  file: slides/n04-benin.md
+- id: n06
+  file: slides/n06-benin.md
   type: assertion_visual
   duration_min: 2
   assertion: В запросе «джой в стране бенин какая валюта» две системы из трёх сохранили название страны.
@@ -68,28 +91,28 @@ slides:
     figure: benin.png
     pattern: benin
     primary: В запросе «джой в стране бенин какая валюта» две системы из трёх сохранили название страны.
-- id: n05
-  file: slides/n05-asr-theory.md
+- id: n07
+  file: slides/n07-asr-theory.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: 16 000 отсчётов в секунду. Внизу ярче показаны более сильные частотные составляющие.
   learning_goal: Что получает распознаватель?
   visual:
     figure: asr-theory.png
     pattern: asr_theory
     primary: 16 000 отсчётов в секунду. Внизу ярче показаны более сильные частотные составляющие.
-- id: n06
-  file: slides/n06-ctc.md
+- id: n08
+  file: slides/n08-ctc.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: GigaAM v3 CTC · Повторы соседних меток объединяются, пустые метки исчезают.
   learning_goal: GigaAM собирает текст из меток по времени
   visual:
     figure: ctc.png
     pattern: ctc
     primary: GigaAM v3 CTC · Повторы соседних меток объединяются, пустые метки исчезают.
-- id: n07
-  file: slides/n07-whisper.md
+- id: n09
+  file: slides/n09-whisper.md
   type: assertion_visual
   duration_min: 2.5
   assertion: Whisper small · В опыте задан русский язык. На схеме для простоты показаны целые слова.
@@ -98,8 +121,8 @@ slides:
     figure: whisper.png
     pattern: whisper
     primary: Whisper small · В опыте задан русский язык. На схеме для простоты показаны целые слова.
-- id: n08
-  file: slides/n08-qwen-base.md
+- id: n10
+  file: slides/n10-qwen-base.md
   type: assertion_visual
   duration_min: 2.5
   assertion: Аудиокодер извлекает признаки звука. Языковая часть строит по ним текст.
@@ -108,8 +131,8 @@ slides:
     figure: qwen-base.png
     pattern: qwen_base
     primary: Аудиокодер извлекает признаки звука. Языковая часть строит по ним текст.
-- id: n09
-  file: slides/n09-sber.md
+- id: n11
+  file: slides/n11-sber.md
   type: assertion_visual
   duration_min: 2
   assertion: Сколько слов надо заменить, убрать или добавить, чтобы одна строка превратилась в другую?
@@ -118,8 +141,8 @@ slides:
     figure: sber.png
     pattern: sber
     primary: Сколько слов надо заменить, убрать или добавить, чтобы одна строка превратилась в другую?
-- id: n10
-  file: slides/n10-wer-alignment.md
+- id: n12
+  file: slides/n12-wer-alignment.md
   type: assertion_visual
   duration_min: 2
   assertion: WER = (замены + пропуски + вставки) / число слов в эталоне.
@@ -128,18 +151,18 @@ slides:
     figure: wer-alignment.png
     pattern: wer_alignment
     primary: WER = (замены + пропуски + вставки) / число слов в эталоне.
-- id: n11
-  file: slides/n11-dataset-profile.md
+- id: n13
+  file: slides/n13-dataset-profile.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: На каждую запись приходится одна расшифровка от модели. Всего в эталонах 5 784 слова.
   learning_goal: Что именно проверяем на 933 записях?
   visual:
     figure: dataset-profile.png
     pattern: dataset_profile
     primary: На каждую запись приходится одна расшифровка от модели. Всего в эталонах 5 784 слова.
-- id: n12
-  file: slides/n12-wer-baseline.md
+- id: n14
+  file: slides/n14-wer-baseline.md
   type: assertion_visual
   duration_min: 2
   assertion: Если нам нужна именно Qwen, какую часть её ошибок можно исправить?
@@ -148,8 +171,8 @@ slides:
     figure: wer-baseline.png
     pattern: wer_baseline
     primary: Если нам нужна именно Qwen, какую часть её ошибок можно исправить?
-- id: n13
-  file: slides/n13-llm-input.md
+- id: n15
+  file: slides/n15-llm-input.md
   type: assertion_visual
   duration_min: 2
   assertion: У редактора есть текст Qwen. Запись и эталон ему недоступны.
@@ -158,8 +181,8 @@ slides:
     figure: llm-input.png
     pattern: llm_input
     primary: У редактора есть текст Qwen. Запись и эталон ему недоступны.
-- id: n14
-  file: slides/n14-llm-edits.md
+- id: n16
+  file: slides/n16-llm-edits.md
   type: assertion_visual
   duration_min: 3
   assertion: Обе замены прошли одно и то же правило приёма.
@@ -168,8 +191,8 @@ slides:
     figure: llm-edits.png
     pattern: llm_edits
     primary: Обе замены прошли одно и то же правило приёма.
-- id: n15
-  file: slides/n15-llm-single-outcomes.md
+- id: n17
+  file: slides/n17-llm-single-outcomes.md
   type: assertion_visual
   duration_min: 2
   assertion: После редактора стало на 20 словесных ошибок больше.
@@ -178,8 +201,8 @@ slides:
     figure: llm-single-outcomes.png
     pattern: llm_single_outcomes
     primary: После редактора стало на 20 словесных ошибок больше.
-- id: n16
-  file: slides/n16-llm-pipelines.md
+- id: n18
+  file: slides/n18-llm-pipelines.md
   type: assertion_visual
   duration_min: 3
   assertion: Теперь новое слово должно встретиться в расшифровке GigaAM.
@@ -188,8 +211,8 @@ slides:
     figure: llm-pipelines.png
     pattern: llm_pipelines
     primary: Теперь новое слово должно встретиться в расшифровке GigaAM.
-- id: n17
-  file: slides/n17-llm-supported-outcomes.md
+- id: n19
+  file: slides/n19-llm-supported-outcomes.md
   type: assertion_visual
   duration_min: 3
   assertion: WER исходной Qwen снизился с 24,93% до 23,27%. У самой GigaAM он составляет 2,90%.
@@ -198,8 +221,8 @@ slides:
     figure: llm-supported-outcomes.png
     pattern: llm_supported_outcomes
     primary: WER исходной Qwen снизился с 24,93% до 23,27%. У самой GigaAM он составляет 2,90%.
-- id: n18
-  file: slides/n18-qwen-text-only.md
+- id: n20
+  file: slides/n20-qwen-text-only.md
   type: assertion_visual
   duration_min: 3
   assertion: Аудиокодер сохраняет веса и продолжает обрабатывать каждую запись.
@@ -208,8 +231,8 @@ slides:
     figure: qwen-text-only.png
     pattern: qwen_text_only
     primary: Аудиокодер сохраняет веса и продолжает обрабатывать каждую запись.
-- id: n19
-  file: slides/n19-learning.md
+- id: n21
+  file: slides/n21-learning.md
   type: assertion_visual
   duration_min: 3
   assertion: При обучении эталон задаёт верное продолжение. При распознавании этого текста у модели нет.
@@ -218,8 +241,8 @@ slides:
     figure: learning.png
     pattern: learning
     primary: При обучении эталон задаёт верное продолжение. При распознавании этого текста у модели нет.
-- id: n20
-  file: slides/n20-training-branches.md
+- id: n22
+  file: slides/n22-training-branches.md
   type: assertion_visual
   duration_min: 3
   assertion: В обеих ветвях одинаковы стартовые веса, примеры и число обновлений.
@@ -228,8 +251,8 @@ slides:
     figure: training-branches.png
     pattern: training_branches
     primary: В обеих ветвях одинаковы стартовые веса, примеры и число обновлений.
-- id: n21
-  file: slides/n21-text-result.md
+- id: n23
+  file: slides/n23-text-result.md
   type: assertion_visual
   duration_min: 4
   assertion: Ошибок стало 804 вместо 1 442. WER снизился с 24,93% до 13,90%.
@@ -238,8 +261,8 @@ slides:
     figure: text-result.png
     pattern: text_result
     primary: Ошибок стало 804 вместо 1 442. WER снизился с 24,93% до 13,90%.
-- id: n22
-  file: slides/n22-qwen-full.md
+- id: n24
+  file: slides/n24-qwen-full.md
   type: assertion_visual
   duration_min: 2
   assertion: Начинаем с той же исходной Qwen. Меняется состав обучаемых параметров.
@@ -248,8 +271,8 @@ slides:
     figure: qwen-full.png
     pattern: qwen_full
     primary: Начинаем с той же исходной Qwen. Меняется состав обучаемых параметров.
-- id: n23
-  file: slides/n23-full-result.md
+- id: n25
+  file: slides/n25-full-result.md
   type: assertion_visual
   duration_min: 3
   assertion: После полного обучения осталось 765 ошибок на 5 784 слова. WER составил 13,23%.
@@ -258,8 +281,8 @@ slides:
     figure: full-result.png
     pattern: full_result
     primary: После полного обучения осталось 765 ошибок на 5 784 слова. WER составил 13,23%.
-- id: n24
-  file: slides/n24-missing-zero.md
+- id: n26
+  file: slides/n26-missing-zero.md
   type: assertion_visual
   duration_min: 3
   assertion: Сравните последние слова с тем, как вы записали бы этот номер цифрами.
@@ -268,8 +291,8 @@ slides:
     figure: missing-zero.png
     pattern: missing_zero
     primary: Сравните последние слова с тем, как вы записали бы этот номер цифрами.
-- id: n25
-  file: slides/n25-error-cost.md
+- id: n27
+  file: slides/n27-error-cost.md
   type: assertion_visual
   duration_min: 2
   assertion: Слева эталон, справа ответ модели. В обоих случаях нужны две операции над словами.
@@ -278,8 +301,8 @@ slides:
     figure: error-cost.png
     pattern: error_cost
     primary: Слева эталон, справа ответ модели. В обоих случаях нужны две операции над словами.
-- id: n26
-  file: slides/n26-full-outcomes.md
+- id: n28
+  file: slides/n28-full-outcomes.md
   type: assertion_visual
   duration_min: 3
   assertion: Для каждого запроса сравнили число ошибок до и после смены варианта обучения.
@@ -288,8 +311,8 @@ slides:
     figure: full-outcomes.png
     pattern: full_outcomes
     primary: Для каждого запроса сравнили число ошибок до и после смены варианта обучения.
-- id: n27
-  file: slides/n27-wer-improvement.md
+- id: n29
+  file: slides/n29-wer-improvement.md
   type: assertion_visual
   duration_min: 4
   assertion: Все варианты оценены на выборке разработки. Время и память указаны для обучения.
@@ -298,8 +321,8 @@ slides:
     figure: wer-improvement.png
     pattern: wer_improvement
     primary: Все варианты оценены на выборке разработки. Время и память указаны для обучения.
-- id: n28
-  file: slides/n28-beyond-text.md
+- id: n30
+  file: slides/n30-beyond-text.md
   type: assertion_visual
   duration_min: 2
   assertion: Какие события можно привязать ко времени, если снова включить звук?
@@ -308,8 +331,8 @@ slides:
     figure: beyond-text.png
     pattern: beyond_text
     primary: Какие события можно привязать ко времени, если снова включить звук?
-- id: n29
-  file: slides/n29-diarization-timeline.md
+- id: n31
+  file: slides/n31-diarization-timeline.md
   type: assertion_visual
   duration_min: 2
   assertion: Диаризация группирует интервалы речи по голосам. У меток А и Б пока нет имён.
@@ -318,8 +341,8 @@ slides:
     figure: diarization-timeline.png
     pattern: diarization_timeline
     primary: Диаризация группирует интервалы речи по голосам. У меток А и Б пока нет имён.
-- id: n30
-  file: slides/n30-voice-search.md
+- id: n32
+  file: slides/n32-voice-search.md
   type: assertion_visual
   duration_min: 3
   assertion: Проверка 1:1 сравнивает с одним образцом. При поиске 1:N система выбирает среди нескольких.
@@ -328,28 +351,28 @@ slides:
     figure: voice-search.png
     pattern: voice_search
     primary: Проверка 1:1 сравнивает с одним образцом. При поиске 1:N система выбирает среди нескольких.
-- id: n31
-  file: slides/n31-audio-events-timeline.md
+- id: n33
+  file: slides/n33-audio-events-timeline.md
   type: assertion_visual
-  duration_min: 2.5
+  duration_min: 2
   assertion: Схема монтажа С14 и окон YAMNet. Для этих дорожек оценки модели не вычислялись.
   learning_goal: Можно ли услышать музыку под речью?
   visual:
     figure: audio-events-timeline.png
     pattern: audio_events_timeline
     primary: Схема монтажа С14 и окон YAMNet. Для этих дорожек оценки модели не вычислялись.
-- id: n32
-  file: slides/n32-alc-study-pipeline.md
+- id: n34
+  file: slides/n34-alc-study-pipeline.md
   type: assertion_visual
-  duration_min: 2.5
+  duration_min: 2
   assertion: Для ложной тревоги запись из нижнего класса должна ошибочно попасть в верхний.
   learning_goal: Какая из двух цифр показывает частоту ложных тревог?
   visual:
     figure: alc-study-pipeline.png
     pattern: alc_study_pipeline
     primary: Для ложной тревоги запись из нижнего класса должна ошибочно попасть в верхний.
-- id: n33
-  file: slides/n33-afina-return.md
+- id: n35
+  file: slides/n35-afina-return.md
   type: assertion_visual
   duration_min: 2
   assertion: Строгое снижение числа ошибок в четырёх вариантах без одиночного редактора встретилось у
@@ -360,8 +383,8 @@ slides:
     pattern: afina_return
     primary: Строгое снижение числа ошибок в четырёх вариантах без одиночного редактора встретилось у
       4 из 933 записей.
-- id: n34
-  file: slides/n34-decision.md
+- id: n36
+  file: slides/n36-decision.md
   type: summary
   duration_min: 2
   assertion: Сравнивайте на общих записях. Отдельно проверяйте слова и числа, от которых зависит действие.

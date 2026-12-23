@@ -6,6 +6,7 @@ in research/asr-dev-baseline-2026-12-20.md. No model is run by this script.
 """
 from functools import lru_cache
 from pathlib import Path
+import math
 import wave
 
 import numpy as np
@@ -385,3 +386,33 @@ for i,(label,first,second,c,bg) in enumerate([
     mid(x+580,471,'↓',76,c)
     mid(x+580,622,second,97,c,True,1080)
 finish('decision')
+
+# Small aliases for the two added introductory diagrams.
+NAVY=INK
+LINE='#C9D7E0'
+def C(): return Image.new('RGB', (W, H), WHITE)
+def t(d, x, y, text, size=32, color=INK, bold=True, anchor='la'): d.text((x,y),text,font=font(size,bold),fill=color,anchor=anchor)
+def box(d, xy, fill=PALE, edge=BLUE, radius=24, width=4): d.rounded_rectangle(xy, radius=radius, fill=fill, outline=edge, width=width)
+def ar(d, a, b, color=BLUE, width=8):
+    d.line((a, b), fill=color, width=width)
+    angle=math.atan2(b[1]-a[1],b[0]-a[0]); n=25
+    d.polygon([b,(b[0]-n*math.cos(angle-.55),b[1]-n*math.sin(angle-.55)),(b[0]-n*math.cos(angle+.55),b[1]-n*math.sin(angle+.55))],fill=color)
+def save(im, name): im.save(OUT/name)
+
+# New introduction: a real podcast segment motivates machine-assisted checking.
+im=C();d=ImageDraw.Draw(im);t(d,55,42,'Проверка готового выпуска должна находить расхождения',40,NAVY,True)
+box(d,(75,145,680,620),'#F3F7FA',LINE);t(d,375,225,'ГОТОВЫЙ ВЫПУСК',30,NAVY,True,'mm');t(d,375,330,'Текст',36,BLUE,True,'mm');t(d,375,410,'Синтетические голоса',27,INK,False,'mm');t(d,375,475,'Монтаж и музыка',27,INK,False,'mm')
+ar(d,(710,385),(870,385),GOLD,9)
+box(d,(900,145,1550,620),PALE,BLUE);t(d,1225,225,'ПРОВЕРКА',30,NAVY,True,'mm');t(d,1225,335,'Звук → распознавание',34,INK,True,'mm');t(d,1225,425,'Текст ↔ эталон',36,BLUE,True,'mm');t(d,1225,500,'Пропуски · замены · авторство',26,MUTED,False,'mm')
+box(d,(1685,250,2310,525),'#FFF6E5',GOLD);t(d,1997,320,'ВОПРОС',27,GOLD,True,'mm');t(d,1997,395,'Что именно можно',30,NAVY,True,'mm');t(d,1997,452,'доверить автоматике?',30,NAVY,True,'mm')
+t(d,65,710,'Подкаст — контекст занятия. Сравнение распознавателей дальше — на размеченных запросах Golos.',26,MUTED)
+save(im,'intro-audio-check.png')
+
+# New framing slide makes the two error costs explicit before any audience prompt.
+im=C();d=ImageDraw.Draw(im);t(d,55,42,'Для проверки важны и смысл, и точные слова',40,NAVY,True)
+for i,(head,body,sub,col) in enumerate([
+ ('СМЫСЛ','«Погода завтра»','тема запроса сохранилась',BLUE),
+ ('ДЕТАЛИ','дата · имя · номер','одна потеря меняет действие',GOLD)]):
+ x=85+i*1160;box(d,(x,180,x+1050,605),PALE if i==0 else '#FFF6E5',col,30,5);t(d,x+55,245,head,30,col,True);t(d,x+55,355,body,43,NAVY,True);t(d,x+55,465,sub,30,MUTED)
+t(d,90,710,'Сначала слушаем и сравниваем готовые модели. Потом спрашиваем, что может исправить каждый следующий шаг.',28,INK,True)
+save(im,'intro-why-check.png')

@@ -1,0 +1,219 @@
+lecture: 16
+title: Почему одни применения ИИ работают, а другие нет
+subtitle: Итоги семестра через оси кейсов, знаменатели и время
+duration_min: 90
+source: library/lectures/lec-16/chapter.md
+plan: library/lectures/lec-16/plan-final-90min.md
+keystone_axis: Задача → результат модели → действие → наблюдаемый эффект; оси меняют
+  смысл успешности и видимость ошибки
+slides:
+- id: s01
+  file: slides/s01-итоговая-лекция--почему-одни-применения-ии-раб.md
+  type: cover
+  duration_min: 2
+  assertion: 'Итоговая лекция: почему одни применения ИИ работают, а другие нет'
+  learning_goal: curiosity · cnet
+  section: 0
+- id: s02
+  file: slides/s02-марсоход-выбирает-камень-сам--а-статья-ошибает.md
+  type: case
+  duration_min: 3
+  assertion: Марсоход выбирает камень сам, а статья ошибается в процентах
+  learning_goal: две начальные истории
+  section: 0
+- id: s03
+  file: slides/s03-успех-начинается-с-вопроса--что-именно-должна.md
+  type: comparison
+  duration_min: 2
+  assertion: 'Успех начинается с вопроса: что именно должна сделать система?'
+  learning_goal: 4 звена
+  section: 0
+- id: s04
+  file: slides/s04-один-ярлык--ии--скрывает-пять-разных-классов-з.md
+  type: comparison
+  duration_min: 3
+  assertion: Один ярлык «ИИ» скрывает пять разных классов задач
+  learning_goal: база Л1
+  section: 0
+- id: s05
+  file: slides/s05-ответ-модели-ещё-не-равен-результату-системы.md
+  type: case
+  duration_min: 2
+  assertion: Ответ модели ещё не равен результату системы
+  learning_goal: границы измерения
+  section: 1
+- id: s06
+  file: slides/s06-в-реестре-1005-записей--но-это-не-1005-независ.md
+  type: norm
+  duration_min: 1
+  assertion: В реестре 1005 записей, но это не 1005 независимых внедрений
+  learning_goal: охват и ограничение
+  section: 1
+- id: s07
+  file: slides/s07-377-1005-и-377-733-отвечают-на-разные-вопросы.md
+  type: comparison
+  duration_min: 1
+  assertion: 377/1005 и 377/733 отвечают на разные вопросы
+  learning_goal: знаменатели
+  section: 1
+- id: s08
+  file: slides/s08-исключение-неопределённых-кейсов-меняет-картин.md
+  type: summary
+  duration_min: 1
+  assertion: Исключение неопределённых кейсов меняет картину без изменения систем
+  learning_goal: разные исходы
+  section: 1
+- id: s09
+  file: slides/s09-сложность-задачи-не-образует-простой-лестницы.md
+  type: norm
+  duration_min: 2
+  assertion: Неопределённость не образует простой лестницы успеха
+  learning_goal: verified; n показывать
+  section: 2
+- id: s10
+  file: slides/s10-высокий-результат-возможен--когда-сложность-хо.md
+  type: comparison
+  duration_min: 2
+  assertion: Высокий результат возможен, когда сложность хорошо ограничена
+  learning_goal: кейс и контраст
+  section: 2
+- id: s11
+  file: slides/s11-неопределённость-меняет-то--что-считается-хоро.md
+  type: comparison
+  duration_min: 3
+  assertion: Неопределённость меняет то, что считается хорошей проверкой
+  learning_goal: свидетельство
+  section: 2
+- id: s12
+  file: slides/s12-профиль-aegis-делает--подходящую-цель--измерим.md
+  type: case
+  duration_min: 4
+  assertion: Профиль AEGIS делает «подходящую цель» измеримой
+  learning_goal: не равняется открытию
+  section: 2
+- id: s13
+  file: slides/s13-один-верный-расчёт-cnet-не-подтверждает-качест.md
+  type: case
+  duration_min: 3
+  assertion: Один верный расчёт CNET не подтверждает качество всей программы
+  learning_goal: локальная проверка
+  section: 3
+- id: s14
+  file: slides/s14-человек-в-контуре--имеет-значение-только-в-точ.md
+  type: comparison
+  duration_min: 4
+  assertion: «Человек в контуре» имеет значение только в точке решения
+  learning_goal: verified subset; ассоциация
+  section: 3
+- id: s15
+  file: slides/s15-контроль-до-действия-отличается-от-проверки-по.md
+  type: comparison
+  duration_min: 3
+  assertion: Контроль до действия отличается от проверки после него
+  learning_goal: HITL
+  section: 3
+- id: s16
+  file: slides/s16-даже-нормальные-снимки-могут-скрывать-пропуски.md
+  type: case
+  duration_min: 7
+  assertion: Даже нормальные снимки могут скрывать пропуски
+  learning_goal: клинический пример
+  section: 3
+- id: s17
+  file: slides/s17-время-до-обратной-связи-связано-с-тем--какой-э.md
+  type: comparison
+  duration_min: 2
+  assertion: Время до обратной связи связано с тем, какой эффект мы вообще видим
+  learning_goal: разные цели
+  section: 4
+- id: s18
+  file: slides/s18-поздний-результат-заметно-меняет-агрегированну.md
+  type: norm
+  duration_min: 3
+  assertion: Поздний результат заметно меняет агрегированную долю успеха
+  learning_goal: B; verified; не монотонный тренд
+  section: 4
+- id: s19
+  file: slides/s19-точность-прогноза-расходов-не-равна-точности-п.md
+  type: case
+  duration_min: 10
+  assertion: Точность прогноза расходов не равна точности потребности в помощи
+  learning_goal: proxy bias
+  section: 4
+- id: s20
+  file: slides/s20-радиус-последствий-в-выборке-связан-с-более-ни.md
+  type: norm
+  duration_min: 4
+  assertion: Радиус последствий в выборке связан с более низкой долей успехов
+  learning_goal: не причинный эффект
+  section: 4
+- id: s21
+  file: slides/s21-одинаковый-рубеж-контроля-встречается-в-истори.md
+  type: comparison
+  duration_min: 3
+  assertion: Одинаковый рубеж контроля встречается в историях с разными исходами
+  learning_goal: original illustrative cases
+  section: 5
+- id: s22
+  file: slides/s22-успешная-автономность-зависит-от-границ-задачи.md
+  type: comparison
+  duration_min: 3
+  assertion: Успешная автономность зависит от границ задачи и среды
+  learning_goal: гипотеза о взаимодействии осей
+  section: 5
+- id: s23
+  file: slides/s23-отдельный-инцидент-показывает-механизм-риска.md
+  type: case
+  duration_min: 4
+  assertion: Отдельный инцидент показывает механизм риска, но не его частоту
+  learning_goal: развести эпизод и исход
+  section: 5
+- id: s24
+  file: slides/s24-доли-по-годам-не-дают-чистой-линии-прогресса.md
+  type: norm
+  duration_min: 2
+  assertion: Доли по годам не дают чистой линии прогресса
+  learning_goal: verified; 2026 неполный; состав меняется
+  section: 5
+- id: s25
+  file: slides/s25-прогресс-имеет-несколько-несводимых-мер.md
+  type: comparison
+  duration_min: 2
+  assertion: Прогресс имеет несколько несводимых мер
+  learning_goal: разные величины
+  section: 6
+- id: s26
+  file: slides/s26-новая-волна-данных-меняет-и-систему--и-способ.md
+  type: comparison
+  duration_min: 2
+  assertion: Новая волна данных меняет и систему, и способ измерения
+  learning_goal: не общий рейтинг
+  section: 6
+- id: s27
+  file: slides/s27-новые-кейсы-после-среза-полезны--но-не-входят.md
+  type: norm
+  duration_min: 4
+  assertion: Новые кейсы после среза полезны, но не входят в старый знаменатель
+  learning_goal: delta к 1005
+  section: 6
+- id: s28
+  file: slides/s28-общая-схема-связывает-оси-с-решением-о-доверии.md
+  type: map
+  duration_min: 3
+  assertion: Общая схема связывает оси с решением о доверии
+  learning_goal: сборка модели
+  section: 6
+- id: s29
+  file: slides/s29-оси-не-предсказывают-успех-поодиночке--они-пом.md
+  type: summary
+  duration_min: 3
+  assertion: Оси не предсказывают успех поодиночке; они помогают найти слабое звено
+  learning_goal: три вывода
+  section: 7
+- id: s30
+  file: slides/s30-успех---это-совпадение-задачи--меры-и-последст.md
+  type: cover
+  duration_min: 2
+  assertion: Судите по конечному эффекту
+  learning_goal: вернуться к началу
+  section: 7

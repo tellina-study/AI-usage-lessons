@@ -13,13 +13,19 @@ blocks:
   value: Подпись к числу
 - label: Cruise
   value: Манёвр после удара
-case_lens:
-- label: AEGIS · сложность и среда
-  text: Узкий выбор по профилю можно проверить даже на незнакомой местности.
-- label: CNET · проверка исхода
-  text: Формула проверяет число. Подпись проверяют отдельно.
-- label: Cruise · последствия ошибки
-  text: Тяжёлый ущерб требует отдельной проверки безопасной остановки.
+case_axes:
+- axis: task
+  marks:
+  - at: 0
+  case: AEGIS
+- axis: feedback
+  marks:
+  - at: 0
+  case: CNET
+- axis: impact
+  marks:
+  - at: 2
+  case: Cruise
 ---
 
 ## Видимый текст слайда

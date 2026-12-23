@@ -6,14 +6,12 @@ source: Jumper и соавт. · AlphaFold2 · https://www.nature.com/articles/s
 media: assets/images/alphafold.png
 media_2: assets/images/bracket.jpg
 media_w: 5.75
-case_lens:
-- label: Где на оси
-  text: 'AlphaFold2: прогноз сверяют с экспериментом. Кронштейн сверяют с требованиями.'
-- label: Как это влияет
-  text: В первом случае проверяют совпадение с измерением. Во втором — выполнение
-    ограничений.
-- label: Сложность задачи и среда
-  text: Структура белка заранее неизвестна. Ограничения для кронштейна заданы.
+case_axes:
+- axis: evidence
+  marks:
+  - at: 1
+case_effect: Для белка нужна экспериментальная структура. Для кронштейна — проверка
+  ограничений.
 ---
 
 ## Видимый текст слайда

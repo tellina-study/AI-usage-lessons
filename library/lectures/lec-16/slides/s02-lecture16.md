@@ -4,11 +4,13 @@ title: Что считать успехом, когда марсоход выб�
 media: assets/images/aegis-curiosity-target.jpg
 source: NASA/JPL · https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/
 id: s02
-case_lens:
-- label: Где на оси
-  text: 'Критерий известен заранее: камера должна снять камень заданного типа.'
-- label: Как это влияет
-  text: Попадание в цель измеримо уже по снимку. Научную пользу оценивают позже.
+case_axes:
+- axis: feedback
+  marks:
+  - at: 0
+    name: Выбор цели
+case_effect: Подходящую цель видно уже по снимку. Для вывода о научной пользе нужны
+  отдельные наблюдения.
 ---
 
 ## Видимый текст слайда

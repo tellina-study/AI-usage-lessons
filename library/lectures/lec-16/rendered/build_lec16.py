@@ -184,16 +184,57 @@ def columns(frame, items, x0, y, w, *, step=False, arrows=False):
             text(frame, x, y + .72, cw, 1.20, item["value"], 30, bold=True)
 
 
-def case_lens(frame, entries):
-    """Место примера на оси, его эффект и существенная связь с другой осью."""
+CASE_AXES = {
+    "task": ("Сложность задачи", ("Узкая", "Составная", "Сложная")),
+    "environment": ("Среда", ("Задана", "Изменчива", "Открыта")),
+    "human": ("Участие человека", ("Задаёт цель", "Решает", "Проверяет")),
+    "feedback": ("Срок обратной связи", ("Сразу", "Дни", "Месяцы", "Сезон и дольше")),
+    "evidence": ("Связь показателя с целью", ("Косвенная", "Прямая")),
+    "impact": ("Последствия ошибки", ("Локальные", "Серьёзные", "Тяжёлые")),
+    "reversibility": ("Обратимость действия", ("Можно отменить", "Трудно отменить", "Необратимо")),
+}
+
+
+def case_scale(frame, row, x, width):
+    """Равные интервалы разделяют качественные категории, а не задают баллы."""
+    axis, ticks = CASE_AXES[row["axis"]]
+    title = f'{row["case"]} · {axis}' if row.get("case") else axis
+    text(frame, x + .13, 5.66, width - .26, .29, title, 15, color=MID, bold=True)
+    label_w = (width - .20) / len(ticks)
+    centers = [x + .10 + (i + .5) * label_w for i in range(len(ticks))]
+    y = 6.19
+    prims.line(frame, centers[0], y, centers[-1], y, COLORS[2], 1.3)
+    marks = {entry["at"]: entry.get("name", "") for entry in row["marks"]}
+    for i, label in enumerate(ticks):
+        cx = centers[i]
+        active = i in marks
+        radius = .080 if active else .038
+        dot = frame.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - radius),
+                                     Inches(y - radius), Inches(2 * radius), Inches(2 * radius))
+        dot.fill.solid()
+        dot.fill.fore_color.rgb = GOLD if active else COLORS[2]
+        dot.line.color.rgb = DEEP if active else COLORS[2]
+        if marks.get(i):
+            text(frame, cx - label_w / 2, 5.91, label_w, .28, marks[i], 15,
+                 bold=True, align=PP_ALIGN.CENTER)
+        text(frame, cx - label_w / 2, 6.32, label_w, .43, label, 15,
+             color=DEEP if active else MID, bold=active, align=PP_ALIGN.CENTER)
+
+
+def case_panel(frame, axes, effect):
     gap = .22
-    width = (WIDTH - gap * (len(entries) - 1)) / len(entries)
-    for i, row in enumerate(entries):
+    count = len(axes) + bool(effect)
+    width = (WIDTH - gap * (count - 1)) / count
+    for i, row in enumerate(axes):
         x = MARGIN + i * (width + gap)
         prims.rect(frame, x, 5.57, width, 1.24, SURFACE)
-        text(frame, x + .13, 5.67, width - .26, .27, row["label"], 15,
+        case_scale(frame, row, x, width)
+    if effect:
+        x = MARGIN + len(axes) * (width + gap)
+        prims.rect(frame, x, 5.57, width, 1.24, SURFACE)
+        text(frame, x + .13, 5.66, width - .26, .29, "Как это влияет", 15,
              color=MID, bold=True)
-        text(frame, x + .13, 6.00, width - .26, .72, row["text"], 15)
+        text(frame, x + .13, 5.99, width - .26, .73, effect, 15)
 
 
 def evidence(deck, slide):
@@ -201,15 +242,15 @@ def evidence(deck, slide):
     heading(frame, slide)
     photo = media.media_path(slide.meta, LECTURE, slide.sid)
     second = slide.meta.get("media_2")
-    lens = slide.meta.get("case_lens", [])
+    axes = slide.meta.get("case_axes", [])
     w = 5.55 if photo else WIDTH
     if photo and second:
-        picture(frame, photo, 9.56, 2.72 if lens else 2.93, 5.75, 1.75 if lens else 2.30)
-        picture(frame, LECTURE / second, 9.56, 4.54 if lens else 5.27, 5.75, 1.75 if lens else 2.30)
+        picture(frame, photo, 9.56, 2.72 if axes else 2.93, 5.75, 1.75 if axes else 2.30)
+        picture(frame, LECTURE / second, 9.56, 4.54 if axes else 5.27, 5.75, 1.75 if axes else 2.30)
     elif photo:
-        picture(frame, photo, 9.56, 3.55 if lens else 4.02, 5.75, 3.43 if lens else 4.16)
+        picture(frame, photo, 9.56, 3.55 if axes else 4.02, 5.75, 3.43 if axes else 4.16)
         caption = slide.meta.get("image_label", "")
-        text(frame, 6.68, 5.23 if lens else 6.22, 5.75, .32, caption, 15,
+        text(frame, 6.68, 5.23 if axes else 6.22, 5.75, .32, caption, 15,
              color=MID, align=PP_ALIGN.CENTER)
 
     strip = slide.meta.get("strip_media", [])
@@ -233,7 +274,7 @@ def evidence(deck, slide):
             columns(frame, steps, MARGIN, y, w, step=True, arrows=scheme.get("arrows", True))
     body = body_text(slide)
     if body:
-        if lens:
+        if axes:
             y = 4.55 if blocks or steps else 2.15
             if photo and steps and len(steps) >= 4:
                 y = 5.05
@@ -241,8 +282,8 @@ def evidence(deck, slide):
         else:
             y = 5.52 if photo or (blocks and steps) else 4.64 if (blocks or steps) else 2.1
             text(frame, MARGIN, y, w, 6.85 - y, body, 19, color=MID)
-    if lens:
-        case_lens(frame, lens)
+    if axes:
+        case_panel(frame, axes, slide.meta.get("case_effect"))
     footer(frame, slide)
     return frame
 

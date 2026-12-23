@@ -1,33 +1,22 @@
 ---
-id: s46
 type: case
-title: У разработчиков в опыте METR время выросло
-source: METR · https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf
-media: assets/images/metr.png
-media_w: 5.75
+title: В группе с большим радиусом есть успешные отдельные эпизоды
+media: assets/images/kodiak-atlas.jpg
+source: Kodiak / Atlas · https://kodiak.ai/news/kodiak-delivers-customer-owned-autonomous-robotrucks-to-atlas
 blocks:
-- label: Ожидание
-  value: −24% времени
-- label: Измерено
-  value: +19% времени
+- label: Доставки
+  value: '100'
+- label: Машины
+  value: '2'
+id: s46
 ---
 
 ## Видимый текст слайда
 
-# У разработчиков в опыте METR время выросло
+# В группе с большим радиусом есть успешные отдельные эпизоды
 
-16 опытных разработчиков · 246 задач в знакомых репозиториях
+Atlas сообщила о 100 доставках на двух беспилотных грузовиках Kodiak. Оценивать здесь можно выполнение конкретных доставок.
 
 ## Заметки лектора
 
-**Лектор**
-
-дать по одному выводу на график и не делать общий индекс: ожидание ≠ измерение; adoption ≠ effect; benchmark shift ≠ чистое улучшение от года к году. METR update не следует читать как замещение результата: новая оценка трудна из-за self-selection, репозиториев и учёта параллельной работы.
-
-**Источник / знаменатель**
-
-METR PDF `https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf`, update `https://metr.org/blog/2026-02-24-uplift-update/`; Tata PDF p.6 link in `replan-source-pack.md` пункт 10; IMO 2025 DeepMind blog above plus 2024 primary DeepMind report to verify. Источники измеряют разные единицы — общего знаменателя нет.
-
-**Переход**
-
-«Теперь вернёмся к трём сценам и увидим, где каждая обрывает цепочку».
+По заявлению поставщика и заказчика, две машины выполнили 100 доставок в Пермском бассейне. Это положительный эпизод реестра V13-006 с высоким потенциальным риском. Обратная сторона примера: число рейсов не даёт общей меры безопасности. Сопоставьте с Cruise, где известен конкретный редкий эпизод.

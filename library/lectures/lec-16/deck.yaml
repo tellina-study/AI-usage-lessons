@@ -38,271 +38,271 @@ slides:
 - id: s06
   file: slides/s06-lecture16.md
   type: divider
-  duration_min: 1.0
-  assertion: I. Что именно умеет система?
+  duration_min: 1
+  assertion: I. Что поручили системе?
   section: 1
 - id: s07
   file: slides/s07-lecture16.md
   type: case
-  duration_min: 3.25
-  assertion: Марсоход находит цель по заданному профилю
+  duration_min: 2
+  assertion: От заданных условий до открытой среды
   section: 1
 - id: s08
   file: slides/s08-lecture16.md
-  type: case
-  duration_min: 0.5
-  assertion: На Марсе автономен один шаг
+  type: comparison
+  duration_min: 3
+  assertion: При высокой неопределённости успехов меньше
   section: 1
 - id: s09
   file: slides/s09-lecture16.md
   type: case
-  duration_min: 0.75
-  assertion: Одна отрасль — разные границы поручения
+  duration_min: 1
+  assertion: Умеренная неопределённость в корпусе чаще сопровождалась успехом, чем
+    низкая
   section: 1
 - id: s10
   file: slides/s10-lecture16.md
-  type: case
-  duration_min: 2.5
-  assertion: Олимпиадная задача трудна и при этом проверяема
+  type: comparison
+  duration_min: 2
+  assertion: При высокой неопределённости успех стал встречаться чаще
   section: 1
 - id: s11
   file: slides/s11-lecture16.md
   type: comparison
-  duration_min: 0.5
-  assertion: Доля успехов различается по классу метода
+  duration_min: 2
+  assertion: Высокая неопределённость приблизилась к низкой
   section: 1
 - id: s12
   file: slides/s12-lecture16.md
   type: case
-  duration_min: 3.0
-  assertion: Операцию определяет критерий проверки
+  duration_min: 2.5
+  assertion: Марсоход находит цель по заданному профилю
   section: 1
 - id: s13
   file: slides/s13-lecture16.md
   type: case
   duration_min: 1
-  assertion: У простой операции тоже есть хрупкое место
+  assertion: На Марсе автономен один шаг
   section: 1
 - id: s14
   file: slides/s14-lecture16.md
-  type: comparison
-  duration_min: 4.5
-  assertion: При высокой неопределённости успехов меньше
+  type: case
+  duration_min: 1.5
+  assertion: Олимпиадная задача трудна и при этом проверяема
   section: 1
 - id: s15
   file: slides/s15-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Умеренная неопределённость в корпусе чаще сопровождалась успехом, чем
-    низкая
+  duration_min: 1
+  assertion: На IMO вырос балл и изменился способ подачи задач
   section: 1
 - id: s16
   file: slides/s16-lecture16.md
   type: case
-  duration_min: 0.75
-  assertion: Проверяемость задачи переживает смену модели
+  duration_min: 1.5
+  assertion: Операцию определяет критерий проверки
   section: 1
 - id: s17
   file: slides/s17-lecture16.md
-  type: divider
-  duration_min: 3.0
-  assertion: II. Где нужен человек?
-  section: 2
+  type: case
+  duration_min: 2.5
+  assertion: Saildrone собрал измерения внутри урагана
+  section: 1
 - id: s18
   file: slides/s18-lecture16.md
   type: case
-  duration_min: 4.5
-  assertion: В группе «норма» эксперт нашёл 290 значимых пропусков
-  section: 2
+  duration_min: 1.5
+  assertion: У простой операции тоже есть хрупкое место
+  section: 1
 - id: s19
   file: slides/s19-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Перепроверка меняет судьбу снимка
-  section: 2
+  duration_min: 1.5
+  assertion: Формальная проверка удерживает границу поручения
+  section: 1
 - id: s20
   file: slides/s20-lecture16.md
-  type: case
-  duration_min: 3.5
-  assertion: Эксперт может задать цель или проверить результат
+  type: divider
+  duration_min: 1
+  assertion: II. Где участвует человек?
   section: 2
 - id: s21
   file: slides/s21-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Полномочие видно в момент действия
+  duration_min: 2.5
+  assertion: Граница контроля зависит от того, кто может сказать «стоп»
   section: 2
 - id: s22
   file: slides/s22-lecture16.md
-  type: case
-  duration_min: 1
-  assertion: Граница контроля зависит от того, кто может сказать «стоп»
+  type: comparison
+  duration_min: 3
+  assertion: При рубеже до действия в срезе больше успехов
   section: 2
 - id: s23
   file: slides/s23-lecture16.md
   type: comparison
-  duration_min: 3.0
-  assertion: При рубеже до действия в срезе больше успехов
+  duration_min: 2
+  assertion: Разрыв между кейсами с рубежом и без него сохраняется
   section: 2
 - id: s24
   file: slides/s24-lecture16.md
   type: case
-  duration_min: 2.0
-  assertion: Данные и повторяемость процесса решают разные задачи
+  duration_min: 2
+  assertion: Эксперт может задать цель или проверить результат
   section: 2
 - id: s25
   file: slides/s25-lecture16.md
-  type: divider
-  duration_min: 2.0
-  assertion: III. Что на самом деле измерили?
-  section: 3
+  type: case
+  duration_min: 3.5
+  assertion: В группе «норма» эксперт нашёл 290 значимых пропусков
+  section: 2
 - id: s26
   file: slides/s26-lecture16.md
   type: case
-  duration_min: 4.5
-  assertion: В алгоритме отбора расходы подменили медицинскую потребность
-  section: 3
+  duration_min: 0.75
+  assertion: Перепроверка меняет судьбу снимка
+  section: 2
 - id: s27
   file: slides/s27-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Ошибка в косвенном показателе меняет состав программы
-  section: 3
+  duration_min: 1
+  assertion: Полномочие видно в момент действия
+  section: 2
 - id: s28
   file: slides/s28-lecture16.md
   type: case
-  duration_min: 3.5
-  assertion: 10 300 долларов — итоговый баланс
-  section: 3
+  duration_min: 1.25
+  assertion: Операторы Tata стали чаще принимать рекомендации
+  section: 2
 - id: s29
   file: slides/s29-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Проверка числа должна охватывать его смысл
-  section: 3
+  duration_min: 1.5
+  assertion: Рубеж должен стоять перед решением, которое он вправе отменить
+  section: 2
 - id: s30
   file: slides/s30-lecture16.md
-  type: case
-  duration_min: 0.75
-  assertion: Один и тот же числитель отвечает на два вопроса
+  type: divider
+  duration_min: 1
+  assertion: III. Как узнаём, что получилось?
   section: 3
 - id: s31
   file: slides/s31-lecture16.md
-  type: comparison
-  duration_min: 2.5
-  assertion: В сезонных задачах корпус показывает меньше успехов
+  type: case
+  duration_min: 1.5
+  assertion: Быстрый показатель может замерять лишь один шаг
   section: 3
 - id: s32
   file: slides/s32-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Расход гербицида виден раньше результата урожая
+  duration_min: 1.5
+  assertion: Один и тот же числитель отвечает на два вопроса
   section: 3
 - id: s33
   file: slides/s33-lecture16.md
-  type: divider
-  duration_min: 2.0
-  assertion: IV. Что стоит промах?
-  section: 4
+  type: comparison
+  duration_min: 2.5
+  assertion: В сезонных задачах корпус показывает меньше успехов
+  section: 3
 - id: s34
   file: slides/s34-lecture16.md
-  type: case
-  duration_min: 5
-  assertion: После столкновения Cruise продолжил манёвр
-  section: 4
+  type: comparison
+  duration_min: 2
+  assertion: Задачи с долгим ожиданием результата сохраняют отставание
+  section: 3
 - id: s35
   file: slides/s35-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Инцидент и решение по программе произошли в разные годы
-  section: 4
+  duration_min: 3
+  assertion: В алгоритме отбора расходы подменили медицинскую потребность
+  section: 3
 - id: s36
   file: slides/s36-lecture16.md
   type: case
-  duration_min: 3.5
-  assertion: Совет оператору можно отклонить до действия
-  section: 4
+  duration_min: 2
+  assertion: 10 300 долларов — итоговый баланс
+  section: 3
 - id: s37
   file: slides/s37-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: У промаха есть цена, момент обнаружения и точка отмены
-  section: 4
+  duration_min: 2
+  assertion: У разработчиков в опыте METR время выросло
+  section: 3
 - id: s38
   file: slides/s38-lecture16.md
-  type: comparison
-  duration_min: 2.0
-  assertion: В группе с малым радиусом последствий больше успехов
-  section: 4
+  type: case
+  duration_min: 1
+  assertion: Расход гербицида виден раньше результата урожая
+  section: 3
 - id: s39
   file: slides/s39-lecture16.md
-  type: divider
-  duration_min: 1.5
-  assertion: V. Что меняется со временем?
-  section: 5
+  type: case
+  duration_min: 2.5
+  assertion: У каждой метрики есть конкретное решение
+  section: 3
 - id: s40
   file: slides/s40-lecture16.md
-  type: comparison
-  duration_min: 2
-  assertion: В корпусе видны спад в 2022–23 и восстановление
-  section: 5
+  type: divider
+  duration_min: 1
+  assertion: IV. Что происходит при ошибке?
+  section: 4
 - id: s41
   file: slides/s41-lecture16.md
-  type: comparison
-  duration_min: 2
-  assertion: При высокой неопределённости успех стал встречаться чаще
-  section: 5
+  type: case
+  duration_min: 2.5
+  assertion: У промаха есть цена, момент обнаружения и точка отмены
+  section: 4
 - id: s42
   file: slides/s42-lecture16.md
   type: comparison
-  duration_min: 2
-  assertion: Высокая неопределённость приблизилась к низкой
-  section: 5
+  duration_min: 2.5
+  assertion: В группе с малым радиусом последствий больше успехов
+  section: 4
 - id: s43
   file: slides/s43-lecture16.md
   type: comparison
-  duration_min: 1.75
-  assertion: Задачи с долгим ожиданием результата сохраняют отставание
-  section: 5
+  duration_min: 2
+  assertion: При больших последствиях разрыв с малыми сохраняется
+  section: 4
 - id: s44
   file: slides/s44-lecture16.md
-  type: comparison
-  duration_min: 1.75
-  assertion: При больших последствиях разрыв с малыми сохраняется
-  section: 5
+  type: case
+  duration_min: 1.5
+  assertion: Совет оператору можно отклонить до действия
+  section: 4
 - id: s45
   file: slides/s45-lecture16.md
-  type: comparison
-  duration_min: 1
-  assertion: Разрыв между кейсами с рубежом и без него сохраняется
-  section: 5
+  type: case
+  duration_min: 3
+  assertion: После столкновения Cruise продолжил манёвр
+  section: 4
 - id: s46
   file: slides/s46-lecture16.md
   type: case
-  duration_min: 2.5
-  assertion: У разработчиков в опыте METR время выросло
-  section: 5
+  duration_min: 3
+  assertion: В группе с большим радиусом есть успешные отдельные эпизоды
+  section: 4
 - id: s47
   file: slides/s47-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Операторы Tata стали чаще принимать рекомендации
-  section: 5
+  duration_min: 2
+  assertion: Высокая цена требует назвать механизм остановки
+  section: 4
 - id: s48
   file: slides/s48-lecture16.md
-  type: case
-  duration_min: 0.5
-  assertion: На IMO вырос балл и изменился способ подачи задач
-  section: 5
+  type: comparison
+  duration_min: 1.5
+  assertion: В корпусе видны спад в 2022–23 и восстановление
+  section: 0
 - id: s49
   file: slides/s49-lecture16.md
   type: case
-  duration_min: 2.0
+  duration_min: 2
   assertion: У трёх кейсов доказаны разные звенья
-  section: 5
+  section: 0
 - id: s50
   file: slides/s50-lecture16.md
   type: cover
-  duration_min: 2.0
+  duration_min: 1.5
   assertion: Четыре вопроса перед тем, как доверить задачу ИИ
-  section: 5
+  section: 0

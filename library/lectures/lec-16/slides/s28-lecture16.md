@@ -1,31 +1,27 @@
 ---
 id: s28
 type: case
-title: 10 300 долларов — итоговый баланс
-source: Исправление CNET и разбор · https://futurism.com/cnet-ai-errors
-media: assets/images/cnet.png
+title: Операторы Tata стали чаще принимать рекомендации
+source: McKinsey · Tata Steel Kalinganagar · источник и стр. 6 в replan-source-pack.md
+media: assets/images/tata.jpg
 media_w: 5.75
 blocks:
-- label: Доход за год
-  value: 300 долларов
-- label: Баланс через год
-  value: 10 300 долларов
+- label: Раньше
+  value: 60%
+- label: Позже
+  value: 85%
 ---
 
 ## Видимый текст слайда
 
-# 10 300 долларов — итоговый баланс
+# Операторы Tata стали чаще принимать рекомендации
+
+Измеряли принятие рекомендации оператором.
 
 ## Заметки лектора
 
-**Лектор**
+В кейсе Tata доля принятых операторами рекомендаций выросла с 60% до 85%. Назовите наблюдаемый показатель: принятие совета.
 
-арифметика простая; семантическое связывание нарушено. Проверка только вычисления не ловит подмену «доход» ↔ «баланс». Факт ошибки известен, но устройство редакционного контура и итог всей программы по ней неизвестны.
+Источник: McKinsey · Tata Steel, стр. 6.
 
-**Источник / знаменатель**
-
-Futurism documented CNET example `https://futurism.com/cnet-ai-errors`; calculations in `replan-source-pack.md` пункт 2; запись L08-010 has outcome undetermined in original registry. Do not recode to failure for overall program.
-
-**Переход**
-
-«Есть ещё одна разница: через какое время мы вообще узнаём, что выбранная мера сработала?»
+Переход: На IMO мерой был балл решения.

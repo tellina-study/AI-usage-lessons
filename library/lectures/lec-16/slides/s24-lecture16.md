@@ -1,31 +1,31 @@
 ---
 id: s24
 type: case
-title: Данные и повторяемость процесса решают разные задачи
-source: McKinsey · Tata Steel Kalinganagar · источник и стр. 6 в replan-source-pack.md
-media: assets/images/tata.jpg
+title: Эксперт может задать цель или проверить результат
+source: Dorkenwald и соавт. · https://www.nature.com/articles/s41586-024-07558-y
+media: assets/images/flywire.png
 media_w: 5.75
 blocks:
-- label: Данные
-  value: Что видно системе?
-- label: Процесс
-  value: Как действуют по совету?
+- label: AEGIS · до
+  value: Профиль цели
+- label: FlyWire · после
+  value: Проверка сегментации
 ---
 
 ## Видимый текст слайда
 
-# Данные и повторяемость процесса решают разные задачи
+# Эксперт может задать цель или проверить результат
 
 ## Заметки лектора
 
 **Лектор**
 
-очень кратко: наличие изображения/потока не гарантирует, что процесс воспроизводим; стабильный процесс не спасает при неверных/смещённых данных. Не назначать кейс в квадрант без прямого основания.
+сопоставить функцию участия, не количество людей. AEGIS классифицирован как no per-action gate в строке, но это не означает «без людей»: цель задаётся заранее. FlyWire — пример человеческой проверки результата после автоматической сегментации; он не является кейсом из 1005 в текущем срезе. Операторское участие See & Spray — не отдельный независимый proof of yield.
 
 **Источник / знаменатель**
 
-карте Л17 соответствует `replan-source-pack.md`; Tata material McKinsey page 6: recommendation adoption 60%→85%, not data quality/steel quality; See & Spray external producer figures are season/field-specific and not comparable series. No distribution claim.
+AEGIS NASA/JPL и original L09-001; See & Spray — Deere 2025 public source in source pack/L10; FlyWire — Dorkenwald et al., Nature 2024 `https://www.nature.com/articles/s41586-024-07558-y` (PMID `https://pubmed.ncbi.nlm.nih.gov/39358518/`), outside 1005. Для FlyWire визуал: реальный connectome image from primary paper, check license.
 
 **Переход**
 
-«Следующая линза спрашивает не кто смотрит, а совпадает ли измеренное с настоящей целью».
+«Теперь проверим этот смысл на распределении по формальному полю рубежа».

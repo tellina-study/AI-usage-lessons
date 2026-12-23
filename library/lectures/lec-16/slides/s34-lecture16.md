@@ -1,65 +1,37 @@
 ---
 id: s34
-type: comparison
-title: В сезонных задачах корпус показывает меньше успехов
-source: '584 перепроверенные записи · axis2_bucket · реестр #349'
-distribution:
-- label: Секунды и минуты
-  counts:
-  - 99
-  - 52
-  - 19
-  - 2
-- label: Часы и дни
-  counts:
-  - 72
-  - 31
-  - 14
-  - 0
-- label: Недели и месяцы
-  counts:
-  - 66
-  - 31
-  - 26
-  - 3
-- label: Сезоны и годы
-  counts:
-  - 32
-  - 101
-  - 14
-  - 3
-- label: Неясный срок
-  counts:
-  - 0
-  - 4
-  - 6
-  - 9
+type: case
+title: После столкновения Cruise продолжил манёвр
+source: NHTSA · отзыв 23E-086 · https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7751.PDF
+media: assets/images/cruise.jpg
+media_w: 5.75
+scheme:
+  rows:
+  - steps:
+    - Столкновение
+    - Автомобиль остановился
+    - Затем начал съезжать
+  arrows: true
 ---
 
 ## Видимый текст слайда
 
-# В сезонных задачах корпус показывает меньше успехов
+# После столкновения Cruise продолжил манёвр
+
+Сам последующий манёвр стал частью инцидента.
 
 ## Заметки лектора
 
-Сегменты по группам (успех / провал / частичный / неясный):
-
-- Секунды и минуты — 99 / 52 / 19 / 2
-- Часы и дни — 72 / 31 / 14 / 0
-- Недели и месяцы — 66 / 31 / 26 / 3
-- Сезоны и годы — 32 / 101 / 14 / 3
-- Неясный срок — 0 / 4 / 6 / 9
-
 **Лектор**
 
-first three buckets sit around 66–70; no simple gradient. The drop is at seasons–years. Do not say duration caused failure: buckets contain unlike domains, methods, and outcomes; “time to computation” differs from outcome horizon/project duration. See & Spray shows why naming the endpoint matters: herbicide use can be measured sooner than yield.
+разнести технический манёвр и последующий организационный/reporting issue; отдельная подсистема описала удар неверно и запустила манёвр, но публичные документы не позволяют приписать всю системную аварию одному ML-компоненту. Случай иллюстрирует редкую последовательность и высокую цену; это не оценка частоты риска всех роботакси.
 
 **Источник / знаменатель**
 
-CSV `dataset=verified`, axis2_bucket, `B=S/(S+F)`; exact `n` and all counts: seconds n=172 (P19/U2), hours n=117 (P14/U0), weeks n=126 (P26/U3), seasons n=150 (P14/U3). Source pack; Deere 2025 source `https://roboticsandautomationnews.com/2025/11/05/john-deere-customers-use-autonomous-see-spray-technology-across-5-million-acres-in-2025/96266/` only supports deployment/acres, not yield causality.
+NHTSA recall 23E-086 `https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF`; отдельный NHTSA consent order `https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting`; source pack пункты 7. CSV original L13-029 codes overall `failure` in connection with Cruise GM exit, year 2024, high uncertainty, catastrophic radius; do not claim that registry outcome means this event caused program exit.
 
 **Переход**
 
-«Если результат виден слишком поздно, особенно важно, можно ли отменить действие и какой у ошибки радиус».
+«Эта ставка имеет смысл только рядом с возможностью остановить и обнаружить промах».
 
-В кадре подписаны доли успехов среди всех записей группы. Доли только среди успехов и провалов приведены в заметках для сравнения и используют другой знаменатель.
+После короткой иллюстрации обсудите с аудиторией, на каком звене можно обнаружить или остановить последствия и какие свидетельства для этого нужны.

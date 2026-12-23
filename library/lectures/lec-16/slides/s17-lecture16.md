@@ -1,31 +1,30 @@
 ---
 id: s17
-type: case
-title: Олимпиадная задача трудна и при этом проверяема
-source: Google DeepMind · https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
-media: assets/images/imo.png
+type: divider
+title: II. Где нужен человек?
+source: Dorkenwald и соавт. · https://www.nature.com/articles/s41586-024-07558-y
+media: assets/images/flywire.png
 media_w: 5.75
-blocks:
-- label: IMO 2024
-  value: 28 из 42
 ---
 
 ## Видимый текст слайда
 
-# Олимпиадная задача трудна и при этом проверяема
+# II. Где нужен человек?
 
-Судьи могут проверить предъявленное решение.
+**Скрининг** — повторное чтение
+**AEGIS** — цель заранее
+**FlyWire** — верификация после
 
 ## Заметки лектора
 
 **Лектор**
 
-неожиданный контраст — сложная задача имеет конечный судимый исход; 2025 не склеивать с ней как чистую динамику.
+каждый момент различается по последствиям: задать профиль заранее — не значит просматривать каждое действие; audit после факта не может отменить действие, которое уже произошло.
 
 **Источник / знаменатель**
 
-DeepMind 2024 https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/; строка L15-015 (partial).
+лекционные оси Л4/Л5/Л9; медскрининг по source pack; FlyWire будет помечен как поздний иллюстративный кейс вне 1005.
 
 **Переход**
 
-«Теперь от кейса — к распределению методов».
+«В медицинском потоке обещание — убрать нормальные снимки из очереди; повторное чтение обнаружило, что этот рубеж не закрывает всё».

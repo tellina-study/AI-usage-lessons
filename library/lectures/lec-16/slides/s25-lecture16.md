@@ -1,31 +1,30 @@
 ---
 id: s25
-type: case
-title: Эксперт может задать цель или проверить результат
-source: Dorkenwald и соавт. · https://www.nature.com/articles/s41586-024-07558-y
-media: assets/images/flywire.png
+type: divider
+title: III. Что на самом деле измерили?
+source: Исправление CNET и разбор · https://futurism.com/cnet-ai-errors
+media: assets/images/cnet.png
 media_w: 5.75
-blocks:
-- label: AEGIS · до
-  value: Профиль цели
-- label: FlyWire · после
-  value: Проверка сегментации
 ---
 
 ## Видимый текст слайда
 
-# Эксперт может задать цель или проверить результат
+# III. Что на самом деле измерили?
+
+**AEGIS** — заданный критерий
+**Obermeyer** — замена цели
+**CNET** — смысл подписи
 
 ## Заметки лектора
 
 **Лектор**
 
-сопоставить функцию участия, не количество людей. AEGIS классифицирован как no per-action gate в строке, но это не означает «без людей»: цель задаётся заранее. FlyWire — пример человеческой проверки результата после автоматической сегментации; он не является кейсом из 1005 в текущем срезе. Операторское участие See & Spray — не отдельный независимый proof of yield.
+сказать, что эта часть отделяет «модель посчитала показатель» от «организация улучшила нужный результат». Назвать AEGIS положительным локальным измерением, не доказательством общего результата.
 
 **Источник / знаменатель**
 
-AEGIS NASA/JPL и original L09-001; See & Spray — Deere 2025 public source in source pack/L10; FlyWire — Dorkenwald et al., Nature 2024 `https://www.nature.com/articles/s41586-024-07558-y` (PMID `https://pubmed.ncbi.nlm.nih.gov/39358518/`), outside 1005. Для FlyWire визуал: реальный connectome image from primary paper, check license.
+Источники кейсов: AEGIS — NASA/JPL; Obermeyer et al., Science 2019; CNET — Futurism; Digital Diagnostics, первичная статья.
 
 **Переход**
 
-«Теперь проверим этот смысл на распределении по формальному полю рубежа».
+«Начинаем с систематического сдвига, а не арифметической ошибки».

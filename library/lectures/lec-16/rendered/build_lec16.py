@@ -9,6 +9,7 @@ from pptx.dml.color import RGBColor
 from deckkit import markup, media, metrics, prims, refdeck, slidefile
 from deckkit.theme import DEEP, GOLD, MID, SLIDE_W, SLIDE_H, SURFACE, WHITE
 from pptx.enum.text import PP_ALIGN
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Inches
 
 LECTURE = ROOT / "library" / "lectures" / "lec-16"
@@ -135,11 +136,77 @@ def hero(deck, slide, g):
     return frame
 
 
+def axes_map(deck, slide, g):
+    frame = prims.blank(deck)
+    prims.rect(frame, 0, 0, SLIDE_W, SLIDE_H, WHITE)
+    refdeck.heading(frame, slide, g)
+    refdeck.gold_tick(frame, slide.sid, g.mx, slide.tick_y, g)
+    for index, row in enumerate(slide.meta["axes_map"]):
+        y = 1.53 + index * 1.24
+        prims.rect(frame, g.mx, y, .49, .49, DEEP)
+        prims.text_box(frame, g.mx, y + .04, .49, .40, str(index + 1),
+                       size=17, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
+        large_text(frame, 1.22, y, 4.77, .77, row["question"], 22)
+        prims.text_box(frame, 6.28, y, 6.34, .43, row["measure"], size=16, bold=True)
+        prims.text_box(frame, 6.28, y + .44, 6.34, .64, row["why"], size=15, color=MID)
+        prims.line(frame, 1.22, y + 1.08, 12.77, y + 1.08, COLORS[3], 0.6)
+    refdeck.footer(frame, slide, g)
+    return frame
+
+
+def timeline(deck, slide, g):
+    frame = prims.blank(deck)
+    prims.rect(frame, 0, 0, SLIDE_W, SLIDE_H, WHITE)
+    refdeck.heading(frame, slide, g)
+    refdeck.gold_tick(frame, slide.sid, g.mx, slide.tick_y, g)
+    spec = slide.meta["timeline"]
+    years = spec["periods"]
+    series = spec["series"]
+    palette = (COLORS[0], RGBColor.from_string("395E9D"), COLORS[1])
+    left, right, top, bottom = 1.32, 12.05, 2.03, 5.85
+    xs = [left + .46 + i * (right - left - .92) / (len(years) - 1)
+          for i in range(len(years))]
+    for tick in (0, 25, 50, 75, 100):
+        y = bottom - tick / 100 * (bottom - top)
+        prims.line(frame, left, y, right, y, COLORS[3], 0.7)
+        prims.text_box(frame, .53, y - .12, .65, .30, f"{tick}%", size=12, color=MID,
+                       align=PP_ALIGN.RIGHT)
+    for x, year in zip(xs, years):
+        prims.text_box(frame, x - .67, 5.98, 1.34, .38, str(year),
+                       size=13, align=PP_ALIGN.CENTER)
+    for idx, group in enumerate(series):
+        color = palette[idx]
+        points = [(x, bottom - (bottom - top) * s / n, s, n)
+                  for x, (s, n) in zip(xs, group["counts"])]
+        for a, b in zip(points, points[1:]):
+            prims.line(frame, a[0], a[1], b[0], b[1], color, 2.3)
+        for j, (x, y, s, n) in enumerate(points):
+            dot = frame.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x - .061),
+                                         Inches(y - .061), Inches(.122), Inches(.122))
+            dot.fill.solid()
+            dot.fill.fore_color.rgb = WHITE if str(years[j]).endswith("*") else color
+            dot.line.color.rgb = color
+            if len(series) == 1:
+                prims.text_box(frame, x - .49, y - .53, .98, .30, f"{s/n:.0%}", size=14,
+                               color=color, bold=True, align=PP_ALIGN.CENTER)
+                prims.text_box(frame, x - .49, y + .10, .98, .32, f"{s}/{n}", size=12,
+                               color=color, align=PP_ALIGN.CENTER)
+        loc = 1.22 + idx * 3.75
+        prims.line(frame, loc, 6.55, loc + .36, 6.55, color, 2.8)
+        prims.text_box(frame, loc + .47, 6.40, 3.23, .36, group["name"], size=14, color=color)
+    refdeck.footer(frame, slide, g)
+    return frame
+
+
 def build():
     deck = prims.new_deck()
     for path in slidefile.slide_files(LECTURE / "slides"):
         slide = slidefile.read_slide(path)
-        if "distribution" in slide.meta:
+        if "axes_map" in slide.meta:
+            frame = axes_map(deck, slide, GEOMETRY)
+        elif "timeline" in slide.meta:
+            frame = timeline(deck, slide, GEOMETRY)
+        elif "distribution" in slide.meta:
             frame = distribution(deck, slide, GEOMETRY)
         elif slide.meta["type"] == "cover":
             frame = hero(deck, slide, GEOMETRY)

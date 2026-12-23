@@ -1,42 +1,34 @@
 ---
 id: s12
-type: comparison
-title: В 377 случаях зафиксирован успех
-source: 'Реестр #349 · 1005 записей всего, 733 с бинарным исходом'
-distribution:
-- label: Весь корпус
-  counts:
-  - 377
-  - 356
-  - 165
-  - 107
-- label: Успех или провал
-  counts:
-  - 377
-  - 356
-  - 0
-  - 0
+type: case
+title: Операцию определяет критерий проверки
+source: Jumper и соавт. · https://www.nature.com/articles/s41586-021-03819-2
+media: assets/images/alphafold.png
+media_2: assets/images/bracket.jpg
+media_w: 5.75
+blocks:
+- label: Кронштейн
+  value: Требования к детали
+- label: AlphaFold2
+  value: Сверка с опытом
 ---
 
 ## Видимый текст слайда
 
-# В 377 случаях зафиксирован успех
+# Операцию определяет критерий проверки
+
+У AlphaFold есть трудные случаи: предсказанная форма может быть слишком жёсткой для неупорядоченного белка.
 
 ## Заметки лектора
 
-Сегменты по группам (успех / провал / частичный / неясный):
-
-- Весь корпус — 377 / 356 / 165 / 107
-- Успех или провал — 377 / 356 / 0 / 0
-
 **Лектор**
 
-проговорить, что исключение partial/undetermined не меняет систему задним числом, меняется вопрос расчёта. Ни одну из долей не называть «шансом успеха ИИ».
+напомнить классификацию Л1 «тип задачи × модальность», затем различие существенной и привнесённой сложности Л4. Сложный видимый объект не значит сложную операцию для вычислителя. AlphaFold2 на CASP14 решал формализованный benchmark, но это не доказывает клиническое действие; кронштейн может быть классической оптимизацией, не обученным ИИ.
 
 **Источник / знаменатель**
 
-counts по `outcome` в combined CSV: success 377, partial 165, failure 356, undetermined 107. 733 = 377+356.
+AlphaFold2 CASP14: 87 доменов, median backbone deviation 0,96 Å при 95% coverage против 2,8 Å следующего метода; Jumper et al., Nature `https://www.nature.com/articles/s41586-021-03819-2`. Bracket — использовать курс Л6/первичный CAD/Czinger material only after checking precise benchmark and method; do not make unsupported numerical comparison. Для неожиданного контраста по белкам — L15 s15, Gopalan & Narayanan preprint `https://arxiv.org/abs/2510.15939`: AlphaFold 3 over-structures some intrinsically disordered proteins; one unrevised preprint, explicitly low-evidence.
 
 **Переход**
 
-«С этим ограничением начинаем с конкретного вопроса: какое поручение и какая граница мира?»
+«На следующем графике вместо “сложности” стоит поле, которое действительно размечено: неопределённость».

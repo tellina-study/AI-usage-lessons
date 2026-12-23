@@ -1,219 +1,307 @@
 lecture: 16
-title: Почему одни применения ИИ работают, а другие нет
-subtitle: Итоги семестра через оси кейсов, знаменатели и время
+title: Почему одни применения ИИ работают, а другие нет?
+subtitle: Итоги семестра
 duration_min: 90
 source: library/lectures/lec-16/chapter.md
-plan: library/lectures/lec-16/plan-final-90min.md
-keystone_axis: Задача → результат модели → действие → наблюдаемый эффект; оси меняют
-  смысл успешности и видимость ошибки
+plan: library/lectures/lec-16/slide-content-astra.md
 slides:
 - id: s01
-  file: slides/s01-итоговая-лекция--почему-одни-применения-ии-раб.md
+  file: slides/s01-lecture16.md
   type: cover
-  duration_min: 2
-  assertion: 'Итоговая лекция: почему одни применения ИИ работают, а другие нет'
-  learning_goal: curiosity · cnet
+  duration_min: 1.0
+  assertion: Почему одни применения ИИ работают, а другие нет?
   section: 0
 - id: s02
-  file: slides/s02-марсоход-выбирает-камень-сам--а-статья-ошибает.md
-  type: case
-  duration_min: 3
-  assertion: Марсоход выбирает камень сам, а статья ошибается в процентах
-  learning_goal: две начальные истории
+  file: slides/s02-lecture16.md
+  type: question
+  duration_min: 1.0
+  assertion: Что именно должно сработать?
   section: 0
 - id: s03
-  file: slides/s03-успех-начинается-с-вопроса--что-именно-должна.md
-  type: comparison
-  duration_min: 2
-  assertion: 'Успех начинается с вопроса: что именно должна сделать система?'
-  learning_goal: 4 звена
+  file: slides/s03-lecture16.md
+  type: case
+  duration_min: 1.0
+  assertion: От поручения до эффекта — четыре разных шага
   section: 0
 - id: s04
-  file: slides/s04-один-ярлык--ии--скрывает-пять-разных-классов-з.md
-  type: comparison
-  duration_min: 3
-  assertion: Один ярлык «ИИ» скрывает пять разных классов задач
-  learning_goal: база Л1
+  file: slides/s04-lecture16.md
+  type: map
+  duration_min: 1.5
+  assertion: Что поручено и насколько предсказуема среда?
   section: 0
 - id: s05
-  file: slides/s05-ответ-модели-ещё-не-равен-результату-системы.md
-  type: case
-  duration_min: 2
-  assertion: Ответ модели ещё не равен результату системы
-  learning_goal: границы измерения
-  section: 1
-- id: s06
-  file: slides/s06-в-реестре-1005-записей--но-это-не-1005-независ.md
-  type: norm
-  duration_min: 1
-  assertion: В реестре 1005 записей, но это не 1005 независимых внедрений
-  learning_goal: охват и ограничение
-  section: 1
-- id: s07
-  file: slides/s07-377-1005-и-377-733-отвечают-на-разные-вопросы.md
-  type: comparison
-  duration_min: 1
-  assertion: 377/1005 и 377/733 отвечают на разные вопросы
-  learning_goal: знаменатели
-  section: 1
-- id: s08
-  file: slides/s08-исключение-неопределённых-кейсов-меняет-картин.md
-  type: summary
-  duration_min: 1
-  assertion: Исключение неопределённых кейсов меняет картину без изменения систем
-  learning_goal: разные исходы
-  section: 1
-- id: s09
-  file: slides/s09-сложность-задачи-не-образует-простой-лестницы.md
-  type: norm
-  duration_min: 2
-  assertion: Неопределённость не образует простой лестницы успеха
-  learning_goal: verified; n показывать
-  section: 2
-- id: s10
-  file: slides/s10-высокий-результат-возможен--когда-сложность-хо.md
-  type: comparison
-  duration_min: 2
-  assertion: Высокий результат возможен, когда сложность хорошо ограничена
-  learning_goal: кейс и контраст
-  section: 2
-- id: s11
-  file: slides/s11-неопределённость-меняет-то--что-считается-хоро.md
-  type: comparison
-  duration_min: 3
-  assertion: Неопределённость меняет то, что считается хорошей проверкой
-  learning_goal: свидетельство
-  section: 2
-- id: s12
-  file: slides/s12-профиль-aegis-делает--подходящую-цель--измерим.md
-  type: case
-  duration_min: 4
-  assertion: Профиль AEGIS делает «подходящую цель» измеримой
-  learning_goal: не равняется открытию
-  section: 2
-- id: s13
-  file: slides/s13-один-верный-расчёт-cnet-не-подтверждает-качест.md
-  type: case
-  duration_min: 3
-  assertion: Один верный расчёт CNET не подтверждает качество всей программы
-  learning_goal: локальная проверка
-  section: 3
-- id: s14
-  file: slides/s14-человек-в-контуре--имеет-значение-только-в-точ.md
-  type: comparison
-  duration_min: 4
-  assertion: «Человек в контуре» имеет значение только в точке решения
-  learning_goal: verified subset; ассоциация
-  section: 3
-- id: s15
-  file: slides/s15-контроль-до-действия-отличается-от-проверки-по.md
-  type: comparison
-  duration_min: 3
-  assertion: Контроль до действия отличается от проверки после него
-  learning_goal: HITL
-  section: 3
-- id: s16
-  file: slides/s16-даже-нормальные-снимки-могут-скрывать-пропуски.md
-  type: case
-  duration_min: 7
-  assertion: Даже нормальные снимки могут скрывать пропуски
-  learning_goal: клинический пример
-  section: 3
-- id: s17
-  file: slides/s17-время-до-обратной-связи-связано-с-тем--какой-э.md
-  type: comparison
-  duration_min: 2
-  assertion: Время до обратной связи связано с тем, какой эффект мы вообще видим
-  learning_goal: разные цели
-  section: 4
-- id: s18
-  file: slides/s18-поздний-результат-заметно-меняет-агрегированну.md
-  type: norm
-  duration_min: 3
-  assertion: Поздний результат заметно меняет агрегированную долю успеха
-  learning_goal: B; verified; не монотонный тренд
-  section: 4
-- id: s19
-  file: slides/s19-точность-прогноза-расходов-не-равна-точности-п.md
-  type: case
-  duration_min: 10
-  assertion: Точность прогноза расходов не равна точности потребности в помощи
-  learning_goal: proxy bias
-  section: 4
-- id: s20
-  file: slides/s20-радиус-последствий-в-выборке-связан-с-более-ни.md
-  type: norm
-  duration_min: 4
-  assertion: Радиус последствий в выборке связан с более низкой долей успехов
-  learning_goal: не причинный эффект
-  section: 4
-- id: s21
-  file: slides/s21-одинаковый-рубеж-контроля-встречается-в-истори.md
-  type: comparison
-  duration_min: 3
-  assertion: Одинаковый рубеж контроля встречается в историях с разными исходами
-  learning_goal: original illustrative cases
-  section: 5
-- id: s22
-  file: slides/s22-успешная-автономность-зависит-от-границ-задачи.md
-  type: comparison
-  duration_min: 3
-  assertion: Успешная автономность зависит от границ задачи и среды
-  learning_goal: гипотеза о взаимодействии осей
-  section: 5
-- id: s23
-  file: slides/s23-отдельный-инцидент-показывает-механизм-риска.md
-  type: case
-  duration_min: 4
-  assertion: Отдельный инцидент показывает механизм риска, но не его частоту
-  learning_goal: развести эпизод и исход
-  section: 5
-- id: s24
-  file: slides/s24-доли-по-годам-не-дают-чистой-линии-прогресса.md
-  type: norm
-  duration_min: 2
-  assertion: Доли по годам не дают чистой линии прогресса
-  learning_goal: verified; 2026 неполный; состав меняется
-  section: 5
-- id: s25
-  file: slides/s25-прогресс-имеет-несколько-несводимых-мер.md
-  type: comparison
-  duration_min: 2
-  assertion: Прогресс имеет несколько несводимых мер
-  learning_goal: разные величины
-  section: 6
-- id: s26
-  file: slides/s26-новая-волна-данных-меняет-и-систему--и-способ.md
-  type: comparison
-  duration_min: 2
-  assertion: Новая волна данных меняет и систему, и способ измерения
-  learning_goal: не общий рейтинг
-  section: 6
-- id: s27
-  file: slides/s27-новые-кейсы-после-среза-полезны--но-не-входят.md
-  type: norm
-  duration_min: 4
-  assertion: Новые кейсы после среза полезны, но не входят в старый знаменатель
-  learning_goal: delta к 1005
-  section: 6
-- id: s28
-  file: slides/s28-общая-схема-связывает-оси-с-решением-о-доверии.md
+  file: slides/s05-lecture16.md
   type: map
-  duration_min: 3
-  assertion: Общая схема связывает оси с решением о доверии
-  learning_goal: сборка модели
-  section: 6
+  duration_min: 0.5
+  assertion: Кто ставит цель и кто может остановить действие?
+  section: 0
+- id: s06
+  file: slides/s06-lecture16.md
+  type: map
+  duration_min: 0.5
+  assertion: Что измерили и когда можем увидеть эффект?
+  section: 0
+- id: s07
+  file: slides/s07-lecture16.md
+  type: map
+  duration_min: 0.5
+  assertion: Какова цена ошибки и можно ли её отменить?
+  section: 0
+- id: s08
+  file: slides/s08-lecture16.md
+  type: map
+  duration_min: 1.5
+  assertion: От поручения к последствиям и динамике
+  section: 0
+- id: s09
+  file: slides/s09-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Один кейс можно увидеть с четырёх сторон
+  section: 0
+- id: s10
+  file: slides/s10-lecture16.md
+  type: case
+  duration_min: 1.5
+  assertion: В учебном корпусе 1005 записей
+  section: 0
+- id: s11
+  file: slides/s11-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: 272 записи дают промежуточную или неясную картину
+  section: 0
+- id: s12
+  file: slides/s12-lecture16.md
+  type: comparison
+  duration_min: 1.0
+  assertion: В 377 случаях зафиксирован успех
+  section: 0
+- id: s13
+  file: slides/s13-lecture16.md
+  type: case
+  duration_min: 1.0
+  assertion: Сначала выделим одну операцию
+  section: 0
+- id: s14
+  file: slides/s14-lecture16.md
+  type: divider
+  duration_min: 1.0
+  assertion: I. Что именно умеет система?
+  section: 1
+- id: s15
+  file: slides/s15-lecture16.md
+  type: case
+  duration_min: 4.5
+  assertion: Марсоход находит цель по заданному профилю
+  section: 1
+- id: s16
+  file: slides/s16-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: На Марсе автономен один шаг
+  section: 1
+- id: s17
+  file: slides/s17-lecture16.md
+  type: case
+  duration_min: 2.5
+  assertion: Олимпиадная задача трудна и при этом проверяема
+  section: 1
+- id: s18
+  file: slides/s18-lecture16.md
+  type: comparison
+  duration_min: 0.5
+  assertion: Доля успехов различается по классу метода
+  section: 1
+- id: s19
+  file: slides/s19-lecture16.md
+  type: case
+  duration_min: 3.0
+  assertion: Операцию определяет критерий проверки
+  section: 1
+- id: s20
+  file: slides/s20-lecture16.md
+  type: comparison
+  duration_min: 4.5
+  assertion: При высокой неопределённости успехов меньше
+  section: 1
+- id: s21
+  file: slides/s21-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Умеренная неопределённость в корпусе чаще сопровождалась успехом, чем низкая
+  section: 1
+- id: s22
+  file: slides/s22-lecture16.md
+  type: divider
+  duration_min: 3.0
+  assertion: II. Где нужен человек?
+  section: 2
+- id: s23
+  file: slides/s23-lecture16.md
+  type: case
+  duration_min: 5.5
+  assertion: В группе «норма» эксперт нашёл 290 значимых пропусков
+  section: 2
+- id: s24
+  file: slides/s24-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Перепроверка меняет судьбу снимка
+  section: 2
+- id: s25
+  file: slides/s25-lecture16.md
+  type: case
+  duration_min: 3.5
+  assertion: Эксперт может задать цель или проверить результат
+  section: 2
+- id: s26
+  file: slides/s26-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Полномочие видно в момент действия
+  section: 2
+- id: s27
+  file: slides/s27-lecture16.md
+  type: comparison
+  duration_min: 3.0
+  assertion: При рубеже до действия в срезе больше успехов
+  section: 2
+- id: s28
+  file: slides/s28-lecture16.md
+  type: case
+  duration_min: 2.0
+  assertion: Данные и повторяемость процесса решают разные задачи
+  section: 2
 - id: s29
-  file: slides/s29-оси-не-предсказывают-успех-поодиночке--они-пом.md
-  type: summary
-  duration_min: 3
-  assertion: Оси не предсказывают успех поодиночке; они помогают найти слабое звено
-  learning_goal: три вывода
-  section: 7
+  file: slides/s29-lecture16.md
+  type: divider
+  duration_min: 2.0
+  assertion: III. Что на самом деле измерили?
+  section: 3
 - id: s30
-  file: slides/s30-успех---это-совпадение-задачи--меры-и-последст.md
+  file: slides/s30-lecture16.md
+  type: case
+  duration_min: 5.5
+  assertion: В алгоритме отбора расходы подменили медицинскую потребность
+  section: 3
+- id: s31
+  file: slides/s31-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Ошибка в косвенном показателе меняет состав программы
+  section: 3
+- id: s32
+  file: slides/s32-lecture16.md
+  type: case
+  duration_min: 3.5
+  assertion: 10 300 долларов — итоговый баланс
+  section: 3
+- id: s33
+  file: slides/s33-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Проверка числа должна охватывать его смысл
+  section: 3
+- id: s34
+  file: slides/s34-lecture16.md
+  type: comparison
+  duration_min: 2.5
+  assertion: В сезонных задачах корпус показывает меньше успехов
+  section: 3
+- id: s35
+  file: slides/s35-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Расход гербицида виден раньше результата урожая
+  section: 3
+- id: s36
+  file: slides/s36-lecture16.md
+  type: divider
+  duration_min: 2.0
+  assertion: IV. Что стоит промах?
+  section: 4
+- id: s37
+  file: slides/s37-lecture16.md
+  type: case
+  duration_min: 6.5
+  assertion: После столкновения Cruise продолжил манёвр
+  section: 4
+- id: s38
+  file: slides/s38-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Инцидент и решение по программе произошли в разные годы
+  section: 4
+- id: s39
+  file: slides/s39-lecture16.md
+  type: case
+  duration_min: 3.5
+  assertion: Совет оператору можно отклонить до действия
+  section: 4
+- id: s40
+  file: slides/s40-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: У промаха есть цена, момент обнаружения и точка отмены
+  section: 4
+- id: s41
+  file: slides/s41-lecture16.md
+  type: comparison
+  duration_min: 2.0
+  assertion: В группе с малым радиусом последствий больше успехов
+  section: 4
+- id: s42
+  file: slides/s42-lecture16.md
+  type: divider
+  duration_min: 2.0
+  assertion: V. Что меняется со временем?
+  section: 5
+- id: s43
+  file: slides/s43-lecture16.md
+  type: comparison
+  duration_min: 2.0
+  assertion: Годовые срезы корпуса меняются неравномерно
+  section: 5
+- id: s44
+  file: slides/s44-lecture16.md
+  type: comparison
+  duration_min: 0.5
+  assertion: В поздних записях чаще встречается успех при высокой неопределённости
+  section: 5
+- id: s45
+  file: slides/s45-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Среди бинарных исходов высокой неопределённости успехов стало больше
+  section: 5
+- id: s46
+  file: slides/s46-lecture16.md
+  type: case
+  duration_min: 3.0
+  assertion: У разработчиков в опыте METR время выросло
+  section: 5
+- id: s47
+  file: slides/s47-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: Операторы Tata стали чаще принимать рекомендации
+  section: 5
+- id: s48
+  file: slides/s48-lecture16.md
+  type: case
+  duration_min: 0.5
+  assertion: На IMO вырос балл и изменился способ подачи задач
+  section: 5
+- id: s49
+  file: slides/s49-lecture16.md
+  type: case
+  duration_min: 2.0
+  assertion: У трёх кейсов доказаны разные звенья
+  section: 5
+- id: s50
+  file: slides/s50-lecture16.md
   type: cover
-  duration_min: 2
-  assertion: Судите по конечному эффекту
-  learning_goal: вернуться к началу
-  section: 7
+  duration_min: 2.0
+  assertion: Четыре вопроса перед тем, как доверить задачу ИИ
+  section: 5

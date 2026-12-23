@@ -1,7 +1,7 @@
 ---
 id: s50
 type: cover
-title: Что здесь можно доверить ИИ?
+title: Что можно доверить системе?
 source: NASA / JPL-Caltech · Curiosity · https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/
 media: assets/images/aegis-chemcam-hero.jpg
 media_hero: true
@@ -10,11 +10,11 @@ media_caption: NASA / JPL-Caltech · Curiosity
 
 ## Видимый текст слайда
 
-# Что здесь можно доверить ИИ?
+# Что можно доверить системе?
 
-Curiosity выбирает камень по заданному профилю. AEGIS достиг более 93% попаданий в подходящий материал.
+Люди задали профиль, AEGIS выбрал цель. В описанном проходе свыше 93% выбранных целей подходили под профиль.
 
-Вопросы: какое поручение проверяем, кто может остановить и что стоит промах?
+Вопросы и обсуждение.
 
 ## Заметки лектора
 

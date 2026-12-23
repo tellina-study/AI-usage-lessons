@@ -16,333 +16,333 @@ slides:
   file: slides/s02-lecture16.md
   type: question
   duration_min: 1
-  assertion: Марсоход выбрал камень. В чём здесь успех?
+  assertion: Что считать успехом, когда марсоход выбирает камень?
   section: 0
   learning_goal: L16.1
 - id: s03
   file: slides/s03-lecture16.md
   type: case
   duration_min: 0.75
-  assertion: От поручения до результата есть четыре шага
+  assertion: Поручение, ответ модели, действие и итог
   section: 0
   learning_goal: L16.1
 - id: s04
   file: slides/s04-lecture16.md
   type: map
   duration_min: 2.5
-  assertion: 'Четыре оси: что сравниваем в каждом разделе'
+  assertion: Четыре оси, по которым сравниваем кейсы
   section: 0
   learning_goal: L16.1
 - id: s05
   file: slides/s05-lecture16.md
   type: case
   duration_min: 1
-  assertion: В реестре 1005 записей по темам курса
+  assertion: 1005 кейсов семестра, 584 перепроверены
   section: 0
   learning_goal: L16.1
 - id: s06
   file: slides/s06-lecture16.md
   type: divider
-  duration_min: 1
-  assertion: I. Что поручили системе?
+  duration_min: 0.75
+  assertion: I. Сложность задачи и среда
   section: 1
   learning_goal: L16.1
 - id: s07
   file: slides/s07-lecture16.md
   type: case
-  duration_min: 2
-  assertion: Сложность задачи и неопределённость условий
+  duration_min: 1.5
+  assertion: Сложность задачи и предсказуемость среды
   section: 1
   learning_goal: L16.1
 - id: s08
   file: slides/s08-lecture16.md
   type: comparison
-  duration_min: 2.5
-  assertion: При высокой неопределённости успехов меньше
+  duration_min: 2.25
+  assertion: При высокой неопределённости доля успехов ниже
   section: 1
   learning_goal: L16.2
 - id: s09
   file: slides/s09-lecture16.md
   type: case
   duration_min: 1.75
-  assertion: Как проверить перенос системы в открытую среду?
+  assertion: Что проверить перед переносом в открытую среду?
   section: 1
   learning_goal: L16.3
   judgment: strict-in
 - id: s10
   file: slides/s10-lecture16.md
   type: comparison
-  duration_min: 2
-  assertion: При высокой неопределённости в позднем срезе больше успехов
+  duration_min: 1.75
+  assertion: В позднем срезе больше успехов при высокой неопределённости
   section: 1
   learning_goal: L16.2
 - id: s11
   file: slides/s11-lecture16.md
   type: comparison
-  duration_min: 1.5
-  assertion: Высокая неопределённость приблизилась к низкой
+  duration_min: 1.25
+  assertion: Разрыв между высокой и низкой неопределённостью сократился
   section: 1
   learning_goal: L16.2
 - id: s12
   file: slides/s12-lecture16.md
   type: case
-  duration_min: 2
+  duration_min: 1.75
   assertion: AEGIS выбирает цель по заданному профилю
   section: 1
   learning_goal: L16.1
 - id: s13
   file: slides/s13-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: На Марсе автономен один шаг
+  duration_min: 0.75
+  assertion: На IMO сравнимы баллы, но изменились условия решения
   section: 1
   learning_goal: L16.1
 - id: s14
   file: slides/s14-lecture16.md
   type: case
-  duration_min: 1
-  assertion: Олимпиадная задача трудна и при этом проверяема
+  duration_min: 1.25
+  assertion: Saildrone выполнил узкую задачу в урагане
   section: 1
   learning_goal: L16.1
 - id: s15
   file: slides/s15-lecture16.md
   type: case
-  duration_min: 0.75
-  assertion: На IMO вырос балл и изменился способ подачи задач
+  duration_min: 2
+  assertion: Простая арифметика не уберегла CNET от ошибки смысла
   section: 1
-  learning_goal: L16.1
+  learning_goal: L16.3
+  judgment: strict-in
 - id: s16
   file: slides/s16-lecture16.md
   type: case
-  duration_min: 1.25
-  assertion: Как проверить AlphaFold2 и инженерную оптимизацию?
+  duration_min: 1.5
+  assertion: При делегировании задайте способ проверки
   section: 1
-  learning_goal: L16.1
+  learning_goal: L16.3
+  judgment: strict-in
 - id: s17
   file: slides/s17-lecture16.md
-  type: case
-  duration_min: 1.5
-  assertion: Saildrone собрал измерения внутри урагана
-  section: 1
+  type: divider
+  duration_min: 1
+  assertion: II. Как участвует человек
+  section: 2
   learning_goal: L16.1
 - id: s18
   file: slides/s18-lecture16.md
   type: case
   duration_min: 2
-  assertion: CNET перепутал проценты с балансом
-  section: 1
-  learning_goal: L16.3
-  judgment: strict-in
-- id: s19
-  file: slides/s19-lecture16.md
-  type: case
-  duration_min: 1.75
-  assertion: Задачу делегируют вместе со способом проверки
-  section: 1
-  learning_goal: L16.3
-  judgment: strict-in
-- id: s20
-  file: slides/s20-lecture16.md
-  type: divider
-  duration_min: 1
-  assertion: II. Где участвует человек?
+  assertion: Цель, право остановки и аудит — разные роли
   section: 2
   learning_goal: L16.1
+- id: s19
+  file: slides/s19-lecture16.md
+  type: comparison
+  duration_min: 2.5
+  assertion: В кейсах с правом остановки доля успехов выше
+  section: 2
+  learning_goal: L16.2
+- id: s20
+  file: slides/s20-lecture16.md
+  type: comparison
+  duration_min: 1.75
+  assertion: Разрыв по доле успехов виден во всех трёх периодах
+  section: 2
+  learning_goal: L16.2
 - id: s21
   file: slides/s21-lecture16.md
   type: case
-  duration_min: 2
-  assertion: Рубеж срабатывает до исполнения
+  duration_min: 1.25
+  assertion: В AEGIS человек задаёт цель, система выбирает камень
   section: 2
   learning_goal: L16.1
 - id: s22
   file: slides/s22-lecture16.md
-  type: comparison
-  duration_min: 2.5
-  assertion: При рубеже до действия в срезе больше успехов
+  type: case
+  duration_min: 1.5
+  assertion: В FlyWire проверяющие исправляют реконструкцию
   section: 2
-  learning_goal: L16.2
+  learning_goal: L16.1
 - id: s23
   file: slides/s23-lecture16.md
-  type: comparison
-  duration_min: 1.75
-  assertion: Разрыв между кейсами с рубежом и без него сохраняется
+  type: case
+  duration_min: 2.5
+  assertion: Повторное чтение обнаружило 290 пропусков среди снимков «норма»
   section: 2
-  learning_goal: L16.2
+  learning_goal: L16.3
+  judgment: strict-in
 - id: s24
   file: slides/s24-lecture16.md
   type: case
-  duration_min: 1.5
-  assertion: Эксперт может задать цель или проверить результат
+  duration_min: 2
+  assertion: Если проверять лишь отмеченные снимки, часть ошибок останется скрыта
   section: 2
-  learning_goal: L16.1
+  learning_goal: L16.3
+  judgment: strict-in
 - id: s25
   file: slides/s25-lecture16.md
   type: case
-  duration_min: 2.5
-  assertion: Эксперт нашёл 290 значимых пропусков в группе «норма»
+  duration_min: 0.5
+  assertion: В See & Spray оператор задаёт режим до обработки
   section: 2
-  learning_goal: L16.3
-  judgment: strict-in
+  learning_goal: L16.1
 - id: s26
   file: slides/s26-lecture16.md
   type: case
-  duration_min: 2
-  assertion: Проверка только отмеченных снимков пропустит часть ошибок
+  duration_min: 1
+  assertion: На Tata оператор решает, выполнять ли рекомендацию
   section: 2
-  learning_goal: L16.3
-  judgment: strict-in
+  learning_goal: L16.1
 - id: s27
   file: slides/s27-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Полномочие видно в момент действия
+  duration_min: 2.5
+  assertion: Право остановки полезно, пока действие ещё обратимо
   section: 2
-  learning_goal: L16.1
+  learning_goal: L16.3
+  judgment: strict-in
 - id: s28
   file: slides/s28-lecture16.md
-  type: case
+  type: divider
   duration_min: 1
-  assertion: Операторы Tata стали чаще принимать рекомендации
-  section: 2
+  assertion: III. Как узнаём исход
+  section: 3
   learning_goal: L16.1
 - id: s29
   file: slides/s29-lecture16.md
   type: case
-  duration_min: 2.5
-  assertion: Человек может заметить ошибку слишком поздно
-  section: 2
-  learning_goal: L16.3
-  judgment: strict-in
+  duration_min: 1
+  assertion: Ближайший показатель виден раньше конечного результата
+  section: 3
+  learning_goal: L16.2
 - id: s30
   file: slides/s30-lecture16.md
-  type: divider
-  duration_min: 1
-  assertion: III. Как узнаём, что получилось?
-  section: 3
-  learning_goal: L16.1
-- id: s31
-  file: slides/s31-lecture16.md
   type: case
   duration_min: 1
-  assertion: Быстрый показатель может замерять лишь один шаг
+  assertion: Один числитель, два знаменателя
+  section: 3
+  learning_goal: L16.2
+- id: s31
+  file: slides/s31-lecture16.md
+  type: comparison
+  duration_min: 2.25
+  assertion: Доля успехов ниже, когда обратную связь ждут сезон или дольше
   section: 3
   learning_goal: L16.2
 - id: s32
   file: slides/s32-lecture16.md
-  type: case
-  duration_min: 1
-  assertion: Одна группа, два разных знаменателя
+  type: comparison
+  duration_min: 1.75
+  assertion: При длинной обратной связи доля успехов ниже во всех трёх периодах
   section: 3
   learning_goal: L16.2
 - id: s33
   file: slides/s33-lecture16.md
-  type: comparison
-  duration_min: 2.25
-  assertion: При сезонной обратной связи доля успехов ниже
-  section: 3
-  learning_goal: L16.2
-- id: s34
-  file: slides/s34-lecture16.md
-  type: comparison
-  duration_min: 1.75
-  assertion: Задачи с долгим ожиданием результата сохраняют отставание
-  section: 3
-  learning_goal: L16.2
-- id: s35
-  file: slides/s35-lecture16.md
   type: case
   duration_min: 3.25
   assertion: Расходы подменили медицинскую потребность
   section: 3
   learning_goal: L16.3
   judgment: strict-in
+- id: s34
+  file: slides/s34-lecture16.md
+  type: case
+  duration_min: 2.5
+  assertion: У CNET получился баланс, а в тексте он стал доходом
+  section: 3
+  learning_goal: L16.3
+  judgment: strict-in
+- id: s35
+  file: slides/s35-lecture16.md
+  type: case
+  duration_min: 2.5
+  assertion: В опыте METR разработчики с ИИ тратили больше времени
+  section: 3
+  learning_goal: L16.3
+  judgment: strict-in
 - id: s36
   file: slides/s36-lecture16.md
   type: case
-  duration_min: 2.5
-  assertion: У CNET ответ разошёлся с подписью
+  duration_min: 2
+  assertion: Как проверить прогноз AlphaFold2 и расчёт кронштейна?
   section: 3
-  learning_goal: L16.3
-  judgment: strict-in
+  learning_goal: L16.2
 - id: s37
   file: slides/s37-lecture16.md
   type: case
-  duration_min: 2.5
-  assertion: В опыте METR с ИИ задачи занимали больше времени
+  duration_min: 0.5
+  assertion: Расход гербицида виден до результата урожая
   section: 3
-  learning_goal: L16.3
-  judgment: strict-in
+  learning_goal: L16.1
 - id: s38
   file: slides/s38-lecture16.md
   type: case
-  duration_min: 0.5
-  assertion: Расход гербицида виден раньше результата урожая
-  section: 3
-  learning_goal: L16.1
-- id: s39
-  file: slides/s39-lecture16.md
-  type: case
   duration_min: 2.25
-  assertion: Метрика должна проверять решение, которое она оправдывает
+  assertion: Проверяйте показатель, связанный с решением
   section: 3
   learning_goal: L16.3
   judgment: strict-in
-- id: s40
-  file: slides/s40-lecture16.md
+- id: s39
+  file: slides/s39-lecture16.md
   type: divider
   duration_min: 1
-  assertion: IV. Что происходит при ошибке?
+  assertion: IV. Последствия ошибки
+  section: 4
+  learning_goal: L16.1
+- id: s40
+  file: slides/s40-lecture16.md
+  type: case
+  duration_min: 1.75
+  assertion: Кого затронет ошибка и можно ли её исправить?
   section: 4
   learning_goal: L16.1
 - id: s41
   file: slides/s41-lecture16.md
-  type: case
-  duration_min: 1.75
-  assertion: У промаха есть цена, момент обнаружения и точка отмены
+  type: comparison
+  duration_min: 2.25
+  assertion: При малом радиусе последствий доля успехов выше
   section: 4
-  learning_goal: L16.1
+  learning_goal: L16.2
 - id: s42
   file: slides/s42-lecture16.md
   type: comparison
-  duration_min: 2.25
-  assertion: В группе с малым радиусом последствий больше успехов
+  duration_min: 1.5
+  assertion: Разрыв по радиусу последствий виден во всех трёх периодах
   section: 4
   learning_goal: L16.2
 - id: s43
   file: slides/s43-lecture16.md
-  type: comparison
-  duration_min: 1.5
-  assertion: При больших последствиях разрыв с малыми сохраняется
+  type: case
+  duration_min: 1.25
+  assertion: Рекомендацию Tata можно отклонить до изменения процесса
   section: 4
-  learning_goal: L16.2
+  learning_goal: L16.1
 - id: s44
   file: slides/s44-lecture16.md
   type: case
-  duration_min: 1.25
-  assertion: Совет оператору можно отклонить до действия
-  section: 4
-  learning_goal: L16.1
-- id: s45
-  file: slides/s45-lecture16.md
-  type: case
   duration_min: 3.5
-  assertion: После столкновения Cruise попытался съехать
+  assertion: После столкновения Cruise начал новый манёвр
   section: 4
   learning_goal: L16.3
   judgment: strict-in
+- id: s45
+  file: slides/s45-lecture16.md
+  type: case
+  duration_min: 2
+  assertion: Kodiak выполнил доставки в задаче с риском тяжёлого ущерба
+  section: 4
+  learning_goal: L16.1
 - id: s46
   file: slides/s46-lecture16.md
   type: case
-  duration_min: 2
-  assertion: Успешные рейсы Kodiak в группе катастрофического радиуса
+  duration_min: 1.75
+  assertion: Успешные рейсы и тяжёлая ошибка отвечают на разные вопросы
   section: 4
-  learning_goal: L16.1
+  learning_goal: L16.3
 - id: s47
   file: slides/s47-lecture16.md
   type: case
   duration_min: 3
-  assertion: Как ограничить ущерб после первой ошибки?
+  assertion: Как остановить развитие ошибки после первого сбоя?
   section: 4
   learning_goal: L16.3
   judgment: strict-in
@@ -357,20 +357,21 @@ slides:
   file: slides/s49-lecture16.md
   type: case
   duration_min: 2.5
-  assertion: Что проверять перед тем, как расширить поручение?
+  assertion: Почему три кейса дают разные основания доверять системе?
   section: 5
   learning_goal: L16.3
 - id: s50
   file: slides/s50-lecture16.md
   type: cover
   duration_min: 7.5
-  assertion: Что здесь можно доверить ИИ?
+  assertion: Что можно доверить системе?
   section: 5
   learning_goal: L16.1
   qa_and_buffer_min: 6.5
 learning_outcomes:
 - id: L16.1
-  description: Классифицировать новый случай по четырём осям и объяснить свой выбор.
+  description: Определить место кейса на четырёх осях и объяснить, как положения влияют
+    на результат и выбор контроля.
 - id: L16.2
   description: Прочитать график по знаменателю и различить показатель и конечный исход.
 - id: L16.3

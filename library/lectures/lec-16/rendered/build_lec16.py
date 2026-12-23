@@ -184,19 +184,33 @@ def columns(frame, items, x0, y, w, *, step=False, arrows=False):
             text(frame, x, y + .72, cw, 1.20, item["value"], 30, bold=True)
 
 
+def case_lens(frame, entries):
+    """Место примера на оси, его эффект и существенная связь с другой осью."""
+    gap = .22
+    width = (WIDTH - gap * (len(entries) - 1)) / len(entries)
+    for i, row in enumerate(entries):
+        x = MARGIN + i * (width + gap)
+        prims.rect(frame, x, 5.57, width, 1.24, SURFACE)
+        text(frame, x + .13, 5.67, width - .26, .27, row["label"], 15,
+             color=MID, bold=True)
+        text(frame, x + .13, 6.00, width - .26, .72, row["text"], 15)
+
+
 def evidence(deck, slide):
     frame = background(deck)
     heading(frame, slide)
     photo = media.media_path(slide.meta, LECTURE, slide.sid)
     second = slide.meta.get("media_2")
+    lens = slide.meta.get("case_lens", [])
     w = 5.55 if photo else WIDTH
     if photo and second:
-        picture(frame, photo, 9.56, 2.93, 5.75, 2.30)
-        picture(frame, LECTURE / second, 9.56, 5.27, 5.75, 2.30)
+        picture(frame, photo, 9.56, 2.72 if lens else 2.93, 5.75, 1.75 if lens else 2.30)
+        picture(frame, LECTURE / second, 9.56, 4.54 if lens else 5.27, 5.75, 1.75 if lens else 2.30)
     elif photo:
-        picture(frame, photo, 9.56, 4.02, 5.75, 4.16)
+        picture(frame, photo, 9.56, 3.55 if lens else 4.02, 5.75, 3.43 if lens else 4.16)
         caption = slide.meta.get("image_label", "")
-        text(frame, 6.68, 6.22, 5.75, .48, caption, 15, color=MID, align=PP_ALIGN.CENTER)
+        text(frame, 6.68, 5.23 if lens else 6.22, 5.75, .32, caption, 15,
+             color=MID, align=PP_ALIGN.CENTER)
 
     strip = slide.meta.get("strip_media", [])
     blocks = slide.meta.get("blocks", [])
@@ -219,8 +233,16 @@ def evidence(deck, slide):
             columns(frame, steps, MARGIN, y, w, step=True, arrows=scheme.get("arrows", True))
     body = body_text(slide)
     if body:
-        y = 5.52 if photo or (blocks and steps) else 4.64 if (blocks or steps) else 2.1
-        text(frame, MARGIN, y, w, 6.85 - y, body, 19, color=MID)
+        if lens:
+            y = 4.55 if blocks or steps else 2.15
+            if photo and steps and len(steps) >= 4:
+                y = 5.05
+            text(frame, MARGIN, y, w, 5.47 - y, body, 19, color=MID)
+        else:
+            y = 5.52 if photo or (blocks and steps) else 4.64 if (blocks or steps) else 2.1
+            text(frame, MARGIN, y, w, 6.85 - y, body, 19, color=MID)
+    if lens:
+        case_lens(frame, lens)
     footer(frame, slide)
     return frame
 

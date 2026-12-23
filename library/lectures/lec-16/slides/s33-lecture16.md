@@ -1,61 +1,42 @@
 ---
 id: s33
-type: comparison
-title: При сезонной обратной связи доля успехов ниже
-source: 'Реестр #349 · Срок до обратной связи'
-distribution:
-- label: Секунды и минуты
-  counts:
-  - 99
-  - 52
-  - 19
-  - 2
-- label: Часы и дни
-  counts:
-  - 72
-  - 31
-  - 14
-  - 0
-- label: Недели и месяцы
-  counts:
-  - 66
-  - 31
-  - 26
-  - 3
-- label: Сезоны и годы
-  counts:
-  - 32
-  - 101
-  - 14
-  - 3
-- label: Неясный срок
-  counts:
-  - 0
-  - 4
-  - 6
-  - 9
+type: case
+title: Расходы подменили медицинскую потребность
+source: Obermeyer и соавт. · https://pubmed.ncbi.nlm.nih.gov/31649194/
+scheme:
+  arrows: true
+  rows:
+  - steps:
+    - Расходы
+    - Расчёт риска
+    - Решение об отборе
+case_lens:
+- label: Где на оси
+  text: Цель — выявить потребность в лечении. Модель предсказывает расходы на помощь.
+- label: Как это влияет
+  text: При одинаковом балле потребность могла различаться. Это влияет на отбор.
+- label: Последствия ошибки
+  text: Пациент с высокой потребностью может не попасть в программу.
 ---
 
 ## Видимый текст слайда
 
-# При сезонной обратной связи доля успехов ниже
+# Расходы подменили медицинскую потребность
 
-
+Проверка: сравнить потребность в помощи при одинаковом балле.
 
 ## Заметки лектора
 
-Сегменты по группам (успех / провал / частичный / неясный):
-
-- Секунды и минуты — 99 / 52 / 19 / 2
-- Часы и дни — 72 / 31 / 14 / 0
-- Недели и месяцы — 66 / 31 / 26 / 3
-- Сезоны и годы — 32 / 101 / 14 / 3
-- Неясный срок — 0 / 4 / 6 / 9
-
 **Лектор**
 
-first three buckets sit around 66–70; no simple gradient. The drop is at seasons–years. Do not say duration caused failure: buckets contain unlike domains, methods, and outcomes; “time to computation” differs from outcome horizon/project duration. See & Spray shows why naming the endpoint matters: herbicide use can be measured sooner than yield.
+объяснить mechanism: расходы были proxy для потребности. При меньшем доступе к помощи у пациентов той же тяжести ниже расходы; модель могла недооценивать потребность. Авторская статья оценивает разрыв в отборе, не общую «точность ИИ». Назвать, что критерий успеха должен соответствовать потребности в помощи, а не удобному доступному proxy.
 
 **Источник / знаменатель**
 
-CSV `dataset=verified`, axis2_bucket, `B=S/(S+F)`; exact `n` and all counts: seconds n=172 (P19/U2), hours n=117 (P14/U0), weeks n=126 (P26/U3), seasons n=150 (P14/U3). Source pack; Deere 2025 source `https://roboticsandautomationnews.com/2025/11/05/john-deere-customers-use-autonomous-see-spray-technology-across-5-million-acres-in-2025/96266/` only supports deployment/acres, not yield causality.
+Obermeyer et al., Science 2019, PubMed `https://pubmed.ncbi.nlm.nih.gov/31649194/`; источник из source pack пункт 4; оригинал статьи — Science, `doi:10.1126/science.aax2342`. Не добавлять цифр о 4.8 vs 3.8 или selection 17.7/46.5 без проверки формулировки и популяции; если они потребуются — сверить таблицу первоисточника.
+
+**Вывод по осям**
+
+Где на оси: Цель — выявить потребность в лечении. Модель предсказывает расходы на помощь.
+Как это влияет: При одинаковом балле потребность могла различаться. Это влияет на отбор.
+Последствия ошибки: Пациент с высокой потребностью может не попасть в программу.

@@ -1,6 +1,6 @@
 ---
 type: divider
-title: I. Что поручили системе?
+title: I. Сложность задачи и среда
 media: assets/images/aegis-curiosity-target.jpg
 source: NASA/JPL · https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/
 id: s06
@@ -8,13 +8,13 @@ id: s06
 
 ## Видимый текст слайда
 
-# I. Что поручили системе?
+# I. Сложность задачи и среда
 
-Определяем поручение и неопределённость.
+Что делает задачу трудной?
 
-Смотрим распределение и динамику.
+Какие условия трудно предвидеть?
 
-Кейсы по порядку: AEGIS, IMO, AlphaFold2, Saildrone, CNET.
+AEGIS, IMO, Saildrone и CNET.
 
 ## Заметки лектора
 

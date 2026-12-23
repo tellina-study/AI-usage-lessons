@@ -2,7 +2,7 @@
 
 ## Golos Farfield
 
-Избранные validation-записи взяты из `bond005/sberdevices_golos_100h_farfield`, ревизия `c93949f7140beef4adc404e7b54841e957f81c54`. WAV скопированы без изменения аудиоданных. Сопоставление выполняется с опубликованными эталонными транскрипциями.
+Избранные validation-записи взяты из `bond005/sberdevices_golos_100h_farfield`, ревизия `c93949f7140beef4adc404e7b54841e957f81c54`. Для воспроизведения в аудитории WAV-копии нормализованы по пику до −1 dBFS; исходные файлы в корпусе не изменялись. Текст и длительность записей сохранены. Сопоставление выполняется с опубликованными эталонными транскрипциями.
 
 Авторы исходного корпуса: SberDevices Team, Alexander Denisenko, Angelina Kovalenko, Fedor Minkin, Nikolay Karpov. Источник: [OpenSLR SLR114](https://openslr.org/114/) и [выборка Hugging Face](https://huggingface.co/datasets/bond005/sberdevices_golos_100h_farfield/tree/c93949f7140beef4adc404e7b54841e957f81c54). Условия: [публичная лицензия Golos](https://github.com/salute-developers/golos/blob/master/license/ru.pdf). Данные не используются для установления личности дикторов.
 

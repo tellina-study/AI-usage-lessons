@@ -206,20 +206,27 @@ for name, lab, acoustic, language in [
 lines('sber', [('Эталон','*сбер* облачность вечером',INK),('GigaAM','*сбер* облачность вечером',GREEN),
                ('Whisper','*с две* облачность вечером',RED),('Qwen','*звер* облачность вечером',BLUE)])
 start()
-for i,(label,words) in enumerate([('Эталон',['сбер','—','облачность','вечером']), ('Whisper small',['с','две','облачность','вечером']), ('',['замена','вставка','совпало','совпало'])]):
-    y=123+189*i
-    txt(15,y,label,51,INK,True,415)
-    for j,word in enumerate(words):
-        x=463+484*j
-        if i!=2: panel(x,y-79,461,158,ROSE if j < 2 else MINT)
-        mid(x+230,y,word,53 if i!=2 else 43,INK if i!=2 else RED if j<2 else GREEN,True,429)
-mid(1200,696,'2 ошибки / 3 слова эталона = 66,7% WER',79)
+txt(40,70,'Три вида словесных операций',58,INK,True)
+items=[('ЗАМЕНА','слово эталона заменено другим','завтра → сегодня',ROSE,RED),
+       ('ПРОПУСК','слово эталона отсутствует','завтра → —',CREAM,INK),
+       ('ВСТАВКА','лишнее слово добавлено в ответ','— → сейчас',PALE,BLUE)]
+for i,(head,desc,ex,bg,c) in enumerate(items):
+    x=25+i*800
+    panel(x,150,760,380,bg,r=25)
+    txt(x+36,225,head,50,c,True,680)
+    txt(x+36,325,desc,33,INK,True,680)
+    txt(x+36,435,ex,42,c,True,680)
+panel(50,600,2300,160,INK,r=24)
+mid(1200,680,'WER = (замены + пропуски + вставки) ÷ слова эталона',54,WHITE,True,2180)
 finish('wer-alignment')
 
 start()
-txt(40,80,'Golos Farfield   ·   Микрофон на расстоянии 1, 3 или 5 метров',56,INK,True,2300)
-path([('9 570 записей','для обучения',GREY),('933 записи','для сравнения',INK),('1 916 записей','тест отложен',GREY)],202,411)
-mid(1200,729,'На всех 933 записях сравниваем текст с эталоном',54,BLUE)
+txt(40,65,'Golos Farfield · русские запросы к голосовому устройству',55,INK,True,2300)
+path([('9 570 записей','train · обучение',GREY),('933 записи','validation · сравнение',INK),('1 916 записей','test · отложен',GREY)],160,350)
+mid(1200,555,'Одинаковые записи · проверенные человеком транскрипции',42,BLUE,True,2200)
+mid(1200,625,'Моно WAV · 16 кГц · микрофон на расстоянии 1, 3 или 5 м',37,INK,True,2250)
+mid(1200,695,'Validation: 5 784 эталонных слова · test не запускался',35,MUTED,True,2250)
+mid(1200,765,'Нормализация: нижний регистр · ё→е · без пунктуации · числа словами',29,MUTED,True,2300)
 finish('dataset-profile')
 
 results=[('GigaAM v3 CTC',2.90,GREEN),('Whisper small',37.72,MUTED),('Qwen3-ASR-0.6B',24.93,BLUE),
@@ -399,14 +406,23 @@ def ar(d, a, b, color=BLUE, width=8):
     d.polygon([b,(b[0]-n*math.cos(angle-.55),b[1]-n*math.sin(angle-.55)),(b[0]-n*math.cos(angle+.55),b[1]-n*math.sin(angle+.55))],fill=color)
 def save(im, name): im.save(OUT/name)
 
-# New introduction: a real podcast segment motivates machine-assisted checking.
-im=C();d=ImageDraw.Draw(im);t(d,55,42,'Проверка готового выпуска должна находить расхождения',40,NAVY,True)
-box(d,(75,145,680,620),'#F3F7FA',LINE);t(d,375,225,'ГОТОВЫЙ ВЫПУСК',30,NAVY,True,'mm');t(d,375,330,'Текст',36,BLUE,True,'mm');t(d,375,410,'Синтетические голоса',27,INK,False,'mm');t(d,375,475,'Монтаж и музыка',27,INK,False,'mm')
-ar(d,(710,385),(870,385),GOLD,9)
-box(d,(900,145,1550,620),PALE,BLUE);t(d,1225,225,'ПРОВЕРКА',30,NAVY,True,'mm');t(d,1225,335,'Звук → распознавание',34,INK,True,'mm');t(d,1225,425,'Текст ↔ эталон',36,BLUE,True,'mm');t(d,1225,500,'Пропуски · замены · авторство',26,MUTED,False,'mm')
-box(d,(1685,250,2310,525),'#FFF6E5',GOLD);t(d,1997,320,'ВОПРОС',27,GOLD,True,'mm');t(d,1997,395,'Что именно можно',30,NAVY,True,'mm');t(d,1997,452,'доверить автоматике?',30,NAVY,True,'mm')
-t(d,65,710,'Подкаст — контекст занятия. Сравнение распознавателей дальше — на размеченных запросах Golos.',26,MUTED)
+# Case scene: identify user, action, and the price of losing a critical word.
+im=C();d=ImageDraw.Draw(im);t(d,55,42,'Сцена кейса · короткий голосовой запрос',40,NAVY,True)
+box(d,(70,155,690,620),'#F3F7FA',LINE);t(d,380,220,'ПОЛЬЗОВАТЕЛЬ',30,MUTED,True,'mm');t(d,380,320,'«Афина, завтра…»',39,NAVY,True,'mm');t(d,380,420,'говорит в устройство',28,INK,False,'mm')
+ar(d,(720,380),(870,380),GOLD,9)
+box(d,(900,155,1530,620),PALE,BLUE);t(d,1215,220,'ГОЛОСОВОЙ СЕРВИС',30,BLUE,True,'mm');t(d,1215,325,'аудио → текст',40,NAVY,True,'mm');t(d,1215,420,'текст → погодное приложение',28,INK,False,'mm')
+ar(d,(1560,380),(1705,380),GOLD,9)
+box(d,(1740,155,2330,620),'#FFF6E5',GOLD);t(d,2035,220,'ЦЕНА ОШИБКИ',30,GOLD,True,'mm');t(d,2035,320,'нет «завтра»',40,NAVY,True,'mm');t(d,2035,420,'день прогноза неизвестен',28,INK,False,'mm')
+t(d,65,710,'Задача кейса: выбрать распознаватель и проверить способы снизить ошибки.',27,INK,True)
 save(im,'intro-audio-check.png')
+
+# Live classroom prompt: no prerecorded sound button on this slide.
+im=C();d=ImageDraw.Draw(im);box(d,(70,90,2330,740),NAVY,NAVY,42,4)
+t(d,150,180,'ЖИВОЙ ГОЛОС ЛЕКТОРА',38,CYAN,True)
+t(d,150,365,'«Афина, завтра будет дождь',76,WHITE,True)
+t(d,150,475,'или солнечно?»',76,WHITE,True)
+t(d,150,625,'Слушаем запрос до просмотра ответов моделей',34,'#D6E4F0',False)
+save(im,'live-prompt.png')
 
 # New framing slide makes the two error costs explicit before any audience prompt.
 im=C();d=ImageDraw.Draw(im);t(d,55,42,'Для проверки важны и смысл, и точные слова',40,NAVY,True)

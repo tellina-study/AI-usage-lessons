@@ -1,16 +1,46 @@
 clips:
-  - {slide: 2, file: S14-bez-podkladki.mp3, label: "Подкаст · 15 с", start: 136.0, end: 151.0}
-  - {slide: 4, file: G000089.wav, label: "Прогноз · 2,45 с"}
-  - {slide: 6, file: G000418.wav, label: "Бенин · 4,69 с"}
-  - {slide: 11, file: G000001.wav, label: "Сбер · 2,84 с"}
-  - {slide: 16, file: G000062.wav, label: "Река · 3,86 с"}
-  - {slide: 16, file: G000076.wav, label: "Атмосфера · 6,30 с"}
-  - {slide: 18, file: G000007.wav, label: "Канал · 4,19 с"}
-  - {slide: 18, file: G000116.wav, label: "Вставка · проверка"}
-  - {slide: 25, file: G000089.wav, label: "Погода · 2,45 с"}
-  - {slide: 26, file: G000175.wav, label: "Номер · 3,43 с"}
-  - {slide: 27, file: G000013.wav, label: "Видеозвонок · 6,63 с"}
-  - {slide: 30, file: S14-bez-podkladki.mp3, label: "Голоса · 15 с", start: 136.0, end: 151.0}
-  - {slide: 33, file: S14-bez-podkladki.mp3, label: "Без подложки · 10 с", start: 20.0, end: 30.0}
-  - {slide: 33, file: S14-s-podkladkoy.mp3, label: "С музыкой · 10 с", start: 20.0, end: 30.0}
-  - {slide: 35, file: G000089.wav, label: "Возврат · 2,45 с"}
+- slide: 6
+  file: G000418.wav
+  label: Бенин · 4,69 с
+- slide: 11
+  file: G000001.wav
+  label: Сбер · 2,84 с
+- slide: 16
+  file: G000062.wav
+  label: Река · 3,86 с
+- slide: 16
+  file: G000076.wav
+  label: Атмосфера · 6,30 с
+- slide: 18
+  file: G000007.wav
+  label: Канал · 4,19 с
+- slide: 18
+  file: G000116.wav
+  label: Вставка · проверка
+- slide: 25
+  file: G000089.wav
+  label: Погода · 2,45 с
+- slide: 26
+  file: G000175.wav
+  label: Номер · 3,43 с
+- slide: 27
+  file: G000013.wav
+  label: Видеозвонок · 6,63 с
+- slide: 30
+  file: S14-bez-podkladki.mp3
+  label: Голоса · 15 с
+  start: 136.0
+  end: 151.0
+- slide: 33
+  file: S14-bez-podkladki.mp3
+  label: Без подложки · 10 с
+  start: 20.0
+  end: 30.0
+- slide: 33
+  file: S14-s-podkladkoy.mp3
+  label: С музыкой · 10 с
+  start: 20.0
+  end: 30.0
+- slide: 35
+  file: G000089.wav
+  label: Возврат · 2,45 с

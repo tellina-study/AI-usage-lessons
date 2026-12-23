@@ -41,56 +41,53 @@ slides:
     primary: Семинар 15 · Распознавание речи, голоса и фоновых звуков
 - id: n02
   file: slides/n02-intro-audio-check.md
-  type: assertion_visual
+  type: problem_scenario
   duration_min: 1.5
-  assertion: Готовый выпуск проще проверять, если звук и текст можно сопоставить
-  learning_goal: Понять задачу автоматической сверки речи с готовым текстом
+  assertion: Команда голосового сервиса должна выбрать распознаватель для коротких запросов о погоде.
+  learning_goal: Понять пользователя, задачу и цену ошибки в кейсе.
   visual:
     figure: intro-audio-check.png
-    pattern: assertion_evidence
-    primary: Готовый выпуск проще проверять, если звук и текст можно сопоставить
-    backup: Подкаст курса — контекст занятия; сравнение моделей проведено на размеченных запросах Golos.
+    pattern: problem_scenario
+    primary: Команда голосового сервиса должна выбрать распознаватель для коротких запросов о погоде.
 - id: n03
   file: slides/n03-intro-why-check.md
   type: assertion_visual
   duration_min: 1
-  assertion: Сверка оценивает и общий смысл, и точность важных деталей
-  learning_goal: Различать общий смысл запроса и значимые слова в расшифровке
+  assertion: Для сравнения всем системам дают одну запись и оценивают текст по одной эталонной расшифровке.
+  learning_goal: Понять устройство кейса и критерий выбора до просмотра результатов.
   visual:
-    figure: intro-why-check.png
     pattern: assertion_evidence
-    primary: Сверка оценивает и общий смысл, и точность важных деталей
-    backup: Вопросы ведущий задаёт после предъявления исходной записи и вариантов ответа.
+    primary: Для сравнения всем системам дают одну запись и оценивают текст по одной эталонной расшифровке.
 - id: n04
   file: slides/n04-opening-waveform.md
   type: problem_scenario
   duration_min: 1.5
-  assertion: Запомните первые два слова и последнее слово запроса.
-  learning_goal: На какой день нужен прогноз?
+  assertion: 'Исходный запрос: «Афина, завтра будет дождь или солнечно?»'
+  learning_goal: Услышать конкретную фразу до просмотра ответов моделей.
   visual:
-    figure: opening-waveform.png
+    figure: live-prompt.png
     pattern: problem_scenario
-    primary: Запомните первые два слова и последнее слово запроса.
+    primary: 'Исходный запрос: «Афина, завтра будет дождь или солнечно?»'
 - id: n05
   file: slides/n05-sample-transcripts-000089.md
   type: assertion_visual
   duration_min: 2
-  assertion: Вариант В сохранил тему вопроса, но потерял дату.
-  learning_goal: Куда пропало «завтра»?
+  assertion: Qwen потеряла слово «завтра»; GigaAM сохранила весь эталон, Whisper сохранила день, но изменила
+    другие слова.
+  learning_goal: Сопоставить эталон и полные ответы трёх моделей до вопроса залу.
   visual:
-    figure: sample-transcripts-000089.png
     pattern: sample_transcripts_000089
-    primary: Вариант В сохранил тему вопроса, но потерял дату.
+    primary: Qwen потеряла слово «завтра»; GigaAM сохранила весь эталон, Whisper сохранила день, но изменила
+      другие слова.
 - id: n06
   file: slides/n06-benin.md
   type: assertion_visual
   duration_min: 2
-  assertion: В запросе «джой в стране бенин какая валюта» две системы из трёх сохранили название страны.
-  learning_goal: Кто лучше услышал название страны?
+  assertion: На втором примере GigaAM ошиблась в названии страны, а Whisper и Qwen сохранили «Бенин».
+  learning_goal: Не выбирать систему по одному удачному примеру.
   visual:
-    figure: benin.png
     pattern: benin
-    primary: В запросе «джой в стране бенин какая валюта» две системы из трёх сохранили название страны.
+    primary: На втором примере GigaAM ошиблась в названии страны, а Whisper и Qwen сохранили «Бенин».
 - id: n07
   file: slides/n07-asr-theory.md
   type: assertion_visual

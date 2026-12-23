@@ -1,56 +1,104 @@
-seminar: "15"
+seminar: '15'
 issue: 383
 langs:
   ru:
     slides: slides
     deck: deck.yaml
     out: sem-15.pptx
-    blocks: [Введение, Первые модели, Устройство моделей, Тест и базовое сравнение, Внешняя LLM, Обучение языковой части, Полное обучение, Итог ASR, Другие аудиозадачи, Заключение]
+    blocks:
+    - Введение
+    - Кейс 1. Готовые распознаватели
+    - Кейс 2. Внешний редактор
+    - Кейс 3. Дообучение
+    - Другие задачи анализа звука
+    - Заключение
 razmetka:
   n:
     rows:
-      - [1, 3, 0, null]
-      - [4, 6, 1, null]
-      - [7, 10, 2, null]
-      - [11, 14, 3, null]
-      - [15, 19, 4, null]
-      - [20, 23, 5, null]
-      - [24, 28, 6, null]
-      - [29, 29, 7, null]
-      - [30, 34, 8, null]
-      - [35, 36, 9, null]
-    stages: []
+    - - 1
+      - 2
+      - 0
+      - null
+    - - 3
+      - 15
+      - 1
+      - 0
+    - - 16
+      - 24
+      - 2
+      - 1
+    - - 25
+      - 38
+      - 3
+      - 2
+    - - 39
+      - 44
+      - 4
+      - null
+    - - 45
+      - 46
+      - 5
+      - null
+    stages:
+    - 1
+    - 2
+    - 3
 genres:
   hero_cover: cover_centered
+  case_divider_quote: case_divider
+  question_with_option_cards: question
 pattern_role:
   question_with_option_cards: question
 vote_patterns: []
-divider_patterns: []
+divider_patterns:
+- case_divider_quote
 gold_quote_sids: {}
 quote_role_force: {}
 deck_yaml:
-  central_question_patterns: []
+  central_question_patterns:
+  - reflection_question
+  - question_with_option_cards
   axis_pattern: null
   head_defaults:
     seminar_number: 15
-    audience: "3 курс, бакалавриат; лекционный формат с вопросами залу"
-    format: "Лекция с заранее подготовленными демонстрациями, открытыми вопросами и раскрытием результатов; самостоятельной работы студентов нет"
+    audience: 3 курс, бакалавриат; лекционный формат с вопросами залу
+    format: Лекция с заранее подготовленными демонстрациями, открытыми вопросами и
+      раскрытием результатов; самостоятельной работы студентов нет
     language: ru
     slot_min: 90
 notes:
   bands:
-    разделитель: [100, 450]
-    голосование: [100, 450]
-    содержательный: [100, 450]
-    опорный: [100, 450]
+    разделитель:
+    - 100
+    - 450
+    голосование:
+    - 100
+    - 450
+    содержательный:
+    - 100
+    - 450
+    опорный:
+    - 100
+    - 450
     обложка: null
   anchor: {}
 svodka:
-  case_divider_patterns: []
+  case_divider_patterns:
+  - case_divider_quote
   scene_pattern: problem_scenario
-  nachalo_default: "сравнение моделей"
+  nachalo_default: сравнение моделей
   zal:
     question_with_option_cards: вопросы залу
+    reflection_question: вопросы залу
 sluzhebnoe:
-  timing_patterns: [hero_cover]
+  timing_patterns:
+  - hero_cover
   razdely: []
+case_track:
+- Готовые ASR
+- Редактор
+- Дообучение
+case_idx:
+  n03: 0
+  n16: 1
+  n25: 2

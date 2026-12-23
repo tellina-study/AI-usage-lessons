@@ -1,46 +1,52 @@
 clips:
+- slide: 4
+  file: G000089.wav
+  label: Оригинал Golos · 2,45 с
+- slide: 5
+  file: G000089.wav
+  label: Повтор записи · 2,45 с
 - slide: 6
   file: G000418.wav
   label: Бенин · 4,69 с
 - slide: 11
   file: G000001.wav
   label: Сбер · 2,84 с
-- slide: 16
+- slide: 21
   file: G000062.wav
   label: Река · 3,86 с
-- slide: 16
+- slide: 21
   file: G000076.wav
   label: Атмосфера · 6,30 с
-- slide: 18
+- slide: 23
   file: G000007.wav
   label: Канал · 4,19 с
-- slide: 18
+- slide: 23
   file: G000116.wav
-  label: Вставка · проверка
-- slide: 25
+  label: Вставка «сбер»
+- slide: 34
   file: G000089.wav
   label: Погода · 2,45 с
-- slide: 26
+- slide: 35
   file: G000175.wav
   label: Номер · 3,43 с
-- slide: 27
+- slide: 36
   file: G000013.wav
   label: Видеозвонок · 6,63 с
-- slide: 30
+- slide: 40
   file: S14-bez-podkladki.mp3
   label: Голоса · 15 с
   start: 136.0
   end: 151.0
-- slide: 33
+- slide: 43
   file: S14-bez-podkladki.mp3
   label: Без подложки · 10 с
   start: 20.0
   end: 30.0
-- slide: 33
+- slide: 43
   file: S14-s-podkladkoy.mp3
   label: С музыкой · 10 с
   start: 20.0
   end: 30.0
-- slide: 35
+- slide: 45
   file: G000089.wav
   label: Возврат · 2,45 с

@@ -1,7 +1,7 @@
 ---
 id: n10
 type: assertion_visual
-duration_min: 2.5
+duration_min: 2
 assertion: Аудиокодер извлекает признаки звука. Языковая часть строит по ним текст.
 learning_goal: Какие части Qwen можно обучать отдельно?
 visual:

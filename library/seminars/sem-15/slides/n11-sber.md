@@ -1,7 +1,7 @@
 ---
 id: n11
 type: assertion_visual
-duration_min: 2
+duration_min: 1.5
 assertion: Сколько слов надо заменить, убрать или добавить, чтобы одна строка превратилась в другую?
 learning_goal: «Сбер», «с две» или «звер»?
 visual:

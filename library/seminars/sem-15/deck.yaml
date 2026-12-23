@@ -3,16 +3,12 @@
 # Поля слайдов — из фронтматтера самих слайдов; правьте слайд, а не этот файл.
 #
 # Хронометраж по блокам (считан, не переписан):
-#   Введение   n01–n03    3.00 мин
-#   Первые модели n04–n06    5.50 мин
-#   Устройство моделей n07–n10   10.00 мин
-#   Тест и базовое сравнение n11–n14    8.50 мин
-#   Внешняя LLM n15–n19   13.00 мин
-#   Обучение языковой части n20–n23   13.00 мин
-#   Полное обучение n24–n28   13.00 мин
-#   Итог ASR   n29–n29    4.00 мин
-#   Другие аудиозадачи n30–n34   11.00 мин
-#   Заключение n35–n36    4.00 мин
+#   Введение   n01–n02    1.50 мин
+#   Кейс 1. Готовые распознаватели n03–n15   25.00 мин
+#   Кейс 2. Внешний редактор n16–n24   15.50 мин
+#   Кейс 3. Дообучение n25–n38   26.00 мин
+#   Другие задачи анализа звука n39–n44   13.00 мин
+#   Заключение n45–n46    4.00 мин
 #   ИТОГО                  85.00 мин при слоте 90
 
 deck:
@@ -23,9 +19,10 @@ deck:
   format: Лекция с заранее подготовленными демонстрациями, открытыми вопросами и раскрытием результатов;
     самостоятельной работы студентов нет
   cover_hook: null
-  central_question: null
+  central_question: Какую строку можно отправить в погодный сервис, если для действия нужен день? Где
+    следует переспросить?
   language: ru
-  slide_count: 36
+  slide_count: 46
   axis: null
   slot_min: 90
 slides:
@@ -40,17 +37,7 @@ slides:
     pattern: hero_cover
     primary: Семинар 15 · Распознавание речи, голоса и фоновых звуков
 - id: n02
-  file: slides/n02-intro-audio-check.md
-  type: problem_scenario
-  duration_min: 1.5
-  assertion: Команда голосового сервиса должна выбрать распознаватель для коротких запросов о погоде.
-  learning_goal: Понять пользователя, задачу и цену ошибки в кейсе.
-  visual:
-    figure: intro-audio-check.png
-    pattern: problem_scenario
-    primary: Команда голосового сервиса должна выбрать распознаватель для коротких запросов о погоде.
-- id: n03
-  file: slides/n03-intro-why-check.md
+  file: slides/n02-intro-why-check.md
   type: assertion_visual
   duration_min: 1
   assertion: Для сравнения всем системам дают одну запись и оценивают текст по одной эталонной расшифровке.
@@ -58,6 +45,14 @@ slides:
   visual:
     pattern: assertion_evidence
     primary: Для сравнения всем системам дают одну запись и оценивают текст по одной эталонной расшифровке.
+- id: n03
+  file: slides/n03-case-asr.md
+  type: case_divider_quote
+  duration_min: 0.5
+  assertion: Кейс 1. Как выбрать распознаватель
+  learning_goal: Кейс 1. Как выбрать распознаватель
+  visual:
+    pattern: case_divider_quote
 - id: n04
   file: slides/n04-opening-waveform.md
   type: problem_scenario
@@ -71,18 +66,19 @@ slides:
 - id: n05
   file: slides/n05-sample-transcripts-000089.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 2.5
   assertion: Qwen потеряла слово «завтра»; GigaAM сохранила весь эталон, Whisper сохранила день, но изменила
     другие слова.
   learning_goal: Сопоставить эталон и полные ответы трёх моделей до вопроса залу.
   visual:
-    pattern: sample_transcripts_000089
+    figure: sample-transcripts-000089.png
+    pattern: reflection_question
     primary: Qwen потеряла слово «завтра»; GigaAM сохранила весь эталон, Whisper сохранила день, но изменила
       другие слова.
 - id: n06
   file: slides/n06-benin.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 1.5
   assertion: На втором примере GigaAM ошиблась в названии страны, а Whisper и Qwen сохранили «Бенин».
   learning_goal: Не выбирать систему по одному удачному примеру.
   visual:
@@ -121,7 +117,7 @@ slides:
 - id: n10
   file: slides/n10-qwen-base.md
   type: assertion_visual
-  duration_min: 2.5
+  duration_min: 2
   assertion: Аудиокодер извлекает признаки звука. Языковая часть строит по ним текст.
   learning_goal: Какие части Qwen можно обучать отдельно?
   visual:
@@ -131,7 +127,7 @@ slides:
 - id: n11
   file: slides/n11-sber.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 1.5
   assertion: Сколько слов надо заменить, убрать или добавить, чтобы одна строка превратилась в другую?
   learning_goal: «Сбер», «с две» или «звер»?
   visual:
@@ -141,7 +137,7 @@ slides:
 - id: n12
   file: slides/n12-wer-alignment.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 1.5
   assertion: WER = (замены + пропуски + вставки) / число слов в эталоне.
   learning_goal: Как получилось две ошибки в одном обращении?
   visual:
@@ -159,17 +155,59 @@ slides:
     pattern: dataset_profile
     primary: На каждую запись приходится одна расшифровка от модели. Всего в эталонах 5 784 слова.
 - id: n14
-  file: slides/n14-wer-baseline.md
+  file: slides/n14-asr-protocol.md
+  type: content
+  duration_min: 1.5
+  assertion: Замер 1. Три системы на одних и тех же 933 WAV
+  learning_goal: Замер 1. Три системы на одних и тех же 933 WAV
+  visual:
+    figure: asr-passport.png
+    pattern: content
+- id: n15
+  file: slides/n15-wer-baseline.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 2.5
   assertion: Если нам нужна именно Qwen, какую часть её ошибок можно исправить?
   learning_goal: На коротких русских запросах лидирует GigaAM
   visual:
     figure: wer-baseline.png
     pattern: wer_baseline
     primary: Если нам нужна именно Qwen, какую часть её ошибок можно исправить?
-- id: n15
-  file: slides/n15-llm-input.md
+- id: n16
+  file: slides/n16-case-editor.md
+  type: case_divider_quote
+  duration_min: 0.5
+  assertion: Кейс 2. Можно ли исправить уже готовый текст?
+  learning_goal: Кейс 2. Можно ли исправить уже готовый текст?
+  visual:
+    pattern: case_divider_quote
+- id: n17
+  file: slides/n17-editor-scene.md
+  type: problem_scenario
+  duration_min: 1
+  assertion: Сцена. Редактор получает неполную строку
+  learning_goal: Сцена. Редактор получает неполную строку
+  visual:
+    pattern: problem_scenario
+- id: n18
+  file: slides/n18-editor-question.md
+  type: question_with_option_cards
+  duration_min: 1
+  assertion: Как разрешить редактору менять ответ?
+  learning_goal: Как разрешить редактору менять ответ?
+  visual:
+    pattern: question_with_option_cards
+- id: n19
+  file: slides/n19-editor-protocol.md
+  type: content
+  duration_min: 1.5
+  assertion: Замер 2. Как устроены два режима редактора
+  learning_goal: Замер 2. Как устроены два режима редактора
+  visual:
+    figure: editor-passport.png
+    pattern: content
+- id: n20
+  file: slides/n20-llm-input.md
   type: assertion_visual
   duration_min: 2
   assertion: У редактора есть текст Qwen. Запись и эталон ему недоступны.
@@ -178,18 +216,18 @@ slides:
     figure: llm-input.png
     pattern: llm_input
     primary: У редактора есть текст Qwen. Запись и эталон ему недоступны.
-- id: n16
-  file: slides/n16-llm-edits.md
+- id: n21
+  file: slides/n21-llm-edits.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: Обе замены прошли одно и то же правило приёма.
   learning_goal: Редактор исправил название реки и испортил вопрос об атмосфере
   visual:
     figure: llm-edits.png
     pattern: llm_edits
     primary: Обе замены прошли одно и то же правило приёма.
-- id: n17
-  file: slides/n17-llm-single-outcomes.md
+- id: n22
+  file: slides/n22-llm-single-outcomes.md
   type: assertion_visual
   duration_min: 2
   assertion: После редактора стало на 20 словесных ошибок больше.
@@ -198,98 +236,131 @@ slides:
     figure: llm-single-outcomes.png
     pattern: llm_single_outcomes
     primary: После редактора стало на 20 словесных ошибок больше.
-- id: n18
-  file: slides/n18-llm-pipelines.md
+- id: n23
+  file: slides/n23-llm-pipelines.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: Теперь новое слово должно встретиться в расшифровке GigaAM.
   learning_goal: Поможет ли вторая расшифровка?
   visual:
     figure: llm-pipelines.png
     pattern: llm_pipelines
     primary: Теперь новое слово должно встретиться в расшифровке GigaAM.
-- id: n19
-  file: slides/n19-llm-supported-outcomes.md
+- id: n24
+  file: slides/n24-llm-supported-outcomes.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: WER исходной Qwen снизился с 24,93% до 23,27%. У самой GigaAM он составляет 2,90%.
   learning_goal: Две расшифровки помогли. Куда всё же делось «завтра»?
   visual:
     figure: llm-supported-outcomes.png
     pattern: llm_supported_outcomes
     primary: WER исходной Qwen снизился с 24,93% до 23,27%. У самой GigaAM он составляет 2,90%.
-- id: n20
-  file: slides/n20-qwen-text-only.md
+- id: n25
+  file: slides/n25-case-train.md
+  type: case_divider_quote
+  duration_min: 0.5
+  assertion: Кейс 3. Какие части Qwen дообучать?
+  learning_goal: Кейс 3. Какие части Qwen дообучать?
+  visual:
+    pattern: case_divider_quote
+- id: n26
+  file: slides/n26-train-scene.md
+  type: problem_scenario
+  duration_min: 1
+  assertion: Сцена. Теперь можно менять веса
+  learning_goal: Сцена. Теперь можно менять веса
+  visual:
+    pattern: problem_scenario
+- id: n27
+  file: slides/n27-train-question.md
+  type: question_with_option_cards
+  duration_min: 1
+  assertion: Что обновить в распознавателе?
+  learning_goal: Что обновить в распознавателе?
+  visual:
+    pattern: question_with_option_cards
+- id: n28
+  file: slides/n28-qwen-text-only.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2
   assertion: Аудиокодер сохраняет веса и продолжает обрабатывать каждую запись.
   learning_goal: Что изменится, если учить только языковую часть?
   visual:
     figure: qwen-text-only.png
     pattern: qwen_text_only
     primary: Аудиокодер сохраняет веса и продолжает обрабатывать каждую запись.
-- id: n21
-  file: slides/n21-learning.md
+- id: n29
+  file: slides/n29-learning.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2
   assertion: При обучении эталон задаёт верное продолжение. При распознавании этого текста у модели нет.
   learning_goal: Откуда модель узнаёт, что ошиблась?
   visual:
     figure: learning.png
     pattern: learning
     primary: При обучении эталон задаёт верное продолжение. При распознавании этого текста у модели нет.
-- id: n22
-  file: slides/n22-training-branches.md
+- id: n30
+  file: slides/n30-training-branches.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 1.5
   assertion: В обеих ветвях одинаковы стартовые веса, примеры и число обновлений.
   learning_goal: Как сравнить два способа обучения?
   visual:
     figure: training-branches.png
     pattern: training_branches
     primary: В обеих ветвях одинаковы стартовые веса, примеры и число обновлений.
-- id: n23
-  file: slides/n23-text-result.md
+- id: n31
+  file: slides/n31-train-protocol.md
+  type: content
+  duration_min: 1.5
+  assertion: Замер 3. Два независимых запуска от одной Qwen
+  learning_goal: Замер 3. Два независимых запуска от одной Qwen
+  visual:
+    figure: train-passport.png
+    pattern: content
+- id: n32
+  file: slides/n32-text-result.md
   type: assertion_visual
-  duration_min: 4
+  duration_min: 3
   assertion: Ошибок стало 804 вместо 1 442. WER снизился с 24,93% до 13,90%.
   learning_goal: «Афина завтра» вернулось без изменения аудиокодера
   visual:
     figure: text-result.png
     pattern: text_result
     primary: Ошибок стало 804 вместо 1 442. WER снизился с 24,93% до 13,90%.
-- id: n24
-  file: slides/n24-qwen-full.md
+- id: n33
+  file: slides/n33-qwen-full.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 1.5
   assertion: Начинаем с той же исходной Qwen. Меняется состав обучаемых параметров.
   learning_goal: Теперь разрешим менять все веса
   visual:
     figure: qwen-full.png
     pattern: qwen_full
     primary: Начинаем с той же исходной Qwen. Меняется состав обучаемых параметров.
-- id: n25
-  file: slides/n25-full-result.md
+- id: n34
+  file: slides/n34-full-result.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: После полного обучения осталось 765 ошибок на 5 784 слова. WER составил 13,23%.
   learning_goal: На первой записи совпали все шесть слов
   visual:
     figure: full-result.png
     pattern: full_result
     primary: После полного обучения осталось 765 ошибок на 5 784 слова. WER составил 13,23%.
-- id: n26
-  file: slides/n26-missing-zero.md
+- id: n35
+  file: slides/n35-missing-zero.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2
   assertion: Сравните последние слова с тем, как вы записали бы этот номер цифрами.
   learning_goal: Какой номер прозвучал в запросе?
   visual:
     figure: missing-zero.png
     pattern: missing_zero
     primary: Сравните последние слова с тем, как вы записали бы этот номер цифрами.
-- id: n27
-  file: slides/n27-error-cost.md
+- id: n36
+  file: slides/n36-error-cost.md
   type: assertion_visual
   duration_min: 2
   assertion: Слева эталон, справа ответ модели. В обоих случаях нужны две операции над словами.
@@ -298,48 +369,56 @@ slides:
     figure: error-cost.png
     pattern: error_cost
     primary: Слева эталон, справа ответ модели. В обоих случаях нужны две операции над словами.
-- id: n28
-  file: slides/n28-full-outcomes.md
+- id: n37
+  file: slides/n37-full-outcomes.md
   type: assertion_visual
-  duration_min: 3
+  duration_min: 2.5
   assertion: Для каждого запроса сравнили число ошибок до и после смены варианта обучения.
   learning_goal: На 39 ошибок меньше, но 98 запросов стали хуже
   visual:
     figure: full-outcomes.png
     pattern: full_outcomes
     primary: Для каждого запроса сравнили число ошибок до и после смены варианта обучения.
-- id: n29
-  file: slides/n29-wer-improvement.md
+- id: n38
+  file: slides/n38-wer-improvement.md
   type: assertion_visual
-  duration_min: 4
+  duration_min: 3
   assertion: Все варианты оценены на выборке разработки. Время и память указаны для обучения.
   learning_goal: Какую систему выбрать для этих запросов?
   visual:
     figure: wer-improvement.png
     pattern: wer_improvement
     primary: Все варианты оценены на выборке разработки. Время и память указаны для обучения.
-- id: n30
-  file: slides/n30-beyond-text.md
+- id: n39
+  file: slides/n39-audio-section.md
+  type: content
+  duration_min: 1
+  assertion: Что можно узнать из записи помимо слов?
+  learning_goal: Что можно узнать из записи помимо слов?
+  visual:
+    pattern: content
+- id: n40
+  file: slides/n40-beyond-text.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 2.5
   assertion: Какие события можно привязать ко времени, если снова включить звук?
   learning_goal: Что теряется даже в точной расшифровке?
   visual:
     figure: beyond-text.png
     pattern: beyond_text
     primary: Какие события можно привязать ко времени, если снова включить звук?
-- id: n31
-  file: slides/n31-diarization-timeline.md
+- id: n41
+  file: slides/n41-diarization-timeline.md
   type: assertion_visual
-  duration_min: 2
+  duration_min: 2.5
   assertion: Диаризация группирует интервалы речи по голосам. У меток А и Б пока нет имён.
   learning_goal: Где сменился голос?
   visual:
     figure: diarization-timeline.png
     pattern: diarization_timeline
     primary: Диаризация группирует интервалы речи по голосам. У меток А и Б пока нет имён.
-- id: n32
-  file: slides/n32-voice-search.md
+- id: n42
+  file: slides/n42-voice-search.md
   type: assertion_visual
   duration_min: 3
   assertion: Проверка 1:1 сравнивает с одним образцом. При поиске 1:N система выбирает среди нескольких.
@@ -348,8 +427,8 @@ slides:
     figure: voice-search.png
     pattern: voice_search
     primary: Проверка 1:1 сравнивает с одним образцом. При поиске 1:N система выбирает среди нескольких.
-- id: n33
-  file: slides/n33-audio-events-timeline.md
+- id: n43
+  file: slides/n43-audio-events-timeline.md
   type: assertion_visual
   duration_min: 2
   assertion: Схема монтажа С14 и окон YAMNet. Для этих дорожек оценки модели не вычислялись.
@@ -358,8 +437,8 @@ slides:
     figure: audio-events-timeline.png
     pattern: audio_events_timeline
     primary: Схема монтажа С14 и окон YAMNet. Для этих дорожек оценки модели не вычислялись.
-- id: n34
-  file: slides/n34-alc-study-pipeline.md
+- id: n44
+  file: slides/n44-alc-study-pipeline.md
   type: assertion_visual
   duration_min: 2
   assertion: Для ложной тревоги запись из нижнего класса должна ошибочно попасть в верхний.
@@ -368,8 +447,8 @@ slides:
     figure: alc-study-pipeline.png
     pattern: alc_study_pipeline
     primary: Для ложной тревоги запись из нижнего класса должна ошибочно попасть в верхний.
-- id: n35
-  file: slides/n35-afina-return.md
+- id: n45
+  file: slides/n45-afina-return.md
   type: assertion_visual
   duration_min: 2
   assertion: Строгое снижение числа ошибок в четырёх вариантах без одиночного редактора встретилось у
@@ -380,8 +459,8 @@ slides:
     pattern: afina_return
     primary: Строгое снижение числа ошибок в четырёх вариантах без одиночного редактора встретилось у
       4 из 933 записей.
-- id: n36
-  file: slides/n36-decision.md
+- id: n46
+  file: slides/n46-decision.md
   type: summary
   duration_min: 2
   assertion: Сравнивайте на общих записях. Отдельно проверяйте слова и числа, от которых зависит действие.

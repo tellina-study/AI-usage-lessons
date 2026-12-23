@@ -1,200 +1,252 @@
-"""Сборка Л16 на deckkit. Распределения рисуются векторными полосами."""
-from dataclasses import replace
+"""Сборка Л16 на deckkit. Графики остаются редактируемыми объектами PPTX."""
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tools" / "presentation-build"))
-from pptx.dml.color import RGBColor
-from deckkit import markup, media, metrics, prims, refdeck, slidefile
+
+from deckkit import markup, media, metrics, prims, slidefile
 from deckkit.theme import DEEP, GOLD, MID, SLIDE_W, SLIDE_H, SURFACE, WHITE
-from pptx.enum.text import PP_ALIGN
+from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches
 
 LECTURE = ROOT / "library" / "lectures" / "lec-16"
-GEOMETRY = replace(refdeck.G, hero_w=8.6, divider_img_w=6.0)
-COLORS = tuple(RGBColor.from_string(c) for c in ("19776E", "B65042", "8A929D", "DCE2E9"))
+MARGIN = .55
+WIDTH = SLIDE_W - 2 * MARGIN
+COLORS = tuple(map(RGBColor.from_string, ("19776E", "B65042", "8A929D", "DCE2E9")))
 OUTCOMES = ("Успех", "Провал", "Частично", "Неясно")
+SCALE = (30, 23, 19, 15)
 
 
-def distribution(deck, slide, g):
-    shape = prims.blank(deck)
-    prims.rect(shape, 0, 0, SLIDE_W, SLIDE_H, WHITE)
-    refdeck.heading(shape, slide, g)
-    refdeck.gold_tick(shape, slide.sid, g.mx, slide.tick_y, g)
+def text(frame, x, y, w, h, value, size=19, *, color=DEEP, bold=False,
+         align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
+    if not value:
+        return
+    selected = next((pt for pt in SCALE if pt <= size and
+                     metrics.est_h(value, pt, w, 1.04, bold) <= h), 15)
+    return prims.text_box(frame, x, y, w, h, value, size=selected, bold=bold,
+                          color=color, align=align, anchor=anchor, ls=1.04)
+
+
+def background(deck, color=WHITE):
+    frame = prims.blank(deck)
+    prims.rect(frame, 0, 0, SLIDE_W, SLIDE_H, color)
+    return frame
+
+
+def heading(frame, slide):
+    text(frame, MARGIN, .39, WIDTH, 1.05, slide.title, 30, bold=True)
+    prims.rect(frame, MARGIN, 1.49, .72, .045, GOLD)
+
+
+def footer(frame, slide, *, color=MID):
+    source = str(slide.meta.get("source", ""))
+    link = re.search(r"https?://[^\s]+", source)
+    label = source[:link.start()].strip(" ·;") if link else source
+    if not label and link:
+        label = "Источник"
+    if label:
+        box = text(frame, MARGIN, 7.02, WIDTH - .60, .35, label, 15, color=color)
+        if link:
+            box.click_action.hyperlink.address = link.group()
+    text(frame, 12.22, 7.02, .55, .35, slide.sid[1:], 15, color=color,
+         align=PP_ALIGN.RIGHT)
+
+
+def body_text(slide):
+    return "\n".join(value for kind, value in slidefile.body_blocks(slide) if kind != "head")
+
+
+def picture(frame, path, cx, cy, max_w, max_h, *, fill=False):
+    ratio = media.img_ar(path, path.name)
+    if fill:
+        shape = frame.shapes.add_picture(str(path), Inches(cx - max_w / 2),
+                                         Inches(cy - max_h / 2), Inches(max_w), Inches(max_h))
+        wanted = max_w / max_h
+        if ratio > wanted:
+            shape.crop_left = shape.crop_right = (1 - wanted / ratio) / 2
+        else:
+            shape.crop_top = shape.crop_bottom = (1 - ratio / wanted) / 2
+    else:
+        w = min(max_w, max_h * ratio)
+        h = w / ratio
+        frame.shapes.add_picture(str(path), Inches(cx - w / 2), Inches(cy - h / 2),
+                                 Inches(w), Inches(h))
+
+
+def distribution(deck, slide):
+    frame = background(deck)
+    heading(frame, slide)
     rows = slide.meta["distribution"]
-    slot = min(0.94, 4.12 / len(rows))
-    bar_x, bar_w = 3.78, 6.40
+    text(frame, MARGIN, 1.72, WIDTH, .40,
+         "Полосы: все исходы группы. Справа: успехи среди успехов и провалов.", 19)
+    bar_x, bar_w = 3.65, 6.05
     for fraction in (0, .5, 1):
         x = bar_x + bar_w * fraction
-        prims.text_box(shape, x - .34, 1.64, .68, .33, f"{fraction:.0%}",
-                       size=12, align=PP_ALIGN.CENTER)
-        prims.line(shape, x, 1.98, x, 2.0 + slot * (len(rows) - 1) + .36, COLORS[3], 0.6)
-    prims.text_box(shape, 10.70, 1.64, 2.05, .33, "Успехи из всех¹", size=12)
+        text(frame, x - .34, 2.28, .68, .34, f"{fraction:.0%}", 15, align=PP_ALIGN.CENTER)
+        prims.line(frame, x, 2.65, x, 6.00, COLORS[3], 0.7)
     for i, row in enumerate(rows):
         label, counts = row["label"], row["counts"]
         total = sum(counts)
-        y = 2.02 + i * slot
-        prims.text_box(shape, g.mx, y, 3.12, .43, label, size=16, bold=True)
+        y = 2.70 + i * min(.75, 3.20 / len(rows))
+        text(frame, MARGIN, y, 2.96, .44, label, 19, bold=True)
         x = bar_x
         for color, count in zip(COLORS, counts):
-            width = bar_w * count / total
+            w = bar_w * count / total
             if count:
-                prims.rect(shape, x, y + .02, width, .31, color)
-            x += width
-        rate = f"{100 * counts[0] / total:.0f}%"
-        prims.text_box(shape, 10.70, y, 2.05, .43, f"{rate}   ({counts[0]}/{total})", size=16)
+                prims.rect(frame, x, y + .02, w, .36, color)
+            x += w
+        n = sum(counts[:2])
+        result = f"{counts[0]/n:.0%}   {counts[0]}/{n}" if n else "—"
+        text(frame, 10.25, y, 2.52, .43, result, 19)
     for i, (color, name) in enumerate(zip(COLORS, OUTCOMES)):
-        x = g.mx + i * 2.35
-        prims.rect(shape, x, 6.23, .18, .18, color)
-        prims.text_box(shape, x + .27, 6.16, 2.03, .37, name, size=13)
-    prims.text_box(shape, g.mx, 6.57, g.full_w, .35, "¹ Знаменатель — все записи в показанной группе.", size=12, color=DEEP)
-    refdeck.footer(shape, slide, g)
-    return shape
-
-
-
-def large_text(frame, x, y, w, h, text, high, *, color=DEEP):
-    size = metrics.fit_size(text, w, h, hi=high, lo=16, floor=14,
-                            bold=True, ls=1.10)
-    prims.text_box(frame, x, y, w, h, text, size=size, bold=True,
-                   ls=1.10, color=color)
-
-
-def picture(frame, path, cx, cy, max_w, max_h):
-    ratio = media.img_ar(path, path.name)
-    w = min(max_w, max_h * ratio)
-    h = w / ratio
-    frame.shapes.add_picture(str(path), Inches(cx - w / 2), Inches(cy - h / 2),
-                             Inches(w), Inches(h))
-
-
-def evidence(deck, slide, g):
-    frame = prims.blank(deck)
-    prims.rect(frame, 0, 0, SLIDE_W, SLIDE_H, WHITE)
-    refdeck.heading(frame, slide, g)
-    refdeck.gold_tick(frame, slide.sid, g.mx, slide.tick_y, g)
-    photo = media.media_path(slide.meta, LECTURE, slide.sid)
-    w = 5.85 if photo else g.full_w
-    if photo:
-        second = slide.meta.get("media_2")
-        if second:
-            picture(frame, photo, 9.7, 2.85, 5.85, 2.35)
-            picture(frame, LECTURE / second, 9.7, 5.25, 5.85, 2.35)
-        else:
-            picture(frame, photo, 9.7, 4.05, 5.85, 4.65)
-    strip = slide.meta.get("strip_media", [])
-    for n, filename in enumerate(strip):
-        picture(frame, LECTURE / filename, g.mx + w * (n + .5) / len(strip),
-                4.50, w / len(strip) - .45, 1.52)
-    blocks = slide.meta.get("blocks", [])
-    steps = slide.meta.get("scheme", {}).get("rows", [{}])[0].get("steps", [])
-    body = [text for kind, text in slidefile.body_blocks(slide) if kind != "head"]
-    if blocks:
-        cols = min(len(blocks), 2) if photo else len(blocks)
-        cw = w / cols
-        for n, block in enumerate(blocks):
-            x = g.mx + n % cols * cw
-            y = 2.0 + n // cols * 1.66
-            prims.line(frame, x, y, x + .56, y, GOLD, 3)
-            prims.text_box(frame, x, y + .16, cw - .16, .60, block["label"], size=15, color=MID)
-            large_text(frame, x, y + .76, cw - .25, 1.33, block["value"], 26 if photo or strip else 36 if cols <= 2 else 29)
-    if steps:
-        rows = bool(photo)
-        cw = w if rows else w / len(steps)
-        y0 = 5.49 if strip else 4.45 if blocks else 2.48
-        for n, step in enumerate(steps):
-            x = g.mx if rows else g.mx + n * cw
-            y = 1.94 + n * .92 if rows else y0
-            prims.rect(frame, x, y, cw - (.22 if rows else .33), .80, SURFACE)
-            large_text(frame, x + .14, y + .10, cw - .58, .62, step, 22)
-            if n + 1 < len(steps) and not rows:
-                prims.arrow(frame, x + cw - .29, y + .32, .24, .12, MID)
-    if body:
-        y = 5.73 if photo or (blocks and steps) else 5.04 if blocks else 4.22
-        prims.text_box(frame, g.mx, y, w, 1.0, "\n".join(body), size=18, color=MID)
-    refdeck.footer(frame, slide, g)
+        x = MARGIN + i * 2.60
+        prims.rect(frame, x, 6.38, .20, .20, color)
+        text(frame, x + .30, 6.30, 2.22, .39, name, 15)
+    footer(frame, slide)
     return frame
 
 
-def hero(deck, slide, g):
-    frame = prims.blank(deck)
-    prims.rect(frame, 0, 0, SLIDE_W, SLIDE_H, DEEP)
-    photo = media.media_path(slide.meta, LECTURE, slide.sid)
-    if photo:
-        ar = media.img_ar(photo, slide.sid)
-        w = 7.38
-        h = w / ar
-        frame.shapes.add_picture(str(photo), Inches(5.95), Inches((SLIDE_H - h) / 2),
-                                 Inches(w), Inches(h))
-    refdeck.gold_tick(frame, slide.sid, g.mx, .83, g)
-    large_text(frame, g.mx, 1.12, 4.86, 2.68, slide.title, 37, color=WHITE)
-    body = "\n".join(text for kind, text in slidefile.body_blocks(slide) if kind != "head")
-    prims.text_box(frame, g.mx, 4.1, 4.95, 2.4, body, size=20, color=WHITE)
-    prims.text_box(frame, g.mx, 7.0, 5.1, .32, slide.meta.get("media_caption", ""), size=11, color=WHITE)
+def axes_map(deck, slide):
+    frame = background(deck)
+    heading(frame, slide)
+    for i, row in enumerate(slide.meta["axes_map"]):
+        y = 1.72 + i * 1.25
+        prims.rect(frame, MARGIN, y, .49, .49, DEEP)
+        text(frame, MARGIN, y + .06, .49, .36, str(i + 1), 19, color=WHITE,
+             bold=True, align=PP_ALIGN.CENTER)
+        text(frame, 1.20, y, 4.82, .72, row["question"], 23, bold=True)
+        text(frame, 6.18, y, 6.55, .45, row["measure"], 19, bold=True)
+        text(frame, 6.18, y + .48, 6.55, .53, row["why"], 15, color=MID)
+        prims.line(frame, 1.20, y + 1.06, 12.77, y + 1.06, COLORS[3], 0.6)
+    footer(frame, slide)
     return frame
 
 
-def axes_map(deck, slide, g):
-    frame = prims.blank(deck)
-    prims.rect(frame, 0, 0, SLIDE_W, SLIDE_H, WHITE)
-    refdeck.heading(frame, slide, g)
-    refdeck.gold_tick(frame, slide.sid, g.mx, slide.tick_y, g)
-    for index, row in enumerate(slide.meta["axes_map"]):
-        y = 1.53 + index * 1.24
-        prims.rect(frame, g.mx, y, .49, .49, DEEP)
-        prims.text_box(frame, g.mx, y + .04, .49, .40, str(index + 1),
-                       size=17, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
-        large_text(frame, 1.22, y, 4.77, .77, row["question"], 22)
-        prims.text_box(frame, 6.28, y, 6.34, .43, row["measure"], size=16, bold=True)
-        prims.text_box(frame, 6.28, y + .44, 6.34, .64, row["why"], size=15, color=MID)
-        prims.line(frame, 1.22, y + 1.08, 12.77, y + 1.08, COLORS[3], 0.6)
-    refdeck.footer(frame, slide, g)
-    return frame
-
-
-def timeline(deck, slide, g):
-    frame = prims.blank(deck)
-    prims.rect(frame, 0, 0, SLIDE_W, SLIDE_H, WHITE)
-    refdeck.heading(frame, slide, g)
-    refdeck.gold_tick(frame, slide.sid, g.mx, slide.tick_y, g)
+def timeline(deck, slide):
+    frame = background(deck)
+    heading(frame, slide)
     spec = slide.meta["timeline"]
-    years = spec["periods"]
-    series = spec["series"]
-    palette = (COLORS[0], RGBColor.from_string("395E9D"), COLORS[1])
-    left, right, top, bottom = 1.32, 12.05, 2.03, 5.85
-    xs = [left + .46 + i * (right - left - .92) / (len(years) - 1)
-          for i in range(len(years))]
-    for tick in (0, 25, 50, 75, 100):
-        y = bottom - tick / 100 * (bottom - top)
-        prims.line(frame, left, y, right, y, COLORS[3], 0.7)
-        prims.text_box(frame, .53, y - .12, .65, .30, f"{tick}%", size=12, color=MID,
-                       align=PP_ALIGN.RIGHT)
-    for x, year in zip(xs, years):
-        prims.text_box(frame, x - .67, 5.98, 1.34, .38, str(year),
-                       size=13, align=PP_ALIGN.CENTER)
-    for idx, group in enumerate(series):
-        color = palette[idx]
+    years, series = spec["periods"], spec["series"]
+    text(frame, MARGIN, 1.71, WIDTH, .39,
+         "Успехи среди успехов и провалов · разные кейсы по годам · * неполный год", 19)
+    gap = .25
+    panel = (WIDTH - gap * (len(series) - 1)) / len(series)
+    top, bottom = 3.10, 5.94
+    for i, group in enumerate(series):
+        x0 = MARGIN + i * (panel + gap)
+        x1 = x0 + panel
+        ink = (COLORS[0], RGBColor.from_string("395E9D"), COLORS[1])[i]
+        text(frame, x0, 2.25, panel, .40, group["name"], 19, color=ink, bold=True,
+             align=PP_ALIGN.CENTER)
+        left, right = x0 + .72, x1 - .16
+        xs = [left + .30 + j * (right - left - .60) / (len(years) - 1)
+              for j in range(len(years))]
+        for t in (0, 50, 100):
+            y = bottom - t / 100 * (bottom - top)
+            prims.line(frame, left, y, right, y, COLORS[3], .8)
+            text(frame, x0, y - .12, .68, .34, f"{t}%", 15, color=MID, align=PP_ALIGN.RIGHT)
         points = [(x, bottom - (bottom - top) * s / n, s, n)
                   for x, (s, n) in zip(xs, group["counts"])]
         for a, b in zip(points, points[1:]):
-            prims.line(frame, a[0], a[1], b[0], b[1], color, 2.3)
-        for j, (x, y, s, n) in enumerate(points):
+            prims.line(frame, a[0], a[1], b[0], b[1], ink, 2.3)
+        for year, (x, y, s, n) in zip(years, points):
             dot = frame.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x - .061),
                                          Inches(y - .061), Inches(.122), Inches(.122))
             dot.fill.solid()
-            dot.fill.fore_color.rgb = WHITE if str(years[j]).endswith("*") else color
-            dot.line.color.rgb = color
-            if len(series) == 1:
-                prims.text_box(frame, x - .49, y - .53, .98, .30, f"{s/n:.0%}", size=14,
-                               color=color, bold=True, align=PP_ALIGN.CENTER)
-                prims.text_box(frame, x - .49, y + .10, .98, .32, f"{s}/{n}", size=12,
-                               color=color, align=PP_ALIGN.CENTER)
-        loc = 1.22 + idx * 3.75
-        prims.line(frame, loc, 6.55, loc + .36, 6.55, color, 2.8)
-        prims.text_box(frame, loc + .47, 6.40, 3.23, .36, group["name"], size=14, color=color)
-    refdeck.footer(frame, slide, g)
+            dot.fill.fore_color.rgb = WHITE if str(year).endswith("*") else ink
+            dot.line.color.rgb = ink
+            text(frame, x - .44, y - .38, .88, .33, f"{s/n:.0%}", 15,
+                 color=ink, bold=True, align=PP_ALIGN.CENTER)
+            text(frame, x - .46, 6.02, .92, .33, str(year), 15, align=PP_ALIGN.CENTER)
+            text(frame, x - .46, 6.37, .92, .35, f"{s}/{n}", 15, color=MID, align=PP_ALIGN.CENTER)
+    footer(frame, slide)
+    return frame
+
+
+def columns(frame, items, x0, y, w, *, step=False, arrows=False):
+    gap = .27
+    cw = (w - gap * (len(items) - 1)) / len(items)
+    for i, item in enumerate(items):
+        x = x0 + i * (cw + gap)
+        if step:
+            prims.rect(frame, x, y, cw, 1.12, SURFACE)
+            text(frame, x + .12, y + .05, cw - .24, 1.02, item, 23, bold=True,
+                 anchor=MSO_ANCHOR.MIDDLE)
+            if arrows and i + 1 < len(items):
+                prims.arrow(frame, x + cw + .025, y + .48, .22, .13, MID)
+        else:
+            prims.rect(frame, x, y, .52, .045, GOLD)
+            text(frame, x, y + .14, cw, .54, item["label"], 15, color=MID)
+            text(frame, x, y + .72, cw, 1.20, item["value"], 30, bold=True)
+
+
+def evidence(deck, slide):
+    frame = background(deck)
+    heading(frame, slide)
+    photo = media.media_path(slide.meta, LECTURE, slide.sid)
+    second = slide.meta.get("media_2")
+    w = 5.55 if photo else WIDTH
+    if photo and second:
+        picture(frame, photo, 9.56, 2.93, 5.75, 2.30)
+        picture(frame, LECTURE / second, 9.56, 5.27, 5.75, 2.30)
+    elif photo:
+        picture(frame, photo, 9.56, 4.02, 5.75, 4.16)
+        caption = slide.meta.get("image_label", "")
+        text(frame, 6.68, 6.22, 5.75, .48, caption, 15, color=MID, align=PP_ALIGN.CENTER)
+
+    strip = slide.meta.get("strip_media", [])
+    blocks = slide.meta.get("blocks", [])
+    scheme = slide.meta.get("scheme", {})
+    steps = scheme.get("rows", [{}])[0].get("steps", [])
+    if blocks:
+        columns(frame, blocks, MARGIN, 2.04, w)
+    if strip:
+        for i, filename in enumerate(strip):
+            picture(frame, LECTURE / filename, MARGIN + WIDTH * (i + .5) / len(strip),
+                    4.53, WIDTH / len(strip) - .42, 1.40)
+    if steps:
+        if photo:
+            for i, step in enumerate(steps):
+                prims.rect(frame, MARGIN, 1.84 + i * .79, w, .65, SURFACE)
+                text(frame, MARGIN + .12, 1.88 + i * .79, w - .24, .58, step, 19,
+                     bold=True, anchor=MSO_ANCHOR.MIDDLE)
+        else:
+            y = 5.47 if strip else 4.15 if blocks else 2.58
+            columns(frame, steps, MARGIN, y, w, step=True, arrows=scheme.get("arrows", True))
+    body = body_text(slide)
+    if body:
+        y = 5.52 if photo or (blocks and steps) else 4.64 if (blocks or steps) else 2.1
+        text(frame, MARGIN, y, w, 6.85 - y, body, 19, color=MID)
+    footer(frame, slide)
+    return frame
+
+
+def divider(deck, slide):
+    frame = background(deck, DEEP)
+    photo = media.media_path(slide.meta, LECTURE, slide.sid)
+    if photo:
+        picture(frame, photo, 9.82, 3.74, 6.52, 5.55)
+    prims.rect(frame, MARGIN, .92, .72, .045, GOLD)
+    text(frame, MARGIN, 1.17, 5.55, 1.55, slide.title, 30, color=WHITE, bold=True)
+    body = body_text(slide).replace("**", "")
+    text(frame, MARGIN, 3.05, 5.48, 3.20, body, 19, color=WHITE)
+    footer(frame, slide, color=WHITE)
+    return frame
+
+
+def hero(deck, slide):
+    frame = background(deck, DEEP)
+    photo = media.media_path(slide.meta, LECTURE, slide.sid)
+    if photo:
+        picture(frame, photo, 9.78, 3.74, 7.12, 6.14, fill=True)
+    prims.rect(frame, MARGIN, .83, .72, .045, GOLD)
+    text(frame, MARGIN, 1.12, 5.25, 2.45, slide.title, 30, color=WHITE, bold=True)
+    text(frame, MARGIN, 3.87, 5.25, 2.85, body_text(slide), 19, color=WHITE)
+    footer(frame, slide, color=WHITE)
     return frame
 
 
@@ -203,17 +255,17 @@ def build():
     for path in slidefile.slide_files(LECTURE / "slides"):
         slide = slidefile.read_slide(path)
         if "axes_map" in slide.meta:
-            frame = axes_map(deck, slide, GEOMETRY)
+            frame = axes_map(deck, slide)
         elif "timeline" in slide.meta:
-            frame = timeline(deck, slide, GEOMETRY)
+            frame = timeline(deck, slide)
         elif "distribution" in slide.meta:
-            frame = distribution(deck, slide, GEOMETRY)
+            frame = distribution(deck, slide)
         elif slide.meta["type"] == "cover":
-            frame = hero(deck, slide, GEOMETRY)
+            frame = hero(deck, slide)
         elif slide.meta["type"] == "divider":
-            frame = refdeck.divider(deck, slide, LECTURE, GEOMETRY)
+            frame = divider(deck, slide)
         else:
-            frame = evidence(deck, slide, GEOMETRY)
+            frame = evidence(deck, slide)
         markup.notes_with_links(frame, slide.notes)
     deck.save(str(LECTURE / "rendered" / "lec-16.pptx"))
     print(f"Собрано кадров: {len(deck.slides)}")

@@ -1,8 +1,8 @@
 ---
 id: s33
 type: comparison
-title: В сезонных задачах корпус показывает меньше успехов
-source: '584 перепроверенные записи · axis2_bucket · реестр #349'
+title: При сезонной обратной связи доля успехов ниже
+source: 'Реестр #349 · Срок до обратной связи'
 distribution:
 - label: Секунды и минуты
   counts:
@@ -38,7 +38,9 @@ distribution:
 
 ## Видимый текст слайда
 
-# В сезонных задачах корпус показывает меньше успехов
+# При сезонной обратной связи доля успехов ниже
+
+
 
 ## Заметки лектора
 
@@ -57,9 +59,3 @@ first three buckets sit around 66–70; no simple gradient. The drop is at seaso
 **Источник / знаменатель**
 
 CSV `dataset=verified`, axis2_bucket, `B=S/(S+F)`; exact `n` and all counts: seconds n=172 (P19/U2), hours n=117 (P14/U0), weeks n=126 (P26/U3), seasons n=150 (P14/U3). Source pack; Deere 2025 source `https://roboticsandautomationnews.com/2025/11/05/john-deere-customers-use-autonomous-see-spray-technology-across-5-million-acres-in-2025/96266/` only supports deployment/acres, not yield causality.
-
-**Переход**
-
-«Если результат виден слишком поздно, особенно важно, можно ли отменить действие и какой у ошибки радиус».
-
-В кадре подписаны доли успехов среди всех записей группы. Доли только среди успехов и провалов приведены в заметках для сравнения и используют другой знаменатель.

@@ -2,8 +2,8 @@
 id: s01
 type: cover
 title: Почему одни применения ИИ работают, а другие нет?
-source: https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/
-media: assets/images/aegis-curiosity-target.jpg
+source: NASA / JPL-Caltech · Curiosity · https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/
+media: assets/images/aegis-chemcam-hero.jpg
 media_hero: true
 media_caption: NASA / JPL-Caltech · Curiosity
 ---
@@ -23,7 +23,3 @@ media_caption: NASA / JPL-Caltech · Curiosity
 **Источник / знаменатель**
 
 NASA Photojournal, локальная копия `library/lectures/lec-16/assets/images/aegis-curiosity-target.jpg`, ссылка-источник в `.url`: `https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/`.
-
-**Переход**
-
-«Сначала решим, что вообще значит “работает”».

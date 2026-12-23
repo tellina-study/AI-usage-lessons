@@ -1,22 +1,22 @@
 ---
 id: s12
 type: case
-title: Марсоход находит цель по заданному профилю
-source: NASA/JPL · https://superintelligence.jpl.nasa.gov/public/projects/aegis/
+title: AEGIS выбирает цель по заданному профилю
+source: Francis и соавт. · AEGIS · https://doi.org/10.1126/scirobotics.aan4582
 media: assets/images/aegis-curiosity-target.jpg
 media_w: 5.75
 blocks:
-- label: Подходящая цель
+- label: Подходящий материал
   value: '>93%'
-- label: Случайный выбор
+- label: Ожидалось без отбора
   value: ≈24%
 ---
 
 ## Видимый текст слайда
 
-# Марсоход находит цель по заданному профилю
+# AEGIS выбирает цель по заданному профилю
 
-Профиль определяют учёные. Измеряется попадание в профиль.
+Последние 2,5 км по незнакомой местности.
 
 ## Заметки лектора
 
@@ -27,9 +27,3 @@ blocks:
 **Источник / знаменатель**
 
 NASA/JPL AEGIS `https://superintelligence.jpl.nasa.gov/public/projects/aegis/`; Francis et al. 2017, DOI `https://doi.org/10.1126/scirobotics.aan4582`; `replan-source-pack.md` пункт 1. В реестре original `L09-001`, `moderate`, `success`, `gate=no`, `blast=low` — это классификация строки, не независимый повтор измерения >93%.
-
-**Переход**
-
-«Даже узкая метрика может провалиться на классе объектов, который не соответствует предпосылке».
-
-До минуты на историю. Попросите аудиторию отличить попадание в профиль от нового научного открытия и дать пример похожего узкого поручения.

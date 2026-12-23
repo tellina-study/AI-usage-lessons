@@ -1,12 +1,11 @@
 ---
 id: s36
 type: case
-title: 10 300 долларов — итоговый баланс
-source: Исправление CNET и разбор · https://futurism.com/cnet-ai-errors
-media: assets/images/cnet.png
+title: У CNET ответ разошёлся с подписью
+source: Разбор оригинального текста CNET · https://futurism.com/cnet-ai-errors
 media_w: 5.75
 blocks:
-- label: Доход за год
+- label: Проценты за год
   value: 300 долларов
 - label: Баланс через год
   value: 10 300 долларов
@@ -14,7 +13,9 @@ blocks:
 
 ## Видимый текст слайда
 
-# 10 300 долларов — итоговый баланс
+# У CNET ответ разошёлся с подписью
+
+Вклад 10 000 долларов под 3% на год. Проверка отдельно связывает каждое число с нужной величиной.
 
 ## Заметки лектора
 
@@ -25,7 +26,3 @@ blocks:
 **Источник / знаменатель**
 
 Futurism documented CNET example `https://futurism.com/cnet-ai-errors`; calculations in `replan-source-pack.md` пункт 2; запись L08-010 has outcome undetermined in original registry. Do not recode to failure for overall program.
-
-**Переход**
-
-«Есть ещё одна разница: через какое время мы вообще узнаём, что выбранная мера сработала?»

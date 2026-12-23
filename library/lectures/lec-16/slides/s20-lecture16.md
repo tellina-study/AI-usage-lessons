@@ -2,7 +2,7 @@
 type: divider
 title: II. Где участвует человек?
 media: assets/images/flywire.png
-source: Dorkenwald и соавт. · https://www.nature.com/articles/s41586-024-07558-y
+source: FlyWire / Princeton · Tyler Sloan · https://home.flywire.ai/for_media
 id: s20
 ---
 
@@ -10,9 +10,11 @@ id: s20
 
 # II. Где участвует человек?
 
-**Ось** — полномочия и момент вмешательства
-**Графики** — контроль до действия и динамика
-**Границы** — AEGIS, скрининг, FlyWire
+До действия: цель и право остановки.
+
+После действия: независимая проверка.
+
+Кейсы по порядку: AEGIS и FlyWire, скрининг, See & Spray, Tata.
 
 ## Заметки лектора
 

@@ -1,24 +1,24 @@
 ---
 id: s45
 type: case
-title: После столкновения Cruise продолжил манёвр
-source: NHTSA · отзыв 23E-086 · https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7751.PDF
+title: После столкновения Cruise попытался съехать
+source: NHTSA · отзыв 23E-086 · https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF
 media: assets/images/cruise.jpg
 media_w: 5.75
 scheme:
+  arrows: true
   rows:
   - steps:
     - Столкновение
-    - Автомобиль остановился
-    - Затем начал съезжать
-  arrows: true
+    - Остановка
+    - Попытка съехать
 ---
 
 ## Видимый текст слайда
 
-# После столкновения Cruise продолжил манёвр
+# После столкновения Cruise попытался съехать
 
-Сам последующий манёвр стал частью инцидента.
+2 октября 2023 года машина начала манёвр после остановки и потянула пострадавшую.
 
 ## Заметки лектора
 
@@ -29,9 +29,3 @@ scheme:
 **Источник / знаменатель**
 
 NHTSA recall 23E-086 `https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF`; отдельный NHTSA consent order `https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting`; source pack пункты 7. CSV original L13-029 codes overall `failure` in connection with Cruise GM exit, year 2024, high uncertainty, catastrophic radius; do not claim that registry outcome means this event caused program exit.
-
-**Переход**
-
-«Эта ставка имеет смысл только рядом с возможностью остановить и обнаружить промах».
-
-После короткой иллюстрации обсудите с аудиторией, на каком звене можно обнаружить или остановить последствия и какие свидетельства для этого нужны.

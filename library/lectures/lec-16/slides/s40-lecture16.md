@@ -2,7 +2,7 @@
 type: divider
 title: IV. Что происходит при ошибке?
 media: assets/images/cruise.jpg
-source: NHTSA · https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7751.PDF
+source: NHTSA · отзыв 23E-086 · https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23E086-7725.PDF
 id: s40
 ---
 
@@ -10,9 +10,11 @@ id: s40
 
 # IV. Что происходит при ошибке?
 
-**Ось** — цена, обратимость и наблюдаемость
-**Графики** — радиус последствий и динамика
-**Границы** — обратимый совет, Cruise, Kodiak
+Сначала радиус, обратимость и обнаружение.
+
+Затем исходы по радиусу и динамика.
+
+Границы: Tata, Cruise и Kodiak.
 
 ## Заметки лектора
 

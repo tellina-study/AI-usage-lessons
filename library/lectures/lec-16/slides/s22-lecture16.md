@@ -2,7 +2,7 @@
 id: s22
 type: comparison
 title: При рубеже до действия в срезе больше успехов
-source: 'Перепроверенный срез без Л15 · axis4_gate · реестр #349'
+source: 'Реестр #349 · Рубеж до действия · 525 записей, без Л15'
 distribution:
 - label: Есть рубеж
   counts:
@@ -34,6 +34,8 @@ distribution:
 
 # При рубеже до действия в срезе больше успехов
 
+
+
 ## Заметки лектора
 
 Сегменты по группам (успех / провал / частичный / неясный):
@@ -50,9 +52,3 @@ distribution:
 **Источник / знаменатель**
 
 verified slice; gate analysis excludes lecture 15 because its science cases conflate gate status with checkability, per `plan-final-90min.md`, `chapter-part3.md`, and `18-konsolidacia...` §2.1. Среди строк без Л15: gate=yes total n=219, binary S=167/F=13, B=167/180=92.8%; gate=no total n=146, S=31/F=103, B=31/134=23.1%. Суммы B знаменателей — только success+failure; partial/undetermined остаются вне B. Не смешивать с full-verified rows incl L15 (yes total 255; no total 159; values differ).
-
-**Переход**
-
-«Gate — не единственное условие системы: даже хорошие данные не задают повторяемый процесс».
-
-В кадре подписаны доли успехов среди всех записей группы. Доли только среди успехов и провалов приведены в заметках для сравнения и используют другой знаменатель.

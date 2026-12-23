@@ -2,19 +2,20 @@
 id: s14
 type: case
 title: Олимпиадная задача трудна и при этом проверяема
-source: Google DeepMind · https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
-media: assets/images/imo.png
+source: Google DeepMind · IMO 2024 · https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/
 media_w: 5.75
 blocks:
 - label: IMO 2024
   value: 28 из 42
+- label: Проверка
+  value: Оценка доказательства
 ---
 
 ## Видимый текст слайда
 
 # Олимпиадная задача трудна и при этом проверяема
 
-Судьи могут проверить предъявленное решение.
+Четыре задачи из шести решили полностью. Судьи могут проверить предъявленное решение.
 
 ## Заметки лектора
 
@@ -28,4 +29,4 @@ DeepMind 2024 https://deepmind.google/blog/ai-solves-imo-problems-at-silver-meda
 
 **Переход**
 
-«Теперь от кейса — к распределению методов».
+Две олимпиады позволяют сравнить баллы и увидеть изменение входа.

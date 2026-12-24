@@ -11,42 +11,42 @@ clips:
 - slide: 11
   file: G000001.wav
   label: Сбер · 2,84 с
-- slide: 21
+- slide: 23
   file: G000062.wav
   label: Река · 3,86 с
-- slide: 21
+- slide: 23
   file: G000076.wav
   label: Атмосфера · 6,30 с
-- slide: 23
+- slide: 25
   file: G000007.wav
   label: Канал · 4,19 с
-- slide: 23
+- slide: 25
   file: G000116.wav
   label: Вставка «сбер»
-- slide: 34
+- slide: 38
   file: G000089.wav
   label: Погода · 2,45 с
-- slide: 35
+- slide: 39
   file: G000175.wav
   label: Номер · 3,43 с
-- slide: 36
+- slide: 40
   file: G000013.wav
   label: Видеозвонок · 6,63 с
-- slide: 40
+- slide: 44
   file: S14-bez-podkladki.mp3
   label: Голоса · 15 с
   start: 136.0
   end: 151.0
-- slide: 43
+- slide: 47
   file: S14-bez-podkladki.mp3
   label: Без подложки · 10 с
   start: 20.0
   end: 30.0
-- slide: 43
+- slide: 47
   file: S14-s-podkladkoy.mp3
   label: С музыкой · 10 с
   start: 20.0
   end: 30.0
-- slide: 45
+- slide: 49
   file: G000089.wav
   label: Возврат · 2,45 с

@@ -1,7 +1,7 @@
 ---
 id: n08
 type: assertion_visual
-duration_min: 2.5
+duration_min: 2
 assertion: GigaAM v3 CTC · Повторы соседних меток объединяются, пустые метки исчезают.
 learning_goal: GigaAM собирает текст из меток по времени
 visual:

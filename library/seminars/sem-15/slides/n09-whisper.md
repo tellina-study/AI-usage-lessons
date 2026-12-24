@@ -1,7 +1,7 @@
 ---
 id: n09
 type: assertion_visual
-duration_min: 2.5
+duration_min: 2
 assertion: Whisper small · В опыте задан русский язык. На схеме для простоты показаны целые слова.
 learning_goal: Как Whisper выбирает продолжение?
 visual:

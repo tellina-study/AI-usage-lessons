@@ -16,10 +16,8 @@ media_caption: NASA / JPL-Caltech · Curiosity
 
 ## Заметки лектора
 
-**Лектор**
+На снимке крупным планом виден участок породы на Марсе. Вопрос на всю лекцию — как понять, что поручение машине действительно выполнено?
 
-«К этому изображению мы вернёмся в конце. Пока оставим открытым вопрос: какой именно успех здесь надо доказать?»
+Начнём с одного камня.
 
-**Источник / знаменатель**
-
-NASA Photojournal, локальная копия `library/lectures/lec-16/assets/images/aegis-curiosity-target.jpg`, ссылка-источник в `.url`: `https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/`.
+https://science.nasa.gov/photojournal/autonomous-selection-of-a-rovers-laser-target-on-mars/

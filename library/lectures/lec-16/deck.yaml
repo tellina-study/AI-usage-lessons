@@ -335,7 +335,7 @@ slides:
   file: slides/s46-lecture16.md
   type: case
   duration_min: 1.75
-  assertion: Успешные рейсы и тяжёлая ошибка отвечают на разные вопросы
+  assertion: Что говорят о безопасности 100 доставок и один инцидент?
   section: 4
   learning_goal: L16.3
 - id: s47
@@ -357,7 +357,7 @@ slides:
   file: slides/s49-lecture16.md
   type: case
   duration_min: 2.5
-  assertion: Почему три кейса дают разные основания доверять системе?
+  assertion: Какой шаг можно доверить системе в каждом случае?
   section: 5
   learning_goal: L16.3
 - id: s50

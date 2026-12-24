@@ -10,14 +10,17 @@ id: s17
 
 # II. Как участвует человек
 
-До действия: поставить цель или остановить.
-
-После действия: независимо проверить.
+Кто выбирает цель? Кто может остановить действие? Кто исправляет ошибки?
 
 AEGIS, FlyWire, скрининг, See & Spray и Tata.
 
 ## Заметки лектора
 
-Здесь предмет сравнения — момент вмешательства и реальное полномочие оставить действие без исполнения.
+Теперь посмотрим, в какой момент человек влияет на исход. В одном проекте он задаёт цель заранее, в другом исправляет результат, а иногда принимает решение о каждом действии.
 
-Фото: Mr.checker, Drosophila melanogaster, https://commons.wikimedia.org/wiki/File:Drosophila_melanogaster.jpg · лицензия https://creativecommons.org/licenses/by-sa/3.0/ · без изменений.
+Рассмотрим три момента вмешательства.
+
+Фото дрозофилы · Mr.checker · CC BY-SA 3.0 · без изменений
+
+https://commons.wikimedia.org/wiki/File:Drosophila_melanogaster.jpg
+https://creativecommons.org/licenses/by-sa/3.0/

@@ -191,7 +191,7 @@ CASE_AXES = {
     "feedback": ("Срок обратной связи", ("Сразу", "Дни", "Месяцы", "Сезон и дольше")),
     "evidence": ("Связь показателя с целью", ("Косвенная", "Прямая")),
     "impact": ("Последствия ошибки", ("Локальные", "Серьёзные", "Тяжёлые")),
-    "reversibility": ("Обратимость действия", ("Можно отменить", "Трудно отменить", "Необратимо")),
+    "reversibility": ("Обратимость действия", ("Можно отменить", "Трудно отменить", "Не отменить")),
 }
 
 
@@ -244,46 +244,45 @@ def evidence(deck, slide):
     second = slide.meta.get("media_2")
     axes = slide.meta.get("case_axes", [])
     w = 5.55 if photo else WIDTH
-    if photo and second:
-        picture(frame, photo, 9.56, 2.72 if axes else 2.93, 5.75, 1.75 if axes else 2.30)
-        picture(frame, LECTURE / second, 9.56, 4.54 if axes else 5.27, 5.75, 1.75 if axes else 2.30)
-    elif photo:
-        picture(frame, photo, 9.56, 3.55 if axes else 4.02, 5.75, 3.43 if axes else 4.16)
-        caption = slide.meta.get("image_label", "")
-        text(frame, 6.68, 5.23 if axes else 6.22, 5.75, .32, caption, 15,
-             color=MID, align=PP_ALIGN.CENTER)
-
     strip = slide.meta.get("strip_media", [])
     blocks = slide.meta.get("blocks", [])
     scheme = slide.meta.get("scheme", {})
     steps = scheme.get("rows", [{}])[0].get("steps", [])
-    if blocks:
-        columns(frame, blocks, MARGIN, 2.04, w)
-    if strip:
-        for i, filename in enumerate(strip):
-            picture(frame, LECTURE / filename, MARGIN + WIDTH * (i + .5) / len(strip),
-                    4.53, WIDTH / len(strip) - .42, 1.40)
-    if steps:
-        if photo:
-            for i, step in enumerate(steps):
-                prims.rect(frame, MARGIN, 1.84 + i * .79, w, .65, SURFACE)
-                text(frame, MARGIN + .12, 1.88 + i * .79, w - .24, .58, step, 19,
-                     bold=True, anchor=MSO_ANCHOR.MIDDLE)
-        else:
-            y = 5.47 if strip else 4.15 if blocks else 2.58
-            columns(frame, steps, MARGIN, y, w, step=True, arrows=scheme.get("arrows", True))
     body = body_text(slide)
-    if body:
-        if axes:
-            y = 4.55 if blocks or steps else 2.15
-            if photo and steps and len(steps) >= 4:
-                y = 5.05
-            text(frame, MARGIN, y, w, 5.47 - y, body, 19, color=MID)
-        else:
-            y = 5.52 if photo or (blocks and steps) else 4.64 if (blocks or steps) else 2.1
-            text(frame, MARGIN, y, w, 6.85 - y, body, 19, color=MID)
     if axes:
+        # Подводка знакомит с задачей, затем зритель читает схему и шкалы.
+        if body:
+            text(frame, MARGIN, 1.77, w, 1.45 if photo else .99, body, 19, color=DEEP)
+        if photo and second:
+            picture(frame, photo, 9.56, 2.72, 5.75, 1.75)
+            picture(frame, LECTURE / second, 9.56, 4.54, 5.75, 1.75)
+        elif photo:
+            picture(frame, photo, 9.56, 3.48, 5.75, 3.35)
+            text(frame, 6.68, 5.21, 5.75, .32, slide.meta.get("image_label", ""),
+                 15, color=MID, align=PP_ALIGN.CENTER)
+        if blocks:
+            columns(frame, blocks, MARGIN, 2.07 if strip else 3.25 if photo else 3.04, w)
+        if strip:
+            for i, filename in enumerate(strip):
+                picture(frame, LECTURE / filename, MARGIN + WIDTH * (i + .5) / len(strip),
+                        4.57, WIDTH / len(strip) - .42, 1.46)
+        if steps and photo:
+            for i, step in enumerate(steps):
+                y = 3.20 + i * .73
+                prims.rect(frame, MARGIN, y, w, .62, SURFACE)
+                text(frame, MARGIN + .12, y + .02, w - .24, .58, step, 19, bold=True,
+                     anchor=MSO_ANCHOR.MIDDLE)
+        elif steps:
+            columns(frame, steps, MARGIN, 3.34, w, step=True, arrows=scheme.get("arrows", True))
         case_panel(frame, axes, slide.meta.get("case_effect"))
+    else:
+        if blocks:
+            columns(frame, blocks, MARGIN, 2.04, w)
+        if steps:
+            columns(frame, steps, MARGIN, 2.58, w, step=True, arrows=scheme.get("arrows", True))
+        if body:
+            y = 4.64 if blocks or steps else 2.1
+            text(frame, MARGIN, y, w, 6.85 - y, body, 19, color=MID)
     footer(frame, slide)
     return frame
 

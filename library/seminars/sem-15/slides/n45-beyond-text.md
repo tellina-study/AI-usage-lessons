@@ -1,5 +1,5 @@
 ---
-id: n44
+id: n45
 type: assertion_visual
 duration_min: 2.5
 assertion: Какие события можно привязать ко времени, если снова включить звук?

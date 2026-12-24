@@ -1,5 +1,5 @@
 ---
-id: n32
+id: n33
 type: assertion_visual
 duration_min: 2
 assertion: Аудиокодер сохраняет веса и продолжает обрабатывать каждую запись.

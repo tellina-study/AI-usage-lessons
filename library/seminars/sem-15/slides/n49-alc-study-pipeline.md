@@ -1,5 +1,5 @@
 ---
-id: n48
+id: n49
 type: assertion_visual
 duration_min: 2
 assertion: Для ложной тревоги запись из нижнего класса должна ошибочно попасть в верхний.

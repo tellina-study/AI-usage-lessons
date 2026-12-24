@@ -1,7 +1,7 @@
 ---
-id: n41
+id: n42
 type: assertion_visual
-duration_min: 2.5
+duration_min: 2.0
 assertion: Для каждого запроса сравнили число ошибок до и после смены варианта обучения.
 learning_goal: На 39 ошибок меньше, но 98 запросов стали хуже
 visual:

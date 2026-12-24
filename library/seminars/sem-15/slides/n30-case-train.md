@@ -1,5 +1,5 @@
 ---
-id: n29
+id: n30
 type: case_divider_quote
 duration_min: 0.5
 assertion: Кейс 3. Какие части Qwen дообучать?

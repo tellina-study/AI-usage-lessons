@@ -1,5 +1,5 @@
 ---
-id: n36
+id: n37
 type: assertion_visual
 duration_min: 2.5
 assertion: Ошибок стало 804 вместо 1 442. WER снизился с 24,93% до 13,90%.

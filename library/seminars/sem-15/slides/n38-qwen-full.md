@@ -1,5 +1,5 @@
 ---
-id: n37
+id: n38
 type: assertion_visual
 duration_min: 1.5
 assertion: Начинаем с той же исходной Qwen. Меняется состав обучаемых параметров.

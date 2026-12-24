@@ -23,30 +23,30 @@ clips:
 - slide: 25
   file: G000116.wav
   label: Вставка «сбер»
-- slide: 38
+- slide: 39
   file: G000089.wav
   label: Погода · 2,45 с
-- slide: 39
+- slide: 40
   file: G000175.wav
   label: Номер · 3,43 с
-- slide: 40
+- slide: 41
   file: G000013.wav
   label: Видеозвонок · 6,63 с
-- slide: 44
+- slide: 45
   file: S14-bez-podkladki.mp3
   label: Голоса · 15 с
   start: 136.0
   end: 151.0
-- slide: 47
+- slide: 48
   file: S14-bez-podkladki.mp3
   label: Без подложки · 10 с
   start: 20.0
   end: 30.0
-- slide: 47
+- slide: 48
   file: S14-s-podkladkoy.mp3
   label: С музыкой · 10 с
   start: 20.0
   end: 30.0
-- slide: 49
+- slide: 50
   file: G000089.wav
   label: Возврат · 2,45 с

@@ -1,5 +1,5 @@
 ---
-id: n45
+id: n46
 type: assertion_visual
 duration_min: 2.5
 assertion: Диаризация группирует интервалы речи по голосам. У меток А и Б пока нет имён.

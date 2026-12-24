@@ -1,7 +1,7 @@
 ---
-id: n42
+id: n43
 type: assertion_visual
-duration_min: 3
+duration_min: 2.5
 assertion: Все варианты оценены на выборке разработки. Время и память указаны для обучения.
 learning_goal: Какую систему выбрать для этих запросов?
 visual:

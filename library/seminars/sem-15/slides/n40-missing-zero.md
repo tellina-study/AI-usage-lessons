@@ -1,5 +1,5 @@
 ---
-id: n39
+id: n40
 type: assertion_visual
 duration_min: 2
 assertion: Сравните последние слова с тем, как вы записали бы этот номер цифрами.

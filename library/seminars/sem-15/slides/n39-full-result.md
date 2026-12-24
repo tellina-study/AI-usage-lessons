@@ -1,5 +1,5 @@
 ---
-id: n38
+id: n39
 type: assertion_visual
 duration_min: 2
 assertion: После полного обучения осталось 765 ошибок на 5 784 слова. WER составил 13,23%.

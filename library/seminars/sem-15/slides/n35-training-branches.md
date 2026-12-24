@@ -1,5 +1,5 @@
 ---
-id: n34
+id: n35
 type: assertion_visual
 duration_min: 1
 assertion: В обеих ветвях одинаковы стартовые веса, примеры и число обновлений.

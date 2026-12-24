@@ -1,5 +1,5 @@
 ---
-id: n47
+id: n48
 type: assertion_visual
 duration_min: 2
 assertion: Схема монтажа С14 и окон YAMNet. Для этих дорожек оценки модели не вычислялись.

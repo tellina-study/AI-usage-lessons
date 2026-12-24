@@ -1,5 +1,5 @@
 ---
-id: n30
+id: n31
 type: problem_scenario
 duration_min: 1
 assertion: Сцена. Теперь можно менять веса

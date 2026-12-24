@@ -1,5 +1,5 @@
 ---
-id: n31
+id: n32
 type: question_with_option_cards
 duration_min: 1
 assertion: Что обновить в распознавателе?

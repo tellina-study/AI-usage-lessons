@@ -1,5 +1,5 @@
 ---
-id: n40
+id: n41
 type: assertion_visual
 duration_min: 2
 assertion: Слева эталон, справа ответ модели. В обоих случаях нужны две операции над словами.

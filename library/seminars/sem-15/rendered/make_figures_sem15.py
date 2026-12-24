@@ -232,13 +232,14 @@ finish('dataset-profile')
 
 results=[('GigaAM v3 CTC',2.90,GREEN),('Whisper small',37.72,MUTED),('Qwen3-ASR-0.6B',24.93,BLUE),
          ('Qwen + редактор',25.28,RED),('Qwen + GigaAM + редактор',23.27,BLUE),
+         ('Qwen + Whisper + редактор',24.64,BLUE),
          ('Qwen · языковая часть',13.90,BLUE),('Qwen · все веса',13.23,BLUE)]
 for all_versions, name in [(False,'wer-baseline'),(True,'wer-improvement')]:
     start()
     txt(18,56,'WER на 933 записях   ·   Чем меньше, тем лучше',49)
-    if all_versions: txt(1780,56,'Время и память',43)
+    if all_versions: txt(1780,56,'Обучение · время и память',38)
     for i,(label,v,c) in enumerate(results if all_versions else results[:3]):
-        y=182+i*98 if all_versions else 224+i*228
+        y=160+i*87 if all_versions else 224+i*228
         x=710 if all_versions else 680
         length=780 if all_versions else 1330
         h=26 if all_versions else 50
@@ -246,8 +247,8 @@ for all_versions, name in [(False,'wer-baseline'),(True,'wer-improvement')]:
         panel(x,y-h,length,2*h,GREY,10)
         panel(x,y-h,round(length*v/40),2*h,c,10)
         txt(x+length+33,y,f'{v:.2f}%'.replace('.',','),45 if all_versions else 65,c)
-        if i>=5:
-            txt(1780,y,['955 с   ·   6,30 ГБ','2 002 с   ·   7,68 ГБ'][i-5],46,INK,True,600)
+        if i>=len(results)-2:
+            txt(1780,y,['955 с   ·   6,30 ГБ','2 002 с   ·   7,68 ГБ'][i-len(results)+2],46,INK,True,600)
     finish(name)
 
 quote('llm-input','Что получает внешний редактор Qwen3-4B-Instruct','официально будет дождь или солнечный',
@@ -452,10 +453,10 @@ protocol('asr-passport', [
 
 protocol('editor-passport', [
     ('1. Правка по контексту', ['Запись → Qwen → одна строка', 'Редактор ищет явную ошибку.', 'Подсказка — соседние слова.', 'Фильтр проверяет замену.']),
-    ('2. Правка с подтверждением', ['Запись → Qwen и GigaAM → две строки', 'Редактор правит только текст Qwen.', 'Подсказка — слово из ответа GigaAM.', 'Фильтр проверяет и это слово.']),
+    ('2. Правка с подтверждением', ['Запись → две модели → две строки', 'Редактор правит только текст Qwen.', 'Подсказка — слово из второй строки.', 'Фильтр проверяет и это слово.']),
 ], ['В обоих режимах редактор Qwen3-4B-Instruct-2507 видит только текст.',
     'Эталон нужен для оценки. Звук получают только распознаватели.',
-    'На каждой из 933 записей сравним оба режима с Qwen и GigaAM.'])
+    'Вторую строку дадут по очереди GigaAM и Whisper. Проверим все 933 записи.'])
 
 protocol('train-passport', [
     ('Языковая часть', ['Аудиокодер зафиксирован', 'Языковой блок обновляется', 'Выходной слой обновляется']),
@@ -534,9 +535,10 @@ def comparison(name, rows):
     for i, label in enumerate(['Способ', 'Ошибки', 'WER', 'Точные фразы', 'Время, с']):
         txt(columns[i], 70, label, 46, MUTED, True, anchor='lm' if not i else 'rm')
     for i, row in enumerate(rows):
-        y = 182 + i * 151
+        y = 167 + i * 124 if len(rows) == 5 else 182 + i * 151
         best = row[0] == 'Только GigaAM'
-        panel(15, y - 64, 2370, 130, MINT if best else GREY)
+        half_height = 54 if len(rows) == 5 else 64
+        panel(15, y - half_height, 2370, 2 * half_height, MINT if best else GREY)
         for j, value in enumerate(row):
             txt(columns[j], y, value, 54, GREEN if best else INK, True,
                 width=840 if not j else 310, anchor='lm' if not j else 'rm')
@@ -556,6 +558,7 @@ comparison('editor-comparison', [
     ('Только Qwen', '1 442', '24,93%', '262 из 933', '274,9'),
     ('Qwen → редактор', '1 462', '25,28%', '263 из 933', '577,6'),
     ('Qwen и GigaAM → редактор', '1 346', '23,27%', '304 из 933', '627,2'),
+    ('Qwen и Whisper → редактор', '1 425', '24,64%', '271 из 933', '1 074,6'),
     ('Только GigaAM', '168', '2,90%', '809 из 933', '35,7'),
 ])
 
@@ -563,7 +566,7 @@ start()
 for i, (heading, question, result) in enumerate([
     ('1. Длина', 'Число слов одинаковое?', 'Нет → сохраняем Qwen'),
     ('2. Замена', 'Изменилось ровно одно слово?', 'Нет → сохраняем Qwen'),
-    ('3. Проверка по GigaAM', 'Есть ли новое слово во второй строке?', 'Нет → сохраняем Qwen'),
+    ('3. Вторая модель', 'Есть ли новое слово во второй строке?', 'Нет → сохраняем Qwen'),
 ]):
     y = 40 + i * 198
     panel(20, y, 2360, 175, PALE if i < 2 else CREAM)
@@ -571,7 +574,7 @@ for i, (heading, question, result) in enumerate([
     txt(725, y + 86, question, 45, INK, True, 1000)
     txt(1770, y + 86, result, 42, RED, True, 560)
 mid(1200, 683, 'При правке по контексту достаточно первых двух проверок.', 48, INK)
-mid(1200, 765, 'В режиме с GigaAM слово может стоять в любой позиции второй строки.', 46, INK)
+mid(1200, 765, 'Для GigaAM и Whisper проверяем слово в любой позиции второй строки.', 46, INK)
 finish('editor-filter')
 
 lines('editor-weather', [
@@ -581,3 +584,20 @@ lines('editor-weather', [
     ('Правка с GigaAM · 2', '*официально* будет дождь или солнечно', BLUE),
     ('GigaAM · 0', '*афина завтра* будет дождь или солнечно', GREEN),
 ], 650)
+
+start()
+for i, (heading, expected, primary, support, final) in enumerate([
+    ('000062 · Куда впадает река?', 'ангара', 'ангаро', 'ангара', 'ангара'),
+    ('000066 · Ставки по кредиту', 'кредиту', 'кредиту', 'кредитам', 'кредитам'),
+]):
+    x = 20 + i * 1200
+    panel(x, 20, 1160, 790, MINT if i == 0 else ROSE)
+    txt(x + 40, 100, heading, 51, INK, True, 1080)
+    for j, (label, value) in enumerate([
+        ('Эталон', expected), ('Qwen', primary), ('Whisper', support), ('После правки', final)
+    ]):
+        y = 235 + 142 * j
+        txt(x + 40, y, label, 46, MUTED)
+        color = INK if not j else GREEN if value == expected else RED
+        txt(x + 475, y, value, 64, color)
+finish('whisper-support')
